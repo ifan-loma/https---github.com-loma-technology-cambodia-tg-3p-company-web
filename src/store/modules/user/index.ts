@@ -1,0 +1,106 @@
+import { defineStore } from 'pinia';
+import { toLogin, setToken, getToken, removeToken } from '@/utils';
+import { usePermissionStore, useTabStore } from '@/store';
+import { resetRouter } from '@/router';
+
+import { postpreLogin, post2FALogin, getlogOut } from '@/api';
+
+const TOKEN_TYPE = 'Bearer';
+
+export const useUserStore = defineStore('userStore', {
+    persist: {
+        paths: ['username'],
+    },
+    state() {
+        return {
+            JWT: getToken(),
+            upLoadUrl: window.UP_LOAD_URL,
+            ipUrl: 'https://ipapi.co/json/',
+            region: '',
+            first_time: false,
+            oldPassword: '',
+            password: '',
+            username: '',
+            qrcode: '',
+            deviceId: '',
+        };
+    },
+    getters: {
+        getJWT: state => (state.JWT ? `${TOKEN_TYPE} ${state.JWT}` : ''),
+        getUploadUrl: state => state.upLoadUrl,
+        getIPUrl: state => state.ipUrl,
+        getFirstTime: state => state.first_time,
+        getUserName: state => state.username,
+        getOldPassWord: state => state.oldPassword,
+    },
+    actions: {
+        async login(params: Request_API.loginParams) {
+            this.JWT = '';
+            const {
+                datas: { access_token, first_time, datas },
+            } = await postpreLogin({ params });
+            this.username = params.username;
+            if (access_token) {
+                this.first_time = first_time;
+                this.setJWT(access_token);
+                if (this.first_time) {
+                    this.first_time = first_time;
+                    this.oldPassword = params.password;
+                    return Promise.reject();
+                }
+                setToken(access_token);
+                return Promise.resolve();
+            } else {
+                this.password = params.password;
+                this.qrcode = datas || '';
+                return Promise.resolve(1);
+            }
+        },
+        async twoWayLogin(params: Request_API.loginParams) {
+            const {
+                datas: { access_token, first_time },
+            } = await post2FALogin({ params });
+            this.first_time = first_time;
+            this.setJWT(access_token);
+            if (this.first_time) {
+                this.first_time = first_time;
+                this.oldPassword = params.password;
+                return Promise.reject();
+            }
+            setToken(access_token);
+            return Promise.resolve();
+        },
+
+        setFirstTime(first_time: boolean, clear?: boolean) {
+            this.first_time = first_time;
+            if (!clear) {
+                if (!first_time && this.JWT) setToken(this.JWT);
+            }
+        },
+
+        setJWT(JWT: string) {
+            this.JWT = JWT;
+        },
+
+        setDeviceId(deviceId: string) {
+            this.deviceId = deviceId;
+        },
+        setIpLocation(region: string) {
+            this.region = region;
+        },
+        async logout() {
+            const { resetTabStore } = useTabStore();
+            const { resetPermission } = usePermissionStore();
+            await getlogOut();
+            this.JWT = '';
+            this.username = '';
+            this.password = '';
+            this.oldPassword = '';
+            removeToken();
+            toLogin();
+            resetPermission();
+            resetTabStore();
+            resetRouter();
+        },
+    },
+});

@@ -1,0 +1,45 @@
+import makeRequest from '../request';
+
+const METHODS = 'put';
+
+const BACKEND_PREFIX = '/api-company-backend/';
+const USER_PREFIX = '/api-user/';
+// const UAA_PREFIX = '/api-uaa/uaa/';
+
+export const putupdateIP = makeRequest<null, Request_API.saveIPParams>({
+    url: BACKEND_PREFIX + 'ipList/updateWhiteListIp',
+    method: METHODS,
+});
+
+export const putresetPassword = makeRequest<null, Request_API.ResetPasswordParams>({
+    url: USER_PREFIX + 'users/resetPassword',
+    method: METHODS,
+});
+
+export const putupdateCurrency = makeRequest<null, Partial<Request_API.saveCurrencyParams>>({
+    url: BACKEND_PREFIX + 'currency/update',
+    method: METHODS,
+});
+export const putchangePassword = makeRequest<null, Request_API.changePasswordParams>({
+    url: USER_PREFIX + 'changePassword',
+    method: METHODS,
+});
+
+export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantStatusParams>({
+    url: BACKEND_PREFIX + 'company/merchant/update/status',
+    method: METHODS,
+});
+
+export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
+    url: BACKEND_PREFIX + 'company/merchant/updateMerchant',
+    method: METHODS,
+});
+export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
+    url: BACKEND_PREFIX + 'gameVenue/update',
+    method: METHODS,
+});
+
+export const gameUpdate = makeRequest<null, Request_API.Game>({
+    url: BACKEND_PREFIX + 'game/update',
+    method: METHODS,
+});

@@ -1,0 +1,117 @@
+import makeRequest from '../request';
+
+const METHODS = 'get';
+
+const USER_PREFIX = '/api-user/';
+const PREFIX = '/api-company-backend/';
+
+export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>, Partial<Request_API.menuParams>>({
+    url: USER_PREFIX + 'menus/findAll',
+    method: METHODS,
+});
+
+export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleResult[]>>({
+    url: USER_PREFIX + 'roles',
+    method: METHODS,
+});
+
+export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
+    url: USER_PREFIX + 'users',
+    method: METHODS,
+});
+
+export const getUserMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>>({
+    url: USER_PREFIX + 'menus/current',
+    method: METHODS,
+});
+
+export const getlogOut = makeRequest({
+    url: 'api-uaa/oauth/remove/token',
+    method: METHODS,
+});
+
+export const getfindAllMerchant = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: PREFIX + 'company/merchant/findAllMerchant',
+    method: METHODS,
+});
+
+export const getfindAllMerchantNameAndCode = makeRequest<Request_API.pageType<Request_API.merchantNameAndCodeRes[]>>({
+    url: PREFIX + 'company/merchant/findAllMerchantNameAndCode',
+    method: METHODS,
+});
+
+export const getfindAdmins = makeRequest<Request_API.pageType<Request_API.MerchantAdminListResult[]>, Request_API.MerchantAdminListParams>({
+    url: PREFIX + 'merchant/admin/findAll',
+    method: METHODS,
+});
+
+export const getgenerateMerchantSerialNumber = makeRequest<string>({
+    url: PREFIX + 'company/merchant/merchantSerialNumber',
+    method: METHODS,
+});
+
+export const getcountMerchantMember = makeRequest<Request_API.pageType<Request_API.countMerchantMemberRes>>({
+    url: PREFIX + 'company/merchant/countMerchantMember',
+    method: METHODS,
+});
+
+export const getfindMerchantCompleteData = (id: number) => {
+    return makeRequest<Request_API.MerchantCompleteDataRes>({
+        url: PREFIX + `company/merchant/findMerchant/${id}`,
+        method: METHODS,
+    })();
+};
+
+export const geteventAcitivity = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
+    url: PREFIX + 'activity/listEventActivity',
+    method: METHODS,
+});
+
+export const getTopupList = makeRequest<Request_API.pageType<Request_API.TopUpListRes[]>>({
+    url: PREFIX + 'master/top-up/list',
+    method: METHODS,
+});
+export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
+    url: PREFIX + 'master/withdrawals/list',
+    method: METHODS,
+});
+
+export const getlistActivityConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
+    url: PREFIX + 'merchantActivity/listActivityConfig',
+    method: METHODS,
+});
+
+export const getfindSmsChannelList = makeRequest<Request_API.pageType<Request_API.smsChannelManagementRes[]>>({
+    url: PREFIX + 'smsChannel/list',
+    method: METHODS,
+});
+export const getfindAllPayer = makeRequest<Request_API.pageType<Request_API.findAllPayerRes[]>, Request_API.payerParams>({
+    url: PREFIX + 'company/payer/findAllPayer',
+    method: METHODS,
+});
+export const getListOfPayerNameAndCode = makeRequest<Request_API.pageType<Request_API.payerNameAndCodeRes[]>>({
+    url: PREFIX + 'company/payer/list/nameAndCode',
+    method: METHODS,
+});
+
+export const getGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
+    url: PREFIX + 'generalControlWallet/queryList',
+    method: METHODS,
+});
+// import { allGameVenueWalletDatas } from './mock';
+// export const getGameVenueWalletList = () => {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             resolve({ code: 0, datas: allGameVenueWalletDatas, message: 'success' });
+//         }, 2000);
+//     });
+// };
+
+export const getlistSmsChannelConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
+    url: PREFIX + 'smsChannelConfig/list',
+    method: METHODS,
+});
+export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
+    url: PREFIX + 'company/merchant/payment/channel/findAll',
+    method: METHODS,
+});

@@ -1,0 +1,12 @@
+{
+    "isMobile": false,
+    "sider": {
+        "width": 220,
+        "collapsedWidth": 64,
+        "collapsed": false
+    },
+    "header": {
+        "visible": true,
+        "height": 56
+    }
+}

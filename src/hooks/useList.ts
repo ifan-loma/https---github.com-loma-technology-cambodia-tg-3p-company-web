@@ -1,0 +1,203 @@
+import { type DialogReactive } from 'naive-ui';
+
+import { cloneDeep } from 'lodash-es';
+
+import { handleExport } from '@/utils';
+
+interface pageType {
+    page?: number;
+    limit?: number;
+    pageNum?: number;
+    pageSize?: number;
+}
+
+interface handleOptions {
+    event: string;
+    asyncFunction: Function;
+    text: string;
+    successText: string;
+}
+
+type paramsType<T> = T & pageType;
+
+export default function useList<T, k>({
+    params,
+    queryMethod,
+    key,
+    rangeOptions,
+    handleOptions,
+    isInit = true,
+}: {
+    params: Ref<paramsType<T>>;
+    isInit?: boolean;
+    queryMethod: Function;
+    key?: string;
+    rangeOptions?: string[];
+    handleOptions?: handleOptions[];
+}) {
+    const initData = cloneDeep(params.value);
+
+    const { t } = useI18n();
+
+    const dataList = ref<k[]>([]);
+    const tableLoading = ref(false);
+    const searchLoading = ref(false);
+    const resetLoading = ref(false);
+    const exportLoading = ref(false);
+    const range = ref<any>(null);
+    const curItemdetail = ref<Partial<k>>({});
+    const showModel = ref(false);
+    const handleMap: any = {};
+
+    const pagination = reactive({
+        page: 1,
+        pageSize: 20,
+        showSizePicker: true,
+        pageSizes: [20, 50, 100],
+        itemCount: 0,
+        onUpdatePage: (page: number) => {
+            pagination.page = page;
+            if (params.value.page) {
+                params.value.page = page;
+            } else {
+                params.value.pageNum = page;
+            }
+            getData();
+        },
+        onUpdatePageSize: (pageSize: number) => {
+            pagination.pageSize = pageSize;
+            pagination.page = 1;
+            if (params.value.page) {
+                params.value.page = 1;
+                params.value.limit = pageSize;
+            } else {
+                params.value.pageNum = 1;
+                params.value.pageSize = pageSize;
+            }
+            getData();
+        },
+    });
+
+    const rowKey = (row: any) => row[key || 'id'];
+
+    const getData = async () => {
+        tableLoading.value = true;
+        try {
+            const { datas } = await queryMethod({
+                params: params.value,
+            });
+            dataList.value = datas ? datas.data : [];
+            pagination.itemCount = datas ? datas.count : 0;
+        } finally {
+            tableLoading.value = false;
+        }
+    };
+
+    const handleQuery = async () => {
+        searchLoading.value = true;
+        pagination.page = 1;
+        if (params.value.page) {
+            params.value.page = 1;
+        } else {
+            params.value.pageNum = 1;
+        }
+        try {
+            await getData();
+        } finally {
+            searchLoading.value = false;
+        }
+    };
+
+    const handleReset = async (event: any, Params?: paramsType<T>) => {
+        resetLoading.value = true;
+        try {
+            range.value = null;
+            params.value = Params || cloneDeep(initData);
+            pagination.page = 1;
+            pagination.pageSize = 20;
+            curItemdetail.value = {} as any;
+            await getData();
+        } finally {
+            resetLoading.value = false;
+        }
+    };
+
+    const handleExporttable = async (fileName: string) => {
+        exportLoading.value = true;
+        try {
+            handleExport(dataList.value, fileName);
+        } finally {
+            exportLoading.value = false;
+        }
+    };
+
+    const initHandleEvent = () => {
+        if (handleOptions) {
+            handleOptions?.forEach(item => {
+                if (item) {
+                    handleMap[item.event] = async params => {
+                        const dialog = window.$dialog?.error({
+                            title: t('提示'),
+                            content: t(item.text) + '?',
+                            positiveText: t('确定'),
+                            negativeText: t('取消'),
+                            onPositiveClick: async () => {
+                                dialog.loading = true;
+                                try {
+                                    await item.asyncFunction(params);
+                                    window.$notification?.success({ title: t(item.successText), duration: 1000 });
+                                    getData();
+                                } finally {
+                                    dialog.loading = false;
+                                }
+                            },
+                        }) as DialogReactive;
+                    };
+                }
+            });
+        }
+    };
+
+    const handleupdateRange = (v: string[]) => {
+        if (rangeOptions) {
+            if (rangeOptions[0]) {
+                params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
+            }
+            if (rangeOptions[1]) {
+                params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+            }
+        }
+    };
+
+    const handleShowModal = (row: Partial<k> = {}) => {
+        curItemdetail.value = row as any;
+        showModel.value = true;
+    };
+
+    onMounted(() => {
+        if (isInit) {
+            initHandleEvent();
+            getData();
+        }
+    });
+
+    return {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        exportLoading,
+        pagination,
+        showModel,
+        curItemdetail,
+        handleMap,
+        rowKey,
+        getData,
+        handleQuery,
+        handleReset,
+        handleShowModal,
+        handleupdateRange,
+        handleExporttable,
+    };
+}

@@ -1,0 +1,944 @@
+declare namespace Request_API {
+    interface pageType<T> {
+        data: T;
+        code: number;
+    }
+    interface loginParams {
+        username: string;
+        password: string;
+        grant_type: string;
+        account_type: string;
+        deviceId?: string;
+        login_area?: string;
+    }
+    interface loginResult {
+        access_token: string;
+        refresh_token: string;
+        first_time: boolean;
+        '2FA_flag': boolean;
+        token_type: string;
+        expires_in: number;
+    }
+
+    interface uploadFileResult {
+        contentType: string;
+        createBy: string;
+        createTime: string;
+        id: string;
+        isImg: boolean;
+        name: string;
+        path: string;
+        size: number;
+        source: string;
+        updateBy: string;
+        updateTime: string;
+        url: string;
+    }
+
+    interface ResetPasswordParams {
+        id?: number;
+        oldPassword?: string;
+        newPassword?: string;
+        confirmPassword?: string;
+    }
+
+    interface roleResultParams {
+        limit: number;
+        page: number;
+        name?: string | null;
+        searchKey?: string;
+        type?: number;
+    }
+
+    interface roleResult {
+        code: string;
+        createBy: string;
+        createTime: string;
+        id: number;
+        name: string;
+        remarks: string;
+        updatedBy: string;
+        updateTime: string;
+        userId: number;
+        loading?: boolean;
+        menuIds?: number[];
+        dataScope: string;
+    }
+
+    interface saveRoleParams {
+        menuIds: number[];
+        dataScope: string;
+        name: string;
+        remarks: string;
+    }
+
+    interface menuResult {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: null | string;
+        updatedBy: null | string;
+        name: string;
+        parentId: number;
+        sort: number;
+        url: string;
+        authorizationId: string;
+        menuType: string;
+        visible: boolean;
+        status: boolean;
+        iconurl: string;
+        subMenus: menuResult;
+        roleId: number;
+        menuIds: [];
+        modeltype?: number;
+    }
+    interface menuParams {
+        name: string;
+        type: string | number;
+        status: string | number;
+        platformType: number;
+    }
+
+    interface menusgrantedParams {
+        menuIds: number[];
+        platformType: number;
+        roleId: number;
+    }
+
+    interface menuSaveOrUpdateParams {
+        name: string;
+        parentId: number;
+        sort: number | null;
+        url: string;
+        authorizationId: string;
+        menuType: string;
+        visible: boolean;
+        status: boolean;
+        iconurl: string;
+        id?: number | null;
+    }
+    interface UsersListParams {
+        limit: number;
+        page: number;
+        roleId: number | null;
+        status: string | number;
+        userName: string;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+    }
+
+    interface saveUserParams {
+        userName: string;
+        password: string;
+        confirmPassword?: string;
+        remark: string;
+        roleId: null | number;
+        id?: null | number;
+        status: number;
+    }
+
+    export interface Role {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: null;
+        updatedBy: string;
+        code: string;
+        name: string;
+        roleStatus: boolean;
+        userId: number;
+        dataScope: string;
+        parentId: null | string;
+        remarks: null | string;
+        menuIds: null | string;
+    }
+
+    interface UsersListParams {
+        limit: number;
+        page: number;
+        roleId: number | null;
+        status: string | number;
+        userName: string;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+    }
+
+    interface saveUserParams {
+        userName: string;
+        password: string;
+        confirmPassword?: string;
+        remark: string;
+        roleId: null | number;
+        id?: null | number;
+        status: number;
+    }
+
+    interface MerchantAdminListParams {
+        limit: number;
+        page: number;
+        merchantId: number | null;
+        status: number | string;
+        userName: string;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+    }
+
+    interface saveMerchantAdminParams {
+        id?: number | null;
+        userName: string;
+        password: string;
+        confirmPassword: string;
+        merchantId: null | number;
+        status: number;
+        remark: string;
+    }
+
+    interface MerchantAdminListResult {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: null | string;
+        updatedBy: null | string;
+        userName: null | string;
+        password: string;
+        mobile: string;
+        status: boolean;
+        type: string;
+        openId: null | string;
+        remark: null | string;
+        userType: number;
+        roleId: string;
+        roles: Role[];
+        oldPassword: null | string;
+        newPassword: null | string;
+        permissions: null;
+        twoWayAuthFlag: boolean;
+        firstTime: boolean;
+        secretKey: null | string;
+        validationCode: number;
+        scratchCodes: null | number;
+        merchantId: number;
+        merchant: merchantListRes;
+    }
+
+    export interface Role {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: null;
+        updatedBy: string;
+        code: string;
+        name: string;
+        roleStatus: boolean;
+        userId: number;
+        dataScope: string;
+        parentId: null | string;
+        remarks: null | string;
+        menuIds: null | string;
+    }
+    interface UsersListResult {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: null | string;
+        updatedBy: null | string;
+        userName: null | string;
+        password: string;
+        mobile: string;
+        status: boolean;
+        type: string;
+        openId: null | string;
+        remark: null | string;
+        userType: number;
+        roleId: string;
+        roles: Role[];
+        oldPassword: null | string;
+        newPassword: null | string;
+        permissions: null;
+        twoWayAuthFlag: boolean;
+        firstTime: boolean;
+        secretKey: null | string;
+        validationCode: number;
+        scratchCodes: null | number;
+        twoFaEnabled: boolean;
+        loading?: boolean;
+    }
+    interface ipParams {
+        pageNum: number;
+        pageSize: number;
+        filterType: number | null;
+        filterName: string;
+        startTime: string;
+        endTime: string;
+    }
+    interface ipWhitelistResult {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        updatedBy: string;
+        createdBy: string;
+        ip: string;
+        remark: string;
+        status: number;
+    }
+    interface saveIPParams {
+        ip: string;
+        remark: string;
+        id?: number | null;
+    }
+    interface sysLanguageListParams {
+        pageNum?: number;
+        pageSize?: number;
+        languageName?: string;
+    }
+
+    interface sysLanguageListRes {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: string;
+        updatedBy: string;
+        languageName: string;
+        languageCode: string;
+        languageIcon: string;
+    }
+    interface saveSysLanguageParams {
+        id?: number | null;
+        languageCode?: string;
+        languageName: string;
+        languageIcon: string;
+        languageStatus?: number;
+    }
+
+    interface currencyListParams {
+        pageNum?: number;
+        pageSize?: number;
+        currencyName?: string;
+    }
+
+    interface allCurrenciesRes {
+        id: number;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: string;
+        updatedBy: string;
+        currencyName: string;
+        currencyCode: string;
+        loading?: boolean;
+    }
+    interface saveCurrencyParams {
+        id?: number | null;
+        currencyName: string;
+        currencyCode: string;
+        remarks: string;
+    }
+
+    interface loginLogParams {
+        pageNum?: number;
+        pageSize?: number;
+        userName?: string;
+        ipAddress?: string;
+        loginStartDate: string;
+        loginEndDate: string;
+    }
+    interface loginLogResult {
+        userId: string;
+        userName: string;
+        deviceNumber: string;
+        ipAddress: string;
+        ipLocation: string;
+        loginTime: string;
+    }
+
+    interface operationLogParams {
+        pageNum?: number;
+        pageSize?: number;
+        userId?: string;
+        operationStartDate: string;
+        operationEndDate: string;
+    }
+    interface operationLogResult {
+        userId: string;
+        userName: string;
+        operationPageCode: string;
+        operationPageName: string;
+        operated: string;
+        createdTime: string;
+        operationBefore: string;
+        operationAfter: string;
+        remark: string;
+        operationType: number;
+    }
+
+    interface verificationCodeParams {
+        pageNum?: number;
+        pageSize?: number;
+        phoneNumber?: string;
+        codeStartDate: string;
+        codeEndDate: string;
+    }
+
+    interface verificationCodeResult {
+        channelName: string;
+        phoneNumber: string;
+        content: string | number;
+        sendTime: string;
+    }
+
+    interface changePasswordParams {
+        oldPassword: string;
+        newPassword: string;
+        confirmPassword: string;
+    }
+
+    interface towFAStatusParams {
+        userId: number;
+        status: number;
+    }
+
+    interface viewLanguageMappingParams {
+        pageNum?: number;
+        pageSize?: number;
+        merchantId?: number | null;
+    }
+
+    interface languageListVos {
+        langId: number;
+        languageName: string;
+    }
+
+    interface viewLanguageMappingRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
+        updatedBy: string;
+        updatedTime: string;
+        languageListVos: languageListVos[];
+    }
+
+    interface saveLanguageMappingParams {
+        merchantId: number | null;
+        remarks: string;
+        langId: number[];
+    }
+
+    interface viewCurrencyMappingParams {
+        pageNum?: number;
+        pageSize?: number;
+        merchantId?: number | null;
+    }
+
+    interface currencyListVos {
+        currencyId: number;
+        currencyName: string;
+    }
+
+    interface viewCurrencyMappingRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
+        updatedBy: string;
+        updatedTime: string;
+        currencyListVos: currencyListVos[];
+    }
+
+    interface saveCurrencyMappingParams {
+        merchantId: number | null;
+        currencyId: number | null;
+    }
+
+    interface merchantNameAndCodeRes {
+        id: number;
+        merchantCode: string;
+        merchantName: string;
+    }
+
+    interface merchantListRes {
+        id: number;
+        merchantCode: string;
+        merchantName: string;
+        agentMode: number;
+        status?: boolean;
+        createdTime?: string;
+        updatedTime?: string;
+        createdBy?: string;
+        applicationNotes?: string;
+        loading?: boolean;
+        languageList: { languageCode: string; languageName: string; id: number }[];
+        currencyList: { currencyCode: string; currencyName: string; id: number }[];
+        activityList: { activityName: string; id: number }[];
+    }
+
+    interface merchantListParams {
+        status: string | null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        searchInput: string;
+        searchType: number;
+        page: number;
+        limit: number;
+    }
+
+    interface merchantStatusParams {
+        merchantId: number;
+        status: boolean;
+    }
+
+    interface saveMerchantParams {
+        merchantCode?: string;
+        merchantName: string;
+        applicationNotes: string;
+        agentMode: number | null;
+        registrationSms: number;
+        currency?: number | null;
+        languages: number[];
+        activities: number[];
+        status?: boolean;
+        gameVenues?: number[];
+        onlineTopUp?: number[];
+        onlineWithdrawal?: number[];
+        currencyList?: number[];
+        id?: number;
+    }
+
+    interface addMerchantRes {
+        id: number;
+    }
+
+    interface findSysMultipleLanguageListParams {
+        pageNum?: number;
+        pageSize?: number;
+        description?: string;
+        languageCode?: string | null;
+        languageName?: string;
+        type: number;
+        itemCode?: number;
+    }
+
+    interface addSysMultipleLanguageParams {
+        languageCode: string;
+        languageName?: string;
+        description: string;
+        type: number;
+    }
+
+    interface generalControlWalletParams {
+        walletNameZh: string;
+        pageNum?: number;
+        pageSize?: number;
+    }
+
+    interface generalControlWalletResult {
+        id: number;
+        walletNameZh: string;
+        walletNameEn: string;
+        status: number | null;
+        sort: number;
+        pcGameIconsUrl: string;
+        mobileterminalGameIconsUrl: string;
+        updatedTime: string;
+        updatedBy: string;
+    }
+
+    interface saveGeneralControlWalletParams {
+        id?: number | null;
+        walletNameZh: string;
+        walletNameEn: string;
+        status: number | null;
+        sort: number | null;
+        pcGameIconsUrl: string;
+        mobileterminalGameIconsUrl: string;
+    }
+
+    interface merchantDetailsRes {
+        agentMode: number;
+        applicationNotes: string;
+        creationTime: string;
+        currency: string;
+        currencyList: currencyListVos[];
+        gameVenues: Number[];
+        languageList: languageListVos[];
+        merchantCode: string;
+        merchantName: string;
+        registrationSms: true;
+        smsChannel: string;
+        status: Boolean;
+        updationTime: string;
+        onlineTopUp: onlineTopUpRes[];
+        onlineWithdrawal: onlineWithdrawalRes[];
+    }
+
+    interface onlineTopUpRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        remarks: string;
+        status: boolean;
+        topUpName: string;
+        updatedBy: string;
+        updatedTime: string;
+    }
+    interface onlineWithdrawalRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        remarks: string;
+        status: boolean;
+        withdrawalsName: string;
+        updatedBy: string;
+        updatedTime: string;
+    }
+    interface saveEventActivityParams {
+        activityName: string;
+        remarks: string;
+    }
+    interface listEventActivityRes {
+        activityName: string;
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        remarks: string;
+        status: boolean;
+        updatedTime: string;
+        activityId: number;
+    }
+    interface listActivityConfigRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
+        updatedBy: string;
+        updatedTime: string;
+        activityList: listEventActivityRes[];
+    }
+
+    interface saveActivityParams {
+        merchantId: number | null;
+        activityId: number[];
+        remarks: string;
+    }
+
+    interface countMerchantMemberRes {
+        totalMember: number;
+        totalMerchant: number;
+    }
+
+    export interface MerchantCompleteDataRes {
+        id: number;
+        createdTime: Date;
+        updatedTime: Date;
+        createdBy: null;
+        updatedBy: null;
+        merchantName: string;
+        merchantCode: string;
+        status: boolean;
+        currency: null;
+        agentMode: number;
+        applicationNotes: string;
+        registrationSms: boolean;
+        languageList: LanguageListRes[];
+        currencyList: CurrencyListRes[];
+        gameVenues: any[];
+        games: GameRes[];
+        smsChannel: any[];
+        onlineTopUp: any[];
+        onlineWithdrawal: any[];
+        activities: ActivityRes[];
+    }
+
+    export interface ActivityRes {
+        id: number;
+        activityName: string;
+        status: boolean;
+        remarks: string;
+    }
+
+    export interface CurrencyListRes {
+        id: number;
+        currencyCode: string;
+        currencyName: string;
+        symbol: string;
+    }
+
+    export interface TopUpListRes {
+        createdBy: string;
+        createdTime: null;
+        id: number;
+        remarks: null;
+        status: boolean;
+        topUpName: string;
+        updatedBy: string;
+        updatedTime: null;
+    }
+    export interface WithdrawalsListRes {
+        createdBy: string;
+        createdTime: null;
+        id: number;
+        remarks: null;
+        status: boolean;
+        withdrawalsName: string;
+        updatedBy: string;
+        updatedTime: null;
+    }
+
+    export interface GameRes {
+        gameNameCn: string;
+        gameNameEn: string;
+        gameCode: string;
+        gameVenueId: number;
+        id: number;
+    }
+
+    export interface LanguageListRes {
+        id: number;
+        languageCode: string;
+        languageName: string;
+    }
+
+    interface saveSMSChannelParams {
+        id?: number | null;
+        name: string;
+        encodingCode: string;
+        status: number;
+        description: string;
+    }
+
+    interface smsChannelManagementParams {
+        smsChannelName: string;
+        pageNum: number;
+        pageSize: number;
+    }
+
+    interface smsChannelManagementRes {
+        name: string;
+        encodingCode: string;
+        status: boolean;
+        description: string;
+        id?: number;
+    }
+
+    interface smsChannelListRes {
+        createdBy: string;
+        createdTime: string;
+        description: string;
+        encodingCode: string;
+        id: number;
+        name: string;
+        status: boolean;
+        updatedBy: null;
+        updatedTime: string;
+        loading?: boolean;
+    }
+
+    interface smsChannelManagementParams {
+        smsChannelName: string;
+        pageNum: number;
+        pageSize: number;
+    }
+    interface payerParams {
+        payerName: string | null;
+        payerCode: string | null;
+        businessType: number | null;
+        status: number | string;
+    }
+    interface findAllPayerRes extends ModelInterface {
+        payerName: string;
+        payerCode: string;
+        orderAddress: string;
+        inquiryAddress: string;
+        synchronizationAddress: string;
+        paymentOrderAddress: string;
+        paymentOrderInquiryAddress: string;
+        paymentConfirmationAddress: string;
+        paymentCounterCheckAddress: string;
+        complaintInquiryAddress: string;
+        complaintRequestAddress: string;
+        complaintCallbackAddress: string;
+        complaintCancellationAddress: string;
+        balanceInquiryAddress: string;
+        payerDomainName: string;
+        status: boolean;
+        remark: string;
+        loading?: boolean;
+        bankConfig?: bankConfig[];
+    }
+    interface statusParams {
+        id: number;
+        status: number;
+    }
+    interface queryGameVenueListRes {
+        gameVenueNameCn: string;
+        gameVenueNameEn: string;
+        sort: number;
+        walletId: number;
+        gameCategoryId: number;
+        gameCategoryCn: string;
+        gameCategoryEn: string;
+        status: number;
+        gameImgPc: string;
+        gameImgApp: string;
+        id: number;
+        createdBy: string;
+        updatedBy: string;
+        createdTime: string;
+        updatedTime: string;
+    }
+    interface payerNameAndCodeRes {
+        id: number;
+        payerCode: string;
+        payerName: string;
+        payerNamevalue?: string;
+        payerCodevalue?: string;
+    }
+    interface bankConfig extends ModelInterface {
+        id?: number;
+        bankName: string;
+        bankCode: string;
+        paymentProviderId?: string;
+        status?: false;
+    }
+    interface saveUpdatePayerParams extends ModelInterface {
+        payerName: string;
+        payerCode: string;
+        orderAddress?: string;
+        inquiryAddress?: string;
+        synchronizationAddress?: string;
+        paymentOrderAddress?: string;
+        paymentOrderInquiryAddress?: string;
+        paymentConfirmationAddress?: string;
+        paymentCounterCheckAddress?: string;
+        complaintInquiryAddress?: string;
+        complaintRequestAddress?: string;
+        complaintCallbackAddress?: string;
+        complaintCancellationAddress?: string;
+        balanceInquiryAddress?: string;
+        payerDomainName?: string;
+        status?: number;
+        remark: string;
+        bankConfig?: bankConfig[];
+    }
+    interface ModelInterface {
+        createdBy?: string;
+        updatedBy?: string;
+        createdTime?: string;
+        updatedTime?: string;
+        id?: number | null;
+    }
+
+    interface GameVenueMerchant extends ModelInterface {
+        merchantCode?: string;
+        gameVenueId?: string;
+        gameVenueNameCn?: string;
+        gameVenueNameEn?: string;
+        merchantName?: string;
+        rate?: number;
+        // completed?: boolean;
+        isEditing?: boolean;
+    }
+
+    interface MerchantConfiguration extends ModelInterface {
+        gameVenueManagementId?: string;
+        gameVenueMerchantList: GameVenueMerchant[];
+        merchantCode?: string;
+        merchantName?: string;
+        rate?: number;
+    }
+    interface MerchantConfigurationListRes {
+        count: number;
+        code: number;
+        data: MerchantConfiguration[];
+    }
+    interface GameVenue extends ModelInterface {
+        merchantCode?: string;
+        gameVenueName?: string;
+        gameVenueNameCn?: string;
+        gameVenueNameEn?: string;
+        sort?: number;
+        walletId?: string;
+        gameCategoryId?: number;
+        gameCategoryCn?: string;
+        gameCategoryEn?: string;
+        status?: number;
+        gameImgApp?: string;
+        gameImgPc?: string;
+        gameImgAppFile?: File;
+        gameImgPcFile?: File;
+    }
+
+    interface Game extends ModelInterface {
+        gameName?: string;
+        gameVenueId?: number;
+        gameNameCn?: string;
+        gameNameEn?: string;
+        gameIconCn?: string;
+        gameIconEn?: string;
+        gameSort?: number;
+        // status?: number;
+        gameIconApp?: string;
+        gameIconPc?: string;
+        gameImgAppFile?: File;
+        gameImgPcFile?: File;
+        gameCode?: string;
+        kkOwnStatus?: number;
+        gameEnable?: number;
+    }
+
+    interface GameCategory extends ModelInterface {
+        sort?: number;
+        categoryName?: string;
+        categoryNameCn?: string;
+        categoryNameEn?: string;
+        categorySort?: number;
+        categoryEnable?: number;
+        isEditing?: boolean;
+        loading?: boolean;
+    }
+
+    interface GameVenueWallet extends ModelInterface {
+        walletNameZh?: string;
+        walletNameEn?: string;
+        status?: number;
+        sort?: number;
+        pcGameIconsUrl?: string;
+        mobileterminalGameIconsUrl?: string;
+    }
+
+    interface FindAllPaymentChannelRes extends ModelInterface {
+        merchantId: number;
+        remark: string;
+        topUps: onlineTopUpRes[];
+        withdrawals: WithdrawalsListRes[];
+        topUpId: number[];
+        withdrawlId: number[];
+    }
+
+    interface saveUpdatePaymentChannelParams extends ModelInterface {
+        merchantId: number | null;
+        topUpId: number[];
+        withdrawlId: number[];
+        remark: string;
+    }
+
+    interface smsChannelConfigRes extends ModelInterface {
+        merchantCode: string;
+        merchantName: string;
+        merchantId: number;
+        id: number;
+        smsChannelConfig: smsChannelManagementRes[];
+    }
+
+    interface saveSmsChannelConfigParams {
+        id?: number | null;
+        merchantId: number | null;
+        smsChannelId: number | null;
+        description: string;
+    }
+}
