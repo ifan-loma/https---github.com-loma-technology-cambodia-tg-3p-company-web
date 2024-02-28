@@ -11,7 +11,7 @@ export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[
 });
 
 export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleResult[]>>({
-    url: USER_PREFIX + 'roles',
+    url: USER_PREFIX + 'rolesByUserType',
     method: METHODS,
 });
 

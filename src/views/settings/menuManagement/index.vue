@@ -42,7 +42,7 @@
         name: '',
         type: '',
         status: '',
-        platformType: 1,
+        platformType: 2,
     });
 
     const columns: DataTableColumns<Request_API.menuResult> = [

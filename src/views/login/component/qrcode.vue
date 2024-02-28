@@ -74,7 +74,7 @@
 <template>
     <n-form ref="formRef" label-placement="left" :rules="rules" :model="params">
         <n-form-item class="f-c-c mb-30" v-show="userStore.qrcode">
-            <n-image width="150" height="150" :src="userStore.qrcode" />
+            <n-image color="#18a058" width="150" height="150" :src="userStore.qrcode" />
         </n-form-item>
         <n-form-item path="googleCode">
             <n-input

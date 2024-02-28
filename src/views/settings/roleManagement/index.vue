@@ -100,7 +100,7 @@
     });
 
     const _getAllMenus = async () => {
-        const { datas } = await getMenus({ params: { platformType: 1 } });
+        const { datas } = await getMenus({ params: { platformType: 2 } });
         menus.value = datas.data;
     };
 

@@ -68,47 +68,5 @@ export default {
                 title: '登录日志',
             },
         },
-        {
-            name: 'multiLanguageSetting',
-            path: 'multiLanguageSetting',
-            redirect: '/settings/multiLanguageSetting/companyLanguage',
-            meta: {
-                title: '多语言设置',
-            },
-            children: [
-                {
-                    name: 'companyLanguage',
-                    path: 'companyLanguage',
-                    component: () => import('./multiLanguageSetting/companyLanguage/index.vue'),
-                    meta: {
-                        title: '总控后台翻译',
-                    },
-                },
-                {
-                    name: 'merchantLanguage',
-                    path: 'merchantLanguage',
-                    component: () => import('./multiLanguageSetting/merchantLanguage/index.vue'),
-                    meta: {
-                        title: '商户后台翻译',
-                    },
-                },
-                {
-                    name: 'agentLanguage',
-                    path: 'agentLanguage',
-                    component: () => import('./multiLanguageSetting/agentLanguage/index.vue'),
-                    meta: {
-                        title: '代理后台翻译',
-                    },
-                },
-                {
-                    name: 'clientLanguage',
-                    path: 'clientLanguage',
-                    component: () => import('./multiLanguageSetting/clientLanguage/index.vue'),
-                    meta: {
-                        title: '客户端翻译',
-                    },
-                },
-            ],
-        },
     ],
 } as RouteType;

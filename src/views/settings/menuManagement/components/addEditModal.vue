@@ -27,6 +27,7 @@
         status: true,
         iconurl: '',
         id: 0,
+        platformType: 2,
     };
 
     const { t } = useI18n();
@@ -144,7 +145,7 @@
             <n-form-item :label="$t('菜单图标')" path="iconurl" v-show="params.menuType !== 'B'">
                 <IconPicker v-model:value="params.iconurl" />
             </n-form-item>
-            <n-form-item :label="$t('菜单状态')" path="status" v-show="params.menuType !== 'B'">
+            <n-form-item :label="$t('菜单状态')" path="status">
                 <n-radio-group v-model:value="params.status" name="status">
                     <n-space>
                         <n-radio :value="true">{{ $t('正常') }}</n-radio>
