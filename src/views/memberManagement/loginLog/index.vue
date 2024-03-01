@@ -10,7 +10,6 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
 
     const { t } = useI18n();
-    const router = useRouter();
 
     const status = [
         { value: '', label: t('全部') },
