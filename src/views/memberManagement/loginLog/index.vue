@@ -10,18 +10,20 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
 
     const { t } = useI18n();
-    const router = useRouter();
 
     const status = [
         { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: 1, label: t('成功') },
+        { value: 0, label: t('失败') },
     ];
-    const filterType = [
-        { value: 1, label: t('商户名称') },
-        { value: 2, label: t('商户编码') },
+    const terminalList = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('PC') },
+        { value: 2, label: t('IOS_APP') },
+        { value: 2, label: t('IOS_H5') },
+        { value: 2, label: t('Android_APP') },
+        { value: 2, label: t('Android_H5') },
     ];
-
     const params = ref<Request_API.merchantListParams>({
         creationTimeFrom: '',
         creationTimeTo: '',
@@ -134,7 +136,7 @@
                 <div class="flex">
                     <span class="color-#767c82 mr-10 f-c-c">
                         <TheIcon icon="ant-design:shop-twotone" class="mr-4" />
-                        {{ $t('商户总数') }}:
+                        {{ $t('数据更新时间') }}:
                     </span>
                     <span class="font-bold color-#18A058">
                         <n-number-animation :from="0" :to="countMerchantMember.totalMerchant" />
@@ -143,7 +145,27 @@
                 <div class="flex">
                     <span class="color-#767c82 mr-10 f-c-c">
                         <TheIcon icon="ant-design:user-outlined" class="mr-4" />
-                        {{ $t('会员总人数') }}:
+                        {{ $t('总登录次数') }}:
+                    </span>
+                    <span class="font-bold color-#18A058">
+                        <n-number-animation :from="0" :to="countMerchantMember.totalMember" />
+                    </span>
+                </div>
+            </n-space>
+            <n-space>
+                <div class="flex">
+                    <span class="color-#767c82 mr-10 f-c-c">
+                        <TheIcon icon="ant-design:user-outlined" class="mr-4" />
+                        {{ $t('登录成功') }}:
+                    </span>
+                    <span class="font-bold color-#18A058">
+                        <n-number-animation :from="0" :to="countMerchantMember.totalMember" />
+                    </span>
+                </div>
+                <div class="flex">
+                    <span class="color-#767c82 mr-10 f-c-c">
+                        <TheIcon icon="ant-design:user-outlined" class="mr-4" />
+                        {{ $t('登录失败') }}:
                     </span>
                     <span class="font-bold color-#18A058">
                         <n-number-animation :from="0" :to="countMerchantMember.totalMember" />
@@ -151,22 +173,33 @@
                 </div>
             </n-space>
             <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false">
-                    <n-select class="w-180" v-model:value="params.searchType" :options="filterType" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false">
-                    <n-input v-model:value="params.searchInput" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
-                    <n-select class="w-150" v-model:value="params.status" :options="status" />
-                </n-form-item>
-                <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('登录时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"
                         type="daterange"
                         :start-placeholder="$t('开始日期')"
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
+                </n-form-item>
+
+                <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
+                    <n-input v-model:value="params.searchInput" />
+                </n-form-item>
+                <n-form-item :label="$t('IP归属地')" label-placement="left" :show-feedback="false">
+                    <n-input v-model:value="params.searchInput" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('注册终端')">
+                    <n-select class="w-180" v-model:value="params.searchInput" :options="terminalList" />
+                </n-form-item>
+                <n-form-item :label="$t('终端设备号')" label-placement="left" :show-feedback="false">
+                    <n-input v-model:value="params.searchInput" />
+                </n-form-item>
+                <n-form-item :label="$t('登录状态')" label-placement="left" :show-feedback="false">
+                    <n-input v-model:value="params.searchInput" />
+                </n-form-item>
+
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
+                    <n-select class="w-150" v-model:value="params.status" :options="status" />
                 </n-form-item>
                 <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>

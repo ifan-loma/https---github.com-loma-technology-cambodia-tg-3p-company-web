@@ -33,7 +33,7 @@ export const postupdateRole = makeRequest<null, Partial<Request_API.saveRolePara
 });
 
 export const postLoginLogs = makeRequest<Request_API.menuResult[]>({
-    url: COMPANY_PREFIX + 'loginLog/list',
+    url: MERCHANT_PREFIX + '/merchant/loginLog/list',
     method: METHODS,
 });
 

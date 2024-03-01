@@ -180,7 +180,7 @@
     };
 
     const _handleReset = () => {
-        handleReset();
+        handleReset;
         initRange();
         dataType.value = 'today';
     };
