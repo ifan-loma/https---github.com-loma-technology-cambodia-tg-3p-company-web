@@ -28,5 +28,29 @@ export default {
                 title: '钱包管理',
             },
         },
+        {
+            name: 'game',
+            path: 'game',
+            component: () => import('./game/index.vue'),
+            meta: {
+                title: '游戏管理',
+            },
+        },
+        {
+            name: 'bettingSlip',
+            path: 'bettingSlip',
+            component: () => import('./bettingSlip/index.vue'),
+            meta: {
+                title: '游戏注单',
+            },
+        },
+        {
+            name: 'abnormalTicket',
+            path: 'abnormalTicket',
+            component: () => import('./abnormalTicket/index.vue'),
+            meta: {
+                title: '异常注单',
+            },
+        },
     ],
 } as RouteType;
