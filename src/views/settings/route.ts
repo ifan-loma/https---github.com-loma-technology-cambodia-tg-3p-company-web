@@ -37,14 +37,6 @@ export default {
             },
         },
         {
-            name: 'initalSuperAdminManagement',
-            path: 'initalSuperAdminManagement',
-            component: () => import('@/views/settings/initalSuperAdminManagement/index.vue'),
-            meta: {
-                title: '商户初始管理员',
-            },
-        },
-        {
             name: 'ipWhitelisting',
             path: 'ipWhitelisting',
             component: () => import('@/views/settings/ipWhitelisting/index.vue'),
