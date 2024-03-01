@@ -40,13 +40,13 @@ const handleCode = {
             }
         },
         onFailed: (error: AxiosError<responseType<null>>) => {
-            const { message, config } = error;
+            const { message, config, response } = error;
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
                 userStore.logout();
             } else {
-                !noNeedTip && window.$message?.error(message);
+                !noNeedTip && window.$message?.error(response?.data.message || message);
             }
             return Promise.reject(error);
         },

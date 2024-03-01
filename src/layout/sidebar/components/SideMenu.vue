@@ -76,7 +76,7 @@
     function getIcon(meta?: Meta): (() => import('vue').VNodeChild) | null {
         if (meta?.customIcon) return renderCustomIcon(meta.customIcon, { size: 18 });
         if (meta?.icon) return renderIcon(meta.icon, { size: 18 });
-        return null;
+        return renderIcon('ant-design:account-book-filled', { size: 18 });
     }
 
     function handleMenuSelect(key: string, item: MenuOption) {
@@ -101,7 +101,7 @@
         :indent="18"
         :collapsed-icon-size="22"
         :collapsed-width="64"
-        :options="(menuOptions as any)"
+        :options="(menuOptions as [])"
         :value="((currentRoute.meta && currentRoute.meta.activeMenu) || currentRoute.name) as any"
         @update:value="handleMenuSelect" />
 </template>
