@@ -4,7 +4,7 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
+    import { type DataTableColumns, NSpace, NButton, NTag, type DialogReactive } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
@@ -24,10 +24,6 @@
         pageNum: 1,
         pageSize: 20,
     });
-
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
 
     const {
         range,
@@ -57,6 +53,46 @@
         { value: 2, label: t('维护中') },
         { value: 2, label: t('已禁用 ') },
     ];
+
+    const handleStatus = (row: Request_API.merchantListRes) => {
+        if (row.status) {
+            const dialog = window.$dialog?.error({
+                title: t('提示'),
+                content: t('禁用后，该商户后台无法登录，客户端不可使用(维护状态)'),
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        getData();
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                        row.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        } else {
+            const dialog = window.$dialog?.success({
+                title: t('提示'),
+                content: t('确定要启用该商户吗') + '?',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        getData();
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                        row.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        }
+    };
     const columns: DataTableColumns<Request_API.GameVenue> = [
         {
             title: t('场馆名称'),
@@ -124,6 +160,23 @@
             align: 'center',
         },
         {
+            title: t('状态'),
+            key: 'status',
+            width: 200,
+            align: 'center',
+            render(row) {
+                return row.status === 0 ? (
+                    <NTag type="error">{t('禁用')}</NTag>
+                ) : row.status === 1 ? (
+                    <NTag type="success">{t('修改')}</NTag>
+                ) : row.status === 2 ? (
+                    <NTag type="error">{t('删除')}</NTag>
+                ) : (
+                    ''
+                );
+            },
+        },
+        {
             title: t('操作'),
             key: 'index',
             align: 'center',
@@ -132,7 +185,21 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
+                        <IconButton
+                            text={t('enable/maintain')}
+                            icon={
+                                row.status === 0
+                                    ? 'ant-design:rise-outlined'
+                                    : row.status === 1
+                                    ? 'ant-design:fall-outlined'
+                                    : row.status === 2
+                                    ? 'ant-design:edit-outlined'
+                                    : ''
+                            }
+                            type="info"
+                            onClick={() => handleStatus(row)}
+                            auth="edit"
+                        />
                     </NSpace>
                 );
             },
