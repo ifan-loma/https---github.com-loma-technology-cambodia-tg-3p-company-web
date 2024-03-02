@@ -28,7 +28,6 @@
         () => props.show,
         n => {
             if (n) {
-                console.log('333333');
                 props.handleInit && props.handleInit();
             }
         },

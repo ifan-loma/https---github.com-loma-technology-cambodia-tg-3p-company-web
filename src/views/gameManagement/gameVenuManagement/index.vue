@@ -8,6 +8,7 @@
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
+    import remarkVue from './component/remark.vue';
 
     const { t } = useI18n();
 
@@ -64,8 +65,8 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
-                        getData();
+                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        // getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -76,15 +77,25 @@
         } else {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
-                content: t('确定要启用该商户吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                content: t('Maintaine or enable') + '?',
+                positiveText: t('Maintain'),
+                negativeText: t('Disable'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
-                        getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        handleShowModal(row);
+
+                        // window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                        row.loading = false;
+                    }
+                },
+                onNegativeClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        // call api for disable
+                        window.$notification?.success({ title: t('Disable'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                         row.loading = false;
@@ -241,6 +252,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <remarkVue v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
     </CommonPage>
 </template>
 
