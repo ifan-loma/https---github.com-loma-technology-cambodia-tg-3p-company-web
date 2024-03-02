@@ -9,7 +9,7 @@ export default {
     redirect: '/operationCenter/platformConfig',
     meta: {
         title: '运营中心',
-        order: 4,
+        order: 6,
     },
     children: [
         {
