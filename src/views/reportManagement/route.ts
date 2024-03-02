@@ -9,7 +9,7 @@ export default {
     redirect: '/reportManagement/operatingStatements',
     meta: {
         title: '报表管理',
-        order: 4,
+        order: 8,
     },
     children: [
         {
