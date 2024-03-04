@@ -1,100 +1,73 @@
-<script lang="tsx">
-    export default {
-        name: 'gameVenueManagement',
-    };
-</script>
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal } from './components';
-
-    import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
-    import { getGameVenueList } from '@/api';
+    import { useList, useMerchantsList } from '@/hooks';
+    import { postgeneralControlWalletList } from '@/api';
+    import { editModal } from './components';
 
     const { t } = useI18n();
 
-    const router = useRouter();
-
-    interface Params {
-        gameVenueName: string;
-    }
-
-    const showCategoryModal = ref(false);
-
-    const params = ref({
-        gameVenueName: '',
+    const params = ref<Request_API.generalControlWalletParams>({
         pageNum: 1,
         pageSize: 20,
+        walletNameZh: '',
     });
 
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
-
     const {
-        range,
-        handleupdateRange,
-        tableLoading,
         curItemdetail,
+        showModel,
         dataList,
         searchLoading,
         resetLoading,
         pagination,
-        showModel,
-        handleShowModal,
+        tableLoading,
         handleQuery,
         handleReset,
+        handleShowModal,
         getData,
-    } = useList<Params, Request_API.GameVenue>({
+    } = useList<Request_API.generalControlWalletParams, Request_API.generalControlWalletResult>({
         params,
-        queryMethod: getGameVenueList,
+        queryMethod: postgeneralControlWalletList,
     });
 
-    const showGameCategoryModal = () => {
-        showCategoryModal.value = true;
-    };
-    const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('开启中') },
-        { value: 2, label: t('维护中') },
-        { value: 2, label: t('已禁用 ') },
-    ];
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const { merchantList } = useMerchantsList();
+
+    const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
         {
-            title: t('场馆名称'),
-            key: 'gameVenueNameCn',
+            title: t('中文名称'),
+            key: 'walletNameZh',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('中文名称'),
-            key: 'gameVenueNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
             title: t('英文名称'),
-            key: 'gameVenueNameEn',
+            key: 'walletNameEn',
             width: 200,
             align: 'center',
         },
         {
-            title: t('PC游戏图标'),
-            key: 'gameImgPc',
+            title: t('排序'),
+            key: 'sort',
             width: 150,
             align: 'center',
+        },
+        {
+            title: t('PC游戏钱包图标'),
+            key: 'pcGameIconsUrl',
+            width: 200,
+            align: 'center',
             render(row) {
-                return <CustomImage src={row.gameImgPc}></CustomImage>;
+                return <CustomImage src={row.pcGameIconsUrl}></CustomImage>;
             },
         },
         {
-            title: t('移动端游戏图标'),
-            key: 'gameImgApp',
-            width: 150,
+            title: t('移动端游戏钱包图标'),
+            key: 'mobileterminalGameIconsUrl',
+            width: 200,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameImgApp}></CustomImage>;
+                return <CustomImage src={row.mobileterminalGameIconsUrl}></CustomImage>;
             },
         },
         {
@@ -103,16 +76,9 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.status === 0 ? (
-                    <NTag type="success">{t('启用')}</NTag>
-                ) : row.status === 1 ? (
-                    <NTag type="warning">{t('维护中')}</NTag>
-                ) : (
-                    <NTag type="error">{t('下架')}</NTag>
-                );
+                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
             },
         },
-
         {
             title: t('最后更新人'),
             key: 'updatedBy',
@@ -152,16 +118,15 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('钱包名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" />
+                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
             </n-form-item>
-
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" v-auth="'query'" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" v-auth="'query'" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
@@ -169,7 +134,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
+        <editModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
     </CommonPage>
 </template>
 
