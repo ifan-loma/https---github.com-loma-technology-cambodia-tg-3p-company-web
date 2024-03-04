@@ -86,5 +86,13 @@ export default {
                 title: '异常订单',
             },
         },
+        {
+            name: 'vipConfig',
+            path: 'vipConfig',
+            component: () => import('./vipConfig/index.vue'),
+            meta: {
+                title: 'VIP配置',
+            },
+        },
     ],
 } as RouteType;

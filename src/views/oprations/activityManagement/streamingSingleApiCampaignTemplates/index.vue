@@ -2,7 +2,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <div>vipDiscription</div>
+        <div>流水单一API活动模板 Streaming Single API campaign Template</div>
     </CommonPage>
 </template>
 
