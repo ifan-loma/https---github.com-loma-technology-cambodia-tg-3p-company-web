@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { type FormRules, NInput } from 'naive-ui';
+    import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { postgeneralControlWalletSaveOrUpdate } from '@/api';
 
@@ -98,20 +98,11 @@
                     <n-input v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" />
                 </n-form-item-gi>
             </n-grid>
-
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('中文游戏图标')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('英文游戏图标')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
+                    <n-input-number v-model:value="params.sort" :min="0" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
-            <n-space vertical align="center" mb-10>
-                <div class="text-12 color-#d03030">
-                    {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-                </div>
-            </n-space>
             <n-form-item :label="$t('状态')">
                 <n-radio-group v-model:value="params.status" name="status">
                     <n-space>
@@ -124,6 +115,19 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('中文游戏图标')" path="pcGameIconsUrl" :required="true">
+                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('英文游戏图标')" path="mobileterminalGameIconsUrl" :required="true">
+                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                </n-form-item-gi>
+            </n-grid>
         </CustomForm>
+        <n-space vertical align="center" mb-10>
+            <div class="text-12 color-#d03030">
+                {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
+            </div>
+        </n-space>
     </CustomModal>
 </template>

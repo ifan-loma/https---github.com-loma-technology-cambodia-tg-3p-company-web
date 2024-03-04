@@ -1,7 +1,185 @@
-<script lang="tsx" setup></script>
+<script lang="tsx" setup>
+    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
+    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { getGameList } from '@/api';
 
+    interface Params {
+        gameName: string;
+        gameVenueId?: number;
+    }
+
+    const { t } = useI18n();
+
+    const router = useRoute();
+
+    const status = [
+        { value: '', label: t('请选择') },
+        { value: 1, label: t('开启') },
+        { value: 2, label: t('下架') },
+        { value: 2, label: t('维护 ') },
+    ];
+
+    const params = ref({
+        gameName: '',
+        gameVenueId: parseInt(router.params.gameVenueId as string),
+        pageNum: 1,
+        pageSize: 20,
+    });
+
+    const {
+        tableLoading,
+        curItemdetail,
+        dataList,
+        searchLoading,
+        resetLoading,
+        showModel,
+        pagination,
+        handleShowModal,
+        handleQuery,
+        handleReset,
+        getData,
+    } = useList<Params, Request_API.Game>({
+        params,
+        queryMethod: getGameList,
+    });
+
+    const columns: DataTableColumns<Request_API.Game> = [
+        {
+            title: t('会员账号'),
+            key: 'gameNameCn',
+            width: 200,
+            align: 'center',
+            fixed: 'left',
+        },
+        {
+            title: t('手机号'),
+            key: 'gameNameEn',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('第三方会员账号'),
+            key: 'gameNameEn',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('注单号'),
+            key: 'gameNameEn',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('游戏场馆'),
+            key: 'gameSort',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return row.gameSort;
+            },
+        },
+
+        {
+            title: t('游戏名称'),
+            key: 'gameIconPc',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return <CustomImage src={row.gameIconPc}></CustomImage>;
+            },
+        },
+        {
+            title: t('下注内容'),
+            key: 'gameIconApp',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return <CustomImage src={row.gameIconApp}></CustomImage>;
+            },
+        },
+        {
+            title: t('下注金额'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('有效投注'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('输赢'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('状态'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('下注时间'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('下注时间'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('结算时间'),
+            key: 'updatedBy',
+            align: 'center',
+            width: 100,
+        },
+    ];
+</script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">abnormal ticket</CommonPage>
+    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+        <n-space inline class="mb-10">
+            <n-form-item :label="$t('显示状态')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <n-form-item :label="$t('所属场馆')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            </n-form-item>
+            <n-form-item :label="$t('所属分类')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            </n-form-item>
+            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            </n-form-item>
+            <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button v-auth="'query'" type="warning" @click="handleReset" :loading="resetLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
+            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" />
+                </template>
+                {{ $t('新增') }}
+            </n-button>
+        </n-space>
+        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+    </CommonPage>
 </template>
-
 <style lang="scss" scoped></style>
