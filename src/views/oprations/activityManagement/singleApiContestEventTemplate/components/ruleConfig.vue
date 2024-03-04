@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
+    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
 
@@ -11,6 +11,7 @@
         remark: '',
     };
     const { t } = useI18n();
+
     const { formRef, submit } = useCustomForm();
     const { params } = useParams<Request_API.saveIPParams>(PARAMS);
 
@@ -35,27 +36,16 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('Logo')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('PC地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('H5地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('IOS下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t(' Android下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('活动api')" :required="true" path="ip">
+                    <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="ip">
+                    <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
         </CustomForm>
     </n-card>
 </template>

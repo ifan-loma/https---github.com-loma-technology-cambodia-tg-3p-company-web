@@ -35,29 +35,7 @@
 
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-550">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('Logo')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('PC地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('H5地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('IOS下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t(' Android下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-        </CustomForm>
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData"></CustomForm>
     </n-card>
 </template>
 

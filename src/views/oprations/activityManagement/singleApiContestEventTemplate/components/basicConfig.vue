@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
+    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
 
@@ -36,27 +36,42 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('站点名称')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('Logo')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('PC地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('H5地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('IOS下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t(' Android下载地址')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="ip">
+                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('活动主标题-中文')" :required="true" path="ip">
+                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="ip">
+                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('活动对象')" :required="true" path="ip">
+                    <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="18" :label="$t('活动周期')" :required="true" path="ip">
+                    <n-radio-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-space>
+                            <n-radio :value="0">{{ $t('指定时间') }}</n-radio>
+                            <n-radio :value="1">{{ $t('永久') }}</n-radio>
+                        </n-space>
+                    </n-radio-group>
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="ip">
+                    <n-date-picker :placeholder="$t(' 站点名称')" type="daterange" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="ip">
+                    <n-date-picker :placeholder="$t(' 站点名称')" type="daterange" />
+                </n-form-item-gi>
+            </n-grid>
         </CustomForm>
     </n-card>
 </template>
