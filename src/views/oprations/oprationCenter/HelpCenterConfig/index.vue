@@ -66,10 +66,8 @@
     });
 
     const createColumns = ({
-        handleResetPassword,
         handleStatus,
     }: {
-        handleResetPassword: (rowData: Request_API.UsersListResult) => void;
         handleStatus: (rowData: Request_API.UsersListResult) => void;
     }): DataTableColumns<Request_API.UsersListResult> => {
         return [
@@ -161,10 +159,6 @@
     };
 
     const columns = createColumns({
-        handleResetPassword(rowData) {
-            curItemdetail.value = rowData;
-            showReset.value = true;
-        },
         async handleStatus(rowData) {
             rowData.loading = true;
             try {

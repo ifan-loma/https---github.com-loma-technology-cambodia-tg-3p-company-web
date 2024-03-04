@@ -108,28 +108,18 @@
 </script>
 
 <template>
-    <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal class="w-500" v-model:show="showModal" :title="$t('洗码配置编辑')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
-            <n-form-item :label="$t('用户账号')" path="userName">
+            <n-form-item :label="$t('场馆名称')" path="userName">
                 <n-input v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
             </n-form-item>
-            <n-form-item :label="$t('用户账号')" path="userName">
+            <n-form-item :label="$t('游戏名称')" path="userName">
                 <n-input v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
             </n-form-item>
-            <n-form-item :label="$t('用户账号')" path="userName">
-                <n-input v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
+            <n-form-item :label="$t('洗码比例')" path="userName">
+                <n-input-number v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
             </n-form-item>
-            <n-form-item :label="$t('角色')" path="roleId">
-                <n-select v-model:value="params.roleId" :options="roleListData" label-field="name" value-field="id" />
-            </n-form-item>
-            <n-form-item :label="$t('移动端游戏图标')" path="gameIconApp" :required="true">
-                <Customupload v-model:src="params.userName" @finish="validate" />
-            </n-form-item>
-            <n-space vertical align="center" mb-10>
-                <div class="text-12 color-#d03030">
-                    {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-                </div>
-            </n-space>
+            >
         </CustomForm>
     </CustomModal>
 </template>

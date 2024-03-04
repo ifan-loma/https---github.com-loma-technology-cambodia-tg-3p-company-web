@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { getfindUsers, deleteMenu, postbatchturnon2FA, postbatchturnoff2FA, postbatchReset2FA, postTurnonoff2FA, postReset2FA } from '@/api';
+    import { getfindUsers, deleteMenu, postTurnonoff2FA } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -66,28 +66,26 @@
     });
 
     const createColumns = ({
-        handleResetPassword,
         handleStatus,
     }: {
-        handleResetPassword: (rowData: Request_API.UsersListResult) => void;
         handleStatus: (rowData: Request_API.UsersListResult) => void;
     }): DataTableColumns<Request_API.UsersListResult> => {
         return [
             {
-                title: t('名称'),
+                title: t('游戏名称'),
                 key: 'userName',
                 width: 150,
                 align: 'center',
             },
 
             {
-                title: t('账号'),
+                title: t('游戏场馆'),
                 key: 'createdBy',
                 width: 150,
                 align: 'center',
             },
             {
-                title: t('链接'),
+                title: t('洗码比例'),
                 key: 'createdBy',
                 width: 150,
                 align: 'center',
@@ -108,31 +106,6 @@
                         />
                     );
                 },
-            },
-            {
-                title: t('Logo'),
-                key: 'createdBy',
-                width: 150,
-                align: 'center',
-            },
-
-            {
-                title: t('创建时间'),
-                key: 'createdTime',
-                align: 'center',
-                width: 200,
-            },
-            {
-                title: t('更新时间'),
-                key: 'updatedTime',
-                align: 'center',
-                width: 200,
-            },
-            {
-                title: t('最近操作人'),
-                key: 'updatedTime',
-                align: 'center',
-                width: 200,
             },
 
             {
@@ -161,10 +134,6 @@
     };
 
     const columns = createColumns({
-        handleResetPassword(rowData) {
-            curItemdetail.value = rowData;
-            showReset.value = true;
-        },
         async handleStatus(rowData) {
             rowData.loading = true;
             try {
@@ -182,20 +151,9 @@
     <CommonPage>
         <n-space vertical class="mb-10">
             <n-space>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('名称')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
                     <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
                 </n-form-item>
-
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('链接')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
-                </n-form-item>
-
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
@@ -207,12 +165,6 @@
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('重置') }}
-                </n-button>
-                <n-button type="info" @click="handleShowModal()">
-                    <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
-                    </template>
-                    {{ $t('新增用户') }}
                 </n-button>
             </n-space>
         </n-space>
