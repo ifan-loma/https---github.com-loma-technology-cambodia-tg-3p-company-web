@@ -85,6 +85,15 @@ export default {
                     },
                 },
                 {
+                    name: 'FoundingActivities',
+                    path: 'FoundingActivities',
+                    component: () => import('./activityManagement/FoundingActivities/index.vue'),
+                    meta: {
+                        title: '创建活动',
+                    },
+                    isHidden: true,
+                },
+                {
                     name: 'firstDepositDesignatedVenueEventTemplate',
                     path: 'firstDepositDesignatedVenueEventTemplate',
                     component: () => import('./activityManagement/firstDepositDesignatedVenueEventTemplate/index.vue'),
