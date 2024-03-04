@@ -65,14 +65,6 @@ export default {
                     path: 'OnlineDepositTypeManagement',
                     component: () => import('./OnlinePaymentConfiguration/OnlineDepositTypeManagement/index.vue'),
                     meta: {
-                        title: '存款页签配置',
-                    },
-                },
-                {
-                    name: 'OnlineDepositTypeManagement',
-                    path: 'OnlineDepositTypeManagement',
-                    component: () => import('./OnlinePaymentConfiguration/OnlineDepositTypeManagement/index.vue'),
-                    meta: {
                         title: '线上存款类型管理',
                     },
                 },
@@ -101,9 +93,9 @@ export default {
                     },
                 },
                 {
-                    name: 'masterControlTripartitePayoutChannelManagement',
-                    path: 'masterControlTripartitePayoutChannelManagement',
-                    component: () => import('./OnlinePaymentConfiguration/masterControlTripartitePayoutChannelManagement/index.vue'),
+                    name: 'masterControl',
+                    path: 'masterControl',
+                    component: () => import('./OnlinePaymentConfiguration/masterControl/index.vue'),
                     meta: {
                         title: '总控三方出款通道管理',
                     },
