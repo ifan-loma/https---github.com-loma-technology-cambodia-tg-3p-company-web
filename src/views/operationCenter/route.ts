@@ -28,5 +28,21 @@ export default {
                 title: '用户设备记录',
             },
         },
+        {
+            name: 'helpCenter',
+            path: 'helpCenter',
+            component: () => import('@/views/operationCenter/helpCenter/index.vue'),
+            meta: {
+                title: '客服中心配置',
+            },
+        },
+        {
+            name: 'gamePlayConfig',
+            path: 'gamePlayConfig',
+            component: () => import('@/views/operationCenter/gamePlayConfig/index.vue'),
+            meta: {
+                title: '游戏戏码配置',
+            },
+        },
     ],
 } as RouteType;
