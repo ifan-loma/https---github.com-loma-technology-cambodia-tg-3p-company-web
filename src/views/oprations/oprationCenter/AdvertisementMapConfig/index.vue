@@ -2,7 +2,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <div>vipconfig</div>
+        <div>广告图配置 Advertisement Map Configuration</div>
     </CommonPage>
 </template>
 
