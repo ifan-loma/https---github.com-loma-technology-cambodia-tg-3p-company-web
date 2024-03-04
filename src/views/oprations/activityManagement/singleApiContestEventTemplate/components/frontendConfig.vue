@@ -34,8 +34,10 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-550">
+    <n-card class="flex-1 p-5 max-w-1000 h-450">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+            <h1 class="mb-20 flex-y-center text-16">{{ $t('APP') }}</h1>
+
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('APP主图')" path="pcGameIconsUrl" :required="true">
                     <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
@@ -44,6 +46,8 @@
                     <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>
+            <n-divider />
+            <h1 class="mb-20 flex-y-center text-16">{{ $t('PC') }}</h1>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcGameIconsUrl" :required="true">
                     <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
