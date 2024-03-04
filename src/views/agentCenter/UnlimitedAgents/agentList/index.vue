@@ -2,7 +2,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <div>agentList</div>
+        <div>代理列表 Agent List</div>
     </CommonPage>
 </template>
 
