@@ -72,12 +72,11 @@ export default {
             meta: {
                 title: '无限代理',
             },
-            redirect: '/agentCenter/UnlimitedAgents/agentlist',
             children: [
                 {
-                    name: 'agentlist',
-                    path: 'agentlist',
-                    component: () => import('./UnlimitedAgents/agentlist/index.vue'),
+                    name: 'agentList',
+                    path: 'agentList',
+                    component: () => import('./UnlimitedAgents/agentList/index.vue'),
                     meta: {
                         title: '代理列表',
                     },
@@ -128,7 +127,6 @@ export default {
                             name: 'HuiOne',
                             path: 'HuiOne',
                             component: () => import('./UnlimitedAgents/withdrawalsManagement/HuiOne/index.vue'),
-
                             meta: {
                                 title: 'HUIONE',
                             },

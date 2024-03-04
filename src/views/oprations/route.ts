@@ -3,10 +3,10 @@ import type { RouteType } from '~/types/router';
 const Layout = () => import('@/layout/index.vue');
 
 export default {
-    name: 'operationCenter',
-    path: '/operationCenter',
+    name: 'oprations',
+    path: '/oprations',
     component: Layout,
-    redirect: '/operationCenter/platformConfig',
+    redirect: '/oprations/platformConfig',
     meta: {
         title: '运营管理',
         order: 6,
