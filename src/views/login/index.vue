@@ -18,7 +18,7 @@
             <div class="flex-col px-20 py-35">
                 <h5 class="f-c-c text-24 font-normal color-#6a6a6a mb-20">
                     <img src="@/assets/images/logo.png" class="h-50 mr-10" alt="logo" />
-                    <n-gradient-text type="success" :size="36">{{ $t('KK商户管理后台') }}</n-gradient-text>
+                    <n-gradient-text type="success" :size="36">{{ $t('KK商户后台') }}</n-gradient-text>
                 </h5>
                 <div class="w-300">
                     <Transition name="fade" mode="out-in">
