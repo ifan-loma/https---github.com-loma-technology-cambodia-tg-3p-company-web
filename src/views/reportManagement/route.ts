@@ -16,7 +16,7 @@ export default {
             name: 'ProfitAndLossAccount',
             path: 'ProfitAndLossAccount',
             meta: {
-                titile: '盈亏报表',
+                title: '盈亏报表',
             },
             children: [
                 {
@@ -49,7 +49,7 @@ export default {
             name: 'BasicStatements',
             path: 'BasicStatements',
             meta: {
-                titile: '基础报表',
+                title: '基础报表',
             },
             children: [
                 {
@@ -82,7 +82,7 @@ export default {
             name: 'StatementOfFunds',
             path: 'StatementOfFunds',
             meta: {
-                titile: '资金报表',
+                title: '资金报表',
             },
             children: [
                 {
