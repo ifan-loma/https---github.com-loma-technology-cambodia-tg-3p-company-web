@@ -138,7 +138,7 @@
                         <TheIcon icon="ant-design:shop-twotone" class="mr-4" />
                         {{ $t('数据更新时间') }}:
                     </span>
-                    <span class="font-bold color-#18A058">
+                    <span class="font-bold color-#2080f0">
                         <n-number-animation :from="0" :to="countMerchantMember.totalMerchant" />
                     </span>
                 </div>
@@ -147,15 +147,13 @@
                         <TheIcon icon="ant-design:user-outlined" class="mr-4" />
                         {{ $t('总登录次数') }}:
                     </span>
-                    <span class="font-bold color-#18A058">
+                    <span class="font-bold color-#2080f0">
                         <n-number-animation :from="0" :to="countMerchantMember.totalMember" />
                     </span>
                 </div>
-            </n-space>
-            <n-space>
                 <div class="flex">
                     <span class="color-#767c82 mr-10 f-c-c">
-                        <TheIcon icon="ant-design:user-outlined" class="mr-4" />
+                        <TheIcon icon="ant-design:check-square-outlined" class="mr-4" />
                         {{ $t('登录成功') }}:
                     </span>
                     <span class="font-bold color-#18A058">
@@ -164,10 +162,10 @@
                 </div>
                 <div class="flex">
                     <span class="color-#767c82 mr-10 f-c-c">
-                        <TheIcon icon="ant-design:user-outlined" class="mr-4" />
+                        <TheIcon icon="ant-design:close-square-outlined" class="mr-4" />
                         {{ $t('登录失败') }}:
                     </span>
-                    <span class="font-bold color-#18A058">
+                    <span class="font-bold color-#d03050">
                         <n-number-animation :from="0" :to="countMerchantMember.totalMember" />
                     </span>
                 </div>

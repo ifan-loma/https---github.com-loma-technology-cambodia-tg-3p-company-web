@@ -96,23 +96,26 @@
             title: t('会员账号'),
             key: 'merchantName',
             align: 'center',
-            width: 150,
+            width: 200,
             fixed: 'left',
-            ellipsis: {
-                tooltip: true,
-            },
             render(row) {
                 return (
-                    <NSpace justify="space-between">
-                        {row.merchantName}
-                        <IconButton
-                            text={t('复制')}
-                            icon="ant-design:copy-outlined"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => copy(row.merchantName)}
-                        />
-                    </NSpace>
+                    <div class="flex relative">
+                        <div class="ml-10 f-c-c">
+                            <n-badge dot color="green" processing />
+                        </div>
+                        <div class="flex-1 f-c-c">{row.merchantName}</div>
+                        {/* <div class="flex-1 f-c-c">
+                            <n-badge dot color="green">
+                                {row.merchantName}
+                            </n-badge>
+                        </div> */}
+                        <n-button quaternary circle type="info">
+                            {{
+                                icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
+                            }}
+                        </n-button>
+                    </div>
                 );
             },
         },
@@ -120,22 +123,17 @@
             title: t('会员姓名'),
             key: 'merchantCode',
             align: 'center',
-            width: 150,
-            ellipsis: {
-                tooltip: true,
-            },
+            width: 200,
             render(row) {
                 return (
-                    <NSpace justify="space-between">
-                        {row.merchantName}
-                        <IconButton
-                            text={t('复制')}
-                            icon="ant-design:copy-outlined"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => copy(row.merchantName)}
-                        />
-                    </NSpace>
+                    <div class="flex">
+                        <div class="flex-1 f-c-c">{row.merchantName}</div>
+                        <n-button quaternary circle type="info">
+                            {{
+                                icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
+                            }}
+                        </n-button>
+                    </div>
                 );
             },
         },
@@ -143,22 +141,17 @@
             title: t('基础代理'),
             key: 'merchantCode',
             align: 'center',
-            width: 150,
-            ellipsis: {
-                tooltip: true,
-            },
+            width: 200,
             render(row) {
                 return (
-                    <NSpace justify="space-between">
-                        {row.merchantName}
-                        <IconButton
-                            text={t('复制')}
-                            icon="ant-design:copy-outlined"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => copy(row.merchantName)}
-                        />
-                    </NSpace>
+                    <div class="flex">
+                        <div class="flex-1 f-c-c">{row.merchantName}</div>
+                        <n-button quaternary circle type="info">
+                            {{
+                                icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
+                            }}
+                        </n-button>
+                    </div>
                 );
             },
         },
