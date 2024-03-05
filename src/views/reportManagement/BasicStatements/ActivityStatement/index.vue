@@ -1,8 +1,228 @@
-<script lang="ts" setup></script>
+<script lang="tsx" setup>
+    import { postOperationLogs } from '@/api';
+    import { useList, useLoading } from '@/hooks';
+    import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
+    import { NTag, type DataTableColumns } from 'naive-ui';
+
+    const { t } = useI18n();
+    const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
+    const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
+    const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
+    const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
+
+    const params = ref<Request_API.operationLogParams>({
+        pageNum: 1,
+        pageSize: 20,
+        userId: '',
+        operationStartDate: getToday().startDate,
+        operationEndDate: getToday().endDate,
+    });
+    const dataType = ref('today');
+
+    const timeList = ['美东时间查询', '北京时间查询'].map(v => ({
+        label: v,
+        value: v,
+    }));
+    const timeIndex = ref(null);
+
+    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
+        Request_API.operationLogParams,
+        Request_API.operationLogResult
+    >({
+        params,
+        queryMethod: postOperationLogs,
+        rangeOptions: ['operationStartDate', 'operationEndDate'],
+    });
+
+    const columns: DataTableColumns<Request_API.operationLogResult> = [
+        {
+            title: t('时间'),
+            key: 'operationPageName',
+            align: 'center',
+        },
+        {
+            title: t('总优惠'),
+            key: 'operationType',
+            align: 'center',
+        },
+        {
+            title: t('会员vip权益优惠'),
+            key: 'operationDescription',
+            align: 'center',
+        },
+        {
+            title: t('会员vip晋级优惠领取人数'),
+            key: 'operated',
+            align: 'center',
+        },
+        {
+            title: t('注册送活动优惠领取人数'),
+            key: 'operationTime',
+            align: 'center',
+        },
+        {
+            title: t('充值送活动优惠领取人数'),
+            key: 'operationBefore',
+            align: 'center',
+        },
+        {
+            title: t('免费转盘活动优惠领取人数'),
+            key: 'operationAfter',
+            align: 'center',
+        },
+        {
+            title: t('超级转盘活动优惠领取人数'),
+            key: 'remark',
+            align: 'center',
+        },
+    ];
+
+    const getDataList = (type: string) => {
+        switch (type) {
+            case 'today':
+                getTodayDate();
+                break;
+            case 'yesterday':
+                getYesterdayDate();
+                break;
+            case 'month':
+                getMonthDate();
+                break;
+            case 'lastMonth':
+                getLastMonthDate();
+                break;
+        }
+    };
+
+    const getTodayDate = async () => {
+        params.value.operationStartDate = getToday().startDate;
+        params.value.operationEndDate = getToday().endDate;
+        range.value = [];
+        range.value[0] = getToday().startTime;
+        range.value[1] = getToday().endTime;
+        setTodayLoading(true);
+        try {
+            await getData();
+            dataType.value = 'today';
+        } finally {
+            setTodayLoading(false);
+        }
+    };
+
+    const getYesterdayDate = async () => {
+        params.value.operationStartDate = getYesterday().startDate;
+        params.value.operationEndDate = getYesterday().endDate;
+        range.value = [];
+        range.value[0] = getYesterday().startTime;
+        range.value[1] = getYesterday().endTime;
+        setYesterdayLoading(true);
+        try {
+            await getData();
+            dataType.value = 'yesterday';
+        } finally {
+            setYesterdayLoading(false);
+        }
+    };
+
+    const getMonthDate = async () => {
+        params.value.operationStartDate = getMonth().startDate;
+        params.value.operationEndDate = getMonth().endDate;
+        range.value = [];
+        range.value[0] = getMonth().startTime;
+        range.value[1] = getMonth().endTime;
+        setMonthLoading(true);
+        try {
+            await getData();
+            dataType.value = 'month';
+        } finally {
+            setMonthLoading(false);
+        }
+    };
+
+    const getLastMonthDate = async () => {
+        params.value.operationStartDate = getLastMonth().startDate;
+        params.value.operationEndDate = getLastMonth().endDate;
+        range.value = [];
+        range.value[0] = getLastMonth().startTime;
+        range.value[1] = getLastMonth().endTime;
+        setLastMonthLoading(true);
+        try {
+            await getData();
+            dataType.value = 'lastMonth';
+        } finally {
+            setLastMonthLoading(false);
+        }
+    };
+
+    const _handleReset = () => {
+        handleReset;
+        initRange();
+        dataType.value = 'today';
+    };
+
+    const initRange = () => {
+        range.value = [getToday().startTime, getToday().endTime];
+    };
+
+    initRange();
+</script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <div>活动报表 Activity Statement</div>
+        <n-space inline class="mb-10">
+            <n-form-item :label="$t('统计时段')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="daterange"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
+            </n-form-item>
+            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('今日') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('昨日') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('本月') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('上月') }}
+            </n-button>
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
+        </n-space>
+        <CustomdataTable
+            fixedWidth
+            :pagination="pagination"
+            :single-line="false"
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :remote="true" />
     </CommonPage>
 </template>
 

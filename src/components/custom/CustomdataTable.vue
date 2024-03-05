@@ -5,6 +5,7 @@
         pagination?: PaginationProps;
         fixedWidth?: boolean;
         remote?: boolean;
+        align?: string;
     }
 
     const props = withDefaults(defineProps<Props>(), {
@@ -25,6 +26,7 @@
         class="flex-1"
         size="small"
         :single-line="false"
+        striped
         flex-height
         v-bind="$attrs"
         :scroll-x="fixedWidth ? scrollX : undefined"
