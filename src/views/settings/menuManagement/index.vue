@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
+    import { deleteMenu, getMenus } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { getMenus, deleteMenu } from '@/api';
     import { noSideSpace } from '@/utils/common';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -51,7 +51,7 @@
                 return <div class="text-center">{t('菜单名称')}</div>;
             },
             key: 'name',
-            width: 200,
+            width: 240,
             fixed: 'left',
         },
         {
@@ -67,17 +67,19 @@
         {
             title: t('菜单url'),
             key: 'url',
-            width: 200,
+            width: 240,
             align: 'center',
             ellipsis: {
                 tooltip: true,
             },
+            resizable: true,
         },
         {
             title: t('授权标识'),
             key: 'authorizationId',
             width: 200,
             align: 'center',
+            resizable: true,
         },
         {
             title: t('菜单类型'),
@@ -127,7 +129,7 @@
         {
             title: t('创建时间'),
             key: 'createdTime',
-            width: 200,
+            width: 170,
             align: 'center',
         },
         {
