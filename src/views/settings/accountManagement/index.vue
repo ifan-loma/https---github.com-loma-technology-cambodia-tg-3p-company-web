@@ -85,6 +85,7 @@
                 key: 'userName',
                 width: 150,
                 align: 'center',
+                fixed: 'left',
             },
             {
                 title: t('角色'),
