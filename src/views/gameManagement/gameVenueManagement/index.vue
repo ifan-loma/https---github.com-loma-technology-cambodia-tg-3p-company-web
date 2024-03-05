@@ -145,7 +145,7 @@
                             type="warning"
                             onClick={() => router.push('/gameManagement/game/' + row.id)}
                         />
-                        {/* <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" /> */}
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>
                 );
             },
@@ -194,7 +194,7 @@
             :curItemdetail="curItemdetail"
             :allGameCategoryList="allGameCategoryList"
             :gameVenueWalletList="gameVenueWalletList" />
-        <!-- <categoryModal v-model:show="showCategoryModal" /> -->
+        <categoryModal v-model:show="showCategoryModal" />
     </CommonPage>
 </template>
 
