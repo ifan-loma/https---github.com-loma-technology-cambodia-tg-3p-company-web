@@ -124,6 +124,11 @@
                     <n-input v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
+                    {{ params.status ? $t('启用') : $t('维护') }}
+                </n-form-item-gi>
+            </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.gameEnable" name="gameEnable" path="gameEnable">
                     <n-space>

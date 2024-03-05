@@ -113,10 +113,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('中文名称')" path="gameVenueNameCn">
-                    <n-input v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" />
+                    <n-input v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('英文名称')" path="gameVenueNameEn">
-                    <n-input v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" />
+                    <n-input v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -125,15 +125,26 @@
                         v-model:value="params.gameCategoryId"
                         label-field="categoryNameCn"
                         value-field="id"
-                        :options="(allGameCategoryList as [])" />
+                        :options="(allGameCategoryList as [])"
+                        :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('所属钱包')" path="walletId">
-                    <n-select v-model:value="params.walletId" label-field="walletNameZh" value-field="id" :options="(gameVenueWalletList as [])" />
+                    <n-select
+                        v-model:value="params.walletId"
+                        label-field="walletNameZh"
+                        value-field="id"
+                        :options="(gameVenueWalletList as [])"
+                        :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
                     <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
+                    {{ params.status ? $t('启用') : $t('维护') }}
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
