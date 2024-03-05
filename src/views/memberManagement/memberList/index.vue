@@ -110,7 +110,7 @@
                                 {row.merchantName}
                             </n-badge>
                         </div> */}
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
@@ -128,7 +128,7 @@
                 return (
                     <div class="flex">
                         <div class="flex-1 f-c-c">{row.merchantName}</div>
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
@@ -146,7 +146,7 @@
                 return (
                     <div class="flex">
                         <div class="flex-1 f-c-c">{row.merchantName}</div>
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
