@@ -941,4 +941,46 @@ declare namespace Request_API {
         smsChannelId: number | null;
         description: string;
     }
+
+    interface saveTemplateParams {
+        id?: number;
+        activeTemplateType: number;
+        activityName: string;
+        mainTitleCn: string;
+        detailUrl: string;
+        showDevices?: number;
+        targetType: number;
+        periodType: number;
+        showDateTimeStart: Record<string, unknown>;
+        showDateTimeEnd?: Record<string, unknown>;
+        activityTimeStart: Record<string, unknown>;
+        activityTimeEnd?: Record<string, unknown>;
+        activityPlatform?: number;
+        activityApi?: string;
+        vipLevel: number;
+        incentiveMethods: number;
+        incentives: {
+            vipLevel?: Record<string, unknown>;
+
+            amount?: number;
+
+            entryFee?: number;
+
+            ratio?: number;
+
+            magnification?: number;
+        }[];
+
+        appMainPic: string;
+
+        appListPic: string;
+
+        pcMainPic: string;
+
+        pcListPic: string;
+
+        activeDetail: string;
+
+        fileUrl?: string;
+    }
 }

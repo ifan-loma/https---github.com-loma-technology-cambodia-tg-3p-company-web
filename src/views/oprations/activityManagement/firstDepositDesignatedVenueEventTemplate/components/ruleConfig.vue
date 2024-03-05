@@ -1,0 +1,123 @@
+<script lang="tsx" setup>
+    import { type DataTableColumns, type FormItemRule, type FormItemInst, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
+    import { useCustomForm, useParams } from '@/hooks';
+    import { useLoading } from '@/hooks';
+
+    const { loading, setLoading } = useLoading();
+
+    const PARAMS = {
+        id: null,
+        ip: '',
+        remark: '',
+    };
+    const { t } = useI18n();
+
+    const { formRef, submit } = useCustomForm();
+    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
+
+    const rules: FormRules = {
+        ip: [
+            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
+            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
+        ],
+    };
+
+    const data = [
+        { id: 1, name: 1111 },
+        { id: 2, name: 2222 },
+        { id: 3, name: 333 },
+        { id: 4, name: 443534 },
+        { id: 5, name: 566 },
+    ];
+
+    const columns: DataTableColumns<any> = [
+        {
+            title: t('等级'),
+            key: 'id',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('限定本金（¥）'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('报名费'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('报名费'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+    ];
+
+    const postData = async () => {
+        setLoading(true);
+        try {
+            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
+            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+        } finally {
+            setLoading(false);
+        }
+    };
+</script>
+
+<template>
+    <n-card class="flex-1 p-5 max-w-1000 h-600">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="ip">
+                    <n-checkbox-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-space>
+                            <n-checkbox :value="0">{{ $t('全选') }}</n-checkbox>
+                            <n-checkbox :value="1">{{ $t('kk体育') }}</n-checkbox>
+                            <n-checkbox :value="2">{{ $t('kk真人') }}</n-checkbox>
+                            <n-checkbox :value="3">{{ $t('kk电游') }}</n-checkbox>
+                        </n-space>
+                    </n-checkbox-group>
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="ip">
+                    <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true" path="ip">
+                    <n-radio-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-space>
+                            <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
+                            <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
+                        </n-space>
+                    </n-radio-group>
+                </n-form-item-gi>
+            </n-grid>
+            <n-space class="mb-10">
+                <n-button @click="postData" type="info" :loading="loading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                    </template>
+                    {{ $t('添加') }}
+                </n-button>
+                <CustomdataTable max-height="550" min-height="550" :columns="columns" :data="data" />
+            </n-space>
+        </CustomForm>
+    </n-card>
+</template>
+
+<style lang="scss" scoped></style>
