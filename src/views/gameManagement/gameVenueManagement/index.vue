@@ -143,7 +143,7 @@
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
-                            onClick={() => router.push('/gameManagement/game/' + row.id)}
+                            onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
                         />
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>
@@ -152,7 +152,7 @@
         },
     ];
 
-    usekeepAlive('gameVenueManagement', 'gameManagement');
+    usekeepAlive('gameVenueManagement', 'allGameManagement');
 </script>
 
 <template>
