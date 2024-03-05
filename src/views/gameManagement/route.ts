@@ -30,7 +30,7 @@ export default {
         },
         {
             name: 'allGameManagement',
-            path: 'allGameManagement/:gameVenueId?',
+            path: 'allGameManagement',
             component: () => import('./allGameManagement/index.vue'),
             meta: {
                 title: '游戏管理',
