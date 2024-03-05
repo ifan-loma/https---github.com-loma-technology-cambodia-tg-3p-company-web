@@ -196,27 +196,11 @@ export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.Gam
     url: COMPANY_PREFIX + 'gameVenue/queryGameVenuePage',
     method: METHODS,
 });
-// import { gameVenueDatas } from './mock';
-// export const getGameVenueList = () => {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve({ code: 0, datas: gameVenueDatas, message: 'success' });
-//         }, 2000);
-//     });
-// };
 
 export const getAllGameCategoryList = makeRequest<Request_API.GameCategory[]>({
     url: COMPANY_PREFIX + 'gameCategory/queryList',
     method: METHODS,
 });
-// import { allGameCategoryDatas } from './mock';
-// export const getAllGameCategoryList = () => {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve({ code: 0, datas: allGameCategoryDatas, message: 'success' });
-//         }, 2000);
-//     });
-// };
 
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: COMPANY_PREFIX + 'game/queryGameListPage',
@@ -288,5 +272,17 @@ export const postaddOrUpdateSmsChannelConfig = makeRequest<null, Partial<Request
 
 export const postverificationCodes = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
     url: COMPANY_PREFIX + 'smsChannelConfig/listVerificationCodes',
+    method: METHODS,
+});
+export const postapplicationSetting = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
+    url: MERCHANT_PREFIX + 'application/setting/1001',
+    method: METHODS,
+});
+export const posttemplateDetail = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
+    url: MERCHANT_PREFIX + 'active/template/detail/2',
+    method: METHODS,
+});
+export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, Request_API.saveTemplateParams>({
+    url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });

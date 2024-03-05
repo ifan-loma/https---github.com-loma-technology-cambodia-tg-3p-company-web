@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-
+    import { posttemplateDetail } from '@/api';
     const { t } = useI18n();
 
     const tabs = [
@@ -9,6 +9,12 @@
         { name: 'frontend', label: t('前端配置'), content: frontendConfig },
         { name: 'content', label: t('前端配置'), content: contentConfig },
     ];
+
+    const _posttemplateDetail = async () => {
+        const data = await posttemplateDetail({});
+        console.log('data', data);
+    };
+    _posttemplateDetail();
 </script>
 
 <template>
@@ -20,7 +26,7 @@
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('全部保存') }}
                 </n-button>
             </n-space>
             <n-tabs type="line" animated>

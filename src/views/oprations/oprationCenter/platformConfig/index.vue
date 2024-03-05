@@ -16,6 +16,7 @@
         subordinates,
         venuConfig,
     } from './components';
+    import {postapplicationSetting} from '@/api'
     const { t } = useI18n();
 
     const tabs = [
@@ -41,6 +42,15 @@
             element.scrollIntoView({ behavior: 'smooth' });
         }
     };
+
+    const _postapplicationSetting=async()=>{
+    const data=await postapplicationSetting({params:{}});
+    console.log('platformConfig data',data);
+    
+    }
+    _postapplicationSetting();
+
+
 </script>
 
 <template>
