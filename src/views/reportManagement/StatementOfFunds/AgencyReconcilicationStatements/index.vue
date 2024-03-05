@@ -79,12 +79,8 @@
             key: 'userWwinsAndLosses',
             align: 'center',
             render(row) {
-                return Number(row.userWinsAndLosses) > 0 ? (
-                    <NButton type="success" text>
-                        {row.userWinsAndLosses}
-                    </NButton>
-                ) : (
-                    <NButton type="error" text>
+                return (
+                    <NButton type={Number(row.userWinsAndLosses) > 0 ? 'success' : 'error'} text>
                         {row.userWinsAndLosses}
                     </NButton>
                 );
@@ -105,12 +101,8 @@
             key: 'membershipProfit',
             align: 'center',
             render(row) {
-                return Number(row.membershipProfit) > 0 ? (
-                    <NButton type="success" text>
-                        {row.userWinsAndLosses}
-                    </NButton>
-                ) : (
-                    <NButton type="error" text>
+                return (
+                    <NButton type={Number(row.userWinsAndLosses) > 0 ? 'success' : 'error'} text>
                         {row.userWinsAndLosses}
                     </NButton>
                 );
