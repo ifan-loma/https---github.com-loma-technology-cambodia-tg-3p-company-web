@@ -66,10 +66,10 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="ip">
-                    <n-date-picker :placeholder="$t(' 站点名称')" type="daterange" />
+                    <n-date-picker :placeholder="$t(' 站点名称')" type="date" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="ip">
-                    <n-date-picker :placeholder="$t(' 站点名称')" type="daterange" />
+                    <n-date-picker :placeholder="$t(' 站点名称')" type="date" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

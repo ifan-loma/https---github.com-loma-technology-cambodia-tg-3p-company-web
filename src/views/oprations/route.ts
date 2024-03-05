@@ -100,6 +100,7 @@ export default {
                     meta: {
                         title: '首存指定场馆活动模板',
                     },
+                    isHidden: true,
                 },
                 {
                     name: 'singleApiContestEventTemplate',
@@ -108,6 +109,7 @@ export default {
                     meta: {
                         title: '单一API比赛活动模板',
                     },
+                    isHidden: true,
                 },
                 {
                     name: 'streamingSingleApiCampaignTemplates',
@@ -116,6 +118,7 @@ export default {
                     meta: {
                         title: '流水单一API活动模板',
                     },
+                    isHidden: true,
                 },
                 {
                     name: 'recordOfActivities',

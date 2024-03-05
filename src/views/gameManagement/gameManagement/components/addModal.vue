@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { type FormRules, NInput } from 'naive-ui';
+    import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { gameSave, gameUpdate } from '@/api';
 
@@ -121,7 +121,7 @@
                     <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('游戏编码')" path="gameCode" :required="true">
-                    <n-input v-model:value="params.gameCode" :disabled="true" />
+                    <n-input v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">

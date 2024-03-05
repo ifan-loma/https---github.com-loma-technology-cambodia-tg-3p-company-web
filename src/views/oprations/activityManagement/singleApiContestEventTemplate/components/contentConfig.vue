@@ -34,8 +34,12 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-550">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData"></CustomForm>
+    <n-card class="flex-1 p-5 max-w-1000 h-600">
+        <h1 class="mb-20 flex-y-center text-16">
+            {{ $t('APP端活动详情') }}
+        </h1>
+
+        <CustomEditor />
     </n-card>
 </template>
 

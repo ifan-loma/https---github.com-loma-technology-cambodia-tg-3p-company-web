@@ -6,16 +6,16 @@ export default {
     name: 'gameManagement',
     path: '/gameManagement',
     component: Layout,
-    redirect: '/gameManagement/gameVenuManagement',
+    redirect: '/gameManagement/gameVenueManagement',
     meta: {
         title: '游戏管理',
         order: 5,
     },
     children: [
         {
-            name: 'gameVenuManagement',
-            path: 'gameVenuManagement',
-            component: () => import('./gameVenuManagement/index.vue'),
+            name: 'gameVenueManagement',
+            path: 'gameVenueManagement',
+            component: () => import('./gameVenueManagement/index.vue'),
             meta: {
                 title: '游戏场馆管理',
             },
@@ -29,12 +29,14 @@ export default {
             },
         },
         {
-            name: 'game',
-            path: 'game',
-            component: () => import('./game/index.vue'),
+            name: 'gameManagement',
+            path: 'game/:gameVenueId',
+            component: () => import('./gameManagement/index.vue'),
             meta: {
                 title: '游戏管理',
+                activeMenu: 'gameVenuManagement',
             },
+            isHidden: true,
         },
         {
             name: 'bettingSlip',
