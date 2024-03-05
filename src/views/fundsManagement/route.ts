@@ -92,30 +92,6 @@ export default {
                         title: '线上出款通道管理',
                     },
                 },
-                {
-                    name: 'IncomingChannelNameManagement',
-                    path: 'IncomingChannelNameManagement',
-                    component: () => import('./OnlinePaymentConfiguration/IncomingChannelNameManagement/index.vue'),
-                    meta: {
-                        title: '入款通道名称管理',
-                    },
-                },
-                {
-                    name: 'masterControlTripartitePayoutChannelManagement',
-                    path: 'masterControlTripartitePayoutChannelManagement',
-                    component: () => import('./OnlinePaymentConfiguration/masterControlTripartitePayoutChannelManagement/index.vue'),
-                    meta: {
-                        title: '总控三方出款通道管理',
-                    },
-                },
-                {
-                    name: 'MemberChargeChannelConfiguration',
-                    path: 'MemberChargeChannelConfiguration',
-                    component: () => import('./OnlinePaymentConfiguration/MemberChargeChannelConfiguration/index.vue'),
-                    meta: {
-                        title: '会员充提渠道配置',
-                    },
-                },
             ],
         },
         {
