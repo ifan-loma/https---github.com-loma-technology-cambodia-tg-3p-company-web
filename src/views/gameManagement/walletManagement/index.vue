@@ -2,7 +2,7 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { useList, useMerchantsList } from '@/hooks';
-    import { postgeneralControlWalletList } from '@/api';
+    import { postqueryMerchantWalletPage } from '@/api';
     import { editModal } from './components';
 
     const { t } = useI18n();
@@ -27,7 +27,7 @@
         getData,
     } = useList<Request_API.generalControlWalletParams, Request_API.generalControlWalletResult>({
         params,
-        queryMethod: postgeneralControlWalletList,
+        queryMethod: postqueryMerchantWalletPage,
     });
 
     const { merchantList } = useMerchantsList();
