@@ -278,10 +278,7 @@ export const postapplicationSetting = makeRequest<Request_API.pageType<Request_A
     url: MERCHANT_PREFIX + 'application/setting/1001',
     method: METHODS,
 });
-export const posttemplateDetail = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
-    url: MERCHANT_PREFIX + 'active/template/detail/2',
-    method: METHODS,
-});
+
 export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, Request_API.saveTemplateParams>({
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
