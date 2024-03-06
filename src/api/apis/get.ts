@@ -115,3 +115,10 @@ export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request
     url: PREFIX + 'company/merchant/payment/channel/findAll',
     method: METHODS,
 });
+
+export const gettemplateDetail = (type: number) => {
+    return makeRequest<Request_API.MerchantCompleteDataRes>({
+        url: PREFIX + `company/merchant/findMerchant/${type}`,
+        method: METHODS,
+    })();
+};
