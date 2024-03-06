@@ -6,16 +6,14 @@ export default {
     name: 'agentCenter',
     path: '/agentCenter',
     component: Layout,
-    redirect: '/agentCenter/ThreeTierAgency',
     meta: {
         title: '代理中心',
         order: 3,
     },
     children: [
         {
-            name: 'ThreeTierAgency',
-            path: 'ThreeTierAgency',
-            redirect: '/agentCenter/ThreeTierAgency/agencyManagement',
+            name: 'threeTierAgency',
+            path: 'threeTierAgency',
             meta: {
                 title: '三层代理',
             },
@@ -23,7 +21,7 @@ export default {
                 {
                     name: 'agencyManagement',
                     path: 'agencyManagement',
-                    component: () => import('./ThreeTierAgency/agencyManagement/index.vue'),
+                    component: () => import('./threeTierAgency/agencyManagement/index.vue'),
                     meta: {
                         title: '代理管理',
                     },
@@ -31,7 +29,7 @@ export default {
                 {
                     name: 'agentDetails',
                     path: 'agentDetails',
-                    component: () => import('./ThreeTierAgency/agentDetails/index.vue'),
+                    component: () => import('./threeTierAgency/agentDetails/index.vue'),
                     meta: {
                         title: '代理详情',
                         activeMenu: 'agencyManagement',
@@ -41,7 +39,7 @@ export default {
                 {
                     name: 'consolidatedReport',
                     path: 'consolidatedReport',
-                    component: () => import('./ThreeTierAgency/consolidatedReport/index.vue'),
+                    component: () => import('./threeTierAgency/consolidatedReport/index.vue'),
                     meta: {
                         title: '综合报表',
                     },
@@ -49,7 +47,7 @@ export default {
                 {
                     name: 'dailySettlementDetails',
                     path: 'dailySettlementDetails',
-                    component: () => import('./ThreeTierAgency/dailySettlementDetails/index.vue'),
+                    component: () => import('./threeTierAgency/dailySettlementDetails/index.vue'),
                     meta: {
                         title: '每日结算细节',
                         activeMenu: 'consolidatedReport',
@@ -59,7 +57,7 @@ export default {
                 {
                     name: 'operationRecord',
                     path: 'operationRecord',
-                    component: () => import('./ThreeTierAgency/operationRecord/index.vue'),
+                    component: () => import('./threeTierAgency/operationRecord/index.vue'),
                     meta: {
                         title: '操作记录',
                     },
@@ -67,16 +65,16 @@ export default {
             ],
         },
         {
-            name: 'UnlimitedAgents',
-            path: 'UnlimitedAgents',
+            name: 'unlimitedAgents',
+            path: 'unlimitedAgents',
             meta: {
                 title: '无限代理',
             },
             children: [
                 {
-                    name: 'agentList',
-                    path: 'agentList',
-                    component: () => import('./UnlimitedAgents/agentList/index.vue'),
+                    name: 'agentCenterAgentList',
+                    path: 'agentCenterAgentList',
+                    component: () => import('./unlimitedAgents/agentCenterAgentList/index.vue'),
                     meta: {
                         title: '代理列表',
                     },
@@ -84,7 +82,7 @@ export default {
                 {
                     name: 'agentAudit',
                     path: 'agentAudit',
-                    component: () => import('./UnlimitedAgents/agentAudit/index.vue'),
+                    component: () => import('./unlimitedAgents/agentAudit/index.vue'),
                     meta: {
                         title: '代理审核',
                     },
@@ -92,7 +90,7 @@ export default {
                 {
                     name: 'quotaManagement',
                     path: 'quotaManagement',
-                    component: () => import('./UnlimitedAgents/quotaManagement/index.vue'),
+                    component: () => import('./unlimitedAgents/quotaManagement/index.vue'),
                     meta: {
                         title: '额度管理',
                     },
@@ -103,12 +101,11 @@ export default {
                     meta: {
                         title: '代理提现管理',
                     },
-                    redirect: '/agentCenter/UnlimitedAgents/WithdrawalsFromBankCards',
                     children: [
                         {
                             name: 'WithdrawalsFromBankCards',
                             path: 'WithdrawalsFromBankCards',
-                            component: () => import('./UnlimitedAgents/withdrawalsManagement/WithdrawalsFromBankCards/index.vue'),
+                            component: () => import('./unlimitedAgents/withdrawalsManagement/WithdrawalsFromBankCards/index.vue'),
 
                             meta: {
                                 title: '银行卡提现',
@@ -117,7 +114,7 @@ export default {
                         {
                             name: 'VirtualCoinWithdrawal',
                             path: 'VirtualCoinWithdrawal',
-                            component: () => import('./UnlimitedAgents/withdrawalsManagement/VirtualCoinWithdrawal/index.vue'),
+                            component: () => import('./unlimitedAgents/withdrawalsManagement/VirtualCoinWithdrawal/index.vue'),
 
                             meta: {
                                 title: '虚拟币提现',
@@ -126,7 +123,7 @@ export default {
                         {
                             name: 'HuiOne',
                             path: 'HuiOne',
-                            component: () => import('./UnlimitedAgents/withdrawalsManagement/HuiOne/index.vue'),
+                            component: () => import('./unlimitedAgents/withdrawalsManagement/HuiOne/index.vue'),
                             meta: {
                                 title: 'HUIONE',
                             },
@@ -134,7 +131,7 @@ export default {
                         {
                             name: 'WithdrawalOfDepositPrincipal',
                             path: 'WithdrawalOfDepositPrincipal',
-                            component: () => import('./UnlimitedAgents/withdrawalsManagement/WithdrawalOfDepositPrincipal/index.vue'),
+                            component: () => import('./unlimitedAgents/withdrawalsManagement/WithdrawalOfDepositPrincipal/index.vue'),
                             meta: {
                                 title: '押金本金提现',
                             },
@@ -151,7 +148,7 @@ export default {
                         {
                             name: 'DepositTopUpAudit',
                             path: 'DepositTopUpAudit',
-                            component: () => import('./UnlimitedAgents/DepositTopUp/DepositTopUpAudit/index.vue'),
+                            component: () => import('./unlimitedAgents/DepositTopUp/DepositTopUpAudit/index.vue'),
 
                             meta: {
                                 title: '押金充值审核',
@@ -162,7 +159,7 @@ export default {
                 {
                     name: 'AgencyProfitAndLossStatement',
                     path: 'AgencyProfitAndLossStatement',
-                    component: () => import('./UnlimitedAgents/AgencyProfitAndLossStatement/index.vue'),
+                    component: () => import('./unlimitedAgents/AgencyProfitAndLossStatement/index.vue'),
                     meta: {
                         title: '代理盈亏报表',
                     },
@@ -170,7 +167,7 @@ export default {
                 {
                     name: 'StatementOfChangesInAgencyAccounts',
                     path: 'StatementOfChangesInAgencyAccounts',
-                    component: () => import('./UnlimitedAgents/StatementOfChangesInAgencyAccounts/index.vue'),
+                    component: () => import('./unlimitedAgents/StatementOfChangesInAgencyAccounts/index.vue'),
                     meta: {
                         title: '代理账变报表',
                     },
@@ -178,7 +175,7 @@ export default {
                 {
                     name: 'AgentsCommissionStatement',
                     path: 'AgentsCommissionStatement',
-                    component: () => import('./UnlimitedAgents/AgentsCommissionStatement/index.vue'),
+                    component: () => import('./unlimitedAgents/AgentsCommissionStatement/index.vue'),
                     meta: {
                         title: '代理佣金报表',
                     },
@@ -186,7 +183,7 @@ export default {
                 {
                     name: 'BankCardManagement',
                     path: 'BankCardManagement',
-                    component: () => import('./UnlimitedAgents/BankCardManagement/index.vue'),
+                    component: () => import('./unlimitedAgents/BankCardManagement/index.vue'),
                     meta: {
                         title: '银行卡管理',
                     },
@@ -194,7 +191,7 @@ export default {
                 {
                     name: 'OnlineWithdrawalAccountManagement',
                     path: 'OnlineWithdrawalAccountManagement',
-                    component: () => import('./UnlimitedAgents/OnlineWithdrawalAccountManagement/index.vue'),
+                    component: () => import('./unlimitedAgents/OnlineWithdrawalAccountManagement/index.vue'),
                     meta: {
                         title: '线上提款账号管理',
                     },
@@ -202,7 +199,7 @@ export default {
                 {
                     name: 'RecordOfAgencyTransfers',
                     path: 'RecordOfAgencyTransfers',
-                    component: () => import('./UnlimitedAgents/RecordOfAgencyTransfers/index.vue'),
+                    component: () => import('./unlimitedAgents/RecordOfAgencyTransfers/index.vue'),
                     meta: {
                         title: '代理转账记录',
                     },
@@ -217,8 +214,7 @@ export default {
                         {
                             name: 'MembershipOverflowAffirmation',
                             path: 'MembershipOverflowAffirmation',
-                            component: () => import('./UnlimitedAgents/MemberOverflowRequestReview/MembershipOverflowAffirmation/index.vue'),
-
+                            component: () => import('./unlimitedAgents/MemberOverflowRequestReview/MembershipOverflowAffirmation/index.vue'),
                             meta: {
                                 title: '会员溢申明',
                             },
