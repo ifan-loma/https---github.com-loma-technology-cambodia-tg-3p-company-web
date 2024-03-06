@@ -34,7 +34,7 @@
     );
 </script>
 <template>
-    <n-modal v-model:show="show" v-bind="$attrs" size="huge" preset="card">
+    <n-modal v-model:show="show" v-bind="$attrs" size="huge" preset="card" :mask-closable="false">
         <slot></slot>
         <template #footer v-if="!hidenfooter">
             <slot name="footer">

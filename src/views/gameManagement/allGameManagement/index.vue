@@ -18,9 +18,10 @@
         { value: 2, label: t('下架') },
         { value: 2, label: t('维护 ') },
     ];
+
     const params = ref({
         gameName: '',
-        gameVenueId: parseInt(router.params.gameVenueId as string),
+        gameVenueId: parseInt(router.query.id as string),
         pageNum: 1,
         pageSize: 20,
     });
