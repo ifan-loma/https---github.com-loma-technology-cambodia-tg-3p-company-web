@@ -121,13 +121,13 @@
                 </n-radio-group>
             </n-form-item>
             <n-form-item :label="$t('菜单名称')" path="name">
-                <n-input v-model:value="params.name" />
+                <CustomInput v-model:value="params.name" />
             </n-form-item>
             <n-form-item :label="$t('链接URL')" path="url" v-show="params.menuType !== 'B'">
-                <n-input v-model:value="params.url" />
+                <CustomInput v-model:value="params.url" />
             </n-form-item>
             <n-form-item :label="$t('授权标识')" path="authorizationId">
-                <n-input v-model:value="params.authorizationId" />
+                <CustomInput v-model:value="params.authorizationId" />
             </n-form-item>
             <n-grid :cols="24" :x-gap="24">
                 <n-form-item-gi :span="12" :label="$t('显示排序')" path="sort">
