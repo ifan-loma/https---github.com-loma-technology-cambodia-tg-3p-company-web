@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postOperationLogs, postbatchReset2FA } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
-    import { NButton, NRadio, NSpace, NSwitch } from 'naive-ui';
-    import { resetPassword, createAgent, commissionShareRatio } from './components';
-    import { postbatchReset2FA } from '@/api';
+    import { DialogReactive, NButton, NRadio, NSpace, NSwitch } from 'naive-ui';
+    import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
 
     const { t } = useI18n();
 
@@ -33,7 +32,7 @@
     });
 
     const { curItemdetail, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList<
-        paramsType,
+        Partial<paramsType>,
         responseType
     >({
         params,
@@ -41,6 +40,13 @@
     });
 
     const checkedId = ref('');
+    const checkedrowkeys = ref<Array<number>>([]);
+
+    const AGENTTYPE = {
+        1: '总代',
+        2: '区域代',
+        3: '基层代',
+    };
 
     const columns = [
         {
@@ -67,8 +73,11 @@
         },
         {
             title: t('代理级别'),
-            key: 'volume',
+            key: 'agentType',
             align: 'center',
+            render(rowData: any) {
+                return AGENTTYPE[rowData.agentType];
+            },
         },
         {
             title: t('上级代理'),
@@ -129,7 +138,11 @@
                             type="success"
                             onClick={() => setCommissionShareRatioHandle()}
                         />
-                        <IconButton text={t('转移下级')} icon="ant-design:merge-outlined" type="info" onClick={() => transferubordinate(rowData)} />
+                        <IconButtton
+                            text={t('转移下级')}
+                            icon="ant-design:merge-outlined"
+                            type="info"
+                            onClick={() => transferubordinateHandle()}></IconButtton>
                         <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => deletehandle(rowData)} />
                     </NSpace>
                 );
@@ -141,14 +154,21 @@
         {
             id: 1,
             name: 'kk体育',
-            type: '体育',
+            agentType: 1,
             volume: '1000000',
             status: false,
         },
         {
             id: 2,
             name: 'kk体育',
-            type: '体育',
+            agentType: 2,
+            volume: '1000000',
+            status: true,
+        },
+        {
+            id: 2,
+            name: 'kk体育',
+            agentType: 3,
             volume: '1000000',
             status: true,
         },
@@ -197,7 +217,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await postbatchReset2FA({ params: [checkedId.value] });
+                    await postbatchReset2FA({ params: [Number(checkedId.value)] });
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
@@ -212,11 +232,6 @@
         console.log(rowData);
     };
 
-    //转移下级
-    const transferubordinate = (rowData: any) => {
-        console.log(rowData);
-    };
-
     //创建代理
     const createAgentShow = ref(false);
     const createAgentHandle = () => {
@@ -227,6 +242,12 @@
     const commissionShareRatioShow = ref(false);
     const setCommissionShareRatioHandle = () => {
         commissionShareRatioShow.value = true;
+    };
+
+    //转移下级
+    const transferubordinateShow = ref(false);
+    const transferubordinateHandle = () => {
+        transferubordinateShow.value = true;
     };
 </script>
 
@@ -289,7 +310,7 @@
         </n-space>
 
         <CustomdataTable
-            v-model:checked-row-keys="checkedRowKeys"
+            v-model:checked-row-keys="checkedrowkeys"
             :columns="columns"
             :data="tableData"
             :loading="tableLoading"
@@ -298,6 +319,7 @@
     <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
     <createAgent v-model:show="createAgentShow" />
     <commissionShareRatio v-model:show="commissionShareRatioShow" />
+    <transferSubordinate v-model:show="transferubordinateShow" :title="$t('转移下级')" :label="$t('转移下级')" />
 </template>
 
 <style lang="scss" scoped></style>
