@@ -279,3 +279,20 @@ export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.Fin
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });
+
+export const postqueryBettingRecords = makeRequest<Request_API.pageType<Request_API.Game[]>>({
+    url: MERCHANT_PREFIX + 'gameBetRecord/queryListPage',
+    method: METHODS,
+});
+export const postqueryAbnormalRecords = makeRequest<Request_API.pageType<Request_API.Game[]>>({
+    url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/queryListPage',
+    method: METHODS,
+});
+export const postquerygameVenuDropDown = makeRequest<any, any>({
+    url: MERCHANT_PREFIX + '/gameVenue/queryGameVenueList',
+    method: METHODS,
+});
+export const postquerygameCategoryDropDown = makeRequest<any, any>({
+    url: MERCHANT_PREFIX + '/game/queryGameCategoryList',
+    method: METHODS,
+});

@@ -877,7 +877,7 @@ declare namespace Request_API {
 
     interface Game extends ModelInterface {
         gameName?: string;
-        gameVenueId?: number;
+        gameVenueId?: number | null;
         gameNameCn?: string;
         gameNameEn?: string;
         gameIconCn?: string;
@@ -892,6 +892,7 @@ declare namespace Request_API {
         gameCode?: string;
         kkOwnStatus?: number;
         gameEnable?: number;
+        gameCategoryId?: number | null;
     }
 
     interface GameCategory extends ModelInterface {

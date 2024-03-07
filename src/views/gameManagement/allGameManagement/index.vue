@@ -3,7 +3,7 @@
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
     import { useList } from '@/hooks';
-    import { getGameList } from '@/api';
+    import { getGameList, postquerygameVenuDropDown, postquerygameCategoryDropDown } from '@/api';
 
     interface Params {
         gameName: string;
@@ -21,9 +21,11 @@
 
     const params = ref({
         gameName: '',
-        gameVenueId: parseInt(router.query.id as string),
+        gameVenueId: null,
+        gameCategoryId: null,
         pageNum: 1,
         pageSize: 20,
+        merchantStatus: 1,
     });
 
     const {
@@ -120,24 +122,50 @@
             },
         },
     ];
+    const venueList = ref([]);
+    const dropDownList = async () => {
+        const { datas } = await postquerygameVenuDropDown({ params: { paramsFlag: 1 } });
+        venueList.value = datas || [];
+    };
+    dropDownList();
+    const categoryList = ref([]);
+    const categoryListDropDown = async () => {
+        const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
+        categoryList.value = datas || [];
+    };
+    categoryListDropDown();
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('所属场馆')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    v-model:value="params.gameVenueId"
+                    :placeholder="$t('请输入')"
+                    :options="venueList"
+                    label-field="gameVenueNameCn"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('所属分类')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    v-model:value="params.gameCategoryId"
+                    :placeholder="$t('请输入')"
+                    :options="categoryList"
+                    label-field="categoryNameCn"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.merchantStatus" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
