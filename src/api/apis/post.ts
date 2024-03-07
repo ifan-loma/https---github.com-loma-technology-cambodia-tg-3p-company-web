@@ -52,7 +52,7 @@ export const postgeneralControlWalletSaveOrUpdate = makeRequest<null, Request_AP
     method: METHODS,
 });
 
-export const postfindWhiteListIps = makeRequest<Request_API.ipWhitelistResult, Request_API.ipParams>({
+export const postfindBlackListIps = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
     url: COMPANY_PREFIX + 'ipList/whiteListIps',
     method: METHODS,
 });
