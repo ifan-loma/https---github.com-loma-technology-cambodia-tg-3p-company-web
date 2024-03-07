@@ -12,9 +12,12 @@
     import { postOperationLogs } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
-    import { type DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { IconButton } from '~/src/components/custom';
 
     const { t } = useI18n();
+
+    const router = useRouter();
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
@@ -31,19 +34,13 @@
     });
     const dataType = ref('today');
 
-    const timeList = ['全部', 'admin', '财务'].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const timeIndex = ref('全部');
-
     const agentList = ['全部代理', '总代', '区域代理', '基础代理'].map(v => ({
         label: v,
         value: v,
     }));
     const agentType = ref('全部代理');
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
+    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
         Request_API.operationLogParams,
         Request_API.operationLogResult
     >({
@@ -52,49 +49,85 @@
         rangeOptions: ['operationStartDate', 'operationEndDate'],
     });
 
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const dataList = ref([
         {
-            title: t('操作页面'),
-            key: 'operationPageName',
-            align: 'center',
+            operationPageName: '34324',
+            operationType: '23423',
         },
-        {
-            title: t('操作类型'),
-            key: 'operationType',
-            align: 'center',
-        },
-        {
-            title: t('操作功能'),
-            key: 'operationDescription',
-            align: 'center',
-        },
-        {
-            title: t('操作人'),
-            key: 'operated',
-            align: 'center',
-        },
-        {
-            title: t('操作时间'),
-            key: 'operationTime',
-            align: 'center',
-        },
-        {
-            title: t('操作前'),
-            key: 'operationBefore',
-            align: 'center',
-        },
-        {
-            title: t('操作后'),
-            key: 'operationAfter',
-            align: 'center',
-        },
-        {
-            title: t('备注'),
-            key: 'remark',
-            align: 'center',
-        },
-    ];
+    ]);
 
+    const createColumns = ({ viewDetails }: { viewDetails: (rowData: any) => void }): DataTableColumns<Request_API.operationLogResult> => {
+        return [
+            {
+                title: t('代理账号'),
+                key: 'operationPageName',
+                align: 'center',
+            },
+            {
+                title: t('代理级别'),
+                key: 'operationType',
+                align: 'center',
+            },
+            {
+                title: t('上级代理'),
+                key: 'operationDescription',
+                align: 'center',
+            },
+            {
+                title: t('下级代理数'),
+                key: 'operated',
+                align: 'center',
+            },
+            {
+                title: t('团队会员数'),
+                key: 'operationTime',
+                align: 'center',
+            },
+            {
+                title: t('活跃玩家数'),
+                key: 'operationBefore',
+                align: 'center',
+            },
+            {
+                title: t('团队充值'),
+                key: 'operationAfter',
+                align: 'center',
+            },
+            {
+                title: t('团队提款'),
+                key: 'remark',
+                align: 'center',
+            },
+            {
+                title: t('团队有效投注'),
+                key: 'remark',
+                align: 'center',
+            },
+            {
+                title: t('团队输赢'),
+                key: 'remark',
+                align: 'center',
+            },
+            {
+                title: t('操作'),
+                key: 'remark',
+                align: 'center',
+                render(rowData: any) {
+                    return (
+                        <NSpace justify="center">
+                            <IconButton text={t('每日结算明细')} icon="ant-design:profile" type="warning" onClick={() => viewDetails(rowData)} />
+                        </NSpace>
+                    );
+                },
+            },
+        ];
+    };
+    const columns = createColumns({
+        viewDetails: (rowData: any) => {
+            console.log(rowData);
+            router.push('/agentCenter/ThreeTierAgency/dailySettlementDetails');
+        },
+    });
     const getDataList = (type: string) => {
         switch (type) {
             case 'today':
@@ -238,6 +271,21 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
+
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
+        </n-space>
+        <n-space inline class="mb-10">
             <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
@@ -273,18 +321,6 @@
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('上月') }}
-            </n-button>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:search-outlined" :size="16" />
-                </template>
-                {{ $t('查询') }}
-            </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                </template>
-                {{ $t('重置') }}
             </n-button>
         </n-space>
         <CustomdataTable

@@ -2,7 +2,7 @@
     import { postOperationLogs, postbatchReset2FA } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
-    import { DialogReactive, NButton, NRadio, NSpace, NSwitch } from 'naive-ui';
+    import { DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
 
     const { t } = useI18n();
@@ -34,30 +34,14 @@
         creationTimeTo: '',
     });
 
-    const {
-        curItemdetail,
-        showModel,
-        range,
-        dataList,
-        tableLoading,
-        searchLoading,
-        resetLoading,
-        pagination,
-        handleMap,
-        rowKey,
-        handleQuery,
-        handleupdateRange,
-        handleShowModal,
-        handleReset,
-        getData,
-    } = useList<Partial<paramsType>, responseType>({
-        params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-    });
+    const { curItemdetail, range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } =
+        useList<Partial<paramsType>, responseType>({
+            params,
+            queryMethod: postOperationLogs,
+            rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
+        });
 
     const checkedId = ref('');
-    const checkedrowkeys = ref<Array<number>>([]);
 
     const AGENTTYPE = {
         1: '总代',
@@ -67,26 +51,21 @@
 
     //查看详情
     const handleShowDetails = (rowData: any) => {
-        router.push('/memberManagement/memberListDetails/' + 1);
+        router.push('/agentCenter/threeTierAgency/agentDetails?id=' + rowData.id);
     };
 
     const columns = [
+        {
+            type: 'selection',
+            multiple: false,
+            align: 'center',
+            fixed: 'left',
+        },
         {
             title: t('设置'),
             key: 'name',
             align: 'center',
             width: '80px',
-            render(rowData: { id: string }) {
-                return (
-                    <NRadio
-                        checked={checkedId.value === rowData.id}
-                        on-update:checked={() => {
-                            checkedId.value = checkedId.value === rowData.id ? '' : rowData.id;
-                            curItemdetail.value = rowData;
-                        }}
-                    />
-                );
-            },
         },
         {
             title: t('代理账号'),
@@ -130,7 +109,7 @@
             title: t('正常/锁定'),
             key: 'status',
             align: 'center',
-            render(rowData) {
+            render(rowData: { status: boolean; loading: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.status}
@@ -151,6 +130,7 @@
             title: t('操作'),
             key: 'name',
             align: 'center',
+            width: '200px',
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
@@ -226,6 +206,7 @@
     //重置密码
     const showReset = ref(false);
     const resetPasswordHandle = () => {
+        isSecondary.value = '1';
         if (curItemdetail.value.id) {
             showReset.value = true;
         } else {
@@ -235,6 +216,7 @@
 
     //重置谷歌验证码
     const resetGoogleCodeHandle = () => {
+        isSecondary.value = '2';
         if (!curItemdetail.value.id) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
             return;
@@ -270,10 +252,12 @@
             },
         });
     };
+    const isSecondary = ref('');
 
     //创建代理
     const createAgentShow = ref(false);
     const createAgentHandle = () => {
+        isSecondary.value = '3';
         createAgentShow.value = true;
     };
 
@@ -331,30 +315,24 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleShowDetails">
-                        <template #icon>
-                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                        </template>
-                        {{ $t('重置') }}
-                    </n-button>
                 </n-space>
             </n-form-item>
         </n-space>
 
-        <n-space inline class="mb-10" justify="end">
-            <n-button type="primary" @click="resetPasswordHandle">
+        <n-space inline class="mb-10" justify="start">
+            <n-button type="info" @click="resetPasswordHandle" :secondary="isSecondary !== '1'">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 重置密码
             </n-button>
-            <n-button type="primary" @click="resetGoogleCodeHandle">
+            <n-button type="info" @click="resetGoogleCodeHandle" :secondary="isSecondary !== '2'">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 重置谷歌验证码
             </n-button>
-            <n-button type="primary" @click="createAgentHandle">
+            <n-button type="info" @click="createAgentHandle" :secondary="isSecondary !== '3'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-outlined" :size="16" />
                 </template>
@@ -362,17 +340,12 @@
             </n-button>
         </n-space>
 
-        <CustomdataTable
-            v-model:checked-row-keys="rowKey"
-            :columns="columns"
-            :data="tableData"
-            :loading="tableLoading"
-            :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <resetPassword v-model:show="showReset" @getData="getData" />
+        <createAgent v-model:show="createAgentShow" />
+        <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
+        <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
     </CommonPage>
-    <resetPassword v-model:show="showReset" @getData="getData" />
-    <createAgent v-model:show="createAgentShow" />
-    <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
-    <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
 </template>
 
 <style lang="scss" scoped></style>
