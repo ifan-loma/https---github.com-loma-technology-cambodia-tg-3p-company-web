@@ -6,13 +6,15 @@
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
 
     const { t } = useI18n();
+    const router = useRouter();
 
     interface paramsType {
         includingSubordinates: boolean;
         agentAccount: string;
         agentType: string;
         agentStatus: string;
-        dateTime: null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
     }
 
     interface responseType {
@@ -28,15 +30,30 @@
         includingSubordinates: false,
         agentType: '0',
         agentStatus: '0',
-        dateTime: null,
+        creationTimeFrom: '',
+        creationTimeTo: '',
     });
 
-    const { curItemdetail, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList<
-        Partial<paramsType>,
-        responseType
-    >({
+    const {
+        curItemdetail,
+        showModel,
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleMap,
+        rowKey,
+        handleQuery,
+        handleupdateRange,
+        handleShowModal,
+        handleReset,
+        getData,
+    } = useList<Partial<paramsType>, responseType>({
         params,
         queryMethod: postOperationLogs,
+        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
     });
 
     const checkedId = ref('');
@@ -46,6 +63,11 @@
         1: '总代',
         2: '区域代',
         3: '基层代',
+    };
+
+    //查看详情
+    const handleShowDetails = (rowData: any) => {
+        router.push('/memberManagement/memberListDetails/' + 1);
     };
 
     const columns = [
@@ -132,14 +154,26 @@
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('佣金分成比')}
-                            icon="ant-design:setting-outlined"
-                            type="success"
-                            onClick={() => setCommissionShareRatioHandle()}
-                        />
-                        <IconButton text={t('转移下级')} icon="ant-design:merge-outlined" type="info" onClick={() => transferubordinateHandle()} />
+                        {rowData.agentType.toString() !== '3' ? (
+                            <IconButton
+                                text={t('佣金分成比')}
+                                icon="ant-design:setting-outlined"
+                                type="success"
+                                onClick={() => setCommissionShareRatioHandle(rowData.agentType)}
+                            />
+                        ) : null}
+
+                        {rowData.agentType.toString() !== '3' ? (
+                            <IconButton
+                                text={t('转移下级')}
+                                icon="ant-design:merge-outlined"
+                                type="info"
+                                onClick={() => transferubordinateHandle(rowData.agentType)}
+                            />
+                        ) : null}
+
                         <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => deletehandle(rowData)} />
+                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(rowData)} />
                     </NSpace>
                 );
             },
@@ -174,10 +208,11 @@
         { label: '全部', value: '0' },
         {
             label: '区域代',
-            value: '1',
+            value: '2',
         },
-        { label: '基层代', value: '2' },
+        { label: '基层代', value: '3' },
     ];
+
     const agentStatusOptions = [
         { label: '全部', value: '0' },
         {
@@ -225,7 +260,15 @@
 
     //删除
     const deletehandle = (rowData: any) => {
-        console.log(rowData);
+        window.$dialog?.error({
+            title: t('提示'),
+            content: t('是否删除该代理?'),
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: () => {
+                console.log(rowData.id);
+            },
+        });
     };
 
     //创建代理
@@ -235,14 +278,17 @@
     };
 
     //佣金分成比例设置
+    const agentType = ref('');
     const commissionShareRatioShow = ref(false);
-    const setCommissionShareRatioHandle = () => {
+    const setCommissionShareRatioHandle = (type: string) => {
+        agentType.value = type;
         commissionShareRatioShow.value = true;
     };
 
     //转移下级
     const transferubordinateShow = ref(false);
-    const transferubordinateHandle = () => {
+    const transferubordinateHandle = (type: string) => {
+        agentType.value = type;
         transferubordinateShow.value = true;
     };
 </script>
@@ -262,8 +308,13 @@
             <n-form-item :label="$t('代理状态')" path="agentStatus" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.agentStatus" :options="agentStatusOptions" class="w-160" />
             </n-form-item>
-            <n-form-item :label="$t('创建时间')" path="dateTime" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" v-model:value="params.dateTime" type="daterange" clearable />
+            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="daterange"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
 
             <n-form-item label-placement="left" :show-feedback="false">
@@ -275,6 +326,12 @@
                         {{ $t('查询') }}
                     </n-button>
                     <n-button type="warning" :loading="resetLoading" @click="handleReset">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                        </template>
+                        {{ $t('重置') }}
+                    </n-button>
+                    <n-button type="warning" :loading="resetLoading" @click="handleShowDetails">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
@@ -306,16 +363,16 @@
         </n-space>
 
         <CustomdataTable
-            v-model:checked-row-keys="checkedrowkeys"
+            v-model:checked-row-keys="rowKey"
             :columns="columns"
             :data="tableData"
             :loading="tableLoading"
             :pagination="pagination"></CustomdataTable>
     </CommonPage>
-    <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
+    <resetPassword v-model:show="showReset" @getData="getData" />
     <createAgent v-model:show="createAgentShow" />
-    <commissionShareRatio v-model:show="commissionShareRatioShow" />
-    <transferSubordinate v-model:show="transferubordinateShow" :title="$t('转移下级')" :label="$t('转移下级')" />
+    <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
+    <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
 </template>
 
 <style lang="scss" scoped></style>

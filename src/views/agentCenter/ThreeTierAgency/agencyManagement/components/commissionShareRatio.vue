@@ -1,14 +1,16 @@
 <script setup lang="ts">
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     interface Props {
         show: boolean;
+        agentType: string;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
+        agentType: '',
     });
 
     const emit = defineEmits<Emits>();
@@ -24,7 +26,7 @@
     };
 
     const { formRef, submit } = useCustomForm();
-    const { params, initParams } = useParams<Request_API.ResetPasswordParams>(PARAMS);
+    const { params, initParams } = useParams(PARAMS);
 
     const rules = computed<FormRules>(() => {
         return {
@@ -50,6 +52,11 @@
             setModalLoading(false);
         }
     };
+
+    const TIPSMESSAGE = {
+        1: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是区域代和基层代理获得的'),
+        2: t('温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金'),
+    };
 </script>
 
 <template>
@@ -60,8 +67,7 @@
                     <template #suffix>%</template>
                 </n-input-number>
             </n-form-item>
-            <n-text>温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是区域代和基层代理获得的</n-text>
-            <!-- <n-text>温馨提示：温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金</n-text> -->
+            <n-text class="text-5xl text-red-500">{{ TIPSMESSAGE[props.agentType] }}</n-text>
         </CustomForm>
     </CustomModal>
 </template>
