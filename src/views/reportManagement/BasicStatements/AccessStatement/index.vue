@@ -92,10 +92,6 @@
             volume: '1000000',
         },
     ];
-
-    const viewdetail = (row: any) => {
-        console.log(row);
-    };
 </script>
 
 <template>

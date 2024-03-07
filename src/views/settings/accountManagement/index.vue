@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal, resetPasswordModal } from './components';
-    import { getfindUsers, getRolesList, postbatchturnon2FA, postbatchturnoff2FA, postbatchReset2FA, postTurnonoff2FA, postReset2FA } from '@/api';
+    import { getRolesList, getfindUsers, postReset2FA, postTurnonoff2FA, postbatchReset2FA, postbatchturnoff2FA, postbatchturnon2FA } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal, resetPasswordModal } from './components';
 
     const { t } = useI18n();
 
