@@ -203,7 +203,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.userId" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />

@@ -244,7 +244,7 @@
                     <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="name" value-field="id" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('用户账号')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
+                    <CustomInput class="!w-150" type="text" v-model:value="params.userName" />
                 </n-form-item>
                 <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { posttemplateDetail } from '@/api';
+    import { gettemplateDetail } from '@/api';
     const { t } = useI18n();
 
     const tabs = [
@@ -10,32 +10,30 @@
         { name: 'content', label: t('前端配置'), content: contentConfig },
     ];
 
-    const _posttemplateDetail = async () => {
-        const data = await posttemplateDetail({});
+    const _gettemplateDetail = async () => {
+        const data = await gettemplateDetail(2);
         console.log('data', data);
     };
-    _posttemplateDetail();
+    _gettemplateDetail();
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space vertical class="mb-10">
-            <n-space inline>
-                <h1 class="text-20">{{ $t('活动模板：流水活动') }}</h1>
-                <n-button class="mr-2" type="success">
-                    <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
-                    </template>
-                    {{ $t('全部保存') }}
-                </n-button>
-            </n-space>
-            <n-tabs type="line" animated>
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                    <component :is="tab.content"></component>
-                </n-tab-pane>
-            </n-tabs>
+    <n-space vertical class="mb-10">
+        <n-space inline>
+            <h1 class="text-20">{{ $t('活动模板：流水活动') }}</h1>
+            <n-button class="mr-2" type="success">
+                <template #icon>
+                    <TheIcon icon="ant-design:check-circle-outlined" />
+                </template>
+                {{ $t('全部保存') }}
+            </n-button>
         </n-space>
-    </CommonPage>
+        <n-tabs type="line" animated>
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
+                <component :is="tab.content"></component>
+            </n-tab-pane>
+        </n-tabs>
+    </n-space>
 </template>
 <style scoped>
     /* :deep(.n-tabs .n-tabs-tab-pad) {
