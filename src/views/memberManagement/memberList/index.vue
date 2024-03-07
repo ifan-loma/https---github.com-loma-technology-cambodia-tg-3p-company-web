@@ -4,18 +4,11 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NTag, NSwitch } from 'naive-ui';
-    import { useList, useCurrencyList, useAcitvityList, usekeepAlive, useClipboard } from '@/hooks';
+    import { getcountMerchantMember, getfindAllMerchant, getfindMerchantCompleteData, postbatchturnoff2FA, putMerchantupdateStatus } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useAcitvityList, useClipboard, useCurrencyList, useList, usekeepAlive } from '@/hooks';
+    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addModal, editModal, resetPasswordModal } from './components';
-    import {
-        getfindAllMerchant,
-        putMerchantupdateStatus,
-        getcountMerchantMember,
-        getfindMerchantCompleteData,
-        postbatchturnoff2FA,
-        postbatchReset2FA,
-    } from '@/api';
-    import { TheIcon, IconButton } from '@/components/custom/index';
 
     const { t } = useI18n();
     const { copy } = useClipboard();

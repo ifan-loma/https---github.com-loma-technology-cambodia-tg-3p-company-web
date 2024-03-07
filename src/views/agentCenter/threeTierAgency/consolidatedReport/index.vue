@@ -112,6 +112,8 @@
                 title: t('操作'),
                 key: 'remark',
                 align: 'center',
+                fixed: 'right',
+                width: '120px',
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
