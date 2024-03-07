@@ -51,24 +51,24 @@
 
         if (!visibleChildren.length) return menuItem;
 
-        // if (visibleChildren.length === 1) {
-        //     // 单个子路由处理
-        //     const singleRoute = visibleChildren[0];
-        //     menuItem = {
-        //         label: t(singleRoute.meta?.title as string),
-        //         key: singleRoute.name,
-        //         path: resolvePath(menuItem.path, singleRoute.path),
-        //         icon: getIcon(singleRoute.meta),
-        //         order: menuItem.order,
-        //     };
-        //     const visibleItems = singleRoute.children ? singleRoute.children.filter((item: RouteType) => item.name && !item.isHidden) : [];
+        if (route.name === 'home') {
+            // if (visibleChildren.length === 1) {
+            const singleRoute = visibleChildren[0];
+            menuItem = {
+                label: t(singleRoute.meta?.title as string),
+                key: singleRoute.name,
+                path: resolvePath(menuItem.path, singleRoute.path),
+                icon: getIcon(singleRoute.meta),
+                order: menuItem.order,
+            };
+            const visibleItems = singleRoute.children ? singleRoute.children.filter((item: RouteType) => item.name && !item.isHidden) : [];
 
-        //     if (visibleItems.length === 1) menuItem = getMenuItem(visibleItems[0], menuItem.path);
-        //     else if (visibleItems.length > 1)
-        //         menuItem.children = visibleItems.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
-        // } else {
-        menuItem.children = visibleChildren.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
-        // }
+            if (visibleItems.length === 1) menuItem = getMenuItem(visibleItems[0], menuItem.path);
+            else if (visibleItems.length > 1)
+                menuItem.children = visibleItems.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
+        } else {
+            menuItem.children = visibleChildren.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
+        }
 
         return menuItem;
     }
