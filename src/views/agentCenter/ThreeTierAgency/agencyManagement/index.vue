@@ -138,11 +138,7 @@
                             type="success"
                             onClick={() => setCommissionShareRatioHandle()}
                         />
-                        <IconButtton
-                            text={t('转移下级')}
-                            icon="ant-design:merge-outlined"
-                            type="info"
-                            onClick={() => transferubordinateHandle()}></IconButtton>
+                        <IconButton text={t('转移下级')} icon="ant-design:merge-outlined" type="info" onClick={() => transferubordinateHandle()} />
                         <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => deletehandle(rowData)} />
                     </NSpace>
                 );
