@@ -118,46 +118,6 @@ export const postReset2FA = makeRequest<null, Request_API.towFAStatusParams>({
     method: METHODS,
 });
 
-export const postViewLanguageMapping = makeRequest<Request_API.viewLanguageMappingParams, Request_API.viewLanguageMappingParams>({
-    url: COMPANY_PREFIX + 'company/merchant/viewLanguageMapping',
-    method: METHODS,
-});
-
-export const postaddLanguageMapping = makeRequest<null, Partial<Request_API.saveLanguageMappingParams>>({
-    url: COMPANY_PREFIX + 'company/merchant/addOrEditLanguageMapping',
-    method: METHODS,
-});
-
-export const postViewCurrencyMapping = makeRequest<Request_API.viewCurrencyMappingRes, Request_API.viewCurrencyMappingParams>({
-    url: COMPANY_PREFIX + 'company/merchant/viewCurrencyMapping',
-    method: METHODS,
-});
-export const postaddCurrencyMapping = makeRequest<null, Request_API.saveCurrencyMappingParams>({
-    url: COMPANY_PREFIX + 'company/merchant/addCurrencyMapping',
-    method: METHODS,
-});
-export const postaddMerchant = makeRequest<Request_API.addMerchantRes, Partial<Request_API.saveMerchantParams>>({
-    url: COMPANY_PREFIX + 'company/merchant/addMerchant',
-    method: METHODS,
-});
-
-export const postfindSysMultipleLanguageList = makeRequest<
-    Request_API.pageType<Request_API.sysLanguageListRes[]>,
-    Request_API.findSysMultipleLanguageListParams
->({
-    url: COMPANY_PREFIX + 'multiple/language/list',
-    method: METHODS,
-});
-
-export const postaddSysMultipleLanguage = makeRequest<null, Partial<Request_API.addSysMultipleLanguageParams[]>>({
-    url: COMPANY_PREFIX + 'multiple/language/add',
-    method: METHODS,
-});
-export const postupdateSysMultipleLanguage = makeRequest<null, Partial<Request_API.addSysMultipleLanguageParams[]>>({
-    url: COMPANY_PREFIX + 'multiple/language/update',
-    method: METHODS,
-});
-
 export const postqueryMerchantWalletPage = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
     url: MERCHANT_PREFIX + '/merchantWallet/queryMerchantWalletPage',
     method: METHODS,
@@ -294,5 +254,9 @@ export const postquerygameVenuDropDown = makeRequest<any, any>({
 });
 export const postquerygameCategoryDropDown = makeRequest<any, any>({
     url: MERCHANT_PREFIX + '/game/queryGameCategoryList',
+    method: METHODS,
+});
+export const postqueryactivitiesList = makeRequest<any, any>({
+    url: MERCHANT_PREFIX + 'merchant/active/list',
     method: METHODS,
 });
