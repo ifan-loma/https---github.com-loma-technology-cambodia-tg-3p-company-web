@@ -1,15 +1,14 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
+    import { TheIcon, IconButton } from '@/components/custom/index';
     import { useList, useMerchantsList } from '@/hooks';
-    import { postqueryMerchantWalletPage } from '@/api';
+    import { postqueryactivitiesList } from '@/api';
     const router = useRouter();
     const { t } = useI18n();
 
-    const params = ref<Request_API.generalControlWalletParams>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        walletNameZh: '',
     });
 
     const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, handleShowModal, getData } = useList<
@@ -17,7 +16,7 @@
         Request_API.generalControlWalletResult
     >({
         params,
-        queryMethod: postqueryMerchantWalletPage,
+        queryMethod: postqueryactivitiesList,
     });
 
     const { merchantList } = useMerchantsList();
@@ -25,37 +24,49 @@
     const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
         {
             title: t('活动名称'),
-            key: 'walletNameZh',
+            key: 'activeName',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('活动模板'),
-            key: 'walletNameEn',
+            key: 'activeType',
             width: 200,
             align: 'center',
         },
         {
             title: t('活动主标题'),
-            key: 'sort',
+            key: 'mainTitle',
             width: 150,
             align: 'center',
         },
         {
             title: t('活动对象'),
-            key: 'pcGameIconsUrl',
+            key: 'target',
             width: 200,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.pcGameIconsUrl}></CustomImage>;
+                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="error">{t('全部会员')}</NTag>;
+            },
+        },
+        {
+            title: t('活动时效'),
+            key: 'periodType',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="error">{t('限时')}</NTag>;
             },
         },
         {
             title: t('活动时间'),
-            key: 'createdTime',
+            key: 'periodType',
             width: 150,
             align: 'center',
+            render(row) {
+                row.activityTimeStart - row.activityTimeEnd;
+            },
         },
         {
             title: t('状态'),
@@ -63,7 +74,17 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                return (
+                    <NSwitch
+                        value={row.status}
+                        loading={row.loading}
+                        onUpdateValue={() => {
+                            {
+                                /* handleStatus(row); */
+                            }
+                        }}
+                    />
+                );
             },
         },
 

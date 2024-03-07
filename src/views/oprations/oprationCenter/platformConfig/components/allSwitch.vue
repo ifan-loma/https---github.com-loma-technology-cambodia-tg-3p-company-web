@@ -6,22 +6,18 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: any;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        agentGenerationSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+        agentGenerationSwitch: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
     };
 
     const postData = async () => {
@@ -33,6 +29,20 @@
             setLoading(false);
         }
     };
+    const _gerateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail.agentConfig[key];
+        }
+    };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                _gerateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -44,7 +54,7 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                <n-switch v-model:value="params.agentGenerationSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

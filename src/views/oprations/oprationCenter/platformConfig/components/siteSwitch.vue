@@ -1,28 +1,19 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: any;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        applicationMaintenanceSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
-
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const { formRef } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
@@ -33,6 +24,15 @@
             setLoading(false);
         }
     };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -42,9 +42,9 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+        <CustomForm ref="formRef" :model="params" @handle="postData">
+            <n-form-item :label="$t('平台注册开关')" :required="true" path="applicationMaintenanceSwitch">
+                <n-switch v-model:value="params.applicationMaintenanceSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

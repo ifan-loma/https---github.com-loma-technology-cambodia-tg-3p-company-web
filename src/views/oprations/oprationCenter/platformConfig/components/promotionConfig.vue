@@ -6,22 +6,22 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: any;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        agentRebateLevel1: 0,
+        agentRebateLevel2: 0,
+        agentRebateLevel3: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+        agentRebateLevel1: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        agentRebateLevel2: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        agentRebateLevel3: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
     };
 
     const postData = async () => {
@@ -33,6 +33,20 @@
             setLoading(false);
         }
     };
+    const _gerateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail.agentConfig[key];
+        }
+    };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                _gerateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -43,14 +57,14 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('人人代一级')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('人人代一级')" :required="true" path="agentRebateLevel1">
+                <n-input v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-            <n-form-item :label="$t('人人代二级')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('人人代二级')" :required="true" path="agentRebateLevel2">
+                <n-input v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-            <n-form-item :label="$t('人人代三级')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('人人代三级')" :required="true" path="agentRebateLevel3">
+                <n-input v-model:value="params.agentRebateLevel3" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

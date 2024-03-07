@@ -16,9 +16,9 @@
         subordinates,
         venuConfig,
     } from './components';
-    import {postapplicationSetting} from '@/api'
+    import { getapplicationSetting } from '@/api';
     const { t } = useI18n();
-
+    const curItemdetail = ref({});
     const tabs = [
         { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
         { name: 'memberCard', label: t('会员银行卡配置'), content: memberBankCard, id: 'memberBankCard' },
@@ -43,14 +43,11 @@
         }
     };
 
-    const _postapplicationSetting=async()=>{
-    const data=await postapplicationSetting({params:{}});
-    console.log('platformConfig data',data);
-    
-    }
-    _postapplicationSetting();
-
-
+    const _getapplicationSetting = async () => {
+        const { datas } = await getapplicationSetting();
+        curItemdetail.value = datas;
+    };
+    _getapplicationSetting();
 </script>
 
 <template>
@@ -65,7 +62,7 @@
 
         <n-space vertical class="mt-30">
             <div v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :id="tab.id" :is="tab.content" :label="tab.label"></component>
+                <component :id="tab.id" :is="tab.content" :label="tab.label" :curItemdetail="curItemdetail"></component>
                 <n-divider dashed class="mt-50" v-if="index < tabs.length - 1" />
             </div>
         </n-space>
