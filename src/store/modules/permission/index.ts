@@ -24,7 +24,6 @@ export const usePermissionStore = defineStore('permissionStore', {
     actions: {
         async getUserMenus() {
             const { datas } = await getUserMenus();
-            console.log(datas.data);
             this.userMenus = datas.data;
         },
         generateRoutes(route: RoutesType) {

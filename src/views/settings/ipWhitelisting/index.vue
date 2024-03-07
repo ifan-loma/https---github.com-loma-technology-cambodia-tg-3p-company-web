@@ -113,10 +113,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.filterType" :options="ipType" :placeholder="$t('请输入')" />
+                <n-select class="w-180" v-model:value="params.filterType" :options="ipType" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.filterName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.filterName" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

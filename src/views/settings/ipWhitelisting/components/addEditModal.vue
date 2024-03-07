@@ -50,10 +50,10 @@
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('IP')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t('请输入IP')" />
+                <CustomInput v-model:value="params.ip" :placeholder="$t('请输入IP')" />
             </n-form-item>
             <n-form-item :label="$t('备注')">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="100"

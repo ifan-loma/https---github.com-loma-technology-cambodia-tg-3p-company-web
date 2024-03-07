@@ -51,8 +51,8 @@
 
         if (!visibleChildren.length) return menuItem;
 
-        if (visibleChildren.length === 1) {
-            // 单个子路由处理
+        if (route.name === 'home') {
+            // if (visibleChildren.length === 1) {
             const singleRoute = visibleChildren[0];
             menuItem = {
                 label: t(singleRoute.meta?.title as string),
