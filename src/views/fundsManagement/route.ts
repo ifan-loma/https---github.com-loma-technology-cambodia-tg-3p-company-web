@@ -83,7 +83,7 @@ export default {
                     meta: {
                         title: '线上出款通道管理',
                     },
-                }
+                },
             ],
         },
         {
