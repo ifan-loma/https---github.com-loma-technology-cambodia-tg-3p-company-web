@@ -25,14 +25,10 @@
         },
     });
 
-    const attrs = useAttrs();
-
     const slots = useSlots();
 
-    const { type } = attrs;
-
     const blur = $event => {
-        if (!type || type === 'text' || type === 'textarea') {
+        if (props.type === 'text' || props.type === 'textarea') {
             inpValue.value = $event.target.value.trim();
             emit('blur');
         }
@@ -40,7 +36,7 @@
 </script>
 
 <template>
-    <n-input v-model:value="inpValue" v-bind="$attrs" @blur="blur">
+    <n-input v-bind="props" v-model:value="inpValue" @blur="blur">
         <template #[slotName] v-for="(slot, slotName) in slots">
             <slot :name="slotName" />
         </template>
