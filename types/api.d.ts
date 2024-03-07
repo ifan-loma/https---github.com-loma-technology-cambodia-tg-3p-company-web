@@ -1012,7 +1012,6 @@ declare namespace Request_API {
         vendorId?: number | string;
         channelName?: string;
         paymentTypeId?: number | string;
-
     }
 
     interface PaymentType extends ModelInterface {
@@ -1022,13 +1021,13 @@ declare namespace Request_API {
         paymentChannelId?: string;
         vendorId?: number;
         payerId?: number;
-        depositTypeId?: number
+        depositTypeId?: number;
         currencyId?: number;
         individualLimitMin?: number;
         individualLimitMax?: number;
         fixedAmount?: number;
         dailyLimit?: number;
-        singleLimit?: number
+        singleLimit?: number;
         weighting?: number;
         publicKey?: string;
         privateKey?: string;
@@ -1082,5 +1081,35 @@ declare namespace Request_API {
         activeDetail: string;
 
         fileUrl?: string;
+    }
+
+    interface DisbursementSearchParams extends CommonSearchParams {
+        searchType?: number;
+        searchInput?: string
+        orderNumber?: string;
+        searchTimeType?: number;
+        operatedBy?: string;
+        auditedBy?: string;
+        status?: number | string;
+
+    }
+
+    interface Disbursement extends ModelInterface {
+        account?: string;
+        phoneNumber?: number;
+        cardNumber?: string;
+        accountName?: string;
+        bankName?: string;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        actualAmount?: number;
+        commission?: number;
+        orderCreated?: string
+        status?: number;
+        auditedBy?: string;
+        auditedAt?: string;
+        operatedBy?: string;
+        remark?: string;
+        payoutedAt?: string;
     }
 }

@@ -37,7 +37,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteIp,
-                text: '确定解除IP白名单',
+                text: '确定解除IP黑名单',
                 successText: '操作成功',
             },
         ],
