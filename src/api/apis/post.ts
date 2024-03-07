@@ -48,7 +48,7 @@ export const postmenuSaveOrUpdate = makeRequest<null, Request_API.menuSaveOrUpda
 });
 
 export const postgeneralControlWalletSaveOrUpdate = makeRequest<null, Request_API.saveGeneralControlWalletParams>({
-    url: COMPANY_PREFIX + 'generalControlWallet/saveOrUpdateGeneralControlWallet',
+    url: MERCHANT_PREFIX + 'merchantWallet/editWallet',
     method: METHODS,
 });
 
@@ -177,8 +177,8 @@ export const getMerchantConfigurationList = makeRequest<Request_API.MerchantConf
     url: COMPANY_PREFIX + 'gameVenueConfiguration/list',
     method: METHODS,
 });
-export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: COMPANY_PREFIX + 'gameVenue/queryGameVenueList',
+export const postfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
+    url: MERCHANT_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 
@@ -203,7 +203,7 @@ export const getAllGameCategoryList = makeRequest<Request_API.GameCategory[]>({
 });
 
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
-    url: MERCHANT_PREFIX + 'game/queryGameListPage',
+    url: MERCHANT_PREFIX + 'game/queryMerchantListPage',
     method: METHODS,
 });
 
@@ -252,7 +252,7 @@ export const postupdatePayerStatus = makeRequest<null, Partial<Request_API.statu
 });
 
 export const postqueryGameVenueList = makeRequest<Request_API.pageType<Request_API.queryGameVenueListRes[]>>({
-    url: GAME_PREFIX + 'gameVenue/queryGameVenueList/v1',
+    url: GAME_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 
@@ -272,10 +272,6 @@ export const postaddOrUpdateSmsChannelConfig = makeRequest<null, Partial<Request
 
 export const postverificationCodes = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
     url: COMPANY_PREFIX + 'smsChannelConfig/listVerificationCodes',
-    method: METHODS,
-});
-export const postapplicationSetting = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
-    url: MERCHANT_PREFIX + 'application/setting/1001',
     method: METHODS,
 });
 

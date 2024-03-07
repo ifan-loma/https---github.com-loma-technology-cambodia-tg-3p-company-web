@@ -1,7 +1,7 @@
 import makeRequest from '../request';
 
 const METHODS = 'get';
-
+const MERCHANT_PREFIX = 'merchant-backend-center/';
 const USER_PREFIX = '/api-user/';
 const PREFIX = '/api-company-backend/';
 
@@ -122,3 +122,8 @@ export const gettemplateDetail = (type: number) => {
         method: METHODS,
     })();
 };
+
+export const getapplicationSetting = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>>({
+    url: MERCHANT_PREFIX + 'application/setting',
+    method: METHODS,
+});

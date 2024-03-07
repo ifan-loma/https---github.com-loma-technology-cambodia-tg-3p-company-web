@@ -536,24 +536,25 @@ declare namespace Request_API {
 
     interface generalControlWalletResult {
         id: number;
-        walletNameZh: string;
+        walletNameCn: string;
         walletNameEn: string;
-        status: number | null;
-        sort: number;
-        pcGameIconsUrl: string;
-        mobileterminalGameIconsUrl: string;
+        walletStatus: number | null;
+        walletSort: number;
+        walletImgPc: string;
+        walletImgApp: string;
         updatedTime: string;
         updatedBy: string;
     }
 
     interface saveGeneralControlWalletParams {
         id?: number | null;
-        walletNameZh: string;
+        walletNameCn: string;
         walletNameEn: string;
-        status: number | null;
-        sort: number | null;
-        pcGameIconsUrl: string;
-        mobileterminalGameIconsUrl: string;
+        walletStatus: number | null;
+        controlStatus: number | null;
+        walletSort: number | null;
+        walletImgPc: string;
+        walletImgApp: string;
     }
 
     interface merchantDetailsRes {
@@ -867,6 +868,7 @@ declare namespace Request_API {
         gameCategoryCn?: string;
         gameCategoryEn?: string;
         status?: number;
+        merchantStatus?: number;
         gameImgApp?: string;
         gameImgPc?: string;
         gameImgAppFile?: File;
@@ -881,7 +883,8 @@ declare namespace Request_API {
         gameIconCn?: string;
         gameIconEn?: string;
         gameSort?: number;
-        // status?: number;
+        status: number;
+        merchantStatus: number;
         gameIconApp?: string;
         gameIconPc?: string;
         gameImgAppFile?: File;

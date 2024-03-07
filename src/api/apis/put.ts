@@ -1,6 +1,7 @@
 import makeRequest from '../request';
 
 const METHODS = 'put';
+const MERCHANT_PREFIX = 'merchant-backend-center/';
 
 const BACKEND_PREFIX = '/api-company-backend/';
 const USER_PREFIX = '/api-user/';
@@ -35,7 +36,7 @@ export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMercha
     method: METHODS,
 });
 export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
-    url: BACKEND_PREFIX + 'gameVenue/update',
+    url: MERCHANT_PREFIX + 'gameVenue/update',
     method: METHODS,
 });
 

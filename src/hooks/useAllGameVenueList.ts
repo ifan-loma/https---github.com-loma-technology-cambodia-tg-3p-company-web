@@ -1,4 +1,4 @@
-import { getfindAllGameVenue } from '@/api';
+import { postfindAllGameVenue } from '@/api';
 
 export default function useAllGameVenueList() {
     const gameVenueList = ref<Request_API.GameVenue[]>([]);

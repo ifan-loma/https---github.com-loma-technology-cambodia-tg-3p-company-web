@@ -124,7 +124,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('显示状态')" label-placement="left" :show-feedback="false">
+            <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
@@ -150,12 +150,6 @@
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('重置') }}
-            </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
