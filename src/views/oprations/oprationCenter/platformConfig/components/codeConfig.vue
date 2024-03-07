@@ -6,22 +6,20 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: any;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        turnoverResetSettingValue: 0,
+        turnoverMagnificationValue: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { formRef, submit, validate } = useCustomForm();
+    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+        turnoverResetSettingValue: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        turnoverMagnificationValue: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
     };
 
     const postData = async () => {
@@ -33,6 +31,15 @@
             setLoading(false);
         }
     };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -43,11 +50,11 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="turnoverResetSettingValue">
+                <n-input v-model:value="params.turnoverResetSettingValue" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-            <n-form-item :label="$t('打码倍率')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
+                <n-input v-model:value="params.turnoverMagnificationValue" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

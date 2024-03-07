@@ -173,18 +173,6 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <!-- <n-button type="info" @click="showGameCategoryModal()" v-auth="'class'">
-                <template #icon>
-                    <TheIcon icon="ant-design:appstore-add-outlined" />
-                </template>
-                {{ $t('游戏分类管理') }}
-            </n-button> -->
-            <!-- <n-button type="info" @click="handleShowModal()" v-auth="'add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
-            </n-button> -->
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <addModal
