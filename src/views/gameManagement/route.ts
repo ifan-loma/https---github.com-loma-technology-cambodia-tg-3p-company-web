@@ -6,16 +6,16 @@ export default {
     name: 'gameManagement',
     path: '/gameManagement',
     component: Layout,
-    redirect: '/gameManagement/gameVenuManagement',
+    redirect: '/gameManagement/gameVenueManagement',
     meta: {
         title: '游戏管理',
         order: 5,
     },
     children: [
         {
-            name: 'gameVenuManagement',
-            path: 'gameVenuManagement',
-            component: () => import('./gameVenuManagement/index.vue'),
+            name: 'gameVenueManagement',
+            path: 'gameVenueManagement',
+            component: () => import('./gameVenueManagement/index.vue'),
             meta: {
                 title: '游戏场馆管理',
             },
@@ -29,9 +29,9 @@ export default {
             },
         },
         {
-            name: 'game',
-            path: 'game',
-            component: () => import('./game/index.vue'),
+            name: 'allGameManagement',
+            path: 'allGameManagement',
+            component: () => import('./allGameManagement/index.vue'),
             meta: {
                 title: '游戏管理',
             },

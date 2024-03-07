@@ -68,11 +68,13 @@
         dataList,
         tableLoading,
         searchLoading,
+        exportLoading,
         resetLoading,
         pagination,
         rowKey,
         handleQuery,
         handleReset,
+        handleExporttable,
         getData,
         handleupdateRange,
     } = useList<Request_API.merchantListParams, Request_API.merchantListRes | Request_API.MerchantCompleteDataRes>({
@@ -110,7 +112,7 @@
                                 {row.merchantName}
                             </n-badge>
                         </div> */}
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
@@ -128,7 +130,7 @@
                 return (
                     <div class="flex">
                         <div class="flex-1 f-c-c">{row.merchantName}</div>
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
@@ -146,7 +148,7 @@
                 return (
                     <div class="flex">
                         <div class="flex-1 f-c-c">{row.merchantName}</div>
-                        <n-button quaternary circle type="info">
+                        <n-button quaternary circle type="info" onClick={() => copy(row.merchantName)}>
                             {{
                                 icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                             }}
@@ -390,7 +392,6 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员姓名')">
                     <n-input v-model:value="params.searchInput" />
                 </n-form-item>
-
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号状态')">
                     <n-select class="w-180" v-model:value="params.onlineStatus" :options="accountStatus" />
                 </n-form-item>
@@ -402,11 +403,10 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
-
                 <n-form-item :label="$t('VIP等级')" label-placement="left" :show-feedback="false">
-                    <n-input class="!w-120" :placeholder="t('最小数值')" v-model:value="params.minAmount" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-100" :placeholder="t('最小数值')" v-model:value="params.minAmount" :allow-input="onlyAllowNumber" />
                     <span class="ml-4 mr-4">--</span>
-                    <n-input class="!w-120" :placeholder="t('最大数值')" v-model:value="params.maxAmount" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-100" :placeholder="t('最大数值')" v-model:value="params.maxAmount" :allow-input="onlyAllowNumber" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('基层代理')">
                     <n-input v-model:value="params.searchInput" />
@@ -415,25 +415,12 @@
                     <n-select class="w-180" v-model:value="params.onlineStatus" :options="terminalList" />
                 </n-form-item>
                 <n-form-item :label="$t('离线天数')" label-placement="left" :show-feedback="false">
-                    <n-input class="!w-120" :placeholder="t('最小数值')" v-model:value="params.minAmount" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-100" :placeholder="t('最小数值')" v-model:value="params.minAmount" :allow-input="onlyAllowNumber" />
                     <span class="ml-4 mr-4">--</span>
-                    <n-input class="!w-120" :placeholder="t('最大数值')" v-model:value="params.maxAmount" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-100" :placeholder="t('最大数值')" v-model:value="params.maxAmount" :allow-input="onlyAllowNumber" />
                 </n-form-item>
-                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:search-outlined" />
-                    </template>
-                    {{ $t('查询') }}
-                </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('重置') }}
-                </n-button>
             </n-space>
-            <n-space class="mt-10">
-                <label class="text-15">{{ $t('操作') }}:</label>
+            <n-space>
                 <n-button @click="handleDialog('reset')" type="primary">
                     <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
                     {{ $t('重置登录密码') }}
@@ -467,6 +454,24 @@
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('打码清零') }}
+                </n-button>
+                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:search-outlined" />
+                    </template>
+                    {{ $t('查询') }}
+                </n-button>
+                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:reload-outlined" />
+                    </template>
+                    {{ $t('重置') }}
+                </n-button>
+                <n-button type="default" :loading="exportLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:reload-outlined" />
+                    </template>
+                    {{ $t('导出') }}
                 </n-button>
             </n-space>
         </n-space>

@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { editModal } from './components';
+    import { addModal } from './components';
     import { useList } from '@/hooks';
     import { getGameList } from '@/api';
 
@@ -11,9 +11,7 @@
     }
 
     const { t } = useI18n();
-
     const router = useRoute();
-
     const status = [
         { value: '', label: t('请选择') },
         { value: 1, label: t('开启') },
@@ -23,7 +21,7 @@
 
     const params = ref({
         gameName: '',
-        gameVenueId: parseInt(router.params.gameVenueId as string),
+        gameVenueId: parseInt(router.query.id as string),
         pageNum: 1,
         pageSize: 20,
     });
@@ -55,18 +53,6 @@
         },
         {
             title: t('英文名称'),
-            key: 'gameNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('所属场馆'),
-            key: 'gameNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('所属分类'),
             key: 'gameNameEn',
             width: 200,
             align: 'center',
@@ -173,7 +159,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <editModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
+        <addModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

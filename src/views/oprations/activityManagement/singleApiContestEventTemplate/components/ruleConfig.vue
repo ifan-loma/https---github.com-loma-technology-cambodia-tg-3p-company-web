@@ -1,5 +1,5 @@
-<script lang="ts" setup>
-    import type { FormRules, NDatePicker } from 'naive-ui';
+<script lang="tsx" setup>
+    import { type DataTableColumns, type FormItemRule, type FormItemInst, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
 
@@ -22,6 +22,50 @@
         ],
     };
 
+    const data = [
+        { id: 1, name: 1111 },
+        { id: 2, name: 2222 },
+        { id: 3, name: 333 },
+        { id: 4, name: 443534 },
+        { id: 5, name: 566 },
+    ];
+
+    const columns: DataTableColumns<any> = [
+        {
+            title: t('等级'),
+            key: 'id',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('限定本金（¥）'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('报名费'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('报名费'),
+            key: 'name',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            },
+        },
+    ];
+
     const postData = async () => {
         setLoading(true);
         try {
@@ -34,7 +78,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-550">
+    <n-card class="flex-1 p-5 max-w-1000 h-600">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动api')" :required="true" path="ip">
@@ -46,6 +90,15 @@
                     <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
+            <n-space class="mb-10">
+                <n-button @click="postData" type="info" :loading="loading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                    </template>
+                    {{ $t('添加') }}
+                </n-button>
+                <CustomdataTable max-height="550" min-height="550" :columns="columns" :data="data" />
+            </n-space>
         </CustomForm>
     </n-card>
 </template>

@@ -111,7 +111,7 @@
     <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
             <n-form-item :label="$t('用户账号')" path="userName">
-                <n-input
+                <CustomInput
                     v-model:value="params.userName"
                     :placeholder="$t('5-15个字母和数字组合')"
                     :disabled="isEdit ? true : false"
@@ -138,7 +138,7 @@
                 </n-radio-group>
             </n-form-item>
             <n-form-item :label="$t('备注')">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
                     :placeholder="$t('100字以内')"
