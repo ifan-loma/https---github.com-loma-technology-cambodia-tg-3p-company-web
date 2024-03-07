@@ -1,18 +1,15 @@
 <script lang="ts" setup>
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    import { putresetPassword } from '@/api';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.UsersListResult>;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        curItemdetail: () => ({}),
         show: false,
     });
     const emit = defineEmits<Emits>();
@@ -54,13 +51,13 @@
     const _resetPassword = async () => {
         setModalLoading(true);
         try {
-            await putresetPassword({
-                params: {
-                    id: props.curItemdetail.id,
-                    newPassword: params.value.newPassword,
-                    confirmPassword: params.value.confirmPassword,
-                },
-            });
+            // await putresetPassword({
+            //     params: {
+            //         id: props.curItemdetail.id,
+            //         newPassword: params.value.newPassword,
+            //         confirmPassword: params.value.confirmPassword,
+            //     },
+            // });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
         } finally {
