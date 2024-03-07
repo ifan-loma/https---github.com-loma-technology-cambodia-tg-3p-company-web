@@ -2,7 +2,7 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { getGameList } from '@/api';
+    import { postqueryAbnormalRecords } from '@/api';
 
     interface Params {
         gameName: string;
@@ -21,8 +21,6 @@
     ];
 
     const params = ref({
-        gameName: '',
-        gameVenueId: parseInt(router.params.gameVenueId as string),
         pageNum: 1,
         pageSize: 20,
     });
@@ -41,7 +39,7 @@
         getData,
     } = useList<Params, Request_API.Game>({
         params,
-        queryMethod: getGameList,
+        queryMethod: postqueryAbnormalRecords,
     });
 
     const columns: DataTableColumns<Request_API.Game> = [

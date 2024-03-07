@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -12,6 +11,7 @@
         ip: '',
         remark: '',
     };
+    const { gameVenueList } = useGameVenueList();
     const { t } = useI18n();
     const props = defineProps<Props>();
     const { formRef, submit } = useCustomForm();
@@ -36,23 +36,18 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-300">
+    <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <h1 class="mb-20 flex-y-center text-20">
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('PM')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('AG')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-            <n-form-item :label="$t('WM')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
-            </n-form-item>
-
+            <template v-for="item in gameVenueList" :key="item">
+                <n-form-item :label="item.gameCategoryEn" :required="true" path="ip">
+                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item>
+            </template>
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
