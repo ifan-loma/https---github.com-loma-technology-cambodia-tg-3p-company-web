@@ -98,9 +98,15 @@
                     <n-input v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" />
                 </n-form-item-gi>
             </n-grid>
+
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
                     <n-input-number v-model:value="params.sort" :min="0" :showButton="false" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
+                    {{ params.status ? $t('启用') : $t('维护') }}
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')">

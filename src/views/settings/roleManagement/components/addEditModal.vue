@@ -124,10 +124,10 @@
     <CustomModal v-model:show="showModal" class="w-600" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :rules="rules" :model="params" @handle="handleConfirm">
             <n-form-item path="name" :label="$t('角色名称')">
-                <n-input v-model:value="params.name" :placeholder="$t('请输入角色名称')" />
+                <CustomInput v-model:value="params.name" :placeholder="$t('请输入角色名称')" />
             </n-form-item>
             <n-form-item :label="$t('角色描述')" path="remarks">
-                <n-input
+                <CustomInput
                     type="textarea"
                     show-count
                     v-model:value="params.remarks"

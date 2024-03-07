@@ -143,16 +143,16 @@
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
-                            onClick={() => router.push('/gameManagement/game/' + row.id)}
+                            onClick={() => router.push({ name: 'allGameManagement', query: { id: row.id } })}
                         />
-                        {/* <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" /> */}
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>
                 );
             },
         },
     ];
 
-    usekeepAlive('gameVenueManagement', 'gameManagement');
+    usekeepAlive('gameVenueManagement', 'allGameManagement');
 </script>
 
 <template>
@@ -194,7 +194,7 @@
             :curItemdetail="curItemdetail"
             :allGameCategoryList="allGameCategoryList"
             :gameVenueWalletList="gameVenueWalletList" />
-        <!-- <categoryModal v-model:show="showCategoryModal" /> -->
+        <categoryModal v-model:show="showCategoryModal" />
     </CommonPage>
 </template>
 

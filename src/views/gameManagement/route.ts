@@ -29,14 +29,12 @@ export default {
             },
         },
         {
-            name: 'gameManagement',
-            path: 'game/:gameVenueId',
-            component: () => import('./gameManagement/index.vue'),
+            name: 'allGameManagement',
+            path: 'allGameManagement',
+            component: () => import('./allGameManagement/index.vue'),
             meta: {
                 title: '游戏管理',
-                activeMenu: 'gameVenuManagement',
             },
-            isHidden: true,
         },
         {
             name: 'bettingSlip',

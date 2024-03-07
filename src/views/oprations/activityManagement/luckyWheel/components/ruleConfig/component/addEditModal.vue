@@ -35,7 +35,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增游戏'), t('编辑游戏')],
+        title: [t('添加奖品'), t('编辑奖品')],
     });
     const { formRef, validate, submit } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.Game>(initialParams, props);
@@ -109,43 +109,37 @@
     <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('中文名称')" path="gameNameCn" :required="true">
+                <n-form-item-gi :span="12" :label="$t('位置')" path="gameNameCn" :required="true">
                     <n-input v-model:value="params.gameNameCn" :placeholder="$t('请输入中文名称')" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('英文名称')" path="gameNameEn" :required="true">
+                <n-form-item-gi :span="12" :label="$t('奖品中文名称')" path="gameNameEn" :required="true">
                     <n-input v-model:value="params.gameNameEn" :placeholder="$t('请输入英文名称')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('排序')" path="gameSort">
+                <n-form-item-gi :span="12" :label="$t('奖品英文名称')" path="gameSort">
                     <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('游戏编码')" path="gameCode" :required="true">
+                <n-form-item-gi :span="12" :label="$t('奖品柬文名称')" path="gameCode" :required="true">
                     <n-input v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
-            <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.gameEnable" name="gameEnable" path="gameEnable">
-                    <n-space>
-                        <n-radio :value="0">{{ $t('启用') }}</n-radio>
-                        <n-radio :value="1">{{ $t('维护') }}</n-radio>
-                        <n-radio :value="2">{{ $t('下架') }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('PC游戏图标')" path="gameIconPc" :required="true">
-                    <Customupload v-model:src="params.gameIconPc" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('奖品类型')" path="gameSort">
+                    <n-select class="w-100%" v-model:value="params.gameSort" :options="[]" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('移动端游戏图标')" path="gameIconApp" :required="true">
-                    <Customupload v-model:src="params.gameIconApp" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('金额')" path="gameCode" :required="true">
+                    <n-input v-model:value="params.gameCode" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="12" :label="$t('免费转中奖概率权重')" path="gameSort">
+                    <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('超级转中奖概率权重')" path="gameCode" :required="true">
+                    <n-input v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
-        <n-space vertical align="center" mb-10>
-            <div class="text-12 color-#d03030">
-                {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-            </div>
-        </n-space>
     </CustomModal>
 </template>

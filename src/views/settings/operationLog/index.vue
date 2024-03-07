@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NTag } from 'naive-ui';
-    import { getToday, getYesterday, getMonth, getLastMonth } from '@/utils';
     import { postOperationLogs } from '@/api';
-    import { useLoading, useList } from '@/hooks';
+    import { useList, useLoading } from '@/hooks';
+    import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
+    import { NTag, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
@@ -196,7 +196,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.userId" />
             </n-form-item>
             <n-form-item :label="$t('操作时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

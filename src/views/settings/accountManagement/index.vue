@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal, resetPasswordModal } from './components';
-    import { getfindUsers, getRolesList, postbatchturnon2FA, postbatchturnoff2FA, postbatchReset2FA, postTurnonoff2FA, postReset2FA } from '@/api';
+    import { getRolesList, getfindUsers, postReset2FA, postTurnonoff2FA, postbatchReset2FA, postbatchturnoff2FA, postbatchturnon2FA } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal, resetPasswordModal } from './components';
 
     const { t } = useI18n();
 
@@ -244,7 +244,7 @@
                     <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="name" value-field="id" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('用户账号')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
+                    <CustomInput class="!w-150" type="text" v-model:value="params.userName" />
                 </n-form-item>
                 <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
