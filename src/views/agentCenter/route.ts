@@ -210,16 +210,7 @@ export default {
                     meta: {
                         title: '会员溢出申请审核',
                     },
-                    children: [
-                        {
-                            name: 'MembershipOverflowAffirmation',
-                            path: 'MembershipOverflowAffirmation',
-                            component: () => import('./unlimitedAgents/MemberOverflowRequestReview/MembershipOverflowAffirmation/index.vue'),
-                            meta: {
-                                title: '会员溢申明',
-                            },
-                        },
-                    ],
+                    component: () => import('./unlimitedAgents/MemberOverflowRequestReview/index.vue'),
                 },
             ],
         },
