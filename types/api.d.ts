@@ -266,12 +266,11 @@ declare namespace Request_API {
     interface ipParams {
         pageNum: number;
         pageSize: number;
-        filterType: number | null;
-        filterName: string;
+        updatedBy?: string;
         startTime: string;
         endTime: string;
     }
-    interface ipWhitelistResult {
+    interface ipBlacklistResult {
         id: number;
         createdTime: string;
         updatedTime: string;
@@ -947,6 +946,106 @@ declare namespace Request_API {
         description: string;
     }
 
+    interface CommonSearchParams {
+        pageNum: number;
+        pageSize: number;
+        startTime: string;
+        endTime: string;
+    }
+
+    interface BankAccessSearchParams extends CommonSearchParams {
+        bankName?: string;
+    }
+
+    interface Bank extends ModelInterface {
+        bankName?: string;
+        icon?: string;
+        remark?: string;
+        status?: number;
+        cardHolderName?: string;
+        cardNumber?: string;
+        sort?: number;
+        minWithdrawal?: number;
+        maxOutgoing?: number;
+        minReceipt?: number;
+        maxReceipt?: number;
+        maxCollection?: number;
+        collectionWarning?: number;
+        uses?: number;
+        collectionStatus?: number;
+        currentCollection?: number;
+        remainingCredit?: number;
+    }
+
+    interface ReceivingBankSearchParams extends CommonSearchParams {
+        bankName?: string;
+        cardNumber?: string;
+        cardHolderName?: string;
+        uses?: number | string;
+    }
+
+    interface PayerSearchParams extends CommonSearchParams {
+        payers?: number | string;
+        depositStatus?: number | string;
+        withdrawalStatus?: number | string;
+        merchantNumber?: string;
+    }
+
+    interface Payer extends ModelInterface {
+        payerName?: string;
+        merchantNumber?: string;
+        depositStatus?: number;
+        withdrawalStatus?: number;
+    }
+
+    interface DepositTabSearchParams extends CommonSearchParams {
+        signatureName?: string;
+    }
+
+    interface DepositTab extends ModelInterface {
+        signatureName?: string;
+        icon?: string;
+        sort?: number;
+        status?: number;
+    }
+
+    interface PaymentTypeSearchParams extends CommonSearchParams {
+        status?: number | string;
+        paymentMethodId?: number | string;
+        paymentCompany?: string;
+        currencyId?: number | string;
+        vendorId?: number | string;
+        channelName?: string;
+        paymentTypeId?: number | string;
+    }
+
+    interface PaymentType extends ModelInterface {
+        name?: string;
+        paymentTypeId?: string;
+        paymentCompany?: string;
+        paymentChannelId?: string;
+        vendorId?: number;
+        payerId?: number;
+        depositTypeId?: number;
+        currencyId?: number;
+        individualLimitMin?: number;
+        individualLimitMax?: number;
+        fixedAmount?: number;
+        dailyLimit?: number;
+        singleLimit?: number;
+        weighting?: number;
+        publicKey?: string;
+        privateKey?: string;
+        requestUrl?: string;
+        fallbackUrl?: string;
+        resultUrl?: string;
+        remark?: string;
+        status?: number | string;
+        order?: number;
+        superScript?: string;
+        depositTabId?: number;
+    }
+
     interface saveTemplateParams {
         id?: number;
         activeTemplateType: number;
@@ -987,5 +1086,35 @@ declare namespace Request_API {
         activeDetail: string;
 
         fileUrl?: string;
+    }
+
+    interface DisbursementSearchParams extends CommonSearchParams {
+        searchType?: number;
+        searchInput?: string
+        orderNumber?: string;
+        searchTimeType?: number;
+        operatedBy?: string;
+        auditedBy?: string;
+        status?: number | string;
+
+    }
+
+    interface Disbursement extends ModelInterface {
+        account?: string;
+        phoneNumber?: number;
+        cardNumber?: string;
+        accountName?: string;
+        bankName?: string;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        actualAmount?: number;
+        commission?: number;
+        orderCreated?: string
+        status?: number;
+        auditedBy?: string;
+        auditedAt?: string;
+        operatedBy?: string;
+        remark?: string;
+        payoutedAt?: string;
     }
 }

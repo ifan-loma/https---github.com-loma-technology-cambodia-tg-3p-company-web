@@ -119,14 +119,6 @@ export default {
             },
             children: [
                 {
-                    name: 'WithdrawalReviewInstructions',
-                    path: 'WithdrawalReviewInstructions',
-                    component: () => import('./FundingReview/WithdrawalReviewInstructions/index.vue'),
-                    meta: {
-                        title: '提款审核说明',
-                    },
-                },
-                {
                     name: 'MemberWithdrawalAudit',
                     path: 'MemberWithdrawalAudit',
                     component: () => import('./FundingReview/MemberWithdrawalAudit/index.vue'),

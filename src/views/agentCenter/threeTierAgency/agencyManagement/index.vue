@@ -206,7 +206,6 @@
     //重置密码
     const showReset = ref(false);
     const resetPasswordHandle = () => {
-        isSecondary.value = '1';
         if (curItemdetail.value.id) {
             showReset.value = true;
         } else {
@@ -216,7 +215,6 @@
 
     //重置谷歌验证码
     const resetGoogleCodeHandle = () => {
-        isSecondary.value = '2';
         if (!curItemdetail.value.id) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
             return;
@@ -252,12 +250,10 @@
             },
         });
     };
-    const isSecondary = ref('');
 
     //创建代理
     const createAgentShow = ref(false);
     const createAgentHandle = () => {
-        isSecondary.value = '3';
         createAgentShow.value = true;
     };
 
@@ -320,19 +316,19 @@
         </n-space>
 
         <n-space inline class="mb-10" justify="start">
-            <n-button type="info" @click="resetPasswordHandle" :secondary="isSecondary !== '1'">
+            <n-button type="info" @click="resetPasswordHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 重置密码
             </n-button>
-            <n-button type="info" @click="resetGoogleCodeHandle" :secondary="isSecondary !== '2'">
+            <n-button type="info" @click="resetGoogleCodeHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 重置谷歌验证码
             </n-button>
-            <n-button type="info" @click="createAgentHandle" :secondary="isSecondary !== '3'">
+            <n-button type="info" @click="createAgentHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-outlined" :size="16" />
                 </template>
