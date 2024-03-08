@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { postactivityActiveListDropDown } from '@/api';
+    import { getactivityActiveList } from '@/api';
     import singleApiContestEventTemplate from '../singleApiContestEventTemplate/index.vue';
     import firstDepositDesignatedVenueEventTemplate from '../firstDepositDesignatedVenueEventTemplate/index.vue';
     import streamingSingleApiCampaignTemplates from '../streamingSingleApiCampaignTemplates/index.vue';
@@ -19,11 +19,11 @@
         { value: 6, label: t('单一api流水活动Single api statement activity '), component: streamingSingleApiCampaignTemplates },
     ];
 
-    const _postactivityActiveListDropDown = async () => {
-        const { datas } = await postactivityActiveListDropDown({ params: {} });
+    const _getactivityActiveListDropDown = async () => {
+        const { datas } = await getactivityActiveList();
         console.log('datas1111', datas);
     };
-    _postactivityActiveListDropDown;
+    _getactivityActiveListDropDown();
 </script>
 
 <template>

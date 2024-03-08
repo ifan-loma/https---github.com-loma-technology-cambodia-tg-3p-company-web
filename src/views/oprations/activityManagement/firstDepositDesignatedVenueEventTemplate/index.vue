@@ -52,14 +52,12 @@
 
     const updateData = (data, tabName) => {
         tabData[tabName] = data;
-        console.log('tabData', tabData);
     };
 
     const saveAll = async () => {
         const allData = Object.values(tabData).reduce((acc, tab) => {
             return { ...acc, ...tab };
         }, {});
-        console.log('allData:', allData);
         await saveTemplate({ params: allData });
     };
 </script>

@@ -264,7 +264,3 @@ export const saveTemplate = makeRequest<any, any>({
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });
-export const postactivityActiveListDropDown = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
-    method: METHODS,
-});
