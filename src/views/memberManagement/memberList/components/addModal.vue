@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
     import { noSideSpace } from '@/utils/common';
-    import { postaddMerchant, getgenerateMerchantSerialNumber } from '@/api';
+    import { getgenerateMerchantSerialNumber } from '@/api';
     import { useCustomModal, useParams, useCustomForm } from '@/hooks';
     import { useLangStore } from '@/store';
     import { agentModeOptions } from '@/constant';
