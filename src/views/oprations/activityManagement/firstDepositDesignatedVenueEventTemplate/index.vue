@@ -8,7 +8,7 @@
             activityName: '',
             mainTitleCn: '',
             detailUrl: '',
-            targetType: '',
+            targetType: 0,
             periodType: 0,
             activityTimeStart: '2024-03-08 23:59:59',
             activityTimeEnd: '',
