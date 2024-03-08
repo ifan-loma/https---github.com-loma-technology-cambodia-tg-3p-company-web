@@ -2,18 +2,20 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-08 12:58:58
+ * @LastEditTime: 2024-03-08 15:21:34
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\BankCardManagement\index.vue
 -->
 <script lang="tsx" setup>
     import { postOperationLogs } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, useClipboard } from '@/hooks';
     import { DataTableColumns, NSpace, NSwitch, NButton } from 'naive-ui';
     import { unbind } from './components';
 
     const { t } = useI18n();
+
+    const { copy } = useClipboard();
 
     const params = ref<Request_API.operationLogParams>({
         pageNum: 1,
@@ -42,6 +44,9 @@
             operationPageName: '34324',
             operationType: '23423',
             status: true,
+            cardNumber: '4654654654644456456',
+            account: '6656565255232',
+            acountName: '猫妈妈',
         },
     ]);
 
@@ -54,18 +59,76 @@
             },
             {
                 title: t('银行卡号 '),
-                key: 'operationType',
+                key: 'cardNumber',
                 align: 'center',
+                render(rowData: any) {
+                    return (
+                        <div class="flex">
+                            <div class="flex-1 f-c-c">{rowData.cardNumber}</div>
+                            <n-button quaternary circle type="info" onClick={() => copy(rowData.cardNumber)}>
+                                {{
+                                    icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
+                                }}
+                            </n-button>
+                        </div>
+                    );
+                },
             },
             {
-                title: t('当前绑定代理账号/代理姓名'),
+                title: () => {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {t('当前绑定代理账号')}
+                            </NButton>
+                            <NButton text text-color="black">
+                                {t('代理姓名')}
+                            </NButton>
+                        </NSpace>
+                    );
+                },
                 key: 'operationDescription',
                 align: 'center',
+                render(rowData: any) {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {rowData.account}
+                            </NButton>
+                            <NButton text text-color="black">
+                                {rowData.acountName}
+                            </NButton>
+                        </NSpace>
+                    );
+                },
             },
             {
-                title: t('代理提款成功次数/代理提款被拒次数'),
+                title: () => {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {t('代理提款成功次数')}
+                            </NButton>
+                            <NButton text text-color="black">
+                                {t('代理提款被拒次数')}
+                            </NButton>
+                        </NSpace>
+                    );
+                },
                 key: 'operated',
                 align: 'center',
+                render(rowData: any) {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {rowData.userName}
+                            </NButton>
+                            <NButton text text-color="black">
+                                {rowData.time}
+                            </NButton>
+                        </NSpace>
+                    );
+                },
             },
             {
                 title: t('代理提款总金额'),
