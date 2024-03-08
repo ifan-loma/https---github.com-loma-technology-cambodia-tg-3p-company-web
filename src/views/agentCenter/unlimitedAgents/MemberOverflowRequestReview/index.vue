@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { postOperationLogs } from '@/api';
-    import { useList } from '@/hooks';
+    import { useList, useClipboard } from '@/hooks';
     import { getToday } from '@/utils';
     import { type DataTableColumns, NSpace, NButton } from 'naive-ui';
 
@@ -41,6 +41,7 @@
             userName: 'admin',
             time: '2024-01-12 12:25:06',
             applyAgency: '31242348237489',
+            overflowAccount: '165456456512',
         },
     ];
 
