@@ -260,3 +260,7 @@ export const postqueryactivitiesList = makeRequest<any, any>({
     url: MERCHANT_PREFIX + 'merchant/active/list',
     method: METHODS,
 });
+export const saveTemplate = makeRequest<any, any>({
+    url: MERCHANT_PREFIX + 'active/template/save',
+    method: METHODS,
+});

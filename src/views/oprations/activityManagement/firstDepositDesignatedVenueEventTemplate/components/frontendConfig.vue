@@ -1,19 +1,24 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
+    import { useCustomForm } from '@/hooks';
     import { useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
 
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
+    interface Props {
+        data: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
+
     const { t } = useI18n();
 
-    const { formRef, submit, validate } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const formData = ref(props.data);
+
+    const { formRef, validate } = useCustomForm();
 
     const rules: FormRules = {
         ip: [
@@ -22,38 +27,32 @@
         ],
     };
 
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
-        }
+    const updateParentData = () => {
+        emit('update:data', formData.value, 'frontend');
     };
 </script>
 
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-450">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="formData" :rules="rules">
             <h1 class="mb-20 flex-y-center text-16">{{ $t('APP') }}</h1>
 
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('APP主图')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                    <Customupload v-model:src="formData.appMainPic" @finish="validate" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('APP列表图')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                    <Customupload v-model:src="formData.appListPic" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>
             <n-divider />
             <h1 class="mb-20 flex-y-center text-16">{{ $t('PC') }}</h1>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                    <Customupload v-model:src="formData.pcMainPic" @finish="validate" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('PC列表图')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                    <Customupload v-model:src="formData.pcListPic" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
