@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-07 15:39:09
+ * @LastEditTime: 2024-03-08 11:16:45
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\utils\common\date.ts
  */
@@ -41,6 +41,26 @@ export function getYesterday(): any {
     const startTime = now.subtract(1, 'day').startOf('day').valueOf();
     const endTime = now.subtract(1, 'day').endOf('day').valueOf();
 
+    return {
+        curdate,
+        startDate,
+        endDate,
+        startTime,
+        endTime,
+    };
+}
+
+/**
+ * @description: 前三天
+ * @return {*}
+ */
+export function getFirstThreeDay(): any {
+    const now = dayjs();
+    const curdate = now.subtract(3, 'day').format('YYYY-MM-DD');
+    const startDate = now.subtract(3, 'day').startOf('day').format('YYYY-MM-DD HH:mm:ss');
+    const endDate = now.subtract(1, 'day').endOf('day').format('YYYY-MM-DD HH:mm:ss');
+    const startTime = now.subtract(3, 'day').startOf('day').valueOf();
+    const endTime = now.subtract(1, 'day').endOf('day').valueOf();
     return {
         curdate,
         startDate,
