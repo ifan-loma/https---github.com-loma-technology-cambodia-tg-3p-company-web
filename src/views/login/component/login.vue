@@ -26,6 +26,7 @@
     const loginInfo = ref<Request_API.loginParams>({
         username: '',
         password: '',
+        merchantCode: '',
         grant_type: 'password',
         account_type: 'MERCHANT',
         deviceId: userStore.deviceId,
@@ -79,6 +80,20 @@
 
 <template>
     <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-20">
+        <!-- <n-form-item path="merchantCode">
+            <n-input
+                v-model:value="loginInfo.merchantCode"
+                class="text-16 items-center h-45 pl-5"
+                show-password-on="click"
+                :placeholder="$t('请输入商户编码')"
+                :minlength="5"
+                :maxlength="15"
+                @keydown.enter="handleLogin">
+                <template #prefix>
+                    <TheIcon icon="ant-design:lock-outlined" :size="18" />
+                </template>
+            </n-input>
+        </n-form-item> -->
         <n-form-item path="username">
             <n-input
                 v-model:value="loginInfo.username"
