@@ -528,9 +528,10 @@ declare namespace Request_API {
     }
 
     interface generalControlWalletParams {
-        walletNameZh: string;
         pageNum?: number;
         pageSize?: number;
+        walletName: string;
+        nameFlag?: number | null;
     }
 
     interface generalControlWalletResult {

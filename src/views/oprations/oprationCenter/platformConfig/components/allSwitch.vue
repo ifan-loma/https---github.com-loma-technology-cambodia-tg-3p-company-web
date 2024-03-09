@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -16,15 +16,11 @@
     const { formRef } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
-    const rules: FormRules = {
-        agentGenerationSwitch: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-    };
-
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('AGENT_GENERATION_SWITCH_CONFIG')({ params: { agentConfig: params.value } });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -52,8 +48,8 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
+        <CustomForm ref="formRef" :model="params">
+            <n-form-item :label="$t('人人代开关')" :required="true" path="ip">
                 <n-switch v-model:value="params.agentGenerationSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 

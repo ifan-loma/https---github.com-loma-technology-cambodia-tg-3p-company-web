@@ -1,21 +1,30 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        gameVenueRebate: [],
     };
     const { gameVenueList } = useGameVenueList();
+
+    const gameVenueListData = computed(() => {
+        return gameVenueList.value.map(item => {
+            return {
+                gameVenueId: item.id,
+                gameRebate: '',
+            };
+        });
+    });
+
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
         ip: [
@@ -27,11 +36,24 @@
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleUpdate = (key: number, value: any) => {
+        console.log('key, value', key, value);
+
+        // Update gameVenueList based on key and value
+        // const updatedList = gameVenueList.map(item => {
+        //     if (item[key] !== undefined) {
+        //         return { ...item, [key]: value };
+        //     }
+        //     return item;
+        // });
+        // updateGameVenueList(updatedList); // Update gameVenueList using the provided function
     };
 </script>
 
@@ -43,9 +65,13 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <template v-for="item in gameVenueList" :key="item">
+            <template v-for="(item, index) in gameVenueList" :key="index">
                 <n-form-item :label="item.gameCategoryEn" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <template #suffix>{{ '%' }}</template>
+                    <n-input
+                        v-model:value="gameVenueListData[index].gameRebate"
+                        :placeholder="$t(' 站点名称')"
+                        @update:value="value => handleUpdate(index, value)" />
                 </n-form-item>
             </template>
             <n-space justify="center">

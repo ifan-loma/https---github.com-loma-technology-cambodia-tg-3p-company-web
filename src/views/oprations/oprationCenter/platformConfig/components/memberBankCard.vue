@@ -2,6 +2,7 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -13,18 +14,18 @@
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        maxSupportedBankCard: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        maxSupportedBankCard: [{ required: true, message: t('请输入支持的银行卡最大数量'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('BANK_CARD_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -47,9 +48,9 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-form-item :label="$t('绑定银行卡上限')" :required="true" path="maxSupportedBankCard">
-                <n-input v-model:value="params.maxSupportedBankCard" :placeholder="$t(' 绑定银行卡上限')" />
+                <n-input-number v-model:value="params.maxSupportedBankCard" :placeholder="$t(' 绑定银行卡上限')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
