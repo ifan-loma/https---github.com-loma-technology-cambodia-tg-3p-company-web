@@ -4,16 +4,20 @@
     import { useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
+    interface Props {
+        data: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
 
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
     const { t } = useI18n();
 
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const formData = ref(props.data);
+
     const { formRef, submit } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
 
     const rules: FormRules = {
         ip: [
@@ -22,67 +26,60 @@
         ],
     };
 
-    const data = [
-        { id: 1, name: 1111 },
-        { id: 2, name: 2222 },
-        { id: 3, name: 333 },
-        { id: 4, name: 443534 },
-        { id: 5, name: 566 },
+    const incentiveList = [
+        { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
+        { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
+        { vipLevel: 3, ratio: 1, magnification: 1, amount: 222222 },
+        { vipLevel: 4, ratio: 1, magnification: 1, amount: 222222 },
+        { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
     ];
 
     const columns: DataTableColumns<any> = [
         {
             title: t('等级'),
-            key: 'id',
+            key: 'vipLevel',
             width: 200,
             align: 'center',
         },
         {
             title: t('限定本金（¥）'),
-            key: 'name',
+            key: 'amount',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
             },
         },
         {
-            title: t('报名费'),
-            key: 'name',
+            title: t('赠送比例'),
+            key: 'ratio',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
             },
         },
         {
-            title: t('报名费'),
-            key: 'name',
+            title: t('奖金打码倍率'),
+            key: 'magnification',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
             },
         },
     ];
-
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
-        }
+    const updateParentData = () => {
+        emit('update:data', formData.value, 'rule');
     };
 </script>
 
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-600">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="formData" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="ip">
-                    <n-checkbox-group v-model:value="params.ip" name="ip" path="ip">
+                <!-- <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="ip">
+                    <n-checkbox-group v-model:value="formData.ip" name="ip" path="ip" @change="updateParentData">
                         <n-space>
                             <n-checkbox :value="0">{{ $t('全选') }}</n-checkbox>
                             <n-checkbox :value="1">{{ $t('kk体育') }}</n-checkbox>
@@ -90,16 +87,16 @@
                             <n-checkbox :value="3">{{ $t('kk电游') }}</n-checkbox>
                         </n-space>
                     </n-checkbox-group>
-                </n-form-item-gi>
+                </n-form-item-gi> -->
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="ip">
-                    <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <n-select :options="1" v-model:value="formData.vipLevelId" :placeholder="$t(' 站点名称')" @change="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true" path="ip">
-                    <n-radio-group v-model:value="params.ip" name="ip" path="ip">
+                    <n-radio-group v-model:value="formData.incentiveMethods" name="ip" path="ip" @change="updateParentData">
                         <n-space>
                             <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
                             <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
@@ -114,7 +111,7 @@
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <CustomdataTable max-height="550" min-height="550" :columns="columns" :data="data" />
+                <CustomdataTable max-height="550" min-height="550" :columns="columns" :data="incentiveList" />
             </n-space>
         </CustomForm>
     </n-card>

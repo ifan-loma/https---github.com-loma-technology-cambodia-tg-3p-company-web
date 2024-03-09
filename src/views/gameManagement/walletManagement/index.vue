@@ -10,7 +10,8 @@
     const params = ref<Request_API.generalControlWalletParams>({
         pageNum: 1,
         pageSize: 20,
-        walletNameZh: '',
+        walletName: '',
+        nameFlag: 1,
     });
 
     const {
@@ -112,16 +113,20 @@
             },
         },
     ];
+    const options = [
+        { value: 1, label: t('中文名称') },
+        { value: 2, label: t('英文名称') },
+    ];
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.walletNameZh" :options="[]" />
+                <n-select class="w-180" type="text" v-model:value="params.nameFlag" :options="options" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+                <n-input type="text" v-model:value="params.walletName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
