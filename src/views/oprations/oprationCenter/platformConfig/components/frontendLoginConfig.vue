@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import NCardItem from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -9,9 +9,10 @@
         curItemdetail: any;
     }
     const PARAMS = {
-        passwordSwitch: 0,
-        verificationCodeSwitch: 0,
-        accountSwitch: 0,
+        accountLoginActive: false,
+        accountLoginType: 1,
+        mobileLoginActive: false,
+        mobileLoginType: 1,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -21,8 +22,8 @@
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -52,10 +53,10 @@
                         <n-form-item :label="$t('账号登录')" :required="true" path="ip">
                             <n-switch v-model:value="params.accountLoginActive" :placeholder="$t('站点名称')" />
                         </n-form-item>
-                        <n-radio-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-radio-group v-model:value="params.accountLoginType" name="ip" path="ip">
                             <n-space>
-                                <n-radio :value="0">{{ $t('密码') }}</n-radio>
-                                <n-radio :value="1">{{ $t('验证码') }}</n-radio>
+                                <n-radio :value="0" :disabled="!params.accountLoginActive">{{ $t('密码') }}</n-radio>
+                                <n-radio :value="1" :disabled="!params.accountLoginActive">{{ $t('验证码') }}</n-radio>
                             </n-space>
                         </n-radio-group>
                     </n-card>
@@ -63,14 +64,14 @@
                         <n-form-item :label="$t('手机号登录')" :required="true" path="ip">
                             <n-switch v-model:value="params.mobileLoginActive" :placeholder="$t('站点名称')" />
                         </n-form-item>
-                        <n-radio-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-radio-group v-model:value="params.mobileLoginType" name="ip" path="ip">
                             <n-space>
-                                <n-radio :value="0">{{ $t('密码') }}</n-radio>
-                                <n-radio :value="1">{{ $t('验证码') }}</n-radio>
+                                <n-radio :value="0" :disabled="!params.mobileLoginActive">{{ $t('密码') }}</n-radio>
+                                <n-radio :value="1" :disabled="!params.mobileLoginActive">{{ $t('验证码') }}</n-radio>
                             </n-space>
                         </n-radio-group>
                     </n-card>
-                    <n-card class="w-1/3 mr-10">
+                    <!-- <n-card class="w-1/3 mr-10">
                         <n-form-item :label="$t('社交账号登录')" :required="true" path="ip">
                             <n-switch v-model:value="params.socialAccountLoginActive" :placeholder="$t('站点名称')" />
                         </n-form-item>
@@ -81,7 +82,7 @@
                                 <n-checkbox :value="2">{{ $t('Gmail') }}</n-checkbox>
                             </n-space>
                         </n-checkbox-group>
-                    </n-card>
+                    </n-card> -->
                 </div>
 
                 <n-space justify="center">

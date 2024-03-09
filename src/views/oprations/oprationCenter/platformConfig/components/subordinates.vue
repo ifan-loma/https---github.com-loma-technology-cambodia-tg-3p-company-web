@@ -2,6 +2,7 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -17,14 +18,14 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        subordinatesMaxNumber: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        subordinatesMaxNumber: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('SUBORDINATES_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -46,9 +47,9 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="ip">
-                <n-input v-model:value="params.subordinatesMaxNumber" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.subordinatesMaxNumber" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
