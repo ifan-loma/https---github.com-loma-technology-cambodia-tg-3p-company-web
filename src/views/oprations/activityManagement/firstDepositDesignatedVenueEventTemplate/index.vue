@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { gettemplateDetail, getGameVenueList, saveTemplate } from '@/api';
+    import { gettemplateDetail, postquerygameVenuDropDown, saveTemplate } from '@/api';
     const { t } = useI18n();
     const tabData = {
         basic: {
@@ -46,7 +46,7 @@
 
     const _gettemplateDetail = async () => {
         const data = await gettemplateDetail(1);
-        const gameVenueData = await getGameVenueList({ params: { pageNum: 1, pageSize: 20 } });
+        const gameVenueData = await postquerygameVenuDropDown({ params: {} });
     };
     _gettemplateDetail();
 

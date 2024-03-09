@@ -264,3 +264,14 @@ export const saveTemplate = makeRequest<any, any>({
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });
+// export const postsaveapplicationSetting = makeRequest<any, any>({
+//     url: MERCHANT_PREFIX + 'application/setting',
+//     method: METHODS,
+// });
+
+export const postsaveapplicationSetting = (endpoint: string) => {
+    return makeRequest<any, any>({
+        url: MERCHANT_PREFIX + 'application/setting/' + endpoint,
+        method: METHODS,
+    });
+};

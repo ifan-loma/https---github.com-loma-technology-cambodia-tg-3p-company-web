@@ -1,6 +1,7 @@
 <script lang="ts" setup>
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -8,18 +9,18 @@
         curItemdetail: any;
     }
     const PARAMS = {
-        isRegistrationAllowed: 0,
+        isRegistrationAllowed: false,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLATFORM_REGISTRATION_CONFIG')({ params: { agentConfig: params.value } });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -42,9 +43,9 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" @handle="postData">
+        <CustomForm ref="formRef" :model="params">
             <n-form-item :label="$t('平台注册开关')">
-                <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t(' 站点名称')" />
+                <n-switch v-model:value="params.isRegistrationAllowed" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

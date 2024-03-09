@@ -2,6 +2,7 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -19,16 +20,16 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentRebateLevel1: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        agentRebateLevel2: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        agentRebateLevel3: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        agentRebateLevel1: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel2: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel3: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLAYER_REBATE_CONFIG')({ params: { agentConfig: params.value } });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -58,13 +59,13 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('人人代一级')" :required="true" path="agentRebateLevel1">
-                <n-input v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('人人代二级')" :required="true" path="agentRebateLevel2">
-                <n-input v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.agentRebateLevel2" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('人人代三级')" :required="true" path="agentRebateLevel3">
-                <n-input v-model:value="params.agentRebateLevel3" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.agentRebateLevel3" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
