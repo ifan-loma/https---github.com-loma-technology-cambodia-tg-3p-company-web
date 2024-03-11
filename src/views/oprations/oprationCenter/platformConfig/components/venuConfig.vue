@@ -41,7 +41,7 @@
     const generateParams = () => {
         params.value.gameVenueRebate = gameVenueList.value.map(item => {
             return {
-                ganeVenuId: item.id,
+                gameVenueId: item.id,
                 gameRebate: item.gameRebate,
             };
         });
@@ -70,6 +70,7 @@
                     <n-input-number
                         v-model:value="gameVenueList[index].gameRebate"
                         :placeholder="$t(' 站点名称')"
+                        :precision="2"
                         @update:value="value => handleUpdate(index, value)"
                         :showButton="false">
                         <template #suffix>%</template>
