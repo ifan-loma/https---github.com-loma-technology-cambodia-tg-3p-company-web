@@ -58,7 +58,7 @@ export const postfindBlackListIps = makeRequest<Request_API.ipBlacklistResult, R
 });
 
 export const postSaveIp = makeRequest<null, Request_API.saveIPParams>({
-    url: COMPANY_PREFIX + 'ipList/addWhiteListIp',
+    url: MERCHANT_PREFIX + 'merchant/addWhiteListIp',
     method: METHODS,
 });
 
@@ -275,3 +275,12 @@ export const postsaveapplicationSetting = (endpoint: string) => {
         method: METHODS,
     });
 };
+
+export const postfindWhiteListIps = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+    url: MERCHANT_PREFIX + 'merchant/ipLists',
+    method: METHODS,
+});
+export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrderByIdParams>({
+    url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
+    method: METHODS,
+});

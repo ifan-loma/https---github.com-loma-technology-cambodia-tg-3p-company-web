@@ -12,15 +12,6 @@
     };
     const { gameVenueList } = useGameVenueList();
 
-    const gameVenueListData = computed(() => {
-        return gameVenueList.value.map(item => {
-            return {
-                gameVenueId: item.id,
-                gameRebate: '',
-            };
-        });
-    });
-
     const { t } = useI18n();
     const props = defineProps<Props>();
     const { formRef } = useCustomForm();
@@ -36,7 +27,9 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            console.log('params', params.value);
+
+            // await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
@@ -45,16 +38,26 @@
 
     const handleUpdate = (key: number, value: any) => {
         console.log('key, value', key, value);
-
-        // Update gameVenueList based on key and value
-        // const updatedList = gameVenueList.map(item => {
-        //     if (item[key] !== undefined) {
-        //         return { ...item, [key]: value };
-        //     }
-        //     return item;
-        // });
-        // updateGameVenueList(updatedList); // Update gameVenueList using the provided function
+        params.value.gameVenueRebate[key].gameRebate = value;
     };
+
+    const generateParams = () => {
+        params.value.gameVenueRebate = gameVenueList.value.map(item => {
+            return {
+                ganeVenuId: item.id,
+                gameRebate: item.gameRebate,
+            };
+        });
+    };
+
+    watch(
+        () => gameVenueList.value.length,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -64,14 +67,15 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="params" @handle="postData">
             <template v-for="(item, index) in gameVenueList" :key="index">
-                <n-form-item :label="item.gameCategoryEn" :required="true" path="ip">
-                    <template #suffix>{{ '%' }}</template>
-                    <n-input
-                        v-model:value="gameVenueListData[index].gameRebate"
+                <n-form-item :label="item.gameCategoryEn">
+                    <n-input-number
+                        v-model:value="gameVenueList[index].gameRebate"
                         :placeholder="$t(' 站点名称')"
-                        @update:value="value => handleUpdate(index, value)" />
+                        @update:value="value => handleUpdate(index, value)"
+                        :showButton="false" />
+                    <template #suffix>%</template>
                 </n-form-item>
             </template>
             <n-space justify="center">

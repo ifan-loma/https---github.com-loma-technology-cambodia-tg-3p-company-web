@@ -8,7 +8,7 @@ const USER_PREFIX = '/api-user/';
 // const UAA_PREFIX = '/api-uaa/uaa/';
 
 export const putupdateIP = makeRequest<null, Request_API.saveIPParams>({
-    url: BACKEND_PREFIX + 'ipList/updateWhiteListIp',
+    url: MERCHANT_PREFIX + 'merchant/updateWhiteListIp',
     method: METHODS,
 });
 
