@@ -22,7 +22,7 @@
     };
 
     const { t } = useI18n();
-    const { loading: rejectLoading, setLoading: setRejectLoading } = useLoading();
+    const { loading: button1, setLoading: setButton1 } = useLoading();
     const { loading: button2, setLoading: setButton2 } = useLoading();
     const { loading: button3, setLoading: setButton3 } = useLoading();
 
@@ -45,8 +45,8 @@
 
         let setLoadingFunction;
         switch (type) {
-            case 'reject':
-                setLoadingFunction = setRejectLoading;
+            case '1':
+                setLoadingFunction = setButton1;
                 break;
             case '2':
                 setLoadingFunction = setButton2;
@@ -98,19 +98,19 @@
         </CustomForm>
         <template #footer>
             <n-space justify="center">
-                <n-button type="warning" @click="handleButtonClick(0, 'reject')" :loading="rejectLoading">
+                <n-button type="warning" @click="handleButtonClick(3, '1')" :loading="button1">
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
                     {{ $t('拒绝') }}
                 </n-button>
-                <n-button type="success" @click="handleButtonClick(1, '2')" :loading="button2">
+                <n-button type="success" @click="handleButtonClick(2, '2')" :loading="button2">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
                     {{ $t('审核通过') }}
                 </n-button>
-                <n-button type="success" @click="handleButtonClick(2, '3')" :loading="button3">
+                <n-button type="success" @click="handleButtonClick(4, '3')" :loading="button3">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
