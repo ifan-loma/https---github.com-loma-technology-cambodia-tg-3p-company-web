@@ -1,62 +1,43 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
+    import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
-    const PARAMS = {
+    const params = ref({
         gameVenueRebate: [],
-    };
+    });
     const { gameVenueList } = useGameVenueList();
 
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef } = useCustomForm();
-    const { params } = useParams<any>(PARAMS, props);
-
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const { formRef, submit } = useCustomForm();
 
     const postData = async () => {
         setLoading(true);
         try {
-            console.log('params', params.value);
-
-            // await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
         }
     };
 
-    const handleUpdate = (key: number, value: any) => {
-        console.log('key, value', key, value);
-        params.value.gameVenueRebate[key].gameRebate = value;
-    };
-
     const generateParams = () => {
         params.value.gameVenueRebate = gameVenueList.value.map(item => {
             return {
-                ganeVenuId: item.id,
-                gameRebate: item.gameRebate,
+                gameVenueId: item.id,
+                gameRebate: item.gameRebate ?? 0,
             };
         });
     };
 
     watch(
-        () => gameVenueList.value.length,
-        n => {
-            if (n) {
-                generateParams();
-            }
-        },
+        () => gameVenueList.value.length > 0,
+        () => generateParams(),
     );
 </script>
 
@@ -68,18 +49,27 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" @handle="postData">
-            <template v-for="(item, index) in gameVenueList" :key="index">
-                <n-form-item :label="item.gameCategoryEn">
-                    <n-input-number
-                        v-model:value="gameVenueList[index].gameRebate"
-                        :placeholder="$t(' 站点名称')"
-                        @update:value="value => handleUpdate(index, value)"
-                        :showButton="false" />
-                    <template #suffix>%</template>
+            <template v-if="params.gameVenueRebate.length">
+                <n-form-item
+                    v-for="(item, index) in params.gameVenueRebate"
+                    :key="item"
+                    :label="gameVenueList[index].gameVenueNameCn"
+                    :required="true"
+                    :path="`gameVenueRebate[${index}].gameRebate`"
+                    :rule="{
+                        required: true,
+                        message: `Please input rebate for ${gameVenueList[index]?.gameVenueNameCn}`,
+                        trigger: ['input', 'blur'],
+                        type: 'number',
+                    }">
+                    <n-input-number v-model:value="item.gameRebate" :placeholder="$t(' 站点名称')" :precision="2" :max="100" :showButton="false">
+                        <template #suffix>%</template>
+                    </n-input-number>
                 </n-form-item>
             </template>
+            <template v-else></template>
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
