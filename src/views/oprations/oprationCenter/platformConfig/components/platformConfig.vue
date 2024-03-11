@@ -43,10 +43,9 @@
 
     watch(
         () => props.curItemdetail.id,
-     
+
         () => {
             generateParams();
-            console.log('11111');
         },
     );
 </script>

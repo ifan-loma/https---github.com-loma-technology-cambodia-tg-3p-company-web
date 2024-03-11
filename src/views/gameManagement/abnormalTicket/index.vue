@@ -5,28 +5,30 @@
     import { postqueryAbnormalRecords } from '@/api';
     import { reviewModal, checkOrderModal } from './components';
 
-    interface Params {
-        memberName: string;
-        memberPhone?: number;
-    }
-
     const { t } = useI18n();
     const showDetails = ref(false);
     const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+        { value: 0, label: t('全部') },
+        { value: 1, label: t('待确认') },
+        { value: 2, label: t('审核通过') },
+        { value: 3, label: t('取消成功') },
+        { value: 4, label: t('审核通过上分 ') },
+        { value: 5, label: t('自动补单成功') },
     ];
 
-    const params = ref({
+    const params = ref<Request_API.AbonormalOrderParams>({
         pageNum: 1,
         pageSize: 20,
         memberName: '',
         memberPhone: '',
+        auditStatus: '',
+        dateStart: '',
+        dateEnd: '',
     });
 
     const {
+        range,
+        handleupdateRange,
         tableLoading,
         curItemdetail,
         dataList,
@@ -38,9 +40,10 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Params, Request_API.AbonormalOrderRes>({
+    } = useList<Request_API.AbonormalOrderParams, Request_API.AbonormalOrderRes>({
         params,
         queryMethod: postqueryAbnormalRecords,
+        rangeOptions: ['dateStart', 'dateEnd'],
     });
     const handleShowDetails = (row: any) => {
         showDetails.value = true;
@@ -173,10 +176,15 @@
             </n-form-item>
 
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
-            <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="daterange"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

@@ -3,6 +3,14 @@ declare namespace Request_API {
         data: T;
         code: number;
     }
+
+    interface ModelInterface {
+        createdBy?: string;
+        updatedBy?: string;
+        createdTime?: string;
+        updatedTime?: string;
+        id?: number | null;
+    }
     interface loginParams {
         username: string;
         password: string;
@@ -778,7 +786,7 @@ declare namespace Request_API {
         id: number;
         status: number;
     }
-    interface queryGameVenueListRes {
+    interface queryGameVenueListRes extends ModelInterface {
         gameVenueNameCn: string;
         gameVenueNameEn: string;
         sort: number;
@@ -789,11 +797,8 @@ declare namespace Request_API {
         status: number;
         gameImgPc: string;
         gameImgApp: string;
-        id: number;
-        createdBy: string;
-        updatedBy: string;
-        createdTime: string;
-        updatedTime: string;
+        gameRebate: number;
+        rate: number;
     }
     interface payerNameAndCodeRes {
         id: number;
@@ -828,13 +833,6 @@ declare namespace Request_API {
         status?: number;
         remark: string;
         bankConfig?: bankConfig[];
-    }
-    interface ModelInterface {
-        createdBy?: string;
-        updatedBy?: string;
-        createdTime?: string;
-        updatedTime?: string;
-        id?: number | null;
     }
 
     interface GameVenueMerchant extends ModelInterface {
@@ -1143,5 +1141,22 @@ declare namespace Request_API {
         toWalletName: string;
         venueId: number;
         venueName: string;
+    }
+
+    interface AbonormalOrderParams {
+        pageNum?: number;
+        pageSize?: number;
+        currencyName?: string;
+        memberName: string;
+        memberPhone: string;
+        auditStatus: number;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface updateAuditOrderByIdParams {
+        id: number | null;
+        auditStatus: number;
+        recordRemark?: string;
     }
 }

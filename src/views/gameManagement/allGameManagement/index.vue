@@ -7,15 +7,22 @@
 
     interface Params {
         gameName: string;
-        gameVenueId?: number;
+        gameVenueId?: number | null;
+        gameCategoryId?: number | null;
+        nameFlag?: number | null;
+        merchantStatus: number | null;
+        pageNum: number;
+        pageSize: number;
     }
 
     const { t } = useI18n();
-    const router = useRoute();
+    const options = [
+        { value: 1, label: t('中文名称') },
+        { value: 2, label: t('英文名称') },
+    ];
     const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
+        { value: 0, label: t('开启') },
+        { value: 1, label: t('下架') },
         { value: 2, label: t('维护 ') },
     ];
 
@@ -25,7 +32,8 @@
         gameCategoryId: null,
         pageNum: 1,
         pageSize: 20,
-        merchantStatus: 1,
+        merchantStatus: 0,
+        nameFlag: 1,
     });
 
     const {
@@ -139,7 +147,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.nameFlag" :placeholder="$t('请输入')" :options="options" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />

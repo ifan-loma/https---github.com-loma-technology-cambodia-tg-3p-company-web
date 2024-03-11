@@ -2,7 +2,7 @@
     import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps, deleteIp } from '@/api';
+    import { postfindWhiteListIps, deleteIp } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -44,7 +44,7 @@
         getData,
     } = useList<Request_API.ipParams, Request_API.ipBlacklistResult>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: postfindWhiteListIps,
         handleOptions: [
             {
                 event: 'delete',
@@ -96,12 +96,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
-                        <IconButton
-                            text={t('删除')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
-                        />
+                        <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => handleMap.delete(row.id)} />
                     </NSpace>
                 );
             },
