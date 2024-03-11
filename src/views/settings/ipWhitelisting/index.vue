@@ -2,7 +2,7 @@
     import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindWhiteListIps, deleteIp } from '@/api';
+    import { postfindBlackListIps, deleteIp } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -42,9 +42,9 @@
         handleShowModal,
         handleupdateRange,
         getData,
-    } = useList<Request_API.ipParams, Request_API.ipWhitelistResult>({
+    } = useList<Request_API.ipParams, Request_API.ipBlacklistResult>({
         params,
-        queryMethod: postfindWhiteListIps,
+        queryMethod: postfindBlackListIps,
         handleOptions: [
             {
                 event: 'delete',
@@ -56,7 +56,7 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.ipWhitelistResult> = [
+    const columns: DataTableColumns<Request_API.ipBlacklistResult> = [
         {
             title: t('白名单IP'),
             key: 'ip',
