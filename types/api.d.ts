@@ -1090,13 +1090,12 @@ declare namespace Request_API {
 
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
-        searchInput?: string
+        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;
-
     }
 
     interface Disbursement extends ModelInterface {
@@ -1109,12 +1108,37 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
-        orderCreated?: string
+        orderCreated?: string;
         status?: number;
         auditedBy?: string;
         auditedAt?: string;
         operatedBy?: string;
         remark?: string;
         payoutedAt?: string;
+    }
+    interface AbonormalOrderRes extends ModelInterface {
+        auditDate: string;
+        auditId: number;
+        auditName: string;
+        auditStatus: number;
+        betNo: string;
+        changeAfterAmount: number;
+        changeAmount: number;
+        changeBeforeAmount: number;
+        changeDate: string;
+        fromWalletId: number;
+        fromWalletName: number;
+        gameId: number;
+        gameName: string;
+        memberId: number;
+        memberName: number;
+        memberPhone: string;
+        merchantId: number;
+        merchantName: number;
+        recordRemark: string;
+        toWalletId: number;
+        toWalletName: string;
+        venueId: number;
+        venueName: string;
     }
 }
