@@ -155,9 +155,9 @@
                 return (
                     <NSpace justify="center">
                         {row.auditStatus === 1 ? (
-                            <IconButton text={t('查看')} icon="ant-design:setting-outlined" type="info" onClick={() => handleShowDetails(row)} />
+                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="info" onClick={() => handleShowDetails(row)} />
                         ) : row.auditStatus === 2 ? (
-                            <IconButton text={t('审核')} icon="ant-design:setting-outlined" type="success" onClick={() => handleShowModal(row)} />
+                            <IconButton text={t('审核')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowModal(row)} />
                         ) : null}
                     </NSpace>
                 );

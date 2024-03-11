@@ -27,9 +27,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            console.log('params', params.value);
-
-            // await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
         } finally {
             setLoading(false);
@@ -37,7 +35,6 @@
     };
 
     const handleUpdate = (key: number, value: any) => {
-        console.log('key, value', key, value);
         params.value.gameVenueRebate[key].gameRebate = value;
     };
 
@@ -74,8 +71,9 @@
                         v-model:value="gameVenueList[index].gameRebate"
                         :placeholder="$t(' 站点名称')"
                         @update:value="value => handleUpdate(index, value)"
-                        :showButton="false" />
-                    <template #suffix>%</template>
+                        :showButton="false">
+                        <template #suffix>%</template>
+                    </n-input-number>
                 </n-form-item>
             </template>
             <n-space justify="center">
