@@ -8,7 +8,7 @@
         label: string;
     }
     const params = ref({
-        gameVenueRebate: [{ gameVenueId: 1, gameRebate: 0 }],
+        gameVenueRebate: [],
     });
     const { gameVenueList } = useGameVenueList();
 
@@ -49,16 +49,16 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" @handle="postData">
-            <template v-if="params.gameVenueRebate">
+            <template v-if="params.gameVenueRebate.length">
                 <n-form-item
                     v-for="(item, index) in params.gameVenueRebate"
-                    :key="index"
+                    :key="item"
                     :label="gameVenueList[index].gameVenueNameCn"
                     :required="true"
                     :path="`gameVenueRebate[${index}].gameRebate`"
                     :rule="{
                         required: true,
-                        message: `Please input rebate for ${gameVenueList[index].gameVenueNameCn}`,
+                        message: `Please input rebate for ${gameVenueList[index]?.gameVenueNameCn}`,
                         trigger: ['input', 'blur'],
                         type: 'number',
                     }">

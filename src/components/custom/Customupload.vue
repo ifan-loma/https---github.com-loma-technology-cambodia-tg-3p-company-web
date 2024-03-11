@@ -53,6 +53,7 @@
 </script>
 
 <template>
+    {{ console.log('$attrs', $attrs) }}
     <n-upload
         v-bind="$attrs"
         :default-file-list="imgFile"
