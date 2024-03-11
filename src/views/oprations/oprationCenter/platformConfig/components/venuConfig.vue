@@ -65,7 +65,7 @@
 
         <CustomForm ref="formRef" :model="params" @handle="postData">
             <template v-for="(item, index) in gameVenueList" :key="index">
-                <n-form-item :label="item.gameCategoryEn" :path="gameVenueRebate[index].gameRebate" :required="true">
+                <n-form-item :label="item.gameCategoryEn" :required="true">
                     <n-input-number
                         v-model:value="params.gameVenueRebate[index].gameRebate"
                         :placeholder="$t(' 站点名称')"
