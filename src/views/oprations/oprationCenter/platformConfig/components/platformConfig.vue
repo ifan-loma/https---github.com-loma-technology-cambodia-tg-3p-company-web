@@ -54,6 +54,7 @@
 </script>
 
 <template>
+    {{ console.log('params', params) }}
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <h1 class="mb-20 flex-y-center text-20">
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
