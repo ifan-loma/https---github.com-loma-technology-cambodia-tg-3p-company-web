@@ -1,30 +1,20 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
+    import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
-    const PARAMS = {
-        gameVenueRebate: [],
-    };
+    const params = ref({
+        gameVenueRebate: [{ gameVenueId: 1, gameRebate: 0 }],
+    });
     const { gameVenueList } = useGameVenueList();
 
     const { t } = useI18n();
     const props = defineProps<Props>();
     const { formRef, submit } = useCustomForm();
-    const { params } = useParams<any>(PARAMS, props);
-
-    // const rules: FormRules = {
-    //     ip: [{ required: true, message: t('Please input'), trigger: ['blur', 'input'] }],
-    // };
-    // const rules: FormRules = {};
-
-    // gameVenueList.value.forEach((_, index) => {
-    //     rules[`gameVenueRebate.${index}.gameRebate`] = [{ required: true, message: t('Please input'), trigger: ['blur', 'input'] }];
-    // });
 
     const postData = async () => {
         setLoading(true);
@@ -46,17 +36,12 @@
     };
 
     watch(
-        () => gameVenueList.value.length,
-        n => {
-            if (n) {
-                generateParams();
-            }
-        },
+        () => gameVenueList.value.length > 0,
+        () => generateParams(),
     );
 </script>
 
 <template>
-    {{ console.log('rules', rules) }}
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <h1 class="mb-20 flex-y-center text-20">
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
@@ -64,18 +49,25 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" @handle="postData">
-            <template v-for="(item, index) in gameVenueList" :key="index">
-                <n-form-item :label="item.gameCategoryEn" :required="true">
-                    <n-input-number
-                        v-model:value="params.gameVenueRebate[index].gameRebate"
-                        :placeholder="$t(' 站点名称')"
-                        :precision="2"
-                        :max="100"
-                        :showButton="false">
+            <template v-if="params.gameVenueRebate">
+                <n-form-item
+                    v-for="(item, index) in params.gameVenueRebate"
+                    :key="index"
+                    :label="gameVenueList[index].gameVenueNameCn"
+                    :required="true"
+                    :path="`gameVenueRebate[${index}].gameRebate`"
+                    :rule="{
+                        required: true,
+                        message: `Please input rebate for ${gameVenueList[index].gameVenueNameCn}`,
+                        trigger: ['input', 'blur'],
+                        type: 'number',
+                    }">
+                    <n-input-number v-model:value="item.gameRebate" :placeholder="$t(' 站点名称')" :precision="2" :max="100" :showButton="false">
                         <template #suffix>%</template>
                     </n-input-number>
                 </n-form-item>
             </template>
+            <template v-else></template>
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
