@@ -267,6 +267,8 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         updatedBy?: string;
+        filterName?: string;
+        filterType?: number;
         startTime: string;
         endTime: string;
     }
@@ -1089,13 +1091,12 @@ declare namespace Request_API {
 
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
-        searchInput?: string
+        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;
-
     }
 
     interface Disbursement extends ModelInterface {
@@ -1108,12 +1109,26 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
-        orderCreated?: string
+        orderCreated?: string;
         status?: number;
         auditedBy?: string;
         auditedAt?: string;
         operatedBy?: string;
         remark?: string;
         payoutedAt?: string;
+    }
+
+    interface Fund extends ModelInterface {
+        account?: string;
+        name?: string;
+        vipLevel?: string;
+        balance?: number | null;
+        adjustmentType?: number | null;
+        adjustedAmount?: number | null;
+        codingMultiplier?: number | null;
+        reason?: string;
+        attachment?: string;
+        activityId?: string;
+        demandFlow?: number | null;
     }
 }

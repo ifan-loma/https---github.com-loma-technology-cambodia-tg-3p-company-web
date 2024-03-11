@@ -10,7 +10,9 @@
     const params = ref<Request_API.ipParams>({
         pageNum: 1,
         pageSize: 20,
-        updatedBy: '',
+        // updatedBy: '',
+        filterName: '',
+        filterType: 2,
         startTime: '',
         endTime: '',
     });
@@ -110,7 +112,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.updatedBy" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.filterName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

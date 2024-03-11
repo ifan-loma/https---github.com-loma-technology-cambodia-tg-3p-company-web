@@ -10,7 +10,9 @@
     const params = ref<Request_API.ipParams>({
         pageNum: 1,
         pageSize: 20,
-        updatedBy: '',
+        // updatedBy: '',
+        filterName: '',
+        filterType: 2,
         startTime: '',
         endTime: '',
     });
@@ -37,7 +39,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteIp,
-                text: '确定解除IP白名单',
+                text: '确定解除黑名单',
                 successText: '操作成功',
             },
         ],
@@ -96,7 +98,7 @@
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
                             type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
+                            onClick={() => handleMap.delete(row.id)}
                             auth="delete"
                         />
                     </NSpace>
@@ -110,7 +112,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.updatedBy" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.filterName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

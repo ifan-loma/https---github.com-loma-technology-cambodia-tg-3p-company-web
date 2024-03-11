@@ -208,7 +208,7 @@
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('新增银行') }}
             </n-button>
