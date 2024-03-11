@@ -6,6 +6,7 @@ declare namespace Request_API {
     interface loginParams {
         username: string;
         password: string;
+        merchantCode: string;
         grant_type: string;
         account_type: string;
         deviceId?: string;
@@ -266,10 +267,12 @@ declare namespace Request_API {
     interface ipParams {
         pageNum: number;
         pageSize: number;
-        updatedBy?: string;
+        filterType: number;
+        filterName: string;
         startTime: string;
         endTime: string;
     }
+
     interface ipBlacklistResult {
         id: number;
         createdTime: string;
@@ -1090,13 +1093,12 @@ declare namespace Request_API {
 
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
-        searchInput?: string
+        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;
-
     }
 
     interface Disbursement extends ModelInterface {
@@ -1109,7 +1111,7 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
-        orderCreated?: string
+        orderCreated?: string;
         status?: number;
         auditedBy?: string;
         auditedAt?: string;
