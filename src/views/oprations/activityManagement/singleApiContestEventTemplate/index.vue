@@ -1,6 +1,5 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { gettemplateDetail } from '@/api';
     const { t } = useI18n();
 
     const tabs = [
@@ -9,12 +8,6 @@
         { name: 'frontend', label: t('前端配置'), content: frontendConfig },
         { name: 'content', label: t('前端配置'), content: contentConfig },
     ];
-
-    const _gettemplateDetail = async () => {
-        const data = await gettemplateDetail(3);
-        console.log('data', data);
-    };
-    _gettemplateDetail();
 </script>
 
 <template>

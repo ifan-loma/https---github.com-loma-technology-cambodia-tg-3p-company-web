@@ -42,7 +42,7 @@
         handleShowModal,
         handleupdateRange,
         getData,
-    } = useList<Request_API.ipParams, Request_API.ipWhitelistResult>({
+    } = useList<Request_API.ipParams, Request_API.ipBlacklistResult>({
         params,
         queryMethod: postfindWhiteListIps,
         handleOptions: [
@@ -56,7 +56,7 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.ipWhitelistResult> = [
+    const columns: DataTableColumns<Request_API.ipBlacklistResult> = [
         {
             title: t('白名单IP'),
             key: 'ip',
@@ -96,12 +96,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
-                        <IconButton
-                            text={t('删除')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
-                        />
+                        <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => handleMap.delete(row.id)} />
                     </NSpace>
                 );
             },

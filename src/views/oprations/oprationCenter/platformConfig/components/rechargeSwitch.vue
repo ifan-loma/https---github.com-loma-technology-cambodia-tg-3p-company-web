@@ -1,30 +1,32 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         rechargedVoucherSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const emit = defineEmits<Emits>();
 
-    const rules: FormRules = {
-        rechargedVoucherSwitch: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-    };
+    const { formRef } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('RECHARGE_VOUCHER_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -47,8 +49,8 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
+        <CustomForm ref="formRef" :model="params">
+            <n-form-item :label="$t('上传充值凭证开关')" :required="true" path="ip">
                 <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 

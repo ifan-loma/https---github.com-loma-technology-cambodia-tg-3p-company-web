@@ -1,34 +1,30 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        bankAccountVerificationSwitch: false,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
-
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const emit = defineEmits<Emits>();
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('BANK_CARD_ACCOUNT_VERIFICATION_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -42,9 +38,9 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+        <CustomForm ref="formRef" :model="params">
+            <n-form-item :label="$t('银行卡账户校验开关')" :required="true" path="ip">
+                <n-switch v-model:value="params.bankAccountVerificationSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 
             <n-space justify="center">

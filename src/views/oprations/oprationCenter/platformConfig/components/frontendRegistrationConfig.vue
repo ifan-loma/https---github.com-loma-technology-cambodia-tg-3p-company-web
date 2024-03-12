@@ -1,27 +1,34 @@
 <script lang="ts" setup>
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
-        passwordSwitch: 0,
-        verificationCodeSwitch: 0,
-        accountSwitch: 0,
+        passwordSwitch: false,
+        verificationCodeSwitch: false,
+        accountSwitch: false,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+
     const { formRef } = useCustomForm();
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -44,7 +51,7 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" @handle="postData">
+        <CustomForm ref="formRef" :model="params">
             <n-form-item :label="$t('账号开关')" :required="true" path="ip">
                 <n-switch v-model:value="params.accountSwitch" :placeholder="$t('站点名称')" />
             </n-form-item>

@@ -226,7 +226,7 @@
                 <n-select class="w-180" v-model:value="params.searchType" :options="FILTER_TYPE" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.searchInput" />
+                <CustomInput v-model:value="params.searchInput" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.searchTimeType" :options="FILTER_TIME_TYPE" />

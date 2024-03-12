@@ -16,7 +16,7 @@ export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleRes
 });
 
 export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
-    url: USER_PREFIX + 'users',
+    url: PREFIX + 'merchant/admin/findAll',
     method: METHODS,
 });
 
@@ -94,19 +94,6 @@ export const getListOfPayerNameAndCode = makeRequest<Request_API.pageType<Reques
     method: METHODS,
 });
 
-export const getGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'generalControlWallet/queryList',
-    method: METHODS,
-});
-// import { allGameVenueWalletDatas } from './mock';
-// export const getGameVenueWalletList = () => {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve({ code: 0, datas: allGameVenueWalletDatas, message: 'success' });
-//         }, 2000);
-//     });
-// };
-
 export const getlistSmsChannelConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
     url: PREFIX + 'smsChannelConfig/list',
     method: METHODS,
@@ -115,13 +102,6 @@ export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request
     url: PREFIX + 'company/merchant/payment/channel/findAll',
     method: METHODS,
 });
-
-export const gettemplateDetail = (type: number) => {
-    return makeRequest<Request_API.MerchantCompleteDataRes>({
-        url: MERCHANT_PREFIX + `active/template/detail/${type}`,
-        method: METHODS,
-    })();
-};
 
 export const getapplicationSetting = makeRequest<any>({
     url: MERCHANT_PREFIX + 'application/setting',

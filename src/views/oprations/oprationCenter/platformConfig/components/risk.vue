@@ -2,29 +2,36 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         registrationMaxNumberAllowed: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const emit = defineEmits<Emits>();
+
+    const { formRef, submit } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        registrationMaxNumberAllowed: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        registrationMaxNumberAllowed: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLATFORM_RISK_ALLOCATION')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -49,11 +56,11 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('ip最大注册量')" :required="true" path="registrationMaxNumberAllowed">
-                <n-input v-model:value="params.registrationMaxNumberAllowed" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.registrationMaxNumberAllowed" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

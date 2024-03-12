@@ -1,25 +1,32 @@
 <script lang="ts" setup>
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         applicationMaintenanceSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+
     const { formRef } = useCustomForm();
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLATFORM_MAINTENANCE_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -42,8 +49,8 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="applicationMaintenanceSwitch">
+        <CustomForm ref="formRef" :model="params">
+            <n-form-item :label="$t('站点维护开关')" :required="true" path="applicationMaintenanceSwitch">
                 <n-switch v-model:value="params.applicationMaintenanceSwitch" :placeholder="$t(' 站点名称')" />
             </n-form-item>
 

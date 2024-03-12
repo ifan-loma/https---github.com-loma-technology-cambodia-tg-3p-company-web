@@ -1,7 +1,7 @@
 import makeRequest from '@/api/request';
 
 const METHODS = 'delete';
-
+const MERCHANT_PREFIX = 'merchant-backend-center/';
 const USER_PREFIX = '/api-user/';
 const BACK_END_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
@@ -40,11 +40,6 @@ export const deleteSysMultipleLanguage = makeRequest<null, any>({
 
 export const deleteEventActivity = (id: number) =>
     makeRequest({
-        url: BACK_END_PREFIX + `activity/eventActivity/${id}`,
+        url: MERCHANT_PREFIX + `merchant/deleteWhiteListIp/${id}`,
         method: METHODS,
     })();
-
-export const deleteSmsChannel = makeRequest<{}>({
-    url: BACK_END_PREFIX + `smsChannel/deleteSmsChannel`,
-    method: METHODS,
-});

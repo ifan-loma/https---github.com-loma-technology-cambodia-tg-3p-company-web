@@ -2,29 +2,36 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         maxSupportedBankCard: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const emit = defineEmits<Emits>();
+
+    const { formRef, submit } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        maxSupportedBankCard: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        maxSupportedBankCard: [{ required: true, message: t('请输入支持的银行卡最大数量'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('BANK_CARD_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -49,11 +56,11 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('绑定银行卡上限')" :required="true" path="maxSupportedBankCard">
-                <n-input v-model:value="params.maxSupportedBankCard" :placeholder="$t(' 绑定银行卡上限')" />
+                <n-input-number v-model:value="params.maxSupportedBankCard" :placeholder="$t(' 绑定银行卡上限')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

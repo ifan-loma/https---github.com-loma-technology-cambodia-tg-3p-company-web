@@ -3,9 +3,18 @@ declare namespace Request_API {
         data: T;
         code: number;
     }
+
+    interface ModelInterface {
+        createdBy?: string;
+        updatedBy?: string;
+        createdTime?: string;
+        updatedTime?: string;
+        id?: number | null;
+    }
     interface loginParams {
         username: string;
         password: string;
+        merchantCode: string;
         grant_type: string;
         account_type: string;
         deviceId?: string;
@@ -272,6 +281,7 @@ declare namespace Request_API {
         startTime: string;
         endTime: string;
     }
+
     interface ipBlacklistResult {
         id: number;
         createdTime: string;
@@ -530,9 +540,10 @@ declare namespace Request_API {
     }
 
     interface generalControlWalletParams {
-        walletNameZh: string;
         pageNum?: number;
         pageSize?: number;
+        walletName: string;
+        nameFlag?: number | null;
     }
 
     interface generalControlWalletResult {
@@ -776,7 +787,7 @@ declare namespace Request_API {
         id: number;
         status: number;
     }
-    interface queryGameVenueListRes {
+    interface queryGameVenueListRes extends ModelInterface {
         gameVenueNameCn: string;
         gameVenueNameEn: string;
         sort: number;
@@ -787,11 +798,8 @@ declare namespace Request_API {
         status: number;
         gameImgPc: string;
         gameImgApp: string;
-        id: number;
-        createdBy: string;
-        updatedBy: string;
-        createdTime: string;
-        updatedTime: string;
+        gameRebate: number;
+        rate: number;
     }
     interface payerNameAndCodeRes {
         id: number;
@@ -827,13 +835,6 @@ declare namespace Request_API {
         remark: string;
         bankConfig?: bankConfig[];
     }
-    interface ModelInterface {
-        createdBy?: string;
-        updatedBy?: string;
-        createdTime?: string;
-        updatedTime?: string;
-        id?: number | null;
-    }
 
     interface GameVenueMerchant extends ModelInterface {
         merchantCode?: string;
@@ -865,7 +866,7 @@ declare namespace Request_API {
         gameVenueNameEn?: string;
         sort?: number;
         walletId?: string;
-        gameCategoryId?: number;
+        gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
         status?: number;
@@ -874,6 +875,7 @@ declare namespace Request_API {
         gameImgPc?: string;
         gameImgAppFile?: File;
         gameImgPcFile?: File;
+        gameRebate?: number;
     }
 
     interface Game extends ModelInterface {
@@ -1092,6 +1094,7 @@ declare namespace Request_API {
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
         searchInput?: string;
+        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
@@ -1109,6 +1112,7 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
+        orderCreated?: string;
         orderCreated?: string;
         status?: number;
         auditedBy?: string;

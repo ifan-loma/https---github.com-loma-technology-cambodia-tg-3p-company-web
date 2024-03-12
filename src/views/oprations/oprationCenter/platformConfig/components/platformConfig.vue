@@ -1,14 +1,18 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
     }
-    const PARAMS = {
+    interface Emits {
+        (e: 'getData'): void;
+    }
+    const params = ref({
         id: null,
         domainName: '',
         siteAddressH5: '',
@@ -16,43 +20,41 @@
         apkAddressIos: '',
         apkAddressAndroid: '',
         logoPath: '',
-    };
+    });
     const { t } = useI18n();
+
+    const emit = defineEmits<Emits>();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const { formRef, validate, submit } = useCustomForm();
 
     const rules: FormRules = {
-        domainName: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        siteAddressPc: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        apkAddressIos: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        siteAddressH5: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        apkAddressAndroid: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        logoPath: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请上传Logo游戏图标'),
-            },
-        ],
+        domainName: [{ required: true, message: t('请输入域名'), trigger: ['blur', 'input'] }],
+        siteAddressPc: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        apkAddressIos: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        siteAddressH5: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        apkAddressAndroid: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLATFORM_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
+        }
+    };
+    const generateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail[key];
         }
     };
 
     watch(
         () => props.curItemdetail.id,
-        n => {
-            if (n) {
-                generateParams();
-            }
+        () => {
+            generateParams();
         },
     );
 </script>
@@ -68,14 +70,21 @@
             <n-form-item :label="$t('站点名称')" :required="true" path="domainName">
                 <n-input v-model:value="params.domainName" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-            <n-form-item :label="$t('Logo')" :required="true" path="logoPath">
-                <Customupload v-model:src="params.logoPath" @finish="validate" />
-                <n-space vertical mb-10>
-                    <div class="text-12 color-#d03030">
-                        {{ $t('请上传大小不超过2MB格式为png/jpg/jpeg的图片') }}
-                    </div>
-                </n-space>
-            </n-form-item>
+            <n-grid :cols="24">
+                <n-form-item-gi :span="8" :label="$t('Logo')" path="logoPath" :required="true">
+                    <Customupload v-model:src="params.logoPath" @finish="validate" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="16">
+                    <n-space vertical class="text-12 color-#d03030">
+                        <div>
+                            {{ $t('图片格式仅支持png/jpg/jpeg') }}
+                        </div>
+                        <div>
+                            {{ $t('图片大小不能超过1MB') }}
+                        </div>
+                    </n-space>
+                </n-form-item-gi>
+            </n-grid>
             <n-form-item :label="$t('PC地址')" :required="true" path="siteAddressPc">
                 <n-input v-model:value="params.siteAddressPc" :placeholder="$t(' 站点名称')" />
             </n-form-item>
@@ -88,9 +97,8 @@
             <n-form-item :label="$t(' Android下载地址')" :required="true" path="apkAddressAndroid">
                 <n-input v-model:value="params.apkAddressAndroid" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

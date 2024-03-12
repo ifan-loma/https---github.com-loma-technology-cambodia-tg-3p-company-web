@@ -17,8 +17,17 @@
         venuConfig,
     } from './components';
     import { getapplicationSetting } from '@/api';
+
+    import { useLoading } from '@/hooks';
     const { t } = useI18n();
+
+    const target = ref(null);
+    const targetIsVisible = useElementVisibility(target);
     const curItemdetail = ref({});
+    const showanchor = ref(false);
+
+    const { setLoading, loading } = useLoading();
+
     const tabs = [
         { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
         { name: 'memberCard', label: t('会员银行卡配置'), content: memberBankCard, id: 'memberBankCard' },
@@ -36,6 +45,7 @@
         { name: 'frontendLoginConfig', label: t('前端登录配置'), content: frontendLoginConfig, id: 'frontendLoginConfig' },
         { name: 'venuConfig', label: t('场馆返利比例配置'), content: venuConfig, id: 'venuConfig' },
     ];
+
     const scrollToDiv = id => {
         const element = document.getElementById(id);
         if (element) {
@@ -44,27 +54,67 @@
     };
 
     const _getapplicationSetting = async () => {
-        const { datas } = await getapplicationSetting();
-        curItemdetail.value = datas;
+        setLoading(true);
+        try {
+            const { datas } = await getapplicationSetting();
+            curItemdetail.value = datas;
+        } finally {
+            setLoading(false);
+        }
     };
-    _getapplicationSetting();
+
+    onMounted(() => {
+        _getapplicationSetting();
+        setTimeout(() => {
+            showanchor.value = true;
+        }, 100);
+    });
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <div>
-            <n-space inline>
-                <template v-for="(tab, index) in tabs" :key="index">
-                    <n-button strong secondary type="primary" @click="scrollToDiv(tab.id)">{{ tab.label }}</n-button>
-                </template>
-            </n-space>
-        </div>
-
-        <n-space vertical class="mt-30">
-            <div v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :id="tab.id" :is="tab.content" :label="tab.label" :curItemdetail="curItemdetail"></component>
-                <n-divider dashed class="mt-50" v-if="index < tabs.length - 1" />
+    <CommonPage class="cus-scroll-y wh-full p-15 flex">
+        <div class="flex">
+            <div class="flex-1">
+                <n-space inline ref="target">
+                    <template v-for="tab in tabs" :key="tab.id">
+                        <n-button strong secondary type="primary" @click="scrollToDiv(tab.id)">{{ tab.label }}</n-button>
+                    </template>
+                </n-space>
+                <n-space vertical class="mt-30">
+                    <div v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
+                        <component
+                            :id="tab.id"
+                            :is="tab.content"
+                            :label="tab.label"
+                            :curItemdetail="curItemdetail"
+                            @getData="_getapplicationSetting"></component>
+                        <n-divider dashed class="mt-50" v-if="index < tabs.length - 1" />
+                    </div>
+                </n-space>
             </div>
-        </n-space>
+            <div class="w-200px">
+                <div v-if="showanchor">
+                    <transition name="scale" mode="out-in">
+                        <n-anchor
+                            v-show="!targetIsVisible"
+                            affix
+                            listen-to=".cus-scroll-y"
+                            :trigger-top="24"
+                            :top="120"
+                            style="z-index: 1"
+                            :bound="24">
+                            <n-anchor-link
+                                class="max-w-200 text-ellipsis"
+                                v-for="tab in tabs"
+                                :key="tab.id"
+                                :title="tab.label"
+                                @click="scrollToDiv(tab.id)" />
+                        </n-anchor>
+                    </transition>
+                </div>
+            </div>
+        </div>
     </CommonPage>
 </template>
+
+<style lang="scss" scoped></style>

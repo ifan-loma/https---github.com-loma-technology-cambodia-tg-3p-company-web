@@ -2,11 +2,15 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
         curItemdetail: any;
+    }
+    interface Emits {
+        (e: 'getData'): void;
     }
     const PARAMS = {
         turnoverResetSettingValue: 0,
@@ -14,21 +18,28 @@
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit, validate } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<any>(PARAMS, props);
+    const emit = defineEmits<Emits>();
+    const { formRef, submit } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        turnoverResetSettingValue: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        turnoverMagnificationValue: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        turnoverResetSettingValue: [{ required: true, message: t('请输入周转率重置设置值'), trigger: ['blur', 'input'], type: 'number' }],
+        turnoverMagnificationValue: [{ required: true, message: t('请输入周转放大倍数值'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('PLATFORM_CODING_MAGNIFICATION_CONFIG')({ params: { agentConfig: params.value } });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
+        }
+    };
+    const _gerateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail.agentConfig[key];
         }
     };
 
@@ -36,7 +47,7 @@
         () => props.curItemdetail.id,
         n => {
             if (n) {
-                generateParams();
+                _gerateParams();
             }
         },
     );
@@ -51,14 +62,14 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="turnoverResetSettingValue">
-                <n-input v-model:value="params.turnoverResetSettingValue" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.turnoverResetSettingValue" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
-                <n-input v-model:value="params.turnoverMagnificationValue" :placeholder="$t(' 站点名称')" />
+                <n-input-number v-model:value="params.turnoverMagnificationValue" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

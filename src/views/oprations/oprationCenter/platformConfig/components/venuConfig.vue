@@ -1,38 +1,50 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
+    import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
+    interface Emits {
+        (e: 'getData'): void;
+    }
+    const params = ref({
+        gameVenueRebate: [] as { gameVenueId: number | null | undefined; gameRebate: number }[],
+    });
     const { gameVenueList } = useGameVenueList();
+
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const emit = defineEmits<Emits>();
 
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const { formRef, submit } = useCustomForm();
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
     };
+
+    const generateParams = () => {
+        params.value.gameVenueRebate = gameVenueList.value.map(item => {
+            return {
+                gameVenueId: item.id,
+                gameRebate: item.gameRebate ?? 0,
+            };
+        });
+    };
+
+    watch(
+        () => gameVenueList.value.length > 0,
+        () => generateParams(),
+    );
 </script>
 
 <template>
@@ -42,14 +54,28 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <template v-for="item in gameVenueList" :key="item">
-                <n-form-item :label="item.gameCategoryEn" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+        <CustomForm ref="formRef" :model="params" @handle="postData">
+            <template v-if="params.gameVenueRebate.length">
+                <n-form-item
+                    v-for="(item, index) in params.gameVenueRebate"
+                    :key="item"
+                    :label="gameVenueList[index].gameVenueNameCn"
+                    :required="true"
+                    :path="`gameVenueRebate[${index}].gameRebate`"
+                    :rule="{
+                        required: true,
+                        message: `Please input rebate for ${gameVenueList[index]?.gameVenueNameCn}`,
+                        trigger: ['input', 'blur'],
+                        type: 'number',
+                    }">
+                    <n-input-number v-model:value="item.gameRebate" :placeholder="$t(' 站点名称')" :precision="2" :max="100" :showButton="false">
+                        <template #suffix>%</template>
+                    </n-input-number>
                 </n-form-item>
             </template>
+            <template v-else></template>
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
