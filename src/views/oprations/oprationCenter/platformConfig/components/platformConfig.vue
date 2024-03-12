@@ -9,7 +9,7 @@
         label: string;
         curItemdetail: any;
     }
-    const PARAMS = {
+    const params = ref({
         id: null,
         domainName: '',
         siteAddressH5: '',
@@ -17,18 +17,17 @@
         apkAddressIos: '',
         apkAddressAndroid: '',
         logoPath: '',
-    };
+    });
     const { t } = useI18n();
     const props = defineProps<Props>();
     const { formRef, validate } = useCustomForm();
-    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        domainName: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        siteAddressPc: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        apkAddressIos: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        siteAddressH5: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
-        apkAddressAndroid: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'] }],
+        domainName: [{ required: true, message: t('请输入域名'), trigger: ['blur', 'input'] }],
+        siteAddressPc: [{ required: true, message: t('请输'), trigger: ['blur', 'input'] }],
+        apkAddressIos: [{ required: true, message: t('请输'), trigger: ['blur', 'input'] }],
+        siteAddressH5: [{ required: true, message: t('请输'), trigger: ['blur', 'input'] }],
+        apkAddressAndroid: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
     };
 
     const postData = async () => {
@@ -40,23 +39,21 @@
             setLoading(false);
         }
     };
+    const generateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail[key];
+        }
+    };
 
     watch(
         () => props.curItemdetail.id,
-        // n => {
-        //     if (n) {
-        //         generateParams();
-        //     }
-        // },
         () => {
             generateParams();
-            console.log('11111');
         },
     );
 </script>
 
 <template>
-    {{ console.log('logoPath', params.logoPath) }}
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <h1 class="mb-20 flex-y-center text-20">
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
@@ -67,7 +64,7 @@
             <n-form-item :label="$t('站点名称')" :required="true" path="domainName">
                 <n-input v-model:value="params.domainName" :placeholder="$t(' 站点名称')" />
             </n-form-item>
-            <n-form-item :label="$t('Logo')" :required="true" path="logoPath">
+            <n-form-item :label="$t('Logo')" :required="true">
                 <Customupload v-model:src="params.logoPath" @finish="validate" />
                 <n-space vertical mb-10>
                     <div class="text-12 color-#d03030">

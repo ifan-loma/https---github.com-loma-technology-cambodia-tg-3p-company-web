@@ -20,13 +20,14 @@ interface handleOptions {
 
 type paramsType<T> = T & pageType;
 
-export default function useList<T, k>({
+export default function useList<T, k, U = any>({
     params,
     queryMethod,
     key,
     rangeOptions,
     handleOptions,
     isInit = true,
+    totalKey,
 }: {
     params: Ref<paramsType<T>>;
     isInit?: boolean;
@@ -34,6 +35,7 @@ export default function useList<T, k>({
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
+    totalKey?: string;
 }) {
     const initData = cloneDeep(params.value);
 
@@ -48,6 +50,7 @@ export default function useList<T, k>({
     const curItemdetail = ref<Partial<k>>({});
     const showModel = ref(false);
     const handleMap: any = {};
+    const total = ref<U>();
 
     const pagination = reactive({
         page: 1,
@@ -86,6 +89,14 @@ export default function useList<T, k>({
             const { datas } = await queryMethod({
                 params: params.value,
             });
+            if (datas && datas.pageResult) {
+                dataList.value = datas.pageResult.data;
+                pagination.itemCount = datas.pageResult.count;
+                if (totalKey) {
+                    total.value = datas[totalKey];
+                }
+                return;
+            }
             dataList.value = datas ? datas.data : [];
             pagination.itemCount = datas ? datas.count : 0;
         } finally {
@@ -192,6 +203,7 @@ export default function useList<T, k>({
         showModel,
         curItemdetail,
         handleMap,
+        total,
         rowKey,
         getData,
         handleQuery,

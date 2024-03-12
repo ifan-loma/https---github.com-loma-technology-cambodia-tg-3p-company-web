@@ -90,6 +90,7 @@ export default {
                     component: () => import('./activityManagement/FoundingActivities/index.vue'),
                     meta: {
                         title: '创建活动',
+                        activeMenu: 'ActivityList',
                     },
                     isHidden: true,
                 },

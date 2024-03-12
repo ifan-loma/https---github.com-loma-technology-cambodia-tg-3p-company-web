@@ -3,29 +3,32 @@
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { postqueryAbnormalRecords } from '@/api';
-
-    interface Params {
-        gameName: string;
-        gameVenueId?: number;
-    }
+    import { reviewModal, checkOrderModal } from './components';
 
     const { t } = useI18n();
-
-    const router = useRoute();
-
+    const showDetails = ref(false);
     const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+        { value: 0, label: t('全部') },
+        { value: 1, label: t('待确认') },
+        { value: 2, label: t('审核通过') },
+        { value: 3, label: t('取消成功') },
+        { value: 4, label: t('审核通过上分 ') },
+        { value: 5, label: t('自动补单成功') },
     ];
 
-    const params = ref({
+    const params = ref<Request_API.AbonormalOrderParams>({
         pageNum: 1,
         pageSize: 20,
+        memberName: '',
+        memberPhone: '',
+        auditStatus: '',
+        dateStart: '',
+        dateEnd: '',
     });
 
     const {
+        range,
+        handleupdateRange,
         tableLoading,
         curItemdetail,
         dataList,
@@ -37,126 +40,151 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Params, Request_API.Game>({
+    } = useList<Request_API.AbonormalOrderParams, Request_API.AbonormalOrderRes>({
         params,
         queryMethod: postqueryAbnormalRecords,
+        rangeOptions: ['dateStart', 'dateEnd'],
     });
-
-    const columns: DataTableColumns<Request_API.Game> = [
+    const handleShowDetails = (row: any) => {
+        showDetails.value = true;
+        curItemdetail.value = row as any;
+    };
+    const columns: DataTableColumns<Request_API.AbonormalOrderRes> = [
         {
-            title: t('会员账号'),
-            key: 'gameNameCn',
+            title: t('订单号'),
+            key: 'betNo',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
+            title: t('会员账号'),
+            key: 'memberName',
+            width: 200,
+            align: 'center',
+        },
+        {
             title: t('手机号'),
-            key: 'gameNameEn',
+            key: 'memberPhone',
             width: 200,
             align: 'center',
         },
         {
-            title: t('第三方会员账号'),
-            key: 'gameNameEn',
+            title: t('游戏平台'),
+            key: 'venueName',
             width: 200,
             align: 'center',
         },
         {
-            title: t('注单号'),
-            key: 'gameNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('游戏场馆'),
-            key: 'gameSort',
+            title: t('转账钱包'),
+            key: 'fromWalletName',
             width: 150,
             align: 'center',
-            render(row) {
-                return row.gameSort;
-            },
         },
 
         {
-            title: t('游戏名称'),
-            key: 'gameIconPc',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameIconPc}></CustomImage>;
-            },
-        },
-        {
-            title: t('下注内容'),
-            key: 'gameIconApp',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameIconApp}></CustomImage>;
-            },
-        },
-        {
-            title: t('下注金额'),
-            key: 'updatedBy',
+            title: t('目标钱包'),
+            key: 'toWalletName',
             width: 150,
             align: 'center',
         },
         {
-            title: t('有效投注'),
-            key: 'updatedBy',
+            title: t('账变前金额'),
+            key: 'changeBeforeAmount',
             width: 150,
             align: 'center',
         },
         {
-            title: t('输赢'),
-            key: 'updatedBy',
+            title: t('账变金额'),
+            key: 'changeAfterAmount',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('账变后金额'),
+            key: 'changeAmount  ',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('账变时间'),
+            key: 'changeDate',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('审核时间'),
+            key: 'auditDate',
             width: 150,
             align: 'center',
         },
         {
             title: t('状态'),
+            key: 'auditStatus',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return row.auditStatus === 0 ? (
+                    <NTag type="success">{t('待确认')}</NTag>
+                ) : row.auditStatus === 1 ? (
+                    <NTag type="warning">{t('审核通过')}</NTag>
+                ) : (
+                    <NTag type="error">{t('审核拒绝')}</NTag>
+                );
+            },
+        },
+        {
+            title: t('审核人'),
             key: 'updatedBy',
             width: 150,
             align: 'center',
         },
         {
-            title: t('下注时间'),
-            key: 'updatedBy',
-            width: 150,
-            align: 'center',
-        },
-        {
-            title: t('下注时间'),
-            key: 'updatedBy',
-            width: 150,
-            align: 'center',
-        },
-        {
-            title: t('结算时间'),
-            key: 'updatedBy',
+            title: t('备注'),
+            key: 'recordRemark',
             align: 'center',
             width: 100,
+        },
+        {
+            title: t('操作'),
+            fixed: 'right',
+            key: 'status',
+            align: 'center',
+            width: '200px',
+            render(row: any) {
+                return (
+                    <NSpace justify="center">
+                        {row.auditStatus === 1 ? (
+                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="info" onClick={() => handleShowDetails(row)} />
+                        ) : row.auditStatus === 2 ? (
+                            <IconButton text={t('审核')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowModal(row)} />
+                        ) : null}
+                    </NSpace>
+                );
+            },
         },
     ];
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('显示状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
+                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('手机号')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('所属场馆')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
-            </n-form-item>
-            <n-form-item :label="$t('所属分类')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
-            </n-form-item>
+
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
+            </n-form-item>
+            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="daterange"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -170,14 +198,10 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
-            </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <reviewModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+        <checkOrderModal v-model:show="showDetails" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

@@ -1,37 +1,20 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams, useGameVenueList, useLoading } from '@/hooks';
+    import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
     }
-    const PARAMS = {
+    const params = ref({
         gameVenueRebate: [],
-    };
-    const { gameVenueList } = useGameVenueList();
-
-    const gameVenueListData = computed(() => {
-        return gameVenueList.value.map(item => {
-            return {
-                gameVenueId: item.id,
-                gameRebate: '',
-            };
-        });
     });
+    const { gameVenueList } = useGameVenueList();
 
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef } = useCustomForm();
-    const { params } = useParams<any>(PARAMS, props);
-
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const { formRef, submit } = useCustomForm();
 
     const postData = async () => {
         setLoading(true);
@@ -43,18 +26,19 @@
         }
     };
 
-    const handleUpdate = (key: number, value: any) => {
-        console.log('key, value', key, value);
-
-        // Update gameVenueList based on key and value
-        // const updatedList = gameVenueList.map(item => {
-        //     if (item[key] !== undefined) {
-        //         return { ...item, [key]: value };
-        //     }
-        //     return item;
-        // });
-        // updateGameVenueList(updatedList); // Update gameVenueList using the provided function
+    const generateParams = () => {
+        params.value.gameVenueRebate = gameVenueList.value.map(item => {
+            return {
+                gameVenueId: item.id,
+                gameRebate: item.gameRebate ?? 0,
+            };
+        });
     };
+
+    watch(
+        () => gameVenueList.value.length > 0,
+        () => generateParams(),
+    );
 </script>
 
 <template>
@@ -64,18 +48,28 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <template v-for="(item, index) in gameVenueList" :key="index">
-                <n-form-item :label="item.gameCategoryEn" :required="true" path="ip">
-                    <template #suffix>{{ '%' }}</template>
-                    <n-input
-                        v-model:value="gameVenueListData[index].gameRebate"
-                        :placeholder="$t(' 站点名称')"
-                        @update:value="value => handleUpdate(index, value)" />
+        <CustomForm ref="formRef" :model="params" @handle="postData">
+            <template v-if="params.gameVenueRebate.length">
+                <n-form-item
+                    v-for="(item, index) in params.gameVenueRebate"
+                    :key="item"
+                    :label="gameVenueList[index].gameVenueNameCn"
+                    :required="true"
+                    :path="`gameVenueRebate[${index}].gameRebate`"
+                    :rule="{
+                        required: true,
+                        message: `Please input rebate for ${gameVenueList[index]?.gameVenueNameCn}`,
+                        trigger: ['input', 'blur'],
+                        type: 'number',
+                    }">
+                    <n-input-number v-model:value="item.gameRebate" :placeholder="$t(' 站点名称')" :precision="2" :max="100" :showButton="false">
+                        <template #suffix>%</template>
+                    </n-input-number>
                 </n-form-item>
             </template>
+            <template v-else></template>
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

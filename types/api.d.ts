@@ -3,9 +3,18 @@ declare namespace Request_API {
         data: T;
         code: number;
     }
+
+    interface ModelInterface {
+        createdBy?: string;
+        updatedBy?: string;
+        createdTime?: string;
+        updatedTime?: string;
+        id?: number | null;
+    }
     interface loginParams {
         username: string;
         password: string;
+        merchantCode: string;
         grant_type: string;
         account_type: string;
         deviceId?: string;
@@ -266,10 +275,12 @@ declare namespace Request_API {
     interface ipParams {
         pageNum: number;
         pageSize: number;
-        updatedBy?: string;
+        filterType: number;
+        filterName: string;
         startTime: string;
         endTime: string;
     }
+
     interface ipBlacklistResult {
         id: number;
         createdTime: string;
@@ -775,7 +786,7 @@ declare namespace Request_API {
         id: number;
         status: number;
     }
-    interface queryGameVenueListRes {
+    interface queryGameVenueListRes extends ModelInterface {
         gameVenueNameCn: string;
         gameVenueNameEn: string;
         sort: number;
@@ -786,11 +797,8 @@ declare namespace Request_API {
         status: number;
         gameImgPc: string;
         gameImgApp: string;
-        id: number;
-        createdBy: string;
-        updatedBy: string;
-        createdTime: string;
-        updatedTime: string;
+        gameRebate: number;
+        rate: number;
     }
     interface payerNameAndCodeRes {
         id: number;
@@ -825,13 +833,6 @@ declare namespace Request_API {
         status?: number;
         remark: string;
         bankConfig?: bankConfig[];
-    }
-    interface ModelInterface {
-        createdBy?: string;
-        updatedBy?: string;
-        createdTime?: string;
-        updatedTime?: string;
-        id?: number | null;
     }
 
     interface GameVenueMerchant extends ModelInterface {
@@ -1090,13 +1091,12 @@ declare namespace Request_API {
 
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
-        searchInput?: string
+        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;
-
     }
 
     interface Disbursement extends ModelInterface {
@@ -1109,12 +1109,94 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
-        orderCreated?: string
+        orderCreated?: string;
         status?: number;
         auditedBy?: string;
         auditedAt?: string;
         operatedBy?: string;
         remark?: string;
         payoutedAt?: string;
+    }
+    interface AbonormalOrderRes extends ModelInterface {
+        auditDate: string;
+        auditId: number;
+        auditName: string;
+        auditStatus: number;
+        betNo: string;
+        changeAfterAmount: number;
+        changeAmount: number;
+        changeBeforeAmount: number;
+        changeDate: string;
+        fromWalletId: number;
+        fromWalletName: number;
+        gameId: number;
+        gameName: string;
+        memberId: number;
+        memberName: number;
+        memberPhone: string;
+        merchantId: number;
+        merchantName: number;
+        recordRemark: string;
+        toWalletId: number;
+        toWalletName: string;
+        venueId: number;
+        venueName: string;
+    }
+
+    interface AbonormalOrderParams {
+        pageNum?: number;
+        pageSize?: number;
+        currencyName?: string;
+        memberName: string;
+        memberPhone: string;
+        auditStatus: number;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface updateAuditOrderByIdParams {
+        id: number | null;
+        auditStatus: number;
+        recordRemark?: string;
+    }
+    interface betRecordParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        memberNameThird: string;
+        betNo: string;
+        venueId: number | null;
+        gameCategoryId: number | null;
+        gameId: number | null;
+        betOrderStatus: number | null;
+        searchDateType: number | null;
+        dateStart: string;
+        dateEnd: string;
+        orderField: string;
+        orderType: number | null;
+    }
+
+    interface betRecords extends ModelInterface {
+        memberId: number;
+        memberName: null | string;
+        memberPhone: null;
+        memberIdThird: null;
+        memberNameThird: null;
+        betNo: string;
+        venueId: number;
+        venueName: null | string;
+        gameCategoryId: number | null;
+        gameId: number;
+        gameName: string;
+        betContent: string;
+        betAmount: number;
+        effectiveBetAmount: number;
+        lossWinAmount: number;
+        betOrderStatus: number;
+        betDate: string;
+        settleDate: string;
+        merchantId: number;
+        merchantCode: string;
+        merchantName: string;
     }
 }

@@ -34,8 +34,6 @@
 
     const checkedrowkeys = ref<Array<number>>([]);
 
-    const showReset = ref(false);
-
     const {
         curItemdetail,
         showModel,
@@ -65,90 +63,63 @@
         ],
     });
 
-    const createColumns = ({
-        handleStatus,
-    }: {
-        handleStatus: (rowData: Request_API.UsersListResult) => void;
-    }): DataTableColumns<Request_API.UsersListResult> => {
-        return [
-            {
-                title: t('游戏名称'),
-                key: 'userName',
-                width: 150,
-                align: 'center',
-            },
-
-            {
-                title: t('游戏场馆'),
-                key: 'createdBy',
-                width: 150,
-                align: 'center',
-            },
-            {
-                title: t('洗码比例'),
-                key: 'createdBy',
-                width: 150,
-                align: 'center',
-            },
-            {
-                title: t('状态'),
-                key: 'twoFaEnabled',
-                align: 'center',
-                width: 100,
-                render(row) {
-                    return (
-                        <NSwitch
-                            value={row.twoFaEnabled}
-                            loading={row.loading}
-                            onUpdateValue={() => {
-                                handleStatus(row);
-                            }}
-                        />
-                    );
-                },
-            },
-
-            {
-                title: t('操作'),
-                key: 'operate',
-                align: 'center',
-                width: 150,
-                fixed: 'right',
-                render(row) {
-                    return (
-                        <NSpace justify="center">
-                            <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
-
-                            <IconButton
-                                text={t('删除')}
-                                icon="ant-design:delete-outlined"
-                                type="error"
-                                auth="delete"
-                                onClick={() => handleMap.delete(row.id)}
-                            />
-                        </NSpace>
-                    );
-                },
-            },
-        ];
-    };
-
-    const columns = createColumns({
-        async handleStatus(rowData) {
-            rowData.loading = true;
-            try {
-                await postTurnonoff2FA({ params: { userId: rowData.id, status: Number(!rowData.twoFaEnabled) } });
-                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                rowData.twoFaEnabled = !rowData.twoFaEnabled;
-            } finally {
-                rowData.loading = false;
-            }
+    const columns: DataTableColumns<Request_API.GameVenue> = [
+        {
+            title: t('游戏名称'),
+            key: 'userName',
+            width: 150,
+            align: 'center',
         },
-    });
+
+        {
+            title: t('游戏场馆'),
+            key: 'createdBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('洗码比例'),
+            key: 'createdBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('状态'),
+            key: 'twoFaEnabled',
+            align: 'center',
+            width: 100,
+            render(row) {
+                return (
+                    <NSwitch
+                        value={row.twoFaEnabled}
+                        loading={row.loading}
+                        onUpdateValue={() => {
+                            handleStatus(row);
+                        }}
+                    />
+                );
+            },
+        },
+
+        {
+            title: t('操作'),
+            key: 'operate',
+            align: 'center',
+            width: 150,
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                    </NSpace>
+                );
+            },
+        },
+    ];
 </script>
 
 <template>
-    <CommonPage>
+    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
