@@ -865,7 +865,7 @@ declare namespace Request_API {
         gameVenueNameEn?: string;
         sort?: number;
         walletId?: string;
-        gameCategoryId?: number;
+        gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
         status?: number;
@@ -874,6 +874,7 @@ declare namespace Request_API {
         gameImgPc?: string;
         gameImgAppFile?: File;
         gameImgPcFile?: File;
+        gameRebate?: number;
     }
 
     interface Game extends ModelInterface {
@@ -1149,7 +1150,7 @@ declare namespace Request_API {
         currencyName?: string;
         memberName: string;
         memberPhone: string;
-        auditStatus: number;
+        auditStatus: number | string;
         dateStart: string;
         dateEnd: string;
     }

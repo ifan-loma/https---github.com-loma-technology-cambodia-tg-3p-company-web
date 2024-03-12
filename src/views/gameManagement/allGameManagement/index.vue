@@ -7,10 +7,10 @@
 
     interface Params {
         gameName: string;
-        gameVenueId?: number | null;
-        gameCategoryId?: number | null;
+        gameVenueId?: number | string;
+        gameCategoryId?: number | string;
         nameFlag?: number | null;
-        merchantStatus: number | null;
+        merchantStatus: number | string;
         pageNum: number;
         pageSize: number;
     }
@@ -22,18 +22,19 @@
         { value: 2, label: t('英文名称') },
     ];
     const status = [
+        { value: '', label: t('全部') },
         { value: 0, label: t('开启') },
-        { value: 1, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+        { value: 1, label: t('维护') },
+        { value: 2, label: t('下架 ') },
     ];
 
     const params = ref({
         gameName: '',
-        gameVenueId: parseInt(router.params.gameVenueId as string),
-        gameCategoryId: null,
+        gameVenueId: router.query.id ? parseInt(router.query.id as string) : '',
+        gameCategoryId: '',
         pageNum: 1,
         pageSize: 20,
-        merchantStatus: 0,
+        merchantStatus: '',
         nameFlag: 1,
     });
 
@@ -57,6 +58,14 @@
     const { allGameCategoryList } = useGameCategoryList();
 
     const { gameVenueList } = useGameVenueList();
+
+    const gameVenueListOptions = computed(() => {
+        return [{ gameVenueNameCn: t('全部'), id: '' }, ...gameVenueList.value];
+    });
+
+    const allGameCategoryListOptions = computed(() => {
+        return [{ categoryNameCn: t('全部'), id: '' }, ...allGameCategoryList.value];
+    });
 
     const columns: DataTableColumns<Request_API.Game> = [
         {
@@ -83,13 +92,13 @@
         },
         {
             title: t('状态'),
-            key: 'gameEnable',
+            key: 'merchantStatus',
             width: 150,
             align: 'center',
             render(row) {
-                return row.gameEnable === 0 ? (
+                return row.merchantStatus === 0 ? (
                     <NTag type="success">{t('启用')}</NTag>
-                ) : row.gameEnable === 1 ? (
+                ) : row.merchantStatus === 1 ? (
                     <NTag type="warning">{t('维护')}</NTag>
                 ) : (
                     <NTag type="error">{t('下架')}</NTag>
@@ -149,9 +158,10 @@
                 <n-select
                     class="w-180"
                     type="text"
+                    filterable
                     v-model:value="params.gameVenueId"
                     :placeholder="$t('请输入')"
-                    :options="gameVenueList"
+                    :options="gameVenueListOptions"
                     label-field="gameVenueNameCn"
                     value-field="id" />
             </n-form-item>
@@ -159,9 +169,10 @@
                 <n-select
                     class="w-180"
                     type="text"
+                    filterable
                     v-model:value="params.gameCategoryId"
                     :placeholder="$t('请输入')"
-                    :options="allGameCategoryList"
+                    :options="allGameCategoryListOptions"
                     label-field="categoryNameCn"
                     value-field="id" />
             </n-form-item>
