@@ -19,11 +19,11 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const { formRef } = useCustomForm();
+    const { formRef, submit } = useCustomForm();
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        subordinatesMaxNumber: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        subordinatesMaxNumber: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
@@ -53,13 +53,13 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules">
-            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="ip">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="subordinatesMaxNumber">
                 <n-input-number v-model:value="params.subordinatesMaxNumber" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

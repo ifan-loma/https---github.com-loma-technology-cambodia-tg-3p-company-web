@@ -8,7 +8,6 @@
     import registration from '../registration/index.vue';
 
     const { t } = useI18n();
-    const defaultActivity = ref(1);
 
     const tabs = [
         { label: t('幸运转盘The Lucky Wheel'), component: luckyWheel, name: 'luckyWheel' },
@@ -42,7 +41,7 @@
         <n-space inline class="mb-10">
             <n-tabs type="line" animated>
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                    <component :is="tab.content"></component>
+                    <component :is="tab.component"></component>
                 </n-tab-pane>
             </n-tabs>
         </n-space>

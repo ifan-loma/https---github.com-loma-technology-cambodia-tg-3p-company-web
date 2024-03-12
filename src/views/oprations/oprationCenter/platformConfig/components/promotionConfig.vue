@@ -21,13 +21,13 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const { formRef } = useCustomForm();
+    const { formRef, submit } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentRebateLevel1: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel2: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel3: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel1: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel2: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel3: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
@@ -75,7 +75,7 @@
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
