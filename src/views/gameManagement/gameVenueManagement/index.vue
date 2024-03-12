@@ -6,7 +6,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal, categoryModal } from './components';
+    import { addModal } from './components';
     import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
 
@@ -17,8 +17,6 @@
     interface Params {
         gameVenueName: string;
     }
-
-    const showCategoryModal = ref(false);
 
     const params = ref({
         gameVenueName: '',
@@ -46,10 +44,6 @@
         params,
         queryMethod: getGameVenueList,
     });
-
-    const showGameCategoryModal = () => {
-        showCategoryModal.value = true;
-    };
 
     const columns: DataTableColumns<Request_API.GameVenue> = [
         {
@@ -143,7 +137,7 @@
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
-                            onClick={() => router.push({ name: 'allGameManagement', query: { id: row.id } })}
+                            onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
                         />
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>
@@ -182,7 +176,6 @@
             :curItemdetail="curItemdetail"
             :allGameCategoryList="allGameCategoryList"
             :gameVenueWalletList="gameVenueWalletList" />
-        <categoryModal v-model:show="showCategoryModal" />
     </CommonPage>
 </template>
 

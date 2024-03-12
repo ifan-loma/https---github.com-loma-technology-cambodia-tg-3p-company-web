@@ -2,8 +2,8 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
-    import { useList } from '@/hooks';
-    import { getGameList, postquerygameVenuDropDown, postquerygameCategoryDropDown } from '@/api';
+    import { useList, useGameCategoryList, useGameVenueList } from '@/hooks';
+    import { getGameList } from '@/api';
 
     interface Params {
         gameName: string;
@@ -14,8 +14,9 @@
         pageNum: number;
         pageSize: number;
     }
-
+    const router = useRoute();
     const { t } = useI18n();
+
     const options = [
         { value: 1, label: t('中文名称') },
         { value: 2, label: t('英文名称') },
@@ -28,7 +29,7 @@
 
     const params = ref({
         gameName: '',
-        gameVenueId: null,
+        gameVenueId: parseInt(router.params.gameVenueId as string),
         gameCategoryId: null,
         pageNum: 1,
         pageSize: 20,
@@ -52,6 +53,10 @@
         params,
         queryMethod: getGameList,
     });
+
+    const { allGameCategoryList } = useGameCategoryList();
+
+    const { gameVenueList } = useGameVenueList();
 
     const columns: DataTableColumns<Request_API.Game> = [
         {
@@ -130,18 +135,6 @@
             },
         },
     ];
-    const venueList = ref([]);
-    const dropDownList = async () => {
-        const { datas } = await postquerygameVenuDropDown({ params: { paramsFlag: 1 } });
-        venueList.value = datas || [];
-    };
-    dropDownList();
-    const categoryList = ref([]);
-    const categoryListDropDown = async () => {
-        const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
-        categoryList.value = datas || [];
-    };
-    categoryListDropDown();
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
@@ -158,7 +151,7 @@
                     type="text"
                     v-model:value="params.gameVenueId"
                     :placeholder="$t('请输入')"
-                    :options="venueList"
+                    :options="gameVenueList"
                     label-field="gameVenueNameCn"
                     value-field="id" />
             </n-form-item>
@@ -168,7 +161,7 @@
                     type="text"
                     v-model:value="params.gameCategoryId"
                     :placeholder="$t('请输入')"
-                    :options="categoryList"
+                    :options="allGameCategoryList"
                     label-field="categoryNameCn"
                     value-field="id" />
             </n-form-item>

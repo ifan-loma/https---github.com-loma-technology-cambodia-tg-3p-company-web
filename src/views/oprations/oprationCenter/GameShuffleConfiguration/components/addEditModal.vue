@@ -117,9 +117,10 @@
                 <n-input v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
             </n-form-item>
             <n-form-item :label="$t('洗码比例')" path="userName">
-                <n-input-number v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
+                <n-input-number v-model:value="params.userName" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" :showButton="false">
+                    <template #suffix>%</template>
+                </n-input-number>
             </n-form-item>
-            >
         </CustomForm>
     </CustomModal>
 </template>

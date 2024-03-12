@@ -105,11 +105,6 @@ export const postqueryGameListForMerchant = makeRequest<any, any>({
     method: METHODS,
 });
 
-export const postfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: MERCHANT_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
 export const gameVenueSave = makeRequest<null, Request_API.GameVenue>({
     url: COMPANY_PREFIX + 'gameVenue/add',
     method: METHODS,
@@ -117,11 +112,6 @@ export const gameVenueSave = makeRequest<null, Request_API.GameVenue>({
 
 export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
     url: MERCHANT_PREFIX + 'gameVenue/queryGameVenuePage',
-    method: METHODS,
-});
-
-export const getAllGameCategoryList = makeRequest<Request_API.GameCategory[]>({
-    url: COMPANY_PREFIX + 'gameCategory/queryList',
     method: METHODS,
 });
 
@@ -150,11 +140,6 @@ export const gameCategoryUpdate = makeRequest<null, Request_API.GameCategory>({
     method: METHODS,
 });
 
-export const postqueryGameVenueList = makeRequest<Request_API.pageType<Request_API.queryGameVenueListRes[]>>({
-    url: GAME_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
 export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, Request_API.saveTemplateParams>({
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
@@ -169,11 +154,11 @@ export const postqueryAbnormalRecords = makeRequest<Request_API.pageType<Request
     method: METHODS,
 });
 export const postquerygameVenuDropDown = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + '/gameVenue/queryGameVenueList',
+    url: MERCHANT_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 export const postquerygameCategoryDropDown = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + '/game/queryGameCategoryList',
+    url: MERCHANT_PREFIX + 'game/queryGameCategoryList',
     method: METHODS,
 });
 export const postqueryactivitiesList = makeRequest<any, any>({
@@ -198,5 +183,9 @@ export const postfindWhiteListIps = makeRequest<Request_API.ipBlacklistResult, R
 });
 export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrderByIdParams>({
     url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
+    method: METHODS,
+});
+export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
+    url: GAME_PREFIX + 'merchantWallet/queryMerchantWalletList',
     method: METHODS,
 });

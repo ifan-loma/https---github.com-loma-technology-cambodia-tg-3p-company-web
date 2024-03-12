@@ -1,159 +1,134 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, useGameVenueList } from '@/hooks';
     import { postqueryBettingRecords } from '@/api';
 
-    interface Params {
-        gameName: string;
-        gameVenueId?: number;
+    interface total {
+        totalBetAmount: number;
+        totalEffectiveBetAmount: number;
+        totalLossWinAmount: number;
     }
-
     const { t } = useI18n();
 
-    const router = useRoute();
-
-    const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+    const betOrderStatus = [
+        { value: '', label: t('全部 ') },
+        { value: 1, label: t('已结算') },
+        { value: 2, label: t('未结算') },
+        { value: 3, label: t('已取消') },
     ];
+    const searchDateType = [
+        { value: 1, label: t('下注时间查询') },
+        { value: 2, label: t('结算时间查询') },
+    ];
+    const { gameVenueList } = useGameVenueList();
 
     const params = ref({
         pageNum: 1,
         pageSize: 20,
+        betOrderStatus: '',
     });
 
-    const {
-        tableLoading,
-        curItemdetail,
-        dataList,
-        searchLoading,
-        resetLoading,
-        showModel,
-        range,
-        pagination,
-        handleShowModal,
-        handleQuery,
-        handleReset,
-        getData,
-        handleupdateRange,
-    } = useList<Params, Request_API.Game>({
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange } = useList<
+        betRecordParams,
+        Request_API.betRecords,
+        total
+    >({
         params,
         queryMethod: postqueryBettingRecords,
+        totalKey: 'gameBetStatisticsVo',
+        rangeOptions: ['dateStart', 'dateEnd'],
     });
 
     const columns: DataTableColumns<Request_API.Game> = [
         {
-            title: t('订单号'),
-            key: 'gameNameCn',
+            title: t('会员账号'),
+            key: 'memberName',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('会员账号'),
-            key: 'gameNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
             title: t('手机号'),
-            key: 'gameNameEn',
+            key: 'memberPhone',
             width: 200,
             align: 'center',
         },
         {
-            title: t('游戏平台'),
-            key: 'gameNameEn',
+            title: t('第三方会员账号'),
+            key: 'memberNameThird',
             width: 200,
             align: 'center',
         },
         {
-            title: t('转账钱包'),
-            key: 'gameSort',
+            title: t('注单号'),
+            key: 'betNo',
+            width: 200,
+            align: 'center',
+        },
+        {
+            title: t('游戏场馆'),
+            key: 'venueName',
             width: 150,
             align: 'center',
-            render(row) {
-                return row.gameSort;
-            },
         },
 
         {
-            title: t('目标钱包'),
-            key: 'gameIconPc',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameIconPc}></CustomImage>;
-            },
-        },
-        {
-            title: t('账变前金额'),
-            key: 'gameIconApp',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameIconApp}></CustomImage>;
-            },
-        },
-        {
-            title: t('账变金额'),
-            key: 'updatedBy',
+            title: t('游戏名称'),
+            key: 'gameName',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变后金额'),
-            key: 'updatedBy',
+            title: t('下注内容'),
+            key: 'betContent',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变时间'),
-            key: 'updatedBy',
+            title: t('下注金额'),
+            key: 'betAmount',
             width: 150,
             align: 'center',
         },
         {
-            title: t('审核时间'),
-            key: 'updatedBy',
+            title: t('有效投注'),
+            key: 'effectiveBetAmount',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('输赢'),
+            key: 'lossWinAmount',
             width: 150,
             align: 'center',
         },
         {
             title: t('状态'),
-            key: 'updatedBy',
+            key: 'betOrderStatus',
             width: 150,
             align: 'center',
-        },
-        {
-            title: t('审核人'),
-            key: 'updatedBy',
-            width: 150,
-            align: 'center',
-        },
-        {
-            title: t('备注'),
-            key: 'updatedBy',
-            align: 'center',
-            width: 100,
-        },
-
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
             render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
+                return row.betOrderStatus === 1 ? (
+                    <NTag type="success">{t('已结算')}</NTag>
+                ) : row.betOrderStatus === 2 ? (
+                    <NTag type="warning">{t('未结算')}</NTag>
+                ) : row.betOrderStatus === 3 ? (
+                    <NTag type="error">{t('已取消')}</NTag>
+                ) : null;
             },
+        },
+        {
+            title: t('下注时间'),
+            key: 'betDate',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('结算时间'),
+            key: 'settleDate',
+            width: 150,
+            align: 'center',
         },
     ];
 </script>
@@ -161,18 +136,34 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('手机号')">
-                <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('第三方会员账号')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.memberNameThird" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <n-form-item :label="$t('注单号')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.betNo" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <n-form-item :label="$t('游戏')" label-placement="left" :show-feedback="false">
+                <n-select
+                    class="w-180"
+                    type="text"
+                    v-model:value="params.venueId"
+                    :placeholder="$t('请输入')"
+                    :options="gameVenueList"
+                    label-field="gameVenueNameCn"
+                    value-field="id" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameId" :placeholder="$t('请输入')" :options="betOrderStatus" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请输入')" :options="betOrderStatus" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('订单号')">
-                <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.searchDateType" :placeholder="$t('请输入')" :options="searchDateType" />
             </n-form-item>
-            <n-form-item :label="$t('登录时间')" label-placement="left" :show-feedback="false">
+            <n-form-item label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"

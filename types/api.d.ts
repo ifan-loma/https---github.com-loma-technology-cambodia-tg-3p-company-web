@@ -1159,4 +1159,44 @@ declare namespace Request_API {
         auditStatus: number;
         recordRemark?: string;
     }
+    interface betRecordParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        memberNameThird: string;
+        betNo: string;
+        venueId: number | null;
+        gameCategoryId: number | null;
+        gameId: number | null;
+        betOrderStatus: number | null;
+        searchDateType: number | null;
+        dateStart: string;
+        dateEnd: string;
+        orderField: string;
+        orderType: number | null;
+    }
+
+    interface betRecords extends ModelInterface {
+        memberId: number;
+        memberName: null | string;
+        memberPhone: null;
+        memberIdThird: null;
+        memberNameThird: null;
+        betNo: string;
+        venueId: number;
+        venueName: null | string;
+        gameCategoryId: number | null;
+        gameId: number;
+        gameName: string;
+        betContent: string;
+        betAmount: number;
+        effectiveBetAmount: number;
+        lossWinAmount: number;
+        betOrderStatus: number;
+        betDate: string;
+        settleDate: string;
+        merchantId: number;
+        merchantCode: string;
+        merchantName: string;
+    }
 }
