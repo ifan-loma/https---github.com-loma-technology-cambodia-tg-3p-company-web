@@ -1094,7 +1094,6 @@ declare namespace Request_API {
     interface DisbursementSearchParams extends CommonSearchParams {
         searchType?: number;
         searchInput?: string;
-        searchInput?: string;
         orderNumber?: string;
         searchTimeType?: number;
         operatedBy?: string;
@@ -1112,7 +1111,6 @@ declare namespace Request_API {
         withdrawalAmount?: number;
         actualAmount?: number;
         commission?: number;
-        orderCreated?: string;
         orderCreated?: string;
         status?: number;
         auditedBy?: string;

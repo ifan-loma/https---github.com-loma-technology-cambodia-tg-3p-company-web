@@ -1,7 +1,6 @@
 import makeRequest from '@/api/request';
 
 const METHODS = 'delete';
-const MERCHANT_PREFIX = 'merchant-backend-center/';
 const USER_PREFIX = '/api-user/';
 const BACK_END_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
