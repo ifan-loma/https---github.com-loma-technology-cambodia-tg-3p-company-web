@@ -94,19 +94,6 @@ export const getListOfPayerNameAndCode = makeRequest<Request_API.pageType<Reques
     method: METHODS,
 });
 
-export const getGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'generalControlWallet/queryList',
-    method: METHODS,
-});
-// import { allGameVenueWalletDatas } from './mock';
-// export const getGameVenueWalletList = () => {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve({ code: 0, datas: allGameVenueWalletDatas, message: 'success' });
-//         }, 2000);
-//     });
-// };
-
 export const getlistSmsChannelConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
     url: PREFIX + 'smsChannelConfig/list',
     method: METHODS,

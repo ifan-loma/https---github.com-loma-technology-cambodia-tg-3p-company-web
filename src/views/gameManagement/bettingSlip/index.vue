@@ -4,38 +4,40 @@
     import { useList } from '@/hooks';
     import { postqueryBettingRecords } from '@/api';
 
-    interface Params {
-        gameName: string;
-        gameVenueId?: number;
-    }
-
-    interface totalKey {
+    interface total {
         totalBetAmount: number;
         totalEffectiveBetAmount: number;
         totalLossWinAmount: number;
     }
     const { t } = useI18n();
 
-    const router = useRoute();
-
-    const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+    const betOrderStatus = [
+        { value: '', label: t('全部 ') },
+        { value: 1, label: t('已结算') },
+        { value: 2, label: t('未结算') },
+        { value: 3, label: t('已取消') },
+    ];
+    const searchDateType = [
+        { value: 1, label: t('下注时间查询') },
+        { value: 2, label: t('结算时间查询') },
     ];
 
     const params = ref({
         pageNum: 1,
         pageSize: 20,
+        betOrderStatus: '',
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleShowModal, handleQuery, handleReset, handleupdateRange } =
-        useList<Params, Request_API.Game, totalKey>({
-            params,
-            queryMethod: postqueryBettingRecords,
-            totalKey: 'gameBetStatisticsVo',
-        });
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange } = useList<
+        betRecordParams,
+        Request_API.betRecords,
+        total
+    >({
+        params,
+        queryMethod: postqueryBettingRecords,
+        totalKey: 'gameBetStatisticsVo',
+        rangeOptions: ['dateStart', 'dateEnd'],
+    });
 
     const columns: DataTableColumns<Request_API.Game> = [
         {
@@ -135,14 +137,25 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
                 <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('手机号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('第三方会员账号')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.memberNameThird" :placeholder="$t('请输入')" />
             </n-form-item>
-
+            <n-form-item :label="$t('注单号')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.betNo" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <n-form-item :label="$t('游戏')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.venueId" :placeholder="$t('请输入')" :options="betOrderStatus" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.gameId" :placeholder="$t('请输入')" :options="betOrderStatus" />
+            </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请输入')" :options="betOrderStatus" />
             </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.searchDateType" :placeholder="$t('请输入')" :options="searchDateType" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"

@@ -157,11 +157,6 @@ export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.Gam
     method: METHODS,
 });
 
-export const getAllGameCategoryList = makeRequest<Request_API.GameCategory[]>({
-    url: COMPANY_PREFIX + 'gameCategory/queryList',
-    method: METHODS,
-});
-
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: MERCHANT_PREFIX + 'game/queryMerchantListPage',
     method: METHODS,
@@ -169,21 +164,6 @@ export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>
 
 export const gameSave = makeRequest<null, Request_API.Game>({
     url: COMPANY_PREFIX + 'game/add',
-    method: METHODS,
-});
-
-export const getGameCategoryList = makeRequest<Request_API.pageType<Request_API.GameCategory[]>>({
-    url: COMPANY_PREFIX + 'gameCategory/queryListPage',
-    method: METHODS,
-});
-
-export const gameCategorySave = makeRequest<null, Request_API.GameCategory>({
-    url: COMPANY_PREFIX + 'gameCategory/add',
-    method: METHODS,
-});
-
-export const gameCategoryUpdate = makeRequest<null, Request_API.GameCategory>({
-    url: COMPANY_PREFIX + 'gameCategory/update',
     method: METHODS,
 });
 
@@ -282,5 +262,9 @@ export const postfindWhiteListIps = makeRequest<Request_API.ipBlacklistResult, R
 });
 export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrderByIdParams>({
     url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
+    method: METHODS,
+});
+export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
+    url: '/game-api-center/merchantWallet/queryMerchantWalletList',
     method: METHODS,
 });
