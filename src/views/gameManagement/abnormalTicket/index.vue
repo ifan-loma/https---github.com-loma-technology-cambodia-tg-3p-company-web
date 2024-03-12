@@ -6,9 +6,11 @@
     import { checkOrderModal, reviewModal } from './components';
 
     const { t } = useI18n();
+
     const showDetails = ref(false);
+
     const status = [
-        { value: 0, label: t('全部') },
+        { value: '', label: t('全部') },
         { value: 1, label: t('待确认') },
         { value: 2, label: t('审核通过') },
         { value: 3, label: t('取消成功') },
@@ -45,10 +47,12 @@
         queryMethod: postqueryAbnormalRecords,
         rangeOptions: ['dateStart', 'dateEnd'],
     });
-    const handleShowDetails = (row: any) => {
+
+    const handleShowDetails = (row: Request_API.AbonormalOrderRes) => {
         showDetails.value = true;
-        curItemdetail.value = row as any;
+        curItemdetail.value = row;
     };
+
     const columns: DataTableColumns<Request_API.AbonormalOrderRes> = [
         {
             title: t('订单号'),
@@ -143,14 +147,15 @@
             title: t('备注'),
             key: 'recordRemark',
             align: 'center',
-            width: 100,
+            width: 200,
+            ellipsis: { tooltip: true },
         },
         {
             title: t('操作'),
             fixed: 'right',
             key: 'status',
             align: 'center',
-            width: '200px',
+            width: 100,
             render(row: any) {
                 return (
                     <NSpace justify="center">
@@ -176,7 +181,7 @@
             </n-form-item>
 
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

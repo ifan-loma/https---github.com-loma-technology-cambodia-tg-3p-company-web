@@ -9,13 +9,17 @@
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         turnoverResetSettingValue: 0,
         turnoverMagnificationValue: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef } = useCustomForm();
+    const emit = defineEmits<Emits>();
+    const { formRef, submit } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
@@ -28,6 +32,7 @@
         try {
             await postsaveapplicationSetting('PLATFORM_CODING_MAGNIFICATION_CONFIG')({ params: { agentConfig: params.value } });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -55,7 +60,7 @@
             {{ props.label }}
         </h1>
 
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="turnoverResetSettingValue">
                 <n-input-number v-model:value="params.turnoverResetSettingValue" :placeholder="$t(' 站点名称')" :showButton="false" />
             </n-form-item>
@@ -64,7 +69,7 @@
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

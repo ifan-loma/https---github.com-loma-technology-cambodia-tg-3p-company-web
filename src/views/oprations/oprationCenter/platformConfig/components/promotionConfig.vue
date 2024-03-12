@@ -9,6 +9,9 @@
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         agentRebateLevel1: 0,
         agentRebateLevel2: 0,
@@ -16,13 +19,15 @@
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef } = useCustomForm();
+    const emit = defineEmits<Emits>();
+
+    const { formRef, submit } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentRebateLevel1: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel2: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel3: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel1: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel2: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel3: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
@@ -30,6 +35,7 @@
         try {
             await postsaveapplicationSetting('PLAYER_REBATE_CONFIG')({ params: { agentConfig: params.value } });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
@@ -69,7 +75,7 @@
             </n-form-item>
 
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>

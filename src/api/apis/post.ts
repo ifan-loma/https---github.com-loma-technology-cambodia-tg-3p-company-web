@@ -68,7 +68,7 @@ export const postfindAllCurrencies = makeRequest<Request_API.pageType<Request_AP
 });
 
 export const postsaveUpdateUser = makeRequest<null, any>({
-    url: USER_PREFIX + 'users/saveOrUpdate',
+    url: COMPANY_PREFIX + 'merchant/admin/saveMerchantAdmin',
     method: METHODS,
 });
 

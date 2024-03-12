@@ -8,17 +8,23 @@
     interface Props {
         label: string;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {};
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+
     const { formRef, submit } = useCustomForm();
     const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('RECHARGE_VOUCHER_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('GOOGLE')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
