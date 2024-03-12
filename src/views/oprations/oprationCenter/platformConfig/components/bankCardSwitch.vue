@@ -7,11 +7,15 @@
     interface Props {
         label: string;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         bankAccountVerificationSwitch: false,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
     const { formRef } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
@@ -20,6 +24,7 @@
         try {
             await postsaveapplicationSetting('BANK_CARD_ACCOUNT_VERIFICATION_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }

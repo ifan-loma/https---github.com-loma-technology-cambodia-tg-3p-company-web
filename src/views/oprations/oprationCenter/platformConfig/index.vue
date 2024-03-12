@@ -17,8 +17,10 @@
         venuConfig,
     } from './components';
     import { getapplicationSetting } from '@/api';
+    import { useLoading } from '@/hooks';
     const { t } = useI18n();
     const curItemdetail = ref({});
+    const { setLoading, loading } = useLoading();
     const tabs = [
         { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
         { name: 'memberCard', label: t('会员银行卡配置'), content: memberBankCard, id: 'memberBankCard' },
@@ -44,10 +46,18 @@
     };
 
     const _getapplicationSetting = async () => {
-        const { datas } = await getapplicationSetting();
-        curItemdetail.value = datas;
+        setLoading(true);
+        try {
+            const { datas } = await getapplicationSetting();
+            curItemdetail.value = datas;
+        } finally {
+            setLoading(false);
+        }
     };
-    _getapplicationSetting();
+
+    onMounted(() => {
+        _getapplicationSetting();
+    });
 </script>
 
 <template>
@@ -62,7 +72,12 @@
 
         <n-space vertical class="mt-30">
             <div v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :id="tab.id" :is="tab.content" :label="tab.label" :curItemdetail="curItemdetail"></component>
+                <component
+                    :id="tab.id"
+                    :is="tab.content"
+                    :label="tab.label"
+                    :curItemdetail="curItemdetail"
+                    @getData="_getapplicationSetting"></component>
                 <n-divider dashed class="mt-50" v-if="index < tabs.length - 1" />
             </div>
         </n-space>

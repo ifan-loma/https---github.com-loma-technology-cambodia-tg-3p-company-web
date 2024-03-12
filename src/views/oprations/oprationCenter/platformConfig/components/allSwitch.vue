@@ -8,11 +8,16 @@
         label: string;
         curItemdetail: any;
     }
+
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         agentGenerationSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
     const { formRef } = useCustomForm();
     const { params } = useParams<any>(PARAMS, props);
 
@@ -21,6 +26,7 @@
         try {
             await postsaveapplicationSetting('AGENT_GENERATION_SWITCH_CONFIG')({ params: { agentConfig: params.value } });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }

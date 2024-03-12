@@ -21,7 +21,6 @@
 
     const _getactivityActiveListDropDown = async () => {
         const { datas } = await getactivityActiveList();
-        console.log('datas1111', datas);
     };
     _getactivityActiveListDropDown();
 </script>

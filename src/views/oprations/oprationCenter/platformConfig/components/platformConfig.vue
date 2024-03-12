@@ -9,6 +9,9 @@
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const params = ref({
         id: null,
         domainName: '',
@@ -19,6 +22,8 @@
         logoPath: '',
     });
     const { t } = useI18n();
+
+    const emit = defineEmits<Emits>();
     const props = defineProps<Props>();
     const { formRef, validate } = useCustomForm();
 
@@ -35,6 +40,7 @@
         try {
             await postsaveapplicationSetting('PLATFORM_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
