@@ -52,7 +52,7 @@
             userName: [
                 { required: true, message: t('请输入账号'), trigger: ['blur', 'input'] },
                 {
-                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,10}$/,
+                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('用户名必须包含5至10个字母和数字的组合'),
                     trigger: 'blur',
                 },
@@ -60,7 +60,7 @@
             password: [
                 { required: true, message: t('请输入密码'), trigger: ['blur', 'input'] },
                 {
-                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,10}$/,
+                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('新密码必须包含5至10位字母和数字的组合'),
                     trigger: 'blur',
                 },
@@ -83,11 +83,7 @@
     const _postData = async () => {
         setModalLoading(true);
         try {
-            const cloneparams = cloneParams();
-            delete cloneparams.confirmPassword;
-            await postsaveUpdateUser({
-                params: cloneparams,
-            });
+            await postsaveUpdateUser({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
@@ -115,14 +111,14 @@
                     v-model:value="params.userName"
                     :placeholder="$t('5-15个字母和数字组合')"
                     :disabled="isEdit ? true : false"
-                    :maxlength="10" />
+                    :maxlength="15" />
             </n-form-item>
             <template v-if="!isEdit">
                 <n-form-item :label="$t('密码')" path="password">
-                    <n-input v-model:value="params.password" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
+                    <n-input v-model:value="params.password" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
                 </n-form-item>
                 <n-form-item :label="$t('确认密码')" path="confirmPassword">
-                    <n-input v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="10" />
+                    <n-input v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('角色')" path="roleId">

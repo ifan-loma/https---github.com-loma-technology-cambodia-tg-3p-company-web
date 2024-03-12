@@ -8,6 +8,9 @@
         label: string;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'getData'): void;
+    }
     const PARAMS = {
         accountLoginActive: false,
         accountLoginType: 1,
@@ -16,6 +19,7 @@
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
     const { formRef } = useCustomForm();
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
@@ -24,6 +28,7 @@
         try {
             await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
