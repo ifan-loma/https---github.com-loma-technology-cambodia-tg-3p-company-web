@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
+    import { type FormRules, DataTableColumns } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { postgeneralControlWalletSaveOrUpdate } from '@/api';
 
@@ -29,7 +29,7 @@
 
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {});
+    const { title, modalLoading, showModal, setModalLoading, handleInit } = useCustomModal(props, emit, {});
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
             title: t('姓名'),
@@ -94,7 +94,7 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-600" :title="$t('通讯录')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+    <CustomModal v-model:show="showModal" class="w-600" :title="$t('通讯录')" :loading="modalLoading" :hidenfooter="true">
+        <CustomdataTable :single-line="false" :columns="columns" :data="dataList" :remote="true" :flex-height="undefined" />
     </CustomModal>
 </template>

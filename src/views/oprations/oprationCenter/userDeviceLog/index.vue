@@ -35,12 +35,24 @@
         limit: 20,
     });
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, handleShowModal } =
-        useList<Request_API.merchantListParams, Request_API.merchantListRes | Request_API.MerchantCompleteDataRes>({
-            params,
-            queryMethod: getfindAllMerchant,
-            rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-        });
+    const {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleReset,
+        handleupdateRange,
+        handleShowModal,
+        curItemdetail,
+        showModel,
+    } = useList<Request_API.merchantListParams, Request_API.merchantListRes | Request_API.MerchantCompleteDataRes>({
+        params,
+        queryMethod: getfindAllMerchant,
+        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
+    });
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
