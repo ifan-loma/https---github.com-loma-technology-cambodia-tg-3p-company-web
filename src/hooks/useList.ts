@@ -20,7 +20,7 @@ interface handleOptions {
 
 type paramsType<T> = T & pageType;
 
-export default function useList<T, k, U>({
+export default function useList<T, k, U = any>({
     params,
     queryMethod,
     key,
