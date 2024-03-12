@@ -64,12 +64,11 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <div>
             <n-space inline>
-                <template v-for="(tab, index) in tabs" :key="index">
+                <template v-for="tab in tabs" :key="tab.id">
                     <n-button strong secondary type="primary" @click="scrollToDiv(tab.id)">{{ tab.label }}</n-button>
                 </template>
             </n-space>
         </div>
-
         <n-space vertical class="mt-30">
             <div v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
                 <component
