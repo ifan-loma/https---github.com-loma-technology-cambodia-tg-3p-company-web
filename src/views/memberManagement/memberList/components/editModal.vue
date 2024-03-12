@@ -2,7 +2,7 @@
     import type { FormRules } from 'naive-ui';
     import { putupdateMerchant } from '@/api';
     import { noSideSpace } from '@/utils/common';
-    import { useCustomForm, useCustomModal, useAllGameVenueList, useTopupList, useWithdrawalList } from '@/hooks';
+    import { useCustomForm, useCustomModal, useGameVenueList, useTopupList, useWithdrawalList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { useLangStore } from '@/store';
     import { agentModeOptions } from '@/constant';
@@ -41,7 +41,7 @@
     const emit = defineEmits<Emits>();
 
     const { t, locale } = useI18n();
-    const { gameVenueList } = useAllGameVenueList();
+    const { gameVenueList } = useGameVenueList();
     const { topupList } = useTopupList();
     const { withdrawalList } = useWithdrawalList();
     const { setModalLoading, modalLoading, showModal } = useCustomModal(props, emit);

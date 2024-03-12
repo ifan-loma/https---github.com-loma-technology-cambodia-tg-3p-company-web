@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, useGameVenueList } from '@/hooks';
     import { postqueryBettingRecords } from '@/api';
 
     interface total {
@@ -21,6 +21,7 @@
         { value: 1, label: t('下注时间查询') },
         { value: 2, label: t('结算时间查询') },
     ];
+    const { gameVenueList } = useGameVenueList();
 
     const params = ref({
         pageNum: 1,
@@ -144,7 +145,14 @@
                 <CustomInput type="text" v-model:value="params.betNo" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('游戏')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.venueId" :placeholder="$t('请输入')" :options="betOrderStatus" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    v-model:value="params.venueId"
+                    :placeholder="$t('请输入')"
+                    :options="gameVenueList"
+                    label-field="gameVenueNameCn"
+                    value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.gameId" :placeholder="$t('请输入')" :options="betOrderStatus" />

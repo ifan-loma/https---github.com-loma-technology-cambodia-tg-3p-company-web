@@ -137,7 +137,7 @@
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
-                            onClick={() => router.push({ name: 'allGameManagement', query: { id: row.id } })}
+                            onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
                         />
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>

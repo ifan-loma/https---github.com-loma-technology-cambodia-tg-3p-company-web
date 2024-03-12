@@ -6,7 +6,6 @@ export default function useGameCategoryList() {
     const _getGameCategoryList = async () => {
         const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
         allGameCategoryList.value = datas ? datas : [];
-        console.log(allGameCategoryList);
     };
 
     _getGameCategoryList();

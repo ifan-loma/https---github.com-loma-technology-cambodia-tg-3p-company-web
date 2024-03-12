@@ -14,7 +14,6 @@ import useCustomModal from './useCustomModal';
 import useCustomForm from './useCustomForm';
 import useMerchantsList from './useMerchantsList';
 import useCurrencyList from './useCurrencyList';
-import useAllGameVenueList from './useAllGameVenueList';
 import useAcitvityList from './useAcitvityList';
 import useWithdrawalList from './useWithdrawalList';
 import useTopupList from './useTopupList';
@@ -43,7 +42,6 @@ export {
     useCustomForm,
     useMerchantsList,
     useCurrencyList,
-    useAllGameVenueList,
     useAcitvityList,
     useWithdrawalList,
     useTopupList,

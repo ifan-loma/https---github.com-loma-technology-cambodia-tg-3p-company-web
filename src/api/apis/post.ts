@@ -17,11 +17,6 @@ export const post2FALogin = makeRequest<any, Request_API.loginParams>({
     method: METHODS,
 });
 
-export const postResetPasswordCompanyAdmin = makeRequest<null, Request_API.ResetPasswordParams>({
-    url: COMPANY_PREFIX + 'backend/user/password',
-    method: METHODS,
-});
-
 export const postsaveRole = makeRequest<null, Partial<Request_API.saveRoleParams>>({
     url: USER_PREFIX + 'roles/save',
     method: METHODS,
@@ -67,23 +62,8 @@ export const postfindSysLanguageList = makeRequest<Request_API.pageType<Request_
     method: METHODS,
 });
 
-export const postaddSysLanguage = makeRequest<null, Partial<Request_API.saveSysLanguageParams>>({
-    url: COMPANY_PREFIX + 'language/add',
-    method: METHODS,
-});
-
-export const postupdateSysLanguage = makeRequest<null, Partial<Request_API.saveSysLanguageParams>>({
-    url: COMPANY_PREFIX + 'language/update',
-    method: METHODS,
-});
-
 export const postfindAllCurrencies = makeRequest<Request_API.pageType<Request_API.allCurrenciesRes[]>, Request_API.currencyListParams>({
     url: COMPANY_PREFIX + 'currency/list',
-    method: METHODS,
-});
-
-export const postaddCurrency = makeRequest<null, Partial<Request_API.saveCurrencyParams>>({
-    url: COMPANY_PREFIX + 'currency/add',
     method: METHODS,
 });
 
@@ -91,10 +71,7 @@ export const postsaveUpdateUser = makeRequest<null, any>({
     url: USER_PREFIX + 'users/saveOrUpdate',
     method: METHODS,
 });
-export const postsaveUpdateMerchantAdmin = makeRequest<null, any>({
-    url: COMPANY_PREFIX + 'merchant/admin/saveMerchantAdmin',
-    method: METHODS,
-});
+
 export const postbatchReset2FA = makeRequest<null, Array<number>>({
     url: USER_PREFIX + 'users/batch/reset/2FASetting',
     method: METHODS,
@@ -128,25 +105,6 @@ export const postqueryGameListForMerchant = makeRequest<any, any>({
     method: METHODS,
 });
 
-export const postsaveEventActivity = makeRequest<null, Request_API.saveEventActivityParams>({
-    url: COMPANY_PREFIX + 'activity/addEventActivity',
-    method: METHODS,
-});
-
-export const getMerchantConfigurationList = makeRequest<Request_API.MerchantConfigurationListRes>({
-    url: COMPANY_PREFIX + 'gameVenueConfiguration/list',
-    method: METHODS,
-});
-export const postfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: MERCHANT_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
-export const batchSaveOrUpdateGameVenueConfiguration = makeRequest<Request_API.pageType<Request_API.GameVenue>>({
-    url: COMPANY_PREFIX + 'gameVenueConfiguration/batchSaveOrUpdate',
-    method: METHODS,
-});
-
 export const gameVenueSave = makeRequest<null, Request_API.GameVenue>({
     url: COMPANY_PREFIX + 'gameVenue/add',
     method: METHODS,
@@ -167,51 +125,18 @@ export const gameSave = makeRequest<null, Request_API.Game>({
     method: METHODS,
 });
 
-export const postsaveOrUpdateActivity = makeRequest<null, Partial<Request_API.saveActivityParams>>({
-    url: COMPANY_PREFIX + 'merchantActivity/saveOrUpdateActivity',
+export const getGameCategoryList = makeRequest<Request_API.pageType<Request_API.GameCategory[]>>({
+    url: COMPANY_PREFIX + 'gameCategory/queryListPage',
     method: METHODS,
 });
 
-export const postaddSmsChannel = makeRequest<null, Partial<Request_API.saveSMSChannelParams>>({
-    url: COMPANY_PREFIX + 'smsChannel/addSmsChannel',
-    method: METHODS,
-});
-export const postupdateSmsChannel = makeRequest<null, Partial<Request_API.saveSMSChannelParams>>({
-    url: COMPANY_PREFIX + 'smsChannel/updateSmsChannel',
+export const gameCategorySave = makeRequest<null, Request_API.GameCategory>({
+    url: COMPANY_PREFIX + 'gameCategory/add',
     method: METHODS,
 });
 
-export const postupdateSmsChannelStatus = makeRequest<null, Request_API.statusParams>({
-    url: COMPANY_PREFIX + 'smsChannel/updateSmsChannelStatus',
-    method: METHODS,
-});
-
-export const postupdatePayerStatus = makeRequest<null, Partial<Request_API.statusParams>>({
-    url: COMPANY_PREFIX + 'company/payer/updateStatus',
-    method: METHODS,
-});
-
-export const postqueryGameVenueList = makeRequest<Request_API.pageType<Request_API.queryGameVenueListRes[]>>({
-    url: GAME_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
-export const postsaveUpdatePayer = makeRequest<null, Partial<Request_API.saveUpdatePayerParams>>({
-    url: COMPANY_PREFIX + 'company/payer/saveUpdatePayer',
-    method: METHODS,
-});
-export const postsaveUpdatePaymentChannel = makeRequest<null, Partial<Request_API.saveUpdatePaymentChannelParams>>({
-    url: COMPANY_PREFIX + 'company/merchant/payment/channel/saveOrUpdate',
-    method: METHODS,
-});
-
-export const postaddOrUpdateSmsChannelConfig = makeRequest<null, Partial<Request_API.saveLanguageMappingParams>>({
-    url: COMPANY_PREFIX + 'smsChannelConfig/addOrUpdateSmsChannelConfig',
-    method: METHODS,
-});
-
-export const postverificationCodes = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
-    url: COMPANY_PREFIX + 'smsChannelConfig/listVerificationCodes',
+export const gameCategoryUpdate = makeRequest<null, Request_API.GameCategory>({
+    url: COMPANY_PREFIX + 'gameCategory/update',
     method: METHODS,
 });
 
@@ -229,11 +154,11 @@ export const postqueryAbnormalRecords = makeRequest<Request_API.pageType<Request
     method: METHODS,
 });
 export const postquerygameVenuDropDown = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + '/gameVenue/queryGameVenueList',
+    url: MERCHANT_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 export const postquerygameCategoryDropDown = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + '/game/queryGameCategoryList',
+    url: MERCHANT_PREFIX + 'game/queryGameCategoryList',
     method: METHODS,
 });
 export const postqueryactivitiesList = makeRequest<any, any>({
@@ -244,10 +169,6 @@ export const saveTemplate = makeRequest<any, any>({
     url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });
-// export const postsaveapplicationSetting = makeRequest<any, any>({
-//     url: MERCHANT_PREFIX + 'application/setting',
-//     method: METHODS,
-// });
 
 export const postsaveapplicationSetting = (endpoint: string) => {
     return makeRequest<any, any>({
@@ -265,6 +186,6 @@ export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrder
     method: METHODS,
 });
 export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: '/game-api-center/merchantWallet/queryMerchantWalletList',
+    url: GAME_PREFIX + 'merchantWallet/queryMerchantWalletList',
     method: METHODS,
 });
