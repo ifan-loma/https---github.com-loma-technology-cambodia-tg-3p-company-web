@@ -33,18 +33,17 @@
         betNo: '',
         gameId: '',
         searchDateType: '',
+        orderField: '',
+        orderType: null,
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total } = useList<
-        Request_API.betRecordParams,
-        Request_API.betRecords,
-        totalKey
-    >({
-        params,
-        queryMethod: postqueryBettingRecords,
-        totalKey: 'gameBetStatisticsVo',
-        rangeOptions: ['dateStart', 'dateEnd'],
-    });
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total, getData } =
+        useList<Request_API.betRecordParams, Request_API.betRecords, totalKey>({
+            params,
+            queryMethod: postqueryBettingRecords,
+            totalKey: 'gameBetStatisticsVo',
+            rangeOptions: ['dateStart', 'dateEnd'],
+        });
 
     const columns: DataTableColumns<Request_API.betRecords> = [
         {
@@ -96,18 +95,21 @@
             key: 'betAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
         },
         {
             title: t('有效投注'),
             key: 'effectiveBetAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
         },
         {
             title: t('输赢'),
             key: 'lossWinAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
             render(row) {
                 return row.lossWinAmount > 0 ? (
                     <span style={{ color: '#007200' }}>{row.lossWinAmount}</span>
@@ -207,6 +209,15 @@
         ];
     };
     const summary = createSummary;
+    const handleSorterChange = async (sorter: any) => {
+        console.log('ffffffffff');
+        if (sorter.order == 'descend') return;
+        else {
+            params.value.orderField = sorter.columnKey;
+            params.value.orderType = sorter.order == 'ascend' ? 0 : 1;
+            getData();
+        }
+    };
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
@@ -260,7 +271,14 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" :summary="summary" />
+        <CustomdataTable
+            fixedWidth
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :pagination="pagination"
+            :summary="summary"
+            @update:sorter="handleSorterChange" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

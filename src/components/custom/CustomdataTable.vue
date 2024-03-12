@@ -22,7 +22,6 @@
 </script>
 
 <template>
-    {{ console.log('attrs', $attrs) }}
     <n-data-table
         class="flex-1"
         size="small"
