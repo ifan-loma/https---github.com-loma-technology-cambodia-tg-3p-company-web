@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { useList } from '@/hooks';
     import { postqueryAbnormalRecords } from '@/api';
-    import { reviewModal, checkOrderModal } from './components';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { checkOrderModal, reviewModal } from './components';
 
     const { t } = useI18n();
     const showDetails = ref(false);
