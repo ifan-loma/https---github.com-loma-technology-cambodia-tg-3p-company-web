@@ -1130,5 +1130,61 @@ declare namespace Request_API {
         attachment?: string;
         activityId?: string;
         demandFlow?: number | null;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        auditStatus?: number;
+        auditedBy?: string;
+        auditedTime?: string;
+        firstAuditedBy?: string;
+        secondAuditedBy?: string;
+        firstAuditedTime?: string;
+        secondAuditedTime?: string;
+        lockedBy?: string;
+        lockedStatus?: number | string;
+        orderStatus?: number | string;
+        withdrawalFee?: number;
+        isFirstWithdrawal?: boolean;
+        disbursementChannel?: string;
+    }
+
+    interface FundSearchParams extends CommonSearchParams {
+        orderNumber?: string;
+        lockedStatus?: number | string;
+        auditedBy?: string;
+        auditInstance?: number;
+        memberAccount?: string;
+        orderStatus?: number | string;
+    }
+
+    interface MemberRegistration extends ModelInterface {
+        registeredTime?: string;
+        lastLoginTime?: string;
+        lastBettingTime?: string;
+        registerDevice?: string;
+        registerIp?: string;
+        registerDeviceNo?: string;
+        registerDomain?: string;
+        registerFoundation?: string;
+    }
+
+    interface MemberAccount extends ModelInterface {
+        memberAccount?: string;
+        memberName?: string;
+        accountStatus?: string;
+        vipLevel?: string;
+        remark?: string;
+        numOfConnectedBankCard?: number;
+        depositAmount?: number;
+        depositCount?: number;
+        withdrawalAmount?: number;
+        withdrawalCount?: number;
+        differenceAmount?: number;
+    }
+
+    interface RecentFund extends ModelInterface {
+        lastWithdrawalTime?: string;
+        lastWithdrawalAmount?: number;
+        currentAmount?: number;
+        lastWithdrawalMethod?: string;
     }
 }

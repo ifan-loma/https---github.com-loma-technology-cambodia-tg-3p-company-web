@@ -223,23 +223,23 @@
                 </div>
             </div>
         </n-spin>
+        <n-modal v-model:show="showModal" :mask-closable="false">
+            <n-card style="width: 600px" :bordered="false" size="huge" role="dialog" aria-modal="true">
+                <div class="flex flex-col text-center">
+                    <n-text class="p-10 mt-10" :size="36">{{ t('添加额度申请提交成功') }}</n-text>
+                    <n-text class="p-10 mt-10">{{ t('订单号') }}:{{ 'r20210406102064397' }}{{ t('等待审核结果') }}</n-text>
+                </div>
+                <template #footer>
+                    <n-space justify="center">
+                        <n-button type="success" @click="closeModal" :loading="loading">
+                            <template #icon>
+                                <TheIcon icon="ant-design:check-circle-outlined" />
+                            </template>
+                            {{ $t('返回') }}
+                        </n-button>
+                    </n-space>
+                </template>
+            </n-card>
+        </n-modal>
     </CommonPage>
-    <n-modal v-model:show="showModal" :mask-closable="false">
-        <n-card style="width: 600px" :bordered="false" size="huge" role="dialog" aria-modal="true">
-            <div class="flex flex-col text-center">
-                <n-text class="p-10 mt-10" :size="36">{{ t('添加额度申请提交成功') }}</n-text>
-                <n-text class="p-10 mt-10">{{ t('订单号') }}:{{ 'r20210406102064397' }}{{ t('等待审核结果') }}</n-text>
-            </div>
-            <template #footer>
-                <n-space justify="center">
-                    <n-button type="success" @click="closeModal" :loading="loading">
-                        <template #icon>
-                            <TheIcon icon="ant-design:check-circle-outlined" />
-                        </template>
-                        {{ $t('返回') }}
-                    </n-button>
-                </n-space>
-            </template>
-        </n-card>
-    </n-modal>
 </template>
