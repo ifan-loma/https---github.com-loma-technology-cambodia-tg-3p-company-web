@@ -275,8 +275,9 @@ declare namespace Request_API {
     interface ipParams {
         pageNum: number;
         pageSize: number;
-        filterType: number;
-        filterName: string;
+        updatedBy?: string;
+        filterName?: string;
+        filterType?: number;
         startTime: string;
         endTime: string;
     }
@@ -1118,86 +1119,74 @@ declare namespace Request_API {
         remark?: string;
         payoutedAt?: string;
     }
-    interface AbonormalOrderRes extends ModelInterface {
-        auditDate: string;
-        auditId: number;
-        auditName: string;
-        auditStatus: number;
-        betNo: string;
-        changeAfterAmount: number;
-        changeAmount: number;
-        changeBeforeAmount: number;
-        changeDate: string;
-        fromWalletId: number;
-        fromWalletName: number;
-        gameId: number;
-        gameName: string;
-        memberId: number;
-        memberName: number;
-        memberPhone: string;
-        merchantId: number;
-        merchantName: number;
-        recordRemark: string;
-        toWalletId: number;
-        toWalletName: string;
-        venueId: number;
-        venueName: string;
+
+    interface Fund extends ModelInterface {
+        account?: string;
+        name?: string;
+        vipLevel?: string;
+        balance?: number | null;
+        adjustmentType?: number | null;
+        adjustedAmount?: number | null;
+        codingMultiplier?: number | null;
+        reason?: string;
+        attachment?: string;
+        activityId?: string;
+        demandFlow?: number | null;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        auditStatus?: number;
+        auditedBy?: string;
+        auditedTime?: string;
+        firstAuditedBy?: string;
+        secondAuditedBy?: string;
+        firstAuditedTime?: string;
+        secondAuditedTime?: string;
+        lockedBy?: string;
+        lockedStatus?: number | string;
+        orderStatus?: number | string;
+        withdrawalFee?: number;
+        isFirstWithdrawal?: boolean;
+        disbursementChannel?: string;
     }
 
-    interface AbonormalOrderParams {
-        pageNum?: number;
-        pageSize?: number;
-        currencyName?: string;
-        memberName: string;
-        memberPhone: string;
-        auditStatus: number | string;
-        dateStart: string;
-        dateEnd: string;
+    interface FundSearchParams extends CommonSearchParams {
+        orderNumber?: string;
+        lockedStatus?: number | string;
+        auditedBy?: string;
+        auditInstance?: number;
+        memberAccount?: string;
+        orderStatus?: number | string;
     }
 
-    interface updateAuditOrderByIdParams {
-        id: number | null;
-        auditStatus: number;
-        recordRemark?: string;
-    }
-    interface betRecordParams {
-        pageNum: number;
-        pageSize: number;
-        memberName: string;
-        memberNameThird: string;
-        betNo: string;
-        venueId: number | null;
-        gameCategoryId: number | null;
-        gameId: number | null;
-        betOrderStatus: number | null;
-        searchDateType: number | null;
-        dateStart: string;
-        dateEnd: string;
-        orderField: string;
-        orderType: number | null;
+    interface MemberRegistration extends ModelInterface {
+        registeredTime?: string;
+        lastLoginTime?: string;
+        lastBettingTime?: string;
+        registerDevice?: string;
+        registerIp?: string;
+        registerDeviceNo?: string;
+        registerDomain?: string;
+        registerFoundation?: string;
     }
 
-    interface betRecords extends ModelInterface {
-        memberId: number;
-        memberName: null | string;
-        memberPhone: null;
-        memberIdThird: null;
-        memberNameThird: null;
-        betNo: string;
-        venueId: number;
-        venueName: null | string;
-        gameCategoryId: number | null;
-        gameId: number;
-        gameName: string;
-        betContent: string;
-        betAmount: number;
-        effectiveBetAmount: number;
-        lossWinAmount: number;
-        betOrderStatus: number;
-        betDate: string;
-        settleDate: string;
-        merchantId: number;
-        merchantCode: string;
-        merchantName: string;
+    interface MemberAccount extends ModelInterface {
+        memberAccount?: string;
+        memberName?: string;
+        accountStatus?: string;
+        vipLevel?: string;
+        remark?: string;
+        numOfConnectedBankCard?: number;
+        depositAmount?: number;
+        depositCount?: number;
+        withdrawalAmount?: number;
+        withdrawalCount?: number;
+        differenceAmount?: number;
+    }
+
+    interface RecentFund extends ModelInterface {
+        lastWithdrawalTime?: string;
+        lastWithdrawalAmount?: number;
+        currentAmount?: number;
+        lastWithdrawalMethod?: string;
     }
 }

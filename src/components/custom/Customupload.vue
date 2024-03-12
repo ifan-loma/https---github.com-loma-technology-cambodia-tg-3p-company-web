@@ -4,6 +4,7 @@
 
     interface Props {
         src: string | undefined;
+        showPreview?: boolean
     }
 
     interface Emits {
@@ -62,7 +63,7 @@
         :headers="{
             Authorization: userStore.getJWT,
         }"
-        :show-preview-button="false"
+        :show-preview-button="showPreview"
         list-type="image-card"
         :max="1"
         accept="image/png, image/jpeg, image/jpg"

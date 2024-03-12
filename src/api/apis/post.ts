@@ -48,12 +48,16 @@ export const postgeneralControlWalletSaveOrUpdate = makeRequest<null, Request_AP
 });
 
 export const postfindBlackListIps = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
-    url: COMPANY_PREFIX + 'ipList/whiteListIps',
+    url: MERCHANT_PREFIX + 'merchant/member/registrationIpLists',
     method: METHODS,
 });
 
-export const postSaveIp = makeRequest<null, Request_API.saveIPParams>({
-    url: MERCHANT_PREFIX + 'merchant/addWhiteListIp',
+export const postSaveRegistrationIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addRegistrationBlackListIp',
+    method: METHODS,
+});
+export const postSaveLoginIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addLoginBlackListIp',
     method: METHODS,
 });
 

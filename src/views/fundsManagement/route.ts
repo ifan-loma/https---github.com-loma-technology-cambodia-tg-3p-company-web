@@ -127,12 +127,30 @@ export default {
                     },
                 },
                 {
+                    name: 'MemberWithdrawalAuditDetails',
+                    path: 'MemberWithdrawalAudit/:id',
+                    component: () => import('./FundingReview/MemberWithdrawalAuditDetails/index.vue'),
+                    meta: {
+                        title: '会员提款审核详情',
+                    },
+                    isHidden: true,
+                },
+                {
                     name: 'MembershipIncreaseAudit',
                     path: 'MembershipIncreaseAudit',
                     component: () => import('./FundingReview/MembershipIncreaseAudit/index.vue'),
                     meta: {
                         title: '会员加额审核',
                     },
+                },
+                {
+                    name: 'MembershipIncreaseAuditDetails',
+                    path: 'MembershipIncreaseAudit/:id',
+                    component: () => import('./FundingReview/MembershipIncreaseAuditDetails/index.vue'),
+                    meta: {
+                        title: '会员加额审核详情',
+                    },
+                    isHidden: true,
                 },
             ],
         },
@@ -152,12 +170,30 @@ export default {
                     },
                 },
                 {
+                    name: 'MemberWithdrawalAuditRecordDetails',
+                    path: 'MemberWithdrawalAuditRecord/:id',
+                    component: () => import('./FundingAuditRecord/MemberWithdrawalAuditRecordDetails/index.vue'),
+                    meta: {
+                        title: '会员提款审核记录详情',
+                    },
+                    isHidden: true,
+                },
+                {
                     name: 'RecordOfMembersManualIncreaseAudit',
                     path: 'RecordOfMembersManualIncreaseAudit',
                     component: () => import('./FundingAuditRecord/RecordOfMembersManualIncreaseAudit/index.vue'),
                     meta: {
                         title: '会员人工加额审核记录',
                     },
+                },
+                {
+                    name: 'RecordOfMembersManualIncreaseAuditDetails',
+                    path: 'RecordOfMembersManualIncreaseAudit/:id',
+                    component: () => import('./FundingAuditRecord/RecordOfMembersManualIncreaseAuditDetails/index.vue'),
+                    meta: {
+                        title: '会员人工加额审核记录详情',
+                    },
+                    isHidden: true,
                 },
             ],
         },
