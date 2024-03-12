@@ -49,14 +49,14 @@
         {
             title: t('中文名称'),
             key: 'gameVenueNameCn',
-            width: 200,
+            width: 150,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('英文名称'),
             key: 'gameVenueNameEn',
-            width: 200,
+            width: 150,
             align: 'center',
         },
         {
@@ -81,7 +81,7 @@
         {
             title: t('状态'),
             key: 'merchantStatus',
-            width: 150,
+            width: 100,
             align: 'center',
             render(row) {
                 return row.merchantStatus === 0 ? (
