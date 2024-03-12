@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    import { type DataTableColumns, DataTableCreateSummary, NSpace, NButton, NTag } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, useGameVenueList } from '@/hooks';
     import { postqueryBettingRecords } from '@/api';
 
-    interface total {
+    interface totalKey {
         totalBetAmount: number;
         totalEffectiveBetAmount: number;
         totalLossWinAmount: number;
@@ -27,20 +27,25 @@
         pageNum: 1,
         pageSize: 20,
         betOrderStatus: '',
+        memberName: '',
+        venueId: null,
+        memberNameThird: '',
+        betNo: '',
+        gameId: '',
+        searchDateType: '',
+        orderField: '',
+        orderType: null,
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange } = useList<
-        betRecordParams,
-        Request_API.betRecords,
-        total
-    >({
-        params,
-        queryMethod: postqueryBettingRecords,
-        totalKey: 'gameBetStatisticsVo',
-        rangeOptions: ['dateStart', 'dateEnd'],
-    });
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total, getData } =
+        useList<Request_API.betRecordParams, Request_API.betRecords, totalKey>({
+            params,
+            queryMethod: postqueryBettingRecords,
+            totalKey: 'gameBetStatisticsVo',
+            rangeOptions: ['dateStart', 'dateEnd'],
+        });
 
-    const columns: DataTableColumns<Request_API.Game> = [
+    const columns: DataTableColumns<Request_API.betRecords> = [
         {
             title: t('会员账号'),
             key: 'memberName',
@@ -90,18 +95,28 @@
             key: 'betAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
         },
         {
             title: t('有效投注'),
             key: 'effectiveBetAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
         },
         {
             title: t('输赢'),
             key: 'lossWinAmount',
             width: 150,
             align: 'center',
+            sorter: 'default',
+            render(row) {
+                return row.lossWinAmount > 0 ? (
+                    <span style={{ color: '#007200' }}>{row.lossWinAmount}</span>
+                ) : (
+                    <span style={{ color: 'red' }}>{row.lossWinAmount}</span>
+                );
+            },
         },
         {
             title: t('状态'),
@@ -131,6 +146,78 @@
             align: 'center',
         },
     ];
+
+    const createSummary: DataTableCreateSummary<any> = () => {
+        return [
+            {
+                memberName: {
+                    value: [h('span', t('总计'))],
+                    colSpan: 1,
+                },
+                memberPhone: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                memberNameThird: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                betNo: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                venueName: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                gameName: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                betContent: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+
+                betAmount: {
+                    value: h('span', total.value?.totalBetAmount),
+                    colSpan: 1,
+                },
+
+                effectiveBetAmount: {
+                    value: h('span', total.value?.totalEffectiveBetAmount),
+                    colSpan: 1,
+                },
+
+                lossWinAmount: {
+                    value: h('span', { style: total.value?.totalLossWinAmount > 0 ? 'color: green' : 'color: red' }, total.value?.totalLossWinAmount),
+                    colSpan: 1,
+                },
+                betOrderStatus: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                betDate: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+                settleDate: {
+                    value: h('span', ''),
+                    colSpan: 1,
+                },
+            },
+        ];
+    };
+    const summary = createSummary;
+    const handleSorterChange = async (sorter: any) => {
+        console.log('ffffffffff');
+        if (sorter.order == 'descend') return;
+        else {
+            params.value.orderField = sorter.columnKey;
+            params.value.orderType = sorter.order == 'ascend' ? 0 : 1;
+            getData();
+        }
+    };
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
@@ -184,7 +271,14 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <CustomdataTable
+            fixedWidth
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :pagination="pagination"
+            :summary="summary"
+            @update:sorter="handleSorterChange" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

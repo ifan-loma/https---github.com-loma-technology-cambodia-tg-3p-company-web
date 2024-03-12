@@ -11,7 +11,7 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueRebate: [],
+        gameVenueRebate: [] as { gameVenueId: number | null | undefined; gameRebate: number }[],
     });
     const { gameVenueList } = useGameVenueList();
 

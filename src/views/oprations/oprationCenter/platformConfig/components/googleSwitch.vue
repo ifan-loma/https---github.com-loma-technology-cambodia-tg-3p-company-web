@@ -22,7 +22,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('RECHARGE_VOUCHER_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('GOOGLE')({ params: params.value });
             window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
             emit('getData');
         } finally {

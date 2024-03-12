@@ -25,7 +25,7 @@
 
     const emit = defineEmits<Emits>();
     const props = defineProps<Props>();
-    const { formRef, validate } = useCustomForm();
+    const { formRef, validate, submit } = useCustomForm();
 
     const rules: FormRules = {
         domainName: [{ required: true, message: t('请输入域名'), trigger: ['blur', 'input'] }],
@@ -65,7 +65,8 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('站点名称')" :required="true" path="domainName">
                 <n-input v-model:value="params.domainName" :placeholder="$t(' 站点名称')" />
             </n-form-item>
@@ -97,7 +98,7 @@
                 <n-input v-model:value="params.apkAddressAndroid" :placeholder="$t(' 站点名称')" />
             </n-form-item>
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
