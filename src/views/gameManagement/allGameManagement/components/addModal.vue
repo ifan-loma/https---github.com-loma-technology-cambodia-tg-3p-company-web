@@ -128,28 +128,20 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
-                    {{ params.gameEnable ? $t('启用') : $t('维护') }}
+                    <NTag type="success" v-if="params.gameEnable === 0">{{ t('启用') }}</NTag>
+                    <NTag type="warning" v-else>{{ t('维护') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable">
+                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable" :disabled="params.gameEnable">
                     <n-space>
-                        <n-radio
-                            :value="0"
-                            :disabled="!params.gameEnable"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
+                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
                             {{ $t('启用') }}
                         </n-radio>
-                        <n-radio
-                            :value="1"
-                            :disabled="!params.gameEnable"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
+                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
                             {{ $t('维护') }}
                         </n-radio>
-                        <n-radio
-                            :value="2"
-                            :disabled="!params.gameEnable"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 2 ? true : false">
+                        <n-radio :value="2" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 2 ? true : false">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>
