@@ -1,10 +1,11 @@
 <script lang="tsx">
     export default {
-        name: 'platformConfig',
+        name: 'userDevice',
     };
 </script>
 <script lang="tsx" setup>
     import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { addressBook } from './component';
     import { useList } from '@/hooks';
     import { getfindAllMerchant } from '@/api';
     import { TheIcon, IconButton } from '@/components/custom/index';
@@ -34,14 +35,12 @@
         limit: 20,
     });
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange } = useList<
-        Request_API.merchantListParams,
-        Request_API.merchantListRes | Request_API.MerchantCompleteDataRes
-    >({
-        params,
-        queryMethod: getfindAllMerchant,
-        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-    });
+    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, handleShowModal } =
+        useList<Request_API.merchantListParams, Request_API.merchantListRes | Request_API.MerchantCompleteDataRes>({
+            params,
+            queryMethod: getfindAllMerchant,
+            rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
+        });
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
@@ -85,8 +84,8 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
+                            text={t('通讯录')}
+                            icon="ant-design:book-twotone"
                             type="primary"
                             loading={row.loading}
                             onClick={() => handleShowModal(row)}
@@ -130,6 +129,7 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <addressBook v-model:show="showModel" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 
