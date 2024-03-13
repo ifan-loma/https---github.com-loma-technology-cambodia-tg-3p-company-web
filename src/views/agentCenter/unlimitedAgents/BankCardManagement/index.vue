@@ -2,15 +2,15 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-08 15:21:34
+ * @LastEditTime: 2024-03-13 11:23:41
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\BankCardManagement\index.vue
 -->
 <script lang="tsx" setup>
     import { postOperationLogs } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList, useClipboard } from '@/hooks';
-    import { DataTableColumns, NSpace, NSwitch, NButton } from 'naive-ui';
+    import { useClipboard, useList } from '@/hooks';
+    import { DataTableColumns, NButton, NSpace, NSwitch } from 'naive-ui';
     import { unbind } from './components';
 
     const { t } = useI18n();
