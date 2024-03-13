@@ -62,6 +62,7 @@
             key: 'ip',
             align: 'center',
             width: 200,
+            fixed: 'left',
         },
         {
             title: t('更新时间'),
@@ -91,7 +92,8 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 100,
+            fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
