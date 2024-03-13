@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-    import { type FormRules, DataTableColumns } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { postgeneralControlWalletSaveOrUpdate } from '@/api';
+    import { DataTableColumns } from 'naive-ui';
+    import { useCustomModal } from '@/hooks';
 
     interface Props {
         show: boolean;

@@ -1296,4 +1296,34 @@ declare namespace Request_API {
         contactName: string;
         deviceId: string;
     }
+
+    interface carouselAreaRes extends ModelInterface {
+        areaName: string;
+        remark: string;
+        status: boolean;
+    }
+    interface redirectListRes extends ModelInterface {
+        redirectBaseUrl: string;
+        redirectTypeName: string;
+        remark: string;
+        status: boolean;
+    }
+
+    interface advertisementRes extends ModelInterface {
+        addedTime: string;
+        carouselAreaId: number;
+        carouselCategory: number;
+        carouselImagePath: string;
+        carouselName: string;
+        isDeleted: boolean;
+        isRedirect: boolean;
+        merchantCode: string;
+        merchantId: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        remark: string;
+        removedTime: string;
+        status: boolean;
+        timeLimitType: number;
+    }
 }

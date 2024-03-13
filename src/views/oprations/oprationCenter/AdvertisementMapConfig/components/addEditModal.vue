@@ -5,9 +5,9 @@
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.GameVenue>;
-        allGameCategoryList: Request_API.GameCategory[];
-        gameVenueWalletList: Request_API.GameVenueWallet[];
+        curItemdetail: any;
+        redirectList: any;
+        crouselList: any;
     }
 
     interface Emits {
@@ -38,6 +38,15 @@
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.GameVenue>(initialParams, props);
+
+    const jumpTargetList = [
+        { label: t('跳转'), value: 1 },
+        { label: t('不跳转'), value: 0 },
+    ];
+    const timeTypeList = [
+        { label: t('限时'), value: 1 },
+        { label: t('永久'), value: 2 },
+    ];
 
     const rules: FormRules = {
         gameVenueNameCn: [
@@ -113,13 +122,18 @@
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('轮播图排序')" path="gameVenueNameCn">
-                <n-select v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :options="[]" />
+                <n-select
+                    v-model:value="params.gameVenueNameCn"
+                    :placeholder="$t('请输入中文名称')"
+                    :options="crouselList"
+                    value-field="id"
+                    label-field="areaName" />
             </n-form-item>
-            <n-form-item :label="$t('轮播图名称')" path="gameVenueNameEn">
-                <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
+            <n-form-item :label="$t('轮播图名称')" path="gameVenueNameCn">
+                <CustomInput v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('轮播图时效')" path="gameVenueNameEn">
-                <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
+                <n-select v-model:value="params.gameVenueNameEn" :options="timeTypeList" />
             </n-form-item>
 
             <n-form-item :label="$t('上架时间')" path="gameCategoryId">
@@ -127,14 +141,17 @@
             </n-form-item>
 
             <n-form-item :label="$t('是否跳转')" path="gameVenueNameEn">
-                <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
+                <n-select v-model:value="params.isRedirect" :options="jumpTargetList" />
             </n-form-item>
             <n-form-item :label="$t('跳转目标')" path="gameVenueNameEn">
-                <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
+                <n-select v-model:value="params.gameVenueNameEn" ::options="redirectList" value-field="id" label-field="redirectTypeName" />
             </n-form-item>
-            <n-form-item :label="$t('游戏')" path="gameVenueNameEn">
-                <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
-            </n-form-item>
+            <template v-if="params.isRedirect">
+                <n-form-item :label="$t('游戏')" path="gameVenueNameEn">
+                    <n-select v-model:value="params.gameVenueNameEn" :options="[]" />
+                </n-form-item>
+            </template>
+
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="24" :label="$t('PC游戏图标')" path="gameImgPc">
                     <Customupload v-model:src="params.gameImgPc" @finish="validate" />

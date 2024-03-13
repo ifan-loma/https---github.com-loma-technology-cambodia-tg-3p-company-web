@@ -123,3 +123,12 @@ export const getfindAllContact = (deviceid: string) => {
         method: METHODS,
     })();
 };
+
+export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes>>({
+    url: MERCHANT_PREFIX + 'advertisement/area/listing',
+    method: METHODS,
+});
+export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes>>({
+    url: MERCHANT_PREFIX + 'advertisement/redirect/listing',
+    method: METHODS,
+});

@@ -198,3 +198,12 @@ export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]
     url: GAME_PREFIX + 'merchantWallet/queryMerchantWalletList',
     method: METHODS,
 });
+export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
+    url: MERCHANT_PREFIX + 'advertisement/update/delete',
+    method: METHODS,
+});
+
+export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: MERCHANT_PREFIX + 'advertisement/findAll',
+    method: METHODS,
+});
