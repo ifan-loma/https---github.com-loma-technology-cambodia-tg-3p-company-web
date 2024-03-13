@@ -2,7 +2,7 @@
     import { type DataTableColumns, DataTableCreateSummary, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon } from '@/components/custom/index';
     import { useList, useGameVenueList } from '@/hooks';
-    import { postqueryBettingRecords } from '@/api';
+    import { postqueryBettingRecords, postqueryGameListBasedonVenue } from '@/api';
 
     interface totalKey {
         totalBetAmount: number;
@@ -10,7 +10,8 @@
         totalLossWinAmount: number;
     }
     const { t } = useI18n();
-
+    const gamesList = ref([]);
+    const tableRef = ref(null);
     const betOrderStatus = [
         { value: '', label: t('全部 ') },
         { value: 1, label: t('已结算') },
@@ -31,7 +32,7 @@
         venueId: null,
         memberNameThird: '',
         betNo: '',
-        gameId: '',
+        gameId: null,
         searchDateType: '',
         orderField: '',
         orderType: null,
@@ -95,21 +96,22 @@
             key: 'betAmount',
             width: 150,
             align: 'center',
-            sorter: 'default',
+            sorter: (row1, row2) => row1.betAmount - row2.betAmount,
         },
         {
             title: t('有效投注'),
             key: 'effectiveBetAmount',
             width: 150,
             align: 'center',
-            sorter: 'default',
+            sorter: (row1, row2) => row1.effectiveBetAmount - row2.effectiveBetAmount,
         },
         {
             title: t('输赢'),
             key: 'lossWinAmount',
             width: 150,
             align: 'center',
-            sorter: 'default',
+            sorter: (row1, row2) => row1.lossWinAmount - row2.lossWinAmount,
+
             render(row) {
                 return row.lossWinAmount > 0 ? (
                     <span style={{ color: '#007200' }}>{row.lossWinAmount}</span>
@@ -209,14 +211,10 @@
         ];
     };
     const summary = createSummary;
-    const handleSorterChange = async (sorter: any) => {
-        console.log('ffffffffff');
-        if (sorter.order == 'descend') return;
-        else {
-            params.value.orderField = sorter.columnKey;
-            params.value.orderType = sorter.order == 'ascend' ? 0 : 1;
-            getData();
-        }
+
+    const getGameList = async () => {
+        const { datas } = await postqueryGameListBasedonVenue({ params: { venueId: params.value.venueId, paramsFlag: 1 } });
+        gamesList.value = datas;
     };
 </script>
 <template>
@@ -239,10 +237,18 @@
                     :placeholder="$t('请输入')"
                     :options="gameVenueList"
                     label-field="gameVenueNameCn"
-                    value-field="id" />
+                    value-field="id"
+                    @update:value="getGameList" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameId" :placeholder="$t('请输入')" :options="betOrderStatus" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    v-model:value="params.gameId"
+                    :placeholder="$t('请输入')"
+                    :options="gamesList"
+                    value-field="id"
+                    label-field="gameNameCn" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请输入')" :options="betOrderStatus" />
@@ -271,14 +277,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :pagination="pagination"
-            :summary="summary"
-            @update:sorter="handleSorterChange" />
+        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" :summary="summary" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>
