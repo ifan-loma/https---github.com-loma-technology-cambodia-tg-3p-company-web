@@ -1189,4 +1189,83 @@ declare namespace Request_API {
         currentAmount?: number;
         lastWithdrawalMethod?: string;
     }
+    interface AbonormalOrderRes extends ModelInterface {
+        auditDate: string;
+        auditId: number;
+        auditName: string;
+        auditStatus: number;
+        betNo: string;
+        changeAfterAmount: number;
+        changeAmount: number;
+        changeBeforeAmount: number;
+        changeDate: string;
+        fromWalletId: number;
+        fromWalletName: number;
+        gameId: number;
+        gameName: string;
+        memberId: number;
+        memberName: number;
+        memberPhone: string;
+        merchantId: number;
+        merchantName: number;
+        recordRemark: string;
+        toWalletId: number;
+        toWalletName: string;
+        venueId: number;
+        venueName: string;
+    }
+
+    interface AbonormalOrderParams {
+        pageNum?: number;
+        pageSize?: number;
+        currencyName?: string;
+        memberName: string;
+        memberPhone: string;
+        auditStatus: number | string;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface updateAuditOrderByIdParams {
+        id: number | null;
+        auditStatus: number;
+        recordRemark?: string;
+    }
+    interface betRecords extends ModelInterface {
+        betAmount: number;
+        betContent: string;
+        betDate: string;
+        betNo: string;
+        betOrderStatus: number;
+        effectiveBetAmount: number;
+        gameBetStatisticsVo: null;
+        gameCategoryId: number;
+        gameId: number;
+        gameName: string;
+        lossWinAmount: number;
+        memberId: number;
+        memberIdThird: number;
+        memberName: string;
+        memberNameThird: null;
+        memberPhone: null;
+        merchantCode: null;
+        merchantId: number;
+        merchantName: null;
+        settleDate: string;
+        venueId: number;
+        venueName: string;
+    }
+    interface betRecordParams {
+        betNo: string;
+        betOrderStatus: number | null;
+        gameId: number | null;
+        memberName: string;
+        memberNameThird: string;
+        orderField: string;
+        orderType: number | null;
+        pageNum: number;
+        pageSize: number;
+        searchDateType: number | string;
+        venueId: number | null;
+    }
 }

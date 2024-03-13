@@ -26,12 +26,12 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        betOrderStatus: '',
+        betOrderStatus: null,
         memberName: '',
         venueId: null,
         memberNameThird: '',
         betNo: '',
-        gameId: '',
+        gameId: null,
         searchDateType: '',
         orderField: '',
         orderType: null,
@@ -210,7 +210,6 @@
     };
     const summary = createSummary;
     const handleSorterChange = async (sorter: any) => {
-        console.log('ffffffffff');
         if (sorter.order == 'descend') return;
         else {
             params.value.orderField = sorter.columnKey;
