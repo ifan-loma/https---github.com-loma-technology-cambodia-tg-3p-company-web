@@ -14,6 +14,7 @@
     interface Emits {
         (e: 'getData'): void;
     }
+
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -25,7 +26,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLATFORM_REGISTRATION_CONFIG')({ params: { agentConfig: params.value } });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -48,16 +49,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params">
             <n-form-item :label="$t('平台注册开关')">
-                <n-switch v-model:value="params.isRegistrationAllowed" :placeholder="$t(' 站点名称')" />
+                <n-switch v-model:value="params.isRegistrationAllowed" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

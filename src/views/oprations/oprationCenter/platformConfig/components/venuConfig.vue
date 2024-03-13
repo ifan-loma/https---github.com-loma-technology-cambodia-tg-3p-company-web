@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
 
@@ -13,6 +12,7 @@
     const params = ref({
         gameVenueRebate: [] as { gameVenueId: number | null | undefined; gameRebate: number }[],
     });
+
     const { gameVenueList } = useGameVenueList();
 
     const { t } = useI18n();
@@ -25,7 +25,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -53,7 +53,6 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params" @handle="postData">
             <template v-if="params.gameVenueRebate.length">
                 <n-form-item
@@ -64,20 +63,19 @@
                     :path="`gameVenueRebate[${index}].gameRebate`"
                     :rule="{
                         required: true,
-                        message: `Please input rebate for ${gameVenueList[index]?.gameVenueNameCn}`,
+                        message: `${$t('请输入')}`,
                         trigger: ['input', 'blur'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.gameRebate" :placeholder="$t(' 站点名称')" :precision="2" :max="100" :showButton="false">
+                    <n-input-number v-model:value="item.gameRebate" :precision="2" :max="100" :showButton="false">
                         <template #suffix>%</template>
                     </n-input-number>
                 </n-form-item>
             </template>
-            <template v-else></template>
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

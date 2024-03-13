@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
@@ -11,19 +10,21 @@
     interface Emits {
         (e: 'getData'): void;
     }
-    const PARAMS = {};
+    const PARAMS = {
+        googleSwitch: 0,
+    };
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
             await postsaveapplicationSetting('GOOGLE')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -37,16 +38,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params">
-            <n-form-item :label="$t('后台登录谷歌验证码开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('后台登录谷歌验证码开关')">
+                <n-switch v-model:value="params.googleSwitch" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>
