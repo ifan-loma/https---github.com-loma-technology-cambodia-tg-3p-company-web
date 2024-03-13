@@ -111,3 +111,15 @@ export const getactivityActiveList = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
     method: METHODS,
 });
+
+export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: MERCHANT_PREFIX + 'login/device/findAll',
+    method: METHODS,
+});
+
+export const getfindAllContact = (deviceid: string) => {
+    return makeRequest<Request_API.pageType<Request_API.addMerchantRes>>({
+        url: MERCHANT_PREFIX + `login/device/findAllContact/${deviceid}`,
+        method: METHODS,
+    })();
+};

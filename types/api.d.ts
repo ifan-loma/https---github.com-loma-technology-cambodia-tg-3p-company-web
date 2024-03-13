@@ -1268,4 +1268,32 @@ declare namespace Request_API {
         searchDateType: number | string;
         venueId: number | null;
     }
+    interface userDeviceLogParams {
+        status: string | null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        searchInput: string;
+        searchType: number;
+        page: number;
+        limit: number;
+    }
+
+    interface userDeviceLogRes extends ModelInterface {
+        deviceId: string;
+        deviceModel: string;
+        deviceVersion: string;
+        loginIp: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string | null;
+        vendorName: string;
+        loading?: boolean;
+    }
+    interface addressBookRes {
+        id: number;
+        merchantId: number;
+        mobileNumber: string;
+        contactName: string;
+        deviceId: string;
+    }
 }
