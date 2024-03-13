@@ -28,7 +28,7 @@
     const { formRef, validate, submit } = useCustomForm();
 
     const rules: FormRules = {
-        domainName: [{ required: true, message: t('请输入域名'), trigger: ['blur', 'input'] }],
+        domainName: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
         siteAddressPc: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
         apkAddressIos: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
         siteAddressH5: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
@@ -68,7 +68,7 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('站点名称')" :required="true" path="domainName">
-                <n-input v-model:value="params.domainName" :placeholder="$t(' 站点名称')" />
+                <n-input v-model:value="params.domainName" />
             </n-form-item>
             <n-grid :cols="24">
                 <n-form-item-gi :span="8" :label="$t('Logo')" path="logoPath" :required="true">
@@ -86,21 +86,21 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('PC地址')" :required="true" path="siteAddressPc">
-                <n-input v-model:value="params.siteAddressPc" :placeholder="$t(' 站点名称')" />
+                <n-input v-model:value="params.siteAddressPc" />
             </n-form-item>
             <n-form-item :label="$t('H5地址')" :required="true" path="siteAddressH5">
-                <n-input v-model:value="params.siteAddressH5" :placeholder="$t(' 站点名称')" />
+                <n-input v-model:value="params.siteAddressH5" />
             </n-form-item>
             <n-form-item :label="$t('IOS下载地址')" :required="true" path="apkAddressIos">
-                <n-input v-model:value="params.apkAddressIos" :placeholder="$t(' 站点名称')" />
+                <n-input v-model:value="params.apkAddressIos" />
             </n-form-item>
             <n-form-item :label="$t(' Android下载地址')" :required="true" path="apkAddressAndroid">
-                <n-input v-model:value="params.apkAddressAndroid" :placeholder="$t(' 站点名称')" />
+                <n-input v-model:value="params.apkAddressAndroid" />
             </n-form-item>
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

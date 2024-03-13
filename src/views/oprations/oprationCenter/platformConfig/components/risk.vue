@@ -13,7 +13,7 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        registrationMaxNumberAllowed: 0,
+        registrationMaxNumberAllowed: null,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -23,14 +23,14 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        registrationMaxNumberAllowed: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        registrationMaxNumberAllowed: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLATFORM_RISK_ALLOCATION')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -53,16 +53,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('ip最大注册量')" :required="true" path="registrationMaxNumberAllowed">
-                <n-input-number v-model:value="params.registrationMaxNumberAllowed" :placeholder="$t(' 站点名称')" :showButton="false" />
+                <n-input-number v-model:value="params.registrationMaxNumberAllowed" :showButton="false" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

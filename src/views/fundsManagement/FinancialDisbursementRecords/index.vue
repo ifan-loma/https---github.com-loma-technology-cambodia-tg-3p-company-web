@@ -241,6 +241,8 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+        </n-space>
+        <n-space class="mb-10">
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
                 <n-space>
                     <n-button type="info" :secondary="params.status !== ''" @click="getDataList('')" :loading="allLoading">

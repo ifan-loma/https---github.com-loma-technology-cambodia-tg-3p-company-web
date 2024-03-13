@@ -13,8 +13,9 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        maxSupportedBankCard: 0,
+        maxSupportedBankCard: null,
     };
+
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -30,7 +31,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('BANK_CARD_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -56,13 +57,12 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('绑定银行卡上限')" :required="true" path="maxSupportedBankCard">
-                <n-input-number v-model:value="params.maxSupportedBankCard" :placeholder="$t(' 绑定银行卡上限')" :showButton="false" />
+                <n-input-number v-model:value="params.maxSupportedBankCard" :showButton="false" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>
