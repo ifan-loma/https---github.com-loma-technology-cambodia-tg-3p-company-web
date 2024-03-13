@@ -52,6 +52,11 @@ export const postfindBlackListIps = makeRequest<Request_API.ipBlacklistResult, R
     method: METHODS,
 });
 
+export const postSaveIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/addWhiteListIp',
+    method: METHODS,
+});
+
 export const postSaveRegistrationIp = makeRequest<null, Request_API.saveIPParams>({
     url: MERCHANT_PREFIX + 'merchant/member/addRegistrationBlackListIp',
     method: METHODS,
