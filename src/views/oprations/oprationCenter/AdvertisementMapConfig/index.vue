@@ -12,7 +12,7 @@
 
     const { t } = useI18n();
 
-    const router = useRouter();
+    const activeComponet = ref(0);
 
     interface Params {
         gameVenueName: string;
@@ -148,11 +148,24 @@
         },
     ];
 
-    usekeepAlive('gameVenueManagement', 'allGameManagement');
+    const tabs = [
+        { name: 'APP端', label: t('APP端'), id: 1 },
+        { name: 'H5端', label: t('H5端'), id: 2 },
+        { name: 'PC端', label: t('PC端'), id: 3 },
+    ];
+
+    const change = (val: number) => {
+        activeComponet.value = val;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+        <n-space inline class="mb-10">
+            <n-tabs type="line" animated :on-update:value="change">
+                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label"></n-tab-pane>
+            </n-tabs>
+        </n-space>
         <n-space inline class="mb-10">
             <n-form-item :label="$t('场馆名称')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :options="[]" />

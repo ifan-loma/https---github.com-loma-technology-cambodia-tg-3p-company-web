@@ -11,7 +11,7 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        googleSwitch: 0,
+        googleAuthenticationSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -23,7 +23,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('GOOGLE')({ params: params.value });
+            await postsaveapplicationSetting('GOOGLE_AUTH_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -40,7 +40,7 @@
         </h1>
         <CustomForm ref="formRef" :model="params">
             <n-form-item :label="$t('后台登录谷歌验证码开关')">
-                <n-switch v-model:value="params.googleSwitch" />
+                <n-switch v-model:value="params.googleAuthenticationSwitch" />
             </n-form-item>
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
