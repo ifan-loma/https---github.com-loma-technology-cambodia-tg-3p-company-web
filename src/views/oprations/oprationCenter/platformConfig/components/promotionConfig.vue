@@ -13,9 +13,9 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        agentRebateLevel1: 0,
-        agentRebateLevel2: 0,
-        agentRebateLevel3: 0,
+        agentRebateLevel1: null,
+        agentRebateLevel2: null,
+        agentRebateLevel3: null,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -25,24 +25,26 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentRebateLevel1: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel2: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
-        agentRebateLevel3: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel1: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel2: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        agentRebateLevel3: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLAYER_REBATE_CONFIG')({ params: { agentConfig: params.value } });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
         }
     };
     const _gerateParams = () => {
-        for (const key in params.value) {
-            params.value[key] = props.curItemdetail.agentConfig[key];
+        if (props.curItemdetail.agentConfig) {
+            for (const key in params.value) {
+                params.value[key] = props.curItemdetail.agentConfig[key];
+            }
         }
     };
 
@@ -62,22 +64,20 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('人人代一级')" :required="true" path="agentRebateLevel1">
-                <n-input-number v-model:value="params.agentRebateLevel1" :placeholder="$t(' 站点名称')" :showButton="false" />
+                <n-input-number v-model:value="params.agentRebateLevel1" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('人人代二级')" :required="true" path="agentRebateLevel2">
-                <n-input-number v-model:value="params.agentRebateLevel2" :placeholder="$t(' 站点名称')" :showButton="false" />
+                <n-input-number v-model:value="params.agentRebateLevel2" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('人人代三级')" :required="true" path="agentRebateLevel3">
-                <n-input-number v-model:value="params.agentRebateLevel3" :placeholder="$t(' 站点名称')" :showButton="false" />
+                <n-input-number v-model:value="params.agentRebateLevel3" :showButton="false" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

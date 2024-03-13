@@ -52,16 +52,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="subordinatesMaxNumber">
-                <n-input-number v-model:value="params.subordinatesMaxNumber" :placeholder="$t(' 站点名称')" :showButton="false" />
+            <n-form-item :label="$t('人人代直属下级最大个数')" :required="true" path="subordinatesMaxNumber">
+                <n-input-number v-model:value="params.subordinatesMaxNumber" :showButton="false" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

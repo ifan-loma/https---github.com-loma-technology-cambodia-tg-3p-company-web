@@ -27,7 +27,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -50,23 +50,20 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params">
-            <n-form-item :label="$t('账号开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.accountSwitch" :placeholder="$t('站点名称')" />
+            <n-form-item :label="$t('账号开关')">
+                <n-switch v-model:value="params.accountSwitch" />
             </n-form-item>
-            <n-form-item :label="$t('密码开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.passwordSwitch" :placeholder="$t('站点名称')" />
+            <n-form-item :label="$t('密码开关')">
+                <n-switch v-model:value="params.passwordSwitch" />
             </n-form-item>
-
-            <n-form-item :label="$t('验证码开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.verificationCodeSwitch" :placeholder="$t('站点名称')" />
+            <n-form-item :label="$t('验证码开关')">
+                <n-switch v-model:value="params.verificationCodeSwitch" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

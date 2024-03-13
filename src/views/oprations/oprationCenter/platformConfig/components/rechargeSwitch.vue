@@ -57,7 +57,7 @@
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

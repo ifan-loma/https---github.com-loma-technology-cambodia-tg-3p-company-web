@@ -13,8 +13,8 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        turnoverResetSettingValue: 0,
-        turnoverMagnificationValue: 0,
+        turnoverResetSettingValue: null,
+        turnoverMagnificationValue: null,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -31,15 +31,17 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLATFORM_CODING_MAGNIFICATION_CONFIG')({ params: { agentConfig: params.value } });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
         }
     };
     const _gerateParams = () => {
-        for (const key in params.value) {
-            params.value[key] = props.curItemdetail.agentConfig[key];
+        if (props.curItemdetail.agentConfig) {
+            for (const key in params.value) {
+                params.value[key] = props.curItemdetail.agentConfig[key];
+            }
         }
     };
 
@@ -61,11 +63,11 @@
         </h1>
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="turnoverResetSettingValue">
-                <n-input-number v-model:value="params.turnoverResetSettingValue" :placeholder="$t(' 站点名称')" :showButton="false" />
+            <n-form-item :label="$t('打码清零点设置')" :required="true" path="turnoverResetSettingValue">
+                <n-input-number v-model:value="params.turnoverResetSettingValue" :showButton="false" />
             </n-form-item>
             <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
-                <n-input-number v-model:value="params.turnoverMagnificationValue" :placeholder="$t(' 站点名称')" :showButton="false" />
+                <n-input-number v-model:value="params.turnoverMagnificationValue" :showButton="false" />
             </n-form-item>
 
             <n-space justify="center">
