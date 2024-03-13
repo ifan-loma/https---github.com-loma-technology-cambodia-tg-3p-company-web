@@ -6,25 +6,29 @@
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
-        pageNum: 1,
-        pageSize: 20,
-        userId: '',
-        account: '', //代理账号
+    interface paramsType {
+        agentAccount: string;
+        accountChangeType: string | number;
+        operationStartDate: string;
+        operationEndDate: string;
+    }
+    const params = ref<paramsType>({
+        agentAccount: '', //代理账号
+        accountChangeType: '', //账变类型
         operationStartDate: getToday().startDate,
         operationEndDate: getToday().endDate,
     });
     const dataType = ref('today');
 
-    const timeList = ['全部', 'admin', '财务'].map(v => ({
-        label: v,
-        value: v,
-    }));
-
-    const timeIndex = ref('全部');
+    const ACCOUNTCHANGETYPE = [
+        {
+            label: t('全部'),
+            value: '',
+        },
+    ];
 
     const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, rowKey } =
-        useList<Request_API.operationLogParams, Request_API.operationLogResult>({
+        useList<paramsType, Request_API.operationLogResult>({
             params,
             queryMethod: postOperationLogs,
             rangeOptions: ['operationStartDate', 'operationEndDate'],
@@ -158,10 +162,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:vlaue="params.account" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:vlaue="params.agentAccount" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('账变类型')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择账变类型')" v-model:value="timeIndex" :options="timeList" class="w-160" />
+                <n-select :placeholder="$t('请选择账变类型')" v-model:value="params.accountChangeType" :options="ACCOUNTCHANGETYPE" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
