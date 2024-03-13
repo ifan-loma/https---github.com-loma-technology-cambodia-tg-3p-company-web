@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 11:23:41
+ * @LastEditTime: 2024-03-13 14:50:30
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\BankCardManagement\index.vue
 -->
@@ -17,23 +17,33 @@
 
     const { copy } = useClipboard();
 
-    const params = ref<Request_API.operationLogParams>({
-        pageNum: 1,
-        pageSize: 20,
-        userId: '',
-        rechargeChannels: '', //充值渠道
-        source: '', //来源
-        rechargeStatus: '', //充值状态
-        timeType: 1, //时间类型
-        rechargeMethods: '', //充值方式
+    interface paramsType {
+        bankCard: string;
+        bankName: string;
+        operationStartDate: string;
+        operationEndDate: string;
+        rejectNumber: Array<string>;
+        bindMemberAccount: string;
+        memberName: string;
+        withdrawalsNumber: Array<string>;
+        operatorRecently: string;
+        totalAmount: Array<string>;
+    }
+
+    const params = ref<paramsType>({
+        bankCard: '', //银行卡号
+        bankName: '', //银行名称
+        rejectNumber: [], //代理提款被拒次数
         operationStartDate: '',
         operationEndDate: '',
+        bindMemberAccount: '', //当前绑定会员账号
+        memberName: '', //会员姓名
+        withdrawalsNumber: [], //会员提款次数
+        operatorRecently: '', //最近操作人
+        totalAmount: [], //会员提款总金额
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading } = useList<paramsType, Request_API.operationLogResult>({
         params,
         queryMethod: postOperationLogs,
         rangeOptions: ['operationStartDate', 'operationEndDate'],
@@ -200,28 +210,33 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('银行卡号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入银行卡号')" />
+                <n-input v-model:value="params.bankCard" :placeholder="$t('请输入银行卡号')" />
             </n-form-item>
             <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入银行名称')" />
+                <n-input v-model:value="params.bankName" :placeholder="$t('请输入银行名称')" />
             </n-form-item>
             <n-form-item :label="$t('代理提款被拒次数')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="rechargeAmount" pair separator="-" :placeholder="[$t('最小值'),$t('最大值')] as const " class="!w-240" />
+                <n-input v-model:value="params.rejectNumber" pair separator="-" :placeholder="[$t('最小值'),$t('最大值')] as const " class="!w-240" />
             </n-form-item>
             <n-form-item :label="$t('当前绑定代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入当前绑定代理账号')" />
+                <n-input v-model:value="params.bindMemberAccount" :placeholder="$t('请输入当前绑定代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('代理姓名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入代理姓名')" />
+                <n-input v-model:value="params.memberName" :placeholder="$t('请输入代理姓名')" />
             </n-form-item>
             <n-form-item :label="$t('代理提款成功次数')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="rechargeAmount" pair separator="-" :placeholder="[$t('最小值'),$t('最大值')] as const " class="!w-240" />
+                <n-input
+                    v-model:value="params.withdrawalsNumber"
+                    pair
+                    separator="-"
+                    :placeholder="[$t('最小值'),$t('最大值')] as const "
+                    class="!w-240" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入最近操作人')" />
+                <n-input v-model:value="params.operatorRecently" :placeholder="$t('请输入最近操作人')" />
             </n-form-item>
             <n-form-item :label="$t('代理提款总金额')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="rechargeAmount" pair separator="-" :placeholder="[$t('最小值'),$t('最大值')] as const " class="!w-240" />
+                <n-input v-model:value="params.totalAmount" pair separator="-" :placeholder="[$t('最小值'),$t('最大值')] as const " class="!w-240" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

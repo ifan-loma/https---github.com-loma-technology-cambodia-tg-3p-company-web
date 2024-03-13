@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-08 14:12:00
+ * @LastEditTime: 2024-03-13 15:20:11
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
@@ -14,15 +14,30 @@
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
-        pageNum: 1,
-        pageSize: 20,
-        userId: '',
+    interface paramsType {
+        memberAccount: string;
+        orderNumber: string;
+        channelOrderNumber: string;
+        rechargeChannels: string;
+        source: string;
+        rechargeStatus: string | number;
+        rechargeAmount: string;
+        rechargeMethods: string | number;
+        timeType: string | number;
+        operationStartDate: string;
+        operationEndDate: string;
+    }
+
+    const params = ref<paramsType>({
+        memberAccount: '', //会员账号
+        orderNumber: '', //订单号
+        channelOrderNumber: '', //渠道订单号
         rechargeChannels: '', //充值渠道
         source: '', //来源
         rechargeStatus: '', //充值状态
-        timeType: 1, //时间类型
+        rechargeAmount: '', //充值金额
         rechargeMethods: '', //充值方式
+        timeType: 1, //时间类型
         operationStartDate: '',
         operationEndDate: '',
     });
@@ -38,7 +53,7 @@
         handleupdateRange,
         exportLoading,
         handleExporttable,
-    } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
+    } = useList<paramsType, Request_API.operationLogResult>({
         params,
         queryMethod: postOperationLogs,
         rangeOptions: ['operationStartDate', 'operationEndDate'],
@@ -149,13 +164,13 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入会员账号')" />
+                <n-input v-model:value="params.memberAccount" :placeholder="$t('请输入会员账号')" />
             </n-form-item>
             <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入订单号')" />
+                <n-input v-model:value="params.orderNumber" :placeholder="$t('请输入订单号')" />
             </n-form-item>
             <n-form-item :label="$t('渠道订单号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入渠道订单号')" />
+                <n-input v-model:value="params.channelOrderNumber" :placeholder="$t('请输入渠道订单号')" />
             </n-form-item>
             <n-form-item :label="$t('充值渠道')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.rechargeChannels" :options="rechargeChannelsOptions" class="w-160"></n-select>
@@ -167,7 +182,7 @@
                 <n-select v-model:value="params.rechargeStatus" :options="rechargeStatusOptions" class="w-160"></n-select>
             </n-form-item>
             <n-form-item :label="$t('充值金额')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="rechargeAmount" pair separator="-" class="!w-240" />
+                <n-input v-model:value="params.rechargeAmount" pair separator="-" class="!w-240" />
             </n-form-item>
             <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.rechargeMethods" :options="rechargeMethodsOptions" class="w-160"></n-select>
