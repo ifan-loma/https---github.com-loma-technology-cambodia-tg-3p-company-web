@@ -1326,4 +1326,17 @@ declare namespace Request_API {
         status: boolean;
         timeLimitType: number;
     }
+    interface saveUpdateadvertisementParans {
+        carouselName: string;
+        carouselAreaId: number | null;
+        timeLimitType: number;
+        addedTime: string;
+        removedTime: string;
+        isRedirect: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        carouselImagePath: string;
+        status: number;
+        carouselCategory: number;
+    }
 }

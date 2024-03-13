@@ -183,9 +183,8 @@
     ];
 
     const change = (val: number) => {
-        console.log('val', val);
         params.value.carouselCategory = val;
-        console.log('params', params.value);
+        getData();
     };
 </script>
 
@@ -260,7 +259,8 @@
             :dataList="dataList"
             :curItemdetail="curItemdetail"
             :crouselList="crouselList"
-            :redirectList="redirectList" />
+            :redirectList="redirectList"
+            :carouselCategory="params.carouselCategory" />
     </CommonPage>
 </template>
 
