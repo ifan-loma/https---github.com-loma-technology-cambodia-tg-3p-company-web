@@ -1257,7 +1257,7 @@ declare namespace Request_API {
     }
     interface betRecordParams {
         betNo: string;
-        betOrderStatus: number | null;
+        betOrderStatus: number | string;
         gameId: number | null;
         memberName: string;
         memberNameThird: string;

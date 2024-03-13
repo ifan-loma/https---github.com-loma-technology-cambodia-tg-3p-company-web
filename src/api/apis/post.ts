@@ -109,8 +109,8 @@ export const postqueryMerchantWalletPage = makeRequest<Request_API.merchantListR
     method: METHODS,
 });
 
-export const postqueryGameListForMerchant = makeRequest<any, any>({
-    url: GAME_PREFIX + 'game/queryGameListPage',
+export const postqueryGameListBasedonVenue = makeRequest<any, any>({
+    url: MERCHANT_PREFIX + 'game/queryGameList',
     method: METHODS,
 });
 
