@@ -111,7 +111,6 @@
             width: 150,
             align: 'center',
             sorter: (row1, row2) => row1.lossWinAmount - row2.lossWinAmount,
-
             render(row) {
                 return row.lossWinAmount > 0 ? (
                     <span style={{ color: '#007200' }}>{row.lossWinAmount}</span>
@@ -192,7 +191,11 @@
                 },
 
                 lossWinAmount: {
-                    value: h('span', { style: total.value?.totalLossWinAmount > 0 ? 'color: green' : 'color: red' }, total.value?.totalLossWinAmount),
+                    value: h(
+                        'span',
+                        { style: (total.value?.totalLossWinAmount as number) > 0 ? 'color: green' : 'color: red' },
+                        total.value?.totalLossWinAmount,
+                    ),
                     colSpan: 1,
                 },
                 betOrderStatus: {

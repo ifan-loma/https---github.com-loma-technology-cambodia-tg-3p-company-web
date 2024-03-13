@@ -30,7 +30,6 @@
         flex-height
         v-bind="$attrs"
         :scroll-x="fixedWidth ? scrollX : undefined"
-        :remote="remote"
         :columns="(columns  as [])">
         <template #empty>
             <slot></slot>
