@@ -1268,4 +1268,75 @@ declare namespace Request_API {
         searchDateType: number | string;
         venueId: number | null;
     }
+    interface userDeviceLogParams {
+        status: string | null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        searchInput: string;
+        searchType: number;
+        page: number;
+        limit: number;
+    }
+
+    interface userDeviceLogRes extends ModelInterface {
+        deviceId: string;
+        deviceModel: string;
+        deviceVersion: string;
+        loginIp: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string | null;
+        vendorName: string;
+        loading?: boolean;
+    }
+    interface addressBookRes {
+        id: number;
+        merchantId: number;
+        mobileNumber: string;
+        contactName: string;
+        deviceId: string;
+    }
+
+    interface carouselAreaRes extends ModelInterface {
+        areaName: string;
+        remark: string;
+        status: boolean;
+    }
+    interface redirectListRes extends ModelInterface {
+        redirectBaseUrl: string;
+        redirectTypeName: string;
+        remark: string;
+        status: boolean;
+    }
+
+    interface advertisementRes extends ModelInterface {
+        addedTime: string;
+        carouselAreaId: number;
+        carouselCategory: number;
+        carouselImagePath: string;
+        carouselName: string;
+        isDeleted: boolean;
+        isRedirect: boolean;
+        merchantCode: string;
+        merchantId: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        remark: string;
+        removedTime: string;
+        status: boolean;
+        timeLimitType: number;
+    }
+    interface saveUpdateadvertisementParans {
+        carouselName: string;
+        carouselAreaId: number | null;
+        timeLimitType: number;
+        addedTime: string;
+        removedTime: string;
+        isRedirect: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        carouselImagePath: string;
+        status: number;
+        carouselCategory: number;
+    }
 }

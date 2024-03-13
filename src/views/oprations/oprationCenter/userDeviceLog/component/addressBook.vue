@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-    import { type FormRules, DataTableColumns } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { postgeneralControlWalletSaveOrUpdate } from '@/api';
+    import { DataTableColumns } from 'naive-ui';
+    import { useCustomModal } from '@/hooks';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.generalControlWalletResult>;
+        curItemdetail: Partial<Request_API.addressBookRes>;
     }
 
     interface Emits {
@@ -16,21 +15,10 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: Request_API.saveGeneralControlWalletParams = {
-        id: null,
-        walletNameCn: '',
-        walletNameEn: '',
-        walletStatus: 1,
-        walletSort: null,
-        walletImgPc: '',
-        walletImgApp: '',
-        controlStatus: 1,
-    };
-
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, setModalLoading, handleInit } = useCustomModal(props, emit, {});
-    const columns: DataTableColumns<Request_API.merchantListRes> = [
+    const { modalLoading, showModal, setModalLoading, handleInit } = useCustomModal(props, emit, {});
+    const columns: DataTableColumns<Request_API.addressBookRes> = [
         {
             title: t('姓名'),
             key: 'name',

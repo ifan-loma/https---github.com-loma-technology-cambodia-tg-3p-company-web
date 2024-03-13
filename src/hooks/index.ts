@@ -24,6 +24,8 @@ import useGameCategoryList from './useGameCategoryList';
 import useGameVenueWalletList from './useGameVenueWalletList';
 import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
+import useCarouselList from './useCarouselList';
+import useRedirectList from './useRedirectList';
 
 export {
     useBoolean,
@@ -52,4 +54,6 @@ export {
     useGameVenueWalletList,
     useSmsChannelList,
     usekeepAlive,
+    useCarouselList,
+    useRedirectList,
 };
