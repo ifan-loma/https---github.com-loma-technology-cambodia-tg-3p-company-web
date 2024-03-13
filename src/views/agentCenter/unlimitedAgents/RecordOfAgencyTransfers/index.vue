@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-08 14:16:55
+ * @LastEditTime: 2024-03-13 09:12:57
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\RecordOfAgencyTransfers\index.vue
 -->
@@ -90,6 +90,18 @@
 
     const columns = createColumns();
 
+    const _handleReset = () => {
+        handleReset;
+        initRange();
+        dataType.value = 'today';
+    };
+
+    const initRange = () => {
+        range.value = [getToday().startTime, getToday().endTime];
+    };
+
+    initRange();
+
     const protocolList = [];
 </script>
 
@@ -111,7 +123,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
