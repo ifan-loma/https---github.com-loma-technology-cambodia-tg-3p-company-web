@@ -125,16 +125,36 @@
         {
             title: t('状态'),
             key: 'auditStatus',
-            width: 150,
+            width: 250,
             align: 'center',
             render(row) {
-                return row.auditStatus === 0 ? (
-                    <NTag type="success">{t('待确认')}</NTag>
-                ) : row.auditStatus === 1 ? (
-                    <NTag type="warning">{t('审核通过')}</NTag>
-                ) : (
-                    <NTag type="error">{t('审核拒绝')}</NTag>
-                );
+                let tagType = 'default';
+                let tagText = '';
+
+                switch (row.auditStatus) {
+                    case 1:
+                        tagType = 'warning';
+                        tagText = t('待确认');
+                        break;
+                    case 2:
+                        tagType = 'error';
+                        tagText = t('审核通过');
+                        break;
+                    case 3:
+                        tagType = 'success';
+                        tagText = t('取消成功');
+                        break;
+                    case 4:
+                        tagType = 'info';
+                        tagText = t('审核通过上分');
+                        break;
+                    case 5:
+                        tagType = 'success';
+                        tagText = t('自动补单成功');
+                        break;
+                }
+
+                return <NTag type={tagType}>{tagText}</NTag>;
             },
         },
         {
@@ -161,9 +181,9 @@
                     <NSpace justify="center">
                         {row.auditStatus === 1 ? (
                             <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="info" onClick={() => handleShowDetails(row)} />
-                        ) : row.auditStatus === 2 ? (
+                        ) : (
                             <IconButton text={t('审核')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowModal(row)} />
-                        ) : null}
+                        )}
                     </NSpace>
                 );
             },
