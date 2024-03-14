@@ -27,8 +27,14 @@
     const { allGameCategoryList } = useGameCategoryList();
 
     const { gameVenueWalletList } = useGameVenueWalletList();
-
+    const STATUS = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('启用') },
+        { value: 0, label: t('禁用') },
+    ];
     const {
+        range,
+        handleupdateRange,
         tableLoading,
         curItemdetail,
         dataList,
@@ -151,10 +157,23 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
-            <n-form-item :label="$t('场馆名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" />
+        <n-space inline class="mb-20">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
+                <CustomInput v-model:value="params.memberAccount" />
             </n-form-item>
+
+            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="daterange"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-select class="w-180" v-model:value="params.status" :options="STATUS" />
+            </n-form-item>
+
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />

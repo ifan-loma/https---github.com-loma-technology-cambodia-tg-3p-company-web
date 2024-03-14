@@ -86,7 +86,7 @@
         :loading="tableLoading"
         :columns="columns"
         :data="dataList"
-        :flex-height="undfined"
+        :flex-height="undefined"
         :remote="true" />
 </template>
 
