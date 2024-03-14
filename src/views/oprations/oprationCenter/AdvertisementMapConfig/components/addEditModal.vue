@@ -51,47 +51,33 @@
     ];
 
     const rules: FormRules = {
-        gameVenueNameCn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('游戏名不能为空'),
-            },
-        ],
-        gameVenueNameEn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('游戏名不能为空'),
-            },
-        ],
         carouselImagePath: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传PC游戏图标'),
+                message: t('请输入'),
             },
         ],
-        sort: [
-            {
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('请输入自然数'),
-                trigger: ['blur', 'input'],
-            },
-        ],
-        gameImgApp: [
+        carouselName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传移动端游戏图标'),
+                message: t('请输入'),
             },
         ],
-        gameCategoryId: [
+        redirectUrl: [
             {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
+            },
+        ],
+        carouselAreaId: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
                 type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择游戏分类'),
             },
         ],
     };
@@ -130,7 +116,9 @@
         }
     };
     const handleSelect = (val: number) => {
-        console.log('val', val);
+        const url = props.redirectList.find(item => item.id === params.value.redirectTypeId).redirectBaseUrl;
+        params.value.redirectUrl = url + val;
+        console.log('params.value', params.value);
     };
 </script>
 <template>
@@ -168,9 +156,9 @@
                         @update:value="handleChange" />
                 </n-form-item>
                 <template v-if="params.redirectTypeId === 1">
-                    <n-form-item :label="$t('游戏')" path="gameVenueNameEn">
+                    <n-form-item :label="$t('游戏')" path="redirectUrl">
                         <n-select
-                            v-model:value="params.gameVenueNameEn"
+                            v-model:value="params.redirectUrl"
                             :options="optionList"
                             @update:value="handleSelect"
                             label-field="categoryNameCn"
@@ -180,7 +168,7 @@
                 <template v-else-if="params.redirectTypeId === 4">
                     <n-form-item :label="$t('活动')" path="redirectUrl">
                         <n-select
-                            v-model:value="params.gameVenueNameEn"
+                            v-model:value="params.redirectUrl"
                             :options="optionList"
                             @update:value="handleSelect"
                             label-field="activeName"
