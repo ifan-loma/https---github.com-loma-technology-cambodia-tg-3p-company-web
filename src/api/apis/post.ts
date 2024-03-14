@@ -207,3 +207,8 @@ export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Requ
     url: MERCHANT_PREFIX + 'advertisement/findAll',
     method: METHODS,
 });
+
+export const createBankChannelSetting = makeRequest<null, Request_API.Bank>({
+    url: MERCHANT_PREFIX + 'bankChannelSettings/createBankChannelSettings',
+    method: METHODS,
+});

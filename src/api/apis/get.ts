@@ -132,3 +132,8 @@ export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.r
     url: MERCHANT_PREFIX + 'advertisement/redirect/listing',
     method: METHODS,
 });
+
+export const getBankChannelSettings = makeRequest<Request_API.pageType<Request_API.Bank>>({
+    url: MERCHANT_PREFIX + 'bankChannelSettings/getBankChannelSettingsByCriteria',
+    method: METHODS,
+});

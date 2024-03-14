@@ -962,9 +962,9 @@ declare namespace Request_API {
 
     interface Bank extends ModelInterface {
         bankName?: string;
-        icon?: string;
-        remark?: string;
-        status?: number;
+        bankIcon?: string;
+        bankRemarks?: string;
+        status?: number | boolean;
         cardHolderName?: string;
         cardNumber?: string;
         sort?: number;
