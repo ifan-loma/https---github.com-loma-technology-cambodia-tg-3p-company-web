@@ -1414,4 +1414,46 @@ declare namespace Request_API {
         agentGenerationSwitch: boolean;
         remark: string;
     }
+    interface activityStatsParams {
+        pageNum: number;
+        pageSize: number;
+        startDate: string;
+        endDate: string;
+        activeType?: number;
+    }
+    interface activityStatsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
+    interface WheelofFortuneStatsRes {
+        date: string;
+        freeRotorAwardAmount: string;
+        freeRotorNum: number;
+        freeRotorPeopleNum: number;
+        freeVipAmount: number;
+        lotteryNum: number;
+        lotteryPeopleNum: number;
+        superRotorAwardAmount: number;
+        superRotorSpendAmount: number;
+        superVipAmount: number;
+        supperRotorNum: number;
+        supperRotorPeopleNum: number;
+    }
+
+    interface activityRecordsParams {
+        pageNum: number;
+        pageSize: number;
+        activeType: number;
+        memberAccount: string;
+        awardMatter?: string;
+        startDate: string;
+        endDate: string;
+    }
+
+    interface activityRecordsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
 }

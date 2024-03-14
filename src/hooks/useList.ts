@@ -179,6 +179,16 @@ export default function useList<T, k, U = any>({
             }
         }
     };
+    const handleupdateRangeWithoutTime = (v: string[]) => {
+        if (rangeOptions) {
+            if (rangeOptions[0]) {
+                params.value[rangeOptions[0]] = v[0];
+            }
+            if (rangeOptions[1]) {
+                params.value[rangeOptions[1]] = v[1];
+            }
+        }
+    };
 
     const handleShowModal = (row: Partial<k> = {}) => {
         curItemdetail.value = row as any;
@@ -210,6 +220,7 @@ export default function useList<T, k, U = any>({
         handleReset,
         handleShowModal,
         handleupdateRange,
+        handleupdateRangeWithoutTime,
         handleExporttable,
     };
 }
