@@ -71,13 +71,8 @@ export const postfindSysLanguageList = makeRequest<Request_API.pageType<Request_
     method: METHODS,
 });
 
-export const postfindAllCurrencies = makeRequest<Request_API.pageType<Request_API.allCurrenciesRes[]>, Request_API.currencyListParams>({
-    url: COMPANY_PREFIX + 'currency/list',
-    method: METHODS,
-});
-
 export const postsaveUpdateUser = makeRequest<null, any>({
-    url: COMPANY_PREFIX + 'merchant/admin/saveMerchantAdmin',
+    url: MERCHANT_PREFIX + 'merchant/users/saveOrUpdate',
     method: METHODS,
 });
 

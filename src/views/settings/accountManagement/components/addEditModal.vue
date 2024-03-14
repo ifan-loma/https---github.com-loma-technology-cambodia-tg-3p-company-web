@@ -34,7 +34,7 @@
         title: [t('新增用户'), t('编辑用户')],
     });
     const { formRef, submit } = useCustomForm();
-    const { params, initParams, cloneParams, generateParams } = useParams<Request_API.saveUserParams>(PARAMS, props);
+    const { params, initParams, generateParams } = useParams<Request_API.saveUserParams>(PARAMS, props);
 
     const accountStatus = [
         {

@@ -110,7 +110,7 @@
             width: 200,
             align: 'center',
             fixed: 'left',
-            render: function (row) {
+            render(row) {
                 const item = crouselList.value?.find(item => item.id === row.carouselAreaId);
                 return item ? item.areaName : '-';
             },

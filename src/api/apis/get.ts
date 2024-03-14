@@ -16,7 +16,7 @@ export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleRes
 });
 
 export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
-    url: PREFIX + 'merchant/admin/findAll',
+    url: MERCHANT_PREFIX + 'merchant/users/findMerchantUsers',
     method: METHODS,
 });
 

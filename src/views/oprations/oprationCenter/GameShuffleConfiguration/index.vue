@@ -69,7 +69,7 @@
         },
         {
             title: t('洗码比例'),
-            key: 'createdBy',
+            key: 'cashBackRatio',
             width: 150,
             align: 'center',
         },

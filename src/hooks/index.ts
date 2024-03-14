@@ -13,7 +13,6 @@ import usePermission from './usePermission';
 import useCustomModal from './useCustomModal';
 import useCustomForm from './useCustomForm';
 import useMerchantsList from './useMerchantsList';
-import useCurrencyList from './useCurrencyList';
 import useAcitvityList from './useAcitvityList';
 import useWithdrawalList from './useWithdrawalList';
 import useTopupList from './useTopupList';
