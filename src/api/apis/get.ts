@@ -103,7 +103,7 @@ export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request
     method: METHODS,
 });
 
-export const getapplicationSetting = makeRequest<any>({
+export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[]>({
     url: MERCHANT_PREFIX + 'application/setting',
     method: METHODS,
 });
@@ -124,11 +124,16 @@ export const getfindAllContact = (deviceid: string) => {
     })();
 };
 
-export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes>>({
+export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes[]>>({
     url: MERCHANT_PREFIX + 'advertisement/area/listing',
     method: METHODS,
 });
-export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes>>({
+export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes[]>>({
     url: MERCHANT_PREFIX + 'advertisement/redirect/listing',
+    method: METHODS,
+});
+
+export const getfindCustomerService = makeRequest<Request_API.customerServiceRes[], Request_API.customerServiceParams>({
+    url: MERCHANT_PREFIX + 'customer/service/findAll',
     method: METHODS,
 });

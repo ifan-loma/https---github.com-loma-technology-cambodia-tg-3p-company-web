@@ -20,8 +20,8 @@
 
     const params = ref({
         gameVenueName: '',
-        pageNum: 1,
-        pageSize: 20,
+        page: 1,
+        limit: 20,
     });
 
     const { allGameCategoryList } = useGameCategoryList();

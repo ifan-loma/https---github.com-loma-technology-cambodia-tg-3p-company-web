@@ -4,28 +4,69 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
+    import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { useList, useCarouselList, useRedirectList } from '@/hooks';
-    import { postqueryfindAllAds, postDeleteAd } from '@/api';
+    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd } from '@/api';
 
     const { t } = useI18n();
 
-    const activeComponet = ref(0);
-
     interface Params {
-        gameVenueName: string;
+        page: number;
+        limit: number;
+        carouselCategory: number;
+        carouselName: string;
+        updatedBy: string;
+        createdBy: string;
+        timeLimitType: string | number;
+        isRedirect: string | number;
+        redirectTypeId: string | number;
+        status: string | number;
+        carouselAreaId: string | number;
     }
-
     const params = ref({
-        pageNum: 1,
-        pageSize: 20,
+        page: 1,
+        limit: 20,
         carouselCategory: 1,
+        carouselName: '',
+        updatedBy: '',
+        createdBy: '',
+        timeLimitType: '',
+        isRedirect: '',
+        redirectTypeId: '',
+        status: '',
+        carouselAreaId: '',
     });
-
     const { crouselList } = useCarouselList();
     const { redirectList } = useRedirectList();
+
+    const redirectListOptions = computed(() => {
+        return [{ redirectTypeName: t('全部'), id: '' }, ...redirectList.value];
+    });
+    const crouselListOptions = computed(() => {
+        return [{ areaName: t('全部'), id: '' }, ...crouselList.value];
+    });
+    const tabs = [
+        { name: 'APP端', label: t('APP端'), id: 1 },
+        { name: 'H5端', label: t('H5端'), id: 2 },
+        { name: 'PC端', label: t('PC端'), id: 3 },
+    ];
+    const jumpTargetList = [
+        { label: t('全部'), value: '' },
+        { label: t('跳转'), value: 1 },
+        { label: t('不跳转'), value: 0 },
+    ];
+    const timeTypeList = [
+        { label: t('全部'), value: '' },
+        { label: t('限时'), value: 1 },
+        { label: t('永久'), value: 2 },
+    ];
+    const status = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('启用') },
+        { value: 0, label: t('禁用') },
+    ];
 
     const {
         tableLoading,
@@ -40,7 +81,7 @@
         handleReset,
         getData,
         handleMap,
-    } = useList<Params, Request_API.GameVenue>({
+    } = useList<Params, Request_API.advertisementRes>({
         params,
         queryMethod: postqueryfindAllAds,
         handleOptions: [
@@ -52,7 +93,16 @@
             },
         ],
     });
-
+    const handleStatus = async (rowData: Request_API.advertisementRes) => {
+        rowData.loading = true;
+        try {
+            await postupdateStatusAd({ params: { id: rowData.id, status: Number(!rowData.status) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.status = !rowData.status;
+        } finally {
+            rowData.loading = false;
+        }
+    };
     const columns: DataTableColumns<Request_API.advertisementRes> = [
         {
             title: t('轮播图区域'),
@@ -87,28 +137,34 @@
         {
             title: t('轮播图上架时间'),
             key: 'addedTime',
-            width: 100,
+            width: 200,
             align: 'center',
             sorter: (a, b) => a.addedTime - b.addedTime,
         },
         {
             title: t('轮播图下架时间'),
             key: 'removedTime',
-            width: 100,
+            width: 200,
             align: 'center',
             sorter: (a, b) => a.removedTime - b.removedTime,
         },
         {
             title: t('是否跳转'),
             key: 'isRedirect',
-            width: 100,
+            width: 150,
             align: 'center',
+            render(row) {
+                return row.isRedirect ? <NTag type="success">{t('是')}</NTag> : <NTag type="error">{t('否')}</NTag>;
+            },
         },
         {
             title: t('跳转目标'),
             key: 'redirectUrl',
-            width: 100,
+            width: 200,
             align: 'center',
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('状态'),
@@ -116,7 +172,15 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                return (
+                    <NSwitch
+                        value={row.status}
+                        loading={row.loading}
+                        onUpdateValue={() => {
+                            handleStatus(row);
+                        }}
+                    />
+                );
             },
         },
         {
@@ -137,7 +201,7 @@
         {
             title: t('创建时间'),
             key: 'createdTime',
-            width: 150,
+            width: 200,
             align: 'center',
             sorter: (a, b) => a.createdTime - b.createdTime,
         },
@@ -152,7 +216,7 @@
             key: 'updatedTime',
             width: 200,
             align: 'center',
-            sorter: (a, b) => a.sort - b.sort,
+            sorter: (a, b) => a.updatedTime - b.updatedTime,
         },
         {
             title: t('操作'),
@@ -176,12 +240,6 @@
         },
     ];
 
-    const tabs = [
-        { name: 'APP端', label: t('APP端'), id: 1 },
-        { name: 'H5端', label: t('H5端'), id: 2 },
-        { name: 'PC端', label: t('PC端'), id: 3 },
-    ];
-
     const change = (val: number) => {
         params.value.carouselCategory = val;
         getData();
@@ -200,37 +258,37 @@
                 <n-select
                     class="w-180"
                     type="text"
-                    v-model:value="params.gameVenueName"
-                    :options="crouselList"
+                    v-model:value="params.carouselAreaId"
+                    :options="crouselListOptions"
                     value-field="id"
                     label-field="areaName" />
             </n-form-item>
             <n-form-item :label="$t('轮播图名称')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('轮播图时效')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :options="[]" />
+                <n-select class="w-180" type="text" v-model:value="params.timeLimitType" :options="timeTypeList" />
             </n-form-item>
             <n-form-item :label="$t('是否跳转')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.isRedirect" :options="jumpTargetList" />
+            </n-form-item>
+            <n-form-item :label="$t('跳转目标')" label-placement="left" :show-feedback="false">
                 <n-select
                     class="w-180"
                     type="text"
-                    v-model:value="params.isRedirect"
-                    :options="redirectList"
+                    v-model:value="params.redirectTypeId"
+                    :options="redirectListOptions"
                     value-field="id"
                     label-field="redirectTypeName" />
             </n-form-item>
-            <n-form-item :label="$t('跳转目标')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :options="[]" />
-            </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :options="[]" />
+                <n-select class="w-180" type="text" v-model:value="params.status" :options="status" />
             </n-form-item>
             <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.createdBy" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.updatedBy" :placeholder="$t('请输入')" />
             </n-form-item>
 
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">

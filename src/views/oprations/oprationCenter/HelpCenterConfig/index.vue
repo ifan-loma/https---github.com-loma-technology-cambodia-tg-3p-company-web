@@ -1,13 +1,13 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { getfindUsers, deleteMenu, postbatchturnon2FA, postbatchturnoff2FA, postbatchReset2FA, postTurnonoff2FA, postReset2FA } from '@/api';
+    import { getfindCustomerService, postupdateStatusCustomerservice, postDeleteCustomerservice } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const accountStatus = [
+    const status = [
         {
             label: t('全部'),
             value: '',
@@ -22,20 +22,17 @@
         },
     ];
 
-    const roleListData = ref<Request_API.roleResult[]>([]);
-
-    const params = ref<Partial<Request_API.UsersListParams>>({
+    const params = ref<Partial<Request_API.customerServiceParams>>({
+        page: 1,
+        limit: 20,
+        serviceLink: '',
+        serviceName: '',
         status: '',
-        userName: '',
-        roleId: null,
-        creationTimeFrom: '',
-        creationTimeTo: '',
     });
 
     const {
         curItemdetail,
         showModel,
-        range,
         dataList,
         tableLoading,
         searchLoading,
@@ -47,49 +44,58 @@
         handleShowModal,
         handleReset,
         getData,
-    } = useList<Partial<Request_API.UsersListParams>, Request_API.UsersListResult>({
+    } = useList<Partial<Request_API.UsersListParams>, Request_API.customerServiceRes>({
         params,
-        queryMethod: getfindUsers,
+        queryMethod: getfindCustomerService,
         rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
         handleOptions: [
             {
                 event: 'delete',
-                asyncFunction: deleteMenu,
+                asyncFunction: postDeleteCustomerservice,
                 text: '确定要删除数据吗',
                 successText: '操作成功',
             },
         ],
     });
-
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const handleStatus = async (rowData: Request_API.customerServiceRes) => {
+        rowData.loading = true;
+        try {
+            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.status) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.status = !rowData.status;
+        } finally {
+            rowData.loading = false;
+        }
+    };
+    const columns: DataTableColumns<Request_API.customerServiceRes> = [
         {
             title: t('名称'),
-            key: 'userName',
+            key: 'serviceName',
             width: 150,
             align: 'center',
         },
 
         {
             title: t('账号'),
-            key: 'createdBy',
+            key: 'serviceAccount',
             width: 150,
             align: 'center',
         },
         {
             title: t('链接'),
-            key: 'createdBy',
+            key: 'serviceLink',
             width: 150,
             align: 'center',
         },
         {
             title: t('状态'),
-            key: 'twoFaEnabled',
+            key: 'status',
             align: 'center',
             width: 100,
             render(row) {
                 return (
                     <NSwitch
-                        value={row.twoFaEnabled}
+                        value={row.status}
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
@@ -100,9 +106,12 @@
         },
         {
             title: t('Logo'),
-            key: 'createdBy',
+            key: 'logo',
             width: 150,
             align: 'center',
+            render(row) {
+                return <CustomImage src={row.logo}></CustomImage>;
+            },
         },
 
         {
@@ -119,7 +128,7 @@
         },
         {
             title: t('最近操作人'),
-            key: 'updatedTime',
+            key: 'updatedBy',
             align: 'center',
             width: 200,
         },
@@ -140,7 +149,7 @@
                             icon="ant-design:delete-outlined"
                             type="error"
                             auth="delete"
-                            onClick={() => handleMap.delete(row.id)}
+                            onClick={() => handleMap.delete({ params: { id: row.id } })}
                         />
                     </NSpace>
                 );
@@ -154,17 +163,17 @@
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('名称')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
+                    <n-input class="!w-150" type="text" v-model:value="params.serviceName" :placeholder="$t('请输入')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
+                    <n-input class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('请输入')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                    <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
+                    <n-select class="!w-120" v-model:value="params.status" :options="status" />
                 </n-form-item>
 
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('链接')">
-                    <n-input class="!w-150" type="text" v-model:value="params.userName" :placeholder="$t('请输入')" />
+                    <n-input class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
                 </n-form-item>
 
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">
@@ -187,17 +196,8 @@
                 </n-button>
             </n-space>
         </n-space>
-        <CustomdataTable
-            v-model:checked-row-keys="checkedrowkeys"
-            fixedWidth
-            :single-line="false"
-            :rowKey="rowKey"
-            :loading="tableLoading"
-            :columns="columns"
-            :pagination="pagination"
-            :data="dataList"
-            :remote="true" />
-        <addEditModal :curItemdetail="curItemdetail" :roleListData="roleListData" v-model:show="showModel" @getData="getData" />
+        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" :remote="true" />
+        <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

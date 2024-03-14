@@ -6,6 +6,7 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: Request_API.PlatformSettingRes;
     }
     interface Emits {
         (e: 'getData'): void;
@@ -18,7 +19,7 @@
     const emit = defineEmits<Emits>();
 
     const { formRef } = useCustomForm();
-    const { params } = useParams<any>(PARAMS, props);
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
@@ -30,6 +31,15 @@
             setLoading(false);
         }
     };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>

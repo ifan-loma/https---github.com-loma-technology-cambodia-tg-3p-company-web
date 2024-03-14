@@ -1325,8 +1325,10 @@ declare namespace Request_API {
         removedTime: string;
         status: boolean;
         timeLimitType: number;
+        loading?: boolean;
     }
     interface saveUpdateadvertisementParans {
+        id?: number | null;
         carouselName: string;
         carouselAreaId: number | null;
         timeLimitType: number;
@@ -1338,5 +1340,78 @@ declare namespace Request_API {
         carouselImagePath: string;
         status: number;
         carouselCategory: number;
+    }
+
+    interface customerServiceRes extends ModelInterface {
+        isDeleted: boolean;
+        logo: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string;
+        serviceAccount: string;
+        serviceLink: string;
+        serviceName: string;
+        status: boolean;
+        loading?: boolean;
+    }
+    interface customerServiceParams {
+        page?: number;
+        limit?: number;
+        serviceName: string;
+        serviceLink: string;
+        status: number | string;
+        serviceAccount?: string;
+        logo?: string;
+        id?: number | null;
+    }
+    interface PlatformSettingRes extends ModelInterface {
+        merchantId: number;
+        merchantCode: string;
+        domainName: string;
+        logoPath: string;
+        siteAddressPc: string;
+        siteAddressH5: string;
+        apkAddressIos: string;
+        apkAddressAndroid: string;
+        maxSupportedBankCard: number;
+        isRegistrationAllowed: boolean;
+        registrationMaxNumberAllowed: number;
+        subordinatesMaxNumber: number;
+        bankAccountVerificationSwitch: boolean;
+        applicationMaintenanceSwitch: boolean;
+        rechargedVoucherSwitch: boolean;
+        ipWhitelistConfigurationSwitch: boolean;
+        thirdPartyPaymentSwitch: boolean;
+        accountSwitch: boolean;
+        passwordSwitch: boolean;
+        verificationCodeSwitch: boolean;
+        accountLoginActive: boolean;
+        accountLoginType: number;
+        mobileLoginActive: boolean;
+        mobileLoginType: number;
+        socialAccountLoginActive: boolean;
+        socialAccountMasterIds: number;
+        googleAuthenticationSwitch: boolean;
+        remark: string;
+        agentConfig: AgentConfigRes;
+        gameVenueRebate: null;
+    }
+
+    export interface AgentConfigRes extends ModelInterface {
+        rechargeMinAmount: number;
+        rechargeMaxAmount: number;
+        withdrawalFeeType: number;
+        withdrawalFeeRate: number;
+        withdrawalMinAmount: number;
+        withdrawalMaxAmount: number;
+        turnoverMagnificationName: number;
+        turnoverResetSettingValue: number;
+        turnoverMagnificationValue: number;
+        agentRebateName: number;
+        agentRebateLevel1: number;
+        agentRebateLevel2: number;
+        agentRebateLevel3: number;
+        agentGenerationSwitch: boolean;
+        remark: string;
     }
 }
