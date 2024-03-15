@@ -1,12 +1,9 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
-    import { getfindMerchantCompleteData } from '@/api';
-    import { useCustomModal, useParams, useCustomForm, useLoading } from '@/hooks';
-    import { useLangStore } from '@/store';
+    import { useCustomModal, useCustomForm, useLoading } from '@/hooks';
 
     interface Props {
         show: boolean;
-        curItemdetail: any;
+        curItemdetail: Request_API.AbonormalOrderRes;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -16,55 +13,27 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const PARAMS = {
-        merchantId: null,
-        langId: [],
-        remarks: '',
-    };
-    const { loading, setLoading } = useLoading();
-
-    const { t } = useI18n();
-    const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增商户语言种类'), t('编辑商户语言种类')],
+    const { modalLoading, showModal } = useCustomModal(props, emit, {
         id: 'merchantId',
     });
-    const { formRef, submit } = useCustomForm();
-    const { params, generateParams, initParams } = useParams<Request_API.saveLanguageMappingParams>(PARAMS, props);
-
-    const rules: FormRules = {
-        remarks: [{ required: true, message: t('请输入备注信息'), trigger: ['blur', 'change'] }],
-    };
-
-    const postData = async () => {
-        setModalLoading(true);
-        try {
-            // const { message } = await postaddLanguageMapping({ params: params.value });
-            // window.$notification?.success({ title: t(message), duration: 1000 });
-            // showModal.value = false;
-            emit('getData');
-        } finally {
-            setModalLoading(false);
-        }
-    };
-
-    const handleInit = () => (props.curItemdetail.merchantId ? generateParams() : initParams());
+    const { formRef } = useCustomForm();
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-550" :title="$t('查看订单')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('订单号')" path="merchantId">
-                {{ $t('Order number') }}
+    <CustomModal v-model:show="showModal" class="w-550" :title="$t('查看订单')" :loading="modalLoading" hidenfooter>
+        <CustomForm ref="formRef" :model="params" :rules="rules">
+            <n-form-item :label="$t('订单号')">
+                {{ props.curItemdetail.betNo }}
             </n-form-item>
-            <n-form-item :label="$t('会员账号')" path="merchantId">
-                {{ $t('Member account') }}
+            <n-form-item :label="$t('会员账号')">
+                {{ props.curItemdetail.memberName }}
             </n-form-item>
-            <n-form-item :label="$t('金额')" path="merchantId">
-                {{ $t('Amount') }}
+            <n-form-item :label="$t('金额')">
+                {{ props.curItemdetail.changeBeforeAmount }}
             </n-form-item>
 
             <n-form-item :label="$t('备注')" :required="true" path="remarks">
-                {{ $t('remark') }}
+                {{ props.curItemdetail.recordRemark }}
             </n-form-item>
         </CustomForm>
     </CustomModal>

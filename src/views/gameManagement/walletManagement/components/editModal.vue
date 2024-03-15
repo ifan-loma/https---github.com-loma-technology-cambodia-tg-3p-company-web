@@ -93,10 +93,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('中文名称')" path="walletNameCn">
-                    <n-input v-model:value="params.walletNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.walletNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('英文名称')" path="walletNameEn">
-                    <n-input v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
 

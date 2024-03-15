@@ -117,10 +117,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('中文名称')" path="gameVenueNameCn">
-                    <n-input v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('英文名称')" path="gameVenueNameEn">
-                    <n-input v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -143,14 +143,16 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                    <CustomInput-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
-                    <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
-                    <NTag type="warning" v-else="params.status === 1">{{ t('维护中') }}</NTag>
-                    <NTag type="error" v-else>{{ t('下架') }}</NTag>
+                    <template>
+                        <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
+                        <NTag type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
+                        <NTag type="error" v-else>{{ t('下架') }}</NTag>
+                    </template>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">

@@ -9,6 +9,7 @@
     import { useActiveActivities } from '@/hooks';
 
     const { activeActivities } = useActiveActivities();
+
     const { t } = useI18n();
 
     const tabs = [

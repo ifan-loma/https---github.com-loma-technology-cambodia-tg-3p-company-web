@@ -11,7 +11,6 @@
     }
     const { t } = useI18n();
     const gamesList = ref([]);
-    const tableRef = ref(null);
     const betOrderStatus = [
         { value: '', label: t('全部 ') },
         { value: 1, label: t('已结算') },

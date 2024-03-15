@@ -84,7 +84,7 @@
     <CustomModal class="w-500" v-model:show="showModal" :on-after-leave="close" :title="$t('修改密码')" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="resetPassword">
             <n-form-item :label="$t('旧密码')" path="oldPassword">
-                <n-input
+                <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.oldPassword"
@@ -94,10 +94,10 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </n-input>
+                </CustomInput>
             </n-form-item>
             <n-form-item :label="$t('新密码')" path="newPassword">
-                <n-input
+                <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.newPassword"
@@ -107,10 +107,10 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </n-input>
+                </CustomInput>
             </n-form-item>
             <n-form-item :label="$t('确认密码')" path="confirmPassword">
-                <n-input
+                <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.confirmPassword"
@@ -120,7 +120,7 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </n-input>
+                </CustomInput>
             </n-form-item>
         </CustomForm>
         <template #footer>

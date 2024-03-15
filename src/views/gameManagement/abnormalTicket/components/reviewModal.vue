@@ -74,13 +74,13 @@
     <CustomModal v-model:show="showModal" class="w-550" :title="$t('审核订单')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" @handle="postData">
             <n-form-item :label="$t('订单号')">
-                {{ $t('Order number') }}
+                {{ props.curItemdetail.betNo }}
             </n-form-item>
             <n-form-item :label="$t('会员账号')">
-                {{ $t('Member account') }}
+                {{ props.curItemdetail.memberName }}
             </n-form-item>
             <n-form-item :label="$t('金额')">
-                {{ $t('Amount') }}
+                {{ props.curItemdetail.changeBeforeAmount }}
             </n-form-item>
 
             <n-form-item :label="$t('备注')" :required="true" path="remarks">
