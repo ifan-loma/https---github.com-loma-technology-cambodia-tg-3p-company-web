@@ -144,11 +144,6 @@ export const gameCategoryUpdate = makeRequest<null, Request_API.GameCategory>({
     method: METHODS,
 });
 
-export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, Request_API.saveTemplateParams>({
-    url: MERCHANT_PREFIX + 'active/template/save',
-    method: METHODS,
-});
-
 export const postqueryBettingRecords = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: MERCHANT_PREFIX + 'gameBetRecord/queryListPage',
     method: METHODS,
@@ -170,7 +165,7 @@ export const postqueryactivitiesList = makeRequest<any, any>({
     method: METHODS,
 });
 export const saveTemplate = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + 'active/template/save',
+    url: MERCHANT_PREFIX + 'active/saveOrUpdate',
     method: METHODS,
 });
 
