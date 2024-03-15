@@ -80,7 +80,7 @@
                 {{ props.curItemdetail.memberName }}
             </n-form-item>
             <n-form-item :label="$t('金额')">
-                {{ props.curItemdetail.changeBeforeAmount }}
+                {{ props.curItemdetail.changeAmount }}
             </n-form-item>
 
             <n-form-item :label="$t('备注')" :required="true" path="remarks">
