@@ -6,7 +6,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal, categoryModal } from './components';
+    import { addModal } from './components';
     import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
 
@@ -17,8 +17,6 @@
     interface Params {
         gameVenueName: string;
     }
-
-    const showCategoryModal = ref(false);
 
     const params = ref({
         gameVenueName: '',
@@ -47,22 +45,18 @@
         queryMethod: getGameVenueList,
     });
 
-    const showGameCategoryModal = () => {
-        showCategoryModal.value = true;
-    };
-
     const columns: DataTableColumns<Request_API.GameVenue> = [
         {
             title: t('中文名称'),
             key: 'gameVenueNameCn',
-            width: 200,
+            width: 150,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('英文名称'),
             key: 'gameVenueNameEn',
-            width: 200,
+            width: 150,
             align: 'center',
         },
         {
@@ -86,13 +80,13 @@
         },
         {
             title: t('状态'),
-            key: 'status',
-            width: 150,
+            key: 'merchantStatus',
+            width: 100,
             align: 'center',
             render(row) {
-                return row.status === 0 ? (
+                return row.merchantStatus === 0 ? (
                     <NTag type="success">{t('启用')}</NTag>
-                ) : row.status === 1 ? (
+                ) : row.merchantStatus === 1 ? (
                     <NTag type="warning">{t('维护中')}</NTag>
                 ) : (
                     <NTag type="error">{t('下架')}</NTag>
@@ -130,6 +124,15 @@
             align: 'center',
         },
         {
+            title: t('场馆费'),
+            key: 'gameRebate',
+            width: 100,
+            align: 'center',
+            render(row) {
+                return row.gameRebate ? <div>{`${row.gameRebate}%`}</div> : '-';
+            },
+        },
+        {
             title: t('操作'),
             key: 'index',
             align: 'center',
@@ -143,7 +146,12 @@
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
-                            onClick={() => router.push({ name: 'allGameManagement', query: { id: row.id } })}
+                            onClick={() =>
+                                router.push({
+                                    path: '/gameManagement/allGameManagement',
+                                    query: { id: row.id },
+                                })
+                            }
                         />
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
                     </NSpace>
@@ -173,18 +181,6 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <!-- <n-button type="info" @click="showGameCategoryModal()" v-auth="'class'">
-                <template #icon>
-                    <TheIcon icon="ant-design:appstore-add-outlined" />
-                </template>
-                {{ $t('游戏分类管理') }}
-            </n-button> -->
-            <!-- <n-button type="info" @click="handleShowModal()" v-auth="'add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
-            </n-button> -->
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <addModal
@@ -194,7 +190,6 @@
             :curItemdetail="curItemdetail"
             :allGameCategoryList="allGameCategoryList"
             :gameVenueWalletList="gameVenueWalletList" />
-        <categoryModal v-model:show="showCategoryModal" />
     </CommonPage>
 </template>
 

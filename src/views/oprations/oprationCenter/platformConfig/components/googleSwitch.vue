@@ -1,38 +1,45 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: Request_API.PlatformSettingRes;
+    }
+    interface Emits {
+        (e: 'getData'): void;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        googleAuthenticationSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const emit = defineEmits<Emits>();
 
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
+    const { formRef } = useCustomForm();
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('GOOGLE_AUTH_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
     };
+
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -41,16 +48,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('平台注册开关')" :required="true" path="ip">
-                <n-switch v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+        <CustomForm ref="formRef" :model="params">
+            <n-form-item :label="$t('后台登录谷歌验证码开关')">
+                <n-switch v-model:value="params.googleAuthenticationSwitch" />
             </n-form-item>
-
             <n-space justify="center">
                 <n-button type="success" @click="postData" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

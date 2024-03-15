@@ -3,6 +3,14 @@ declare namespace Request_API {
         data: T;
         code: number;
     }
+
+    interface ModelInterface {
+        createdBy?: string;
+        updatedBy?: string;
+        createdTime?: string;
+        updatedTime?: string;
+        id?: number | null;
+    }
     interface loginParams {
         username: string;
         password: string;
@@ -10,6 +18,7 @@ declare namespace Request_API {
         account_type: string;
         deviceId?: string;
         login_area?: string;
+        merchant_code: string;
     }
     interface loginResult {
         access_token: string;
@@ -266,12 +275,14 @@ declare namespace Request_API {
     interface ipParams {
         pageNum: number;
         pageSize: number;
-        filterType: number | null;
-        filterName: string;
+        updatedBy?: string;
+        filterName?: string;
+        filterType?: number;
         startTime: string;
         endTime: string;
     }
-    interface ipWhitelistResult {
+
+    interface ipBlacklistResult {
         id: number;
         createdTime: string;
         updatedTime: string;
@@ -529,31 +540,33 @@ declare namespace Request_API {
     }
 
     interface generalControlWalletParams {
-        walletNameZh: string;
         pageNum?: number;
         pageSize?: number;
+        walletName: string;
+        nameFlag?: number | null;
     }
 
     interface generalControlWalletResult {
         id: number;
-        walletNameZh: string;
+        walletNameCn: string;
         walletNameEn: string;
-        status: number | null;
-        sort: number;
-        pcGameIconsUrl: string;
-        mobileterminalGameIconsUrl: string;
+        walletStatus: number | null;
+        walletSort: number;
+        walletImgPc: string;
+        walletImgApp: string;
         updatedTime: string;
         updatedBy: string;
     }
 
     interface saveGeneralControlWalletParams {
         id?: number | null;
-        walletNameZh: string;
+        walletNameCn: string;
         walletNameEn: string;
-        status: number | null;
-        sort: number | null;
-        pcGameIconsUrl: string;
-        mobileterminalGameIconsUrl: string;
+        walletStatus: number | null;
+        controlStatus: number | null;
+        walletSort: number | null;
+        walletImgPc: string;
+        walletImgApp: string;
     }
 
     interface merchantDetailsRes {
@@ -774,7 +787,7 @@ declare namespace Request_API {
         id: number;
         status: number;
     }
-    interface queryGameVenueListRes {
+    interface queryGameVenueListRes extends ModelInterface {
         gameVenueNameCn: string;
         gameVenueNameEn: string;
         sort: number;
@@ -785,11 +798,8 @@ declare namespace Request_API {
         status: number;
         gameImgPc: string;
         gameImgApp: string;
-        id: number;
-        createdBy: string;
-        updatedBy: string;
-        createdTime: string;
-        updatedTime: string;
+        gameRebate: number;
+        rate: number;
     }
     interface payerNameAndCodeRes {
         id: number;
@@ -825,13 +835,6 @@ declare namespace Request_API {
         remark: string;
         bankConfig?: bankConfig[];
     }
-    interface ModelInterface {
-        createdBy?: string;
-        updatedBy?: string;
-        createdTime?: string;
-        updatedTime?: string;
-        id?: number | null;
-    }
 
     interface GameVenueMerchant extends ModelInterface {
         merchantCode?: string;
@@ -863,25 +866,28 @@ declare namespace Request_API {
         gameVenueNameEn?: string;
         sort?: number;
         walletId?: string;
-        gameCategoryId?: number;
+        gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
         status?: number;
+        merchantStatus?: number;
         gameImgApp?: string;
         gameImgPc?: string;
         gameImgAppFile?: File;
         gameImgPcFile?: File;
+        gameRebate?: number;
     }
 
     interface Game extends ModelInterface {
         gameName?: string;
-        gameVenueId?: number;
+        gameVenueId?: number | null;
         gameNameCn?: string;
         gameNameEn?: string;
         gameIconCn?: string;
         gameIconEn?: string;
         gameSort?: number;
-        // status?: number;
+        status: number;
+        merchantStatus: number;
         gameIconApp?: string;
         gameIconPc?: string;
         gameImgAppFile?: File;
@@ -889,6 +895,10 @@ declare namespace Request_API {
         gameCode?: string;
         kkOwnStatus?: number;
         gameEnable?: number;
+        gameCategoryId?: number | null;
+        cashBackRatio: number | null;
+        cashBackRatioStatus: number | boolean;
+        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -942,6 +952,106 @@ declare namespace Request_API {
         description: string;
     }
 
+    interface CommonSearchParams {
+        pageNum: number;
+        pageSize: number;
+        startTime: string;
+        endTime: string;
+    }
+
+    interface BankAccessSearchParams extends CommonSearchParams {
+        bankName?: string;
+    }
+
+    interface Bank extends ModelInterface {
+        bankName?: string;
+        icon?: string;
+        remark?: string;
+        status?: number;
+        cardHolderName?: string;
+        cardNumber?: string;
+        sort?: number;
+        minWithdrawal?: number;
+        maxOutgoing?: number;
+        minReceipt?: number;
+        maxReceipt?: number;
+        maxCollection?: number;
+        collectionWarning?: number;
+        uses?: number;
+        collectionStatus?: number;
+        currentCollection?: number;
+        remainingCredit?: number;
+    }
+
+    interface ReceivingBankSearchParams extends CommonSearchParams {
+        bankName?: string;
+        cardNumber?: string;
+        cardHolderName?: string;
+        uses?: number | string;
+    }
+
+    interface PayerSearchParams extends CommonSearchParams {
+        payers?: number | string;
+        depositStatus?: number | string;
+        withdrawalStatus?: number | string;
+        merchantNumber?: string;
+    }
+
+    interface Payer extends ModelInterface {
+        payerName?: string;
+        merchantNumber?: string;
+        depositStatus?: number;
+        withdrawalStatus?: number;
+    }
+
+    interface DepositTabSearchParams extends CommonSearchParams {
+        signatureName?: string;
+    }
+
+    interface DepositTab extends ModelInterface {
+        signatureName?: string;
+        icon?: string;
+        sort?: number;
+        status?: number;
+    }
+
+    interface PaymentTypeSearchParams extends CommonSearchParams {
+        status?: number | string;
+        paymentMethodId?: number | string;
+        paymentCompany?: string;
+        currencyId?: number | string;
+        vendorId?: number | string;
+        channelName?: string;
+        paymentTypeId?: number | string;
+    }
+
+    interface PaymentType extends ModelInterface {
+        name?: string;
+        paymentTypeId?: string;
+        paymentCompany?: string;
+        paymentChannelId?: string;
+        vendorId?: number;
+        payerId?: number;
+        depositTypeId?: number;
+        currencyId?: number;
+        individualLimitMin?: number;
+        individualLimitMax?: number;
+        fixedAmount?: number;
+        dailyLimit?: number;
+        singleLimit?: number;
+        weighting?: number;
+        publicKey?: string;
+        privateKey?: string;
+        requestUrl?: string;
+        fallbackUrl?: string;
+        resultUrl?: string;
+        remark?: string;
+        status?: number | string;
+        order?: number;
+        superScript?: string;
+        depositTabId?: number;
+    }
+
     interface saveTemplateParams {
         id?: number;
         activeTemplateType: number;
@@ -982,5 +1092,386 @@ declare namespace Request_API {
         activeDetail: string;
 
         fileUrl?: string;
+    }
+
+    interface DisbursementSearchParams extends CommonSearchParams {
+        searchType?: number;
+        searchInput?: string;
+        orderNumber?: string;
+        searchTimeType?: number;
+        operatedBy?: string;
+        auditedBy?: string;
+        status?: number | string;
+    }
+
+    interface Disbursement extends ModelInterface {
+        account?: string;
+        phoneNumber?: number;
+        cardNumber?: string;
+        accountName?: string;
+        bankName?: string;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        actualAmount?: number;
+        commission?: number;
+        orderCreated?: string;
+        status?: number;
+        auditedBy?: string;
+        auditedAt?: string;
+        operatedBy?: string;
+        remark?: string;
+        payoutedAt?: string;
+    }
+
+    interface Fund extends ModelInterface {
+        account?: string;
+        name?: string;
+        vipLevel?: string;
+        balance?: number | null;
+        adjustmentType?: number | null;
+        adjustedAmount?: number | null;
+        codingMultiplier?: number | null;
+        reason?: string;
+        attachment?: string;
+        activityId?: string;
+        demandFlow?: number | null;
+        orderNumber?: string;
+        withdrawalAmount?: number;
+        auditStatus?: number;
+        auditedBy?: string;
+        auditedTime?: string;
+        firstAuditedBy?: string;
+        secondAuditedBy?: string;
+        firstAuditedTime?: string;
+        secondAuditedTime?: string;
+        lockedBy?: string;
+        lockedStatus?: number | string;
+        orderStatus?: number | string;
+        withdrawalFee?: number;
+        isFirstWithdrawal?: boolean;
+        disbursementChannel?: string;
+    }
+
+    interface FundSearchParams extends CommonSearchParams {
+        orderNumber?: string;
+        lockedStatus?: number | string;
+        auditedBy?: string;
+        auditInstance?: number;
+        memberAccount?: string;
+        orderStatus?: number | string;
+    }
+
+    interface MemberRegistration extends ModelInterface {
+        registeredTime?: string;
+        lastLoginTime?: string;
+        lastBettingTime?: string;
+        registerDevice?: string;
+        registerIp?: string;
+        registerDeviceNo?: string;
+        registerDomain?: string;
+        registerFoundation?: string;
+    }
+
+    interface MemberAccount extends ModelInterface {
+        memberAccount?: string;
+        memberName?: string;
+        accountStatus?: string;
+        vipLevel?: string;
+        remark?: string;
+        numOfConnectedBankCard?: number;
+        depositAmount?: number;
+        depositCount?: number;
+        withdrawalAmount?: number;
+        withdrawalCount?: number;
+        differenceAmount?: number;
+    }
+
+    interface RecentFund extends ModelInterface {
+        lastWithdrawalTime?: string;
+        lastWithdrawalAmount?: number;
+        currentAmount?: number;
+        lastWithdrawalMethod?: string;
+    }
+    interface AbonormalOrderRes extends ModelInterface {
+        auditDate: string;
+        auditId: number;
+        auditName: string;
+        auditStatus: number;
+        betNo: string;
+        changeAfterAmount: number;
+        changeAmount: number;
+        changeBeforeAmount: number;
+        changeDate: string;
+        fromWalletId: number;
+        fromWalletName: number;
+        gameId: number;
+        gameName: string;
+        memberId: number;
+        memberName: number;
+        memberPhone: string;
+        merchantId: number;
+        merchantName: number;
+        recordRemark: string;
+        toWalletId: number;
+        toWalletName: string;
+        venueId: number;
+        venueName: string;
+    }
+
+    interface AbonormalOrderParams {
+        pageNum?: number;
+        pageSize?: number;
+        currencyName?: string;
+        memberName: string;
+        memberPhone: string;
+        auditStatus: number | string;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface updateAuditOrderByIdParams {
+        id: number | null;
+        auditStatus: number;
+        recordRemark?: string;
+    }
+    interface betRecords extends ModelInterface {
+        betAmount: number;
+        betContent: string;
+        betDate: string;
+        betNo: string;
+        betOrderStatus: number;
+        effectiveBetAmount: number;
+        gameBetStatisticsVo: null;
+        gameCategoryId: number;
+        gameId: number;
+        gameName: string;
+        lossWinAmount: number;
+        memberId: number;
+        memberIdThird: number;
+        memberName: string;
+        memberNameThird: null;
+        memberPhone: null;
+        merchantCode: null;
+        merchantId: number;
+        merchantName: null;
+        settleDate: string;
+        venueId: number;
+        venueName: string;
+    }
+    interface betRecordParams {
+        betNo: string;
+        betOrderStatus: number | string;
+        gameId: number | null;
+        memberName: string;
+        memberNameThird: string;
+        orderField: string;
+        orderType: number | null;
+        pageNum: number;
+        pageSize: number;
+        searchDateType: number | string;
+        venueId: number | null;
+    }
+    interface userDeviceLogParams {
+        status: string | null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        searchInput: string;
+        searchType: number;
+        page: number;
+        limit: number;
+    }
+
+    interface userDeviceLogRes extends ModelInterface {
+        deviceId: string;
+        deviceModel: string;
+        deviceVersion: string;
+        loginIp: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string | null;
+        vendorName: string;
+        loading?: boolean;
+    }
+    interface addressBookRes {
+        id: number;
+        merchantId: number;
+        mobileNumber: string;
+        contactName: string;
+        deviceId: string;
+    }
+
+    interface carouselAreaRes extends ModelInterface {
+        areaName: string;
+        remark: string;
+        status: boolean;
+    }
+    interface redirectListRes extends ModelInterface {
+        redirectBaseUrl: string;
+        redirectTypeName: string;
+        remark: string;
+        status: boolean;
+    }
+
+    interface advertisementRes extends ModelInterface {
+        addedTime: string;
+        carouselAreaId: number;
+        carouselCategory: number;
+        carouselImagePath: string;
+        carouselName: string;
+        isDeleted: boolean;
+        isRedirect: boolean;
+        merchantCode: string;
+        merchantId: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        remark: string;
+        removedTime: string;
+        status: boolean;
+        timeLimitType: number;
+        loading?: boolean;
+    }
+    interface saveUpdateadvertisementParans {
+        id?: number | null;
+        carouselName: string;
+        carouselAreaId: number | null;
+        timeLimitType: number;
+        addedTime: string;
+        removedTime: string;
+        isRedirect: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        carouselImagePath: string;
+        status: number;
+        carouselCategory: number;
+    }
+
+    interface customerServiceRes extends ModelInterface {
+        isDeleted: boolean;
+        logo: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string;
+        serviceAccount: string;
+        serviceLink: string;
+        serviceName: string;
+        status: boolean;
+        loading?: boolean;
+    }
+    interface customerServiceParams {
+        page?: number;
+        limit?: number;
+        serviceName: string;
+        serviceLink: string;
+        status: number | string;
+        serviceAccount?: string;
+        logo?: string;
+        id?: number | null;
+    }
+    interface PlatformSettingRes extends ModelInterface {
+        merchantId: number;
+        merchantCode: string;
+        domainName: string;
+        logoPath: string;
+        siteAddressPc: string;
+        siteAddressH5: string;
+        apkAddressIos: string;
+        apkAddressAndroid: string;
+        maxSupportedBankCard: number;
+        isRegistrationAllowed: boolean;
+        registrationMaxNumberAllowed: number;
+        subordinatesMaxNumber: number;
+        bankAccountVerificationSwitch: boolean;
+        applicationMaintenanceSwitch: boolean;
+        rechargedVoucherSwitch: boolean;
+        ipWhitelistConfigurationSwitch: boolean;
+        thirdPartyPaymentSwitch: boolean;
+        accountSwitch: boolean;
+        passwordSwitch: boolean;
+        verificationCodeSwitch: boolean;
+        accountLoginActive: boolean;
+        accountLoginType: number;
+        mobileLoginActive: boolean;
+        mobileLoginType: number;
+        socialAccountLoginActive: boolean;
+        socialAccountMasterIds: number;
+        googleAuthenticationSwitch: boolean;
+        remark: string;
+        agentConfig: AgentConfigRes;
+        gameVenueRebate: null;
+    }
+
+    export interface AgentConfigRes extends ModelInterface {
+        rechargeMinAmount: number;
+        rechargeMaxAmount: number;
+        withdrawalFeeType: number;
+        withdrawalFeeRate: number;
+        withdrawalMinAmount: number;
+        withdrawalMaxAmount: number;
+        turnoverMagnificationName: number;
+        turnoverResetSettingValue: number;
+        turnoverMagnificationValue: number;
+        agentRebateName: number;
+        agentRebateLevel1: number;
+        agentRebateLevel2: number;
+        agentRebateLevel3: number;
+        agentGenerationSwitch: boolean;
+        remark: string;
+    }
+    interface activityStatsParams {
+        pageNum: number;
+        pageSize: number;
+        startDate: string;
+        endDate: string;
+        activeType?: number;
+    }
+    interface activityStatsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
+    interface WheelofFortuneStatsRes {
+        date: string;
+        freeRotorAwardAmount: string;
+        freeRotorNum: number;
+        freeRotorPeopleNum: number;
+        freeVipAmount: number;
+        lotteryNum: number;
+        lotteryPeopleNum: number;
+        superRotorAwardAmount: number;
+        superRotorSpendAmount: number;
+        superVipAmount: number;
+        supperRotorNum: number;
+        supperRotorPeopleNum: number;
+    }
+
+    interface activityRecordsParams {
+        pageNum: number;
+        pageSize: number;
+        activeType: number;
+        memberAccount: string;
+        awardMatter?: string;
+        startDate: string;
+        endDate: string;
+    }
+
+    interface activityRecordsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
+
+    interface activityListResult {
+        activeId: number;
+        activeName: string;
+        activeType: number;
+        activityTimeEnd: string;
+        activityTimeStart: string;
+        lastOperation: string;
+        lastOperationDate: string;
+        mainTitle: string;
+        periodType: number;
+        status: boolean;
+        target: number;
+        loading?: boolean;
     }
 }

@@ -1,30 +1,18 @@
 <script lang="tsx">
     export default {
-        name: 'platformConfig',
+        name: 'userDevice',
     };
 </script>
 <script lang="tsx" setup>
     import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { addressBook } from './component';
     import { useList } from '@/hooks';
-    import { getfindAllMerchant } from '@/api';
+    import { getfindAllUserDevices, getfindAllContact } from '@/api';
     import { TheIcon, IconButton } from '@/components/custom/index';
 
     const { t } = useI18n();
 
-    const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('成功') },
-        { value: 0, label: t('失败') },
-    ];
-    const terminalList = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('PC') },
-        { value: 2, label: t('IOS_APP') },
-        { value: 2, label: t('IOS_H5') },
-        { value: 2, label: t('Android_APP') },
-        { value: 2, label: t('Android_H5') },
-    ];
-    const params = ref<Request_API.merchantListParams>({
+    const params = ref<Request_API.userDeviceLogParams>({
         creationTimeFrom: '',
         creationTimeTo: '',
         status: '',
@@ -34,32 +22,46 @@
         limit: 20,
     });
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange } = useList<
-        Request_API.merchantListParams,
-        Request_API.merchantListRes | Request_API.MerchantCompleteDataRes
-    >({
+    const {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleReset,
+        handleupdateRange,
+        curItemdetail,
+        showModel,
+    } = useList<Request_API.userDeviceLogParams, Request_API.userDeviceLogRes>({
         params,
-        queryMethod: getfindAllMerchant,
+        queryMethod: getfindAllUserDevices,
         rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
     });
 
-    const columns: DataTableColumns<Request_API.merchantListRes> = [
+    const handleShowModal = async (row: Request_API.userDeviceLogRes) => {
+        const { datas } = await getfindAllContact(row.deviceId);
+        curItemdetail.value = datas.data ?? [];
+        showModel.value = true;
+    };
+    const columns: DataTableColumns<Request_API.userDeviceLogRes> = [
         {
             title: t('设备厂商'),
-            key: 'merchantName',
+            key: 'vendorName',
             align: 'center',
             width: 200,
             fixed: 'left',
         },
         {
             title: t('设备型号'),
-            key: 'merchantCode',
+            key: 'deviceModel',
             align: 'center',
             width: 150,
         },
         {
             title: t('udid'),
-            key: 'merchantCode',
+            key: 'deviceId',
             align: 'center',
             width: 150,
         },
@@ -71,7 +73,7 @@
         },
         {
             title: t('IP'),
-            key: 'merchantCode',
+            key: 'loginIp',
             align: 'center',
             width: 150,
         },
@@ -85,8 +87,8 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
+                            text={t('通讯录')}
+                            icon="ant-design:book-twotone"
                             type="primary"
                             loading={row.loading}
                             onClick={() => handleShowModal(row)}
@@ -130,6 +132,7 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <addressBook v-model:show="showModel" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 

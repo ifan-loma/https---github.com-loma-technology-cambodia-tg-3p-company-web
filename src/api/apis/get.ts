@@ -1,7 +1,7 @@
 import makeRequest from '../request';
 
 const METHODS = 'get';
-
+const MERCHANT_PREFIX = 'merchant-backend-center/';
 const USER_PREFIX = '/api-user/';
 const PREFIX = '/api-company-backend/';
 
@@ -16,7 +16,7 @@ export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleRes
 });
 
 export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
-    url: USER_PREFIX + 'users',
+    url: MERCHANT_PREFIX + 'merchant/users/findMerchantUsers',
     method: METHODS,
 });
 
@@ -94,19 +94,6 @@ export const getListOfPayerNameAndCode = makeRequest<Request_API.pageType<Reques
     method: METHODS,
 });
 
-export const getGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'generalControlWallet/queryList',
-    method: METHODS,
-});
-// import { allGameVenueWalletDatas } from './mock';
-// export const getGameVenueWalletList = () => {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve({ code: 0, datas: allGameVenueWalletDatas, message: 'success' });
-//         }, 2000);
-//     });
-// };
-
 export const getlistSmsChannelConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
     url: PREFIX + 'smsChannelConfig/list',
     method: METHODS,
@@ -116,9 +103,37 @@ export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request
     method: METHODS,
 });
 
-export const gettemplateDetail = (type: number) => {
-    return makeRequest<Request_API.MerchantCompleteDataRes>({
-        url: PREFIX + `company/merchant/findMerchant/${type}`,
+export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[]>({
+    url: MERCHANT_PREFIX + 'application/setting',
+    method: METHODS,
+});
+export const getactivityActiveList_1 = makeRequest<any>({
+    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
+    method: METHODS,
+});
+
+export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: MERCHANT_PREFIX + 'login/device/findAll',
+    method: METHODS,
+});
+
+export const getfindAllContact = (deviceid: string) => {
+    return makeRequest<Request_API.pageType<Request_API.addMerchantRes>>({
+        url: MERCHANT_PREFIX + `login/device/findAllContact/${deviceid}`,
         method: METHODS,
     })();
 };
+
+export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes[]>>({
+    url: MERCHANT_PREFIX + 'advertisement/area/listing',
+    method: METHODS,
+});
+export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes[]>>({
+    url: MERCHANT_PREFIX + 'advertisement/redirect/listing',
+    method: METHODS,
+});
+
+export const getfindCustomerService = makeRequest<Request_API.customerServiceRes[], Request_API.customerServiceParams>({
+    url: MERCHANT_PREFIX + 'customer/service/findAll',
+    method: METHODS,
+});

@@ -1,15 +1,15 @@
-import { getGameVenueWalletList } from '@/api';
+import { postGameVenueWalletList } from '@/api';
 
 export default function useGameVenueWalletList() {
     const gameVenueWalletList = ref<Request_API.GameVenueWallet[]>([]);
 
-    const _getGameCategoryList = async () => {
-        const { datas } = await getGameVenueWalletList({ params: {} });
-        console.log(datas);
+    const _getList = async () => {
+        const { datas } = await postGameVenueWalletList({ params: { paramsFlag: 1 } });
+
         gameVenueWalletList.value = datas ? datas : [];
     };
 
-    _getGameCategoryList();
+    _getList();
 
     return {
         gameVenueWalletList,

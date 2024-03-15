@@ -2,34 +2,21 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    interface Props {
+        data: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
 
-    const { loading, setLoading } = useLoading();
-
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
     const { t } = useI18n();
 
-    const { formRef, submit } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const formData = ref(props.data);
 
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
-
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
-        }
+    const updateParentData = () => {
+        emit('update:data', formData.activeDetail, 'content');
     };
 </script>
 
@@ -44,7 +31,7 @@
             {{ $t('英文') }}
         </h2>
 
-        <CustomEditor />
+        <CustomEditor v-model:value="formData.activeDetail" @change="updateParentData" />
     </n-card>
 </template>
 

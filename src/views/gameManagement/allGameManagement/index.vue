@@ -2,28 +2,40 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
-    import { useList } from '@/hooks';
+    import { useList, useGameCategoryList, useGameVenueList } from '@/hooks';
     import { getGameList } from '@/api';
 
     interface Params {
         gameName: string;
-        gameVenueId?: number;
+        gameVenueId?: number | string;
+        gameCategoryId?: number | string;
+        nameFlag?: number | null;
+        merchantStatus: number | string;
+        pageNum: number;
+        pageSize: number;
     }
-
-    const { t } = useI18n();
     const router = useRoute();
+    const { t } = useI18n();
+
+    const options = [
+        { value: 1, label: t('中文名称') },
+        { value: 2, label: t('英文名称') },
+    ];
     const status = [
-        { value: '', label: t('请选择') },
-        { value: 1, label: t('开启') },
-        { value: 2, label: t('下架') },
-        { value: 2, label: t('维护 ') },
+        { value: '', label: t('全部') },
+        { value: 0, label: t('开启') },
+        { value: 1, label: t('维护') },
+        { value: 2, label: t('下架 ') },
     ];
 
     const params = ref({
         gameName: '',
-        gameVenueId: parseInt(router.query.id as string),
+        gameVenueId: router.query.id ? parseInt(router.query.id as string) : '',
+        gameCategoryId: '',
         pageNum: 1,
         pageSize: 20,
+        merchantStatus: '',
+        nameFlag: 1,
     });
 
     const {
@@ -41,6 +53,18 @@
     } = useList<Params, Request_API.Game>({
         params,
         queryMethod: getGameList,
+    });
+
+    const { allGameCategoryList } = useGameCategoryList();
+
+    const { gameVenueList } = useGameVenueList();
+
+    const gameVenueListOptions = computed(() => {
+        return [{ gameVenueNameCn: t('全部'), id: '' }, ...gameVenueList.value];
+    });
+
+    const allGameCategoryListOptions = computed(() => {
+        return [{ categoryNameCn: t('全部'), id: '' }, ...allGameCategoryList.value];
     });
 
     const columns: DataTableColumns<Request_API.Game> = [
@@ -68,13 +92,13 @@
         },
         {
             title: t('状态'),
-            key: 'gameEnable',
+            key: 'merchantStatus',
             width: 150,
             align: 'center',
             render(row) {
-                return row.gameEnable === 0 ? (
+                return row.merchantStatus === 0 ? (
                     <NTag type="success">{t('启用')}</NTag>
-                ) : row.gameEnable === 1 ? (
+                ) : row.merchantStatus === 1 ? (
                     <NTag type="warning">{t('维护')}</NTag>
                 ) : (
                     <NTag type="error">{t('下架')}</NTag>
@@ -124,20 +148,36 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('显示状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.nameFlag" :placeholder="$t('请输入')" :options="options" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('所属场馆')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    filterable
+                    v-model:value="params.gameVenueId"
+                    :placeholder="$t('请输入')"
+                    :options="gameVenueListOptions"
+                    label-field="gameVenueNameCn"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('所属分类')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select
+                    class="w-180"
+                    type="text"
+                    filterable
+                    v-model:value="params.gameCategoryId"
+                    :placeholder="$t('请输入')"
+                    :options="allGameCategoryListOptions"
+                    label-field="categoryNameCn"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :options="status" />
+                <n-select class="w-180" type="text" v-model:value="params.merchantStatus" :placeholder="$t('请输入')" :options="status" />
             </n-form-item>
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -150,12 +190,6 @@
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('重置') }}
-            </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

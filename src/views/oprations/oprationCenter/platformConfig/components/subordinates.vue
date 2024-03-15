@@ -2,37 +2,48 @@
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { postsaveapplicationSetting } from '@/api';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
+        curItemdetail: Request_API.PlatformSettingRes;
+    }
+    interface Emits {
+        (e: 'getData'): void;
     }
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        subordinatesMaxNumber: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+
     const { formRef, submit } = useCustomForm();
-    const { params, handleInit } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+        subordinatesMaxNumber: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
+            await postsaveapplicationSetting('SUBORDINATES_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            emit('getData');
         } finally {
             setLoading(false);
         }
     };
+    watch(
+        () => props.curItemdetail.id,
+        n => {
+            if (n) {
+                generateParams();
+            }
+        },
+    );
 </script>
 
 <template>
@@ -41,16 +52,14 @@
             <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
             {{ props.label }}
         </h1>
-
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t(' 打码清零点设置')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+            <n-form-item :label="$t('人人代直属下级最大个数')" :required="true" path="subordinatesMaxNumber">
+                <n-input-number v-model:value="params.subordinatesMaxNumber" :showButton="false" />
             </n-form-item>
-
             <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
+                <n-button type="success" @click="submit" :loading="loading">
                     <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
+                        <TheIcon icon="ant-design:save-outlined" />
                     </template>
                     {{ $t('保存') }}
                 </n-button>

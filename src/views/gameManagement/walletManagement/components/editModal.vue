@@ -19,25 +19,26 @@
 
     const initialParams: Request_API.saveGeneralControlWalletParams = {
         id: null,
-        walletNameZh: '',
+        walletNameCn: '',
         walletNameEn: '',
-        status: 1,
-        sort: null,
-        pcGameIconsUrl: '',
-        mobileterminalGameIconsUrl: '',
+        walletStatus: 1,
+        walletSort: null,
+        walletImgPc: '',
+        walletImgApp: '',
+        controlStatus: 1,
     };
 
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增游戏钱包'), t('编辑游戏钱包')],
+        title: [t('编辑游戏钱包')],
     });
 
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.saveGeneralControlWalletParams>(initialParams, props);
 
     const rules: FormRules = {
-        walletNameZh: {
+        walletNameCn: {
             required: true,
             trigger: ['input', 'blur'],
             message: t('钱包名不能为空'),
@@ -47,21 +48,21 @@
             trigger: ['input', 'blur'],
             message: t('钱包名不能为空'),
         },
-        sort: [
+        walletSort: [
             {
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
             },
         ],
-        pcGameIconsUrl: [
+        walletImgPc: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('请上传中文游戏图标'),
             },
         ],
-        mobileterminalGameIconsUrl: [
+        walletImgApp: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
@@ -91,42 +92,49 @@
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('中文名称')" path="walletNameZh">
-                    <n-input v-model:value="params.walletNameZh" :placeholder="$t('请输入中文名称')" />
+                <n-form-item-gi :span="12" :label="$t('中文名称')" path="walletNameCn">
+                    <n-input v-model:value="params.walletNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('英文名称')" path="walletNameEn">
-                    <n-input v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" />
+                    <n-input v-model:value="params.walletNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
 
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <n-input-number v-model:value="params.sort" :min="0" :showButton="false" />
+                <n-form-item-gi :span="12" :label="$t('排序')" path="walletSort">
+                    <n-input-number v-model:value="params.walletSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
-                    {{ params.status ? $t('启用') : $t('维护') }}
+                <n-form-item-gi :span="12" :label="$t('总控状态')" path="walletSort">
+                    <NTag type="success" v-if="params.controlStatus">{{ t('启用') }}</NTag>
+                    <NTag type="warning" v-else>{{ t('维护') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')">
-                <n-radio-group v-model:value="params.status" name="status">
+                <n-radio-group v-model:value="params.walletStatus" name="walletStatus">
                     <n-space>
-                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.status == 1 ? true : false">
+                        <n-radio
+                            :value="1"
+                            :checked="props.curItemdetail.id && props.curItemdetail.walletStatus == 1 ? true : false"
+                            :disabled="!params.controlStatus">
                             {{ $t('启用') }}
                         </n-radio>
-                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.status == 0 ? true : false">
+                        <n-radio
+                            :value="0"
+                            :checked="props.curItemdetail.id && props.curItemdetail.walletStatus == 0 ? true : false"
+                            :disabled="!params.controlStatus">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('中文游戏图标')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('中文游戏图标')" path="walletImgPc" :required="true">
+                    <Customupload v-model:src="params.walletImgPc" @finish="validate" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('英文游戏图标')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('英文游戏图标')" path="walletImgApp" :required="true">
+                    <Customupload v-model:src="params.walletImgApp" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

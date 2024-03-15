@@ -4,6 +4,7 @@
 
     interface Props {
         src: string | undefined;
+        showPreview?: boolean
     }
 
     interface Emits {
@@ -17,18 +18,7 @@
     const { t } = useI18n();
     const userStore = useUserStore();
 
-    const imgFile = computed<UploadFileInfo[]>(() =>
-        props.src
-            ? [
-                  {
-                      id: 'pcGameIcons',
-                      name: 'pcGameIcons',
-                      status: 'finished',
-                      url: props.src,
-                  },
-              ]
-            : [],
-    );
+    const fileList = ref<UploadFileInfo[]>([]);
 
     const remove = () => emit('update:src', '');
 
@@ -50,17 +40,30 @@
         }
         return true;
     };
+
+    watchEffect(() => {
+        if (props.src) {
+            fileList.value = [
+                {
+                    id: 'images',
+                    name: 'images',
+                    status: 'finished',
+                    url: props.src,
+                },
+            ];
+        }
+    });
 </script>
 
 <template>
     <n-upload
         v-bind="$attrs"
-        :default-file-list="imgFile"
+        v-model:file-list="fileList"
         :action="userStore.getUploadUrl"
         :headers="{
             Authorization: userStore.getJWT,
         }"
-        :show-preview-button="false"
+        :show-preview-button="showPreview"
         list-type="image-card"
         :max="1"
         accept="image/png, image/jpeg, image/jpg"

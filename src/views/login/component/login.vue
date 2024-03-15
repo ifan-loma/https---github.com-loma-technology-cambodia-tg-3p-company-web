@@ -26,6 +26,7 @@
     const loginInfo = ref<Request_API.loginParams>({
         username: '',
         password: '',
+        merchant_code: '',
         grant_type: 'password',
         account_type: 'MERCHANT',
         deviceId: userStore.deviceId,
@@ -36,6 +37,7 @@
 
     const rules = {
         username: [{ required: true, message: t('请输入账号'), trigger: ['blur', 'input'] }],
+        merchant_code: [{ required: true, message: t('请输入商户代码'), trigger: ['blur', 'input'] }],
         password: [
             { required: true, message: t('请输入密码'), trigger: ['blur', 'input'] },
             { min: 5, message: t('密码长度不能小于5'), trigger: 'blur' },
@@ -105,6 +107,19 @@
                 @keydown.enter="handleLogin">
                 <template #prefix>
                     <TheIcon icon="ant-design:lock-outlined" :size="18" />
+                </template>
+            </n-input>
+        </n-form-item>
+        <n-form-item path="merchant_code">
+            <n-input
+                v-model:value="loginInfo.merchant_code"
+                autofocus
+                class="text-16 items-center h-45 pl-5"
+                :placeholder="$t('6位数字代码')"
+                :maxlength="6"
+                @keydown.enter="handleLogin">
+                <template #prefix>
+                    <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
                 </template>
             </n-input>
         </n-form-item>

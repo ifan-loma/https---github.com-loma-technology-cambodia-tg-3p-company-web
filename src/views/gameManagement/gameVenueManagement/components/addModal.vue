@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameVenueSave, gameVenueUpdate } from '@/api';
+    import { gameVenueUpdate } from '@/api';
 
     interface Props {
         show: boolean;
@@ -26,14 +26,15 @@
         walletId: undefined,
         sort: undefined,
         status: 0,
+        merchantStatus: 0,
         gameImgPc: '',
         gameImgApp: '',
     };
 
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增游戏场馆'), t('编辑游戏场馆')],
+    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
+        title: [t('编辑游戏场馆')],
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.GameVenue>(initialParams, props);
@@ -87,11 +88,14 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            if (isEdit.value) {
-                await gameVenueUpdate({ params: params.value });
-            } else {
-                await gameVenueSave({ params: params.value });
-            }
+            const Params = {
+                id: params.value.id,
+                sort: params.value.sort,
+                merchantStatus: params.value.merchantStatus,
+                gameImgPc: params.value.gameImgPc,
+                gameImgApp: params.value.gameImgApp,
+            };
+            await gameVenueUpdate({ params: Params });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -144,15 +148,32 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
-                    {{ params.status ? $t('启用') : $t('维护') }}
+                    <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
+                    <NTag type="warning" v-else="params.status === 1">{{ t('维护中') }}</NTag>
+                    <NTag type="error" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status">
+                <n-radio-group v-model:value="params.merchantStatus" name="status" :required="true" path="status">
                     <n-space>
-                        <n-radio :value="0">{{ $t('启用') }}</n-radio>
-                        <n-radio :value="1">{{ $t('维护') }}</n-radio>
-                        <n-radio :value="2">{{ $t('下架') }}</n-radio>
+                        <n-radio
+                            :value="0"
+                            :disabed="!params.status"
+                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
+                            {{ $t('启用') }}
+                        </n-radio>
+                        <n-radio
+                            :value="1"
+                            :disabed="!params.status"
+                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
+                            {{ $t('维护') }}
+                        </n-radio>
+                        <n-radio
+                            :value="2"
+                            :disabed="!params.status"
+                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 2 ? true : false">
+                            {{ $t('下架') }}
+                        </n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>

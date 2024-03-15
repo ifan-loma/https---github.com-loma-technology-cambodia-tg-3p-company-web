@@ -10,7 +10,8 @@
     const params = ref<Request_API.generalControlWalletParams>({
         pageNum: 1,
         pageSize: 20,
-        walletNameZh: '',
+        walletName: '',
+        nameFlag: 1,
     });
 
     const {
@@ -35,7 +36,7 @@
     const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
         {
             title: t('中文名称'),
-            key: 'walletNameZh',
+            key: 'walletNameCn',
             width: 200,
             align: 'center',
             fixed: 'left',
@@ -48,26 +49,26 @@
         },
         {
             title: t('排序'),
-            key: 'sort',
+            key: 'walletSort',
             width: 150,
             align: 'center',
         },
         {
             title: t('PC游戏钱包图标'),
-            key: 'pcGameIconsUrl',
+            key: 'walletImgPc',
             width: 200,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.pcGameIconsUrl}></CustomImage>;
+                return <CustomImage src={row.walletImgPc}></CustomImage>;
             },
         },
         {
             title: t('移动端游戏钱包图标'),
-            key: 'mobileterminalGameIconsUrl',
+            key: 'walletImgApp',
             width: 200,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.mobileterminalGameIconsUrl}></CustomImage>;
+                return <CustomImage src={row.walletImgApp}></CustomImage>;
             },
         },
         {
@@ -76,7 +77,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                return row.walletStatus ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
             },
         },
         {
@@ -112,13 +113,20 @@
             },
         },
     ];
+    const options = [
+        { value: 1, label: t('中文名称') },
+        { value: 2, label: t('英文名称') },
+    ];
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('钱包名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.nameFlag" :options="options" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input type="text" v-model:value="params.walletName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

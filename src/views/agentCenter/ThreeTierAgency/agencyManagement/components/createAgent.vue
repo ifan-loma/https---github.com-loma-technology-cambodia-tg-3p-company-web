@@ -1,6 +1,6 @@
 <script setup lang="ts">
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     interface Props {
         show: boolean;
     }
@@ -26,7 +26,7 @@
     };
 
     const { formRef, submit } = useCustomForm();
-    const { params, initParams } = useParams<Request_API.ResetPasswordParams>(PARAMS);
+    const { params, initParams } = useParams(PARAMS);
 
     const rules = computed<FormRules>(() => {
         return {

@@ -5,7 +5,7 @@
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.ipWhitelistResult>;
+        curItemdetail: Partial<Request_API.ipBlacklistResult>;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;

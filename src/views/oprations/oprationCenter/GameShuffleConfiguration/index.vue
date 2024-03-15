@@ -1,158 +1,115 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
+    import { type DataTableColumns, NButton, NSwitch, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { getfindUsers, deleteMenu, postTurnonoff2FA } from '@/api';
-    import { useList } from '@/hooks';
+    import { getGameList, postupdateGameCashback } from '@/api';
+    import { useList, useGameVenueList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const accountStatus = [
-        {
-            label: t('全部'),
-            value: '',
-        },
-        {
-            label: t('正常'),
-            value: 1,
-        },
-        {
-            label: t('禁用'),
-            value: 0,
-        },
-    ];
+    const { gameVenueList } = useGameVenueList();
 
-    const roleListData = ref<Request_API.roleResult[]>([]);
-
-    const params = ref<Partial<Request_API.UsersListParams>>({
-        status: '',
-        userName: '',
-        roleId: null,
-        creationTimeFrom: '',
-        creationTimeTo: '',
+    interface PARAMS {
+        gameVenuId?: number | null;
+    }
+    const params = ref({
+        pageNum: 1,
+        pageSize: 20,
+        gameVenuId: null,
     });
-
-    const checkedrowkeys = ref<Array<number>>([]);
-
-    const showReset = ref(false);
 
     const {
         curItemdetail,
         showModel,
-        range,
         dataList,
         tableLoading,
         searchLoading,
         resetLoading,
         pagination,
-        handleMap,
-        rowKey,
         handleQuery,
         handleShowModal,
         handleReset,
         getData,
-    } = useList<Partial<Request_API.UsersListParams>, Request_API.UsersListResult>({
+    } = useList<PARAMS, Request_API.Game>({
         params,
-        queryMethod: getfindUsers,
-        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: deleteMenu,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
-            },
-        ],
+        queryMethod: getGameList,
     });
-
-    const createColumns = ({
-        handleStatus,
-    }: {
-        handleStatus: (rowData: Request_API.UsersListResult) => void;
-    }): DataTableColumns<Request_API.UsersListResult> => {
-        return [
-            {
-                title: t('游戏名称'),
-                key: 'userName',
-                width: 150,
-                align: 'center',
-            },
-
-            {
-                title: t('游戏场馆'),
-                key: 'createdBy',
-                width: 150,
-                align: 'center',
-            },
-            {
-                title: t('洗码比例'),
-                key: 'createdBy',
-                width: 150,
-                align: 'center',
-            },
-            {
-                title: t('状态'),
-                key: 'twoFaEnabled',
-                align: 'center',
-                width: 100,
-                render(row) {
-                    return (
-                        <NSwitch
-                            value={row.twoFaEnabled}
-                            loading={row.loading}
-                            onUpdateValue={() => {
-                                handleStatus(row);
-                            }}
-                        />
-                    );
-                },
-            },
-
-            {
-                title: t('操作'),
-                key: 'operate',
-                align: 'center',
-                width: 150,
-                fixed: 'right',
-                render(row) {
-                    return (
-                        <NSpace justify="center">
-                            <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
-
-                            <IconButton
-                                text={t('删除')}
-                                icon="ant-design:delete-outlined"
-                                type="error"
-                                auth="delete"
-                                onClick={() => handleMap.delete(row.id)}
-                            />
-                        </NSpace>
-                    );
-                },
-            },
-        ];
+    const handleStatus = async (rowData: Request_API.Game) => {
+        rowData.loading = true;
+        try {
+            await postupdateGameCashback('status')({ params: { id: rowData.id, cashBackRatioStatus: Number(!rowData.cashBackRatioStatus) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.cashBackRatioStatus = Number(!rowData.cashBackRatioStatus);
+        } finally {
+            rowData.loading = false;
+        }
     };
-
-    const columns = createColumns({
-        async handleStatus(rowData) {
-            rowData.loading = true;
-            try {
-                await postTurnonoff2FA({ params: { userId: rowData.id, status: Number(!rowData.twoFaEnabled) } });
-                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                rowData.twoFaEnabled = !rowData.twoFaEnabled;
-            } finally {
-                rowData.loading = false;
-            }
+    const columns: DataTableColumns<Request_API.Game> = [
+        {
+            title: t('游戏名称'),
+            key: 'gameNameCn',
+            width: 150,
+            align: 'center',
         },
-    });
+
+        {
+            title: t('游戏场馆'),
+            key: 'gameVenueName',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('洗码比例'),
+            key: 'cashBackRatio',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('状态'),
+            key: 'cashBackRatioStatus',
+            align: 'center',
+            width: 100,
+            render(row) {
+                return (
+                    <NSwitch
+                        value={Boolean(row.cashBackRatioStatus)}
+                        loading={row.loading}
+                        onUpdateValue={() => {
+                            handleStatus(row);
+                        }}
+                    />
+                );
+            },
+        },
+
+        {
+            title: t('操作'),
+            key: 'operate',
+            align: 'center',
+            width: 150,
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                    </NSpace>
+                );
+            },
+        },
+    ];
 </script>
 
 <template>
-    <CommonPage>
+    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
-                    <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
+                    <n-select
+                        class="w-180"
+                        v-model:value="params.gameVenuId"
+                        :options="gameVenueList"
+                        value-field="id"
+                        label-field="gameVenueNameCn" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
@@ -169,16 +126,14 @@
             </n-space>
         </n-space>
         <CustomdataTable
-            v-model:checked-row-keys="checkedrowkeys"
             fixedWidth
             :single-line="false"
-            :rowKey="rowKey"
             :loading="tableLoading"
             :columns="columns"
             :pagination="pagination"
             :data="dataList"
             :remote="true" />
-        <addEditModal :curItemdetail="curItemdetail" :roleListData="roleListData" v-model:show="showModel" @getData="getData" />
+        <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>
