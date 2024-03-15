@@ -6,7 +6,7 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
-        curItemdetail: any;
+        curItemdetail: Request_API.PlatformSettingRes;
     }
     interface Emits {
         (e: 'getData'): void;

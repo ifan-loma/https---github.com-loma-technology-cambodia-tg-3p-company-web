@@ -1,97 +1,78 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
+    import { type DataTableColumns, NButton, NSwitch, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { getfindUsers, deleteMenu, postTurnonoff2FA } from '@/api';
-    import { useList } from '@/hooks';
+    import { getGameList, postupdateGameCashback } from '@/api';
+    import { useList, useGameVenueList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const accountStatus = [
-        {
-            label: t('全部'),
-            value: '',
-        },
-        {
-            label: t('正常'),
-            value: 1,
-        },
-        {
-            label: t('禁用'),
-            value: 0,
-        },
-    ];
+    const { gameVenueList } = useGameVenueList();
 
-    const roleListData = ref<Request_API.roleResult[]>([]);
-
-    const params = ref<Partial<Request_API.UsersListParams>>({
-        status: '',
-        userName: '',
-        roleId: null,
-        creationTimeFrom: '',
-        creationTimeTo: '',
+    interface PARAMS {
+        gameVenuId?: number | null;
+    }
+    const params = ref({
+        pageNum: 1,
+        pageSize: 20,
+        gameVenuId: null,
     });
-
-    const checkedrowkeys = ref<Array<number>>([]);
 
     const {
         curItemdetail,
         showModel,
-        range,
         dataList,
         tableLoading,
         searchLoading,
         resetLoading,
         pagination,
-        handleMap,
-        rowKey,
         handleQuery,
         handleShowModal,
         handleReset,
         getData,
-    } = useList<Partial<Request_API.UsersListParams>, Request_API.UsersListResult>({
+    } = useList<PARAMS, Request_API.Game>({
         params,
-        queryMethod: getfindUsers,
-        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: deleteMenu,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
-            },
-        ],
+        queryMethod: getGameList,
     });
-
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const handleStatus = async (rowData: Request_API.Game) => {
+        rowData.loading = true;
+        try {
+            await postupdateGameCashback('status')({ params: { id: rowData.id, cashBackRatioStatus: Number(!rowData.cashBackRatioStatus) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.cashBackRatioStatus = Number(!rowData.cashBackRatioStatus);
+        } finally {
+            rowData.loading = false;
+        }
+    };
+    const columns: DataTableColumns<Request_API.Game> = [
         {
             title: t('游戏名称'),
-            key: 'userName',
+            key: 'gameNameCn',
             width: 150,
             align: 'center',
         },
 
         {
             title: t('游戏场馆'),
-            key: 'createdBy',
+            key: 'gameVenueName',
             width: 150,
             align: 'center',
         },
         {
             title: t('洗码比例'),
-            key: 'createdBy',
+            key: 'cashBackRatio',
             width: 150,
             align: 'center',
         },
         {
             title: t('状态'),
-            key: 'twoFaEnabled',
+            key: 'cashBackRatioStatus',
             align: 'center',
             width: 100,
             render(row) {
                 return (
                     <NSwitch
-                        value={row.twoFaEnabled}
+                        value={Boolean(row.cashBackRatioStatus)}
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
@@ -123,7 +104,12 @@
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
-                    <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
+                    <n-select
+                        class="w-180"
+                        v-model:value="params.gameVenuId"
+                        :options="gameVenueList"
+                        value-field="id"
+                        label-field="gameVenueNameCn" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
@@ -140,16 +126,14 @@
             </n-space>
         </n-space>
         <CustomdataTable
-            v-model:checked-row-keys="checkedrowkeys"
             fixedWidth
             :single-line="false"
-            :rowKey="rowKey"
             :loading="tableLoading"
             :columns="columns"
             :pagination="pagination"
             :data="dataList"
             :remote="true" />
-        <addEditModal :curItemdetail="curItemdetail" :roleListData="roleListData" v-model:show="showModel" @getData="getData" />
+        <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>
 <style lang="scss" scoped></style>

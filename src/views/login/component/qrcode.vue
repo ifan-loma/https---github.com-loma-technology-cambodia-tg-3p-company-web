@@ -27,7 +27,7 @@
         grant_type: 'password',
         account_type: 'MERCHANT',
         deviceId: userStore.deviceId,
-        login_area: userStore.region,
+        merchant_code: userStore.merchant_code,
     });
 
     const formRef = ref<FormInst | null>(null);

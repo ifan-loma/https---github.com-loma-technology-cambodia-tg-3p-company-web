@@ -1,27 +1,39 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList, useMerchantsList } from '@/hooks';
-    import { postqueryactivitiesList } from '@/api';
+    import { useList, useActiveActivities } from '@/hooks';
+    import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
+
     const router = useRouter();
+
     const { t } = useI18n();
+
+    const { activeActivities } = useActiveActivities();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
+        status: '',
     });
 
     const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, handleShowModal, getData } = useList<
         Request_API.generalControlWalletParams,
-        Request_API.generalControlWalletResult
+        Request_API.activityListResult
     >({
         params,
         queryMethod: postqueryactivitiesList,
     });
-
-    const { merchantList } = useMerchantsList();
-
-    const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
+    const handleStatus = async (rowData: Request_API.activityListResult) => {
+        rowData.loading = true;
+        try {
+            await postupdateActivityStatus({ params: { activeId: rowData.activeId, status: Number(!rowData.status) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.status = Boolean(!rowData.status);
+        } finally {
+            rowData.loading = false;
+        }
+    };
+    const columns: DataTableColumns<Request_API.activityListResult> = [
         {
             title: t('活动名称'),
             key: 'activeName',
@@ -65,7 +77,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                row.activityTimeStart - row.activityTimeEnd;
+                return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');
             },
         },
         {
@@ -76,12 +88,10 @@
             render(row) {
                 return (
                     <NSwitch
-                        value={row.status}
+                        value={Boolean(row.status)}
                         loading={row.loading}
                         onUpdateValue={() => {
-                            {
-                                /* handleStatus(row); */
-                            }
+                            handleStatus(row);
                         }}
                     />
                 );
@@ -90,13 +100,13 @@
 
         {
             title: t('最近操作人'),
-            key: 'updatedBy',
+            key: 'lastOperation',
             width: 150,
             align: 'center',
         },
         {
-            title: t('最操作时间'),
-            key: 'updatedTime',
+            title: t('最近操作时间'),
+            key: 'lastOperationDate',
             width: 200,
             align: 'center',
         },
@@ -127,31 +137,36 @@
         { value: 1, label: t('成功') },
         { value: 0, label: t('失败') },
     ];
+    const periodType = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('永久') },
+        { value: 0, label: t('限时') },
+    ];
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('活动名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+                <n-input type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动模板')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
+                <n-select class="w-180" v-model:value="params.activeType" :options="activeActivities" />
             </n-form-item>
             <n-form-item :label="$t('活动主标题')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+                <n-input type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+                <n-select class="w-180" v-model:value="params.status" :options="status" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletNameZh" :placeholder="$t('请输入')" />
+                <n-input type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
             </n-form-item>
             <n-form-item :label="$t('活动时效')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
+                <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

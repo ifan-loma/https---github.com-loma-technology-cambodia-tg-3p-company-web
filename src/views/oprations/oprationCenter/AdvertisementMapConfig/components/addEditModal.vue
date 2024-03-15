@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameVenueSave, gameVenueUpdate, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
+    import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
 
     interface Props {
         show: boolean;
@@ -15,11 +15,12 @@
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
-
+    const range = ref<any>();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const optionList = ref([]);
     const initialParams: Request_API.saveUpdateadvertisementParans = {
+        id: null,
         carouselName: '',
         carouselAreaId: null,
         timeLimitType: 1,
@@ -30,13 +31,13 @@
         redirectUrl: '',
         carouselImagePath: '',
         status: 1,
-        carouselCategory: props.carouselCategory,
+        carouselCategory: 1,
     };
 
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增游戏场馆'), t('编辑游戏场馆')],
+        title: [t('新增'), t('编辑')],
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.saveUpdateadvertisementParans>(initialParams, props);
@@ -51,47 +52,47 @@
     ];
 
     const rules: FormRules = {
-        gameVenueNameCn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('游戏名不能为空'),
-            },
-        ],
-        gameVenueNameEn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('游戏名不能为空'),
-            },
-        ],
         carouselImagePath: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传PC游戏图标'),
+                message: t('请输入'),
             },
         ],
-        sort: [
-            {
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('请输入自然数'),
-                trigger: ['blur', 'input'],
-            },
-        ],
-        gameImgApp: [
+        carouselName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传移动端游戏图标'),
+                message: t('请输入'),
             },
         ],
-        gameCategoryId: [
+        addedTime: [
             {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
+            },
+        ],
+        redirectUrl: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
+            },
+        ],
+        removedTime: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
+            },
+        ],
+        carouselAreaId: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入'),
                 type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择游戏分类'),
             },
         ],
     };
@@ -99,12 +100,8 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            if (isEdit.value) {
-                await gameVenueUpdate({ params: params.value });
-            } else {
-                await gameVenueSave({ params: params.value });
-            }
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            await postSaveUpdateAd({ params: params.value });
+            window.$notification?.success({ title: isEdit.value ? t('审核') : t('新增黑名单'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -114,24 +111,46 @@
 
     const handleInitParams = () => {
         initParams();
+        range.value = {};
+        params.value.carouselCategory = props.carouselCategory;
     };
-
+    const _generateParams = () => {
+        generateParams();
+        params.value.isRedirect = Number(props.curItemdetail.status);
+        range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime];
+    };
     const handleInit = () => {
-        props.curItemdetail.id ? generateParams() : handleInitParams();
+        props.curItemdetail.id ? _generateParams() : handleInitParams();
     };
 
-    const handleChange = async (val: number) => {
+    const handleRedirectType = async (val: number) => {
+        params.value.redirectUrl = '';
         if (val === 1) {
             const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
             optionList.value = datas ? datas : [];
         } else if (val === 4) {
             const { datas } = await postqueryactivitiesList({ params: {} });
             optionList.value = datas ? datas.data : [];
-        }
+        } else return;
     };
-    const handleSelect = (val: number) => {
-        console.log('val', val);
+    const handleRedirectUrl = (val: number) => {
+        const url = props.redirectList.find((item: { id: number }) => item.id === params.value.redirectTypeId).redirectBaseUrl;
+        params.value.redirectUrl = url + val;
     };
+
+    const updaterange = (v: string[]) => {
+        params.value.addedTime = v[0];
+        params.value.removedTime = v[1];
+    };
+
+    watch(
+        () => props.carouselCategory,
+        n => {
+            if (n) {
+                params.value.carouselCategory = n;
+            }
+        },
+    );
 </script>
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
@@ -145,14 +164,20 @@
                     label-field="areaName" />
             </n-form-item>
             <n-form-item :label="$t('轮播图名称')" path="carouselName">
-                <CustomInput v-model:value="params.carouselName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.carouselName" :placeholder="$t('请输入')" :maxlength="20" :disabled="isEdit ? true : false" />
             </n-form-item>
             <n-form-item :label="$t('轮播图时效')" path="timeLimitType">
                 <n-select v-model:value="params.timeLimitType" :options="timeTypeList" />
             </n-form-item>
 
-            <n-form-item :label="$t('上架时间')" path="time">
-                <n-date-picker v-model:value="range" type="datetimerange" />
+            <n-form-item :label="$t('时间')" path="addedTime">
+                <n-date-picker
+                    v-model:formatted-value="range"
+                    type="datetimerange"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="updaterange" />
             </n-form-item>
 
             <n-form-item :label="$t('是否跳转')" path="isRedirect">
@@ -165,14 +190,14 @@
                         :options="redirectList"
                         value-field="id"
                         label-field="redirectTypeName"
-                        @update:value="handleChange" />
+                        @update:value="handleRedirectType" />
                 </n-form-item>
                 <template v-if="params.redirectTypeId === 1">
-                    <n-form-item :label="$t('游戏')" path="gameVenueNameEn">
+                    <n-form-item :label="$t('游戏')" path="redirectUrl">
                         <n-select
-                            v-model:value="params.gameVenueNameEn"
+                            v-model:value="params.redirectUrl"
                             :options="optionList"
-                            @update:value="handleSelect"
+                            @update:value="handleRedirectUrl"
                             label-field="categoryNameCn"
                             value-field="id" />
                     </n-form-item>
@@ -180,9 +205,9 @@
                 <template v-else-if="params.redirectTypeId === 4">
                     <n-form-item :label="$t('活动')" path="redirectUrl">
                         <n-select
-                            v-model:value="params.gameVenueNameEn"
+                            v-model:value="params.redirectUrl"
                             :options="optionList"
-                            @update:value="handleSelect"
+                            @update:value="handleRedirectUrl"
                             label-field="activeName"
                             value-field="activeId" />
                     </n-form-item>

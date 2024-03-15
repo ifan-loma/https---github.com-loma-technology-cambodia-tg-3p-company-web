@@ -1,13 +1,11 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postregisterOrRechargeActiveStatistics } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
-    import { IconButton } from '~/src/components/custom';
 
     const { t } = useI18n();
 
-    const router = useRouter();
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
@@ -15,53 +13,40 @@
     const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
     const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<Request_API.activityStatsParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        startDate: '',
+        endDate: '',
+        activeType: 3,
     });
-    const dataType = ref('today');
+    const dataType = ref('');
 
-    const agentList = ['全部代理', '总代', '区域代理', '基础代理'].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const agentType = ref('全部代理');
-
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList<
+        Request_API.activityStatsParams,
+        Request_API.activityStatsRes
     >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postregisterOrRechargeActiveStatistics,
+        rangeOptions: ['startDate', 'endDate'],
     });
 
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
-
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const columns: DataTableColumns<Request_API.activityStatsRes> = [
         {
             title: t('日期'),
-            key: 'operationPageName',
+            key: 'date',
             align: 'center',
             width: 400,
         },
         {
             title: t('领取奖金'),
-            key: 'operationType',
+            key: 'award',
             align: 'center',
             width: 400,
         },
         {
             title: t('领取人数'),
-            key: 'operationDescription',
+            key: 'quorum',
             align: 'center',
             width: 400,
         },
@@ -91,8 +76,8 @@
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.startDate = getToday().curdate;
+        params.value.endDate = getToday().curdate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
@@ -106,8 +91,8 @@
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.startDate = getYesterday().curdate;
+        params.value.endDate = getYesterday().curdate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
@@ -121,8 +106,8 @@
     };
 
     const getWeekDate = async () => {
-        params.value.operationStartDate = getWeek().startDate;
-        params.value.operationEndDate = getWeek().endDate;
+        params.value.startDate = getWeek().curWeekDate;
+        params.value.endDate = getWeek().curdate;
         range.value = [];
         range.value[0] = getWeek().startTime;
         range.value[1] = getWeek().endTime;
@@ -136,8 +121,8 @@
     };
 
     const getLastWeekDate = async () => {
-        params.value.operationStartDate = getLastWeek().startDate;
-        params.value.operationEndDate = getLastWeek().endDate;
+        params.value.startDate = getLastWeek().startDateWithoutTime;
+        params.value.endDate = getLastWeek().endDateWithoutTime;
         range.value = [];
         range.value[0] = getLastWeek().startTime;
         range.value[1] = getLastWeek().endTime;
@@ -151,8 +136,8 @@
     };
 
     const getMonthDate = async () => {
-        params.value.operationStartDate = getMonth().startDate;
-        params.value.operationEndDate = getMonth().endDate;
+        params.value.startDate = getMonth().curMonthDate;
+        params.value.endDate = getMonth().curdate;
         range.value = [];
         range.value[0] = getMonth().startTime;
         range.value[1] = getMonth().endTime;
@@ -166,8 +151,8 @@
     };
 
     const getLastMonthDate = async () => {
-        params.value.operationStartDate = getLastMonth().startDate;
-        params.value.operationEndDate = getLastMonth().endDate;
+        params.value.startDate = getLastMonth().startDateWithoutTime;
+        params.value.endDate = getLastMonth().endDateWithoutTime;
         range.value = [];
         range.value[0] = getLastMonth().startTime;
         range.value[1] = getLastMonth().endTime;
@@ -183,14 +168,12 @@
     const _handleReset = () => {
         handleReset;
         initRange();
-        dataType.value = 'today';
+        dataType.value = '';
     };
 
     const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
+        range.value = null;
     };
-
-    initRange();
 </script>
 
 <template>
@@ -261,7 +244,7 @@
         :loading="tableLoading"
         :columns="columns"
         :data="dataList"
-        :flex-height="undfined"
+        :flex-height="undefined"
         :remote="true" />
 </template>
 

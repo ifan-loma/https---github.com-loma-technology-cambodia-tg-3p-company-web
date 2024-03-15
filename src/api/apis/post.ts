@@ -71,13 +71,8 @@ export const postfindSysLanguageList = makeRequest<Request_API.pageType<Request_
     method: METHODS,
 });
 
-export const postfindAllCurrencies = makeRequest<Request_API.pageType<Request_API.allCurrenciesRes[]>, Request_API.currencyListParams>({
-    url: COMPANY_PREFIX + 'currency/list',
-    method: METHODS,
-});
-
 export const postsaveUpdateUser = makeRequest<null, any>({
-    url: COMPANY_PREFIX + 'merchant/admin/saveMerchantAdmin',
+    url: MERCHANT_PREFIX + 'merchant/users/saveOrUpdate',
     method: METHODS,
 });
 
@@ -199,12 +194,55 @@ export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]
     method: METHODS,
 });
 export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
-    url: MERCHANT_PREFIX + 'advertisement/update/delete',
+    url: MERCHANT_PREFIX + 'advertisement/action/delete',
+    method: METHODS,
+});
+export const postupdateStatusAd = makeRequest<Request_API.GameVenueWallet[]>({
+    url: MERCHANT_PREFIX + 'advertisement/action/status',
+    method: METHODS,
+});
+export const postupdateStatusCustomerservice = makeRequest<Request_API.customerServiceRes[]>({
+    url: MERCHANT_PREFIX + 'customer/service/action/status',
+    method: METHODS,
+});
+export const postDeleteCustomerservice = makeRequest<Request_API.GameVenueWallet[]>({
+    url: MERCHANT_PREFIX + 'customer/service/action/delete',
+    method: METHODS,
+});
+export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: MERCHANT_PREFIX + 'advertisement/findAll',
+    method: METHODS,
+});
+export const postSaveUpdateAd = makeRequest<null, any>({
+    url: MERCHANT_PREFIX + 'advertisement/saveOrUpdate',
+    method: METHODS,
+});
+export const postSaveUpdateCustomerService = makeRequest<null, any>({
+    url: MERCHANT_PREFIX + 'customer/service/saveOrUpdate',
     method: METHODS,
 });
 
-export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
-    url: MERCHANT_PREFIX + 'advertisement/findAll',
+export const postupdateGameCashback = (endpoint: string) => {
+    return makeRequest<any, any>({
+        url: MERCHANT_PREFIX + 'game/action/update/' + endpoint,
+        method: METHODS,
+    });
+};
+
+export const postregisterOrRechargeActiveStatistics = makeRequest<Request_API.merchantListRes, Request_API.WheelofFortuneStatsRes>({
+    url: MERCHANT_PREFIX + 'merchant/active/registerOrRecharge/statistic',
+    method: METHODS,
+});
+export const postWheelofFortuneActiveStatistics = makeRequest<Request_API.merchantListRes, Request_API.activityStatsRes>({
+    url: MERCHANT_PREFIX + '/merchant/active/fortune/statistic',
+    method: METHODS,
+});
+export const postactivityRecordsList = makeRequest<Request_API.activityRecordsParams, Request_API.activityRecordsRes>({
+    url: MERCHANT_PREFIX + '/merchant/active/record',
+    method: METHODS,
+});
+export const postupdateActivityStatus = makeRequest<Request_API.customerServiceRes[]>({
+    url: MERCHANT_PREFIX + 'merchant/active/update/status',
     method: METHODS,
 });
 

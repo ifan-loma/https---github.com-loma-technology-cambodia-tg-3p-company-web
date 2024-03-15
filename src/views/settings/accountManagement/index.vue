@@ -30,6 +30,8 @@
         roleId: null,
         creationTimeFrom: '',
         creationTimeTo: '',
+        page: 1,
+        limit: 20,
     });
 
     const checkedrowkeys = ref<Array<number>>([]);
@@ -93,7 +95,8 @@
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.roles && row.roles.length ? row.roles[0].name : '-';
+                    const role = roleListData.value.find(item => item.id === Number(row.roleId));
+                    return role ? role.name : '';
                 },
             },
             {
@@ -276,17 +279,17 @@
             <n-space>
                 <n-button @click="handleGoogleAuth('open')" type="primary">
                     <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                        <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
                     {{ $t('开启谷歌验证码') }}
                 </n-button>
-                <n-button @click="handleGoogleAuth('close')" type="primary">
+                <n-button @click="handleGoogleAuth('close')" type="error">
                     <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                        <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
                     {{ $t('关闭谷歌验证码') }}
                 </n-button>
-                <n-button @click="handleGoogleAuth('reset')" type="primary">
+                <n-button @click="handleGoogleAuth('reset')" type="warning">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>

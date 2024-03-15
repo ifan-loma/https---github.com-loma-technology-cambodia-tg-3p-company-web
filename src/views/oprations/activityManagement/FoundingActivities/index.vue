@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-    import { getactivityActiveList } from '@/api';
     import singleApiContestEventTemplate from '../singleApiContestEventTemplate/index.vue';
     import firstDepositDesignatedVenueEventTemplate from '../firstDepositDesignatedVenueEventTemplate/index.vue';
     import streamingSingleApiCampaignTemplates from '../streamingSingleApiCampaignTemplates/index.vue';
@@ -7,6 +6,9 @@
     import recharge from '../recharge/index.vue';
     import registration from '../registration/index.vue';
 
+    import { useActiveActivities } from '@/hooks';
+
+    const { activeActivities } = useActiveActivities();
     const { t } = useI18n();
 
     const tabs = [
@@ -29,11 +31,10 @@
             name: 'streamingSingleApiCampaignTemplates',
         },
     ];
-
-    const _getactivityActiveListDropDown = async () => {
-        const { datas } = await getactivityActiveList();
-    };
-    _getactivityActiveListDropDown();
+    // const _getactivityActiveListDropDown = async () => {
+    //     const { datas } = await getactivityActiveList_1();
+    // };
+    // _getactivityActiveListDropDown();
 </script>
 
 <template>
