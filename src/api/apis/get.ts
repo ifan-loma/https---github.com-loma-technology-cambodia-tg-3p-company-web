@@ -111,3 +111,10 @@ export const getactivityActiveList = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
     method: METHODS,
 });
+/**
+ *
+ */
+export const postMerchantVipManagementLanguages = makeRequest<Request_API.MerchantVipManagementLanguages[]>({
+    url: MERCHANT_PREFIX + 'merchant/vip/management/languages',
+    method: METHODS,
+});

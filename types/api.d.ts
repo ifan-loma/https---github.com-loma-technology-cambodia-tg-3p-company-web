@@ -1268,4 +1268,6 @@ declare namespace Request_API {
         searchDateType: number | string;
         venueId: number | null;
     }
+
+    interface MerchantVipManagementLanguages {}
 }

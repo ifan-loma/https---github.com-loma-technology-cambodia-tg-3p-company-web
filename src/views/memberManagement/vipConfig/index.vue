@@ -2,11 +2,13 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-12 15:57:09
+ * @LastEditTime: 2024-03-15 11:57:14
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
+    import { postMerchantVipManagementLanguages } from '@/api';
+    import { useLoading } from '@/hooks';
     import { NSpace, NSwitch } from 'naive-ui';
 
     const { t } = useI18n();
@@ -16,6 +18,7 @@
         checked: boolean;
     }
 
+    const { setLoading } = useLoading();
     const searchFrom = ref<paramsType>({
         userId: '',
         checked: true,
@@ -181,6 +184,22 @@
     const rules = {
         userId: [{ required: true, trigger: ['blur', 'input'], message: '请输入 inputValue' }],
     };
+
+    const getData = async () => {
+        setLoading(true);
+        try {
+            const res = await postMerchantVipManagementLanguages();
+            console.log(res);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    onMounted(() => {
+        getData();
+    });
 </script>
 
 <template>
