@@ -35,7 +35,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                 return treeMap.reduce((pre, cur, index) => {
                     const item = list.filter(e => e.authorizationId === cur.name)[0];
                     if (item && item.status) {
-                        if (item.subMenus && item.subMenus.length) {
+                        if (item.subMenus) {
                             if (treeMap[index].children) {
                                 cur.children = generateRoutes(item.subMenus, treeMap[index].children);
                             } else {
@@ -43,16 +43,20 @@ export const usePermissionStore = defineStore('permissionStore', {
                                     .filter(i => i.menuType === 'B')
                                     .map(i => i.authorizationId.split(`${cur.name}:`)[1]);
                             }
-                        }
-                        if (item.iconurl) cur.meta.icon = `ant-design:${item.iconurl}`;
-                        if (item.sort) cur.meta.order = item.sort;
-                        if (cur.keepAlive) keepAliveStore.setkeepAlive(cur.name);
-                        if (!item.visible) cur.isHidden = true;
-                        if (item.name) {
-                            if (cur.name === 'home') {
-                                cur.children[0].meta.title = item.name;
-                            } else {
-                                cur.meta.title = item.name;
+                        } else {
+                            if (item.menuType === 'C' && cur.name !== 'home') {
+                                return pre;
+                            }
+                            if (item.iconurl) cur.meta.icon = `ant-design:${item.iconurl}`;
+                            if (item.sort) cur.meta.order = item.sort;
+                            if (cur.keepAlive) keepAliveStore.setkeepAlive(cur.name);
+                            if (!item.visible) cur.isHidden = true;
+                            if (item.name) {
+                                if (cur.name === 'home') {
+                                    cur.children[0].meta.title = item.name;
+                                } else {
+                                    cur.meta.title = item.name;
+                                }
                             }
                         }
                         if (cur.children && cur.children.length === 1) cur.children[0].meta.icon = cur.meta.icon;
@@ -61,8 +65,8 @@ export const usePermissionStore = defineStore('permissionStore', {
                     return pre;
                 }, []);
             };
-            this.generateRoutes(generateRoutes(this.userMenus, asyncRoutes));
-            // this.generateRoutes(asyncRoutes);
+            // this.generateRoutes(generateRoutes(this.userMenus, asyncRoutes));
+            this.generateRoutes(asyncRoutes);
         },
         resetPermission() {
             this.$reset();
