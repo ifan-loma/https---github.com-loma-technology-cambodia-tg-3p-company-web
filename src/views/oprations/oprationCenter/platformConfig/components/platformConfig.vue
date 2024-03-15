@@ -68,7 +68,7 @@
 
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('站点名称')" :required="true" path="domainName">
-                <n-input v-model:value="params.domainName" />
+                <CustomInput v-model:value="params.domainName" />
             </n-form-item>
             <n-grid :cols="24">
                 <n-form-item-gi :span="8" :label="$t('Logo')" path="logoPath" :required="true">
@@ -86,16 +86,16 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('PC地址')" :required="true" path="siteAddressPc">
-                <n-input v-model:value="params.siteAddressPc" />
+                <CustomInput v-model:value="params.siteAddressPc" />
             </n-form-item>
             <n-form-item :label="$t('H5地址')" :required="true" path="siteAddressH5">
-                <n-input v-model:value="params.siteAddressH5" />
+                <CustomInput v-model:value="params.siteAddressH5" />
             </n-form-item>
             <n-form-item :label="$t('IOS下载地址')" :required="true" path="apkAddressIos">
-                <n-input v-model:value="params.apkAddressIos" />
+                <CustomInput v-model:value="params.apkAddressIos" />
             </n-form-item>
             <n-form-item :label="$t(' Android下载地址')" :required="true" path="apkAddressAndroid">
-                <n-input v-model:value="params.apkAddressAndroid" />
+                <CustomInput v-model:value="params.apkAddressAndroid" />
             </n-form-item>
             <n-space justify="center">
                 <n-button type="success" @click="submit" :loading="loading">
