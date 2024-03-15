@@ -5,7 +5,7 @@ export default function useGameVenueWalletList() {
 
     const _getList = async () => {
         const { datas } = await postGameVenueWalletList({ params: { paramsFlag: 1 } });
-        console.log(datas);
+
         gameVenueWalletList.value = datas ? datas : [];
     };
 

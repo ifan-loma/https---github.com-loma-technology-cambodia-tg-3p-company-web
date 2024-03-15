@@ -1,100 +1,41 @@
 <script lang="ts" setup>
-    import { type FormRules, DataTableColumns } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { postgeneralControlWalletSaveOrUpdate } from '@/api';
+    import { DataTableColumns } from 'naive-ui';
+    import { useCustomModal, useLoading } from '@/hooks';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.generalControlWalletResult>;
+        curItemdetail: Partial<Request_API.addressBookRes[]> | [];
     }
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
-
+    const { loading } = useLoading();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-
-    const initialParams: Request_API.saveGeneralControlWalletParams = {
-        id: null,
-        walletNameCn: '',
-        walletNameEn: '',
-        walletStatus: 1,
-        walletSort: null,
-        walletImgPc: '',
-        walletImgApp: '',
-        controlStatus: 1,
-    };
-
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, setModalLoading, handleInit } = useCustomModal(props, emit, {});
-    const columns: DataTableColumns<Request_API.merchantListRes> = [
+    const { modalLoading, showModal } = useCustomModal(props, emit, {});
+    const columns: DataTableColumns<Request_API.addressBookRes> = [
         {
             title: t('姓名'),
-            key: 'name',
+            key: 'contactName',
             align: 'center',
             width: 200,
             fixed: 'left',
         },
         {
             title: t('手机号'),
-            key: 'number',
+            key: 'mobileNumber',
             align: 'center',
             width: 150,
-        },
-    ];
-    const dataList = [
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
-        },
-        {
-            name: 'Taylor',
-            number: '3453535464',
         },
     ];
 </script>
 
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="$t('通讯录')" :loading="modalLoading" :hidenfooter="true">
-        <CustomdataTable :single-line="false" :columns="columns" :data="dataList" :remote="true" :flex-height="undefined" />
+        <CustomdataTable :single-line="false" :columns="columns" :data="props.curItemdetail" :flex-height="undefined" :loading="loading" />
     </CustomModal>
 </template>

@@ -13,7 +13,6 @@ import usePermission from './usePermission';
 import useCustomModal from './useCustomModal';
 import useCustomForm from './useCustomForm';
 import useMerchantsList from './useMerchantsList';
-import useCurrencyList from './useCurrencyList';
 import useAcitvityList from './useAcitvityList';
 import useWithdrawalList from './useWithdrawalList';
 import useTopupList from './useTopupList';
@@ -24,6 +23,9 @@ import useGameCategoryList from './useGameCategoryList';
 import useGameVenueWalletList from './useGameVenueWalletList';
 import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
+import useCarouselList from './useCarouselList';
+import useRedirectList from './useRedirectList';
+import useActiveActivities from './useActiveActivities';
 
 export {
     useBoolean,
@@ -41,7 +43,6 @@ export {
     useCustomModal,
     useCustomForm,
     useMerchantsList,
-    useCurrencyList,
     useAcitvityList,
     useWithdrawalList,
     useTopupList,
@@ -52,4 +53,7 @@ export {
     useGameVenueWalletList,
     useSmsChannelList,
     usekeepAlive,
+    useCarouselList,
+    useRedirectList,
+    useActiveActivities,
 };

@@ -14,11 +14,11 @@ declare namespace Request_API {
     interface loginParams {
         username: string;
         password: string;
-        merchantCode: string;
         grant_type: string;
         account_type: string;
         deviceId?: string;
         login_area?: string;
+        merchant_code: string;
     }
     interface loginResult {
         access_token: string;
@@ -896,6 +896,9 @@ declare namespace Request_API {
         kkOwnStatus?: number;
         gameEnable?: number;
         gameCategoryId?: number | null;
+        cashBackRatio: number | null;
+        cashBackRatioStatus: number | boolean;
+        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -1270,4 +1273,207 @@ declare namespace Request_API {
     }
 
     interface MerchantVipManagementLanguages {}
+    interface userDeviceLogParams {
+        status: string | null;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        searchInput: string;
+        searchType: number;
+        page: number;
+        limit: number;
+    }
+
+    interface userDeviceLogRes extends ModelInterface {
+        deviceId: string;
+        deviceModel: string;
+        deviceVersion: string;
+        loginIp: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string | null;
+        vendorName: string;
+        loading?: boolean;
+    }
+    interface addressBookRes {
+        id: number;
+        merchantId: number;
+        mobileNumber: string;
+        contactName: string;
+        deviceId: string;
+    }
+
+    interface carouselAreaRes extends ModelInterface {
+        areaName: string;
+        remark: string;
+        status: boolean;
+    }
+    interface redirectListRes extends ModelInterface {
+        redirectBaseUrl: string;
+        redirectTypeName: string;
+        remark: string;
+        status: boolean;
+    }
+
+    interface advertisementRes extends ModelInterface {
+        addedTime: string;
+        carouselAreaId: number;
+        carouselCategory: number;
+        carouselImagePath: string;
+        carouselName: string;
+        isDeleted: boolean;
+        isRedirect: boolean;
+        merchantCode: string;
+        merchantId: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        remark: string;
+        removedTime: string;
+        status: boolean;
+        timeLimitType: number;
+        loading?: boolean;
+    }
+    interface saveUpdateadvertisementParans {
+        id?: number | null;
+        carouselName: string;
+        carouselAreaId: number | null;
+        timeLimitType: number;
+        addedTime: string;
+        removedTime: string;
+        isRedirect: number;
+        redirectTypeId: number;
+        redirectUrl: string;
+        carouselImagePath: string;
+        status: number;
+        carouselCategory: number;
+    }
+
+    interface customerServiceRes extends ModelInterface {
+        isDeleted: boolean;
+        logo: string;
+        merchantCode: string;
+        merchantId: number;
+        remark: string;
+        serviceAccount: string;
+        serviceLink: string;
+        serviceName: string;
+        status: boolean;
+        loading?: boolean;
+    }
+    interface customerServiceParams {
+        page?: number;
+        limit?: number;
+        serviceName: string;
+        serviceLink: string;
+        status: number | string;
+        serviceAccount?: string;
+        logo?: string;
+        id?: number | null;
+    }
+    interface PlatformSettingRes extends ModelInterface {
+        merchantId: number;
+        merchantCode: string;
+        domainName: string;
+        logoPath: string;
+        siteAddressPc: string;
+        siteAddressH5: string;
+        apkAddressIos: string;
+        apkAddressAndroid: string;
+        maxSupportedBankCard: number;
+        isRegistrationAllowed: boolean;
+        registrationMaxNumberAllowed: number;
+        subordinatesMaxNumber: number;
+        bankAccountVerificationSwitch: boolean;
+        applicationMaintenanceSwitch: boolean;
+        rechargedVoucherSwitch: boolean;
+        ipWhitelistConfigurationSwitch: boolean;
+        thirdPartyPaymentSwitch: boolean;
+        accountSwitch: boolean;
+        passwordSwitch: boolean;
+        verificationCodeSwitch: boolean;
+        accountLoginActive: boolean;
+        accountLoginType: number;
+        mobileLoginActive: boolean;
+        mobileLoginType: number;
+        socialAccountLoginActive: boolean;
+        socialAccountMasterIds: number;
+        googleAuthenticationSwitch: boolean;
+        remark: string;
+        agentConfig: AgentConfigRes;
+        gameVenueRebate: null;
+    }
+
+    export interface AgentConfigRes extends ModelInterface {
+        rechargeMinAmount: number;
+        rechargeMaxAmount: number;
+        withdrawalFeeType: number;
+        withdrawalFeeRate: number;
+        withdrawalMinAmount: number;
+        withdrawalMaxAmount: number;
+        turnoverMagnificationName: number;
+        turnoverResetSettingValue: number;
+        turnoverMagnificationValue: number;
+        agentRebateName: number;
+        agentRebateLevel1: number;
+        agentRebateLevel2: number;
+        agentRebateLevel3: number;
+        agentGenerationSwitch: boolean;
+        remark: string;
+    }
+    interface activityStatsParams {
+        pageNum: number;
+        pageSize: number;
+        startDate: string;
+        endDate: string;
+        activeType?: number;
+    }
+    interface activityStatsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
+    interface WheelofFortuneStatsRes {
+        date: string;
+        freeRotorAwardAmount: string;
+        freeRotorNum: number;
+        freeRotorPeopleNum: number;
+        freeVipAmount: number;
+        lotteryNum: number;
+        lotteryPeopleNum: number;
+        superRotorAwardAmount: number;
+        superRotorSpendAmount: number;
+        superVipAmount: number;
+        supperRotorNum: number;
+        supperRotorPeopleNum: number;
+    }
+
+    interface activityRecordsParams {
+        pageNum: number;
+        pageSize: number;
+        activeType: number;
+        memberAccount: string;
+        awardMatter?: string;
+        startDate: string;
+        endDate: string;
+    }
+
+    interface activityRecordsRes {
+        award: string;
+        date: string;
+        quorum: string;
+    }
+
+    interface activityListResult {
+        activeId: number;
+        activeName: string;
+        activeType: number;
+        activityTimeEnd: string;
+        activityTimeStart: string;
+        lastOperation: string;
+        lastOperationDate: string;
+        mainTitle: string;
+        periodType: number;
+        status: boolean;
+        target: number;
+        loading?: boolean;
+    }
 }

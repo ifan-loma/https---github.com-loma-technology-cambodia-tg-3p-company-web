@@ -16,7 +16,7 @@ export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleRes
 });
 
 export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
-    url: PREFIX + 'merchant/admin/findAll',
+    url: MERCHANT_PREFIX + 'merchant/users/findMerchantUsers',
     method: METHODS,
 });
 
@@ -103,18 +103,42 @@ export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request
     method: METHODS,
 });
 
-export const getapplicationSetting = makeRequest<any>({
+export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[]>({
     url: MERCHANT_PREFIX + 'application/setting',
     method: METHODS,
 });
-export const getactivityActiveList = makeRequest<any>({
+export const getactivityActiveList_1 = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
     method: METHODS,
 });
-/**
- *
- */
+
 export const postMerchantVipManagementLanguages = makeRequest<Request_API.MerchantVipManagementLanguages[]>({
     url: MERCHANT_PREFIX + 'merchant/vip/management/languages',
+    method: METHODS,
+});
+
+export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+    url: MERCHANT_PREFIX + 'login/device/findAll',
+    method: METHODS,
+});
+
+export const getfindAllContact = (deviceid: string) => {
+    return makeRequest<Request_API.pageType<Request_API.addMerchantRes>>({
+        url: MERCHANT_PREFIX + `login/device/findAllContact/${deviceid}`,
+        method: METHODS,
+    })();
+};
+
+export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes[]>>({
+    url: MERCHANT_PREFIX + 'advertisement/area/listing',
+    method: METHODS,
+});
+export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes[]>>({
+    url: MERCHANT_PREFIX + 'advertisement/redirect/listing',
+    method: METHODS,
+});
+
+export const getfindCustomerService = makeRequest<Request_API.customerServiceRes[], Request_API.customerServiceParams>({
+    url: MERCHANT_PREFIX + 'customer/service/findAll',
     method: METHODS,
 });
