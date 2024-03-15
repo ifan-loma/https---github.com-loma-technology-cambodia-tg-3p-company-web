@@ -2,29 +2,20 @@
     import { type DataTableColumns, NButton, NSwitch, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { getGameList, postupdateGameCashbackStatus } from '@/api';
-    import { useList } from '@/hooks';
+    import { getGameList, postupdateGameCashback } from '@/api';
+    import { useList, useGameVenueList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const status = [
-        {
-            label: t('全部'),
-            value: '',
-        },
-        {
-            label: t('正常'),
-            value: 1,
-        },
-        {
-            label: t('禁用'),
-            value: 0,
-        },
-    ];
+    const { gameVenueList } = useGameVenueList();
 
+    interface PARAMS {
+        gameVenuId?: number | null;
+    }
     const params = ref({
         pageNum: 1,
         pageSize: 20,
+        gameVenuId: null,
     });
 
     const {
@@ -39,24 +30,24 @@
         handleShowModal,
         handleReset,
         getData,
-    } = useList<Partial<Request_API.UsersListParams>, Request_API.UsersListResult>({
+    } = useList<PARAMS, Request_API.Game>({
         params,
         queryMethod: getGameList,
     });
-    const handleStatus = async (rowData: Request_API.customerServiceRes) => {
+    const handleStatus = async (rowData: Request_API.Game) => {
         rowData.loading = true;
         try {
-            await postupdateGameCashbackStatus('status')({ params: { id: rowData.id, cashBackRatioStatus: Number(!rowData.cashBackRatioStatus) } });
+            await postupdateGameCashback('status')({ params: { id: rowData.id, cashBackRatioStatus: Number(!rowData.cashBackRatioStatus) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.status = !rowData.status;
+            rowData.cashBackRatioStatus = Number(!rowData.cashBackRatioStatus);
         } finally {
             rowData.loading = false;
         }
     };
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const columns: DataTableColumns<Request_API.Game> = [
         {
             title: t('游戏名称'),
-            key: 'userName',
+            key: 'gameNameCn',
             width: 150,
             align: 'center',
         },
@@ -81,7 +72,7 @@
             render(row) {
                 return (
                     <NSwitch
-                        value={row.cashBackRatioStatus}
+                        value={Boolean(row.cashBackRatioStatus)}
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
@@ -113,7 +104,12 @@
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
-                    <n-select class="w-180" v-model:value="params.status" :options="status" />
+                    <n-select
+                        class="w-180"
+                        v-model:value="params.gameVenuId"
+                        :options="gameVenueList"
+                        value-field="id"
+                        label-field="gameVenueNameCn" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>

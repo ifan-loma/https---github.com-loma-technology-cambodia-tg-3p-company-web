@@ -896,6 +896,9 @@ declare namespace Request_API {
         kkOwnStatus?: number;
         gameEnable?: number;
         gameCategoryId?: number | null;
+        cashBackRatio: number | null;
+        cashBackRatioStatus: number | boolean;
+        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -1455,5 +1458,20 @@ declare namespace Request_API {
         award: string;
         date: string;
         quorum: string;
+    }
+
+    interface activityListResult {
+        activeId: number;
+        activeName: string;
+        activeType: number;
+        activityTimeEnd: string;
+        activityTimeStart: string;
+        lastOperation: string;
+        lastOperationDate: string;
+        mainTitle: string;
+        periodType: number;
+        status: boolean;
+        target: number;
+        loading?: boolean;
     }
 }

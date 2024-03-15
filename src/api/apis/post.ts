@@ -222,7 +222,7 @@ export const postSaveUpdateCustomerService = makeRequest<null, any>({
     method: METHODS,
 });
 
-export const postupdateGameCashbackStatus = (endpoint: string) => {
+export const postupdateGameCashback = (endpoint: string) => {
     return makeRequest<any, any>({
         url: MERCHANT_PREFIX + 'game/action/update/' + endpoint,
         method: METHODS,
@@ -239,5 +239,9 @@ export const postWheelofFortuneActiveStatistics = makeRequest<Request_API.mercha
 });
 export const postactivityRecordsList = makeRequest<Request_API.activityRecordsParams, Request_API.activityRecordsRes>({
     url: MERCHANT_PREFIX + '/merchant/active/record',
+    method: METHODS,
+});
+export const postupdateActivityStatus = makeRequest<Request_API.customerServiceRes[]>({
+    url: MERCHANT_PREFIX + 'merchant/active/update/status',
     method: METHODS,
 });

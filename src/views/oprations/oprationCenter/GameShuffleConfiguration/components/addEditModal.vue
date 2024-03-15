@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-    import { type FormRules, type FormItemRule, NFormItem, NInput } from 'naive-ui';
+    import { type FormRules, NFormItem, NInput } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    import { postsaveUpdateUser } from '@/api';
+    import { postupdateGameCashback } from '@/api';
 
     interface Props {
-        curItemdetail: Partial<Request_API.UsersListResult>;
-
+        curItemdetail: Partial<Request_API.Game>;
         show: boolean;
     }
     interface Emits {
@@ -18,35 +17,37 @@
         curItemdetail: () => ({}),
         show: false,
     });
-
-    const PARAMS = {
+    interface PARAMS {
+        id: null;
+        cashBackRatio: number;
+        gameNameCn: string;
+        gameVenueName: string;
+    }
+    const initialParams = {
+        id: null,
+        cashBackRatio: 0,
+        gameNameCn: '',
         gameVenueName: '',
-        cashbackRatio: '',
     };
 
     const { t } = useI18n();
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {});
     const { formRef, submit } = useCustomForm();
-    const { params, initParams, cloneParams, generateParams } = useParams<any>(PARAMS, props);
+    const { params, generateParams } = useParams<PARAMS>(initialParams, props);
 
     const rules: FormRules = {
-        cashbackRatio: {
+        cashBackRatio: {
             required: true,
             message: t('请输入'),
             trigger: ['input', 'blur'],
             type: 'number',
         },
     };
-    const validatePasswordSame = (rule: FormItemRule, value: string) => value === params.value.password;
 
     const _postData = async () => {
         setModalLoading(true);
         try {
-            const cloneparams = cloneParams();
-            delete cloneparams.confirmPassword;
-            await postsaveUpdateUser({
-                params: cloneparams,
-            });
+            await postupdateGameCashback('cashback')({ params: { cashBackRatio: params.value.cashBackRatio, id: Number(params.value.id) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
@@ -56,21 +57,22 @@
     };
 
     const handleInit = () => {
-        props.curItemdetail.id ? generateParams() : initParams();
+        // props.curItemdetail.id ? generateParams() : initParams();
+        generateParams();
     };
 </script>
 
 <template>
     <CustomModal class="w-500" v-model:show="showModal" :title="$t('洗码配置编辑')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
-            <n-form-item :label="$t('场馆名称')" path="userName">
-                <n-input v-model:value="params.userName" :placeholder="$t('请输入')" :disabled="true" />
+            <n-form-item :label="$t('场馆名称')">
+                <n-input v-model:value="params.gameNameCn" :placeholder="$t('请输入')" :disabled="true" />
             </n-form-item>
-            <n-form-item :label="$t('游戏名称')" path="userName">
-                <n-input v-model:value="params.userName" :placeholder="$t('请输入')" :disabled="true" />
+            <n-form-item :label="$t('游戏名称')">
+                <n-input v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :disabled="true" />
             </n-form-item>
-            <n-form-item :label="$t('洗码比例')" path="cashbackRatio">
-                <n-input-number v-model:value="params.cashbackRatio" :placeholder="$t('请输入')" :precision="2" :max="100" :showButton="false">
+            <n-form-item :label="$t('洗码比例')" path="cashBackRatio">
+                <n-input-number v-model:value="params.cashBackRatio" :placeholder="$t('请输入')" :precision="2" :max="100" :showButton="false">
                     <template #suffix>%</template>
                 </n-input-number>
             </n-form-item>

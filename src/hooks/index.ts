@@ -25,6 +25,7 @@ import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
 import useCarouselList from './useCarouselList';
 import useRedirectList from './useRedirectList';
+import useActiveActivities from './useActiveActivities';
 
 export {
     useBoolean,
@@ -42,7 +43,7 @@ export {
     useCustomModal,
     useCustomForm,
     useMerchantsList,
-    useCurrencyList,
+    useActiveActivities,
     useAcitvityList,
     useWithdrawalList,
     useTopupList,
