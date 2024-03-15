@@ -14,11 +14,11 @@ declare namespace Request_API {
     interface loginParams {
         username: string;
         password: string;
-        merchantCode: string;
         grant_type: string;
         account_type: string;
         deviceId?: string;
         login_area?: string;
+        merchant_code: string;
     }
     interface loginResult {
         access_token: string;
