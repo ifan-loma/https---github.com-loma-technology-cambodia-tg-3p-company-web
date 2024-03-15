@@ -137,3 +137,13 @@ export const getBankChannelSettings = makeRequest<Request_API.pageType<Request_A
     url: MERCHANT_PREFIX + 'bankChannelSettings/getBankChannelSettingsByCriteria',
     method: METHODS,
 });
+
+export const getBankCardManagement = makeRequest<Request_API.pageType<Request_API.Bank>>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/getBankCardManagementByCriteria',
+    method: METHODS,
+});
+
+export const getValidBankChannelSettings = makeRequest<Request_API.Bank[]>({
+    url: MERCHANT_PREFIX + 'bankChannelSettings/getValidBankChannelSettings',
+    method: METHODS,
+});

@@ -280,6 +280,7 @@ declare namespace Request_API {
         filterType?: number;
         startTime: string;
         endTime: string;
+        operatorName?: string;
     }
 
     interface ipBlacklistResult {
@@ -294,7 +295,7 @@ declare namespace Request_API {
     }
     interface saveIPParams {
         ip: string;
-        remark: string;
+        remark?: string;
         id?: number | null;
     }
     interface sysLanguageListParams {
@@ -956,35 +957,32 @@ declare namespace Request_API {
         endTime: string;
     }
 
-    interface BankAccessSearchParams extends CommonSearchParams {
+    interface BankSearchParams extends CommonSearchParams {
         bankName?: string;
+        bankCardnumber?: string;
+        cardholdersName?: string;
+        purpose?: number | string;
     }
 
     interface Bank extends ModelInterface {
         bankName?: string;
+        bankId?: number | string;
         bankIcon?: string;
         bankRemarks?: string;
         status?: number | boolean;
-        cardHolderName?: string;
-        cardNumber?: string;
+        cardholdersName?: string;
+        bankCardnumber?: string;
         sort?: number;
-        minWithdrawal?: number;
-        maxOutgoing?: number;
-        minReceipt?: number;
-        maxReceipt?: number;
-        maxCollection?: number;
-        collectionWarning?: number;
-        uses?: number;
-        collectionStatus?: number;
-        currentCollection?: number;
-        remainingCredit?: number;
-    }
-
-    interface ReceivingBankSearchParams extends CommonSearchParams {
-        bankName?: string;
-        cardNumber?: string;
-        cardHolderName?: string;
-        uses?: number | string;
+        singleMinPayout?: number;
+        singleMaxPayout?: number;
+        singleMinReceive?: number;
+        singleMaxReceive?: number;
+        maxMonthlyDeposit?: number;
+        paymentWarningAmount?: number;
+        purpose?: number;
+        currentPaymentAmount?: number;
+        remainingAvailableCredit?: number;
+        remarks?: string;
     }
 
     interface PayerSearchParams extends CommonSearchParams {

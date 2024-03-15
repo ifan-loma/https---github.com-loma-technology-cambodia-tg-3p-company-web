@@ -1,11 +1,12 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    // import { postSaveIp, putupdateIP } from '@/api';
+    import { createBankCardManagement, updateBankChannelManagement } from '@/api';
 
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.Bank>;
+        validBankChannelSettings: Request_API.Bank[];
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -16,22 +17,20 @@
 
     const initialParams: Request_API.Bank = {
         id: null,
-        bankName: '',
-        cardHolderName: '',
-        cardNumber: '',
+        bankId: undefined,
+        cardholdersName: '',
+        bankCardnumber: '',
         sort: undefined,
-        minWithdrawal: 0,
-        maxOutgoing: 0,
-        minReceipt: 0,
-        maxReceipt: 0,
-        maxCollection: 0,
-        collectionWarning: 0,
-        currentCollection: 0,
-        remainingCredit: 0,
-        uses: 0,
-        collectionStatus: 0,
-        status: 0,
-        remark: '',
+        singleMinPayout: 0,
+        singleMaxPayout: 0,
+        singleMinReceive: 0,
+        singleMaxReceive: 0,
+        maxMonthlyDeposit: 0,
+        paymentWarningAmount: 0,
+        currentPaymentAmount: 0,
+        remainingAvailableCredit: 0,
+        purpose: 0,
+        remarks: '',
     };
 
     const { t } = useI18n();
@@ -45,18 +44,89 @@
     const { params, generateParams, initParams } = useParams<Request_API.Bank>(initialParams, props);
 
     const rules: FormRules = {
-        bankName: [
+        bankId: [
             {
+                type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('银行名称不能为空'),
             },
         ],
-        cardHolderName: [
+        cardholdersName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('持卡人姓名不能为空'),
+            },
+        ],
+        bankCardnumber: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('银行卡号不能为空'),
+            },
+        ],
+        sort: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('排序不能为空'),
+            },
+        ],
+        singleMinPayout: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('单笔最小出款金额不能为空'),
+            },
+        ],
+        singleMaxPayout: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('单笔最大出款金额不能为空'),
+            },
+        ],
+        singleMinReceive: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('单笔最小收款金额不能为空'),
+            },
+        ],
+        singleMaxReceive: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('单笔最大收款金额不能为空'),
+            },
+        ],
+        maxMonthlyDeposit: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('每月最大收款额度不能为空'),
+            },
+        ],
+        paymentWarningAmount: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('收款预警额度不能为空'),
+            },
+        ],
+        remarks: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('备注不能为空'),
             },
         ],
     };
@@ -64,7 +134,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
+            isEdit.value ? await updateBankChannelManagement({ params: params.value }) : await createBankCardManagement({ params: params.value });
             window.$notification?.success({ title: isEdit.value ? t('编辑收款银行卡') : t('新增收款银行卡'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -84,41 +154,46 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('银行名称')" :required="true" path="bankName">
-                <n-input v-model:value="params.bankName" :placeholder="$t('5~10位字母和数字组合')" />
+            <n-form-item label-placement="left" :label="$t('银行名称')" path="bankId">
+                <n-select
+                    v-model:value="params.bankId"
+                    :options="validBankChannelSettings"
+                    label-field="bankName"
+                    value-field="id"
+                    :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
-            <n-form-item :label="$t('持卡人姓名')" :required="true" path="cardHolderName">
-                <n-input v-model:value="params.cardHolderName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('持卡人姓名')" :required="true" path="cardholdersName">
+                <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('银行卡号')" :required="true" path="cardNumber">
-                <n-input v-model:value="params.cardNumber" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('银行卡号')" :required="true" path="bankCardnumber">
+                <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最小出款金额')" path="minWithdrawal">
-                <n-input-number class="w-100%" v-model:value="params.minWithdrawal" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('单笔最小出款金额')" path="singleMinPayout">
+                <n-input-number class="w-100%" v-model:value="params.singleMinPayout" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最大出款金额')" path="maxOutgoing">
-                <n-input-number class="w-100%" v-model:value="params.maxOutgoing" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('单笔最大出款金额')" path="singleMaxPayout">
+                <n-input-number class="w-100%" v-model:value="params.singleMaxPayout" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最小收款金额')" path="minReceipt">
-                <n-input-number class="w-100%" v-model:value="params.minReceipt" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('单笔最小收款金额')" path="singleMinReceive">
+                <n-input-number class="w-100%" v-model:value="params.singleMinReceive" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最大收款金额')" path="maxReceipt">
-                <n-input-number class="w-100%" v-model:value="params.maxReceipt" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('单笔最大收款金额')" path="singleMaxReceive">
+                <n-input-number class="w-100%" v-model:value="params.singleMaxReceive" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('每月最大收款额度')" path="maxCollection">
-                <n-input-number class="w-100%" v-model:value="params.maxCollection" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('每月最大收款额度')" path="maxMonthlyDeposit">
+                <n-input-number class="w-100%" v-model:value="params.maxMonthlyDeposit" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('收款预警额度')" path="collectionWarning">
-                <n-input-number class="w-100%" v-model:value="params.collectionWarning" :min="0" :showButton="false" :precision="2" />
+            <n-form-item :label="$t('收款预警额度')" path="paymentWarningAmount">
+                <n-input-number class="w-100%" v-model:value="params.paymentWarningAmount" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
             <!-- <n-form-item :label="$t('当前收款金额')" path="currentCollection">
@@ -129,10 +204,10 @@
                 <n-input-number class="w-100%" v-model:value="params.remainingCredit" :min="0" :showButton="false" :precision="2" />
             </n-form-item> -->
 
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('备注')" path="remarks">
                 <n-input
                     type="textarea"
-                    v-model:value="params.remark"
+                    v-model:value="params.remarks"
                     :maxlength="100"
                     :placeholder="$t('100字以内')"
                     :autosize="{

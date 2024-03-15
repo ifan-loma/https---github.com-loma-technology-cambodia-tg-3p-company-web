@@ -51,3 +51,11 @@ export const updateBankChannelSetting = ({ params }) =>
         method: METHODS,
         params,
     })();
+
+export const updateBankChannelManagement = ({ params }) =>
+    makeRequest<Request_API.Bank>({
+        url: MERCHANT_PREFIX + 'bankCardManagement/updateBankCardManagement/' + params.id,
+        method: METHODS,
+        params,
+    })();
+

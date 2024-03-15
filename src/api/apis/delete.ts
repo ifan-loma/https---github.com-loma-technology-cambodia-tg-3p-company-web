@@ -33,3 +33,9 @@ export const deleteBankChannelSettings = (id: number) =>
         url: MERCHANT_PREFIX + `bankChannelSettings/deleteBankChannelSettings/${id}`,
         method: METHODS,
     })();
+
+export const deleteBankCardManagement = (id: number) =>
+    makeRequest<{}>({
+        url: MERCHANT_PREFIX + `bankCardManagement/deleteBankCardManagement/${id}`,
+        method: METHODS,
+    })();

@@ -47,6 +47,13 @@
                 message: t('请上传银行图标'),
             },
         ],
+        bankRemarks: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入备注'),
+            },
+        ],
     };
 
     const postData = async () => {
@@ -78,7 +85,7 @@
             <n-form-item :label="$t('银行图标')" path="icon">
                 <Customupload v-model:src="params.bankIcon" @finish="validate" />
             </n-form-item>
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('备注')" path="bankRemarks">
                 <n-input
                     type="textarea"
                     v-model:value="params.bankRemarks"

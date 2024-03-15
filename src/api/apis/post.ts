@@ -212,3 +212,28 @@ export const createBankChannelSetting = makeRequest<null, Request_API.Bank>({
     url: MERCHANT_PREFIX + 'bankChannelSettings/createBankChannelSettings',
     method: METHODS,
 });
+
+export const createBankCardManagement = makeRequest<null, Request_API.Bank>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/createBankCardManagement',
+    method: METHODS,
+});
+
+export const blackListLoginIpList = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/loginIpLists',
+    method: METHODS,
+});
+
+export const createBlackListLoginIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addLoginBlackListIp',
+    method: METHODS,
+});
+
+export const blackListRegistrationIpLists = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/registrationIpLists',
+    method: METHODS,
+});
+
+export const createBlackListRegistrationIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addRegistrationBlackListIp',
+    method: METHODS,
+});

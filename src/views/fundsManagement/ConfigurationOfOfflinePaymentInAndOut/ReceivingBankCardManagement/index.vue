@@ -2,29 +2,31 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps, deleteIp } from '@/api';
-    import { useList } from '@/hooks';
+    import { getBankCardManagement, deleteBankCardManagement, updateBankChannelManagement } from '@/api';
+    import { useList, useValidBankChannelSettings } from '@/hooks';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.ReceivingBankSearchParams>({
+    const params = ref<Request_API.BankSearchParams>({
         pageNum: 1,
         pageSize: 20,
         bankName: '',
-        cardNumber: '',
-        cardHolderName: '',
-        uses: '',
+        bankCardnumber: '',
+        cardholdersName: '',
+        purpose: '',
         startTime: '',
         endTime: '',
     });
 
-    // const STATUS = [
-    //     { value: '', label: t('全部') },
-    //     { value: 1, label: t('启用') },
-    //     { value: 0, label: t('禁用') },
-    // ];
+    const STATUS = [
+        { value: 1, label: t('正常') },
+        { value: 2, label: t('只收不付') },
+        { value: 3, label: t('只付不收') },
+        { value: 4, label: t('冻结') },
+        { value: 5, label: t('暂停收款') },
+    ];
 
-    const USES = [
+    const PURPOSE = [
         { value: '', label: t('全部') },
         { value: 0, label: t('收款') },
         { value: 1, label: t('出款') },
@@ -36,6 +38,8 @@
     //     { value: 2, label: t('冻结') },
     //     { value: 3, label: t('暂停收款') },
     // ];
+
+    const { validBankChannelSettings } = useValidBankChannelSettings();
 
     const {
         range,
@@ -52,13 +56,13 @@
         handleShowModal,
         handleupdateRange,
         getData,
-    } = useList<Request_API.ReceivingBankSearchParams, Request_API.Bank>({
+    } = useList<Request_API.BankSearchParams, Request_API.Bank>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: getBankCardManagement,
         handleOptions: [
             {
                 event: 'delete',
-                asyncFunction: deleteIp,
+                asyncFunction: deleteBankCardManagement,
                 text: '确定删除该银行',
                 successText: '操作成功',
             },
@@ -81,7 +85,8 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
+                        getData();
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -99,7 +104,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -128,14 +133,14 @@
         },
         {
             title: t('持卡人姓名'),
-            key: 'cardHolderName',
+            key: 'cardholdersName',
             align: 'center',
             width: 100,
             fixed: 'left',
         },
         {
             title: t('银行卡号'),
-            key: 'cardNumber',
+            key: 'bankCardnumber',
             align: 'center',
             width: 200,
             fixed: 'left',
@@ -156,102 +161,113 @@
         },
         {
             title: t('单笔最小出款金额'),
-            key: 'minWithdrawal',
+            key: 'singleMinPayout',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.minWithdrawal ? row.minWithdrawal.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.singleMinPayout !== undefined ? row.singleMinPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('单笔最大出款金额'),
-            key: 'maxOutgoing',
+            key: 'singleMaxPayout',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.maxOutgoing ? row.maxOutgoing.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.singleMaxPayout !== undefined ? row.singleMaxPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('单笔最小收款金额'),
-            key: 'minReceipt',
+            key: 'singleMinReceive',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.minReceipt ? row.minReceipt.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.singleMinReceive !== undefined ? row.singleMinReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('单笔最大收款金额'),
-            key: 'maxReceipt',
+            key: 'singleMaxReceive',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.maxReceipt ? row.maxReceipt.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.singleMaxReceive !== undefined ? row.singleMaxReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('每月最大收款额度'),
-            key: 'maxCollection',
+            key: 'maxMonthlyDeposit',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.maxCollection ? row.maxCollection.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.maxMonthlyDeposit !== undefined ? row.maxMonthlyDeposit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('收款预警额度'),
-            key: 'collectionWarning',
+            key: 'paymentWarningAmount',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.collectionWarning ? row.collectionWarning.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.paymentWarningAmount !== undefined ? row.paymentWarningAmount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('当前收款金额'),
-            key: 'currentCollection',
+            key: 'currentPaymentAmount',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.currentCollection ? row.currentCollection.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.currentPaymentAmount !== undefined ? row.currentPaymentAmount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
         },
         {
             title: t('剩余可用额度'),
-            key: 'remainingCredit',
+            key: 'remainingAvailableCredit',
             align: 'center',
             width: 150,
             render(row) {
-                return row?.remainingCredit ? row.remainingCredit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+                return row?.remainingAvailableCredit !== undefined
+                    ? row.remainingAvailableCredit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
+                    : '-';
             },
         },
         {
             title: t('收款状态'),
-            key: 'collectionStatus',
+            key: 'status',
             align: 'center',
             width: 100,
+            render(row) {
+                if (row.status) {
+                    const status = STATUS.filter(status => status.value === row.status);
+                    if (status.length > 0) {
+                        return status[0].label;
+                    }
+                }
+                return '-';
+            },
         },
         {
             title: t('最后操作人'),
             key: 'updatedBy',
             align: 'center',
-            width: 150,
+            width: 100,
             render(row) {
                 return row.updatedBy === null ? row.createdBy : row.updatedBy;
             },
         },
         {
             title: t('最后更新时间'),
-            key: 'updatedTime',
+            key: 'updatedAt',
             align: 'center',
             width: 200,
         },
         {
             title: t('备注'),
-            key: 'remark',
+            key: 'remarks',
             align: 'center',
-            width: 400,
+            width: 300,
             ellipsis: {
                 tooltip: true,
             },
@@ -277,7 +293,7 @@
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
                             type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
+                            onClick={() => handleMap.delete(row.id)}
                             auth="delete"
                         />
                     </NSpace>
@@ -294,13 +310,13 @@
                 <n-input v-model:value="params.bankName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('银行卡号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.cardNumber" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.cardHolderName" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
-                <n-select class="w-150" v-model:value="params.uses" :options="USES" />
+                <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -337,7 +353,11 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <addEditModal
+            v-model:show="showModel"
+            @getData="getData"
+            :curItemdetail="curItemdetail"
+            :validBankChannelSettings="validBankChannelSettings" />
     </CommonPage>
 </template>
 
