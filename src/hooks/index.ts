@@ -13,7 +13,6 @@ import usePermission from './usePermission';
 import useCustomModal from './useCustomModal';
 import useCustomForm from './useCustomForm';
 import useMerchantsList from './useMerchantsList';
-import useCurrencyList from './useCurrencyList';
 import useAcitvityList from './useAcitvityList';
 import useWithdrawalList from './useWithdrawalList';
 import useTopupList from './useTopupList';
@@ -26,6 +25,7 @@ import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
 import useCarouselList from './useCarouselList';
 import useRedirectList from './useRedirectList';
+import useActiveActivities from './useActiveActivities';
 
 export {
     useBoolean,
@@ -43,7 +43,7 @@ export {
     useCustomModal,
     useCustomForm,
     useMerchantsList,
-    useCurrencyList,
+    useActiveActivities,
     useAcitvityList,
     useWithdrawalList,
     useTopupList,

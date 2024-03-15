@@ -31,7 +31,7 @@
             setLoading(false);
         }
     };
-    const _gerateParams = () => {
+    const _generateParams = () => {
         for (const key in params.value) {
             params.value[key] = props.curItemdetail.agentConfig[key];
         }
@@ -41,7 +41,7 @@
         () => props.curItemdetail.id,
         n => {
             if (n) {
-                _gerateParams();
+                _generateParams();
             }
         },
     );

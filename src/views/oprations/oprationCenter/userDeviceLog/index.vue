@@ -32,7 +32,6 @@
         handleQuery,
         handleReset,
         handleupdateRange,
-
         curItemdetail,
         showModel,
     } = useList<Request_API.userDeviceLogParams, Request_API.userDeviceLogRes>({
@@ -42,9 +41,9 @@
     });
 
     const handleShowModal = async (row: Request_API.userDeviceLogRes) => {
-        showModel.value = true;
         const { datas } = await getfindAllContact(row.deviceId);
-        curItemdetail.value = datas.data;
+        curItemdetail.value = datas.data ?? [];
+        showModel.value = true;
     };
     const columns: DataTableColumns<Request_API.userDeviceLogRes> = [
         {

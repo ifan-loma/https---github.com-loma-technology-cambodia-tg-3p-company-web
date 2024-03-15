@@ -1,13 +1,11 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postWheelofFortuneActiveStatistics } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
-    import { IconButton } from '~/src/components/custom';
 
     const { t } = useI18n();
 
-    const router = useRouter();
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
@@ -15,97 +13,86 @@
     const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
     const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<Request_API.activityStatsParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        startDate: '',
+        endDate: '',
     });
-    const dataType = ref('today');
+    const dataType = ref('');
 
-    const agentList = ['全部代理', '总代', '区域代理', '基础代理'].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const agentType = ref('全部代理');
-
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList<
+        Request_API.activityStatsParams,
+        Request_API.WheelofFortuneStatsRes
     >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postWheelofFortuneActiveStatistics,
+        rangeOptions: ['startDate', 'endDate'],
     });
 
-    const dataList = ref([
+    const columns: DataTableColumns<Request_API.WheelofFortuneStatsRes> = [
         {
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
-
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
-        {
-            title: t('代理账号'),
-            key: 'operationPageName',
+            title: t('日期'),
+            key: 'date',
             align: 'center',
-            width: 200,
+            width: 100,
         },
         {
-            title: t('代理级别'),
-            key: 'operationType',
+            title: t('抽奖人数/次数'),
+            key: 'lotteryPeopleNum',
             align: 'center',
-            width: 200,
+            width: 100,
+            render(row) {
+                return row.lotteryPeopleNum + '/' + row.lotteryNum;
+            },
         },
         {
-            title: t('上级代理'),
-            key: 'operationDescription',
+            title: t('免费转人数/次数'),
+            key: 'freeRotorPeopleNum',
             align: 'center',
-            width: 200,
+            width: 100,
+            render(row) {
+                return row.freeRotorPeopleNum + '/' + row.freeRotorNum;
+            },
         },
         {
-            title: t('下级代理数'),
+            title: t('超级转人数/次数'),
             key: 'operated',
             align: 'center',
-            width: 200,
+            width: 100,
+            render(row) {
+                return row.supperRotorPeopleNum + '/' + row.supperRotorNum;
+            },
         },
         {
-            title: t('团队会员数'),
-            key: 'operationTime',
+            title: t('免费转奖金金额'),
+            key: 'freeRotorAwardAmount',
             align: 'center',
-            width: 200,
+            width: 100,
         },
         {
-            title: t('活跃玩家数'),
-            key: 'operationBefore',
+            title: t('超级转会员花费金额'),
+            key: 'superRotorSpendAmount',
             align: 'center',
-            width: 200,
+            width: 100,
         },
         {
-            title: t('团队充值'),
-            key: 'operationAfter',
+            title: t('超级转奖金金额'),
+            key: 'superRotorAwardAmount',
             align: 'center',
-            width: 200,
+            width: 100,
         },
         {
-            title: t('团队提款'),
-            key: 'remark',
+            title: t('免费转VIP流水'),
+            key: 'freeVipAmount',
             align: 'center',
-            width: 200,
+            width: 100,
         },
         {
-            title: t('团队有效投注'),
-            key: 'remark',
+            title: t('超级转VIP流水'),
+            key: 'superVipAmount',
             align: 'center',
-            width: 200,
-        },
-        {
-            title: t('团队输赢'),
-            key: 'remark',
-            align: 'center',
-            width: 200,
+            width: 100,
         },
     ];
 
@@ -133,8 +120,8 @@
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.startDate = getToday().curdate;
+        params.value.endDate = getToday().curdate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
@@ -148,8 +135,8 @@
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.startDate = getYesterday().curdate;
+        params.value.endDate = getYesterday().curdate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
@@ -163,8 +150,8 @@
     };
 
     const getWeekDate = async () => {
-        params.value.operationStartDate = getWeek().startDate;
-        params.value.operationEndDate = getWeek().endDate;
+        params.value.startDate = getWeek().curWeekDate;
+        params.value.endDate = getWeek().curdate;
         range.value = [];
         range.value[0] = getWeek().startTime;
         range.value[1] = getWeek().endTime;
@@ -178,8 +165,8 @@
     };
 
     const getLastWeekDate = async () => {
-        params.value.operationStartDate = getLastWeek().startDate;
-        params.value.operationEndDate = getLastWeek().endDate;
+        params.value.startDate = getLastWeek().startDateWithoutTime;
+        params.value.endDate = getLastWeek().endDateWithoutTime;
         range.value = [];
         range.value[0] = getLastWeek().startTime;
         range.value[1] = getLastWeek().endTime;
@@ -193,8 +180,8 @@
     };
 
     const getMonthDate = async () => {
-        params.value.operationStartDate = getMonth().startDate;
-        params.value.operationEndDate = getMonth().endDate;
+        params.value.startDate = getMonth().curMonthDate;
+        params.value.endDate = getMonth().curdate;
         range.value = [];
         range.value[0] = getMonth().startTime;
         range.value[1] = getMonth().endTime;
@@ -208,8 +195,8 @@
     };
 
     const getLastMonthDate = async () => {
-        params.value.operationStartDate = getLastMonth().startDate;
-        params.value.operationEndDate = getLastMonth().endDate;
+        params.value.startDate = getLastMonth().startDateWithoutTime;
+        params.value.endDate = getLastMonth().endDateWithoutTime;
         range.value = [];
         range.value[0] = getLastMonth().startTime;
         range.value[1] = getLastMonth().endTime;
@@ -225,14 +212,12 @@
     const _handleReset = () => {
         handleReset;
         initRange();
-        dataType.value = 'today';
+        dataType.value = '';
     };
 
     const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
+        range.value = null;
     };
-
-    initRange();
 </script>
 
 <template>
@@ -303,8 +288,7 @@
         :loading="tableLoading"
         :columns="columns"
         :data="dataList"
-        :flex-height="undefined"
-        :remote="true" />
+        :flex-height="undefined" />
 </template>
 
 <style lang="scss" scoped></style>

@@ -1,13 +1,15 @@
 <script lang="ts" setup>
-    import { getactivityActiveList } from '@/api';
     import singleApiContestEventTemplate from '../singleApiContestEventTemplate/index.vue';
     import firstDepositDesignatedVenueEventTemplate from '../firstDepositDesignatedVenueEventTemplate/index.vue';
     import streamingSingleApiCampaignTemplates from '../streamingSingleApiCampaignTemplates/index.vue';
     import luckyWheel from '../luckyWheel/index.vue';
     import recharge from '../recharge/index.vue';
     import registration from '../registration/index.vue';
+    import { useActiveActivities } from '@/hooks';
+    import { getactivityActiveList } from '@/api';
 
     const { t } = useI18n();
+    const { activeActivities } = useActiveActivities();
 
     const tabs = [
         { label: t('幸运转盘The Lucky Wheel'), component: luckyWheel, name: 'luckyWheel' },
@@ -29,7 +31,6 @@
             name: 'streamingSingleApiCampaignTemplates',
         },
     ];
-
     const _getactivityActiveListDropDown = async () => {
         const { datas } = await getactivityActiveList();
     };
