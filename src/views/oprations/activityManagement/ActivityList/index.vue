@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList, useActiveActivities, useGameVenueList } from '@/hooks';
+    import { useList, useActiveActivities } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
 
     const router = useRouter();
@@ -9,9 +9,6 @@
     const { t } = useI18n();
 
     const { activeActivities } = useActiveActivities();
-
-    // console.log('activeActivities', activeActivities);
-    const { gameVenueList } = useGameVenueList();
 
     const params = ref<any>({
         pageNum: 1,

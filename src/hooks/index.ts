@@ -43,7 +43,6 @@ export {
     useCustomModal,
     useCustomForm,
     useMerchantsList,
-    useActiveActivities,
     useAcitvityList,
     useWithdrawalList,
     useTopupList,
@@ -56,4 +55,5 @@ export {
     usekeepAlive,
     useCarouselList,
     useRedirectList,
+    useActiveActivities,
 };
