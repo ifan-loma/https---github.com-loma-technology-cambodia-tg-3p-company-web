@@ -5,7 +5,7 @@
 </script>
 <script lang="tsx" setup>
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NTag, NSwitch } from 'naive-ui';
-    import { useList, useCurrencyList, useAcitvityList, usekeepAlive, useClipboard } from '@/hooks';
+    import { useList, useAcitvityList, usekeepAlive, useClipboard } from '@/hooks';
     import { addModal, editModal, resetPasswordModal } from './components';
     import {
         getfindAllMerchant,
@@ -58,7 +58,7 @@
         totalMember: 0,
         totalMerchant: 0,
     });
-    const { currencyList } = useCurrencyList();
+    const currencyList = [];
     const { acitvitiesList } = useAcitvityList();
 
     const {
