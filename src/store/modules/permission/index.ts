@@ -65,8 +65,8 @@ export const usePermissionStore = defineStore('permissionStore', {
                     return pre;
                 }, []);
             };
-            // this.generateRoutes(generateRoutes(this.userMenus, asyncRoutes));
-            this.generateRoutes(asyncRoutes);
+            this.generateRoutes(generateRoutes(this.userMenus, asyncRoutes));
+            // this.generateRoutes(asyncRoutes);
         },
         resetPermission() {
             this.$reset();
