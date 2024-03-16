@@ -10,9 +10,13 @@
             detailUrl: '',
             targetType: 0,
             periodType: 0,
-            activityTimeStart: '2024-03-08 23:59:59',
+            // activityTimeStart: '2024-03-08 23:59:59',
+            // activityTimeEnd: '',
+            // showDatetimeStart: '2024-04-08 00:00:00',
+            // showDatetimeEnd: '',
+            activityTimeStart: '',
             activityTimeEnd: '',
-            showDatetimeStart: '2024-04-08 23:59:59',
+            showDatetimeStart: '',
             showDatetimeEnd: '',
         },
         rule: {
@@ -40,11 +44,12 @@
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
         { name: 'rule', label: t('财务信息'), content: ruleConfig },
-        { name: 'frontend', label: t('前端配置'), content: frontendConfig },
-        { name: 'content', label: t('前端配置'), content: contentConfig },
+        // { name: 'frontend', label: t('前端配置'), content: frontendConfig },
+        // { name: 'content', label: t('前端配置'), content: contentConfig },
     ];
 
     const updateData = (data, tabName) => {
+        console.log('55555555555', data, tabName);
         tabData[tabName] = data;
     };
 
@@ -68,8 +73,8 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :is="tab.content" :data="tabData[tab.name]" @update:data="updateData"></component>
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+                <component :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>

@@ -13,14 +13,15 @@
     const { t } = useI18n();
 
     const tabs = [
-        { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate' },
-        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate' },
-        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate' },
         {
             label: t('首存活动first deposit activity '),
             component: firstDepositActivityTemplate,
             name: 'firstDepositActivityTemplate',
         },
+        { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate' },
+        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate' },
+        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate' },
+
         {
             label: t('单一api竞赛活动turnover '),
             component: turnoverActivityTemplate,

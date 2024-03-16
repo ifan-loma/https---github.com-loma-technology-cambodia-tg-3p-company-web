@@ -240,3 +240,8 @@ export const postupdateActivityStatus = makeRequest<Request_API.customerServiceR
     url: MERCHANT_PREFIX + 'merchant/active/update/status',
     method: METHODS,
 });
+
+export const postactivityActiveList = makeRequest<any>({
+    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
+    method: METHODS,
+});
