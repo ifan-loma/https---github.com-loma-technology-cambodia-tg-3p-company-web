@@ -118,7 +118,7 @@ export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Re
 });
 
 export const getfindAllContact = (deviceid: string) => {
-    return makeRequest<Request_API.pageType<Request_API.addMerchantRes>>({
+    return makeRequest<Request_API.pageType<Request_API.addMerchantRes[]>>({
         url: MERCHANT_PREFIX + `login/device/findAllContact/${deviceid}`,
         method: METHODS,
     })();
