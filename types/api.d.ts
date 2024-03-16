@@ -1476,4 +1476,15 @@ declare namespace Request_API {
         target: number;
         loading?: boolean;
     }
+
+    interface getVipManageconfigParams {
+        degradeDuePeriod: number;
+        dailyRewardMultiplier: number;
+        upgradeRewardMultiplier: number;
+        checked: boolean;
+    }
+    interface getVipManageconfigRes {
+        degradeDuePeriod: number;
+        dailyRewardMultiplier: number;
+        upgradeRewardMultiplier: number;
 }

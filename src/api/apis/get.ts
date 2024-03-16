@@ -142,3 +142,7 @@ export const getfindCustomerService = makeRequest<Request_API.customerServiceRes
     url: MERCHANT_PREFIX + 'customer/service/findAll',
     method: METHODS,
 });
+export const getVipManageconfig = makeRequest<Request_API.getVipManageconfigRes>({
+    url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
+    method: METHODS,
+});
