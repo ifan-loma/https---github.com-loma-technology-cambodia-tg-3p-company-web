@@ -115,10 +115,10 @@
             </n-form-item>
             <template v-if="!isEdit">
                 <n-form-item :label="$t('密码')" path="password">
-                    <n-input v-model:value="params.password" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
+                    <CustomInput v-model:value="params.password" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
                 </n-form-item>
                 <n-form-item :label="$t('确认密码')" path="confirmPassword">
-                    <n-input v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
+                    <CustomInput v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('角色')" path="roleId">

@@ -896,8 +896,8 @@ declare namespace Request_API {
         kkOwnStatus?: number;
         gameEnable?: number;
         gameCategoryId?: number | null;
-        cashBackRatio: number | null;
-        cashBackRatioStatus: number | boolean;
+        cashBackRatio?: number | null;
+        cashBackRatioStatus?: number | boolean;
         loading?: boolean;
     }
 

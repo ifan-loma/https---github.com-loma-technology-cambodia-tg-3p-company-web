@@ -1,4 +1,3 @@
-createAgent;
 import commissionShareRatio from './commissionShareRatio.vue';
 import createAgent from './createAgent.vue';
 import resetPassword from './resetPassword.vue';

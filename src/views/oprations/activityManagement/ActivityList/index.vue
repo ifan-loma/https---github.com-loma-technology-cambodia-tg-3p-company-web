@@ -148,19 +148,19 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('活动名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动模板')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.activeType" :options="activeActivities" />
             </n-form-item>
             <n-form-item :label="$t('活动主标题')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.status" :options="status" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
