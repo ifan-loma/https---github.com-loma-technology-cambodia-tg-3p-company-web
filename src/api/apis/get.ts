@@ -107,10 +107,6 @@ export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[
     url: MERCHANT_PREFIX + 'application/setting',
     method: METHODS,
 });
-export const getactivityActiveList_1 = makeRequest<any>({
-    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
-    method: METHODS,
-});
 
 export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
     url: MERCHANT_PREFIX + 'login/device/findAll',

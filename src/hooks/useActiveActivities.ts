@@ -1,10 +1,10 @@
-import { getactivityActiveList_1 } from '@/api';
+import { postactivityActiveList } from '@/api';
 
 export default function useActiveActivities() {
     const activeActivities = ref<any[]>([]);
 
     const _getactivityActiveListDropDown = async () => {
-        const { datas } = await getactivityActiveList_1();
+        const { datas } = await postactivityActiveList();
 
         activeActivities.value = datas.data || [];
     };

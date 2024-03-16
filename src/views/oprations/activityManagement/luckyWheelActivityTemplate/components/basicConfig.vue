@@ -38,7 +38,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="ip">
-                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <CustomInput v-model:value="params.mainTitleCn" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动主标题-中文')" :required="true" path="ip">
                     <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')" />

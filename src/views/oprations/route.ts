@@ -95,33 +95,6 @@ export default {
                     isHidden: true,
                 },
                 {
-                    name: 'firstDepositDesignatedVenueEventTemplate',
-                    path: 'firstDepositDesignatedVenueEventTemplate',
-                    component: () => import('./activityManagement/firstDepositDesignatedVenueEventTemplate/index.vue'),
-                    meta: {
-                        title: '首存指定场馆活动模板',
-                    },
-                    isHidden: true,
-                },
-                {
-                    name: 'singleApiContestEventTemplate',
-                    path: 'singleApiContestEventTemplate',
-                    component: () => import('./activityManagement/singleApiContestEventTemplate/index.vue'),
-                    meta: {
-                        title: '单一API比赛活动模板',
-                    },
-                    isHidden: true,
-                },
-                {
-                    name: 'streamingSingleApiCampaignTemplates',
-                    path: 'streamingSingleApiCampaignTemplates',
-                    component: () => import('./activityManagement/streamingSingleApiCampaignTemplates/index.vue'),
-                    meta: {
-                        title: '流水单一API活动模板',
-                    },
-                    isHidden: true,
-                },
-                {
                     name: 'recordOfActivities',
                     path: 'recordOfActivities',
                     component: () => import('./activityManagement/recordOfActivities/index.vue'),
