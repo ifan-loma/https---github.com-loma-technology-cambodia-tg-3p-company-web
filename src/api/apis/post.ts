@@ -109,11 +109,6 @@ export const postqueryGameListBasedonVenue = makeRequest<any, any>({
     method: METHODS,
 });
 
-export const gameVenueSave = makeRequest<null, Request_API.GameVenue>({
-    url: COMPANY_PREFIX + 'gameVenue/add',
-    method: METHODS,
-});
-
 export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
     url: MERCHANT_PREFIX + 'gameVenue/queryGameVenuePage',
     method: METHODS,
@@ -121,16 +116,6 @@ export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.Gam
 
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: MERCHANT_PREFIX + 'game/queryMerchantListPage',
-    method: METHODS,
-});
-
-export const gameSave = makeRequest<null, Request_API.Game>({
-    url: COMPANY_PREFIX + 'game/add',
-    method: METHODS,
-});
-
-export const getGameCategoryList = makeRequest<Request_API.pageType<Request_API.GameCategory[]>>({
-    url: COMPANY_PREFIX + 'gameCategory/queryListPage',
     method: METHODS,
 });
 
@@ -165,7 +150,7 @@ export const postqueryactivitiesList = makeRequest<any, any>({
     method: METHODS,
 });
 export const saveTemplate = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + 'active/saveOrUpdate',
+    url: MERCHANT_PREFIX + 'merchant/active/saveOrUpdate',
     method: METHODS,
 });
 

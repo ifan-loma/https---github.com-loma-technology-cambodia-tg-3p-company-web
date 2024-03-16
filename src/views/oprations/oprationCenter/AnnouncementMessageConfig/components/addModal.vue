@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameVenueSave, gameVenueUpdate } from '@/api';
 
     interface Props {
         show: boolean;
@@ -88,12 +87,12 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            if (isEdit.value) {
-                await gameVenueUpdate({ params: params.value });
-            } else {
-                await gameVenueSave({ params: params.value });
-            }
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            // if (isEdit.value) {
+            //     await gameVenueUpdate({ params: params.value });
+            // } else {
+            //     await gameVenueSave({ params: params.value });
+            // }
+            // window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {

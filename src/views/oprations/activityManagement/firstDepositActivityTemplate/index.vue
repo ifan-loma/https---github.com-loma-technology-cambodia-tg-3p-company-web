@@ -4,7 +4,7 @@
     const { t } = useI18n();
     const tabData = {
         basic: {
-            activeTemplateType: 1,
+            activeType: 1,
             activityName: '',
             mainTitleCn: '',
             detailUrl: '',
@@ -44,8 +44,8 @@
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
         { name: 'rule', label: t('财务信息'), content: ruleConfig },
-        // { name: 'frontend', label: t('前端配置'), content: frontendConfig },
-        // { name: 'content', label: t('前端配置'), content: contentConfig },
+        { name: 'frontend', label: t('前端配置'), content: frontendConfig },
+        { name: 'content', label: t('前端配置'), content: contentConfig },
     ];
 
     const updateData = (data, tabName) => {

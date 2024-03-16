@@ -92,8 +92,6 @@
         try {
             if (isEdit.value) {
                 await gameUpdate({ params: params.value });
-            } else {
-                await gameSave({ params: params.value });
             }
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
