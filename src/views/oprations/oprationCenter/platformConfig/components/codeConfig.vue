@@ -56,29 +56,30 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-300">
-        <h1 class="mb-20 flex-y-center text-20">
-            <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-            {{ props.label }}
-        </h1>
-
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('打码清零点设置')" :required="true" path="turnoverResetSettingValue">
-                <n-input-number v-model:value="params.turnoverResetSettingValue" :showButton="false" />
-            </n-form-item>
-            <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
-                <n-input-number v-model:value="params.turnoverMagnificationValue" :showButton="false" />
-            </n-form-item>
-
-            <n-space justify="center">
-                <n-button type="success" @click="submit" :loading="loading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" />
-                    </template>
-                    {{ $t('保存') }}
-                </n-button>
-            </n-space>
-        </CustomForm>
+    <n-card class="flex-1 p-5 max-w-1000">
+        <n-space vertical size="large">
+            <h1 class="flex-y-center text-20">
+                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
+                {{ props.label }}
+            </h1>
+            <p class="color-#ef9f1d">{{ $t('温馨提示：当用户余额小于当前设置值时，用户剩余打码量清零') }}</p>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-form-item :label="$t('打码清零点设置')" :required="true" path="turnoverResetSettingValue">
+                    <n-input-number v-model:value="params.turnoverResetSettingValue" :showButton="false" />
+                </n-form-item>
+                <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
+                    <n-input-number v-model:value="params.turnoverMagnificationValue" :showButton="false" />
+                </n-form-item>
+                <n-space justify="center">
+                    <n-button type="success" @click="submit" :loading="loading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:check-circle-outlined" />
+                        </template>
+                        {{ $t('保存') }}
+                    </n-button>
+                </n-space>
+            </CustomForm>
+        </n-space>
     </n-card>
 </template>
 
