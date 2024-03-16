@@ -126,7 +126,7 @@
                 <n-select class="w-180" type="text" v-model:value="params.nameFlag" :options="options" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.walletName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.walletName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

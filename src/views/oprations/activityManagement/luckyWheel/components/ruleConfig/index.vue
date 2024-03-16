@@ -99,22 +99,22 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
                         <template #prefix>
                             {{ $t('登陆送') }}
                         </template>
                         <template #suffix>{{ $t('次抽奖') }}</template>
-                    </n-input>
+                    </CustomInput>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
                         <template #prefix>
                             {{ $t('没花费') }}
                         </template>
                         <template #suffix>{{ $t('元 送1次抽奖') }}</template>
-                    </n-input>
+                    </CustomInput>
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
@@ -128,9 +128,9 @@
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
                         <template #suffix>{{ $t('倍') }}</template>
-                    </n-input>
+                    </CustomInput>
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
