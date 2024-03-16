@@ -59,30 +59,32 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-300">
-        <h1 class="mb-20 flex-y-center text-20">
-            <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-            {{ props.label }}
-        </h1>
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('人人代一级')" :required="true" path="agentRebateLevel1">
-                <n-input-number v-model:value="params.agentRebateLevel1" :showButton="false" />
-            </n-form-item>
-            <n-form-item :label="$t('人人代二级')" :required="true" path="agentRebateLevel2">
-                <n-input-number v-model:value="params.agentRebateLevel2" :showButton="false" />
-            </n-form-item>
-            <n-form-item :label="$t('人人代三级')" :required="true" path="agentRebateLevel3">
-                <n-input-number v-model:value="params.agentRebateLevel3" :showButton="false" />
-            </n-form-item>
-            <n-space justify="center">
-                <n-button type="success" @click="submit" :loading="loading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:save-outlined" />
-                    </template>
-                    {{ $t('保存') }}
-                </n-button>
-            </n-space>
-        </CustomForm>
+    <n-card class="flex-1 p-5 max-w-1000">
+        <n-space vertical size="large">
+            <h1 class="flex-y-center text-20">
+                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
+                {{ props.label }}
+            </h1>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-form-item :label="$t('人人代一级')" :required="true" path="agentRebateLevel1">
+                    <n-input-number v-model:value="params.agentRebateLevel1" :showButton="false" />
+                </n-form-item>
+                <n-form-item :label="$t('人人代二级')" :required="true" path="agentRebateLevel2">
+                    <n-input-number v-model:value="params.agentRebateLevel2" :showButton="false" />
+                </n-form-item>
+                <n-form-item :label="$t('人人代三级')" :required="true" path="agentRebateLevel3">
+                    <n-input-number v-model:value="params.agentRebateLevel3" :showButton="false" />
+                </n-form-item>
+                <n-space justify="center">
+                    <n-button type="success" @click="submit" :loading="loading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('保存') }}
+                    </n-button>
+                </n-space>
+            </CustomForm>
+        </n-space>
     </n-card>
 </template>
 

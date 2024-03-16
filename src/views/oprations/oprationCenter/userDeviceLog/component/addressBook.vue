@@ -4,7 +4,7 @@
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.addressBookRes[]> | [];
+        curItemList: Request_API.addMerchantRes[];
     }
 
     interface Emits {
@@ -36,6 +36,6 @@
 
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="$t('通讯录')" :loading="modalLoading" :hidenfooter="true">
-        <CustomdataTable :single-line="false" :columns="columns" :data="props.curItemdetail" :flex-height="undefined" :loading="loading" />
+        <CustomdataTable :single-line="false" :columns="columns" :data="props.curItemList" :flex-height="undefined" :loading="loading" />
     </CustomModal>
 </template>

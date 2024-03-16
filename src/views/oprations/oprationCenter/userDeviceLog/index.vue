@@ -16,41 +16,38 @@
         creationTimeFrom: '',
         creationTimeTo: '',
         status: '',
-        searchInput: '',
-        searchType: 1,
+        deviceModel: '',
+        loginIp: '',
         page: 1,
         limit: 20,
     });
 
-    const {
-        range,
-        dataList,
-        tableLoading,
-        searchLoading,
-        resetLoading,
-        pagination,
-        handleQuery,
-        handleReset,
-        handleupdateRange,
-        curItemdetail,
-        showModel,
-    } = useList<Request_API.userDeviceLogParams, Request_API.userDeviceLogRes>({
-        params,
-        queryMethod: getfindAllUserDevices,
-        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-    });
+    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, showModel } =
+        useList<Request_API.userDeviceLogParams, Request_API.userDeviceLogRes>({
+            params,
+            queryMethod: getfindAllUserDevices,
+            rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
+        });
+
+    const curItemList = ref<Request_API.addMerchantRes[]>([]);
 
     const handleShowModal = async (row: Request_API.userDeviceLogRes) => {
-        const { datas } = await getfindAllContact(row.deviceId);
-        curItemdetail.value = datas.data ?? [];
-        showModel.value = true;
+        row.loading = true;
+        try {
+            const { datas } = await getfindAllContact(row.deviceId);
+            curItemList.value = datas.data ?? [];
+            showModel.value = true;
+        } finally {
+            row.loading = false;
+        }
     };
+
     const columns: DataTableColumns<Request_API.userDeviceLogRes> = [
         {
             title: t('设备厂商'),
             key: 'vendorName',
             align: 'center',
-            width: 200,
+            width: 150,
             fixed: 'left',
         },
         {
@@ -60,10 +57,16 @@
             width: 150,
         },
         {
+            title: t('系统版本号'),
+            key: 'deviceVersion',
+            align: 'center',
+            width: 150,
+        },
+        {
             title: t('udid'),
             key: 'deviceId',
             align: 'center',
-            width: 150,
+            width: 200,
         },
         {
             title: t('创建时间'),
@@ -104,10 +107,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('IP')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.searchInput" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.loginIp" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('设备型号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.searchInput" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.deviceModel" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('操作时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -117,7 +120,6 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -131,8 +133,15 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
-        <addressBook v-model:show="showModel" :curItemdetail="curItemdetail" />
+        <CustomdataTable
+            fixedWidth
+            :pagination="pagination"
+            :single-line="false"
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :remote="true" />
+        <addressBook v-model:show="showModel" :curItemList="curItemList" />
     </CommonPage>
 </template>
 
