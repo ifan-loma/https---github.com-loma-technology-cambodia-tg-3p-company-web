@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameSave, gameUpdate } from '@/api';
+    import { gameUpdate } from '@/api';
 
     interface Props {
         show: boolean;

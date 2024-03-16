@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameSave, gameUpdate } from '@/api';
+    import { gameUpdate } from '@/api';
 
     interface Props {
         show: boolean;
@@ -90,8 +90,6 @@
         try {
             if (isEdit.value) {
                 await gameUpdate({ params: params.value });
-            } else {
-                await gameSave({ params: params.value });
             }
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
