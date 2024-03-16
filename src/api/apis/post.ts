@@ -109,11 +109,6 @@ export const postqueryGameListBasedonVenue = makeRequest<any, any>({
     method: METHODS,
 });
 
-export const gameVenueSave = makeRequest<null, Request_API.GameVenue>({
-    url: COMPANY_PREFIX + 'gameVenue/add',
-    method: METHODS,
-});
-
 export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
     url: MERCHANT_PREFIX + 'gameVenue/queryGameVenuePage',
     method: METHODS,
@@ -124,16 +119,6 @@ export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>
     method: METHODS,
 });
 
-export const gameSave = makeRequest<null, Request_API.Game>({
-    url: COMPANY_PREFIX + 'game/add',
-    method: METHODS,
-});
-
-export const getGameCategoryList = makeRequest<Request_API.pageType<Request_API.GameCategory[]>>({
-    url: COMPANY_PREFIX + 'gameCategory/queryListPage',
-    method: METHODS,
-});
-
 export const gameCategorySave = makeRequest<null, Request_API.GameCategory>({
     url: COMPANY_PREFIX + 'gameCategory/add',
     method: METHODS,
@@ -141,11 +126,6 @@ export const gameCategorySave = makeRequest<null, Request_API.GameCategory>({
 
 export const gameCategoryUpdate = makeRequest<null, Request_API.GameCategory>({
     url: COMPANY_PREFIX + 'gameCategory/update',
-    method: METHODS,
-});
-
-export const postsaveTemplate = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, Request_API.saveTemplateParams>({
-    url: MERCHANT_PREFIX + 'active/template/save',
     method: METHODS,
 });
 
@@ -170,7 +150,7 @@ export const postqueryactivitiesList = makeRequest<any, any>({
     method: METHODS,
 });
 export const saveTemplate = makeRequest<any, any>({
-    url: MERCHANT_PREFIX + 'active/template/save',
+    url: MERCHANT_PREFIX + 'merchant/active/saveOrUpdate',
     method: METHODS,
 });
 
@@ -243,5 +223,10 @@ export const postactivityRecordsList = makeRequest<Request_API.activityRecordsPa
 });
 export const postupdateActivityStatus = makeRequest<Request_API.customerServiceRes[]>({
     url: MERCHANT_PREFIX + 'merchant/active/update/status',
+    method: METHODS,
+});
+
+export const postactivityActiveList = makeRequest<any>({
+    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
     method: METHODS,
 });

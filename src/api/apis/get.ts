@@ -107,10 +107,6 @@ export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[
     url: MERCHANT_PREFIX + 'application/setting',
     method: METHODS,
 });
-export const getactivityActiveList_1 = makeRequest<any>({
-    url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
-    method: METHODS,
-});
 
 export const postMerchantVipManagementLanguages = makeRequest<Request_API.MerchantVipManagementLanguages[]>({
     url: MERCHANT_PREFIX + 'merchant/vip/management/languages',
@@ -123,7 +119,7 @@ export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Re
 });
 
 export const getfindAllContact = (deviceid: string) => {
-    return makeRequest<Request_API.pageType<Request_API.addMerchantRes>>({
+    return makeRequest<Request_API.pageType<Request_API.addMerchantRes[]>>({
         url: MERCHANT_PREFIX + `login/device/findAllContact/${deviceid}`,
         method: METHODS,
     })();

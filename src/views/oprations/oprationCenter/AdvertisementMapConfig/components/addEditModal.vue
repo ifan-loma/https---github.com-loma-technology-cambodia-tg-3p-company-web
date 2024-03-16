@@ -153,6 +153,7 @@
     );
 </script>
 <template>
+    {{ console.log('range', range) }}
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('轮播图排序')" path="carouselAreaId">

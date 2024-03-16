@@ -1277,8 +1277,8 @@ declare namespace Request_API {
         status: string | null;
         creationTimeFrom: string;
         creationTimeTo: string;
-        searchInput: string;
-        searchType: number;
+        deviceModel: string;
+        loginIp: string;
         page: number;
         limit: number;
     }
