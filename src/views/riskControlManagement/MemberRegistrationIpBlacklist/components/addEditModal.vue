@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    import { postSaveRegistrationIp, putupdateIP } from '@/api';
+    import { createBlackListRegistrationIp, putupdateIP } from '@/api';
 
     interface Props {
         show: boolean;
@@ -40,7 +40,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveRegistrationIp({ params: params.value });
+            isEdit.value ? await putupdateIP({ params: params.value }) : await createBlackListRegistrationIp({ params: params.value });
             window.$notification?.success({ title: isEdit.value ? t('编辑黑名单') : t('新增黑名单'), duration: 1000 });
             showModal.value = false;
             emit('getData');
