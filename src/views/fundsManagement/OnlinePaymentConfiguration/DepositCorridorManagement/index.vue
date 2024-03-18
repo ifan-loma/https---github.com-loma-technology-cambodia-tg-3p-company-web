@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps } from '@/api';
+    import { depositChannelList } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -67,7 +67,7 @@
         getData,
     } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: depositChannelList,
         rangeOptions: ['startTime', 'endTime'],
     });
 

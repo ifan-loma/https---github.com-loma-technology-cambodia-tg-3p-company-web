@@ -2,22 +2,22 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-12 15:57:09
+ * @LastEditTime: 2024-03-15 19:21:17
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
+    import { getVipManageconfig } from '@/api';
+    import { useLoading } from '@/hooks';
     import { NSpace, NSwitch } from 'naive-ui';
 
     const { t } = useI18n();
 
-    interface paramsType {
-        userId: string;
-        checked: boolean;
-    }
-
-    const searchFrom = ref<paramsType>({
-        userId: '',
+    const { setLoading } = useLoading();
+    const searchFrom = ref<Request_API.getVipManageconfigParams>({
+        dailyRewardMultiplier: 0,
+        degradeDuePeriod: 0,
+        upgradeRewardMultiplier: 0,
         checked: true,
     });
 
@@ -100,128 +100,123 @@
             console.log(rowData);
         },
     });
-    const tableData = ref([
-        {
-            name: '*晋级有效流水',
-            VIP1: 0,
-            VIP2: 1000,
-            VIP3: 2000,
-            VIP4: 3000,
-            VIP5: 4000,
-            VIP6: 5000,
-            VIP7: 6000,
-            VIP8: 7000,
-            VIP9: 8000,
-            VIP10: 9000,
-            status: true,
-            loading: false,
-        },
-        {
-            name: '*晋级累计存款',
-            VIP1: 0,
-            VIP2: 1000,
-            VIP3: 2000,
-            VIP4: 3000,
-            VIP5: 4000,
-            VIP6: 5000,
-            VIP7: 6000,
-            VIP8: 7000,
-            VIP9: 8000,
-            VIP10: 9000,
-            status: false,
-            loading: false,
-        },
-        {
-            name: '*保级有效流水',
-            VIP1: 0,
-            VIP2: 1000,
-            VIP3: 2000,
-            VIP4: 3000,
-            VIP5: 4000,
-            VIP6: 5000,
-            VIP7: 6000,
-            VIP8: 7000,
-            VIP9: 8000,
-            VIP10: 9000,
-            status: false,
-            loading: false,
-        },
-        {
-            name: '*每日奖励',
-            VIP1: 0,
-            VIP2: 1000,
-            VIP3: 2000,
-            VIP4: 3000,
-            VIP5: 4000,
-            VIP6: 5000,
-            VIP7: 6000,
-            VIP8: 7000,
-            VIP9: 8000,
-            VIP10: 9000,
-            status: false,
-            loading: false,
-        },
-        {
-            name: '*晋级奖励',
-            VIP1: 0,
-            VIP2: 1000,
-            VIP3: 2000,
-            VIP4: 3000,
-            VIP5: 4000,
-            VIP6: 5000,
-            VIP7: 6000,
-            VIP8: 7000,
-            VIP9: 8000,
-            VIP10: 9000,
-            status: false,
-            loading: false,
-        },
-    ]);
+    // const tableName = [
+    //     t('*晋级有效流水'),
+    //     t('*晋级累计存款'),
+    //     t('*保级有效流水'),
+    //     t('*每日奖励'),
+    //     t('*晋级奖励'),
+    //     t('*晋级有效流水'),
+    //     t('*晋级有效流水'),
+    //     t('*晋级有效流水'),
+    // ];
+
+    interface tableDataType {
+        name: string;
+        VIP1: number;
+        VIP2: number;
+        VIP3: number;
+        VIP4: number;
+        VIP5: number;
+        VIP6: number;
+        VIP7: number;
+        VIP8: number;
+        VIP9: number;
+        VIP10: number;
+        status: number;
+        loading: false;
+    }
+    const tableData = ref<tableDataType[]>([]);
 
     const rules = {
-        userId: [{ required: true, trigger: ['blur', 'input'], message: '请输入 inputValue' }],
+        dailyRewardMultiplier: [{ required: true, trigger: ['blur', 'input'], message: '请输入每日奖励打码倍率' }],
+        degradeDuePeriod: [{ required: true, trigger: ['blur', 'input'], message: '请输入保级天数' }],
+        upgradeRewardMultiplier: [{ required: true, trigger: ['blur', 'input'], message: '请输入升级奖励打码倍率' }],
     };
+
+    const getData = async () => {
+        setLoading(true);
+        try {
+            const res = await getVipManageconfig();
+            console.log(res);
+            searchFrom.value.dailyRewardMultiplier = res.datas.dailyRewardMultiplier;
+            console.log(res);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    onMounted(() => {
+        getData();
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-data-table :columns="columns" :data="tableData"></n-data-table>
-        <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" label-width="160" class="mt-10">
-            <n-form-item :label="$t('保级天数')" path="userId" require-mark-placement="left">
-                <n-input v-model:value="searchFrom.userId" :placeholder="$t('请输入')" class="!w-240">
-                    <template #suffix>
-                        {{ $t('天') }}
-                    </template>
-                </n-input>
-                <span class="text-red-500 pl-10">{{ $t('温馨提示：玩家需要在设定的天数内完成指定的流水指标') }}</span>
-            </n-form-item>
-            <n-form-item :label="$t('每日奖励打码倍率')" path="userId" require-mark-placement="left">
-                <n-input v-model:value="searchFrom.userId" :placeholder="$t('请输入')" class="!w-240"></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('升级奖励打码倍率')" path="userId" require-mark-placement="left">
-                <n-input v-model:value="searchFrom.userId" :placeholder="$t('请输入')" class="!w-240"></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('显示开关')" require-mark-placement="left">
-                <n-switch v-model:value="searchFrom.checked">
-                    <template #checked>{{ $t('开启') }}</template>
-                    <template #unchecked>{{ $t('关闭') }}</template>
-                </n-switch>
-            </n-form-item>
-            <span class="mb-20">{{ $t('说明（配置前端vip页面的说明信息，支持多种语言）：') }}</span>
+        <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
+        <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
+            <n-space justify="space-between" class="">
+                <n-form-item label-width="auto" :label="$t('保级天数')" path="degradeDuePeriod" require-mark-placement="left">
+                    <n-space vertical>
+                        <n-input-number
+                            v-model:value="searchFrom.degradeDuePeriod"
+                            min="0"
+                            :precision="0"
+                            :placeholder="$t('请输入保级天数')"
+                            class="!w-220">
+                            <template #suffix>
+                                {{ $t('天') }}
+                            </template>
+                        </n-input-number>
+                        <div class="text-red-500 text-12">{{ $t('*温馨提示：玩家需要在设定的天数内完成指定的流水指标') }}</div>
+                    </n-space>
+                </n-form-item>
+                <n-form-item label-width="140" :label="$t('每日奖励打码倍率')" path="dailyRewardMultiplier" require-mark-placement="left">
+                    <n-input-number
+                        v-model:value="searchFrom.dailyRewardMultiplier"
+                        :placeholder="$t('请输入每日奖励打码倍率')"
+                        min="0"
+                        :precision="0"
+                        class="!w-220"></n-input-number>
+                </n-form-item>
+                <n-form-item label-width="140" :label="$t('升级奖励打码倍率')" path="upgradeRewardMultiplier" require-mark-placement="left">
+                    <n-input-number
+                        v-model:value="searchFrom.upgradeRewardMultiplier"
+                        :placeholder="$t('请输入升级奖励打码倍率')"
+                        min="0"
+                        :precision="0"
+                        class="!w-220"></n-input-number>
+                </n-form-item>
+            </n-space>
+            <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
+            <n-space justify="space-between" class="mb-10">
+                <span class="font-bold text-14">{{ $t('说明（配置前端vip页面的说明信息，支持多种语言）：') }}</span>
+                <div class="flex items-center">
+                    <span>{{ $t('显示开关') }}：</span>
+                    <n-switch v-model:value="searchFrom.checked">
+                        <template #checked>{{ $t('开启') }}</template>
+                        <template #unchecked>{{ $t('关闭') }}</template>
+                    </n-switch>
+                </div>
+            </n-space>
+
             <n-form-item :label="$t('中文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" show-count></n-input>
+                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
             </n-form-item>
             <n-form-item :label="$t('英文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" show-count></n-input>
+                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
             </n-form-item>
             <n-form-item :label="$t('马来文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" show-count></n-input>
+                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
             </n-form-item>
             <n-form-item :label="$t('泰语') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" show-count></n-input>
+                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
             </n-form-item>
             <n-form-item :label="$t('柬埔寨语') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" show-count></n-input>
+                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
             </n-form-item>
             <n-form-item>
                 <n-button type="info">

@@ -41,6 +41,21 @@ export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
 });
 
 export const gameUpdate = makeRequest<null, Request_API.Game>({
-    url: BACKEND_PREFIX + 'game/update',
+    url: MERCHANT_PREFIX + 'game/update',
     method: METHODS,
 });
+
+export const updateBankChannelSetting = ({ params }) =>
+    makeRequest<Request_API.Bank>({
+        url: MERCHANT_PREFIX + 'bankChannelSettings/updateBankChannelSettings/' + params.id,
+        method: METHODS,
+        params,
+    })();
+
+export const updateBankChannelManagement = ({ params }) =>
+    makeRequest<Request_API.Bank>({
+        url: MERCHANT_PREFIX + 'bankCardManagement/updateBankCardManagement/' + params.id,
+        method: METHODS,
+        params,
+    })();
+

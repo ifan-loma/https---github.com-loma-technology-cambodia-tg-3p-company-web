@@ -163,17 +163,17 @@
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('名称')">
-                    <n-input class="!w-150" type="text" v-model:value="params.serviceName" :placeholder="$t('请输入')" />
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceName" :placeholder="$t('请输入')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号')">
-                    <n-input class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('请输入')" />
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('请输入')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
                     <n-select class="!w-120" v-model:value="params.status" :options="status" />
                 </n-form-item>
 
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('链接')">
-                    <n-input class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
                 </n-form-item>
 
                 <n-button type="success" @click="handleQuery" :loading="searchLoading">

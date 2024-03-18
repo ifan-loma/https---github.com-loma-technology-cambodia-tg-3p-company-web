@@ -5,9 +5,11 @@
 
     interface Props {
         height: number;
+        value: string;
     }
 
-    withDefaults(defineProps<Props>(), { height: 300 });
+    const props = withDefaults(defineProps<Props>(), { height: 300 });
+    const emit = defineEmits<Emits>();
 
     const { locale } = useI18n();
 
@@ -31,6 +33,24 @@
         if (editor == null) return;
         editor.destroy();
     });
+
+    interface Emits {
+        (e: 'update:value', val: string): void;
+        (e: 'blur'): void;
+    }
+
+    const inpValue = computed<string>({
+        get() {
+            return props.value as string;
+        },
+        set(val: string) {
+            emit('update:value', val);
+        },
+    });
+
+    const handleBlur = () => {
+        emit('blur');
+    };
 </script>
 
 <template>
@@ -38,10 +58,11 @@
         <Toolbar style="border-bottom: 1px solid #ccc" :editor="editorRef" :defaultConfig="toolbarConfig" mode="simple" />
         <Editor
             :style="`height: ${height}px; overflow-y: hidden`"
-            v-model="valueHtml"
+            v-model="inpValue"
             :defaultConfig="editorConfig"
             mode="simple"
-            @onCreated="handleCreated" />
+            @onCreated="handleCreated"
+            @onBlur="handleBlur" />
     </n-card>
 </template>
 

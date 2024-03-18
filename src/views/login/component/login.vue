@@ -82,7 +82,7 @@
 <template>
     <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-20">
         <n-form-item path="username">
-            <n-input
+            <CustomInput
                 v-model:value="loginInfo.username"
                 autofocus
                 class="text-16 items-center h-45 pl-5"
@@ -93,10 +93,10 @@
                 <template #prefix>
                     <TheIcon icon="ant-design:user-outlined" :size="18" />
                 </template>
-            </n-input>
+            </CustomInput>
         </n-form-item>
         <n-form-item path="password">
-            <n-input
+            <CustomInput
                 v-model:value="loginInfo.password"
                 class="text-16 items-center h-45 pl-5"
                 type="password"
@@ -108,10 +108,10 @@
                 <template #prefix>
                     <TheIcon icon="ant-design:lock-outlined" :size="18" />
                 </template>
-            </n-input>
+            </CustomInput>
         </n-form-item>
         <n-form-item path="merchant_code">
-            <n-input
+            <CustomInput
                 v-model:value="loginInfo.merchant_code"
                 autofocus
                 class="text-16 items-center h-45 pl-5"
@@ -121,7 +121,7 @@
                 <template #prefix>
                     <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
                 </template>
-            </n-input>
+            </CustomInput>
         </n-form-item>
         <n-button class="w-full h-44 text-16" type="primary" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
     </n-form>

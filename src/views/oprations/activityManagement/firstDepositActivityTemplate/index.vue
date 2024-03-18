@@ -1,41 +1,42 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { postquerygameVenuDropDown, saveTemplate } from '@/api';
+    import { saveTemplate } from '@/api';
     const { t } = useI18n();
     const tabData = {
         basic: {
-            activeTemplateType: 1,
+            activeType: 1,
             activityName: '',
             mainTitleCn: '',
             detailUrl: '',
-            targetType: 0,
+            target: 0,
             periodType: 0,
-            activityTimeStart: '2024-03-08 23:59:59',
+            activityTimeStart: '',
             activityTimeEnd: '',
-            showDatetimeStart: '2024-04-08 23:59:59',
+            showDatetimeStart: '',
             showDatetimeEnd: '',
         },
         rule: {
-            activeVenues: [
-                {
-                    activityPlatformId: 1,
-                    platformName: 'vip01',
-                },
-            ],
-            incentives: [
-                { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
-                { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
-                { vipLevel: 3, ratio: 1, magnification: 1, amount: 222222 },
-                { vipLevel: 4, ratio: 1, magnification: 1, amount: 222222 },
-                { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
-            ],
-            incentiveMethods: 0,
-            vipLevelId: 1,
-            vipLevel: 'name',
-            activeDetails: [{ language: 'zh', details: 'textt' }],
+            activeTemplateRuleCo: {
+                activeVenues: [
+                    {
+                        activityPlatformId: 1,
+                        platformName: 'vip01',
+                    },
+                ],
+                incentives: [
+                    { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
+                    { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
+                    { vipLevel: 3, ratio: 1, magnification: 1, amount: 222222 },
+                    { vipLevel: 4, ratio: 1, magnification: 1, amount: 222222 },
+                    { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
+                ],
+                incentiveMethods: 0,
+                vipLevelId: 1,
+                vipLevel: '1',
+            },
         },
         frontend: {},
-        content: {},
+        content: { activeDetails: '' },
     };
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
@@ -46,6 +47,7 @@
 
     const updateData = (data, tabName) => {
         tabData[tabName] = data;
+        console.log('tabData:', tabData);
     };
 
     const saveAll = async () => {
@@ -68,8 +70,8 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :is="tab.content" :data="tabData[tab.name]" @update:data="updateData"></component>
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+                <component :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>

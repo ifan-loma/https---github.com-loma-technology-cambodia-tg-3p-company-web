@@ -46,24 +46,26 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-200">
-        <h1 class="mb-20 flex-y-center text-20">
-            <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-            {{ props.label }}
-        </h1>
-        <CustomForm ref="formRef" :model="params">
-            <n-form-item :label="$t('站点维护开关')" :required="true" path="applicationMaintenanceSwitch">
-                <n-switch v-model:value="params.applicationMaintenanceSwitch" />
-            </n-form-item>
-            <n-space justify="center">
-                <n-button type="success" @click="postData" :loading="loading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:save-outlined" />
-                    </template>
-                    {{ $t('保存') }}
-                </n-button>
-            </n-space>
-        </CustomForm>
+    <n-card class="flex-1 p-5 max-w-1000">
+        <n-space vertical size="large">
+            <h1 class="flex-y-center text-20">
+                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
+                {{ props.label }}
+            </h1>
+            <CustomForm ref="formRef" :model="params">
+                <n-form-item :label="$t('站点维护开关')" :required="true" path="applicationMaintenanceSwitch">
+                    <n-switch v-model:value="params.applicationMaintenanceSwitch" />
+                </n-form-item>
+                <n-space justify="center">
+                    <n-button type="success" @click="postData" :loading="loading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('保存') }}
+                    </n-button>
+                </n-space>
+            </CustomForm>
+        </n-space>
     </n-card>
 </template>
 

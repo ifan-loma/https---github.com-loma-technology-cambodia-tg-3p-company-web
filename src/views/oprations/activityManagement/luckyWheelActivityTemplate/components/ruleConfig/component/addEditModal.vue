@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameSave, gameUpdate } from '@/api';
+    import { gameUpdate } from '@/api';
 
     interface Props {
         show: boolean;
@@ -90,8 +90,6 @@
         try {
             if (isEdit.value) {
                 await gameUpdate({ params: params.value });
-            } else {
-                await gameSave({ params: params.value });
             }
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
@@ -110,10 +108,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('位置')" path="gameNameCn" :required="true">
-                    <n-input v-model:value="params.gameNameCn" :placeholder="$t('请输入中文名称')" />
+                    <CustomInput v-model:value="params.gameNameCn" :placeholder="$t('请输入中文名称')" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('奖品中文名称')" path="gameNameEn" :required="true">
-                    <n-input v-model:value="params.gameNameEn" :placeholder="$t('请输入英文名称')" />
+                    <CustomInput v-model:value="params.gameNameEn" :placeholder="$t('请输入英文名称')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -121,7 +119,7 @@
                     <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('奖品柬文名称')" path="gameCode" :required="true">
-                    <n-input v-model:value="params.gameCode" />
+                    <CustomInput v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -129,15 +127,15 @@
                     <n-select class="w-100%" v-model:value="params.gameSort" :options="[]" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('金额')" path="gameCode" :required="true">
-                    <n-input v-model:value="params.gameCode" />
+                    <CustomInput v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('免费转中奖概率权重')" path="gameSort">
-                    <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
+                    <CustomInput-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('超级转中奖概率权重')" path="gameCode" :required="true">
-                    <n-input v-model:value="params.gameCode" />
+                    <CustomInput v-model:value="params.gameCode" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

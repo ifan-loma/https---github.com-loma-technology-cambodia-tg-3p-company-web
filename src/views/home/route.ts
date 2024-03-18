@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2024-03-04 14:04:07
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-14 17:41:10
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\views\home\route.ts
+ */
 import type { RouteType } from '~/types/router';
 
 const Layout = () => import('@/layout/index.vue');
@@ -7,6 +15,7 @@ export default {
     path: '/',
     component: Layout,
     redirect: '/home',
+
     meta: {
         order: 0,
     },

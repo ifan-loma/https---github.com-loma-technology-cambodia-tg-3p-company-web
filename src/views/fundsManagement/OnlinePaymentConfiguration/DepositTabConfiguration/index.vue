@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps } from '@/api';
+    import { depositTabList } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -10,7 +10,7 @@
     const params = ref<Request_API.DepositTabSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        signatureName: '',
+        pageSignature: '',
         startTime: '',
         endTime: '',
     });
@@ -37,7 +37,7 @@
         getData,
     } = useList<Request_API.DepositTabSearchParams, Request_API.DepositTab>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: depositTabList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
@@ -89,18 +89,18 @@
     const columns: DataTableColumns<Request_API.DepositTab> = [
         {
             title: t('页签名称'),
-            key: 'signatureName',
+            key: 'pageSignature',
             align: 'center',
             width: 200,
             fixed: 'left',
         },
         {
             title: t('角标图片'),
-            key: 'icon',
+            key: 'pictures',
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.icon}></CustomImage>;
+                return <CustomImage src={row.pictures}></CustomImage>;
             },
         },
         {
@@ -159,7 +159,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('页签名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.signatureName" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
