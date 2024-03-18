@@ -26,6 +26,7 @@ import usekeepAlive from './usekeepAlive';
 import useCarouselList from './useCarouselList';
 import useRedirectList from './useRedirectList';
 import useActiveActivities from './useActiveActivities';
+import useValidBankChannelSettings from './useValidBankChannelSettings';
 
 export {
     useBoolean,
@@ -56,4 +57,5 @@ export {
     useCarouselList,
     useRedirectList,
     useActiveActivities,
+    useValidBankChannelSettings
 };

@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    // import { postSaveIp, putupdateIP } from '@/api';
+    import { updateDepositTab } from '@/api';
 
     interface Props {
         show: boolean;
@@ -16,8 +16,8 @@
 
     const initialParams: Request_API.DepositTab = {
         id: null,
-        signatureName: '',
-        icon: '',
+        pageSignature: '',
+        pictures: '',
         status: 0,
         sort: undefined,
     };
@@ -33,14 +33,14 @@
     const { params, generateParams, initParams } = useParams<Request_API.DepositTab>(initialParams, props);
 
     const rules: FormRules = {
-        signatureName: [
+        pageSignature: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('页签名称不能为空'),
             },
         ],
-        icon: [
+        pictures: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
@@ -49,6 +49,7 @@
         ],
         sort: [
             {
+                type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('排序不能为空'),
@@ -59,7 +60,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
+            isEdit.value ? await updateDepositTab({ params: params.value }) : await updateDepositTab({ params: params.value });
             window.$notification?.success({ title: isEdit.value ? t('编辑存款页签') : t('新增存款页签'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -83,10 +84,10 @@
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
             </n-form-item>
             <n-form-item :label="$t('页签名称')" :required="true" path="bankName">
-                <n-input v-model:value="params.signatureName" :placeholder="$t('5~10位字母和数字组合')" />
+                <n-input v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('角标图片')" path="icon">
-                <Customupload v-model:src="params.icon" @finish="validate" />
+                <Customupload v-model:src="params.pictures" @finish="validate" />
             </n-form-item>
         </CustomForm>
         <n-space vertical align="center">

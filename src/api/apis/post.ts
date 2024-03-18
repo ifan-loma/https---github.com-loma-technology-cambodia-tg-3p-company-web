@@ -230,3 +230,70 @@ export const postactivityActiveList = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/active/activityActiveLists',
     method: METHODS,
 });
+
+export const createBankChannelSetting = makeRequest<null, Request_API.Bank>({
+    url: MERCHANT_PREFIX + 'bankChannelSettings/createBankChannelSettings',
+    method: METHODS,
+});
+
+export const createBankCardManagement = makeRequest<null, Request_API.Bank>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/createBankCardManagement',
+    method: METHODS,
+});
+
+export const blackListLoginIpList = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/loginIpLists',
+    method: METHODS,
+});
+
+export const createBlackListLoginIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addLoginBlackListIp',
+    method: METHODS,
+});
+
+export const blackListRegistrationIpLists = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/registrationIpLists',
+    method: METHODS,
+});
+
+export const createBlackListRegistrationIp = makeRequest<null, Request_API.saveIPParams>({
+    url: MERCHANT_PREFIX + 'merchant/member/addRegistrationBlackListIp',
+    method: METHODS,
+});
+
+export const payerList = makeRequest<Request_API.Payer, Request_API.PayerSearchParams>({
+    url: MERCHANT_PREFIX + 'payerManager/list',
+    method: METHODS,
+});
+
+export const onlineDepositTypeList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
+    url: MERCHANT_PREFIX + 'onlineDepositTypeManager/list',
+    method: METHODS,
+});
+
+export const depositTabList = makeRequest<Request_API.DepositTab, Request_API.DepositTabSearchParams>({
+    url: MERCHANT_PREFIX + 'depositTabConfig/list',
+    method: METHODS,
+});
+
+export const updateDepositTab = makeRequest<null, Request_API.DepositTab>({
+    url: MERCHANT_PREFIX + 'depositTabConfig/edit',
+    method: METHODS,
+});
+
+export const depositChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
+    url: MERCHANT_PREFIX + 'depositChannelManager/list',
+    method: METHODS,
+});
+
+export const payoutChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
+    url: COMPANY_PREFIX + 'payout/channel/list',
+    method: METHODS,
+});
+
+export const changeStatusOfOnlineDepositType = makeRequest<null, Request_API.PaymentType>({
+    url: MERCHANT_PREFIX + 'onlineDepositTypeManager/editStatus',
+    method: METHODS,
+});
+
+

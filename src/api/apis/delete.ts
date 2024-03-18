@@ -27,3 +27,15 @@ export const deleteEventActivity = (id: number) =>
         url: MERCHANT_PREFIX + `merchant/deleteWhiteListIp/${id}`,
         method: METHODS,
     })();
+
+export const deleteBankChannelSettings = (id: number) =>
+    makeRequest<{}>({
+        url: MERCHANT_PREFIX + `bankChannelSettings/deleteBankChannelSettings/${id}`,
+        method: METHODS,
+    })();
+
+export const deleteBankCardManagement = (id: number) =>
+    makeRequest<{}>({
+        url: MERCHANT_PREFIX + `bankCardManagement/deleteBankCardManagement/${id}`,
+        method: METHODS,
+    })();
