@@ -153,6 +153,8 @@ const enlang = {
     关闭右侧: 'Close Right',
     关闭所有: 'Close All',
     请输入新密码: 'Please enter password',
+    请选择要操作的数据: 'Please select the data to be operated',
+    请选择代理级别: 'Please select agency level',
 };
 
 export { enlang };
