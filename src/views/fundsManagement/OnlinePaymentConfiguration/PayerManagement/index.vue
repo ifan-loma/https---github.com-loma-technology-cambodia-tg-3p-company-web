@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon } from '@/components/custom/index';
-    import { postfindBlackListIps } from '@/api';
+    import { payerList } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -34,7 +34,7 @@
         Request_API.Payer
     >({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: payerList,
         rangeOptions: ['startTime', 'endTime'],
     });
 

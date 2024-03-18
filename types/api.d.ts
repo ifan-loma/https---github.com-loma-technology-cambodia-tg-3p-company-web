@@ -1003,12 +1003,12 @@ declare namespace Request_API {
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {
-        signatureName?: string;
+        pageSignature?: string;
     }
 
     interface DepositTab extends ModelInterface {
-        signatureName?: string;
-        icon?: string;
+        pageSignature?: string;
+        pictures?: string;
         sort?: number;
         status?: number;
     }
@@ -1016,22 +1016,27 @@ declare namespace Request_API {
     interface PaymentTypeSearchParams extends CommonSearchParams {
         status?: number | string;
         paymentMethodId?: number | string;
+        paymentChannelId?: number | string;
         paymentCompany?: string;
         currencyId?: number | string;
         vendorId?: number | string;
+        vendorName?: number | string;
         channelName?: string;
         paymentTypeId?: number | string;
+        paymentType?: string;
     }
 
     interface PaymentType extends ModelInterface {
-        name?: string;
+        displayName?: string;
         paymentTypeId?: string;
         paymentCompany?: string;
         paymentChannelId?: string;
         vendorId?: number;
         payerId?: number;
         depositTypeId?: number;
+        depositType?: string;
         currencyId?: number;
+        currency?: string;
         individualLimitMin?: number;
         individualLimitMax?: number;
         fixedAmount?: number;
@@ -1044,10 +1049,13 @@ declare namespace Request_API {
         fallbackUrl?: string;
         resultUrl?: string;
         remark?: string;
-        status?: number | string;
-        order?: number;
-        superScript?: string;
+        status?: number | string | boolean;
+        sort?: number;
+        superscript?: string;
+        depositPageSignature?: string;
         depositTabId?: number;
+        lastOperationTime?: string;
+        lastOperation?: string;
     }
 
     interface saveTemplateParams {

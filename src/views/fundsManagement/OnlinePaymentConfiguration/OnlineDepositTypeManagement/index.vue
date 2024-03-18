@@ -2,20 +2,24 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps } from '@/api';
-    import { useList } from '@/hooks';
+    import { onlineDepositTypeList, changeStatusOfOnlineDepositType } from '@/api';
+    import { useList, useValidBankChannelSettings } from '@/hooks';
 
     const { t } = useI18n();
+
+    const { validBankChannelSettings } = useValidBankChannelSettings();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        status: '',
-        paymentMethodId: '',
-        currencyId: '',
-        vendorId: '',
-        channelName: '',
         paymentTypeId: '',
+        paymentType: '',
+        paymentChannelId: '',
+        currencyId: '',
+        status: '',
+        vendorId: '',
+        vendorName: '',
+        channelName: '',
         startTime: '',
         endTime: '',
     });
@@ -26,10 +30,10 @@
         { value: 0, label: t('禁用') },
     ];
 
-    const PAYMENT_METHOD = [
+    const PAYMENT_Channel = [
         { value: '', label: t('全部') },
-        { value: 0, label: t('paymentMethod0') },
-        { value: 1, label: t('paymentMethod1') },
+        { value: 0, label: t('paymentChannel0') },
+        { value: 1, label: t('paymentChannel2') },
     ];
 
     const SUPPORT_CURRENCY = [
@@ -66,7 +70,7 @@
         getData,
     } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: onlineDepositTypeList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
@@ -85,7 +89,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await changeStatusOfOnlineDepositType({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -103,7 +107,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await changeStatusOfOnlineDepositType({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -118,38 +122,38 @@
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
             title: t('存款类型'),
-            key: 'paymentTypeId',
+            key: 'depositType',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
             title: t('显示名称'),
-            key: 'name',
+            key: 'displayName',
             width: 150,
             align: 'center',
         },
         {
             title: t('货币类型'),
-            key: 'currencyId',
+            key: 'currency',
             width: 150,
             align: 'center',
         },
         {
             title: t('排序'),
-            key: 'order',
+            key: 'sort',
             width: 150,
             align: 'center',
         },
         {
             title: t('角标'),
-            key: 'superScript',
+            key: 'superscript',
             width: 150,
             align: 'center',
         },
         {
             title: t('存款页签'),
-            key: 'depositTabId',
+            key: 'depositPageSignature',
             width: 150,
             align: 'center',
         },
@@ -169,18 +173,15 @@
         },
         {
             title: t('最后更新时间'),
-            key: 'updatedTime',
+            key: 'lastOperationTime',
             align: 'center',
             width: 200,
         },
         {
             title: t('操作人'),
-            key: 'updatedBy',
+            key: 'lastOperation',
             align: 'center',
             width: 200,
-            render(row) {
-                return row.updatedBy === null ? row.createdBy : row.updatedBy;
-            },
         },
         {
             title: t('操作'),
@@ -212,7 +213,7 @@
                 <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
-                <n-select class="w-150" v-model:value="params.paymentMethodId" :options="PAYMENT_METHOD" />
+                <n-select class="w-150" v-model:value="params.paymentChannelId" :options="PAYMENT_Channel" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
                 <n-select class="w-150" v-model:value="params.currencyId" :options="SUPPORT_CURRENCY" />
