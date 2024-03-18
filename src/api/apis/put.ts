@@ -41,7 +41,7 @@ export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
 });
 
 export const gameUpdate = makeRequest<null, Request_API.Game>({
-    url: BACKEND_PREFIX + 'game/update',
+    url: MERCHANT_PREFIX + 'game/update',
     method: METHODS,
 });
 

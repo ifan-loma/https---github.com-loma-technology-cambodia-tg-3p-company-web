@@ -38,20 +38,32 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动主标题-中文')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')" :required="true" path="ip">
                     <n-select :options="[]" v-model:value="params.ip" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="24" :label="$t('展示设备')" :required="true" path="ip">
+                    <n-checkbox-group v-model:value="params.ip" name="ip" path="ip">
+                        <n-space>
+                            <n-checkbox :value="0">{{ $t('全选') }}</n-checkbox>
+                            <n-checkbox :value="1">{{ $t('PC') }}</n-checkbox>
+                            <n-checkbox :value="2">{{ $t('IOS') }}</n-checkbox>
+                            <n-checkbox :value="3">{{ $t('H5') }}</n-checkbox>
+                        </n-space>
+                    </n-checkbox-group>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

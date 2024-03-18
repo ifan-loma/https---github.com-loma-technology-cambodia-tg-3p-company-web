@@ -897,8 +897,8 @@ declare namespace Request_API {
         kkOwnStatus?: number;
         gameEnable?: number;
         gameCategoryId?: number | null;
-        cashBackRatio: number | null;
-        cashBackRatioStatus: number | boolean;
+        cashBackRatio?: number | null;
+        cashBackRatioStatus?: number | boolean;
         loading?: boolean;
     }
 
@@ -1277,12 +1277,14 @@ declare namespace Request_API {
         searchDateType: number | string;
         venueId: number | null;
     }
+
+    interface MerchantVipManagementLanguages {}
     interface userDeviceLogParams {
         status: string | null;
         creationTimeFrom: string;
         creationTimeTo: string;
-        searchInput: string;
-        searchType: number;
+        deviceModel: string;
+        loginIp: string;
         page: number;
         limit: number;
     }
@@ -1480,4 +1482,15 @@ declare namespace Request_API {
         target: number;
         loading?: boolean;
     }
+
+    interface getVipManageconfigParams {
+        degradeDuePeriod: number;
+        dailyRewardMultiplier: number;
+        upgradeRewardMultiplier: number;
+        checked: boolean;
+    }
+    interface getVipManageconfigRes {
+        degradeDuePeriod: number;
+        dailyRewardMultiplier: number;
+        upgradeRewardMultiplier: number;
 }

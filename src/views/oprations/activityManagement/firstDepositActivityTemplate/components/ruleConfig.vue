@@ -5,7 +5,7 @@
 
     const { loading, setLoading } = useLoading();
     interface Props {
-        data: any;
+        curItemdetail: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -15,7 +15,7 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const formData = ref(props.data);
+    const formData = ref(props.curItemdetail);
 
     const { formRef, submit } = useCustomForm();
 

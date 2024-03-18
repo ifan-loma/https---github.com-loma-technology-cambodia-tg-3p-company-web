@@ -77,7 +77,7 @@
             <n-image color="#18a058" width="150" height="150" :src="userStore.qrcode" />
         </n-form-item>
         <n-form-item path="googleCode">
-            <n-input
+            <CustomInput
                 v-model:value="params.googleCode"
                 class="text-16 items-center h-45 pl-5"
                 :placeholder="$t('请输入6位谷歌验证码')"
@@ -86,7 +86,7 @@
                 <template #prefix>
                     <TheIcon icon="ant-design:google-outlined" :size="18" />
                 </template>
-            </n-input>
+            </CustomInput>
         </n-form-item>
         <div class="flex justify-between">
             <n-button class="w-48%" @click="handleBack">

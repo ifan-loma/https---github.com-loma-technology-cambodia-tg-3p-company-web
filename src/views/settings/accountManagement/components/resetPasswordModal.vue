@@ -73,7 +73,7 @@
     <CustomModal v-model:show="showModal" :loading="modalLoading" :on-after-leave="close" class="w-500" :title="title" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_resetPassword">
             <n-form-item :label="$t('新密码')" path="newPassword">
-                <n-input
+                <CustomInput
                     type="password"
                     v-model:value="params.newPassword"
                     :placeholder="$t('5-15个字母和数字组合')"
@@ -82,10 +82,10 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </n-input>
+                </CustomInput>
             </n-form-item>
             <n-form-item :label="$t('确认密码')" path="confirmPassword">
-                <n-input
+                <CustomInput
                     type="password"
                     v-model:value="params.confirmPassword"
                     :placeholder="$t('5-15个字母和数字组合')"
@@ -94,7 +94,7 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </n-input>
+                </CustomInput>
             </n-form-item>
         </CustomForm>
     </CustomModal>

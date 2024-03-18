@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { gameVenueSave, gameVenueUpdate } from '@/api';
 
     interface Props {
         show: boolean;
@@ -88,12 +87,12 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            if (isEdit.value) {
-                await gameVenueUpdate({ params: params.value });
-            } else {
-                await gameVenueSave({ params: params.value });
-            }
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            // if (isEdit.value) {
+            //     await gameVenueUpdate({ params: params.value });
+            // } else {
+            //     await gameVenueSave({ params: params.value });
+            // }
+            // window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -114,10 +113,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('中文名称')" path="gameVenueNameCn">
-                    <n-input v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.gameVenueNameCn" :placeholder="$t('请输入中文名称')" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('英文名称')" path="gameVenueNameEn">
-                    <n-input v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
+                    <CustomInput v-model:value="params.gameVenueNameEn" :placeholder="$t('请输入英文名称')" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
