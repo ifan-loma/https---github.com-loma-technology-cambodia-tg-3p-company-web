@@ -6,22 +6,30 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal } from './components';
+    import { addEditModal } from './components';
     import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
-    import { getGameVenueList } from '@/api';
+    import { getMerchantAnnouncementConfigByCriteria } from '@/api';
 
     const { t } = useI18n();
 
     const router = useRouter();
 
     interface Params {
-        gameVenueName: string;
+        title: string;
+        status: string;
+        startTime: string;
+        endTime: string;
+        pageNum: number;
+        pageSize: number;
     }
 
     const params = ref({
-        gameVenueName: '',
-        page: 1,
-        limit: 20,
+        title: '',
+        status: '',
+        startTime: '',
+        endTime: '',
+        pageNum: 1,
+        pageSize: 20,
     });
 
     const { allGameCategoryList } = useGameCategoryList();
@@ -48,33 +56,19 @@
         getData,
     } = useList<Params, Request_API.GameVenue>({
         params,
-        queryMethod: getGameVenueList,
+        queryMethod: getMerchantAnnouncementConfigByCriteria,
+        // handleOptions: [
+        //     {
+        //         event: 'delete',
+        //         // asyncFunction: deleteIp,
+        //         text: '确定删除该银行',
+        //         successText: '操作成功',
+        //     },
+        // ],
+        rangeOptions: ['startTime', 'endTime'],
     });
 
     const columns: DataTableColumns<Request_API.GameVenue> = [
-        {
-            title: t('中文名称'),
-            key: 'gameVenueNameCn',
-            width: 200,
-            align: 'center',
-            fixed: 'left',
-        },
-        {
-            title: t('英文名称'),
-            key: 'gameVenueNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('所属分类'),
-            key: 'gameCategoryId',
-            width: 150,
-            align: 'center',
-            render(row) {
-                const item = allGameCategoryList.value.find(item => item.id === row.gameCategoryId);
-                return item ? item.categoryNameCn : '-';
-            },
-        },
         {
             title: t('排序'),
             key: 'sort',
@@ -90,43 +84,26 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.status === 0 ? (
-                    <NTag type="success">{t('启用')}</NTag>
-                ) : row.status === 1 ? (
-                    <NTag type="warning">{t('维护中')}</NTag>
-                ) : (
-                    <NTag type="error">{t('下架')}</NTag>
-                );
+                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
             },
         },
         {
-            title: t('PC游戏图标'),
-            key: 'gameImgPc',
-            width: 150,
+            title: t('创建时间'),
+            key: 'createdTime',
             align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameImgPc}></CustomImage>;
-            },
+            width: 200,
         },
+
         {
-            title: t('移动端游戏图标'),
-            key: 'gameImgApp',
-            width: 150,
+            title: t('最后更新时间'),
+            key: 'updatedTime',
+            width: 200,
             align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameImgApp}></CustomImage>;
-            },
         },
         {
             title: t('最后更新人'),
             key: 'updatedBy',
             width: 150,
-            align: 'center',
-        },
-        {
-            title: t('最后更新时间'),
-            key: 'updatedTime',
-            width: 200,
             align: 'center',
         },
         {
@@ -159,7 +136,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-20">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <CustomInput v-model:value="params.memberAccount" />
+                <CustomInput v-model:value="params.title" />
             </n-form-item>
 
             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
@@ -186,9 +163,15 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+            <n-button type="info" @click="handleShowModal()">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" />
+                </template>
+                {{ $t('新增') }}
+            </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addModal
+        <addEditModal
             v-model:show="showModel"
             @getData="getData"
             :dataList="dataList"

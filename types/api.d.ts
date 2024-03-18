@@ -303,15 +303,12 @@ declare namespace Request_API {
         languageName?: string;
     }
 
-    interface sysLanguageListRes {
-        id: number;
-        createdTime: string;
-        updatedTime: string;
-        createdBy: string;
-        updatedBy: string;
-        languageName: string;
-        languageCode: string;
-        languageIcon: string;
+    interface sysLanguageListRes extends ModelInterface {
+        languageListVos: { langId: number; languageName: string; langCode: string }[];
+        merchantCode: string;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
     }
     interface saveSysLanguageParams {
         id?: number | null;
@@ -1487,4 +1484,5 @@ declare namespace Request_API {
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
+    }
 }

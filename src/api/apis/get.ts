@@ -142,3 +142,7 @@ export const getVipManageconfig = makeRequest<Request_API.getVipManageconfigRes>
     url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
     method: METHODS,
 });
+export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
+    url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/getMerchantAnnouncementConfigByCriteria',
+    method: METHODS,
+});

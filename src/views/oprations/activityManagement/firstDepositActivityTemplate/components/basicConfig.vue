@@ -12,12 +12,13 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        targetType: '',
+        target: '',
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
         showDatetimeStart: '',
         showDatetimeEnd: '',
+        activeType: 1,
     });
 
     const rangeShowtime = ref<any>();
@@ -45,7 +46,6 @@
     };
 
     const generateParams = () => {
-        console.log('fdgdgd');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
@@ -95,10 +95,10 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-select :options="activityObjects" v-model:value="params.targetType" :placeholder="$t(' 站点名称')" />
+                    <n-select :options="activityObjects" v-model:value="params.target" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
-            <template v-if="params.targetType">
+            <template v-if="params.target">
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi :span="6" :label="$t('活动对象')">
                         <n-button type="warning" class="mx-20">
