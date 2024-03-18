@@ -17,23 +17,12 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: Request_API.GameVenue = {
-        id: undefined,
-        gameVenueNameCn: undefined,
-        gameVenueNameEn: undefined,
-        gameCategoryId: undefined,
-        walletId: undefined,
-        sort: undefined,
-        status: 0,
-        merchantStatus: 0,
-        gameImgPc: '',
-        gameImgApp: '',
-    };
+    const initialParams: Request_API.GameVenue = { recipientType: 0 };
 
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增游戏场馆'), t('编辑游戏场馆')],
+        title: [t('新增公告'), t('编辑公告')],
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.GameVenue>(initialParams, props);
@@ -107,6 +96,12 @@
     const handleInit = () => {
         props.curItemdetail.id ? generateParams() : handleInitParams();
     };
+
+    const recipientType = [
+        { value: 0, label: t('发送对象类型') },
+        { value: 1, label: t('全部') },
+        { value: 2, label: t('代理') },
+    ];
 </script>
 <template>
     <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
@@ -120,21 +115,8 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('所属分类')" path="gameCategoryId">
-                    <n-select
-                        v-model:value="params.gameCategoryId"
-                        label-field="categoryNameCn"
-                        value-field="id"
-                        :options="(allGameCategoryList as [])"
-                        :disabled="true" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('所属钱包')" path="walletId">
-                    <n-select
-                        v-model:value="params.walletId"
-                        label-field="walletNameZh"
-                        value-field="id"
-                        :options="(gameVenueWalletList as [])"
-                        :disabled="true" />
+                <n-form-item-gi :span="12" :label="$t('发送对象类型')" path="walletId">
+                    <n-select v-model:value="params.recipientType" :options="recipientType" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -150,16 +132,10 @@
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.merchantStatus" name="status" :required="true" path="status">
                     <n-space>
-                        <n-radio
-                            :value="0"
-                            :disabed="!params.status"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
+                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
                             {{ $t('启用') }}
                         </n-radio>
-                        <n-radio
-                            :value="1"
-                            :disabed="!params.status"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
+                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
                             {{ $t('维护') }}
                         </n-radio>
                         <n-radio

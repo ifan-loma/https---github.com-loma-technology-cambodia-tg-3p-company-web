@@ -1,7 +1,8 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { useLangStore } from '@/store';
     interface Props {
         curItemdetail: any;
     }
@@ -9,15 +10,34 @@
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const { t } = useI18n();
-
+    const langStore = useLangStore();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const formData = ref(props.curItemdetail);
-
+    const params = ref({ activeDetails: [] });
     const updateParentData = () => {
-        emit('update:data', formData.activeDetail, 'content');
+        emit('update:data', params.value, 'content');
     };
+    const generateParamsArray = () => {
+        if (props.curItemdetail.activeDetails.length > 0) {
+            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+                const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.langCode);
+                const detailsValue = curItemDetail ? curItemDetail.details : '';
+
+                return {
+                    language: item.langCode,
+                    details: detailsValue,
+                };
+            });
+        } else {
+            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+                return {
+                    language: item.langCode,
+                    details: '',
+                };
+            });
+        }
+    };
+    generateParamsArray();
 </script>
 
 <template>
@@ -25,13 +45,10 @@
         <h1 class="mb-20 flex-y-center text-14">
             {{ $t('APP端活动详情') }}
         </h1>
-        <h2 class="mb-20 flex-y-center text-12">{{ $t('中文') }}</h2>
-        <CustomEditor />
-        <h2 class="my-20 flex-y-center text-14">
-            {{ $t('英文') }}
-        </h2>
-
-        <CustomEditor v-model:value="formData.activeDetail" @change="updateParentData" />
+        <template v-for="(item, index) in params.activeDetails" :key="index">
+            <h2 class="mb-20 flex-y-center text-12">{{ item.language }}</h2>
+            <CustomEditor v-model:value="item.details" @blur="updateParentData" />
+        </template>
     </n-card>
 </template>
 

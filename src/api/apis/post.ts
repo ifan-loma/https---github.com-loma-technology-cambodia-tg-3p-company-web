@@ -66,8 +66,8 @@ export const postSaveLoginIp = makeRequest<null, Request_API.saveIPParams>({
     method: METHODS,
 });
 
-export const postfindSysLanguageList = makeRequest<Request_API.pageType<Request_API.sysLanguageListRes[]>, Request_API.sysLanguageListParams>({
-    url: COMPANY_PREFIX + 'language/list',
+export const postfindSysLanguageList = makeRequest<Request_API.sysLanguageListRes[], Request_API.sysLanguageListParams>({
+    url: MERCHANT_PREFIX + 'merchant/viewLanguage',
     method: METHODS,
 });
 
