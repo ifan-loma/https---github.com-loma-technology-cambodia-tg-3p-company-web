@@ -2,7 +2,7 @@
     import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps, deleteIp } from '@/api';
+    import { blackListRegistrationIpLists, deleteIp } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -10,9 +10,9 @@
     const params = ref<Request_API.ipParams>({
         pageNum: 1,
         pageSize: 20,
-        // updatedBy: '',
-        filterName: '',
-        filterType: 2,
+        operatorName: '',
+        // filterName: '',
+        // filterType: 2,
         startTime: '',
         endTime: '',
     });
@@ -34,7 +34,7 @@
         getData,
     } = useList<Request_API.ipParams, Request_API.ipBlacklistResult>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: blackListRegistrationIpLists,
         handleOptions: [
             {
                 event: 'delete',
@@ -112,7 +112,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.filterName" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.operatorName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

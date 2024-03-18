@@ -280,6 +280,7 @@ declare namespace Request_API {
         filterType?: number;
         startTime: string;
         endTime: string;
+        operatorName?: string;
     }
 
     interface ipBlacklistResult {
@@ -294,7 +295,7 @@ declare namespace Request_API {
     }
     interface saveIPParams {
         ip: string;
-        remark: string;
+        remark?: string;
         id?: number | null;
     }
     interface sysLanguageListParams {
@@ -959,35 +960,32 @@ declare namespace Request_API {
         endTime: string;
     }
 
-    interface BankAccessSearchParams extends CommonSearchParams {
+    interface BankSearchParams extends CommonSearchParams {
         bankName?: string;
+        bankCardnumber?: string;
+        cardholdersName?: string;
+        purpose?: number | string;
     }
 
     interface Bank extends ModelInterface {
         bankName?: string;
-        icon?: string;
-        remark?: string;
-        status?: number;
-        cardHolderName?: string;
-        cardNumber?: string;
+        bankId?: number | string;
+        bankIcon?: string;
+        bankRemarks?: string;
+        status?: number | boolean;
+        cardholdersName?: string;
+        bankCardnumber?: string;
         sort?: number;
-        minWithdrawal?: number;
-        maxOutgoing?: number;
-        minReceipt?: number;
-        maxReceipt?: number;
-        maxCollection?: number;
-        collectionWarning?: number;
-        uses?: number;
-        collectionStatus?: number;
-        currentCollection?: number;
-        remainingCredit?: number;
-    }
-
-    interface ReceivingBankSearchParams extends CommonSearchParams {
-        bankName?: string;
-        cardNumber?: string;
-        cardHolderName?: string;
-        uses?: number | string;
+        singleMinPayout?: number;
+        singleMaxPayout?: number;
+        singleMinReceive?: number;
+        singleMaxReceive?: number;
+        maxMonthlyDeposit?: number;
+        paymentWarningAmount?: number;
+        purpose?: number;
+        currentPaymentAmount?: number;
+        remainingAvailableCredit?: number;
+        remarks?: string;
     }
 
     interface PayerSearchParams extends CommonSearchParams {
@@ -1005,12 +1003,12 @@ declare namespace Request_API {
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {
-        signatureName?: string;
+        pageSignature?: string;
     }
 
     interface DepositTab extends ModelInterface {
-        signatureName?: string;
-        icon?: string;
+        pageSignature?: string;
+        pictures?: string;
         sort?: number;
         status?: number;
     }
@@ -1018,22 +1016,27 @@ declare namespace Request_API {
     interface PaymentTypeSearchParams extends CommonSearchParams {
         status?: number | string;
         paymentMethodId?: number | string;
+        paymentChannelId?: number | string;
         paymentCompany?: string;
         currencyId?: number | string;
         vendorId?: number | string;
+        vendorName?: number | string;
         channelName?: string;
         paymentTypeId?: number | string;
+        paymentType?: string;
     }
 
     interface PaymentType extends ModelInterface {
-        name?: string;
+        displayName?: string;
         paymentTypeId?: string;
         paymentCompany?: string;
         paymentChannelId?: string;
         vendorId?: number;
         payerId?: number;
         depositTypeId?: number;
+        depositType?: string;
         currencyId?: number;
+        currency?: string;
         individualLimitMin?: number;
         individualLimitMax?: number;
         fixedAmount?: number;
@@ -1046,10 +1049,13 @@ declare namespace Request_API {
         fallbackUrl?: string;
         resultUrl?: string;
         remark?: string;
-        status?: number | string;
-        order?: number;
-        superScript?: string;
+        status?: number | string | boolean;
+        sort?: number;
+        superscript?: string;
+        depositPageSignature?: string;
         depositTabId?: number;
+        lastOperationTime?: string;
+        lastOperation?: string;
     }
 
     interface saveTemplateParams {

@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    // import { postSaveIp, putupdateIP } from '@/api';
+    import { createBankChannelSetting, updateBankChannelSetting } from '@/api';
 
     interface Props {
         show: boolean;
@@ -17,9 +17,9 @@
     const initialParams: Request_API.Bank = {
         id: null,
         bankName: '',
-        icon: '',
-        status: 0,
-        remark: '',
+        bankIcon: '',
+        status: false,
+        bankRemarks: '',
     };
 
     const { t } = useI18n();
@@ -40,11 +40,18 @@
                 message: t('银行名称不能为空'),
             },
         ],
-        icon: [
+        bankIcon: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('请上传银行图标'),
+            },
+        ],
+        bankRemarks: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请输入备注'),
             },
         ],
     };
@@ -52,7 +59,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
+            isEdit.value ? await updateBankChannelSetting({ params: params.value }) : await createBankChannelSetting({ params: params.value });
             window.$notification?.success({ title: isEdit.value ? t('编辑银行') : t('新增银行'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -76,12 +83,12 @@
                 <n-input v-model:value="params.bankName" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('银行图标')" path="icon">
-                <Customupload v-model:src="params.icon" @finish="validate" />
+                <Customupload v-model:src="params.bankIcon" @finish="validate" />
             </n-form-item>
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('备注')" path="bankRemarks">
                 <n-input
                     type="textarea"
-                    v-model:value="params.remark"
+                    v-model:value="params.bankRemarks"
                     :maxlength="200"
                     :placeholder="$t('200字以内')"
                     :autosize="{

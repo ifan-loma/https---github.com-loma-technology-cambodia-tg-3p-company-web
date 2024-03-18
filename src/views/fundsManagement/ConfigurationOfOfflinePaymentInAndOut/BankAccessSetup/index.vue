@@ -2,12 +2,12 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { postfindBlackListIps, deleteIp } from '@/api';
+    import { getBankChannelSettings, deleteBankChannelSettings, updateBankChannelSetting } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.BankAccessSearchParams>({
+    const params = ref<Request_API.BankSearchParams>({
         pageNum: 1,
         pageSize: 20,
         bankName: '',
@@ -22,27 +22,27 @@
     // ];
 
     const {
-        range,
+        // range,
         showModel,
         dataList,
         tableLoading,
-        searchLoading,
-        resetLoading,
+        // searchLoading,
+        // resetLoading,
         pagination,
         curItemdetail,
         handleMap,
-        handleQuery,
-        handleReset,
+        // handleQuery,
+        // handleReset,
         handleShowModal,
-        handleupdateRange,
+        // handleupdateRange,
         getData,
-    } = useList<Request_API.BankAccessSearchParams, Request_API.Bank>({
+    } = useList<Request_API.BankSearchParams, Request_API.Bank>({
         params,
-        queryMethod: postfindBlackListIps,
+        queryMethod: getBankChannelSettings,
         handleOptions: [
             {
                 event: 'delete',
-                asyncFunction: deleteIp,
+                asyncFunction: deleteBankChannelSettings,
                 text: '确定删除银行',
                 successText: '操作成功',
             },
@@ -65,7 +65,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -83,7 +83,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -105,11 +105,11 @@
         },
         {
             title: t('银行图标'),
-            key: 'icon',
+            key: 'bankIcon',
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.icon}></CustomImage>;
+                return <CustomImage src={row.bankIcon}></CustomImage>;
             },
         },
         {
@@ -134,7 +134,7 @@
         },
         {
             title: t('备注'),
-            key: 'remark',
+            key: 'bankRemarks',
             align: 'center',
             width: 400,
             ellipsis: {
@@ -170,7 +170,7 @@
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
                             type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
+                            onClick={() => handleMap.delete(row.id)}
                             auth="delete"
                         />
                     </NSpace>
@@ -183,7 +183,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.bankName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
@@ -205,7 +205,7 @@
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('重置') }}
-            </n-button>
+            </n-button> -->
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
