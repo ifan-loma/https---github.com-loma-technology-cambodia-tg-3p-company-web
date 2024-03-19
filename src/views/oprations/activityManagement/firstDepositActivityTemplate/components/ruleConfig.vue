@@ -88,45 +88,35 @@
     const updateParentData = () => {
         emit('update:data', params.value, 'rule');
     };
-    const selectAll = computed({
-        get: () => params.value.activeVenues.length === gameVenueList.value.length,
-        set: value => {
-            if (value) {
-                params.value.activeVenues = gameVenueList.value.map(item => item.id);
-            } else {
-                params.value.activeVenues = [];
-            }
-        },
-    });
 
-    const selectAllVenues = checked => {
-        console.log('checked', checked);
-        if (checked) {
-            params.value.activeVenues = gameVenueList.value.map(item => item.id);
+    const selectAllGameVenues = ref(false);
+    const handleChange = () => {
+        console.log('ffdgdf,', selectAllGameVenues.value);
+        selectAllGameVenues.value = params.value.activeVenues.length === gameVenueList.value.length;
+        console.log('ffdgdf444,', selectAllGameVenues.value);
+        updateParentData();
+    };
+    const toggleAllGameVenues = () => {
+        if (selectAllGameVenues.value) {
+            params.value.activeVenues = gameVenueList.value.map(venue => venue.id);
         } else {
             params.value.activeVenues = [];
         }
-        console.log('vdfgdg', params.value);
-    };
-    const toggleSelectAll = () => {
-        selectAll.value = !selectAll.value;
-        selectAllVenues(selectAll.value);
+        console.log(' selectAllGameVenues params.value.activeVenues ', selectAllGameVenues.value, params.value.activeVenues);
+        updateParentData();
     };
 </script>
 
 <template>
-    {{ console.log('selectAll', selectAll) }}
     <n-card class="flex-1 p-5 max-w-1000 h-600">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="ip">
-                    <n-checkbox-group v-model:value="params.activeVenues" @change="updateParentData">
-                        <n-checkbox v-model:checked="selectAll" @on-update="toggleSelectAll">
-                            {{ $t('Select All') }}
-                        </n-checkbox>
+                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="activeVenues">
+                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change="toggleAllGameVenues">Select All</n-checkbox>
+                    <n-checkbox-group v-model:value="params.activeVenues" @change="handleChange">
                         <n-space>
-                            <n-checkbox v-for="item in gameVenueList" :key="item.id" :value="item.id">
-                                {{ item.gameVenueNameCn }}
+                            <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
+                                {{ venue.gameVenueNameCn }}
                             </n-checkbox>
                         </n-space>
                     </n-checkbox-group>
