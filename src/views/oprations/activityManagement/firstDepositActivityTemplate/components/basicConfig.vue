@@ -76,6 +76,11 @@
         params.value.showDatetimeEnd = v[1] + ' 23:59:59';
         updateParentData();
     };
+
+    const status = [
+        { value: 1, label: t('开启') },
+        { value: 0, label: t('关闭') },
+    ];
 </script>
 
 <template>
@@ -97,6 +102,9 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="10" :label="$t('活动开关')">
+                    <n-select :options="status" v-model:value="params.status" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
             <template v-if="params.target">

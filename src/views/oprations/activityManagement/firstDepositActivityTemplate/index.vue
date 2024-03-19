@@ -18,12 +18,7 @@
         },
         rule: {
             activeTemplateRuleCo: {
-                activeVenues: [
-                    {
-                        activityPlatformId: 1,
-                        platformName: 'vip01',
-                    },
-                ],
+                activeVenues: [],
                 incentives: [
                     { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
                     { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
