@@ -8,7 +8,7 @@
     interface Props {
         show: boolean;
         detailMode: boolean;
-        curItemdetail: Partial<Request_API.merchantAnnouncementConfigRes>;
+        curItemdetail: Partial<Request_API.merchantAnnouncementConfigSaveParams>;
     }
 
     interface Emits {
@@ -39,7 +39,7 @@
     const rules: FormRules = {
         sort: [
             {
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
+                pattern: /^[+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
             },
@@ -154,7 +154,7 @@
             </n-form-item>
 
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="true" />
+                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="detailMode" />
                 <span class="ml-20">{{ $t('数值越大越靠前') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
