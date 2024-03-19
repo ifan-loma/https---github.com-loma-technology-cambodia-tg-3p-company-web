@@ -41,7 +41,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-1000">
+    <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <h1 class="mb-20 flex-y-center text-14">
             {{ $t('APP端活动详情') }}
         </h1>

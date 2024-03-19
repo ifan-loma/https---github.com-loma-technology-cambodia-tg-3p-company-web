@@ -8,7 +8,7 @@ export const useLangStore = defineStore('langStore', {
     state() {
         return {
             language: '',
-            languageLabelList: <Request_API.languageListVos[]>[],
+            languageLabelList: [] as Request_API.languageListVos[],
         };
     },
     getters: {
@@ -17,8 +17,8 @@ export const useLangStore = defineStore('langStore', {
     },
     actions: {
         async getLanguageList() {
-            const { datas } = await postfindSysLanguageList();
-            this.languageLabelList = (datas && datas.languageListVos) || [];
+            const { datas } = await postfindSysLanguageList({});
+            this.languageLabelList = datas.languageListVos || [];
         },
 
         setLanguage(language: string) {

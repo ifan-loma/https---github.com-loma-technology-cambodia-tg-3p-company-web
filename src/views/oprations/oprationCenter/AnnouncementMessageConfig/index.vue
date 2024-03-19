@@ -8,9 +8,6 @@
 
     const { t } = useI18n();
     const langStore = useLangStore();
-
-    const router = useRouter();
-
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
         status: '',
@@ -20,6 +17,7 @@
         pageSize: 20,
     });
 
+    const detailMode = ref(false);
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
@@ -128,13 +126,19 @@
                                 auth="details"
                                 icon="ant-design:folder-view-outlined"
                                 type="warning"
-                                onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
+                                onClick={() => {
+                                    detailMode.value = true;
+                                    handleShowModal(row);
+                                }}
                             />
                             <IconButton
                                 text={t('编辑')}
                                 icon="ant-design:edit-outlined"
                                 type="info"
-                                onClick={() => handleShowModal(row)}
+                                onClick={() => {
+                                    detailMode.value = false;
+                                    handleShowModal(row);
+                                }}
                                 auth="edit"
                             />
                             {row.status ? (
@@ -193,7 +197,14 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()">
+            <n-button
+                type="info"
+                @click="
+                    {
+                        detailMode = false;
+                        handleShowModal();
+                    }
+                ">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -201,7 +212,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
+        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" :detailMode="detailMode" />
     </CommonPage>
 </template>
 

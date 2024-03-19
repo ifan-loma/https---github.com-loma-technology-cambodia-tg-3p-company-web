@@ -296,7 +296,7 @@ export const changeStatusOfOnlineDepositType = makeRequest<null, Request_API.Pay
     method: METHODS,
 });
 
-export const createMerchantAnnouncementConfig = makeRequest<null, Request_API.merchantAnnouncementConfigRes>({
+export const createMerchantAnnouncementConfig = makeRequest<null, Partial<Request_API.merchantAnnouncementConfigSaveParams>>({
     url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/createMerchantAnnouncementConfig',
     method: METHODS,
 });
