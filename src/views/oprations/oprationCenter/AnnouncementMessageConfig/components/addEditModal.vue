@@ -7,9 +7,7 @@
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.GameVenue>;
-        allGameCategoryList: Request_API.GameCategory[];
-        gameVenueWalletList: Request_API.GameVenueWallet[];
+        curItemdetail: Partial<Request_API.merchantAnnouncementConfigRes>;
     }
 
     interface Emits {
@@ -20,7 +18,7 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: any = { recipientType: 0, detailsList: [], status: 1, sort: 0 };
+    const Params: Partial<Request_API.merchantAnnouncementConfigRes> = { recipientType: 0, detailsList: [], status: true, sort: 0, id: null };
 
     const { t } = useI18n();
 
@@ -29,7 +27,7 @@
         title: [t('新增公告'), t('编辑公告')],
     });
     const { formRef, submit } = useCustomForm();
-    const { params, generateParams, initParams } = useParams<any>(initialParams, props);
+    const { params, generateParams, initParams } = useParams<Partial<Request_API.merchantAnnouncementConfigRes>>(Params, props);
 
     const rules: FormRules = {
         sort: [
@@ -78,17 +76,25 @@
     };
     const _generateParams = () => {
         generateParams();
-        if (props.curItemdetail.detailsList.length > 0) {
-            params.value.detailsList = langStore.getlanguageLabel.map(item => {
-                const curItemDetail = props.curItemdetail.detailsList.find(cuurItem => cuurItem.language === item.langCode);
+        // if (props.curItemdetail?.detailsList.length > 0) {
+        //     params.value.detailsList = langStore.getlanguageLabel.map(item => {
+        //         const curItemDetail = props.curItemdetail.detailsList.find(cuurItem => cuurItem.language === item.langCode);
 
-                return {
-                    languageCode: item.langCode,
-                    messageTitle: curItemDetail.messageTitle,
-                    messageContent: curItemDetail.messageContent,
-                };
-            });
-        }
+        //         return {
+        //             languageCode: item.langCode,
+        //             messageTitle: curItemDetail.messageTitle,
+        //             messageContent: curItemDetail.messageContent,
+        //         };
+        //     });
+        // } else {
+        //     params.value.detailsList = langStore.getlanguageLabel.map(item => {
+        //         return {
+        //             languageCode: item.langCode,
+        //             messageTitle: '',
+        //             messageContent: '',
+        //         };
+        //     });
+        // }
     };
 
     const handleInit = () => {
@@ -113,19 +119,20 @@
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
-                <n-select v-model:value="params.recipientType" :options="recipientType" />
+                <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" />
             </n-form-item>
 
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" />
+                <span class="ml-20">{{ $t('数值越大越靠前') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.status" name="status" :required="true" path="status">
                     <n-space>
-                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.status == 0 ? true : false">
+                        <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('下架') }}
                         </n-radio>
-                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.status == 1 ? true : false">
+                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('启用') }}
                         </n-radio>
                     </n-space>

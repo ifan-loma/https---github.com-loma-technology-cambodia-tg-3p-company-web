@@ -5,25 +5,18 @@
 </script>
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
-    import { getMerchantAnnouncementConfigByCriteria } from '@/api';
+    import { useList, useGameCategoryList, useGameVenueWalletList } from '@/hooks';
+    import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
+    import { useLangStore } from '@/store';
 
     const { t } = useI18n();
+    const langStore = useLangStore();
 
     const router = useRouter();
 
-    interface Params {
-        title: string;
-        status: string;
-        startTime: string;
-        endTime: string;
-        pageNum: number;
-        pageSize: number;
-    }
-
-    const params = ref({
+    const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
         status: '',
         startTime: '',
@@ -50,92 +43,138 @@
         resetLoading,
         pagination,
         showModel,
+        handleMap,
         handleShowModal,
         handleQuery,
         handleReset,
         getData,
-    } = useList<Params, Request_API.GameVenue>({
+    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.GameVenue>({
         params,
         queryMethod: getMerchantAnnouncementConfigByCriteria,
-        // handleOptions: [
-        //     {
-        //         event: 'delete',
-        //         // asyncFunction: deleteIp,
-        //         text: '确定删除该银行',
-        //         successText: '操作成功',
-        //     },
-        // ],
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteMerchantAnnouncementConfig,
+                text: '确定删除该银行',
+                successText: '操作成功',
+            },
+            {
+                event: 'toggleStatus',
+                asyncFunction: updateMerchantAnnouncementConfigStatus,
+                text: 'Are you sure you want to unpublish',
+                successText: '操作成功',
+            },
+        ],
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
-        {
-            title: t('排序'),
-            key: 'sort',
-            width: 100,
-            align: 'center',
-            render(row) {
-                return row.sort;
-            },
-        },
-        {
-            title: t('状态'),
-            key: 'status',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
-            },
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 200,
-        },
+    const columns = computed(() => {
+        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
+            return {
+                title: t(item.languageName) + ' ' + t('标题') + ':',
+                key: item.languageCode,
+                align: 'center',
+                width: 150,
+                ellipsis: {
+                    tooltip: true,
+                },
+                render(row: any) {
+                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
 
-        {
-            title: t('最后更新时间'),
-            key: 'updatedTime',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('最后更新人'),
-            key: 'updatedBy',
-            width: 150,
-            align: 'center',
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton
-                            text={t('查看')}
-                            auth="details"
-                            icon="ant-design:folder-view-outlined"
-                            type="warning"
-                            onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
-                        />
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
+                    return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
+                },
+            };
+        });
+        const actions = [
+            {
+                title: t('排序'),
+                key: 'sort',
+                width: 100,
+                align: 'center',
+                render(row) {
+                    return row.sort;
+                },
             },
-        },
-    ];
+            {
+                title: t('状态'),
+                key: 'status',
+                width: 150,
+                align: 'center',
+                render(row) {
+                    return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                },
+            },
+            {
+                title: t('创建时间'),
+                key: 'createdTime',
+                align: 'center',
+                width: 200,
+            },
 
-    usekeepAlive('gameVenueManagement', 'allGameManagement');
+            {
+                title: t('最后更新时间'),
+                key: 'updatedTime',
+                width: 200,
+                align: 'center',
+            },
+            {
+                title: t('最后更新人'),
+                key: 'updatedBy',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('操作'),
+                key: 'index',
+                align: 'center',
+                width: 120,
+                fixed: 'right',
+                render(row) {
+                    return (
+                        <NSpace justify="center">
+                            <IconButton
+                                text={t('查看')}
+                                auth="details"
+                                icon="ant-design:folder-view-outlined"
+                                type="warning"
+                                onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
+                            />
+                            <IconButton
+                                text={t('编辑')}
+                                icon="ant-design:edit-outlined"
+                                type="info"
+                                onClick={() => handleShowModal(row)}
+                                auth="edit"
+                            />
+                            {row.status ? (
+                                <IconButton
+                                    text={t('下架')}
+                                    icon="ant-design:exclamation-circle-filled"
+                                    type="error"
+                                    onClick={() => handleMap.toggleStatus({ params: { id: row.id, status: false } })}
+                                    auth="delete"
+                                />
+                            ) : null}
+                            <IconButton
+                                text={t('删除')}
+                                icon="ant-design:delete-outlined"
+                                type="error"
+                                onClick={() => handleMap.delete(row.id)}
+                                auth="delete"
+                            />
+                        </NSpace>
+                    );
+                },
+            },
+        ];
+        return [...dynamicColumns, ...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-20">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('标题')">
                 <CustomInput v-model:value="params.title" />
             </n-form-item>
 
@@ -171,13 +210,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addEditModal
-            v-model:show="showModel"
-            @getData="getData"
-            :dataList="dataList"
-            :curItemdetail="curItemdetail"
-            :allGameCategoryList="allGameCategoryList"
-            :gameVenueWalletList="gameVenueWalletList" />
+        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 
