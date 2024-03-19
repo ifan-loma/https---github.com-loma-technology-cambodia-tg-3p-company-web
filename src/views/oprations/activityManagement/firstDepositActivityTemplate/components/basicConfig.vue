@@ -19,6 +19,7 @@
         showDatetimeStart: '',
         showDatetimeEnd: '',
         activeType: 1,
+        status: 1,
     });
 
     const rangeShowtime = ref<any>();

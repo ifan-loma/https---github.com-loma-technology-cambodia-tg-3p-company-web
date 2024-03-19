@@ -14,6 +14,7 @@
             activityTimeEnd: '',
             showDatetimeStart: '',
             showDatetimeEnd: '',
+            status: 1,
         },
         rule: {
             activeTemplateRuleCo: {
@@ -31,8 +32,7 @@
                     { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
                 ],
                 incentiveMethods: 0,
-                vipLevelId: 1,
-                vipLevel: '1',
+                vipLevel: 1,
             },
         },
         frontend: {},
