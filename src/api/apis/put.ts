@@ -59,3 +59,9 @@ export const updateBankChannelManagement = ({ params }) =>
         params,
     })();
 
+export const updateMerchantAnnouncementConfig = ({ params }) =>
+    makeRequest<Request_API.Bank>({
+        url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/updateMerchantAnnouncementConfig/' + params.id,
+        method: METHODS,
+        params,
+    })();
