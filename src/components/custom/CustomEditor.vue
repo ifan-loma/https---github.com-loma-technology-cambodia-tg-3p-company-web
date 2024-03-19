@@ -15,8 +15,6 @@
 
     const editorRef = shallowRef();
 
-    const valueHtml = ref('<p>hello</p>');
-
     const toolbarConfig = {};
     const editorConfig = { placeholder: '请输入内容...' };
 

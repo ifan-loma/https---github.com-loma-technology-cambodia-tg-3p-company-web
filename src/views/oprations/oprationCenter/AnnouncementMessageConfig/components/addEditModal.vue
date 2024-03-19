@@ -131,13 +131,12 @@
                         required: true,
                         message: `${$t('请输入')}`,
                         trigger: ['input', 'blur'],
-                        type: 'string',
                     }">
-                    <CustomEditor v-model:value="item.messageContent" />
+                    <CustomEditor v-model:value="item.messageContent" :height="200" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
-                <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" />
+                <n-select class="mt-10 w-50%" v-model:value="params.recipientType" :options="recipientType" />
             </n-form-item>
 
             <n-form-item :label="$t('排序')" path="sort">
