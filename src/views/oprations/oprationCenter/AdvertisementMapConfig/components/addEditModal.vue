@@ -2,8 +2,6 @@
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
-    import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
-
     interface Props {
         show: boolean;
         curItemdetail: any;

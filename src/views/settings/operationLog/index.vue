@@ -193,7 +193,6 @@
 </script>
 
 <template>
-    {{ console.log('range', range) }}
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
