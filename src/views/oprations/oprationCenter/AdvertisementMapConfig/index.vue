@@ -107,7 +107,7 @@
         {
             title: t('轮播图区域'),
             key: 'carouselAreaId',
-            width: 200,
+            width: 150,
             align: 'center',
             fixed: 'left',
             render(row) {
@@ -118,7 +118,7 @@
         {
             title: t('轮播图名称'),
             key: 'carouselName',
-            width: 200,
+            width: 150,
             align: 'center',
         },
         {
@@ -139,19 +139,19 @@
             key: 'addedTime',
             width: 200,
             align: 'center',
-            sorter: (a, b) => a.addedTime - b.addedTime,
+            sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),
         },
         {
             title: t('轮播图下架时间'),
             key: 'removedTime',
             width: 200,
             align: 'center',
-            sorter: (a, b) => a.removedTime - b.removedTime,
+            sorter: (a, b) => (a.removedTime < b.removedTime ? -1 : 1),
         },
         {
             title: t('是否跳转'),
             key: 'isRedirect',
-            width: 150,
+            width: 100,
             align: 'center',
             render(row) {
                 return row.isRedirect ? <NTag type="success">{t('是')}</NTag> : <NTag type="error">{t('否')}</NTag>;
@@ -203,12 +203,12 @@
             key: 'createdTime',
             width: 200,
             align: 'center',
-            sorter: (a, b) => a.createdTime - b.createdTime,
+            sorter: (a, b) => (a.createdTime > b.createdTime ? 1 : -1),
         },
         {
             title: t('最近操作人'),
             key: 'updatedBy',
-            width: 200,
+            width: 150,
             align: 'center',
         },
         {
@@ -216,7 +216,7 @@
             key: 'updatedTime',
             width: 200,
             align: 'center',
-            sorter: (a, b) => a.updatedTime - b.updatedTime,
+            sorter: (a, b) => (a.updatedTime < b.updatedTime ? -1 : 1),
         },
         {
             title: t('操作'),
@@ -290,7 +290,6 @@
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.updatedBy" :placeholder="$t('请输入')" />
             </n-form-item>
-
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />

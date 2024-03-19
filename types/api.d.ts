@@ -1323,6 +1323,8 @@ declare namespace Request_API {
 
     interface advertisementRes extends ModelInterface {
         addedTime: string;
+        createdTime: string;
+        updatedTime: string;
         carouselAreaId: number;
         carouselCategory: number;
         carouselImagePath: string;
@@ -1348,7 +1350,7 @@ declare namespace Request_API {
         removedTime: string;
         isRedirect: number;
         redirectTypeId: number;
-        redirectUrl: string;
+        redirectUrl: string | null;
         carouselImagePath: string;
         status: number;
         carouselCategory: number;
