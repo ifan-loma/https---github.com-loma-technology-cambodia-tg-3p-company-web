@@ -303,9 +303,13 @@ declare namespace Request_API {
         pageSize?: number;
         languageName?: string;
     }
-
+    interface LanguageListVos {
+        langId: number;
+        languageName: string;
+        langCode: string;
+    }
     interface sysLanguageListRes extends ModelInterface {
-        languageListVos: { langId: number; languageName: string; langCode: string }[];
+        languageListVos: LanguageListVos[];
         merchantCode: string;
         merchantId: number;
         merchantName: string;
@@ -1497,15 +1501,22 @@ declare namespace Request_API {
         title: string;
         status: string;
     }
+    interface merchantAnnouncementConfigSaveParams {
+        detailsList: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+        id?: number | null;
+    }
 
     interface merchantAnnouncementConfigRes extends ModelInterface {
-        detailsList: DetailsItem[];
+        detailsList?: DetailsItem[];
         recipientType: number;
         sort: number;
         status: boolean;
     }
     interface DetailsItem {
-        id: number;
+        id?: number;
         languageCode: string;
         messageTitle: string;
         messageContent: string;

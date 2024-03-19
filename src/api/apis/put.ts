@@ -59,14 +59,14 @@ export const updateBankChannelManagement = ({ params }) =>
         params,
     })();
 export const updateMerchantAnnouncementConfig = ({ params }) =>
-    makeRequest<Request_API.Bank>({
+    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
         url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/updateMerchantAnnouncementConfig/' + params.id,
         method: METHODS,
         params,
     })();
 
 export const updateMerchantAnnouncementConfigStatus = ({ params }) =>
-    makeRequest<Request_API.merchantAnnouncementConfigRes>({
+    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
         url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/loadingAndUnloadingInterface/' + params.id + '?status=' + params.status,
         method: METHODS,
     })();
