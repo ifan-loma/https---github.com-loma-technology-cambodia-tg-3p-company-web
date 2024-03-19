@@ -1,13 +1,8 @@
-<script lang="tsx">
-    export default {
-        name: 'gameVenueManagement',
-    };
-</script>
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
     import { useLangStore } from '@/store';
 
@@ -25,9 +20,6 @@
         pageSize: 20,
     });
 
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
@@ -48,7 +40,7 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.GameVenue>({
+    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.merchantAnnouncementConfigRes>({
         params,
         queryMethod: getMerchantAnnouncementConfigByCriteria,
         handleOptions: [
@@ -71,8 +63,8 @@
     const columns = computed(() => {
         const dynamicColumns = langStore.getlanguageLabel?.map(item => {
             return {
-                title: t(item.languageName) + ' ' + t('标题') + ':',
-                key: item.languageCode,
+                title: t(item.languageName) + ' ' + t('标题'),
+                key: item.langCode,
                 align: 'center',
                 width: 150,
                 ellipsis: {
@@ -80,28 +72,18 @@
                 },
                 render(row: any) {
                     const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
-
                     return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
                 },
             };
         });
         const actions = [
             {
-                title: t('排序'),
-                key: 'sort',
-                width: 100,
-                align: 'center',
-                render(row) {
-                    return row.sort;
-                },
-            },
-            {
                 title: t('状态'),
                 key: 'status',
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                    return row.status ? <NTag type="success">{t('上架')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
                 },
             },
             {
@@ -124,10 +106,19 @@
                 align: 'center',
             },
             {
+                title: t('排序'),
+                key: 'sort',
+                width: 100,
+                align: 'center',
+                render(row) {
+                    return row.sort;
+                },
+            },
+            {
                 title: t('操作'),
                 key: 'index',
                 align: 'center',
-                width: 150,
+                width: 200,
                 fixed: 'right',
                 render(row) {
                     return (
