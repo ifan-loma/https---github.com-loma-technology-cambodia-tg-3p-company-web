@@ -1501,9 +1501,16 @@ declare namespace Request_API {
         title: string;
         status: string;
     }
+    interface merchantAnnouncementConfigSaveParams {
+        detailsList: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+        id?: number | null;
+    }
 
     interface merchantAnnouncementConfigRes extends ModelInterface {
-        detailsList: DetailsItem[];
+        detailsList?: DetailsItem[];
         recipientType: number;
         sort: number;
         status: boolean;

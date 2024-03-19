@@ -19,7 +19,13 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const Params: Partial<Request_API.merchantAnnouncementConfigRes> = { recipientType: 0, detailsList: [], status: true, sort: 0, id: null };
+    const Params: Partial<Request_API.merchantAnnouncementConfigSaveParams> = {
+        recipientType: 0,
+        detailsList: [] as Request_API.DetailsItem[],
+        status: true,
+        sort: 0,
+        id: null,
+    };
 
     const { t } = useI18n();
 
@@ -28,7 +34,7 @@
         title: [t('新增公告'), t('编辑公告')],
     });
     const { formRef, submit } = useCustomForm();
-    const { params, generateParams, initParams } = useParams<Partial<Request_API.merchantAnnouncementConfigRes>>(Params, props);
+    const { params, generateParams, initParams } = useParams<Partial<Request_API.merchantAnnouncementConfigSaveParams>>(Params, props);
 
     const rules: FormRules = {
         sort: [
