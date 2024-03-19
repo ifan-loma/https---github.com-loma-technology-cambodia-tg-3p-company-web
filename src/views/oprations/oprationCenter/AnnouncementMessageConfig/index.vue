@@ -127,7 +127,7 @@
                 title: t('操作'),
                 key: 'index',
                 align: 'center',
-                width: 120,
+                width: 150,
                 fixed: 'right',
                 render(row) {
                     return (

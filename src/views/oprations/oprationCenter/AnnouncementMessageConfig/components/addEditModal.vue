@@ -76,25 +76,25 @@
     };
     const _generateParams = () => {
         generateParams();
-        // if (props.curItemdetail?.detailsList.length > 0) {
-        //     params.value.detailsList = langStore.getlanguageLabel.map(item => {
-        //         const curItemDetail = props.curItemdetail.detailsList.find(cuurItem => cuurItem.language === item.langCode);
+        if (params.value.detailsList) {
+            params.value.detailsList = langStore.getlanguageLabel.map(item => {
+                const curItemDetail = params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.langCode);
 
-        //         return {
-        //             languageCode: item.langCode,
-        //             messageTitle: curItemDetail.messageTitle,
-        //             messageContent: curItemDetail.messageContent,
-        //         };
-        //     });
-        // } else {
-        //     params.value.detailsList = langStore.getlanguageLabel.map(item => {
-        //         return {
-        //             languageCode: item.langCode,
-        //             messageTitle: '',
-        //             messageContent: '',
-        //         };
-        //     });
-        // }
+                if (curItemDetail) {
+                    return {
+                        languageCode: item.langCode,
+                        messageTitle: curItemDetail.messageTitle,
+                        messageContent: curItemDetail.messageContent,
+                    };
+                } else {
+                    return {
+                        languageCode: item.langCode,
+                        messageTitle: '',
+                        messageContent: '',
+                    };
+                }
+            });
+        }
     };
 
     const handleInit = () => {
@@ -111,10 +111,28 @@
     <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <template v-for="(item, index) in params.detailsList" :key="index">
-                <n-form-item :label="item.languageCode + ' ' + $t('标题')">
+                <n-form-item
+                    :label="item.languageCode + ' ' + $t('标题')"
+                    :required="true"
+                    :path="`detailsList[${index}].messageTitle`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入')}`,
+                        trigger: ['input', 'blur'],
+                        type: 'string',
+                    }">
                     <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入')" />
                 </n-form-item>
-                <n-form-item :label="item.languageCode + ' ' + $t('内容')">
+                <n-form-item
+                    :label="item.languageCode + ' ' + $t('内容')"
+                    :required="true"
+                    :path="`detailsList[${index}].messageContent`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入')}`,
+                        trigger: ['input', 'blur'],
+                        type: 'string',
+                    }">
                     <CustomEditor v-model:value="item.messageContent" />
                 </n-form-item>
             </template>
