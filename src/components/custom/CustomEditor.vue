@@ -6,9 +6,10 @@
     interface Props {
         height: number;
         value: string;
+        disabled: boolean;
     }
 
-    const props = withDefaults(defineProps<Props>(), { height: 300 });
+    const props = withDefaults(defineProps<Props>(), { height: 300, disabled: false });
     const emit = defineEmits<Emits>();
 
     const { locale } = useI18n();
@@ -16,7 +17,7 @@
     const editorRef = shallowRef();
 
     const toolbarConfig = {};
-    const editorConfig = { placeholder: '请输入内容...' };
+    const editorConfig = { placeholder: '请输入内容...', readOnly: false };
 
     const handleCreated = editor => {
         editorRef.value = editor;
@@ -49,6 +50,16 @@
     const handleBlur = () => {
         emit('blur');
     };
+
+    watch(
+        () => props.disabled,
+        disabled => {
+            if (disabled) {
+                editorConfig.readOnly = true;
+            }
+        },
+        { immediate: true },
+    );
 </script>
 
 <template>
@@ -59,6 +70,7 @@
             v-model="inpValue"
             :defaultConfig="editorConfig"
             mode="simple"
+            readonly
             @onCreated="handleCreated"
             @onBlur="handleBlur" />
     </n-card>

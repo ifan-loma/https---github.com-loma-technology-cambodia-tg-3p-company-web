@@ -7,7 +7,7 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
     import { useLangStore } from '@/store';
 
@@ -25,9 +25,7 @@
         pageSize: 20,
     });
 
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
+    const detailMode = ref(false);
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
@@ -72,7 +70,7 @@
         const dynamicColumns = langStore.getlanguageLabel?.map(item => {
             return {
                 title: t(item.languageName) + ' ' + t('标题') + ':',
-                key: item.languageCode,
+                key: item.langCode,
                 align: 'center',
                 width: 150,
                 ellipsis: {
@@ -137,13 +135,19 @@
                                 auth="details"
                                 icon="ant-design:folder-view-outlined"
                                 type="warning"
-                                onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
+                                onClick={() => {
+                                    detailMode.value = true;
+                                    handleShowModal(row);
+                                }}
                             />
                             <IconButton
                                 text={t('编辑')}
                                 icon="ant-design:edit-outlined"
                                 type="info"
-                                onClick={() => handleShowModal(row)}
+                                onClick={() => {
+                                    detailMode.value = false;
+                                    handleShowModal(row);
+                                }}
                                 auth="edit"
                             />
                             {row.status ? (
@@ -202,7 +206,14 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()">
+            <n-button
+                type="info"
+                @click="
+                    {
+                        detailMode = false;
+                        handleShowModal();
+                    }
+                ">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -210,7 +221,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
+        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" :detailMode="detailMode" />
     </CommonPage>
 </template>
 

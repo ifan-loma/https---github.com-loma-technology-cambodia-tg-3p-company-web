@@ -7,6 +7,7 @@
 
     interface Props {
         show: boolean;
+        detailMode: boolean;
         curItemdetail: Partial<Request_API.merchantAnnouncementConfigRes>;
     }
 
@@ -78,7 +79,7 @@
         generateParams();
         if (params.value.detailsList) {
             params.value.detailsList = langStore.getlanguageLabel.map(item => {
-                const curItemDetail = params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.langCode);
+                const curItemDetail = params.value.detailsList && params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.langCode);
 
                 if (curItemDetail) {
                     return {
@@ -108,7 +109,14 @@
     ];
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal
+        v-model:show="showModal"
+        class="w-800"
+        :title="title"
+        :loading="modalLoading"
+        :handleInit="handleInit"
+        @submit="submit"
+        :hidenfooter="detailMode">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <template v-for="(item, index) in params.detailsList" :key="index">
                 <n-form-item
@@ -121,7 +129,7 @@
                         trigger: ['input', 'blur'],
                         type: 'string',
                     }">
-                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入')" />
+                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入')" :disabled="detailMode" />
                 </n-form-item>
                 <n-form-item
                     :label="item.languageCode + ' ' + $t('内容')"
@@ -132,19 +140,19 @@
                         message: `${$t('请输入')}`,
                         trigger: ['input', 'blur'],
                     }">
-                    <CustomEditor v-model:value="item.messageContent" :height="200" />
+                    <CustomEditor v-model:value="item.messageContent" :height="200" :disabled="detailMode" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
-                <n-select class="mt-10 w-50%" v-model:value="params.recipientType" :options="recipientType" />
+                <n-select class="mt-10 w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
             </n-form-item>
 
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" />
+                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="true" />
                 <span class="ml-20">{{ $t('数值越大越靠前') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status">
+                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status" :disabled="detailMode">
                     <n-space>
                         <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('下架') }}
