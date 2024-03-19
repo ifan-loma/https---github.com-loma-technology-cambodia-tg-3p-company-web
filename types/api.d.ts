@@ -1491,4 +1491,21 @@ declare namespace Request_API {
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
     }
+    interface merchantAnnouncementConfigParams extends CommonSearchParams {
+        title: string;
+        status: string;
+    }
+
+    interface merchantAnnouncementConfigRes extends ModelInterface {
+        detailsList: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+    }
+    interface DetailsItem {
+        id: number;
+        languageCode: string;
+        messageTitle: string;
+        messageContent: string;
+    }
 }

@@ -2,7 +2,6 @@
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
-
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -16,6 +15,8 @@
         (e: 'getData'): void;
     }
     const range = ref<any>();
+    const range_addedTime = ref(null);
+
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const optionList = ref([]);
@@ -117,7 +118,9 @@
     const _generateParams = () => {
         generateParams();
         params.value.isRedirect = Number(props.curItemdetail.status);
-        range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime];
+        params.value.timeLimitType === 1
+            ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
+            : (range_addedTime.value = props.curItemdetail.addedTime);
     };
     const handleInit = () => {
         props.curItemdetail.id ? _generateParams() : handleInitParams();
@@ -142,6 +145,9 @@
         params.value.addedTime = v[0];
         params.value.removedTime = v[1];
     };
+    const updaterange2 = (v: string[]) => {
+        params.value.addedTime = v.toString();
+    };
 
     watch(
         () => props.carouselCategory,
@@ -153,7 +159,6 @@
     );
 </script>
 <template>
-    {{ console.log('range', range) }}
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('轮播图排序')" path="carouselAreaId">
@@ -170,16 +175,27 @@
             <n-form-item :label="$t('轮播图时效')" path="timeLimitType">
                 <n-select v-model:value="params.timeLimitType" :options="timeTypeList" />
             </n-form-item>
-
-            <n-form-item :label="$t('时间')" path="addedTime">
-                <n-date-picker
-                    v-model:formatted-value="range"
-                    type="datetimerange"
-                    value-format="yyyy-MM-dd HH:mm:ss"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="updaterange" />
-            </n-form-item>
+            <template v-if="params.timeLimitType == 1">
+                <n-form-item :label="$t('时间')" path="addedTime">
+                    <n-date-picker
+                        v-model:formatted-value="range"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
+                        @update:formatted-value="updaterange" />
+                </n-form-item>
+            </template>
+            <template v-else>
+                <n-form-item :label="$t('时间')" path="addedTime">
+                    <n-date-picker
+                        v-model:formattedValue="range_addedTime"
+                        type="datetime"
+                        @update:formatted-value="updaterange2"
+                        :default-value="Date.now()"
+                        :is-date-disabled="dateDisabled" />
+                </n-form-item>
+            </template>
 
             <n-form-item :label="$t('是否跳转')" path="isRedirect">
                 <n-select v-model:value="params.isRedirect" :options="jumpTargetList" />
