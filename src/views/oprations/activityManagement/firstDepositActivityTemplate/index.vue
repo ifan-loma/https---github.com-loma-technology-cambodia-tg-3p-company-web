@@ -14,15 +14,11 @@
             activityTimeEnd: '',
             showDatetimeStart: '',
             showDatetimeEnd: '',
+            status: 1,
         },
         rule: {
             activeTemplateRuleCo: {
-                activeVenues: [
-                    {
-                        activityPlatformId: 1,
-                        platformName: 'vip01',
-                    },
-                ],
+                activeVenues: [],
                 incentives: [
                     { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
                     { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
@@ -31,8 +27,7 @@
                     { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
                 ],
                 incentiveMethods: 0,
-                vipLevelId: 1,
-                vipLevel: '1',
+                vipLevel: 1,
             },
         },
         frontend: {},
