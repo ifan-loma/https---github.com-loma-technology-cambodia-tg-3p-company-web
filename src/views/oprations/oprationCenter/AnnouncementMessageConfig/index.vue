@@ -13,9 +13,6 @@
 
     const { t } = useI18n();
     const langStore = useLangStore();
-
-    const router = useRouter();
-
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
         status: '',
@@ -46,7 +43,7 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.GameVenue>({
+    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.merchantAnnouncementConfigRes>({
         params,
         queryMethod: getMerchantAnnouncementConfigByCriteria,
         handleOptions: [

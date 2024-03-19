@@ -8,7 +8,7 @@
     interface Props {
         show: boolean;
         detailMode: boolean;
-        curItemdetail: Partial<Request_API.merchantAnnouncementConfigSaveParams>;
+        curItemdetail: Partial<Request_API.merchantAnnouncementConfigRes>;
     }
 
     interface Emits {
