@@ -2,7 +2,6 @@
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { useLangStore } from '@/store';
-    import { CustomInput } from '~/src/components/custom';
     import { createMerchantAnnouncementConfig, updateMerchantAnnouncementConfig } from '@/api';
 
     interface Props {
@@ -33,24 +32,15 @@
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增公告'), t('编辑公告')],
     });
-    const { formRef, submit } = useCustomForm();
+    const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Partial<Request_API.merchantAnnouncementConfigSaveParams>>(Params, props);
 
     const rules: FormRules = {
         sort: [
             {
-                pattern: /^[+]?(([1-9]\d*)|\d)$/,
+                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
-            },
-        ],
-
-        recipientType: [
-            {
-                type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择游戏分类'),
             },
         ],
     };
@@ -131,11 +121,11 @@
                     :path="`detailsList[${index}].messageTitle`"
                     :rule="{
                         required: true,
-                        message: `${$t('请输入')}`,
+                        message: `${$t('请输入标题')}`,
                         trigger: ['input', 'blur'],
                         type: 'string',
                     }">
-                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入')" :disabled="detailMode" />
+                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入标题')" :disabled="detailMode" />
                 </n-form-item>
                 <n-form-item
                     :label="item.languageCode + ' ' + $t('内容')"
@@ -143,28 +133,26 @@
                     :path="`detailsList[${index}].messageContent`"
                     :rule="{
                         required: true,
-                        message: `${$t('请输入')}`,
-                        trigger: ['input', 'blur'],
+                        message: `${$t('请输入内容')}`,
                     }">
-                    <CustomEditor v-model:value="item.messageContent" :height="200" :disabled="detailMode" />
+                    <CustomEditor v-model:value="item.messageContent" :height="200" :disabled="detailMode" @blur="validate" @change="validate" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
-                <n-select class="mt-10 w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
+                <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
             </n-form-item>
-
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="detailMode" />
-                <span class="ml-20">{{ $t('数值越大越靠前') }}</span>
+                <span class="ml-20">{{ $t('(数值越大越靠前)') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.status" name="status" :required="true" path="status" :disabled="detailMode">
                     <n-space>
+                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                            {{ $t('上架') }}
+                        </n-radio>
                         <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('下架') }}
-                        </n-radio>
-                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
-                            {{ $t('启用') }}
                         </n-radio>
                     </n-space>
                 </n-radio-group>

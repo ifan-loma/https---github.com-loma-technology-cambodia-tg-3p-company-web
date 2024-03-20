@@ -303,13 +303,14 @@ declare namespace Request_API {
         pageSize?: number;
         languageName?: string;
     }
-    interface LanguageListVos {
+
+    interface languageListVos {
         langId: number;
         languageName: string;
         langCode: string;
     }
     interface sysLanguageListRes extends ModelInterface {
-        languageListVos: LanguageListVos[];
+        languageListVos: languageListVos[];
         merchantCode: string;
         merchantId: number;
         merchantName: string;

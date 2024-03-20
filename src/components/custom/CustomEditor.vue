@@ -9,15 +9,21 @@
         disabled: boolean;
     }
 
+    interface Emits {
+        (e: 'update:value', val: string): void;
+        (e: 'blur'): void;
+        (e: 'change'): void;
+    }
+
     const props = withDefaults(defineProps<Props>(), { height: 300, disabled: false });
     const emit = defineEmits<Emits>();
 
-    const { locale } = useI18n();
+    const { t, locale } = useI18n();
 
     const editorRef = shallowRef();
 
     const toolbarConfig = {};
-    const editorConfig = { placeholder: '请输入内容...', readOnly: false };
+    const editorConfig = { placeholder: t('请输入内容'), readOnly: false };
 
     const handleCreated = editor => {
         editorRef.value = editor;
@@ -33,17 +39,17 @@
         editor.destroy();
     });
 
-    interface Emits {
-        (e: 'update:value', val: string): void;
-        (e: 'blur'): void;
-    }
-
     const inpValue = computed<string>({
         get() {
             return props.value as string;
         },
         set(val: string) {
-            emit('update:value', val);
+            if (val !== '<p><br></p>') {
+                emit('change');
+                emit('update:value', val);
+            } else {
+                emit('update:value', '');
+            }
         },
     });
 

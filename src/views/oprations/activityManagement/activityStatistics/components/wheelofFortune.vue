@@ -41,7 +41,7 @@
             title: t('抽奖人数/次数'),
             key: 'lotteryPeopleNum',
             align: 'center',
-            width: 100,
+            width: 150,
             render(row) {
                 return row.lotteryPeopleNum + '/' + row.lotteryNum;
             },
@@ -50,7 +50,7 @@
             title: t('免费转人数/次数'),
             key: 'freeRotorPeopleNum',
             align: 'center',
-            width: 100,
+            width: 150,
             render(row) {
                 return row.freeRotorPeopleNum + '/' + row.freeRotorNum;
             },
@@ -59,7 +59,7 @@
             title: t('超级转人数/次数'),
             key: 'operated',
             align: 'center',
-            width: 100,
+            width: 150,
             render(row) {
                 return row.supperRotorPeopleNum + '/' + row.supperRotorNum;
             },
@@ -68,31 +68,31 @@
             title: t('免费转奖金金额'),
             key: 'freeRotorAwardAmount',
             align: 'center',
-            width: 100,
+            width: 150,
         },
         {
             title: t('超级转会员花费金额'),
             key: 'superRotorSpendAmount',
             align: 'center',
-            width: 100,
+            width: 150,
         },
         {
             title: t('超级转奖金金额'),
             key: 'superRotorAwardAmount',
             align: 'center',
-            width: 100,
+            width: 150,
         },
         {
             title: t('免费转VIP流水'),
             key: 'freeVipAmount',
             align: 'center',
-            width: 100,
+            width: 150,
         },
         {
             title: t('超级转VIP流水'),
             key: 'superVipAmount',
             align: 'center',
-            width: 100,
+            width: 150,
         },
     ];
 
@@ -210,7 +210,7 @@
     };
 
     const _handleReset = () => {
-        handleReset;
+        handleReset();
         initRange();
         dataType.value = '';
     };
@@ -243,7 +243,6 @@
             </template>
             {{ $t('重置') }}
         </n-button>
-
         <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />

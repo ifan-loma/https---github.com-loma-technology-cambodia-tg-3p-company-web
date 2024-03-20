@@ -48,37 +48,29 @@
         {
             title: t('游戏名称'),
             key: 'gameNameCn',
-            width: 150,
+            width: 200,
             align: 'center',
         },
 
         {
             title: t('游戏场馆'),
             key: 'gameVenueName',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
             title: t('洗码比例'),
             key: 'cashBackRatio',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
             title: t('状态'),
             key: 'cashBackRatioStatus',
             align: 'center',
-            width: 100,
+            width: 200,
             render(row) {
-                return (
-                    <NSwitch
-                        value={Boolean(row.cashBackRatioStatus)}
-                        loading={row.loading}
-                        onUpdateValue={() => {
-                            handleStatus(row);
-                        }}
-                    />
-                );
+                return <NSwitch value={Boolean(row.cashBackRatioStatus)} loading={row.loading} onUpdateValue={() => handleStatus(row)} />;
             },
         },
 
@@ -86,7 +78,7 @@
             title: t('操作'),
             key: 'operate',
             align: 'center',
-            width: 150,
+            width: 100,
             fixed: 'right',
             render(row) {
                 return (
