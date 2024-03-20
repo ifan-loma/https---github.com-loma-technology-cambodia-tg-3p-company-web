@@ -1,10 +1,11 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
     import { saveTemplate, getactiveDetail } from '@/api';
+    import { cloneDeep } from 'lodash-es';
+
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id ? parseInt(router.query.id as string) : '');
-    const editData = ref({});
 
     const tabData = ref({
         basic: {
@@ -22,7 +23,7 @@
             status: 1,
         },
         rule: {
-            activeTemplateRuleCo: {
+            activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
                     { vipLevel: 1, ratio: 1, magnification: 1, amount: 1000, entryFee: 10 },
@@ -34,32 +35,55 @@
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
-        content: { activeDetails: '' },
+        content: { activeDetails: null },
     });
 
-    watch(
-        id,
-        async n => {
-            if (n) {
-                const { datas } = await getactiveDetail(n);
+    // watch(
+    //     id,
+    //     async n => {
+    //         if (n) {
+    //             const { datas } = await getactiveDetail(n);
+    //             for (const tabKey in tabData.value) {
+    //                 if (tabKey === 'rule') {
+    //                     tabData.value[tabKey].activeTemplateRule = datas['activeTemplateRuleVo'];
+    //                     continue;
+    //                 }
+    //                 for (const subKey in tabData.value[tabKey]) {
+    //                     if (datas.hasOwnProperty(subKey)) {
+    //                         tabData.value[tabKey][subKey] = datas[subKey];
+    //                     } else {
+    //                         tabData.value[tabKey][subKey] = '';
+    //                     }
+    //                 }
+    //             }
+
+    //             console.log('tabData', tabData.value);
+    //         }
+    //     },
+    //     { immediate: true },
+    // );
+    watchEffect(() => {
+        if (id.value) {
+            (async () => {
+                const { datas } = await getactiveDetail(id.value);
                 for (const tabKey in tabData.value) {
                     if (tabKey === 'rule') {
-                        tabData.value[tabKey].activeTemplateRuleCo = datas['activeTemplateRuleVo'];
+                        tabData.value[tabKey].activeTemplateRule = cloneDeep(datas['activeTemplateRuleVo']);
                         continue;
                     }
                     for (const subKey in tabData.value[tabKey]) {
                         if (datas.hasOwnProperty(subKey)) {
-                            console.log('subKey', subKey);
-                            tabData.value[tabKey][subKey] = datas[subKey];
+                            tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);
                         } else {
                             tabData.value[tabKey][subKey] = '';
                         }
                     }
                 }
-            }
-        },
-        { immediate: true },
-    );
+
+                console.log('tabData', tabData.value);
+            })();
+        }
+    });
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
         { name: 'rule', label: t('财务信息'), content: ruleConfig },

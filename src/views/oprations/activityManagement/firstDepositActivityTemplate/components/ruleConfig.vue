@@ -116,7 +116,7 @@
             .filter(venue => params.value.activeVenues.includes(venue.id))
             .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
         const data = {
-            activeTemplateRuleCo: { ...params.value, activeVenues: activeVenues },
+            activeTemplateRule: { ...params.value, activeVenues: activeVenues },
         };
 
         emit('update:data', data, 'rule');
@@ -124,7 +124,7 @@
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.activeTemplateRuleCo[key];
+                params.value[key] = props.curItemdetail.activeTemplateRule[key];
             }
             params.value.activeVenues = params.value.activeVenues.map(venue => venue.activityPlatformId);
         }
