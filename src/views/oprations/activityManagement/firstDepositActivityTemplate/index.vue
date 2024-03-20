@@ -4,17 +4,11 @@
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id ? parseInt(router.query.id as string) : '');
-    watch(
-        id,
-        async n => {
-            if (n) {
-                await getactiveDetail(n);
-            }
-        },
-        { immediate: true },
-    );
-    const tabData = {
+    const editData = ref({});
+
+    const tabData = ref({
         basic: {
+            id: null,
             activeType: 1,
             activityName: '',
             mainTitleCn: '',
@@ -39,9 +33,33 @@
                 vipLevel: 1,
             },
         },
-        frontend: {},
+        frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
         content: { activeDetails: '' },
-    };
+    });
+
+    watch(
+        id,
+        async n => {
+            if (n) {
+                const { datas } = await getactiveDetail(n);
+                for (const tabKey in tabData.value) {
+                    if (tabKey === 'rule') {
+                        tabData.value[tabKey].activeTemplateRuleCo = datas['activeTemplateRuleVo'];
+                        continue;
+                    }
+                    for (const subKey in tabData.value[tabKey]) {
+                        if (datas.hasOwnProperty(subKey)) {
+                            console.log('subKey', subKey);
+                            tabData.value[tabKey][subKey] = datas[subKey];
+                        } else {
+                            tabData.value[tabKey][subKey] = '';
+                        }
+                    }
+                }
+            }
+        },
+        { immediate: true },
+    );
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
         { name: 'rule', label: t('财务信息'), content: ruleConfig },
@@ -50,12 +68,11 @@
     ];
 
     const updateData = (data, tabName) => {
-        tabData[tabName] = data;
-        console.log('tabData:', tabData);
+        tabData.value[tabName] = data;
     };
 
     const saveAll = async () => {
-        const allData = Object.values(tabData).reduce((acc, tab) => {
+        const allData = Object.values(tabData.value).reduce((acc, tab) => {
             return { ...acc, ...tab };
         }, {});
         await saveTemplate({ params: allData });
