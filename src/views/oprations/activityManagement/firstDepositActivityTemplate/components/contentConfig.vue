@@ -19,7 +19,7 @@
         emit('update:data', params.value, 'content');
     };
     const generateParamsArray = () => {
-        if (props.curItemdetail.activeDetails.length > 0) {
+        if (props.curItemdetail.activeDetails) {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
                 const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.langCode);
                 const detailsValue = curItemDetail ? curItemDetail.details : '';
