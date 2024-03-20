@@ -44,7 +44,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请输入名称'),
             },
         ],
 
@@ -52,21 +52,21 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请输入账号'),
             },
         ],
         serviceLink: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请输入链接'),
             },
         ],
         logo: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请上传Logo'),
             },
         ],
     };
@@ -106,9 +106,13 @@
                 <n-input v-model:value="params.serviceLink" :placeholder="$t('请输入')" :maxlength="20" />
             </n-form-item>
             <n-form-item :label="$t('状态')">
-                <n-select v-model:value="params.status" :options="status" />
+                <n-radio-group v-model:value="params.status" name="status">
+                    <n-space>
+                        <n-radio :value="item.value" v-for="item in status" :key="item.value">{{ item.label }}</n-radio>
+                    </n-space>
+                </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('移动端游戏图标')" path="logo" :required="true">
+            <n-form-item :label="$t('Logo')" path="logo" :required="true">
                 <Customupload v-model:src="params.logo" @finish="validate" />
             </n-form-item>
             <n-space vertical align="center" mb-10>

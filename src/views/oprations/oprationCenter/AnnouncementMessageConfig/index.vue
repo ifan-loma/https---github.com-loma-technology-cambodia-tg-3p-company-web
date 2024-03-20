@@ -1,10 +1,5 @@
-<script lang="tsx">
-    export default {
-        name: 'gameVenueManagement',
-    };
-</script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
+    import { type DataTableColumns, type DialogReactive, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { useList } from '@/hooks';
@@ -50,23 +45,55 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchantAnnouncementConfig,
-                text: '确定删除该银行',
-                successText: '操作成功',
-            },
-            {
-                event: 'toggleStatus',
-                asyncFunction: updateMerchantAnnouncementConfigStatus,
-                text: 'Are you sure you want to unpublish',
+                text: '确定删除该公告',
                 successText: '操作成功',
             },
         ],
         rangeOptions: ['startTime', 'endTime'],
     });
 
+    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: boolean) => {
+        if (status) {
+            const dialog = window.$dialog?.success({
+                title: t('提示'),
+                content: t('确定要上架吗') + '?',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        } else {
+            const dialog = window.$dialog?.error({
+                title: t('提示'),
+                content: t('确定要下架吗') + '?',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        }
+    };
+
     const columns = computed(() => {
         const dynamicColumns = langStore.getlanguageLabel?.map(item => {
             return {
-                title: t(item.languageName) + ' ' + t('标题') + ':',
+                title: t(item.languageName) + ' ' + t('标题'),
                 key: item.langCode,
                 align: 'center',
                 width: 150,
@@ -75,28 +102,18 @@
                 },
                 render(row: any) {
                     const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
-
                     return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
                 },
             };
         });
         const actions = [
             {
-                title: t('排序'),
-                key: 'sort',
-                width: 100,
-                align: 'center',
-                render(row) {
-                    return row.sort;
-                },
-            },
-            {
                 title: t('状态'),
                 key: 'status',
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.status ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                    return row.status ? <NTag type="success">{t('上架')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
                 },
             },
             {
@@ -119,10 +136,19 @@
                 align: 'center',
             },
             {
+                title: t('排序'),
+                key: 'sort',
+                width: 100,
+                align: 'center',
+                render(row) {
+                    return row.sort;
+                },
+            },
+            {
                 title: t('操作'),
                 key: 'index',
                 align: 'center',
-                width: 150,
+                width: 200,
                 fixed: 'right',
                 render(row) {
                     return (
@@ -150,12 +176,20 @@
                             {row.status ? (
                                 <IconButton
                                     text={t('下架')}
-                                    icon="ant-design:exclamation-circle-filled"
+                                    icon="ant-design:close-circle-filled"
                                     type="error"
-                                    onClick={() => handleMap.toggleStatus({ params: { id: row.id, status: false } })}
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, false)}
                                     auth="delete"
                                 />
-                            ) : null}
+                            ) : (
+                                <IconButton
+                                    text={t('上架')}
+                                    icon="ant-design:check-circle-filled"
+                                    type="success"
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, true)}
+                                    auth="delete"
+                                />
+                            )}
                             <IconButton
                                 text={t('删除')}
                                 icon="ant-design:delete-outlined"

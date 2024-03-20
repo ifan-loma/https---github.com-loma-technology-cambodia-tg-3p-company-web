@@ -8,7 +8,7 @@ export const useLangStore = defineStore('langStore', {
     state() {
         return {
             language: '',
-            languageLabelList: [] as Request_API.LanguageListVos[],
+            languageLabelList: [] as Request_API.languageListVos[],
         };
     },
     getters: {
