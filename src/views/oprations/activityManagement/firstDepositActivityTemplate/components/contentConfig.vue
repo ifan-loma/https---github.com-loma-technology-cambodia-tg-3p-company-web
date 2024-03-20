@@ -9,6 +9,7 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+    const { formRef, validate } = useCustomForm();
 
     const langStore = useLangStore();
     const props = defineProps<Props>();
@@ -45,10 +46,20 @@
         <h1 class="mb-20 flex-y-center text-14">
             {{ $t('APP端活动详情') }}
         </h1>
-        <template v-for="(item, index) in params.activeDetails" :key="index">
-            <h2 class="mb-20 flex-y-center text-12">{{ item.language }}</h2>
-            <CustomEditor v-model:value="item.details" @blur="updateParentData" />
-        </template>
+        <CustomForm ref="formRef" :model="params">
+            <template v-for="(item, index) in params.activeDetails" :key="index">
+                <n-form-item
+                    :label="item.language + ' ' + $t('内容')"
+                    :required="true"
+                    :path="`activeDetails[${index}].details`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入内容')}`,
+                    }">
+                    <CustomEditor v-model:value="item.details" @blur="updateParentData" @change="validate" />
+                </n-form-item>
+            </template>
+        </CustomForm>
     </n-card>
 </template>
 

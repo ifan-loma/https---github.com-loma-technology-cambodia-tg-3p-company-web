@@ -1,7 +1,18 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { saveTemplate } from '@/api';
+    import { saveTemplate, getactiveDetail } from '@/api';
     const { t } = useI18n();
+    const router = useRoute();
+    const id = ref(router.query.id ? parseInt(router.query.id as string) : '');
+    watch(
+        id,
+        async n => {
+            if (n) {
+                await getactiveDetail(n);
+            }
+        },
+        { immediate: true },
+    );
     const tabData = {
         basic: {
             activeType: 1,
@@ -20,11 +31,9 @@
             activeTemplateRuleCo: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, ratio: 1, magnification: 1, amount: 222222 },
-                    { vipLevel: 2, ratio: 1, magnification: 1, amount: 222222 },
-                    { vipLevel: 3, ratio: 1, magnification: 1, amount: 222222 },
-                    { vipLevel: 4, ratio: 1, magnification: 1, amount: 222222 },
-                    { vipLevel: 5, ratio: 1, magnification: 1, amount: 222222 },
+                    { vipLevel: 1, ratio: 1, magnification: 1, amount: 1000, entryFee: 10 },
+                    { vipLevel: 2, ratio: 2, magnification: 2, amount: 2000, entryFee: 20 },
+                    { vipLevel: 3, ratio: 3, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 incentiveMethods: 0,
                 vipLevel: 1,
@@ -71,8 +80,4 @@
         </n-tabs>
     </n-space>
 </template>
-<style scoped>
-    /* :deep(.n-tabs .n-tabs-tab-pad) {
-        width: 100px;
-    } */
-</style>
+<style scoped></style>
