@@ -1,32 +1,23 @@
-<script lang="tsx">
-    export default {
-        name: 'gameVenueManagement',
-    };
-</script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
-    import { getGameVenueList } from '@/api';
+    import { type DataTableColumns, type DialogReactive, NSpace, NButton, NTag } from 'naive-ui';
+    import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
+    import { addEditModal } from './components';
+    import { useList } from '@/hooks';
+    import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
+    import { useLangStore } from '@/store';
 
     const { t } = useI18n();
-
-    const router = useRouter();
-
-    interface Params {
-        gameVenueName: string;
-    }
-
-    const params = ref({
-        gameVenueName: '',
-        page: 1,
-        limit: 20,
+    const langStore = useLangStore();
+    const params = ref<Request_API.merchantAnnouncementConfigParams>({
+        title: '',
+        status: '',
+        startTime: '',
+        endTime: '',
+        pageNum: 1,
+        pageSize: 20,
     });
 
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
+    const detailMode = ref(false);
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
@@ -42,124 +33,184 @@
         resetLoading,
         pagination,
         showModel,
+        handleMap,
         handleShowModal,
         handleQuery,
         handleReset,
         getData,
-    } = useList<Params, Request_API.GameVenue>({
+    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.merchantAnnouncementConfigRes>({
         params,
-        queryMethod: getGameVenueList,
+        queryMethod: getMerchantAnnouncementConfigByCriteria,
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteMerchantAnnouncementConfig,
+                text: '确定删除该公告',
+                successText: '操作成功',
+            },
+        ],
+        rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
-        {
-            title: t('中文名称'),
-            key: 'gameVenueNameCn',
-            width: 200,
-            align: 'center',
-            fixed: 'left',
-        },
-        {
-            title: t('英文名称'),
-            key: 'gameVenueNameEn',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('所属分类'),
-            key: 'gameCategoryId',
-            width: 150,
-            align: 'center',
-            render(row) {
-                const item = allGameCategoryList.value.find(item => item.id === row.gameCategoryId);
-                return item ? item.categoryNameCn : '-';
-            },
-        },
-        {
-            title: t('排序'),
-            key: 'sort',
-            width: 100,
-            align: 'center',
-            render(row) {
-                return row.sort;
-            },
-        },
-        {
-            title: t('状态'),
-            key: 'status',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return row.status === 0 ? (
-                    <NTag type="success">{t('启用')}</NTag>
-                ) : row.status === 1 ? (
-                    <NTag type="warning">{t('维护中')}</NTag>
-                ) : (
-                    <NTag type="error">{t('下架')}</NTag>
-                );
-            },
-        },
-        {
-            title: t('PC游戏图标'),
-            key: 'gameImgPc',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameImgPc}></CustomImage>;
-            },
-        },
-        {
-            title: t('移动端游戏图标'),
-            key: 'gameImgApp',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.gameImgApp}></CustomImage>;
-            },
-        },
-        {
-            title: t('最后更新人'),
-            key: 'updatedBy',
-            width: 150,
-            align: 'center',
-        },
-        {
-            title: t('最后更新时间'),
-            key: 'updatedTime',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton
-                            text={t('查看')}
-                            auth="details"
-                            icon="ant-design:folder-view-outlined"
-                            type="warning"
-                            onClick={() => router.push('/gameManagement/allGameManagement/' + row.id)}
-                        />
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
-            },
-        },
-    ];
+    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: boolean) => {
+        if (status) {
+            const dialog = window.$dialog?.success({
+                title: t('提示'),
+                content: t('确定要上架吗') + '?',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        } else {
+            const dialog = window.$dialog?.error({
+                title: t('提示'),
+                content: t('确定要下架吗') + '?',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        }
+    };
 
-    usekeepAlive('gameVenueManagement', 'allGameManagement');
+    const columns = computed(() => {
+        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
+            return {
+                title: t(item.languageName) + ' ' + t('标题'),
+                key: item.langCode,
+                align: 'center',
+                width: 150,
+                ellipsis: {
+                    tooltip: true,
+                },
+                render(row: any) {
+                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
+                    return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
+                },
+            };
+        });
+        const actions = [
+            {
+                title: t('状态'),
+                key: 'status',
+                width: 150,
+                align: 'center',
+                render(row) {
+                    return row.status ? <NTag type="success">{t('上架')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                },
+            },
+            {
+                title: t('创建时间'),
+                key: 'createdTime',
+                align: 'center',
+                width: 200,
+            },
+
+            {
+                title: t('最后更新时间'),
+                key: 'updatedTime',
+                width: 200,
+                align: 'center',
+            },
+            {
+                title: t('最后更新人'),
+                key: 'updatedBy',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('排序'),
+                key: 'sort',
+                width: 100,
+                align: 'center',
+                render(row) {
+                    return row.sort;
+                },
+            },
+            {
+                title: t('操作'),
+                key: 'index',
+                align: 'center',
+                width: 200,
+                fixed: 'right',
+                render(row) {
+                    return (
+                        <NSpace justify="center">
+                            <IconButton
+                                text={t('查看')}
+                                auth="details"
+                                icon="ant-design:folder-view-outlined"
+                                type="warning"
+                                onClick={() => {
+                                    detailMode.value = true;
+                                    handleShowModal(row);
+                                }}
+                            />
+                            <IconButton
+                                text={t('编辑')}
+                                icon="ant-design:edit-outlined"
+                                type="info"
+                                onClick={() => {
+                                    detailMode.value = false;
+                                    handleShowModal(row);
+                                }}
+                                auth="edit"
+                            />
+                            {row.status ? (
+                                <IconButton
+                                    text={t('下架')}
+                                    icon="ant-design:close-circle-filled"
+                                    type="error"
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, false)}
+                                    auth="delete"
+                                />
+                            ) : (
+                                <IconButton
+                                    text={t('上架')}
+                                    icon="ant-design:check-circle-filled"
+                                    type="success"
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, true)}
+                                    auth="delete"
+                                />
+                            )}
+                            <IconButton
+                                text={t('删除')}
+                                icon="ant-design:delete-outlined"
+                                type="error"
+                                onClick={() => handleMap.delete(row.id)}
+                                auth="delete"
+                            />
+                        </NSpace>
+                    );
+                },
+            },
+        ];
+        return [...dynamicColumns, ...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-20">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <CustomInput v-model:value="params.memberAccount" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('标题')">
+                <CustomInput v-model:value="params.title" />
             </n-form-item>
 
             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
@@ -186,15 +237,22 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+            <n-button
+                type="info"
+                @click="
+                    {
+                        detailMode = false;
+                        handleShowModal();
+                    }
+                ">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" />
+                </template>
+                {{ $t('新增') }}
+            </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addModal
-            v-model:show="showModel"
-            @getData="getData"
-            :dataList="dataList"
-            :curItemdetail="curItemdetail"
-            :allGameCategoryList="allGameCategoryList"
-            :gameVenueWalletList="gameVenueWalletList" />
+        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" :detailMode="detailMode" />
     </CommonPage>
 </template>
 

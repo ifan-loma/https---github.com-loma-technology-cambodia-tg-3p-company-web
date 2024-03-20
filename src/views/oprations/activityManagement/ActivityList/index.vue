@@ -3,6 +3,7 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { useList, useActiveActivities } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
+    import route from '~/src/views/agentCenter/route';
 
     const router = useRouter();
 
@@ -16,7 +17,7 @@
         status: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, handleShowModal, getData } = useList<
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, getData } = useList<
         Request_API.generalControlWalletParams,
         Request_API.activityListResult
     >({
@@ -33,6 +34,7 @@
             rowData.loading = false;
         }
     };
+
     const columns: DataTableColumns<Request_API.activityListResult> = [
         {
             title: t('活动名称'),
@@ -123,7 +125,12 @@
                             text={t('编辑')}
                             icon="ant-design:edit-outlined"
                             type="primary"
-                            onClick={() => handleShowModal(row)}
+                            onClick={() =>
+                                router.push({
+                                    path: '/oprations/activityManagement/FoundingActivities',
+                                    query: { id: row.activeId },
+                                })
+                            }
                             auth="edit"
                         />
                     </NSpace>

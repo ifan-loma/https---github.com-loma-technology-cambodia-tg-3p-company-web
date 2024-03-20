@@ -12,12 +12,14 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        targetType: '',
+        target: '',
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
         showDatetimeStart: '',
         showDatetimeEnd: '',
+        activeType: 1,
+        status: 1,
     });
 
     const rangeShowtime = ref<any>();
@@ -45,35 +47,57 @@
     };
 
     const generateParams = () => {
-        console.log('fdgdgd');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
             }
         }
-
-        if (params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== '') {
-            rangeShowtime.value = [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]];
+        if (params.value.periodType) {
+            rangeShowtime.value = params.value.showDatetimeStart;
+            rangeActivityTime.value = params.value.activityTimeStart;
         } else {
-            rangeShowtime.value = {};
-        }
-        if (params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== '') {
-            rangeActivityTime.value = [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]];
-        } else {
-            rangeShowtime.value = {};
+            if (params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== '') {
+                rangeShowtime.value = [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]];
+            } else {
+                rangeShowtime.value = null;
+            }
+            if (params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== '') {
+                rangeActivityTime.value = [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]];
+            } else {
+                rangeShowtime.value = null;
+            }
         }
     };
     generateParams();
 
-    const updateActivityTimeRange = (v: string[]) => {
-        params.value.activityTimeStart = v[0] + ' 00:00:00';
-        params.value.activityTimeEnd = v[1] + ' 23:59:59';
+    const updateActivityTimeRange = (v: string[] | string) => {
+        if (params.value.periodType) {
+            params.value.activityTimeStart = v.toString();
+        } else {
+            params.value.activityTimeStart = v[0] + ' 00:00:00';
+            params.value.activityTimeEnd = v[1] + ' 23:59:59';
+        }
         updateParentData();
     };
-    const updateShowtimeRange = (v: string[]) => {
-        params.value.showDatetimeStart = v[0] + ' 00:00:00';
-        params.value.showDatetimeEnd = v[1] + ' 23:59:59';
+    const updateShowtimeRange = (v: string[] | string) => {
+        if (params.value.periodType) {
+            params.value.showDatetimeStart = v.toString();
+        } else {
+            params.value.showDatetimeStart = v[0] + ' 00:00:00';
+            params.value.showDatetimeEnd = v[1] + ' 23:59:59';
+        }
         updateParentData();
+    };
+
+    const status = [
+        { value: 1, label: t('开启') },
+        { value: 0, label: t('关闭') },
+    ];
+    const dateDisabled = (ts: number) => {
+        const today = new Date().setHours(0, 0, 0, 0);
+        const date = new Date(ts).setHours(0, 0, 0, 0);
+
+        return date < today;
     };
 </script>
 
@@ -95,10 +119,13 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-select :options="activityObjects" v-model:value="params.targetType" :placeholder="$t(' 站点名称')" />
+                    <n-select :options="activityObjects" v-model:value="params.target" :placeholder="$t(' 站点名称')" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="10" :label="$t('活动开关')">
+                    <n-select :options="status" v-model:value="params.status" :placeholder="$t(' 站点名称')" />
                 </n-form-item-gi>
             </n-grid>
-            <template v-if="params.targetType">
+            <template v-if="params.target">
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi :span="6" :label="$t('活动对象')">
                         <n-button type="warning" class="mx-20">
@@ -128,22 +155,31 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <template v-if="params.periodType">
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="ip">
-                        <n-date-picker :placeholder="$t(' 站点名称')" type="datetime" />
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
+                        <n-date-picker
+                            :placeholder="$t(' 站点名称')"
+                            v-model:formatted-value="rangeShowtime"
+                            type="datetime"
+                            :is-date-disabled="dateDisabled"
+                            @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="ip">
-                        <n-date-picker :placeholder="$t(' 站点名称')" type="datetime" />
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
+                        <n-date-picker
+                            :placeholder="$t(' 站点名称')"
+                            v-model:formatted-value="rangeActivityTime"
+                            type="datetime"
+                            @update:formatted-value="updateActivityTimeRange" />
                     </n-form-item-gi>
                 </template>
                 <template v-else>
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="ip">
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
                         <n-date-picker
                             v-model:formatted-value="rangeShowtime"
                             type="daterange"
                             value-format="yyyy-MM-dd"
                             @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="ip">
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
                         <n-date-picker
                             v-model:formatted-value="rangeActivityTime"
                             type="daterange"

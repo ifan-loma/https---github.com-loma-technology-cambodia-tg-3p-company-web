@@ -23,8 +23,6 @@
     ];
 
     const params = ref<Partial<Request_API.customerServiceParams>>({
-        page: 1,
-        limit: 20,
         serviceLink: '',
         serviceName: '',
         status: '',
@@ -37,9 +35,7 @@
         tableLoading,
         searchLoading,
         resetLoading,
-        pagination,
         handleMap,
-        rowKey,
         handleQuery,
         handleShowModal,
         handleReset,
@@ -84,8 +80,11 @@
         {
             title: t('链接'),
             key: 'serviceLink',
-            width: 150,
+            width: 200,
             align: 'center',
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('状态'),
@@ -130,20 +129,19 @@
             title: t('最近操作人'),
             key: 'updatedBy',
             align: 'center',
-            width: 200,
+            width: 150,
         },
 
         {
             title: t('操作'),
             key: 'operate',
             align: 'center',
-            width: 150,
+            width: 100,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
                         <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
-
                         <IconButton
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
@@ -196,7 +194,7 @@
                 </n-button>
             </n-space>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" :remote="true" />
+        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
         <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>

@@ -5,18 +5,25 @@
 
     interface Props {
         height: number;
+        value: string;
+        disabled: boolean;
     }
 
-    withDefaults(defineProps<Props>(), { height: 300 });
+    interface Emits {
+        (e: 'update:value', val: string): void;
+        (e: 'blur'): void;
+        (e: 'change'): void;
+    }
 
-    const { locale } = useI18n();
+    const props = withDefaults(defineProps<Props>(), { height: 300, disabled: false });
+    const emit = defineEmits<Emits>();
+
+    const { t, locale } = useI18n();
 
     const editorRef = shallowRef();
 
-    const valueHtml = ref('<p>hello</p>');
-
     const toolbarConfig = {};
-    const editorConfig = { placeholder: '请输入内容...' };
+    const editorConfig = { placeholder: t('请输入内容'), readOnly: false };
 
     const handleCreated = editor => {
         editorRef.value = editor;
@@ -31,6 +38,34 @@
         if (editor == null) return;
         editor.destroy();
     });
+
+    const inpValue = computed<string>({
+        get() {
+            return props.value as string;
+        },
+        set(val: string) {
+            if (val !== '<p><br></p>') {
+                emit('change');
+                emit('update:value', val);
+            } else {
+                emit('update:value', '');
+            }
+        },
+    });
+
+    const handleBlur = () => {
+        emit('blur');
+    };
+
+    watch(
+        () => props.disabled,
+        disabled => {
+            if (disabled) {
+                editorConfig.readOnly = true;
+            }
+        },
+        { immediate: true },
+    );
 </script>
 
 <template>
@@ -38,10 +73,12 @@
         <Toolbar style="border-bottom: 1px solid #ccc" :editor="editorRef" :defaultConfig="toolbarConfig" mode="simple" />
         <Editor
             :style="`height: ${height}px; overflow-y: hidden`"
-            v-model="valueHtml"
+            v-model="inpValue"
             :defaultConfig="editorConfig"
             mode="simple"
-            @onCreated="handleCreated" />
+            readonly
+            @onCreated="handleCreated"
+            @onBlur="handleBlur" />
     </n-card>
 </template>
 

@@ -1,3 +1,3 @@
-import addModal from './addModal.vue';
+import addEditModal from './addEditModal.vue';
 
-export { addModal };
+export { addEditModal };

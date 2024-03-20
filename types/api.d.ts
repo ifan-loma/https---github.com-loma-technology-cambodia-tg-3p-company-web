@@ -304,15 +304,17 @@ declare namespace Request_API {
         languageName?: string;
     }
 
-    interface sysLanguageListRes {
-        id: number;
-        createdTime: string;
-        updatedTime: string;
-        createdBy: string;
-        updatedBy: string;
+    interface languageListVos {
+        langId: number;
         languageName: string;
-        languageCode: string;
-        languageIcon: string;
+        langCode: string;
+    }
+    interface sysLanguageListRes extends ModelInterface {
+        languageListVos: languageListVos[];
+        merchantCode: string;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
     }
     interface saveSysLanguageParams {
         id?: number | null;
@@ -1322,6 +1324,8 @@ declare namespace Request_API {
 
     interface advertisementRes extends ModelInterface {
         addedTime: string;
+        createdTime: string;
+        updatedTime: string;
         carouselAreaId: number;
         carouselCategory: number;
         carouselImagePath: string;
@@ -1347,7 +1351,7 @@ declare namespace Request_API {
         removedTime: string;
         isRedirect: number;
         redirectTypeId: number;
-        redirectUrl: string;
+        redirectUrl: string | null;
         carouselImagePath: string;
         status: number;
         carouselCategory: number;
@@ -1493,4 +1497,29 @@ declare namespace Request_API {
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
+    }
+    interface merchantAnnouncementConfigParams extends CommonSearchParams {
+        title: string;
+        status: string;
+    }
+    interface merchantAnnouncementConfigSaveParams {
+        detailsList: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+        id?: number | null;
+    }
+
+    interface merchantAnnouncementConfigRes extends ModelInterface {
+        detailsList?: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+    }
+    interface DetailsItem {
+        id?: number;
+        languageCode: string;
+        messageTitle: string;
+        messageContent: string;
+    }
 }

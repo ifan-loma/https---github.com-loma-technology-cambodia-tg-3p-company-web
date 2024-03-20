@@ -157,3 +157,15 @@ export const getValidBankChannelSettings = makeRequest<Request_API.Bank[]>({
     url: MERCHANT_PREFIX + 'bankChannelSettings/getValidBankChannelSettings',
     method: METHODS,
 });
+
+export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
+    url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/getMerchantAnnouncementConfigByCriteria',
+    method: METHODS,
+});
+
+export const getactiveDetail = (id: string) => {
+    return makeRequest<any>({
+        url: MERCHANT_PREFIX + `merchant/active/detail/${id}`,
+        method: METHODS,
+    })();
+};

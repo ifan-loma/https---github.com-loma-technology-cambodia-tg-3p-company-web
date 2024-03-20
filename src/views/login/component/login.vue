@@ -37,7 +37,18 @@
 
     const rules = {
         username: [{ required: true, message: t('请输入账号'), trigger: ['blur', 'input'] }],
-        merchant_code: [{ required: true, message: t('请输入商户代码'), trigger: ['blur', 'input'] }],
+        merchant_code: [
+            {
+                required: true,
+                message: t('请输入商户代码'),
+                trigger: ['blur', 'input'],
+            },
+            {
+                pattern: /^.{6}$/,
+                message: t('商户代码应为6位数字'),
+                trigger: 'input',
+            },
+        ],
         password: [
             { required: true, message: t('请输入密码'), trigger: ['blur', 'input'] },
             { min: 5, message: t('密码长度不能小于5'), trigger: 'blur' },
