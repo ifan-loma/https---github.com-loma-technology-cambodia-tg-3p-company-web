@@ -1,21 +1,22 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, type FormItemRule, type FormItemInst, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading, useGameVenueList } from '@/hooks';
+    import { useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
-    const { gameVenueList } = useGameVenueList();
     const { t } = useI18n();
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const { formRef } = useCustomForm();
+    const selectAllGameVenues = ref(false);
     const params = ref({
         vipLevel: 0,
         incentiveMethods: 0,
@@ -112,11 +113,11 @@
     ];
 
     const updateParentData = () => {
-        const activeVenues = gameVenueList.value
+        const activeVenues = props.gameVenueList
             .filter(venue => params.value.activeVenues.includes(venue.id))
             .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
         const data = {
-            activeTemplateRuleCo: { ...params.value, activeVenues: activeVenues },
+            activeTemplateRule: { ...params.value, activeVenues: activeVenues },
         };
 
         emit('update:data', data, 'rule');
@@ -124,21 +125,21 @@
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.activeTemplateRuleCo[key];
+                params.value[key] = props.curItemdetail.activeTemplateRule[key];
             }
             params.value.activeVenues = params.value.activeVenues.map(venue => venue.activityPlatformId);
+            selectAllGameVenues.value = params.value.activeVenues.length == props.gameVenueList.length;
         }
     };
     generateParamsArray();
-    const selectAllGameVenues = ref(false);
 
     const handleChange = () => {
-        selectAllGameVenues.value = params.value.activeVenues.length === gameVenueList.value.length;
+        selectAllGameVenues.value = params.value.activeVenues.length === props.gameVenueList.length;
         updateParentData();
     };
     const toggleAllGameVenues = () => {
         if (selectAllGameVenues.value) {
-            params.value.activeVenues = gameVenueList.value.map(venue => venue.id);
+            params.value.activeVenues = props.gameVenueList.map(venue => venue.id);
         } else {
             params.value.activeVenues = [];
         }
@@ -159,6 +160,7 @@
 </script>
 
 <template>
+    {{ console.log('selectAllGameVenues', selectAllGameVenues, params.activeVenues.length, props.gameVenueList.length, params.incentives) }}
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
