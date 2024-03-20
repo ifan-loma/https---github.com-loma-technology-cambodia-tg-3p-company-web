@@ -2,7 +2,9 @@
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
     import { saveTemplate, getactiveDetail } from '@/api';
     import { cloneDeep } from 'lodash-es';
+    import { useGameVenueList } from '@/hooks';
 
+    const { gameVenueList } = useGameVenueList();
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id ? parseInt(router.query.id as string) : '');
@@ -68,7 +70,7 @@
                 const { datas } = await getactiveDetail(id.value);
                 for (const tabKey in tabData.value) {
                     if (tabKey === 'rule') {
-                        tabData.value[tabKey].activeTemplateRule = cloneDeep(datas['activeTemplateRuleVo']);
+                        tabData.value[tabKey].activeTemplateRule = cloneDeep(datas['activeTemplateRule']);
                         continue;
                     }
                     for (const subKey in tabData.value[tabKey]) {
@@ -116,7 +118,7 @@
         </n-space>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
-                <component :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
+                <component :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData" :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>
