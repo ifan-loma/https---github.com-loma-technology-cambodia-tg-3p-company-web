@@ -32,18 +32,21 @@
         memberNameThird: '',
         betNo: '',
         gameId: null,
-        searchDateType: '',
+        searchDateType: null,
         orderField: '',
         orderType: null,
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total, getData } =
-        useList<Request_API.betRecordParams, Request_API.betRecords, totalKey>({
-            params,
-            queryMethod: postqueryBettingRecords,
-            totalKey: 'gameBetStatisticsVo',
-            rangeOptions: ['dateStart', 'dateEnd'],
-        });
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total } = useList<
+        Request_API.betRecordParams,
+        Request_API.betRecords,
+        totalKey
+    >({
+        params,
+        queryMethod: postqueryBettingRecords,
+        totalKey: 'gameBetStatisticsVo',
+        rangeOptions: ['dateStart', 'dateEnd'],
+    });
 
     const columns: DataTableColumns<Request_API.betRecords> = [
         {
@@ -136,13 +139,13 @@
         {
             title: t('下注时间'),
             key: 'betDate',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
             title: t('结算时间'),
             key: 'settleDate',
-            width: 150,
+            width: 200,
             align: 'center',
         },
     ];
@@ -236,7 +239,7 @@
                     class="w-180"
                     type="text"
                     v-model:value="params.venueId"
-                    :placeholder="$t('请输入')"
+                    :placeholder="$t('请选择')"
                     :options="gameVenueList"
                     label-field="gameVenueNameCn"
                     value-field="id"
@@ -247,16 +250,16 @@
                     class="w-180"
                     type="text"
                     v-model:value="params.gameId"
-                    :placeholder="$t('请输入')"
+                    :placeholder="$t('请选择')"
                     :options="gamesList"
                     value-field="id"
                     label-field="gameNameCn" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请输入')" :options="betOrderStatus" />
+                <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请选择')" :options="betOrderStatus" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.searchDateType" :placeholder="$t('请输入')" :options="searchDateType" />
+                <n-select class="w-180" type="text" v-model:value="params.searchDateType" :placeholder="$t('请选择')" :options="searchDateType" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-date-picker
