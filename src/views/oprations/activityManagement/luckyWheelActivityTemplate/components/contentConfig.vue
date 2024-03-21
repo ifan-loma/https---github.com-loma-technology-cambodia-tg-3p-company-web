@@ -1,45 +1,65 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
     import { useLoading } from '@/hooks';
+    import { useLangStore } from '@/store';
+    interface Props {
+        curItemdetail: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
+    const { formRef, validate } = useCustomForm();
 
-    const { loading, setLoading } = useLoading();
-
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+    const langStore = useLangStore();
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const params = ref({ activeDetails: [] });
+    const updateParentData = () => {
+        emit('update:data', params.value, 'content');
     };
-    const { t } = useI18n();
+    const generateParamsArray = () => {
+        if (props.curItemdetail.activeDetails) {
+            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+                const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.langCode);
+                const detailsValue = curItemDetail ? curItemDetail.detail : '';
 
-    const { formRef, submit } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
-
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
-    };
-
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
+                return {
+                    language: item.langCode,
+                    detail: detailsValue,
+                };
+            });
+        } else {
+            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+                return {
+                    language: item.langCode,
+                    detail: '',
+                };
+            });
         }
     };
+    generateParamsArray();
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-600">
-        <h1 class="mb-20 flex-y-center text-16">
+    <n-card class="flex-1 p-5 max-w-1000 h-100%">
+        <h1 class="mb-20 flex-y-center text-14">
             {{ $t('APP端活动详情') }}
         </h1>
-
-        <CustomEditor />
+        <CustomForm ref="formRef" :model="params">
+            <template v-for="(item, index) in params.activeDetails" :key="index">
+                <n-form-item
+                    :label="item.language + ' ' + $t('内容')"
+                    :required="true"
+                    :path="`activeDetails[${index}].detail`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入内容')}`,
+                    }">
+                    <CustomEditor v-model:value="item.detail" @blur="updateParentData" @change="validate" />
+                </n-form-item>
+            </template>
+        </CustomForm>
     </n-card>
 </template>
 

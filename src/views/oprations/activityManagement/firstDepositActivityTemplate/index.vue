@@ -56,8 +56,6 @@
                         }
                     }
                 }
-
-                console.log('tabData', tabData.value);
             })();
         }
     });
@@ -77,6 +75,7 @@
             return { ...acc, ...tab };
         }, {});
         await saveTemplate({ params: allData });
+        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
     };
 </script>
 
