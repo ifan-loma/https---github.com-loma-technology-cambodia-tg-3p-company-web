@@ -169,10 +169,6 @@ export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrder
     url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
     method: METHODS,
 });
-export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: GAME_PREFIX + 'merchantWallet/queryMerchantWalletList',
-    method: METHODS,
-});
 export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
     url: MERCHANT_PREFIX + 'advertisement/action/delete',
     method: METHODS,

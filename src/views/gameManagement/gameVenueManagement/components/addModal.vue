@@ -7,7 +7,6 @@
         show: boolean;
         curItemdetail: Partial<Request_API.GameVenue>;
         allGameCategoryList: Request_API.GameCategory[];
-        gameVenueWalletList: Request_API.GameVenueWallet[];
     }
 
     interface Emits {
