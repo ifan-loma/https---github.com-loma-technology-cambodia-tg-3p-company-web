@@ -79,7 +79,7 @@
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
-                content: t('禁用后，该银行不可使用(维护状态)'),
+                content: t('禁用后，该银行卡不可使用(维护状态)'),
                 positiveText: t('确定'),
                 negativeText: t('取消'),
                 onPositiveClick: async () => {
@@ -87,18 +87,16 @@
                     try {
                         await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
-                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
-                content: t('确定要启用该银行吗') + '?',
+                content: t('确定要启用该银行卡吗') + '?',
                 positiveText: t('确定'),
                 negativeText: t('取消'),
                 onPositiveClick: async () => {
@@ -109,7 +107,6 @@
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -326,13 +323,13 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button class="mr-2" color="#149f63" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" color="#ef9f1d" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
