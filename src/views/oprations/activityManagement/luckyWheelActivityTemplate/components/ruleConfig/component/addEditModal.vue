@@ -132,7 +132,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('免费转中奖概率权重')" path="gameSort">
-                    <CustomInput-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('超级转中奖概率权重')" path="gameCode" :required="true">
                     <CustomInput v-model:value="params.gameCode" />
