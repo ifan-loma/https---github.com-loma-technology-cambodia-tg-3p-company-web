@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
     import { postauditOrderById } from '@/api';
     import { useCustomModal, useParams, useCustomForm, useLoading } from '@/hooks';
 
@@ -26,10 +25,10 @@
     const { loading: button2, setLoading: setButton2 } = useLoading();
     const { loading: button3, setLoading: setButton3 } = useLoading();
 
-    const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增商户语言种类'), t('编辑商户语言种类')],
+    const { modalLoading, showModal } = useCustomModal(props, emit, {
         id: 'merchantId',
     });
+
     const { formRef, submit } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.updateAuditOrderByIdParams>(PARAMS, props);
 
@@ -82,7 +81,6 @@
             <n-form-item :label="$t('金额')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-
             <n-form-item :label="$t('备注')" :required="true" path="remarks">
                 <CustomInput
                     type="textarea"
