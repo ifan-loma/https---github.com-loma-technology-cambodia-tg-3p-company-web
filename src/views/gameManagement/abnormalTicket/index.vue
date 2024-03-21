@@ -137,15 +137,15 @@
                         tagText = t('待确认');
                         break;
                     case 2:
-                        tagType = 'error';
+                        tagType = 'success';
                         tagText = t('审核通过');
                         break;
                     case 3:
-                        tagType = 'success';
+                        tagType = 'error';
                         tagText = t('取消成功');
                         break;
                     case 4:
-                        tagType = 'info';
+                        tagType = 'success';
                         tagText = t('审核通过上分');
                         break;
                     case 5:
@@ -179,10 +179,15 @@
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        {row.auditStatus === 1 ? (
-                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="info" onClick={() => handleShowDetails(row)} />
+                        {row.auditStatus !== 1 ? (
+                            <IconButton
+                                text={t('查看')}
+                                icon="ant-design:folder-view-outlined"
+                                type="warning"
+                                onClick={() => handleShowDetails(row)}
+                            />
                         ) : (
-                            <IconButton text={t('审核')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowModal(row)} />
+                            <IconButton text={t('审核')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
                         )}
                     </NSpace>
                 );
