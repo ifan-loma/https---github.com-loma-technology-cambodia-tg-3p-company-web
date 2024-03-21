@@ -153,7 +153,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
+                        {/* <div>{!!row.status ? t('启用') : t('禁用')}</div> */}
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
@@ -233,21 +233,21 @@
                     : '-';
             },
         },
-        {
-            title: t('收款状态'),
-            key: 'status',
-            align: 'center',
-            width: 100,
-            render(row) {
-                if (row.status) {
-                    const status = STATUS.filter(status => status.value === row.status);
-                    if (status.length > 0) {
-                        return status[0].label;
-                    }
-                }
-                return '-';
-            },
-        },
+        // {
+        //     title: t('收款状态'),
+        //     key: 'status',
+        //     align: 'center',
+        //     width: 100,
+        //     render(row) {
+        //         if (row.status) {
+        //             const status = STATUS.filter(status => status.value === row.status);
+        //             if (status.length > 0) {
+        //                 return status[0].label;
+        //             }
+        //         }
+        //         return '-';
+        //     },
+        // },
         {
             title: t('最后操作人'),
             key: 'updatedBy',
@@ -259,7 +259,7 @@
         },
         {
             title: t('最后更新时间'),
-            key: 'updatedAt',
+            key: 'updatedTime',
             align: 'center',
             width: 200,
         },
@@ -277,7 +277,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 100,
             fixed: 'right',
             render(row) {
                 return (
