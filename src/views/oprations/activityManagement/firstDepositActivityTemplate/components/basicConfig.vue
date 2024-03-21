@@ -8,6 +8,11 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+    const rangeShowtime = ref<any>();
+    const rangeActivityTime = ref<any>();
+    const { t } = useI18n();
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
     const params = ref({
         activityName: '',
         mainTitleCn: '',
@@ -21,13 +26,6 @@
         activeType: 1,
         status: 1,
     });
-
-    const rangeShowtime = ref<any>();
-    const rangeActivityTime = ref<any>();
-    const { t } = useI18n();
-
-    const props = defineProps<Props>();
-    const emit = defineEmits<Emits>();
 
     const { formRef } = useCustomForm();
 
@@ -56,19 +54,16 @@
             rangeShowtime.value = params.value.showDatetimeStart;
             rangeActivityTime.value = params.value.activityTimeStart;
         } else {
-            if (params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== '') {
-                rangeShowtime.value = [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]];
-            } else {
-                rangeShowtime.value = null;
-            }
-            if (params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== '') {
-                rangeActivityTime.value = [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]];
-            } else {
-                rangeShowtime.value = null;
-            }
+            rangeShowtime.value =
+                params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== ''
+                    ? [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]]
+                    : null;
+            rangeActivityTime.value =
+                params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== ''
+                    ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
+                    : null;
         }
     };
-    generateParams();
 
     const updateActivityTimeRange = (v: string[] | string) => {
         if (params.value.periodType) {
@@ -99,6 +94,8 @@
 
     //     return date < today;
     // };
+
+    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 </script>
 
 <template>
@@ -127,7 +124,7 @@
             </n-grid>
             <template v-if="params.target">
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="6" :label="$t('活动对象')">
+                    <n-form-item-gi :span="10" :label="$t('活动对象')">
                         <n-button type="warning" class="mx-20">
                             {{ $t('下载模板') }}
                             <template #icon>

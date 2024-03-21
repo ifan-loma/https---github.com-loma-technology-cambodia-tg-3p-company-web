@@ -39,31 +39,6 @@
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
         content: { activeDetails: null },
     });
-
-    // watch(
-    //     id,
-    //     async n => {
-    //         if (n) {
-    //             const { datas } = await getactiveDetail(n);
-    //             for (const tabKey in tabData.value) {
-    //                 if (tabKey === 'rule') {
-    //                     tabData.value[tabKey].activeTemplateRule = datas['activeTemplateRuleVo'];
-    //                     continue;
-    //                 }
-    //                 for (const subKey in tabData.value[tabKey]) {
-    //                     if (datas.hasOwnProperty(subKey)) {
-    //                         tabData.value[tabKey][subKey] = datas[subKey];
-    //                     } else {
-    //                         tabData.value[tabKey][subKey] = '';
-    //                     }
-    //                 }
-    //             }
-
-    //             console.log('tabData', tabData.value);
-    //         }
-    //     },
-    //     { immediate: true },
-    // );
     watchEffect(() => {
         if (id.value) {
             (async () => {
