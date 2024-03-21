@@ -7,7 +7,7 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
+    import { useList, useGameCategoryList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
 
     const { t } = useI18n();
@@ -25,8 +25,6 @@
     });
 
     const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
 
     const {
         tableLoading,
@@ -188,8 +186,7 @@
             @getData="getData"
             :dataList="dataList"
             :curItemdetail="curItemdetail"
-            :allGameCategoryList="allGameCategoryList"
-            :gameVenueWalletList="gameVenueWalletList" />
+            :allGameCategoryList="allGameCategoryList" />
     </CommonPage>
 </template>
 
