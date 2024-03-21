@@ -25,6 +25,7 @@
     const params = ref<Partial<Request_API.customerServiceParams>>({
         serviceLink: '',
         serviceName: '',
+        serviceAccount: '',
         status: '',
     });
 
