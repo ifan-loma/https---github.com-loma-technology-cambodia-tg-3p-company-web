@@ -29,24 +29,15 @@ export const usePermissionStore = defineStore('permissionStore', {
         generateRoutes(route: RoutesType) {
             this.accessRoutes = route;
         },
+
         createAsyncRoutes() {
             const keepAliveStore = useKeepAliveStore();
             const generateRoutes = (list: any[], treeMap: any[]) => {
                 return treeMap.reduce((pre, cur, index) => {
                     const item = list.filter(e => e.authorizationId === cur.name)[0];
-                    if (item && item.status) {
-                        if (item.subMenus) {
-                            if (treeMap[index].children) {
-                                cur.children = generateRoutes(item.subMenus, treeMap[index].children);
-                            } else {
-                                cur.meta.permission = item.subMenus
-                                    .filter(i => i.menuType === 'B')
-                                    .map(i => i.authorizationId.split(`${cur.name}:`)[1]);
-                            }
-                        } else {
-                            if (item.menuType === 'C' && cur.name !== 'home') {
-                                return pre;
-                            }
+
+                    if (item) {
+                        if (item.status) {
                             if (item.iconurl) cur.meta.icon = `ant-design:${item.iconurl}`;
                             if (item.sort) cur.meta.order = item.sort;
                             if (cur.keepAlive) keepAliveStore.setkeepAlive(cur.name);
@@ -58,10 +49,24 @@ export const usePermissionStore = defineStore('permissionStore', {
                                     cur.meta.title = item.name;
                                 }
                             }
+                            if (cur.children && cur.children.length === 1) cur.children[0].meta.icon = cur.meta.icon;
+                            if (item.subMenus) {
+                                if (treeMap[index].children) {
+                                    cur.children = generateRoutes(item.subMenus, treeMap[index].children);
+                                } else {
+                                    cur.meta.permission = item.subMenus
+                                        .filter(i => i.menuType === 'B')
+                                        .map(i => i.authorizationId.split(`${cur.name}:`)[1]);
+                                }
+                            } else {
+                                if (item.menuType === 'C' && cur.name !== 'home') {
+                                    return pre;
+                                }
+                            }
+                            pre.push(cur);
                         }
-                        if (cur.children && cur.children.length === 1) cur.children[0].meta.icon = cur.meta.icon;
-                        pre.push(cur);
                     }
+
                     return pre;
                 }, []);
             };
