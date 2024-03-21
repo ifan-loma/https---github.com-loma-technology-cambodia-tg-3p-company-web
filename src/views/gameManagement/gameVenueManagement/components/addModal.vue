@@ -24,6 +24,7 @@
         gameVenueNameEn: undefined,
         gameCategoryId: undefined,
         walletId: undefined,
+        walletName: undefined,
         sort: undefined,
         status: 0,
         merchantStatus: 0,
@@ -63,6 +64,7 @@
         ],
         sort: [
             {
+                type: 'number',
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
@@ -132,27 +134,20 @@
                         :options="(allGameCategoryList as [])"
                         :disabled="true" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('所属钱包')" path="walletId">
-                    <n-select
-                        v-model:value="params.walletId"
-                        label-field="walletNameZh"
-                        value-field="id"
-                        :options="(gameVenueWalletList as [])"
-                        :disabled="true" />
+                <n-form-item-gi :span="12" :label="$t('所属钱包')" path="walletName">
+                    <CustomInput v-model:value="params.walletName" :disabled="true" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <CustomInput-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
-                    <template>
-                        <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
-                        <NTag type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
-                        <NTag type="error" v-else>{{ t('下架') }}</NTag>
-                    </template>
+                <n-form-item-gi :span="12" :label="$t('总控状态')">
+                    <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
+                    <NTag type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
+                    <NTag type="error" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">

@@ -867,8 +867,9 @@ declare namespace Request_API {
         gameVenueName?: string;
         gameVenueNameCn?: string;
         gameVenueNameEn?: string;
-        sort?: number;
+        sort?: number | null;
         walletId?: string;
+        walletName?: string;
         gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
