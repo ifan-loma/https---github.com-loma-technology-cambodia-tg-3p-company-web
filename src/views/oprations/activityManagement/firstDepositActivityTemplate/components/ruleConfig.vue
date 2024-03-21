@@ -44,7 +44,7 @@
         {
             title: t('等级'),
             key: 'vipLevel',
-            width: 200,
+            width: 100,
             align: 'center',
         },
         {
@@ -80,7 +80,7 @@
         {
             title: t('等级'),
             key: 'vipLevel',
-            width: 200,
+            width: 100,
             align: 'center',
         },
         {
@@ -147,15 +147,15 @@
     };
 
     const addRow = () => {
-        params.value.incentives.length < 10
-            ? params.value.incentives.push({
-                  vipLevel: params.value.incentives.length + 1,
-                  ratio: 1 * (params.value.incentives.length + 1),
-                  magnification: 1 * (params.value.incentives.length + 1),
-                  amount: 1000 * (params.value.incentives.length + 1),
-                  entryFee: 10,
-              })
-            : window.$message?.error('Cant add more than 10 rows');
+        // params.value.incentives.length < 10
+        params.value.incentives.push({
+            vipLevel: params.value.incentives.length + 1,
+            ratio: 10 * (params.value.incentives.length + 1),
+            magnification: 1 * (params.value.incentives.length + 1),
+            amount: 1000 * (params.value.incentives.length + 1),
+            entryFee: 10 * (params.value.incentives.length + 1),
+        });
+        // : window.$message?.error('Cant add more than 10 rows');
     };
 </script>
 
