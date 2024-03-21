@@ -1,18 +1,19 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, FormRules } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { type DataTableColumns, NButton, NSpace, FormRules } from 'naive-ui';
+    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import addEditModal from './component/addEditModal.vue';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useLangStore } from '@/store';
+    import { useCustomForm, useParams, useLoading } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
 
+    const { t } = useI18n();
+    const langStore = useLangStore();
     const PARAMS = {
         id: null,
         ip: '',
         remark: '',
     };
-    const { t } = useI18n();
 
     const { formRef, submit } = useCustomForm();
     const { params } = useParams<Request_API.saveIPParams>(PARAMS);
@@ -32,56 +33,107 @@
         { id: 4, name: 443534 },
         { id: 5, name: 566 },
     ];
+    const columns = computed(() => {
+        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
+            return {
+                title: t(item.languageName) + ' ' + t('标题'),
+                key: item.langCode,
+                align: 'center',
+                width: 150,
+                ellipsis: {
+                    tooltip: true,
+                },
+                render(row: any) {
+                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
+                    return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
+                },
+            };
+        });
+        const actions = [
+            {
+                title: t('奖品中文名称'),
+                key: 'name',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('奖品英文名称'),
+                key: 'name',
+                width: 150,
+                align: 'center',
+            },
 
-    const columns: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'id',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('限定本金（¥）'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            {
+                title: t('奖品柬文名称'),
+                key: 'name',
+                width: 150,
+                align: 'center',
             },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            {
+                title: t('奖品类型'),
+                key: 'name',
+                width: 150,
+                align: 'center',
             },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            {
+                title: t('奖品图片'),
+                key: 'name',
+                width: 200,
+                align: 'center',
+                render(row) {
+                    return <CustomImage src={row.gameImgApp}></CustomImage>;
+                },
             },
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
+            {
+                title: t('金额'),
+                key: 'name',
+                width: 150,
+                align: 'center',
             },
-        },
-    ];
+            {
+                title: t('免费转中奖概率权重'),
+                key: 'name',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('超级转中奖概率权重'),
+                key: 'name',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('操作'),
+                key: 'index',
+                align: 'center',
+                width: 100,
+                fixed: 'right',
+                render(row) {
+                    return (
+                        <NSpace justify="center">
+                            <IconButton
+                                text={t('编辑')}
+                                icon="ant-design:edit-outlined"
+                                type="info"
+                                onClick={() => handleShowModal(row)}
+                                auth="edit"
+                            />
+                        </NSpace>
+                    );
+                },
+            },
+        ];
+        return [...dynamicColumns, ...actions] as DataTableColumns<any>;
+    });
+    // const columns: DataTableColumns<any> = [
+    //     {
+    //         title: t('位置'),
+    //         key: 'id',
+    //         width: 50,
+    //         align: 'center',
+    //     },
+
+    // ];
 
     const postData = async () => {
         setLoading(true);
