@@ -56,8 +56,6 @@
                         }
                     }
                 }
-
-                console.log('tabData', tabData.value);
             })();
         }
     });

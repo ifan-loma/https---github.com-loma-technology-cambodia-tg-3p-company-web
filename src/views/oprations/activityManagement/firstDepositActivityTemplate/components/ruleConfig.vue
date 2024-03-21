@@ -160,7 +160,6 @@
 </script>
 
 <template>
-    {{ console.log('selectAllGameVenues', selectAllGameVenues, params.activeVenues.length, props.gameVenueList.length, params.incentives) }}
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
