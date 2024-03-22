@@ -1005,7 +1005,7 @@ declare namespace Request_API {
         withdrawalStatus?: number;
         lastOperationTime?: string;
         lastOperation?: string;
-        payerCode?:string;
+        payerCode?: string;
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {
