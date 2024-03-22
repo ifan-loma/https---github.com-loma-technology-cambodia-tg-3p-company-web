@@ -9,7 +9,7 @@
 
     const { activeActivities } = useActiveActivities();
     const router = useRoute();
-    const activityType = ref(router.query.activityType || '');
+    const activityType = ref(Number(router.query.activityType) || 4);
 
     const { t } = useI18n();
     const tabs = ref([
@@ -53,8 +53,7 @@
 
     watch(activeActivities, () => {
         const filteredTabs = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
-
-        if (activityType.value !== '') tabs.value = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
+        if (activityType.value) tabs.value = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
         else tabs.value = filteredTabs;
     });
     // watch(activityType, (newVal, oldVal) => {
@@ -66,8 +65,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-tabs type="line" animated>
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
+            <n-tabs type="line" animated v-model:value="activityType">
+                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.activityType" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
             </n-tabs>
