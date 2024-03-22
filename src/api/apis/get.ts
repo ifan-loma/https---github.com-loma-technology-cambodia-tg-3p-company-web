@@ -76,11 +76,6 @@ export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.W
     method: METHODS,
 });
 
-export const getlistActivityConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
-    url: PREFIX + 'merchantActivity/listActivityConfig',
-    method: METHODS,
-});
-
 export const getfindSmsChannelList = makeRequest<Request_API.pageType<Request_API.smsChannelManagementRes[]>>({
     url: PREFIX + 'smsChannel/list',
     method: METHODS,
