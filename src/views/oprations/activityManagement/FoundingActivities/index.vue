@@ -10,7 +10,7 @@
     const { activeActivities } = useActiveActivities();
 
     const { t } = useI18n();
-    const tabs = [
+    const tabs = ref([
         {
             label: t('首存活动first deposit activity '),
             component: firstDepositActivityTemplate,
@@ -19,7 +19,7 @@
         },
         { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate', activityId: 2 },
         { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate', activityId: 13 },
-        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate', activityId: 2 },
+        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate', activityId: 3 },
 
         {
             label: t('单一api竞赛活动turnover '),
@@ -33,16 +33,16 @@
             name: 'runningWaterActivityTemplate',
             activityId: 12,
         },
-    ];
-    // const tabComp = computed(() => {
-    //     return tabs.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
-    // });
-</script>
+    ]);
 
+    watch(activeActivities, () => {
+        tabs.value = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
+    });
+</script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-tabs type="line" animated>
+            <n-tabs type="line" animated :default-value="tabs?.length > 0 ? tabs[0]?.name : null">
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
@@ -50,5 +50,4 @@
         </n-space>
     </CommonPage>
 </template>
-
 <style lang="scss" scoped></style>
