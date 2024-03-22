@@ -127,7 +127,7 @@
                             onClick={() =>
                                 router.push({
                                     path: '/oprations/activityManagement/FoundingActivities',
-                                    query: { id: row.activeId },
+                                    query: { id: row.activeId, activityType: row.activeType },
                                 })
                             }
                             auth="edit"
