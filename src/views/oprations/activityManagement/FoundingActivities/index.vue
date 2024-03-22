@@ -9,7 +9,7 @@
 
     const { activeActivities } = useActiveActivities();
     const router = useRoute();
-    const activityType = ref(Number(router.query.activityType) || 4);
+    const activityType = ref(Number(router.query.activityType) || '');
 
     const { t } = useI18n();
     const tabs = ref([

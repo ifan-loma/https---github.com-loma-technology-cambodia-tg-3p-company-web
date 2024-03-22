@@ -16,7 +16,7 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: '',
+        target: 0,
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
@@ -99,6 +99,13 @@
     });
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
+
+    const downloadTemplate = () => {
+        const link = document.createElement('a');
+        link.href = import.meta.env.BASE_URL + 'public/活动会员模板.xlsx';
+        link.download = '活动会员模板.xlsx';
+        link.click();
+    };
 </script>
 
 <template>
@@ -132,13 +139,13 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-button type="warning" class="mr-20">
+                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
                         </template>
                     </n-button>
-                    <n-button type="warning">
+                    <n-button type="warning" @click="importTemplate">
                         {{ $t('批量导入') }}
                         <template #icon>
                             <TheIcon icon="ant-design:upload-outlined" :size="16" />

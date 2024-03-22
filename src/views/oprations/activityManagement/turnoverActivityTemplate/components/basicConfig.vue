@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker } from 'naive-ui';
+    import type { FormRules, NDatePicker, UploadFileInfo } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
+    import { useUserStore } from '@/store';
+    const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
     }
@@ -12,11 +14,16 @@
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
+    const deviceList = [
+        { id: 1, label: t('PC') },
+        { id: 2, label: t('App') },
+        { id: 3, label: t('H5') },
+    ];
     const params = ref({
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: '',
+        target: 0,
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
@@ -24,7 +31,8 @@
         showDatetimeEnd: '',
         activeType: 3,
         status: 1,
-        showDevice: '',
+        showDevice: [],
+        fileUrl: '',
     });
 
     const { formRef, validate } = useCustomForm();
@@ -40,10 +48,6 @@
         { value: 0, label: t('全部会员') },
         { value: 1, label: t('名单内会员') },
     ];
-
-    const updateParentData = () => {
-        emit('update:data', params.value, 'basic');
-    };
 
     const generateParams = () => {
         if (props) {
@@ -64,6 +68,8 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
+        params.value.showDevice = params.value.showDevice.map(venue => venue.id);
+        selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
@@ -85,42 +91,38 @@
         updateParentData();
     };
 
-    // const status = [
-    //     { value: 1, label: t('开启') },
-    //     { value: 0, label: t('关闭') },
-    // ];
-    // const dateDisabled = (ts: number) => {
-    //     const today = new Date().setHours(0, 0, 0, 0);
-    //     const date = new Date(ts).setHours(0, 0, 0, 0);
-
-    //     return date < today;
-    // };
-
-    defineExpose({
-        validate,
-    });
-
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    const deviceList = [
-        { id: 1, label: t('PC') },
-        { id: 2, label: t('App') },
-        { id: 3, label: t('H5') },
-    ];
+    const updateParentData = () => {
+        const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        const data = {
+            ...params.value,
+            showDevice: showDeviceData,
+        };
+
+        emit('update:data', data, 'basic');
+    };
+
     const handleChange = () => {
-        console.log('ggfgfg', selectAll.value);
-        // selectAll.value = params.value.deviceList.length === deviceList.length;
-        // updateParentData();
+        selectAll.value = params.value.showDevice.length === deviceList.length;
+        updateParentData();
     };
     const toggleAll = () => {
         if (selectAll.value) {
-            console.log('selectAll', selectAll.value);
-            params.value.deviceList = deviceList.map(venue => venue.id).length;
-            console.log(' params.value.deviceList ', params.value.deviceList);
+            params.value.showDevice = deviceList.map(venue => venue.id);
         } else {
-            params.value.deviceList = [];
+            params.value.showDevice = [];
         }
         updateParentData();
+    };
+    defineExpose({
+        validate,
+    });
+    const finish = ({ event }: { file: UploadFileInfo; event?: ProgressEvent }) => {
+        const res = JSON.parse((event?.target as XMLHttpRequest).response);
+        // emit('update:src', res.datas.url);
+        // emit('finish');
+        console.log('res', res);
     };
 </script>
 
@@ -142,10 +144,10 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
-                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:value="toggleAll">{{ $t('全选') }}</n-checkbox>
+                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
                     <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
                         <n-space>
-                            <n-checkbox v-for="item in deviceList" :key="item.id" :value="item.id">
+                            <n-checkbox v-for="item in deviceList" :key="item.label" :value="item.id">
                                 {{ item.label }}
                             </n-checkbox>
                         </n-space>
@@ -173,12 +175,23 @@
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
                         </template>
                     </n-button>
-                    <n-button type="warning">
-                        {{ $t('批量导入') }}
-                        <template #icon>
-                            <TheIcon icon="ant-design:upload-outlined" :size="16" />
-                        </template>
-                    </n-button>
+                </n-form-item-gi>
+                <n-form-item-gi :span="10">
+                    <n-upload
+                        :show-remove-button="false"
+                        :action="userStore.getUploadUrl"
+                        :headers="{
+                            Authorization: userStore.getJWT,
+                        }"
+                        accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                        @finish="finish">
+                        <n-button type="warning">
+                            {{ $t('批量导入') }}
+                            <template #icon>
+                                <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                            </template>
+                        </n-button>
+                    </n-upload>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
