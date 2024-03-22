@@ -3,7 +3,6 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { useList, useActiveActivities } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
-    import route from '~/src/views/agentCenter/route';
 
     const router = useRouter();
 
@@ -76,7 +75,7 @@
         {
             title: t('活动时间'),
             key: 'periodType',
-            width: 150,
+            width: 250,
             align: 'center',
             render(row) {
                 return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');
@@ -158,7 +157,12 @@
                 <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动模板')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.activeType" :options="activeActivities" />
+                <n-select
+                    class="w-180"
+                    v-model:value="params.activeType"
+                    :options="activeActivities"
+                    value-field="activityId"
+                    label-field="activityName" />
             </n-form-item>
             <n-form-item :label="$t('活动主标题')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />

@@ -13,24 +13,24 @@
         bankName: '',
         bankCardnumber: '',
         cardholdersName: '',
-        purpose: '',
+        // purpose: '',
         startTime: '',
         endTime: '',
     });
 
-    const STATUS = [
-        { value: 1, label: t('正常') },
-        { value: 2, label: t('只收不付') },
-        { value: 3, label: t('只付不收') },
-        { value: 4, label: t('冻结') },
-        { value: 5, label: t('暂停收款') },
-    ];
+    // const STATUS = [
+    //     { value: 1, label: t('正常') },
+    //     { value: 2, label: t('只收不付') },
+    //     { value: 3, label: t('只付不收') },
+    //     { value: 4, label: t('冻结') },
+    //     { value: 5, label: t('暂停收款') },
+    // ];
 
-    const PURPOSE = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('收款') },
-        { value: 1, label: t('出款') },
-    ];
+    // const PURPOSE = [
+    //     { value: '', label: t('全部') },
+    //     { value: 0, label: t('收款') },
+    //     { value: 1, label: t('出款') },
+    // ];
 
     // const COLLECTION_STATUS = [
     //     { value: 0, label: t('正常') },
@@ -312,9 +312,9 @@
             <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
+            <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
                 <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />
-            </n-form-item>
+            </n-form-item> -->
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"

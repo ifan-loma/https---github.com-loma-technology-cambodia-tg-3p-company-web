@@ -55,51 +55,53 @@
         { label: t('永久'), value: 2 },
     ];
 
-    const rules: FormRules = {
-        carouselImagePath: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请上传图片'),
-            },
-        ],
-        carouselName: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入轮播图名称'),
-            },
-        ],
-        addedTime: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        redirectUrl: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        removedTime: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        carouselAreaId: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择轮播图区域'),
-                type: 'number',
-            },
-        ],
-    };
+    const rules = computed<FormRules>(() => {
+        return {
+            carouselImagePath: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请上传图片'),
+                },
+            ],
+            carouselName: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入轮播图名称'),
+                },
+            ],
+            addedTime: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            redirectUrl: [
+                {
+                    required: params.value.isRedirect ? true : false,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            removedTime: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            carouselAreaId: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请选择轮播图区域'),
+                    type: 'number',
+                },
+            ],
+        };
+    });
 
     const postData = async () => {
         setModalLoading(true);

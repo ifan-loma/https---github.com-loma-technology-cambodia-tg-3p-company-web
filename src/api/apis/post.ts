@@ -262,6 +262,11 @@ export const payerList = makeRequest<Request_API.Payer, Request_API.PayerSearchP
     method: METHODS,
 });
 
+export const updatePayerStatus = makeRequest<null, Request_API.Payer>({
+    url: MERCHANT_PREFIX + 'payerManager/edit',
+    method: METHODS,
+});
+
 export const onlineDepositTypeList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
     url: MERCHANT_PREFIX + 'onlineDepositTypeManager/list',
     method: METHODS,
@@ -294,5 +299,25 @@ export const changeStatusOfOnlineDepositType = makeRequest<null, Request_API.Pay
 
 export const createMerchantAnnouncementConfig = makeRequest<null, Partial<Request_API.merchantAnnouncementConfigSaveParams>>({
     url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/createMerchantAnnouncementConfig',
+    method: METHODS,
+});
+
+export const getPaymentChannelSelectList = makeRequest<Request_API.PaymentType[]>({
+    url: MERCHANT_PREFIX + 'incoming/channel/channelSelectList',
+    method: METHODS,
+});
+
+export const getPayerSelectlList = makeRequest<Request_API.Payer[]>({
+    url: MERCHANT_PREFIX + 'payerManager/selectList',
+    method: METHODS,
+});
+
+export const getPaymentTypeSelectlList = makeRequest<Request_API.Payer[]>({
+    url: MERCHANT_PREFIX + 'paymentProvider/paymentProviderSelectList',
+    method: METHODS,
+});
+
+export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>({
+    url: MERCHANT_PREFIX + 'currency/currencySelectList',
     method: METHODS,
 });

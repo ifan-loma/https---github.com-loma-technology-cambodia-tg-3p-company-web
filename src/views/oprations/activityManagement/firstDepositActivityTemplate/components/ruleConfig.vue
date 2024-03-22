@@ -15,16 +15,17 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { formRef } = useCustomForm();
+    const { formRef, validate } = useCustomForm();
     const selectAllGameVenues = ref(false);
     const params = ref({
-        vipLevel: 0,
+        vipLevel: '',
         incentiveMethods: 0,
         activeVenues: [],
         incentives: [],
     });
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('请输入IP'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'array' }],
     };
     const vipLevelList = [
         { value: 0, label: 'VIP0' },
@@ -113,6 +114,7 @@
     ];
 
     const updateParentData = () => {
+        console.log('params.value,', params.value.vipLevel);
         const activeVenues = props.gameVenueList
             .filter(venue => params.value.activeVenues.includes(venue.id))
             .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
@@ -157,6 +159,10 @@
         });
         // : window.$message?.error('Cant add more than 10 rows');
     };
+
+    defineExpose({
+        validate,
+    });
 </script>
 
 <template>
@@ -165,7 +171,7 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="activeVenues">
                     <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change="toggleAllGameVenues">{{ $t('全选') }}</n-checkbox>
-                    <n-checkbox-group v-model:value="params.activeVenues" @change="handleChange">
+                    <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
                                 {{ venue.gameVenueNameCn }}
@@ -175,13 +181,17 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="ip">
-                    <n-select v-model:value="params.vipLevel" :placeholder="$t(' 站点名称')" :options="vipLevelList" @change="updateParentData" />
+                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="vipLevel">
+                    <n-select
+                        v-model:value="params.vipLevel"
+                        :placeholder="$t(' 站点名称')"
+                        :options="vipLevelList"
+                        @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true" path="vipLevel">
-                    <n-radio-group v-model:value="params.incentiveMethods" name="vipLevel" path="vipLevel" @change="updateParentData">
+                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true">
+                    <n-radio-group v-model:value="params.incentiveMethods" @update:value="updateParentData">
                         <n-space>
                             <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
                             <n-radio :value="1">{{ $t('固定金额') }}</n-radio>

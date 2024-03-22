@@ -83,10 +83,10 @@
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
             </n-form-item>
-            <n-form-item :label="$t('页签名称')" :required="true" path="bankName">
+            <n-form-item :label="$t('页签名称')" :required="true" path="pageSignature">
                 <n-input v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
-            <n-form-item :label="$t('角标图片')" path="icon">
+            <n-form-item :label="$t('角标图片')" path="pictures">
                 <Customupload v-model:src="params.pictures" @finish="validate" />
             </n-form-item>
         </CustomForm>

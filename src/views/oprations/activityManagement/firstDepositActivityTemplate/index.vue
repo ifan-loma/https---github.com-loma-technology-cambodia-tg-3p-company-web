@@ -34,7 +34,7 @@
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 incentiveMethods: 0,
-                vipLevel: 1,
+                vipLevel: '',
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -51,10 +51,12 @@
     ];
 
     const updateData = (data, tabName) => {
+        console.log('data11111', data, tabName);
         tabData.value[tabName] = data;
     };
 
     const vali = async index => {
+        console.log('tabRef', tabRef.value, index);
         try {
             if (tabRef.value[index].validate) await tabRef.value[index].validate();
             return true;
@@ -64,7 +66,7 @@
     };
 
     const saveAll = async () => {
-        const isVali = await vali(0);
+        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
         if (isVali) {
             setLoading(true);
             try {
