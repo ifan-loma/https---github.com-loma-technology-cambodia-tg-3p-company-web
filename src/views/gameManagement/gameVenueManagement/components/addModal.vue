@@ -135,7 +135,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
