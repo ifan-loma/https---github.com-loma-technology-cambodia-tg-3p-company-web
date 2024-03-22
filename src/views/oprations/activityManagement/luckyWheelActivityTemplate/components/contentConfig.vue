@@ -39,6 +39,9 @@
         }
     };
     generateParamsArray();
+    defineExpose({
+        validate,
+    });
 </script>
 
 <template>
