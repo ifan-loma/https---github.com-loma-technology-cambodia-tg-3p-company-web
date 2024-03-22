@@ -61,7 +61,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                return locale.value === 'zh' ? row.gameCategoryEn : row.gameCategoryCn;
+                return locale.value === 'zh' ? row.gameCategoryCn : row.gameCategoryEn;
             },
         },
         {
