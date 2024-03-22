@@ -135,7 +135,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -146,24 +146,15 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.merchantStatus" name="status" :required="true" path="status">
+                <n-radio-group v-model:value="params.merchantStatus" name="merchantStatus" :required="true" path="merchantStatus">
                     <n-space>
-                        <n-radio
-                            :value="0"
-                            :disabed="!params.status"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
+                        <n-radio :value="0" :disabled="params.status !== 0">
                             {{ $t('启用') }}
                         </n-radio>
-                        <n-radio
-                            :value="1"
-                            :disabed="!params.status"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 1 ? true : false">
+                        <n-radio :value="1" :disabled="params.status !== 0">
                             {{ $t('维护') }}
                         </n-radio>
-                        <n-radio
-                            :value="2"
-                            :disabed="!params.status"
-                            :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 2 ? true : false">
+                        <n-radio :value="2" :disabled="params.status !== 0">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>

@@ -81,7 +81,7 @@
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
+                <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
             </n-form-item>
             <n-form-item :label="$t('页签名称')" :required="true" path="pageSignature">
                 <n-input v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />

@@ -25,6 +25,19 @@
         status: string | number;
         carouselAreaId: string | number;
     }
+    const initParams = {
+        page: 1,
+        limit: 20,
+
+        carouselName: '',
+        updatedBy: '',
+        createdBy: '',
+        timeLimitType: '',
+        isRedirect: '',
+        redirectTypeId: '',
+        status: '',
+        carouselAreaId: '',
+    };
     const params = ref({
         page: 1,
         limit: 20,
@@ -241,7 +254,7 @@
     ];
 
     const change = (val: number) => {
-        params.value.carouselCategory = val;
+        params.value = { ...initParams, carouselCategory: val };
         getData();
     };
 </script>

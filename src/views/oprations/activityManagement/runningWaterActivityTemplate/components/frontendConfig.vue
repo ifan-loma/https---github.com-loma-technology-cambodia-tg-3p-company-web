@@ -1,59 +1,96 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
+    import { useCustomForm } from '@/hooks';
     import { useLoading } from '@/hooks';
 
-    const { loading, setLoading } = useLoading();
+    interface Props {
+        curItemdetail: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
 
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
     const { t } = useI18n();
 
-    const { formRef, submit, validate } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const formData = ref(props.curItemdetail);
+
+    const { formRef, validate } = useCustomForm();
 
     const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
+        appMainPic: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请上传APP主图'),
+            },
+        ],
+        appListPic: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请上传APP列表图表'),
+            },
+        ],
+        pcMainPic: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请上传PC主图'),
+            },
+        ],
+        pcListPic: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请上传PC列表图表'),
+            },
         ],
     };
 
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
-        }
-    };
+    // const updateParentData = () => {
+    //     emit('update:data', formData.value, 'frontend');
+    // };
+    defineExpose({
+        validate,
+    });
 </script>
 
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-450">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="formData" :rules="rules">
             <h1 class="mb-20 flex-y-center text-16">{{ $t('APP') }}</h1>
 
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('APP主图')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('APP主图')" path="appMainPic" :required="true">
+                    <Customupload v-model:src="formData.appMainPic" @finish="validate" />
+
+                    <div class="text-12 color-#d03030">
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                    </div>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('APP列表图')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('APP列表图')" path="appListPic" :required="true">
+                    <Customupload v-model:src="formData.appListPic" @finish="validate" />
+                    <div class="text-12 color-#d03030">
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                    </div>
                 </n-form-item-gi>
             </n-grid>
             <n-divider />
             <h1 class="mb-20 flex-y-center text-16">{{ $t('PC') }}</h1>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.pcGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcMainPic" :required="true">
+                    <Customupload v-model:src="formData.pcMainPic" @finish="validate" />
+                    <div class="text-12 color-#d03030">
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                    </div>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('PC列表图')" path="mobileterminalGameIconsUrl" :required="true">
-                    <Customupload v-model:src="params.mobileterminalGameIconsUrl" @finish="validate" />
+                <n-form-item-gi :span="12" :label="$t('PC列表图')" path="pcListPic" :required="true">
+                    <Customupload v-model:src="formData.pcListPic" @finish="validate" />
+                    <div class="text-12 color-#d03030">
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                    </div>
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
