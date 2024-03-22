@@ -8,16 +8,11 @@
     import { useActiveActivities } from '@/hooks';
 
     const { activeActivities } = useActiveActivities();
+    const router = useRoute();
+    const activityType = ref(router.query.activityType || '');
 
     const { t } = useI18n();
     const tabs = ref([
-        {
-            label: t('首存活动first deposit activity '),
-            component: firstDepositActivityTemplate,
-            name: 'firstDepositActivityTemplate',
-            activityId: 10,
-            activityType: 1,
-        },
         {
             label: t('幸运转盘The Lucky Wheel'),
             component: luckyWheelActivityTemplate,
@@ -33,7 +28,13 @@
             activityId: 3,
             activityType: 6,
         },
-
+        {
+            label: t('首存活动first deposit activity '),
+            component: firstDepositActivityTemplate,
+            name: 'firstDepositActivityTemplate',
+            activityId: 10,
+            activityType: 1,
+        },
         {
             label: t('单一api竞赛活动turnover '),
             component: turnoverActivityTemplate,
@@ -51,13 +52,21 @@
     ]);
 
     watch(activeActivities, () => {
-        tabs.value = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
+        const filteredTabs = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
+
+        if (activityType.value !== '') tabs.value = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
+        else tabs.value = filteredTabs;
     });
+    // watch(activityType, (newVal, oldVal) => {
+    //     if (newVal) {
+    //         tabs.value = tabs.value.filter(tab => tab.activityType === Number(newVal));
+    //     }
+    // });
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-tabs type="line" animated :default-value="tabs?.length > 0 ? tabs[0]?.name : null">
+            <n-tabs type="line" animated>
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
