@@ -2,14 +2,12 @@
     import { type FormRules } from 'naive-ui';
     import { useParams, useCustomForm, useCustomModal } from '@/hooks';
     import { useLangStore } from '@/store';
-    import { CustomInput } from '~/src/components/custom';
     import { createMerchantAnnouncementConfig, updateMerchantAnnouncementConfig } from '@/api';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.GameVenue>;
-        allGameCategoryList: Request_API.GameCategory[];
-        gameVenueWalletList: Request_API.GameVenueWallet[];
+        detailMode: boolean;
+        curItemdetail: Partial<Request_API.merchantAnnouncementConfigRes>;
     }
 
     interface Emits {
@@ -20,7 +18,13 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: any = { recipientType: 0, detailsList: [], status: 1, sort: 0 };
+    const Params: Partial<Request_API.merchantAnnouncementConfigSaveParams> = {
+        recipientType: 0,
+        detailsList: [] as Request_API.DetailsItem[],
+        status: true,
+        sort: 0,
+        id: null,
+    };
 
     const { t } = useI18n();
 
@@ -28,8 +32,8 @@
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增公告'), t('编辑公告')],
     });
-    const { formRef, submit } = useCustomForm();
-    const { params, generateParams, initParams } = useParams<any>(initialParams, props);
+    const { formRef, submit, validate } = useCustomForm();
+    const { params, generateParams, initParams } = useParams<Partial<Request_API.merchantAnnouncementConfigSaveParams>>(Params, props);
 
     const rules: FormRules = {
         sort: [
@@ -37,15 +41,6 @@
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
-            },
-        ],
-
-        recipientType: [
-            {
-                type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择游戏分类'),
             },
         ],
     };
@@ -78,15 +73,23 @@
     };
     const _generateParams = () => {
         generateParams();
-        if (props.curItemdetail.detailsList.length > 0) {
+        if (params.value.detailsList) {
             params.value.detailsList = langStore.getlanguageLabel.map(item => {
-                const curItemDetail = props.curItemdetail.detailsList.find(cuurItem => cuurItem.language === item.langCode);
+                const curItemDetail = params.value.detailsList && params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.langCode);
 
-                return {
-                    languageCode: item.langCode,
-                    messageTitle: curItemDetail.messageTitle,
-                    messageContent: curItemDetail.messageContent,
-                };
+                if (curItemDetail) {
+                    return {
+                        languageCode: item.langCode,
+                        messageTitle: curItemDetail.messageTitle,
+                        messageContent: curItemDetail.messageContent,
+                    };
+                } else {
+                    return {
+                        languageCode: item.langCode,
+                        messageTitle: '',
+                        messageContent: '',
+                    };
+                }
             });
         }
     };
@@ -102,31 +105,54 @@
     ];
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal
+        v-model:show="showModal"
+        class="w-800"
+        :title="title"
+        :loading="modalLoading"
+        :handleInit="handleInit"
+        @submit="submit"
+        :hidenfooter="detailMode">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <template v-for="(item, index) in params.detailsList" :key="index">
-                <n-form-item :label="item.languageCode + ' ' + $t('标题')">
-                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入')" />
+                <n-form-item
+                    :label="item.languageCode + ' ' + $t('标题')"
+                    :required="true"
+                    :path="`detailsList[${index}].messageTitle`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入标题')}`,
+                        trigger: ['input', 'blur'],
+                        type: 'string',
+                    }">
+                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入标题')" :disabled="detailMode" />
                 </n-form-item>
-                <n-form-item :label="item.languageCode + ' ' + $t('内容')">
-                    <CustomEditor v-model:value="item.messageContent" />
+                <n-form-item
+                    :label="item.languageCode + ' ' + $t('内容')"
+                    :required="true"
+                    :path="`detailsList[${index}].messageContent`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入内容')}`,
+                    }">
+                    <CustomEditor v-model:value="item.messageContent" :height="200" :disabled="detailMode" @blur="validate" @change="validate" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
-                <n-select v-model:value="params.recipientType" :options="recipientType" />
+                <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
             </n-form-item>
-
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" />
+                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="detailMode" />
+                <span class="ml-20">{{ $t('(数值越大越靠前)') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status">
+                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status" :disabled="detailMode">
                     <n-space>
-                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.status == 0 ? true : false">
-                            {{ $t('下架') }}
+                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                            {{ $t('上架') }}
                         </n-radio>
-                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.status == 1 ? true : false">
-                            {{ $t('启用') }}
+                        <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                            {{ $t('下架') }}
                         </n-radio>
                     </n-space>
                 </n-radio-group>

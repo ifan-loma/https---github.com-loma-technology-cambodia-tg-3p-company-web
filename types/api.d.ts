@@ -304,8 +304,13 @@ declare namespace Request_API {
         languageName?: string;
     }
 
+    interface languageListVos {
+        langId: number;
+        languageName: string;
+        langCode: string;
+    }
     interface sysLanguageListRes extends ModelInterface {
-        languageListVos: { langId: number; languageName: string; langCode: string }[];
+        languageListVos: languageListVos[];
         merchantCode: string;
         merchantId: number;
         merchantName: string;
@@ -862,8 +867,9 @@ declare namespace Request_API {
         gameVenueName?: string;
         gameVenueNameCn?: string;
         gameVenueNameEn?: string;
-        sort?: number;
+        sort?: number | null;
         walletId?: string;
+        walletName?: string;
         gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
@@ -1276,7 +1282,7 @@ declare namespace Request_API {
         orderType: number | null;
         pageNum: number;
         pageSize: number;
-        searchDateType: number | string;
+        searchDateType: number | string | null;
         venueId: number | null;
     }
 
@@ -1324,6 +1330,8 @@ declare namespace Request_API {
 
     interface advertisementRes extends ModelInterface {
         addedTime: string;
+        createdTime: string;
+        updatedTime: string;
         carouselAreaId: number;
         carouselCategory: number;
         carouselImagePath: string;
@@ -1349,7 +1357,7 @@ declare namespace Request_API {
         removedTime: string;
         isRedirect: number;
         redirectTypeId: number;
-        redirectUrl: string;
+        redirectUrl: string | null;
         carouselImagePath: string;
         status: number;
         carouselCategory: number;
@@ -1495,5 +1503,29 @@ declare namespace Request_API {
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
+    }
+    interface merchantAnnouncementConfigParams extends CommonSearchParams {
+        title: string;
+        status: string;
+    }
+    interface merchantAnnouncementConfigSaveParams {
+        detailsList: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+        id?: number | null;
+    }
+
+    interface merchantAnnouncementConfigRes extends ModelInterface {
+        detailsList?: DetailsItem[];
+        recipientType: number;
+        sort: number;
+        status: boolean;
+    }
+    interface DetailsItem {
+        id?: number;
+        languageCode: string;
+        messageTitle: string;
+        messageContent: string;
     }
 }

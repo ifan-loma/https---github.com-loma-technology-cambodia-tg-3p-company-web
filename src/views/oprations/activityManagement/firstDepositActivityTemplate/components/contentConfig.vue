@@ -9,6 +9,7 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+    const { formRef, validate } = useCustomForm();
 
     const langStore = useLangStore();
     const props = defineProps<Props>();
@@ -18,21 +19,21 @@
         emit('update:data', params.value, 'content');
     };
     const generateParamsArray = () => {
-        if (props.curItemdetail.activeDetails.length > 0) {
+        if (props.curItemdetail.activeDetails) {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
                 const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.langCode);
-                const detailsValue = curItemDetail ? curItemDetail.details : '';
+                const detailsValue = curItemDetail ? curItemDetail.detail : '';
 
                 return {
                     language: item.langCode,
-                    details: detailsValue,
+                    detail: detailsValue,
                 };
             });
         } else {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
                 return {
                     language: item.langCode,
-                    details: '',
+                    detail: '',
                 };
             });
         }
@@ -41,14 +42,24 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-1000">
+    <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <h1 class="mb-20 flex-y-center text-14">
             {{ $t('APP端活动详情') }}
         </h1>
-        <template v-for="(item, index) in params.activeDetails" :key="index">
-            <h2 class="mb-20 flex-y-center text-12">{{ item.language }}</h2>
-            <CustomEditor v-model:value="item.details" @blur="updateParentData" />
-        </template>
+        <CustomForm ref="formRef" :model="params">
+            <template v-for="(item, index) in params.activeDetails" :key="index">
+                <n-form-item
+                    :label="item.language + ' ' + $t('内容')"
+                    :required="true"
+                    :path="`activeDetails[${index}].detail`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入内容')}`,
+                    }">
+                    <CustomEditor v-model:value="item.detail" @blur="updateParentData" @change="validate" />
+                </n-form-item>
+            </template>
+        </CustomForm>
     </n-card>
 </template>
 

@@ -39,3 +39,8 @@ export const deleteBankCardManagement = (id: number) =>
         url: MERCHANT_PREFIX + `bankCardManagement/deleteBankCardManagement/${id}`,
         method: METHODS,
     })();
+export const deleteMerchantAnnouncementConfig = (id: number) =>
+    makeRequest<{}>({
+        url: MERCHANT_PREFIX + `merchantAnnouncementConfig/deleteMerchantAnnouncementConfig/${id}`,
+        method: METHODS,
+    })();

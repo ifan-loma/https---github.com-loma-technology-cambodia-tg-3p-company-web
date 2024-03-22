@@ -1,105 +1,161 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, FormRules } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import addEditModal from './component/addEditModal.vue';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useLangStore } from '@/store';
+    import { useCustomForm, useParams, useLoading } from '@/hooks';
 
+    interface Props {
+        curItemdetail: any;
+        gameVenueList: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
+
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
     const { loading, setLoading } = useLoading();
 
-    const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
     const { t } = useI18n();
-
-    const { formRef, submit } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
-    const showModel = ref(false);
-    const curItemdetail = ref({});
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+    const langStore = useLangStore();
+    const PARAMS = {
+        loginCnt: 0,
+        costAmount: 0,
+        freeLotteryRatio: 0,
     };
 
-    const data = [
-        { id: 1, name: 1111 },
-        { id: 2, name: 2222 },
-        { id: 3, name: 333 },
-        { id: 4, name: 443534 },
-        { id: 5, name: 566 },
-    ];
+    const { formRef } = useCustomForm();
+    const { params } = useParams<any>(PARAMS);
+    const awardData = ref([]);
+    const showModel = ref(false);
+    const curItemAwardDetail = ref({});
 
-    const columns: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'id',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('限定本金（¥）'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+    const index = ref(null);
+    const handleShowModal = (row, currIndex) => {
+        index.value = currIndex;
+        curItemAwardDetail.value = row;
+        showModel.value = true;
+    };
+    const columns = computed(() => {
+        const index = [
+            {
+                title: t('位置'),
+                key: '',
+                width: 60,
+                align: 'center',
+                render(row, index) {
+                    return <NSpace justify="center">{index + 1}</NSpace>;
+                },
             },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+        ];
+        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
+            return {
+                title: t(item.languageName) + ' ' + t('标题'),
+                key: item.langCode,
+                align: 'center',
+                width: 150,
+                ellipsis: {
+                    tooltip: true,
+                },
+                render(row: any) {
+                    const languageDetails = row.awardNames.find(detail => detail.language === item.langCode);
+                    return <NSpace justify="center">{languageDetails ? languageDetails.detail : '-'}</NSpace>;
+                },
+            };
+        });
+        const actions = [
+            {
+                title: t('奖品类型'),
+                key: 'awardType',
+                width: 150,
+                align: 'center',
+                render(row) {
+                    return row.awardType == 1 ? <NTag type="info">{t('奖金')}</NTag> : <NTag type="success">{t('VIP流水')}</NTag>;
+                },
             },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
+            {
+                title: t('奖品图片'),
+                key: 'fileUrl',
+                width: 200,
+                align: 'center',
+                render(row) {
+                    return <CustomImage src={row.fileUrl}></CustomImage>;
+                },
             },
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
+            {
+                title: t('金额'),
+                key: 'amount',
+                width: 150,
+                align: 'center',
             },
-        },
-    ];
+            {
+                title: t('免费转中奖概率权重'),
+                key: 'freeWinRatio',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('超级转中奖概率权重'),
+                key: 'superWinRatio',
+                width: 150,
+                align: 'center',
+            },
+            {
+                title: t('操作'),
+                key: 'index',
+                align: 'center',
+                width: 100,
+                fixed: 'right',
+                render(row, index) {
+                    return (
+                        <NSpace justify="center">
+                            <IconButton
+                                text={t('编辑')}
+                                icon="ant-design:edit-outlined"
+                                type="info"
+                                onClick={() => handleShowModal(row, index)}
+                                auth="edit"
+                            />
+                        </NSpace>
+                    );
+                },
+            },
+        ];
+        return [...index, ...dynamicColumns, ...actions] as DataTableColumns<any>;
+    });
 
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
+    const updateAwardCos = (childData: any) => {
+        if (index.value !== null) {
+            awardData.value[index] = childData;
+        } else {
+            awardData.value.push(childData);
+        }
+        updateParentData();
+    };
+    const updateParentData = () => {
+        const ruleData = {
+            hotWheelRule: { ...params.value, awardCos: [...awardData.value] },
+        };
+        emit('update:data', ruleData, 'rule');
+    };
+    const generateParamsArray = () => {
+        if (props) {
+            for (const key in params.value) {
+                params.value[key] = props.curItemdetail.hotWheelRule[key];
+            }
+            awardData.value = props.curItemdetail.hotWheelRule.awardCos;
         }
     };
+    generateParamsArray();
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-100%">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+    <n-card class="flex-1 p-5 max-w-100% h-100%">
+        <CustomForm ref="formRef" :model="params">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="ip">
-                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt">
+                    <CustomInput v-model:value="params.loginCnt" :placeholder="$t(' 站点名称')" @change="updateParentData">
                         <template #prefix>
                             {{ $t('登陆送') }}
                         </template>
@@ -108,8 +164,8 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="ip">
-                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
+                    <CustomInput v-model:value="params.costAmount" :placeholder="$t(' 站点名称')">
                         <template #prefix>
                             {{ $t('没花费') }}
                         </template>
@@ -118,23 +174,31 @@
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button @click="showModel = true" type="info" :loading="loading">
+                <n-button
+                    @click="
+                        {
+                            (curItemAwardDetail = {}), (index = null);
+                            showModel = true;
+                        }
+                    "
+                    type="info"
+                    :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <CustomdataTable min-height="550" :columns="columns" :data="data" />
+                <CustomdataTable min-height="550" :columns="columns" :data="awardData" :scroll-x="2500" />
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="ip">
-                    <CustomInput v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData">
+                    <CustomInput v-model:value="params.freeLotteryRatio" :placeholder="$t('站点名称')">
                         <template #suffix>{{ $t('倍') }}</template>
                     </CustomInput>
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
-        <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" />
+        <addEditModal v-model:show="showModel" :curItemdetail="curItemAwardDetail" @update:data="updateAwardCos" />
     </n-card>
 </template>
 

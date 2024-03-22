@@ -163,3 +163,9 @@ export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.p
     method: METHODS,
 });
 
+export const getactiveDetail = (id: string) => {
+    return makeRequest<any>({
+        url: MERCHANT_PREFIX + `merchant/active/detail/${id}`,
+        method: METHODS,
+    })();
+};

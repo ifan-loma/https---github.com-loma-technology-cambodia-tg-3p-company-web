@@ -1,8 +1,8 @@
 <script lang="ts" setup>
     import { type FormRules } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
+    import { useParams, useCustomForm, useCustomModal, useLoading } from '@/hooks';
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
-    import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    // import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
 
     interface Props {
         show: boolean;
@@ -30,14 +30,15 @@
         addedTime: '',
         removedTime: '',
         isRedirect: 1,
-        redirectTypeId: 3,
-        redirectUrl: '',
+        redirectTypeId: 1,
+        redirectUrl: null,
         carouselImagePath: '',
         status: 1,
         carouselCategory: 1,
     };
 
     const { t } = useI18n();
+    const { loading, setLoading } = useLoading();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增'), t('编辑')],
@@ -59,14 +60,14 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请上传图片'),
             },
         ],
         carouselName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请输入轮播图名称'),
             },
         ],
         addedTime: [
@@ -94,7 +95,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入'),
+                message: t('请选择轮播图区域'),
                 type: 'number',
             },
         ],
@@ -104,7 +105,7 @@
         setModalLoading(true);
         try {
             await postSaveUpdateAd({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('审核') : t('新增黑名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -116,31 +117,44 @@
         initParams();
         range.value = {};
         params.value.carouselCategory = props.carouselCategory;
+        handleRedirectType(1);
     };
-    const _generateParams = () => {
+    const _generateParams = async () => {
+        await handleRedirectType(params.value.redirectTypeId);
         generateParams();
         params.value.isRedirect = Number(props.curItemdetail.status);
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
     };
-    const handleInit = () => {
-        props.curItemdetail.id ? _generateParams() : handleInitParams();
-    };
 
     const handleRedirectType = async (val: number) => {
-        params.value.redirectUrl = '';
+        params.value.redirectUrl = null;
         if (val === 1) {
-            const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
-            optionList.value = datas ? datas : [];
+            setLoading(true);
+            try {
+                const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
+                optionList.value = datas ? datas : [];
+                const url = props.redirectList.find((item: { id: number }) => item.id === 1).redirectBaseUrl;
+                optionList.value.forEach((item: any) => {
+                    item.redirectUrl = url + item.id;
+                });
+            } finally {
+                setLoading(false);
+            }
         } else if (val === 4) {
-            const { datas } = await postqueryactivitiesList({ params: {} });
-            optionList.value = datas ? datas.data : [];
+            setLoading(true);
+            try {
+                const { datas } = await postqueryactivitiesList({ params: {} });
+                optionList.value = datas ? datas.data : [];
+                const url = props.redirectList.find((item: { id: number }) => item.id === 4).redirectBaseUrl;
+                optionList.value.forEach((item: any) => {
+                    item.redirectUrl = url + item.activeId;
+                });
+            } finally {
+                setLoading(false);
+            }
         } else return;
-    };
-    const handleRedirectUrl = (val: number) => {
-        const url = props.redirectList.find((item: { id: number }) => item.id === params.value.redirectTypeId).redirectBaseUrl;
-        params.value.redirectUrl = url + val;
     };
 
     const updaterange = (v: string[]) => {
@@ -149,6 +163,15 @@
     };
     const updaterange2 = (v: string[]) => {
         params.value.addedTime = v.toString();
+    };
+
+    const handleInit = () => {
+        props.curItemdetail.id ? _generateParams() : handleInitParams();
+    };
+
+    const afterLeave = () => {
+        range_addedTime.value = null;
+        range.value = null;
     };
 
     watch(
@@ -161,48 +184,47 @@
     );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal
+        v-model:show="showModal"
+        class="w-600"
+        :title="title"
+        :loading="modalLoading"
+        :handleInit="handleInit"
+        @submit="submit"
+        @after-leave="afterLeave">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('轮播图排序')" path="carouselAreaId">
-                <n-select
-                    v-model:value="params.carouselAreaId"
-                    :placeholder="$t('请输入中文名称')"
-                    :options="crouselList"
-                    value-field="id"
-                    label-field="areaName" />
+            <n-form-item :label="$t('轮播图区域')" path="carouselAreaId">
+                <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
             </n-form-item>
             <n-form-item :label="$t('轮播图名称')" path="carouselName">
-                <CustomInput v-model:value="params.carouselName" :placeholder="$t('请输入')" :maxlength="20" :disabled="isEdit ? true : false" />
+                <CustomInput v-model:value="params.carouselName" :placeholder="$t('请输入')" :maxlength="20" />
             </n-form-item>
             <n-form-item :label="$t('轮播图时效')" path="timeLimitType">
-                <n-select v-model:value="params.timeLimitType" :options="timeTypeList" />
+                <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
+                    <n-space>
+                        <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
+                    </n-space>
+                </n-radio-group>
             </n-form-item>
-            <template v-if="params.timeLimitType == 1">
-                <n-form-item :label="$t('时间')" path="addedTime">
-                    <n-date-picker
-                        v-model:formatted-value="range"
-                        type="datetimerange"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
-                        @update:formatted-value="updaterange" />
-                </n-form-item>
-            </template>
-            <template v-else>
-                <n-form-item :label="$t('时间')" path="addedTime">
-                    <n-date-picker
-                        v-model:formattedValue="range_addedTime"
-                        type="datetime"
-                        @update:formatted-value="updaterange2"
-                        :default-value="Date.now()"
-                        :is-date-disabled="dateDisabled" />
-                </n-form-item>
-            </template>
-
+            <n-form-item :label="$t('时间')" path="addedTime">
+                <n-date-picker
+                    v-if="params.timeLimitType === 1"
+                    v-model:formatted-value="range"
+                    type="datetimerange"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="updaterange" />
+                <n-date-picker v-else v-model:formattedValue="range_addedTime" type="datetime" @update:formatted-value="updaterange2" />
+            </n-form-item>
             <n-form-item :label="$t('是否跳转')" path="isRedirect">
-                <n-select v-model:value="params.isRedirect" :options="jumpTargetList" />
+                <n-radio-group v-model:value="params.isRedirect" name="isRedirect">
+                    <n-space>
+                        <n-radio :value="item.value" v-for="item in jumpTargetList" :key="item.value">{{ item.label }}</n-radio>
+                    </n-space>
+                </n-radio-group>
             </n-form-item>
-            <template v-if="params.isRedirect">
+            <div v-show="params.isRedirect">
                 <n-form-item :label="$t('跳转目标')" path="redirectTypeId">
                     <n-select
                         v-model:value="params.redirectTypeId"
@@ -211,35 +233,21 @@
                         label-field="redirectTypeName"
                         @update:value="handleRedirectType" />
                 </n-form-item>
-                <template v-if="params.redirectTypeId === 1">
-                    <n-form-item :label="$t('游戏')" path="redirectUrl">
-                        <n-select
-                            v-model:value="params.redirectUrl"
-                            :options="optionList"
-                            @update:value="handleRedirectUrl"
-                            label-field="categoryNameCn"
-                            value-field="id" />
-                    </n-form-item>
-                </template>
-                <template v-else-if="params.redirectTypeId === 4">
-                    <n-form-item :label="$t('活动')" path="redirectUrl">
-                        <n-select
-                            v-model:value="params.redirectUrl"
-                            :options="optionList"
-                            @update:value="handleRedirectUrl"
-                            label-field="activeName"
-                            value-field="activeId" />
-                    </n-form-item>
-                </template>
-                <template v-else>
-                    <n-form-item :label="$t('URL链接')" path="redirectUrl">
-                        <CustomInput v-model:value="params.redirectUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                </template>
-            </template>
-
+                <n-form-item
+                    :label="params.redirectTypeId === 1 ? $t('游戏') : params.redirectTypeId === 4 ? $t('活动') : $t('URL链接')"
+                    path="redirectUrl">
+                    <n-select
+                        v-if="[1, 4].includes(params.redirectTypeId)"
+                        v-model:value="params.redirectUrl"
+                        :options="optionList"
+                        :loading="loading"
+                        :label-field="params.redirectTypeId === 1 ? 'categoryNameCn' : 'activeName'"
+                        value-field="redirectUrl" />
+                    <CustomInput v-else v-model:value="params.redirectUrl" />
+                </n-form-item>
+            </div>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('请输入')" path="carouselImagePath">
+                <n-form-item-gi :span="24" :label="$t('图片上传')" path="carouselImagePath">
                     <Customupload v-model:src="params.carouselImagePath" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>

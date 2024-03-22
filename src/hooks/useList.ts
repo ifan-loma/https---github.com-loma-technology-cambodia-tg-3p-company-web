@@ -119,7 +119,7 @@ export default function useList<T, k, U = any>({
         }
     };
 
-    const handleReset = async (event: any, Params?: paramsType<T>) => {
+    const handleReset = async (event?: any, Params?: paramsType<T>) => {
         resetLoading.value = true;
         try {
             range.value = null;

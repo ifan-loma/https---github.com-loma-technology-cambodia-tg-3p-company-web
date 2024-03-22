@@ -66,7 +66,7 @@ export const postSaveLoginIp = makeRequest<null, Request_API.saveIPParams>({
     method: METHODS,
 });
 
-export const postfindSysLanguageList = makeRequest<Request_API.sysLanguageListRes[], Request_API.sysLanguageListParams>({
+export const postfindSysLanguageList = makeRequest<Request_API.sysLanguageListRes>({
     url: MERCHANT_PREFIX + 'merchant/viewLanguage',
     method: METHODS,
 });
@@ -167,10 +167,6 @@ export const postfindWhiteListIps = makeRequest<Request_API.ipBlacklistResult, R
 });
 export const postauditOrderById = makeRequest<null, Request_API.updateAuditOrderByIdParams>({
     url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
-    method: METHODS,
-});
-export const postGameVenueWalletList = makeRequest<Request_API.GameVenueWallet[]>({
-    url: GAME_PREFIX + 'merchantWallet/queryMerchantWalletList',
     method: METHODS,
 });
 export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
@@ -301,6 +297,8 @@ export const changeStatusOfOnlineDepositType = makeRequest<null, Request_API.Pay
     method: METHODS,
 });
 
+export const createMerchantAnnouncementConfig = makeRequest<null, Partial<Request_API.merchantAnnouncementConfigSaveParams>>({
+    url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/createMerchantAnnouncementConfig',
 export const createMerchantAnnouncementConfig = makeRequest<null, Request_API.PaymentType>({
     url: MERCHANT_PREFIX + 'incoming/channel/channelSelectList',
     method: METHODS,

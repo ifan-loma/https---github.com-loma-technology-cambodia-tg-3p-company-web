@@ -82,8 +82,11 @@
             <n-form-item :label="$t('银行名称')" :required="true" path="bankName">
                 <n-input v-model:value="params.bankName" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
-            <n-form-item :label="$t('银行图标')" path="icon">
+            <n-form-item :label="$t('银行图标')" path="bankIcon">
                 <Customupload v-model:src="params.bankIcon" @finish="validate" />
+                <div class="text-12 color-#d03030">
+                    {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
+                </div>
             </n-form-item>
             <n-form-item :label="$t('备注')" path="bankRemarks">
                 <n-input

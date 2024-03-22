@@ -36,7 +36,7 @@
         setModalLoading(true);
         try {
             // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('审核') : t('新增黑名单'), duration: 1000 });
+            window.$notification?.success({ title: '操作成功', duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
