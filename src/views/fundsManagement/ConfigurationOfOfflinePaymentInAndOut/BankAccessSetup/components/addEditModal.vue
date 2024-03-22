@@ -47,13 +47,13 @@
                 message: t('请上传银行图标'),
             },
         ],
-        bankRemarks: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入备注'),
-            },
-        ],
+        // bankRemarks: [
+        //     {
+        //         required: true,
+        //         trigger: ['blur', 'input'],
+        //         message: t('请输入备注'),
+        //     },
+        // ],
     };
 
     const postData = async () => {

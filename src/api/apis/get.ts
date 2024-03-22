@@ -162,3 +162,4 @@ export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.p
     url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/getMerchantAnnouncementConfigByCriteria',
     method: METHODS,
 });
+

@@ -9,7 +9,7 @@ declare namespace Request_API {
         updatedBy?: string;
         createdTime?: string;
         updatedTime?: string;
-        id?: number | null;
+        id?: number | null | string;
     }
     interface loginParams {
         username: string;
@@ -986,17 +986,20 @@ declare namespace Request_API {
     }
 
     interface PayerSearchParams extends CommonSearchParams {
-        payers?: number | string;
-        depositStatus?: number | string;
-        withdrawalStatus?: number | string;
-        merchantNumber?: string;
+        payerId?: number | string;
+        depositStatus?: number | string | boolean;
+        withdrawalStatus?: number | string | boolean;
+        merchantCode?: string;
     }
 
     interface Payer extends ModelInterface {
         payerName?: string;
-        merchantNumber?: string;
+        merchantCode?: string;
         depositStatus?: number;
         withdrawalStatus?: number;
+        lastOperationTime?: string;
+        lastOperation?: string;
+        payerCode?:string;
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {
@@ -1007,7 +1010,9 @@ declare namespace Request_API {
         pageSignature?: string;
         pictures?: string;
         sort?: number;
-        status?: number;
+        status?: number | boolean;
+        lastOperationTime?: string;
+        lastOperation?: string;
     }
 
     interface PaymentTypeSearchParams extends CommonSearchParams {
