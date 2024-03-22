@@ -5,3 +5,4 @@ export * from './theme';
 export * from './user';
 export * from './lang';
 export * from './keepAlive';
+export * from './activity';
