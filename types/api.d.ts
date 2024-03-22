@@ -1277,7 +1277,7 @@ declare namespace Request_API {
         orderType: number | null;
         pageNum: number;
         pageSize: number;
-        searchDateType: number | string;
+        searchDateType: number | string | null;
         venueId: number | null;
     }
 
