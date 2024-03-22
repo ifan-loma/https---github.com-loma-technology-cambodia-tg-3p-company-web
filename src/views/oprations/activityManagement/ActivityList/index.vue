@@ -157,7 +157,12 @@
                 <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('活动模板')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.activeType" :options="activeActivities" />
+                <n-select
+                    class="w-180"
+                    v-model:value="params.activeType"
+                    :options="activeActivities"
+                    value-field="activityId"
+                    label-field="activityName" />
             </n-form-item>
             <n-form-item :label="$t('活动主标题')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />

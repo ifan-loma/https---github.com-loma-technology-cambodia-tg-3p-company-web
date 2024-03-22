@@ -25,7 +25,7 @@
         freeLotteryRatio: 0,
     };
 
-    const { formRef } = useCustomForm();
+    const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
     const awardData = ref([]);
     const showModel = ref(false);
@@ -147,6 +147,11 @@
             awardData.value = props.curItemdetail.hotWheelRule.awardCos.length ?? [];
         }
     };
+
+    defineExpose({
+        validate,
+    });
+
     generateParamsArray();
 </script>
 

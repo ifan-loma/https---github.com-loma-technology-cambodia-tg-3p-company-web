@@ -16,22 +16,37 @@
             component: firstDepositActivityTemplate,
             name: 'firstDepositActivityTemplate',
             activityId: 10,
+            activityType: 1,
         },
-        { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate', activityId: 2 },
-        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate', activityId: 13 },
-        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate', activityId: 3 },
+        {
+            label: t('幸运转盘The Lucky Wheel'),
+            component: luckyWheelActivityTemplate,
+            name: 'luckyWheelActivityTemplate',
+            activityId: 2,
+            activityType: 4,
+        },
+        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate', activityId: 13, activityType: 5 },
+        {
+            label: t('注册送registration bonus '),
+            component: registrationActivityTemplate,
+            name: 'registrationActivityTemplate',
+            activityId: 3,
+            activityType: 6,
+        },
 
         {
             label: t('单一api竞赛活动turnover '),
             component: turnoverActivityTemplate,
             name: 'turnoverActivityTemplate',
             activityId: 11,
+            activityType: 3,
         },
         {
             label: t('单一api流水活动runningWater '),
             component: runningWaterActivityTemplate,
             name: 'runningWaterActivityTemplate',
             activityId: 12,
+            activityType: 2,
         },
     ]);
 
