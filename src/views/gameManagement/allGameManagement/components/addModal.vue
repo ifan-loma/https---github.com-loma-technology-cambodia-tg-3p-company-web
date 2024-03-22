@@ -131,7 +131,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable" :disabled="params.gameEnable">
+                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable" :disabled="!!params.gameEnable">
                     <n-space>
                         <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
                             {{ $t('启用') }}
