@@ -883,26 +883,22 @@ declare namespace Request_API {
     }
 
     interface Game extends ModelInterface {
-        gameName?: string;
-        gameVenueId?: number | null;
-        gameNameCn?: string;
-        gameNameEn?: string;
-        gameIconCn?: string;
-        gameIconEn?: string;
-        gameSort?: number;
-        status: number;
+        cashBackRatio: number;
+        cashBackRatioStatus: number;
+        categoryId: string;
+        categoryName: string;
+        gameCode: string;
+        gameEnable: number;
+        gameIconApp: string;
+        gameIconPc: string;
+        gameNameCn: string;
+        gameNameEn: string;
+        gameSort: number;
+        gameVenueId: number;
+        gameVenueName: string;
+        id: number;
+        kkOwnStatus: number;
         merchantStatus: number;
-        gameIconApp?: string;
-        gameIconPc?: string;
-        gameImgAppFile?: File;
-        gameImgPcFile?: File;
-        gameCode?: string;
-        kkOwnStatus?: number;
-        gameEnable?: number;
-        gameCategoryId?: number | null;
-        cashBackRatio?: number | null;
-        cashBackRatioStatus?: number | boolean;
-        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -1005,7 +1001,7 @@ declare namespace Request_API {
         withdrawalStatus?: number;
         lastOperationTime?: string;
         lastOperation?: string;
-        payerCode?:string;
+        payerCode?: string;
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {

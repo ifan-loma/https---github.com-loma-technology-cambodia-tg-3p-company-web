@@ -6,7 +6,6 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.GameVenue>;
-        allGameCategoryList: Request_API.GameCategory[];
     }
 
     interface Emits {
@@ -22,6 +21,8 @@
         gameVenueNameCn: undefined,
         gameVenueNameEn: undefined,
         gameCategoryId: undefined,
+        gameCategoryCn: '',
+        gameCategoryEn: '',
         walletId: undefined,
         walletName: undefined,
         sort: undefined,
@@ -31,7 +32,7 @@
         gameImgApp: '',
     };
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('编辑游戏场馆')],
@@ -126,12 +127,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('所属分类')" path="gameCategoryId">
-                    <n-select
-                        v-model:value="params.gameCategoryId"
-                        label-field="categoryNameCn"
-                        value-field="id"
-                        :options="(allGameCategoryList as [])"
-                        :disabled="true" />
+                    <CustomInput :value="locale === 'zh' ? params.gameCategoryCn : params.gameCategoryCn" :disabled="true" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('所属钱包')" path="walletName">
                     <CustomInput v-model:value="params.walletName" :disabled="true" />

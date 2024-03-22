@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
-    import { template } from 'lodash-es';
     interface Props {
         curItemdetail: any;
     }
@@ -27,7 +26,7 @@
         status: 1,
     });
 
-    const { formRef } = useCustomForm();
+    const { formRef, validate } = useCustomForm();
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
@@ -84,16 +83,20 @@
         updateParentData();
     };
 
-    const status = [
-        { value: 1, label: t('开启') },
-        { value: 0, label: t('关闭') },
-    ];
+    // const status = [
+    //     { value: 1, label: t('开启') },
+    //     { value: 0, label: t('关闭') },
+    // ];
     // const dateDisabled = (ts: number) => {
     //     const today = new Date().setHours(0, 0, 0, 0);
     //     const date = new Date(ts).setHours(0, 0, 0, 0);
 
     //     return date < today;
     // };
+
+    defineExpose({
+        validate,
+    });
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 </script>
@@ -103,43 +106,46 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="activityName">
-                    <n-input v-model:value="params.activityName" :placeholder="$t(' 站点名称')" @update:value="updateParentData" :maxlength="20" />
+                    <n-input v-model:value="params.activityName" @update:value="updateParentData" :maxlength="20" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动主标题')" :required="true" path="mainTitleCn">
-                    <n-input v-model:value="params.mainTitleCn" :placeholder="$t(' 站点名称')" :maxlength="20" />
+                    <n-input v-model:value="params.mainTitleCn" :maxlength="20" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="detailUrl">
-                    <n-input v-model:value="params.detailUrl" :placeholder="$t(' 站点名称')" />
+                    <n-input v-model:value="params.detailUrl" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-select :options="activityObjects" v-model:value="params.target" :placeholder="$t(' 站点名称')" />
+                    <n-select :options="activityObjects" v-model:value="params.target" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="10" :label="$t('活动开关')">
-                    <n-select :options="status" v-model:value="params.status" :placeholder="$t(' 站点名称')" />
+                    <n-radio-group v-model:value="params.status">
+                        <n-space>
+                            <n-radio :value="1">{{ $t('开启') }}</n-radio>
+                            <n-radio :value="0">{{ $t('关闭') }}</n-radio>
+                        </n-space>
+                    </n-radio-group>
                 </n-form-item-gi>
             </n-grid>
-            <template v-if="params.target">
-                <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="10" :label="$t('活动对象')">
-                        <n-button type="warning" class="mx-20">
-                            {{ $t('下载模板') }}
-                            <template #icon>
-                                <TheIcon icon="ant-design:download-outlined" :size="16" />
-                            </template>
-                        </n-button>
-                        <n-button type="warning">
-                            {{ $t('批量导入') }}
-                            <template #icon>
-                                <TheIcon icon="ant-design:upload-outlined" :size="16" />
-                            </template>
-                        </n-button>
-                    </n-form-item-gi>
-                </n-grid>
-            </template>
+            <n-grid :cols="24" :x-gap="12" v-show="params.target">
+                <n-form-item-gi :span="10" :label="$t('活动对象')">
+                    <n-button type="warning" class="mr-20">
+                        {{ $t('下载模板') }}
+                        <template #icon>
+                            <TheIcon icon="ant-design:download-outlined" :size="16" />
+                        </template>
+                    </n-button>
+                    <n-button type="warning">
+                        {{ $t('批量导入') }}
+                        <template #icon>
+                            <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                        </template>
+                    </n-button>
+                </n-form-item-gi>
+            </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('活动周期')">
                     <n-radio-group v-model:value="params.periodType">
@@ -153,15 +159,10 @@
             <n-grid :cols="24" :x-gap="12">
                 <template v-if="params.periodType">
                     <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
-                        <n-date-picker
-                            :placeholder="$t(' 站点名称')"
-                            v-model:formatted-value="rangeShowtime"
-                            type="datetime"
-                            @update:formatted-value="updateShowtimeRange" />
+                        <n-date-picker v-model:formatted-value="rangeShowtime" type="datetime" @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
                         <n-date-picker
-                            :placeholder="$t(' 站点名称')"
                             v-model:formatted-value="rangeActivityTime"
                             type="datetime"
                             @update:formatted-value="updateActivityTimeRange" />
