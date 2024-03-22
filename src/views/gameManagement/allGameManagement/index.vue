@@ -93,9 +93,13 @@
         },
         {
             title: t('所属分类'),
-            key: 'categoryName',
+            key: 'categoryId',
             width: 200,
             align: 'center',
+            render(row) {
+                const item = allGameCategoryList.value.find(item => item.id === Number(row.categoryId));
+                return item ? item.categoryNameCn : '-';
+            },
         },
         {
             title: t('排序'),
