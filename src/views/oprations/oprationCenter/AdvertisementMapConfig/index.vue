@@ -242,6 +242,7 @@
 
     const change = (val: number) => {
         params.value.carouselCategory = val;
+        handleReset;
         getData();
     };
 </script>
