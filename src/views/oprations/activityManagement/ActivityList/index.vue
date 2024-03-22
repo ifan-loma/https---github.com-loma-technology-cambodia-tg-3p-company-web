@@ -3,7 +3,6 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { useList, useActiveActivities } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
-    import route from '~/src/views/agentCenter/route';
 
     const router = useRouter();
 
@@ -76,7 +75,7 @@
         {
             title: t('活动时间'),
             key: 'periodType',
-            width: 150,
+            width: 250,
             align: 'center',
             render(row) {
                 return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');

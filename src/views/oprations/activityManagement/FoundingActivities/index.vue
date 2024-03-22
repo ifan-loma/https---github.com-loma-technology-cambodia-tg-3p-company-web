@@ -5,34 +5,38 @@
     import luckyWheelActivityTemplate from '../luckyWheelActivityTemplate/index.vue';
     import topupActivityTemplate from '../topupActivityTemplate/index.vue';
     import registrationActivityTemplate from '../registrationActivityTemplate/index.vue';
-
     import { useActiveActivities } from '@/hooks';
 
     const { activeActivities } = useActiveActivities();
 
     const { t } = useI18n();
-
     const tabs = [
         {
             label: t('首存活动first deposit activity '),
             component: firstDepositActivityTemplate,
             name: 'firstDepositActivityTemplate',
+            activityId: 10,
         },
-        { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate' },
-        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate' },
-        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate' },
+        { label: t('幸运转盘The Lucky Wheel'), component: luckyWheelActivityTemplate, name: 'luckyWheelActivityTemplate', activityId: 2 },
+        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate', activityId: 13 },
+        { label: t('注册送registration bonus '), component: registrationActivityTemplate, name: 'registrationActivityTemplate', activityId: 2 },
 
         {
             label: t('单一api竞赛活动turnover '),
             component: turnoverActivityTemplate,
             name: 'turnoverActivityTemplate',
+            activityId: 11,
         },
         {
             label: t('单一api流水活动runningWater '),
             component: runningWaterActivityTemplate,
             name: 'runningWaterActivityTemplate',
+            activityId: 12,
         },
     ];
+    // const tabComp = computed(() => {
+    //     return tabs.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
+    // });
 </script>
 
 <template>

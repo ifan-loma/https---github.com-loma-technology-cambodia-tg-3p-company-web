@@ -144,7 +144,7 @@
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail.hotWheelRule[key];
             }
-            awardData.value = props.curItemdetail.hotWheelRule.awardCos;
+            awardData.value = props.curItemdetail.hotWheelRule.awardCos.length ?? [];
         }
     };
     generateParamsArray();

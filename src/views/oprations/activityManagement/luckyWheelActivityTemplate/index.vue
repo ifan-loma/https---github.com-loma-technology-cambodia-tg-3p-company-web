@@ -37,9 +37,7 @@
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
     import { saveTemplate, getactiveDetail } from '@/api';
     import { cloneDeep } from 'lodash-es';
-    import { useGameVenueList } from '@/hooks';
 
-    const { gameVenueList } = useGameVenueList();
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id ? parseInt(router.query.id as string) : '');
