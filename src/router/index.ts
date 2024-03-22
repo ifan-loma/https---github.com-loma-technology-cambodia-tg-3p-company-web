@@ -30,7 +30,7 @@ export async function addDynamicRoutes() {
         const permissionStore = usePermissionStore();
         const langStore = useLangStore();
         await permissionStore.getUserMenus();
-        // await langStore.getLanguageList();
+        await langStore.getLanguageList();
         permissionStore.createAsyncRoutes();
         permissionStore.menus.forEach((route: RouteType) => {
             router.addRoute(route);
