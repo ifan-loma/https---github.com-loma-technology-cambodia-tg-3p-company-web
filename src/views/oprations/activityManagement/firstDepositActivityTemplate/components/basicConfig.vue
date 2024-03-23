@@ -1,6 +1,7 @@
 <script lang="ts" setup>
     import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
+    import { downloadTemplate } from '@/utils';
     interface Props {
         curItemdetail: any;
     }
@@ -82,11 +83,6 @@
         }
         updateParentData();
     };
-
-    // const status = [
-    //     { value: 1, label: t('开启') },
-    //     { value: 0, label: t('关闭') },
-    // ];
     // const dateDisabled = (ts: number) => {
     //     const today = new Date().setHours(0, 0, 0, 0);
     //     const date = new Date(ts).setHours(0, 0, 0, 0);
@@ -99,13 +95,6 @@
     });
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
-
-    const downloadTemplate = () => {
-        const link = document.createElement('a');
-        link.href = import.meta.env.BASE_URL + 'public/活动会员模板.xlsx';
-        link.download = '活动会员模板.xlsx';
-        link.click();
-    };
 </script>
 
 <template>

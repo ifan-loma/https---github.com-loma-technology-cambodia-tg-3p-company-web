@@ -5,6 +5,7 @@ interface Window {
     $notification?: import('naive-ui').NotificationProviderInst;
     BASE_URL: string;
     UP_LOAD_URL: string;
+    TEMP_UPLOAD_URL: string;
 }
 
 declare namespace App {
