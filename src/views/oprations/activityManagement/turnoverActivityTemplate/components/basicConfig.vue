@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker, UploadFileInfo } from 'naive-ui';
+    import type { FormRules, NDatePicker, UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
     import { useUserStore } from '@/store';
+    import { downloadTemplate } from '@/utils';
     const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
@@ -33,7 +34,7 @@
         activeType: 3,
         status: 1,
         showDevice: [],
-        fileUrl: '',
+        fileKey: '',
     });
 
     const { formRef, validate } = useCustomForm();
@@ -51,6 +52,7 @@
     ];
 
     const generateParams = () => {
+        console.log('1111111');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
@@ -69,7 +71,9 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
+
         params.value.showDevice = params.value.showDevice.map(venue => venue.id);
+        console.log('params', params.value.showDevice);
         selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
@@ -96,6 +100,7 @@
 
     const updateParentData = () => {
         const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        console.log('showDeviceData', showDeviceData);
         const data = {
             ...params.value,
             showDevice: showDeviceData,
@@ -121,17 +126,15 @@
     });
 
     const remove = ({ file }) => {
-        fileList.value = fileList.value.filter(f => f.uid !== file.uid);
-        params.value.fileUrl = '';
+        params.value.fileKey = '';
     };
 
-    const customRequest = ({ file, headers, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
+    const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
         const formData = new FormData();
 
         formData.append('file', file.file as File);
         fetch(action as string, {
             method: 'POST',
-            headers: headers,
             body: formData,
         })
             .then(response => {
@@ -141,11 +144,12 @@
                 return response.json();
             })
             .then(json => {
+                console.log('json', json);
                 if (json.code === 1) {
                     throw new Error('File upload failed');
                 } else {
                     onFinish();
-                    params.value.fileUrl = json.datas.url;
+                    params.value.fileKey = json.message;
                 }
             })
             .catch(error => {
@@ -198,7 +202,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-button type="warning" class="mr-20">
+                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
@@ -206,10 +210,10 @@
                     </n-button>
                 </n-form-item-gi>
                 <n-form-item-gi :span="10">
-                    <n-upload
+                    <!-- <n-upload
                         :multiple="false"
                         v-model:file-list="fileList"
-                        :show-remove-button="false"
+                        :show-remove-button="true"
                         :action="userStore.gettemplateupLoadUrl"
                         :headers="{
                             Authorization: userStore.getJWT,
@@ -217,15 +221,24 @@
                         accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                         :custom-request="customRequest"
                         :max="1"
-                        @remove="remove"
-                        @finish="finish">
+                        @remove="remove">
                         <n-button type="warning">
                             {{ $t('批量导入') }}
                             <template #icon>
                                 <TheIcon icon="ant-design:upload-outlined" :size="16" />
                             </template>
                         </n-button>
-                    </n-upload>
+                    </n-upload> -->
+                    <CustomuploadFile v-model:value="params.fileKey">
+                        <template #default>
+                            <n-button type="warning">
+                                {{ $t('批量导入') }}
+                                <template #icon>
+                                    <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                                </template>
+                            </n-button>
+                        </template>
+                    </CustomuploadFile>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

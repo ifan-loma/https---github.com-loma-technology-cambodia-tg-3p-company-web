@@ -16,16 +16,15 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
-    const selectAllGameVenues = ref(false);
     const params = ref({
         vipLevel: '',
         incentiveMethods: 0,
-        activeVenues: [],
+        activeVenues: null,
         incentives: [],
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'array' }],
+        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
     };
     const vipLevelList = [
         { value: 0, label: 'VIP0' },
@@ -114,10 +113,12 @@
     ];
 
     const updateParentData = () => {
-        console.log('params.value,', params.value.vipLevel);
-        const activeVenues = props.gameVenueList
-            .filter(venue => params.value.activeVenues.includes(venue.id))
-            .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
+        const activeVenues = [
+            {
+                activityPlatformId: params.value.activeVenues,
+                platformName: props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
+            },
+        ];
         const data = {
             activeTemplateRule: { ...params.value, activeVenues: activeVenues },
         };
@@ -129,24 +130,11 @@
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail.activeTemplateRule[key];
             }
-            params.value.activeVenues = params.value.activeVenues.map(venue => venue.activityPlatformId);
-            selectAllGameVenues.value = params.value.activeVenues.length == props.gameVenueList.length;
+            const activeVenueId = params.value.activeVenues.length ? params.value.activeVenues[0].activityPlatformId : null;
+            params.value.activeVenues = activeVenueId;
         }
     };
     generateParamsArray();
-
-    const handleChange = () => {
-        selectAllGameVenues.value = params.value.activeVenues.length === props.gameVenueList.length;
-        updateParentData();
-    };
-    const toggleAllGameVenues = () => {
-        if (selectAllGameVenues.value) {
-            params.value.activeVenues = props.gameVenueList.map(venue => venue.id);
-        } else {
-            params.value.activeVenues = [];
-        }
-        updateParentData();
-    };
 
     const addRow = () => {
         // params.value.incentives.length < 10
@@ -169,15 +157,13 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="activeVenues">
-                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change="toggleAllGameVenues">{{ $t('全选') }}</n-checkbox>
-                    <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
-                        <n-space>
-                            <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
-                                {{ venue.gameVenueNameCn }}
-                            </n-checkbox>
-                        </n-space>
-                    </n-checkbox-group>
+                <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
+                    <n-select
+                        v-model:value="params.activeVenues"
+                        :options="gameVenueList"
+                        label-field="gameVenueNameCn"
+                        value-field="id"
+                        @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
