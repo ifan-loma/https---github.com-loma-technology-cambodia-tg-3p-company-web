@@ -9,6 +9,7 @@
     "dependencies": {
         "@better-scroll/core": "^2.5.0",
         "@fingerprintjs/fingerprintjs": "^4.2.2",
+        "@iconify/icons-circle-flags": "^1.2.41",
         "@intlify/unplugin-vue-i18n": "^2.0.0",
         "@vueuse/core": "^10.1.2",
         "@wangeditor/editor": "^5.1.23",

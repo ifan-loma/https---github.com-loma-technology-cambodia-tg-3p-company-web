@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-23 15:38:31
+ * @LastEditTime: 2024-03-23 16:23:28
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -182,6 +182,7 @@
             },
         });
         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+        getData();
     };
 
     const updateEditorData = (value: string, index: number) => {
