@@ -11,11 +11,10 @@ import type { RouteType } from '~/types/router';
 const Layout = () => import('@/layout/index.vue');
 
 export default {
-    name: '首页',
+    name: 'home',
     path: '/',
     component: Layout,
     redirect: '/home',
-
     meta: {
         order: 0,
     },
