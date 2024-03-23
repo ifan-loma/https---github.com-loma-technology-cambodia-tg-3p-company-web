@@ -24,7 +24,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
-            showDevice: [],
+            showDevice: '1',
             fileUrl: '',
         },
         rule: {
@@ -58,7 +58,6 @@
     };
 
     const vali = async index => {
-        console.log('tabRef', tabRef.value, index);
         try {
             if (tabRef.value[index].validate) await tabRef.value[index].validate();
             return true;
@@ -68,7 +67,8 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        // const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        const isVali = await vali(0);
         if (isVali) {
             setLoading(true);
             try {

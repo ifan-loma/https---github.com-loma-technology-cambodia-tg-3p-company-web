@@ -16,6 +16,7 @@ export const useUserStore = defineStore('userStore', {
         return {
             JWT: getToken(),
             upLoadUrl: window.UP_LOAD_URL,
+            templateupLoadUrl: window.TEMP_UPLOAD_URL,
             ipUrl: 'https://ipapi.co/json/',
             region: '',
             first_time: false,
@@ -30,6 +31,7 @@ export const useUserStore = defineStore('userStore', {
     getters: {
         getJWT: state => (state.JWT ? `${TOKEN_TYPE} ${state.JWT}` : ''),
         getUploadUrl: state => state.upLoadUrl,
+        gettemplateupLoadUrl: state => state.templateupLoadUrl,
         getIPUrl: state => state.ipUrl,
         getFirstTime: state => state.first_time,
         getUserName: state => state.username,

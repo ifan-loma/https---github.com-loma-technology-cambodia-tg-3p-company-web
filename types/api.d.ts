@@ -1524,4 +1524,8 @@ declare namespace Request_API {
         messageTitle: string;
         messageContent: string;
     }
+
+    interface UpdateConfigurationParams {}
+
+    interface vipManagementConfigPutRes {}
 }
