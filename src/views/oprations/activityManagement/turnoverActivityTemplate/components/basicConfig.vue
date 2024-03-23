@@ -33,7 +33,7 @@
         showDatetimeEnd: '',
         activeType: 3,
         status: 1,
-        showDevice: [],
+        // showDevice: [],
         fileKey: '',
     });
 
@@ -72,9 +72,11 @@
                     : null;
         }
 
-        params.value.showDevice = params.value.showDevice.map(venue => venue.id);
-        console.log('params', params.value.showDevice);
-        selectAll.value = params.value.showDevice.length == deviceList.length;
+        // params.value.showDevice = params.value.showDevice.map(venue => venue.id);
+        // // params.value.showDevice = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        // console.log('params', params.value.showDevice);
+
+        // selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
@@ -99,11 +101,15 @@
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
     const updateParentData = () => {
-        const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
-        console.log('showDeviceData', showDeviceData);
+        // const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        // const showDeviceData = deviceList.filter(venue => venue.id).map(venue => venue.id);
+        // const dd = showDeviceData.map(venue => venue.id);
+        // console.log('showDeviceData', showDeviceData);
+        // console.log('dd', dd);
         const data = {
             ...params.value,
-            showDevice: showDeviceData,
+            // showDevice: dd,
+            // showDevice: showDeviceData,
         };
 
         emit('update:data', data, 'basic');
@@ -175,7 +181,7 @@
                     <n-input v-model:value="params.detailUrl" />
                 </n-form-item-gi>
             </n-grid>
-            <n-grid :cols="24" :x-gap="12">
+            <!-- <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
                     <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
                     <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
@@ -186,7 +192,7 @@
                         </n-space>
                     </n-checkbox-group>
                 </n-form-item-gi>
-            </n-grid>
+            </n-grid> -->
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" />

@@ -24,7 +24,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
-            showDevice: [],
+            showDevice: '1',
             fileUrl: '',
         },
         rule: {
