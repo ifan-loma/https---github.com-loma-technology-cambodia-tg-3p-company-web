@@ -100,7 +100,7 @@ export const postReset2FA = makeRequest<null, Request_API.towFAStatusParams>({
 });
 
 export const postqueryMerchantWalletPage = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
-    url: MERCHANT_PREFIX + '/merchantWallet/queryMerchantWalletPage',
+    url: MERCHANT_PREFIX + 'merchantWallet/queryMerchantWalletPage',
     method: METHODS,
 });
 
