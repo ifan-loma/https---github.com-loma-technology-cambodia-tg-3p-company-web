@@ -39,8 +39,8 @@
         carouselAreaId: '',
     };
     const params = ref({
-        page: 1,
-        limit: 20,
+        pageNum: 1,
+        pageSize: 20,
         carouselCategory: 1,
         carouselName: '',
         updatedBy: '',
