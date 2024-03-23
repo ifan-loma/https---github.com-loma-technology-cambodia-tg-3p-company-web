@@ -11,6 +11,7 @@
     }
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
+    const fileList = ref<UploadFileInfo[]>([]);
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -118,11 +119,39 @@
     defineExpose({
         validate,
     });
-    const finish = ({ event }: { file: UploadFileInfo; event?: ProgressEvent }) => {
-        const res = JSON.parse((event?.target as XMLHttpRequest).response);
-        // emit('update:src', res.datas.url);
-        // emit('finish');
-        console.log('res', res);
+
+    const remove = ({ file }) => {
+        fileList.value = fileList.value.filter(f => f.uid !== file.uid);
+        params.value.fileUrl = '';
+    };
+
+    const customRequest = ({ file, headers, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
+        const formData = new FormData();
+
+        formData.append('file', file.file as File);
+        fetch(action as string, {
+            method: 'POST',
+            headers: headers,
+            body: formData,
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(json => {
+                if (json.code === 1) {
+                    throw new Error('File upload failed');
+                } else {
+                    onFinish();
+                    params.value.fileUrl = json.datas.url;
+                }
+            })
+            .catch(error => {
+                console.error(error.message);
+                onError();
+            });
     };
 </script>
 
@@ -178,12 +207,17 @@
                 </n-form-item-gi>
                 <n-form-item-gi :span="10">
                     <n-upload
+                        :multiple="false"
+                        v-model:file-list="fileList"
                         :show-remove-button="false"
-                        :action="userStore.getUploadUrl"
+                        :action="userStore.gettemplateupLoadUrl"
                         :headers="{
                             Authorization: userStore.getJWT,
                         }"
                         accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                        :custom-request="customRequest"
+                        :max="1"
+                        @remove="remove"
                         @finish="finish">
                         <n-button type="warning">
                             {{ $t('批量导入') }}
