@@ -3,11 +3,14 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { onlineDepositTypeList, changeStatusOfOnlineDepositType } from '@/api';
-    import { useList, useValidBankChannelSettings } from '@/hooks';
+    import { useList, usePaymentChannelSelectList, usePayerSelectList, useCurrencySelectList, usePaymentTypeSelectList } from '@/hooks';
 
     const { t } = useI18n();
 
-    const { validBankChannelSettings } = useValidBankChannelSettings();
+    const { paymentChannelSelectList } = usePaymentChannelSelectList();
+    const { payerSelectList } = usePayerSelectList();
+    const { currencySelectList } = useCurrencySelectList();
+    const { paymentTypeSelectList } = usePaymentTypeSelectList();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
@@ -213,19 +216,29 @@
                 <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
-                <n-select class="w-150" v-model:value="params.paymentChannelId" :options="PAYMENT_Channel" />
+                <n-select
+                    class="w-150"
+                    v-model:value="params.paymentChannelId"
+                    :options="paymentChannelSelectList"
+                    label-field="channelName"
+                    value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
-                <n-select class="w-150" v-model:value="params.currencyId" :options="SUPPORT_CURRENCY" />
+                <n-select class="w-150" v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-input v-model:value="params.vendorId" :placeholder="$t('请输入')" />
+                <n-select class="w-150" v-model:value="params.vendorId" :options="payerSelectList" label-field="payerName" value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
-                <n-select class="w-150" v-model:value="params.paymentTypeId" :options="PAYMENT_TYPE" />
+                <n-select
+                    class="w-150"
+                    v-model:value="params.paymentTypeId"
+                    :options="paymentTypeSelectList"
+                    label-field="payerName"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

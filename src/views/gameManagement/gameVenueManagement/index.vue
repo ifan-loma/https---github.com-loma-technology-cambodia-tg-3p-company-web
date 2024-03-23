@@ -7,10 +7,10 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
-    import { useList, useGameCategoryList, useGameVenueWalletList, usekeepAlive } from '@/hooks';
+    import { useList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const router = useRouter();
 
@@ -23,10 +23,6 @@
         pageNum: 1,
         pageSize: 20,
     });
-
-    const { allGameCategoryList } = useGameCategoryList();
-
-    const { gameVenueWalletList } = useGameVenueWalletList();
 
     const {
         tableLoading,
@@ -65,8 +61,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                const item = allGameCategoryList.value.find(item => item.id === row.gameCategoryId);
-                return item ? item.categoryNameCn : '-';
+                return locale.value === 'zh' ? row.gameCategoryCn : row.gameCategoryEn;
             },
         },
         {
@@ -183,13 +178,7 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addModal
-            v-model:show="showModel"
-            @getData="getData"
-            :dataList="dataList"
-            :curItemdetail="curItemdetail"
-            :allGameCategoryList="allGameCategoryList"
-            :gameVenueWalletList="gameVenueWalletList" />
+        <addModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 

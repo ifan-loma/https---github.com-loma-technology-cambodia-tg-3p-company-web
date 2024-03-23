@@ -122,13 +122,13 @@
                 message: t('收款预警额度不能为空'),
             },
         ],
-        remarks: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('备注不能为空'),
-            },
-        ],
+        // remarks: [
+        //     {
+        //         required: true,
+        //         trigger: ['blur', 'input'],
+        //         message: t('备注不能为空'),
+        //     },
+        // ],
     };
 
     const postData = async () => {
@@ -169,7 +169,7 @@
                 <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
+                <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
             </n-form-item>
 
             <n-form-item :label="$t('单笔最小出款金额')" path="singleMinPayout">

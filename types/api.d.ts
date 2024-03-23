@@ -9,7 +9,7 @@ declare namespace Request_API {
         updatedBy?: string;
         createdTime?: string;
         updatedTime?: string;
-        id?: number | null;
+        id?: number | null | string;
     }
     interface loginParams {
         username: string;
@@ -867,8 +867,9 @@ declare namespace Request_API {
         gameVenueName?: string;
         gameVenueNameCn?: string;
         gameVenueNameEn?: string;
-        sort?: number;
+        sort?: number | null;
         walletId?: string;
+        walletName?: string;
         gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
@@ -882,26 +883,22 @@ declare namespace Request_API {
     }
 
     interface Game extends ModelInterface {
-        gameName?: string;
-        gameVenueId?: number | null;
-        gameNameCn?: string;
-        gameNameEn?: string;
-        gameIconCn?: string;
-        gameIconEn?: string;
-        gameSort?: number;
-        status: number;
+        cashBackRatio: number;
+        cashBackRatioStatus: number;
+        categoryId: string;
+        categoryName: string;
+        gameCode: string;
+        gameEnable: number;
+        gameIconApp: string;
+        gameIconPc: string;
+        gameNameCn: string;
+        gameNameEn: string;
+        gameSort: number;
+        gameVenueId: number;
+        gameVenueName: string;
+        id: number;
+        kkOwnStatus: number;
         merchantStatus: number;
-        gameIconApp?: string;
-        gameIconPc?: string;
-        gameImgAppFile?: File;
-        gameImgPcFile?: File;
-        gameCode?: string;
-        kkOwnStatus?: number;
-        gameEnable?: number;
-        gameCategoryId?: number | null;
-        cashBackRatio?: number | null;
-        cashBackRatioStatus?: number | boolean;
-        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -991,17 +988,20 @@ declare namespace Request_API {
     }
 
     interface PayerSearchParams extends CommonSearchParams {
-        payers?: number | string;
-        depositStatus?: number | string;
-        withdrawalStatus?: number | string;
-        merchantNumber?: string;
+        payerId?: number | string;
+        depositStatus?: number | string | boolean;
+        withdrawalStatus?: number | string | boolean;
+        merchantCode?: string;
     }
 
     interface Payer extends ModelInterface {
         payerName?: string;
-        merchantNumber?: string;
+        merchantCode?: string;
         depositStatus?: number;
         withdrawalStatus?: number;
+        lastOperationTime?: string;
+        lastOperation?: string;
+        payerCode?: string;
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {
@@ -1012,7 +1012,9 @@ declare namespace Request_API {
         pageSignature?: string;
         pictures?: string;
         sort?: number;
-        status?: number;
+        status?: number | boolean;
+        lastOperationTime?: string;
+        lastOperation?: string;
     }
 
     interface PaymentTypeSearchParams extends CommonSearchParams {
@@ -1276,7 +1278,7 @@ declare namespace Request_API {
         orderType: number | null;
         pageNum: number;
         pageSize: number;
-        searchDateType: number | string;
+        searchDateType: number | string | null;
         venueId: number | null;
     }
 

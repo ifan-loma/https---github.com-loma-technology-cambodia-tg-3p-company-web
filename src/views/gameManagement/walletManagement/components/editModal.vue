@@ -102,7 +102,7 @@
 
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="walletSort">
-                    <n-input-number v-model:value="params.walletSort" :min="0" :showButton="false" />
+                    <n-input-number v-model:value="params.walletSort" :min="1" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

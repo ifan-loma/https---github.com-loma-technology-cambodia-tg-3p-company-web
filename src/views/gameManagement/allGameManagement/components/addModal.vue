@@ -118,7 +118,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('排序')" path="gameSort">
-                    <CustomInput-number class="w-100%" v-model:value="params.gameSort" :min="0" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.gameSort" :min="1" :showButton="false" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('游戏编码')" path="gameCode" :required="true">
                     <CustomInput v-model:value="params.gameCode" :disabled="true" />
@@ -131,7 +131,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable" :disabled="params.gameEnable">
+                <n-radio-group v-model:value="params.merchantStatus" name="gameEnable" path="gameEnable" :disabled="!!params.gameEnable">
                     <n-space>
                         <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.merchantStatus == 0 ? true : false">
                             {{ $t('启用') }}

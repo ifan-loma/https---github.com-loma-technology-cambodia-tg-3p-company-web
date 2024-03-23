@@ -142,7 +142,7 @@
                 <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number class="w-50%" v-model:value="params.sort" :min="0" :showButton="false" :disabled="detailMode" />
+                <n-input-number class="w-50%" v-model:value="params.sort" :min="1" :showButton="false" :disabled="detailMode" />
                 <span class="ml-20">{{ $t('(数值越大越靠前)') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">

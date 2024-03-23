@@ -120,7 +120,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
+                        {/* <div>{!!row.status ? t('启用') : t('禁用')}</div> */}
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );

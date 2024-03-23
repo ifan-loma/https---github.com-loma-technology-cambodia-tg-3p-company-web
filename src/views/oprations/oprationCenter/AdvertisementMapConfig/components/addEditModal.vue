@@ -55,57 +55,59 @@
         { label: t('永久'), value: 2 },
     ];
 
-    const rules: FormRules = {
-        carouselImagePath: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请上传图片'),
-            },
-        ],
-        carouselName: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入轮播图名称'),
-            },
-        ],
-        addedTime: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        redirectUrl: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        removedTime: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请输入'),
-            },
-        ],
-        carouselAreaId: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请选择轮播图区域'),
-                type: 'number',
-            },
-        ],
-    };
+    const rules = computed<FormRules>(() => {
+        return {
+            carouselImagePath: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请上传图片'),
+                },
+            ],
+            carouselName: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入轮播图名称'),
+                },
+            ],
+            addedTime: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            redirectUrl: [
+                {
+                    required: params.value.isRedirect ? true : false,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            removedTime: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请输入'),
+                },
+            ],
+            carouselAreaId: [
+                {
+                    required: true,
+                    trigger: ['blur', 'input'],
+                    message: t('请选择轮播图区域'),
+                    type: 'number',
+                },
+            ],
+        };
+    });
 
     const postData = async () => {
         setModalLoading(true);
         try {
             await postSaveUpdateAd({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('审核') : t('新增黑名单'), duration: 1000 });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -169,6 +171,11 @@
         props.curItemdetail.id ? _generateParams() : handleInitParams();
     };
 
+    const afterLeave = () => {
+        range_addedTime.value = null;
+        range.value = null;
+    };
+
     watch(
         () => props.carouselCategory,
         n => {
@@ -179,7 +186,14 @@
     );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal
+        v-model:show="showModal"
+        class="w-600"
+        :title="title"
+        :loading="modalLoading"
+        :handleInit="handleInit"
+        @submit="submit"
+        @after-leave="afterLeave">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('轮播图区域')" path="carouselAreaId">
                 <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
@@ -203,12 +217,7 @@
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="updaterange" />
-                <n-date-picker
-                    v-else
-                    v-model:formattedValue="range_addedTime"
-                    type="datetime"
-                    @update:formatted-value="updaterange2"
-                    :default-value="Date.now()" />
+                <n-date-picker v-else v-model:formattedValue="range_addedTime" type="datetime" @update:formatted-value="updaterange2" />
             </n-form-item>
             <n-form-item :label="$t('是否跳转')" path="isRedirect">
                 <n-radio-group v-model:value="params.isRedirect" name="isRedirect">

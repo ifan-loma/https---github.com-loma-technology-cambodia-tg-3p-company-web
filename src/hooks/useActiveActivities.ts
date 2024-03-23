@@ -6,7 +6,7 @@ export default function useActiveActivities() {
     const _getactivityActiveListDropDown = async () => {
         const { datas } = await postactivityActiveList();
 
-        activeActivities.value = datas.data || [];
+        activeActivities.value = datas.activityList || [];
     };
 
     _getactivityActiveListDropDown();

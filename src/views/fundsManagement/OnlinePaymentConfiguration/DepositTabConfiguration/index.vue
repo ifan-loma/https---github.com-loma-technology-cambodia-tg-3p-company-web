@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { depositTabList } from '@/api';
+    import { depositTabList, updateDepositTab } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -56,7 +56,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -74,7 +74,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -119,18 +119,15 @@
         },
         {
             title: t('最后更新时间'),
-            key: 'updatedTime',
+            key: 'lastOperationTime',
             align: 'center',
             width: 200,
         },
         {
             title: t('操作人'),
-            key: 'updatedBy',
+            key: 'lastOperation',
             align: 'center',
             width: 200,
-            render(row) {
-                return row.updatedBy === null ? row.createdBy : row.updatedBy;
-            },
         },
         {
             title: t('操作'),
