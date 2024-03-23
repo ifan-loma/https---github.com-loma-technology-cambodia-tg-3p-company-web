@@ -5,9 +5,9 @@
     import luckyWheelActivityTemplate from '../luckyWheelActivityTemplate/index.vue';
     import topupActivityTemplate from '../topupActivityTemplate/index.vue';
     import registrationActivityTemplate from '../registrationActivityTemplate/index.vue';
-    import { useActiveActivities } from '@/hooks';
+    import { useActivityStore } from '@/store';
 
-    const { activeActivities } = useActiveActivities();
+    const activityStore = useActivityStore();
     const router = useRoute();
     const activityType = ref(Number(router.query.activityType) || '');
 
@@ -51,22 +51,17 @@
         },
     ]);
 
-    watch(activeActivities, () => {
-        const filteredTabs = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
-        if (activityType.value) tabs.value = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
-        else tabs.value = filteredTabs;
+    const computedTabs = computed(() => {
+        let filteredTabs = tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
+        if (activityType.value) filteredTabs = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
+        return filteredTabs;
     });
-    // watch(activityType, (newVal, oldVal) => {
-    //     if (newVal) {
-    //         tabs.value = tabs.value.filter(tab => tab.activityType === Number(newVal));
-    //     }
-    // });
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-tabs type="line" animated v-model:value="activityType">
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.activityType" :tab="tab.label">
+            <n-tabs type="line" animated>
+                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityType" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
             </n-tabs>
