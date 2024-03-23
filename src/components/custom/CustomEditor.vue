@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-04 19:07:45
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-23 12:36:19
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomEditor.vue
+-->
 <script setup lang="ts">
     import '@wangeditor/editor/dist/css/style.css';
     import { i18nChangeLanguage } from '@wangeditor/editor';
@@ -26,7 +34,7 @@
     const editorConfig = { placeholder: t('请输入内容'), readOnly: false };
 
     const handleCreated = editor => {
-        editorRef.value = editor;
+        editorRef.value = Object.seal(editor);
     };
 
     onMounted(() => {

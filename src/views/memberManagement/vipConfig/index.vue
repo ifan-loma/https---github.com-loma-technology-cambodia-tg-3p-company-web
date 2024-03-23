@@ -2,18 +2,24 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-15 19:21:17
+ * @LastEditTime: 2024-03-23 15:38:31
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
-    import { getVipManageconfig } from '@/api';
-    import { useLoading } from '@/hooks';
-    import { NSpace, NSwitch } from 'naive-ui';
+    import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
+    import { NSpace, NSwitch, FormInst, FormItemRule } from 'naive-ui';
 
     const { t } = useI18n();
+    const formRef = ref<FormInst | null>(null);
+    const loading = ref(false);
 
-    const { setLoading } = useLoading();
+    const rules: FormItemRule = {
+        dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入每日奖励打码倍率') }],
+        degradeDuePeriod: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入保级天数') }],
+        upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入升级奖励打码倍率') }],
+    };
+
     const searchFrom = ref<Request_API.getVipManageconfigParams>({
         dailyRewardMultiplier: 0,
         degradeDuePeriod: 0,
@@ -21,61 +27,77 @@
         checked: true,
     });
 
+    const languageList = ref([]);
+
     const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: any) => void }) => {
         return [
             {
                 key: 'name',
                 title: t('VIP等级'),
                 align: 'center',
+                render(rowData: any) {
+                    switch (rowData.name) {
+                        case 'turnover_promotion':
+                            return '*' + t('晋级有效流水');
+                        case 'deposits_promotion':
+                            return '*' + t('晋级累计存款');
+                        case 'flow_relegation':
+                            return '*' + t('保级有效流水');
+                        case 'daily_rewards':
+                            return '*' + t('每日奖励');
+                        case 'promotion_rewards':
+                            return '*' + t('晋级奖励');
+                    }
+                },
             },
             {
-                key: 'VIP1',
-                title: t('VIP1'),
+                key: 'vipOne',
+                title: 'VIP1',
                 align: 'center',
             },
             {
-                key: 'VIP2',
-                title: t('VIP2'),
+                key: 'vipTwo',
+                title: 'VIP2',
                 align: 'center',
             },
             {
-                key: 'VIP3',
-                title: t('VIP3'),
+                key: 'vipThree',
+                title: 'VIP3',
                 align: 'center',
             },
             {
-                key: 'VIP4',
-                title: t('VIP4'),
+                key: 'vipFour',
+                title: 'VIP4',
                 align: 'center',
             },
             {
-                key: 'VIP5',
-                title: t('VIP5'),
+                key: 'vipFive',
+                title: 'VIP5',
                 align: 'center',
             },
             {
-                key: 'VIP6',
-                title: t('VIP6'),
+                key: 'vipSix',
+                title: 'VIP6',
                 align: 'center',
             },
             {
-                key: 'VIP7',
-                title: t('VIP7'),
+                key: 'vipSeven',
+                title: 'VIP7',
                 align: 'center',
             },
             {
-                key: 'VIP8',
-                title: t('VIP8'),
+                key: 'vipEight',
+                title: 'VIP8',
                 align: 'center',
             },
             {
-                key: 'VIP9',
-                title: t('VIP9'),
+                key: 'vipNine',
+                title: 'VIP9',
                 align: 'center',
             },
             {
-                key: 'VIP10',
-                title: t('VIP10'),
+                key: 'vipTen',
+                title: 'VIP10',
                 align: 'center',
             },
             {
@@ -84,7 +106,13 @@
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
-                            <NSwitch v-model:value={rowData.status} loading={rowData.loading} onUpdateValue={() => handleUpdateValue(rowData)} />
+                            <div>{rowData.displaySwitch === 1 ? t('启用') : t('禁用')}</div>
+                            <NSwitch
+                                checked-value={1}
+                                unchecked-value={0}
+                                v-model:value={rowData.displaySwitch}
+                                loading={rowData.loading}
+                                onUpdateValue={() => handleUpdateValue(rowData)}></NSwitch>
                         </NSpace>
                     );
                 },
@@ -92,24 +120,13 @@
         ];
     };
     const columns = createColumns({
-        handleUpdateValue(rowData: any) {
+        handleUpdateValue: async (rowData: any) => {
             rowData.loading = true;
-            setTimeout(() => {
-                rowData.loading = false;
-            }, 1500);
-            console.log(rowData);
+            await vipManagementConfigPut({ params: rowData });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.loading = false;
         },
     });
-    // const tableName = [
-    //     t('*晋级有效流水'),
-    //     t('*晋级累计存款'),
-    //     t('*保级有效流水'),
-    //     t('*每日奖励'),
-    //     t('*晋级奖励'),
-    //     t('*晋级有效流水'),
-    //     t('*晋级有效流水'),
-    //     t('*晋级有效流水'),
-    // ];
 
     interface tableDataType {
         name: string;
@@ -128,26 +145,48 @@
     }
     const tableData = ref<tableDataType[]>([]);
 
-    const rules = {
-        dailyRewardMultiplier: [{ required: true, trigger: ['blur', 'input'], message: '请输入每日奖励打码倍率' }],
-        degradeDuePeriod: [{ required: true, trigger: ['blur', 'input'], message: '请输入保级天数' }],
-        upgradeRewardMultiplier: [{ required: true, trigger: ['blur', 'input'], message: '请输入升级奖励打码倍率' }],
-    };
-
     const getData = async () => {
-        setLoading(true);
+        loading.value = true;
         try {
             const res = await getVipManageconfig();
-            console.log(res);
+            searchFrom.value.degradeDuePeriod = res.datas.degradeDuePeriod;
             searchFrom.value.dailyRewardMultiplier = res.datas.dailyRewardMultiplier;
-            console.log(res);
+            searchFrom.value.upgradeRewardMultiplier = res.datas.upgradeRewardMultiplier;
+            tableData.value = res.datas.configurations;
+            languageList.value = res.datas.rules;
         } catch (error) {
             console.error(error);
         } finally {
-            setLoading(false);
+            loading.value = false;
         }
     };
 
+    const saveConfig = () => {
+        formRef.value?.validate(errors => {
+            if (!errors) {
+                updateData();
+            } else {
+                console.log(errors);
+            }
+        });
+    };
+
+    const updateData = async () => {
+        await updateVipManagementConfig({
+            params: {
+                configurations: tableData.value,
+                degradeDuePeriod: searchFrom.value.degradeDuePeriod,
+                dailyRewardMultiplier: searchFrom.value.dailyRewardMultiplier,
+                upgradeRewardMultiplier: searchFrom.value.upgradeRewardMultiplier,
+                rules: languageList.value,
+            },
+        });
+        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+    };
+
+    const updateEditorData = (value: string, index: number) => {
+        languageList.value[index].content = value;
+    };
     onMounted(() => {
         getData();
     });
@@ -155,10 +194,10 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-data-table :columns="columns" :data="tableData"></n-data-table>
+        <n-data-table :columns="columns" :data="tableData" :loading="loading"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
-            <n-space justify="space-between" class="">
+            <n-space justify="space-between">
                 <n-form-item label-width="auto" :label="$t('保级天数')" path="degradeDuePeriod" require-mark-placement="left">
                     <n-space vertical>
                         <n-input-number
@@ -203,23 +242,17 @@
                 </div>
             </n-space>
 
-            <n-form-item :label="$t('中文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('英文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('马来文') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('泰语') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
-            </n-form-item>
-            <n-form-item :label="$t('柬埔寨语') + '：'" require-mark-placement="left" label-placement="top" label-width="100">
-                <n-input type="textarea" rows="6" maxlength="200" show-count></n-input>
+            <n-form-item
+                :label="$t(item.languageCode) + '：'"
+                require-mark-placement="left"
+                label-placement="top"
+                label-width="100"
+                v-for="(item, index) in languageList"
+                :key="index">
+                <CustomEditor :value="item.content" :height="300" :disabled="false" @update:value="value => updateEditorData(value, index)" />
             </n-form-item>
             <n-form-item>
-                <n-button type="info">
+                <n-button type="info" @click="saveConfig">
                     <template #icon>
                         <TheIcon icon="ant-design:save-outlined" :size="16" />
                     </template>
