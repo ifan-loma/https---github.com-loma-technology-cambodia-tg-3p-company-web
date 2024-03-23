@@ -25,7 +25,7 @@
 
     const { payerSelectList } = usePayerSelectList();
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, getData } = useList<
+    const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList<
         Request_API.PayerSearchParams,
         Request_API.Payer
     >({
@@ -161,14 +161,14 @@
             <n-form-item :label="$t('商户号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.merchantCode" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
-            </n-form-item>
+            </n-form-item> -->
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
