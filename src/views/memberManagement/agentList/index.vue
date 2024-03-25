@@ -2,15 +2,14 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 10:25:27
+ * @LastEditTime: 2024-03-25 10:53:54
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\agentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
-    import { getToday } from '@/utils';
+    import { getToday, getYesterday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
@@ -32,12 +31,12 @@
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
 
-    const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList } = useList<
+    const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList, getData } = useList<
         Request_API.operationLogParams,
         Request_API.operationLogResult
     >({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: () => {},
         rangeOptions: ['operationStartDate', 'operationEndDate'],
     });
 
@@ -49,7 +48,7 @@
                 align: 'center',
             },
             {
-                title: t('层级 '),
+                title: t('层级'),
                 key: 'level',
                 align: 'center',
             },
@@ -71,7 +70,7 @@
             { title: t('贡献佣金'), key: 'contributionCommission', align: 'center' },
         ];
     };
-
+    const dataType = ref('today');
     const columns = createColumns();
 
     const getDataList = (type: string) => {

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 11:07:59
+ * @LastEditTime: 2024-03-25 10:48:07
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\thirdPartyAccount\index.vue
 -->
@@ -42,7 +42,7 @@
                 align: 'center',
             },
             {
-                title: t('第三方游戏账号级 '),
+                title: t('第三方游戏账号'),
                 key: 'thirdPartyGameAccounts',
                 align: 'center',
             },

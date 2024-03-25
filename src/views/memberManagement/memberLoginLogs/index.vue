@@ -4,25 +4,25 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
-    import { useList } from '@/hooks';
     import { getfindAllMerchant } from '@/api';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('成功') },
-        { value: 0, label: t('失败') },
+        { value: '', label: '全部' },
+        { value: 1, label: '成功' },
+        { value: 0, label: '失败' },
     ];
     const terminalList = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('PC') },
-        { value: 2, label: t('IOS_APP') },
-        { value: 2, label: t('IOS_H5') },
-        { value: 2, label: t('Android_APP') },
-        { value: 2, label: t('Android_H5') },
+        { value: '', label: '全部' },
+        { value: 1, label: 'PC' },
+        { value: 2, label: 'IOS_APP' },
+        { value: 2, label: 'IOS_H5' },
+        { value: 2, label: 'Android_APP' },
+        { value: 2, label: 'Android_H5' },
     ];
     const params = ref<Request_API.merchantListParams>({
         creationTimeFrom: '',
