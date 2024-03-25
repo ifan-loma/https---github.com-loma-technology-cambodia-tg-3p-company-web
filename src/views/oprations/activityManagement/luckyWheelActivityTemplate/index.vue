@@ -8,6 +8,7 @@
     const router = useRoute();
     const id = ref(router.query.id || '');
     const tabRef = ref<any>();
+    const activeIndex = ref(0);
 
     const tabData = ref({
         basic: {
@@ -59,7 +60,8 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        const isVali = await vali(activeIndex.value);
+
         if (isVali) {
             setLoading(true);
             try {
@@ -94,6 +96,9 @@
     };
 
     getData();
+    const change = (index: number) => {
+        activeIndex.value = index;
+    };
 </script>
 
 <template>
@@ -107,7 +112,7 @@
                 {{ $t('全部保存') }}
             </n-button>
         </n-space>
-        <n-tabs type="line" animated>
+        <n-tabs type="line" animated :on-update:value="change">
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
                 <component ref="tabRef" :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>

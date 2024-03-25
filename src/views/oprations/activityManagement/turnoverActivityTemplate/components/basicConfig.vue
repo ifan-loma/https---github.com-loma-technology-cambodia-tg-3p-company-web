@@ -131,38 +131,38 @@
         validate,
     });
 
-    const remove = ({ file }) => {
-        params.value.fileKey = '';
-    };
+    // const remove = ({ file }) => {
+    //     params.value.fileKey = '';
+    // };
 
-    const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
-        const formData = new FormData();
+    // const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
+    //     const formData = new FormData();
 
-        formData.append('file', file.file as File);
-        fetch(action as string, {
-            method: 'POST',
-            body: formData,
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(json => {
-                console.log('json', json);
-                if (json.code === 1) {
-                    throw new Error('File upload failed');
-                } else {
-                    onFinish();
-                    params.value.fileKey = json.message;
-                }
-            })
-            .catch(error => {
-                console.error(error.message);
-                onError();
-            });
-    };
+    //     formData.append('file', file.file as File);
+    //     fetch(action as string, {
+    //         method: 'POST',
+    //         body: formData,
+    //     })
+    //         .then(response => {
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
+    //             return response.json();
+    //         })
+    //         .then(json => {
+    //             console.log('json', json);
+    //             if (json.code === 1) {
+    //                 throw new Error('File upload failed');
+    //             } else {
+    //                 onFinish();
+    //                 params.value.fileKey = json.message;
+    //             }
+    //         })
+    //         .catch(error => {
+    //             console.error(error.message);
+    //             onError();
+    //         });
+    // };
 </script>
 
 <template>
