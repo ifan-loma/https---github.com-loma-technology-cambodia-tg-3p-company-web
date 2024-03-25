@@ -60,7 +60,7 @@
             width: 200,
             align: 'center',
             render(row) {
-                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="error">{t('全部会员')}</NTag>;
+                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="warning">{t('全部会员')}</NTag>;
             },
         },
         {
@@ -69,22 +69,22 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="error">{t('限时')}</NTag>;
+                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="info">{t('限时')}</NTag>;
             },
         },
         {
             title: t('活动时间'),
             key: 'periodType',
-            width: 250,
+            width: 350,
             align: 'center',
             render(row) {
-                return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');
+                return row.activityTimeStart + (row.activityTimeEnd ? ' - ' + row.activityTimeEnd : '');
             },
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 150,
+            width: 100,
             align: 'center',
             render(row) {
                 return (

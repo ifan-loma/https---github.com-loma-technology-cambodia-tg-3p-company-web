@@ -16,16 +16,14 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
-    const selectAllGameVenues = ref(false);
     const params = ref({
-        vipLevel: '',
-        incentiveMethods: 0,
-        activeVenues: [],
+        vipLevel: null,
+        activeVenues: null,
         incentives: [],
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'array' }],
+        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
     };
     const vipLevelList = [
         { value: 0, label: 'VIP0' },
@@ -77,47 +75,13 @@
         },
     ];
 
-    const columns0: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'vipLevel',
-            width: 100,
-            align: 'center',
-        },
-        {
-            title: t('限定本金（¥）'),
-            key: 'amount',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('赠送比例 （%）'),
-            key: 'ratio',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('奖金打码倍率 （倍数）'),
-            key: 'magnification',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
-            },
-        },
-    ];
-
     const updateParentData = () => {
-        console.log('params.value,', params.value.vipLevel);
-        const activeVenues = props.gameVenueList
-            .filter(venue => params.value.activeVenues.includes(venue.id))
-            .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
+        const activeVenues = [
+            {
+                activityPlatformId: params.value.activeVenues,
+                platformName: props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
+            },
+        ];
         const data = {
             activeTemplateRule: { ...params.value, activeVenues: activeVenues },
         };
@@ -129,24 +93,11 @@
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail.activeTemplateRule[key];
             }
-            params.value.activeVenues = params.value.activeVenues.map(venue => venue.activityPlatformId);
-            selectAllGameVenues.value = params.value.activeVenues.length == props.gameVenueList.length;
+            const activeVenueId = params.value.activeVenues.length ? params.value.activeVenues[0].activityPlatformId : null;
+            params.value.activeVenues = activeVenueId;
         }
     };
     generateParamsArray();
-
-    const handleChange = () => {
-        selectAllGameVenues.value = params.value.activeVenues.length === props.gameVenueList.length;
-        updateParentData();
-    };
-    const toggleAllGameVenues = () => {
-        if (selectAllGameVenues.value) {
-            params.value.activeVenues = props.gameVenueList.map(venue => venue.id);
-        } else {
-            params.value.activeVenues = [];
-        }
-        updateParentData();
-    };
 
     const addRow = () => {
         // params.value.incentives.length < 10
@@ -169,15 +120,13 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="activeVenues">
-                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change="toggleAllGameVenues">{{ $t('全选') }}</n-checkbox>
-                    <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
-                        <n-space>
-                            <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
-                                {{ venue.gameVenueNameCn }}
-                            </n-checkbox>
-                        </n-space>
-                    </n-checkbox-group>
+                <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
+                    <n-select
+                        v-model:value="params.activeVenues"
+                        :options="gameVenueList"
+                        label-field="gameVenueNameCn"
+                        value-field="id"
+                        @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -189,16 +138,6 @@
                         @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true">
-                    <n-radio-group v-model:value="params.incentiveMethods" @update:value="updateParentData">
-                        <n-space>
-                            <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
-                            <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
-                        </n-space>
-                    </n-radio-group>
-                </n-form-item-gi>
-            </n-grid>
             <n-space class="mb-10">
                 <n-button @click="addRow" type="info" :loading="loading">
                     <template #icon>
@@ -206,12 +145,7 @@
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <template v-if="params.incentiveMethods">
-                    <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" :remote="true" />
-                </template>
-                <template v-else>
-                    <CustomdataTable min-height="550" :columns="columns0" :data="params.incentives" :remote="true" />
-                </template>
+                <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" :remote="true" />
             </n-space>
         </CustomForm>
     </n-card>

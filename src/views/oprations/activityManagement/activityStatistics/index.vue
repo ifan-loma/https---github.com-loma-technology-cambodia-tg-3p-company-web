@@ -4,13 +4,14 @@
     const { t } = useI18n();
     const activeComponet = ref(0);
     const { activeActivities } = useActiveActivities();
+
     const tabs = ref([
-        { name: 'wheelofFortune', label: t('幸运转盘'), content: wheelofFortune, activityId: 2 },
-        { name: 'recharge', label: t('充值送'), content: recharge, activityId: 13 },
-        { name: 'freeRegister', label: t('注册送'), content: freeRegister, activityId: 3 },
-        { name: 'firstDeposit', label: t('首存活动'), content: firstDeposit, activityId: 10 },
-        { name: 'turnover', label: t('流水送'), content: turnover, activityId: 11 },
-        { name: 'competition', label: t('竞赛'), content: competition, activityId: 12 },
+        { name: 'wheelofFortune', label: t('幸运转盘'), content: shallowRef(wheelofFortune), activityId: 2 },
+        { name: 'recharge', label: t('充值送'), content: shallowRef(recharge), activityId: 13 },
+        { name: 'freeRegister', label: t('注册送'), content: shallowRef(freeRegister), activityId: 3 },
+        { name: 'firstDeposit', label: t('首存活动'), content: shallowRef(firstDeposit), activityId: 10 },
+        { name: 'turnover', label: t('流水送'), content: shallowRef(turnover), activityId: 11 },
+        { name: 'competition', label: t('竞赛'), content: shallowRef(competition), activityId: 12 },
     ]);
 
     const change = (val: number) => {

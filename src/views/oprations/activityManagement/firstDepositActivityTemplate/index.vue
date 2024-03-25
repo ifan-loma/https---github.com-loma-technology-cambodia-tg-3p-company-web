@@ -9,7 +9,7 @@
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id || '');
-
+    const activeIndex = ref(0);
     const tabData = ref({
         basic: {
             id: null,
@@ -56,7 +56,9 @@
     };
 
     const vali = async index => {
-        console.log('tabRef', tabRef.value, index);
+        console.log('tabRef.value[index].validate', tabRef.value, index);
+        // console.log('tabRef.value[index].validate', tabRef.value[index].validate, index);
+
         try {
             if (tabRef.value[index].validate) await tabRef.value[index].validate();
             return true;
@@ -66,8 +68,8 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
         // const isVali = (await vali(0))
+        const isVali = await vali(activeIndex.value);
         if (isVali) {
             setLoading(true);
             try {
@@ -102,6 +104,9 @@
     };
 
     getData();
+    const change = (index: number) => {
+        activeIndex.value = index;
+    };
 </script>
 
 <template>
@@ -115,8 +120,8 @@
                 {{ $t('全部保存') }}
             </n-button>
         </n-space>
-        <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+        <n-tabs type="line" animated :on-update:value="change">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
                     ref="tabRef"
                     :is="tab.content"
