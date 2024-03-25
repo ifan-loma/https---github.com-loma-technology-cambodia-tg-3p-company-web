@@ -255,6 +255,7 @@ const enlang = {
     请输入内容: 'Please enter the content',
     创建活动: 'Creation activity',
     启用: 'Open up',
+    会员详情: 'Member details',
 };
 
 export { enlang };
