@@ -28,7 +28,7 @@
 
         rule: {
             hotWheelRule: {
-                awardCos: {},
+                awardCos: [],
                 loginCnt: 0,
                 costAmount: 0,
                 freeLotteryRatio: 0,
@@ -113,7 +113,7 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated :on-update:value="change">
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component ref="tabRef" :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>
