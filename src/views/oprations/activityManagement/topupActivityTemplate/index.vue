@@ -27,11 +27,11 @@
         },
 
         rule: {
-            hotWheelRule: {
-                awardCos: {},
-                loginCnt: 0,
-                costAmount: 0,
-                freeLotteryRatio: 0,
+            rechargeAndRegisterRule: {
+                awardProgramme: [],
+                rechargeAmount: 0,
+                getAwardSingleRechargeAmount: 0,
+                getAwardDaySumRechargeAmount: 0,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -46,6 +46,7 @@
     ];
 
     const updateData = (data, tabName) => {
+        console.log('data', data, tabName);
         tabData.value[tabName] = data;
     };
 
@@ -81,7 +82,7 @@
             const { datas } = await getactiveDetail(id.value as string);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
-                    tabData.value[tabKey].hotWheelRule = cloneDeep(datas['hotWheelRule']);
+                    tabData.value[tabKey].rechargeAndRegisterRule = cloneDeep(datas['rechargeAndRegisterRule']);
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
@@ -113,7 +114,7 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated :on-update:value="change">
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component ref="tabRef" :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>

@@ -24,7 +24,8 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            console.log('parmas.value', params.value);
+            // await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
