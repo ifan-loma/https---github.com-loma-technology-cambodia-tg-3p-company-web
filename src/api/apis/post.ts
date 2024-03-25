@@ -308,6 +308,11 @@ export const createMerchantAnnouncementConfig = makeRequest<null, Partial<Reques
 });
 
 export const getPaymentChannelSelectList = makeRequest<Request_API.PaymentType[]>({
+    url: MERCHANT_PREFIX + 'incoming/channel/channelList',
+    method: METHODS,
+});
+
+export const getPaymentChannelSelectList1 = makeRequest<Request_API.PaymentType[]>({
     url: MERCHANT_PREFIX + 'incoming/channel/channelSelectList',
     method: METHODS,
 });
