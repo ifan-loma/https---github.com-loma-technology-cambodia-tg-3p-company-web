@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { wheelofFortune, competition, firstDeposit, recharge, turnover, freeRegister } from './components';
-    import { useActiveActivities } from '@/hooks';
+    import { useActivityStore } from '@/store';
     const { t } = useI18n();
     const activeComponet = ref(0);
-    const { activeActivities } = useActiveActivities();
+    const activityStore = useActivityStore();
 
     const tabs = ref([
         { name: 'wheelofFortune', label: t('幸运转盘'), content: shallowRef(wheelofFortune), activityId: 2, activityType: 4 },
@@ -17,8 +17,9 @@
         activeComponet.value = val;
     };
 
-    watch(activeActivities, () => {
-        tabs.value = tabs.value.filter(tab => activeActivities.value.some(activity => activity.activityId === tab.activityId));
+    const computedTabs = computed(() => {
+        let filteredTabs = tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
+        return filteredTabs;
     });
 </script>
 
