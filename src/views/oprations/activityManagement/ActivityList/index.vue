@@ -47,6 +47,22 @@
             key: 'activeType',
             width: 200,
             align: 'center',
+            render(row) {
+                switch (row.activeType) {
+                    case 1:
+                        return t('首存活动');
+                    case 2:
+                        return t('比赛活动（单一API');
+                    case 3:
+                        return t('流水活动');
+                    case 4:
+                        return t('幸运转盘');
+                    case 5:
+                        return t('充值送');
+                    case 6:
+                        return t('注册送');
+                }
+            },
         },
         {
             title: t('活动主标题'),

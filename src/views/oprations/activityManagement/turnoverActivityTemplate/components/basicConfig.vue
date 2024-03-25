@@ -25,7 +25,7 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: 0,
+        target: '',
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',

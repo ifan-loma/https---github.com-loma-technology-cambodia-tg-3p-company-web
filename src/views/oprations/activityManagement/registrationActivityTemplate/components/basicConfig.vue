@@ -83,10 +83,6 @@
         updateParentData();
     };
 
-    // const status = [
-    //     { value: 1, label: t('开启') },
-    //     { value: 0, label: t('关闭') },
-    // ];
     // const dateDisabled = (ts: number) => {
     //     const today = new Date().setHours(0, 0, 0, 0);
     //     const date = new Date(ts).setHours(0, 0, 0, 0);
@@ -132,18 +128,24 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-button type="warning" class="mr-20">
+                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
                         </template>
                     </n-button>
-                    <n-button type="warning">
-                        {{ $t('批量导入') }}
-                        <template #icon>
-                            <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="10">
+                    <CustomuploadFile v-model:value="params.fileKey">
+                        <template #default>
+                            <n-button type="warning">
+                                {{ $t('批量导入') }}
+                                <template #icon>
+                                    <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                                </template>
+                            </n-button>
                         </template>
-                    </n-button>
+                    </CustomuploadFile>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

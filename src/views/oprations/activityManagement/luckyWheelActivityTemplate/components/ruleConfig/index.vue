@@ -37,6 +37,11 @@
         curItemAwardDetail.value = row;
         showModel.value = true;
     };
+    const rules: FormRules = {
+        loginCnt: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        costAmount: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        freeLotteryRatio: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+    };
     const columns = computed(() => {
         const index = [
             {
@@ -157,7 +162,7 @@
 
 <template>
     <n-card class="flex-1 p-5 max-w-100% h-100%">
-        <CustomForm ref="formRef" :model="params">
+        <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt">
                     <CustomInput v-model:value="params.loginCnt" :placeholder="$t(' 站点名称')" @change="updateParentData">
