@@ -22,7 +22,7 @@
         recipientType: 0,
         detailsList: [] as Request_API.DetailsItem[],
         status: true,
-        sort: 0,
+        sort: 1,
         id: null,
     };
 
