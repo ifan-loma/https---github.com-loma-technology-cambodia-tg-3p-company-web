@@ -52,7 +52,6 @@
     };
 
     const generateParams = () => {
-        console.log('111111111', params.value.target);
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
