@@ -91,16 +91,16 @@
         {
             title: t('活动时间'),
             key: 'periodType',
-            width: 250,
+            width: 350,
             align: 'center',
             render(row) {
-                return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');
+                return row.activityTimeStart + (row.activityTimeEnd ? ' - ' + row.activityTimeEnd : '');
             },
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 150,
+            width: 100,
             align: 'center',
             render(row) {
                 return (
