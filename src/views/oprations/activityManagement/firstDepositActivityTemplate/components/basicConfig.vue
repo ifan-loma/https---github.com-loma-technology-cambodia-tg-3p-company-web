@@ -4,6 +4,7 @@
     import { downloadTemplate } from '@/utils';
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -11,14 +12,18 @@
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
     const { t } = useI18n();
-    const props = defineProps<Props>();
+    const props = withDefaults(defineProps<Props>(), {
+        curItemdetail: () => ({}),
+        gameVenueList: () => [],
+        show: false,
+    });
     const emit = defineEmits<Emits>();
     const params = ref({
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: '',
-        periodType: '',
+        target: 0,
+        periodType: 0,
         activityTimeStart: '',
         activityTimeEnd: '',
         showDatetimeStart: '',
@@ -121,7 +126,7 @@
                     </n-radio-group>
                 </n-form-item-gi>
             </n-grid>
-            <n-grid :cols="24" :x-gap="12" v-show="params.target">
+            <n-grid :cols="24" :x-gap="12" v-show="params.target !== 0">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}

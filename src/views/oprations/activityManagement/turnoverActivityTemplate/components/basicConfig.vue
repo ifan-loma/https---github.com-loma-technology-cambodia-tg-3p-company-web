@@ -1,26 +1,20 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker, UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
+    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
-    import { useUserStore } from '@/store';
     import { downloadTemplate } from '@/utils';
-    const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
-    const fileList = ref<UploadFileInfo[]>([]);
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const deviceList = [
-        { id: 1, label: t('PC') },
-        { id: 2, label: t('App') },
-        { id: 3, label: t('H5') },
-    ];
+
     const params = ref({
         activityName: '',
         mainTitleCn: '',
@@ -33,7 +27,6 @@
         showDatetimeEnd: '',
         activeType: 3,
         status: 1,
-        // showDevice: [],
         fileKey: '',
     });
 

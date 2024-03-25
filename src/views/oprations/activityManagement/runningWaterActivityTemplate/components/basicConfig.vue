@@ -1,18 +1,16 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker, UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
+    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
-    import { useUserStore } from '@/store';
     import { downloadTemplate } from '@/utils';
-    const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
-    const fileList = ref<UploadFileInfo[]>([]);
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -117,38 +115,6 @@
     defineExpose({
         validate,
     });
-
-    const remove = ({ file }) => {
-        params.value.fileKey = '';
-    };
-
-    const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
-        const formData = new FormData();
-
-        formData.append('file', file.file as File);
-        fetch(action as string, {
-            method: 'POST',
-            body: formData,
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(json => {
-                if (json.code === 1) {
-                    throw new Error('File upload failed');
-                } else {
-                    onFinish();
-                    params.value.fileKey = json.message;
-                }
-            })
-            .catch(error => {
-                console.error(error.message);
-                onError();
-            });
-    };
 </script>
 
 <template>
