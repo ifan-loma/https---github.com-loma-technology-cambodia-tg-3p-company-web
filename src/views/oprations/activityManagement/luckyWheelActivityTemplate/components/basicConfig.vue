@@ -30,8 +30,8 @@
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
+        detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
+        mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
     };
 
     const activityObjects = [
