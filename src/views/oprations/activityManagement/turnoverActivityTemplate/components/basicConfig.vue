@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker, UploadFileInfo } from 'naive-ui';
+    import type { FormRules, NDatePicker, UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
     import { useUserStore } from '@/store';
+    import { downloadTemplate } from '@/utils';
     const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
@@ -11,6 +12,7 @@
     }
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
+    const fileList = ref<UploadFileInfo[]>([]);
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -31,8 +33,8 @@
         showDatetimeEnd: '',
         activeType: 3,
         status: 1,
-        showDevice: [],
-        fileUrl: '',
+        // showDevice: [],
+        fileKey: '',
     });
 
     const { formRef, validate } = useCustomForm();
@@ -50,6 +52,7 @@
     ];
 
     const generateParams = () => {
+        console.log('1111111');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
@@ -68,8 +71,12 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
-        params.value.showDevice = params.value.showDevice.map(venue => venue.id);
-        selectAll.value = params.value.showDevice.length == deviceList.length;
+
+        // params.value.showDevice = params.value.showDevice.map(venue => venue.id);
+        // // params.value.showDevice = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        // console.log('params', params.value.showDevice);
+
+        // selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
@@ -94,10 +101,15 @@
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
     const updateParentData = () => {
-        const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        // const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
+        // const showDeviceData = deviceList.filter(venue => venue.id).map(venue => venue.id);
+        // const dd = showDeviceData.map(venue => venue.id);
+        // console.log('showDeviceData', showDeviceData);
+        // console.log('dd', dd);
         const data = {
             ...params.value,
-            showDevice: showDeviceData,
+            // showDevice: dd,
+            // showDevice: showDeviceData,
         };
 
         emit('update:data', data, 'basic');
@@ -118,12 +130,39 @@
     defineExpose({
         validate,
     });
-    const finish = ({ event }: { file: UploadFileInfo; event?: ProgressEvent }) => {
-        const res = JSON.parse((event?.target as XMLHttpRequest).response);
-        // emit('update:src', res.datas.url);
-        // emit('finish');
-        console.log('res', res);
-    };
+
+    // const remove = ({ file }) => {
+    //     params.value.fileKey = '';
+    // };
+
+    // const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
+    //     const formData = new FormData();
+
+    //     formData.append('file', file.file as File);
+    //     fetch(action as string, {
+    //         method: 'POST',
+    //         body: formData,
+    //     })
+    //         .then(response => {
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
+    //             return response.json();
+    //         })
+    //         .then(json => {
+    //             console.log('json', json);
+    //             if (json.code === 1) {
+    //                 throw new Error('File upload failed');
+    //             } else {
+    //                 onFinish();
+    //                 params.value.fileKey = json.message;
+    //             }
+    //         })
+    //         .catch(error => {
+    //             console.error(error.message);
+    //             onError();
+    //         });
+    // };
 </script>
 
 <template>
@@ -142,7 +181,7 @@
                     <n-input v-model:value="params.detailUrl" />
                 </n-form-item-gi>
             </n-grid>
-            <n-grid :cols="24" :x-gap="12">
+            <!-- <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
                     <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
                     <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
@@ -153,7 +192,7 @@
                         </n-space>
                     </n-checkbox-group>
                 </n-form-item-gi>
-            </n-grid>
+            </n-grid> -->
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" />
@@ -169,7 +208,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-button type="warning" class="mr-20">
+                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
@@ -177,21 +216,35 @@
                     </n-button>
                 </n-form-item-gi>
                 <n-form-item-gi :span="10">
-                    <n-upload
-                        :show-remove-button="false"
-                        :action="userStore.getUploadUrl"
+                    <!-- <n-upload
+                        :multiple="false"
+                        v-model:file-list="fileList"
+                        :show-remove-button="true"
+                        :action="userStore.gettemplateupLoadUrl"
                         :headers="{
                             Authorization: userStore.getJWT,
                         }"
                         accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                        @finish="finish">
+                        :custom-request="customRequest"
+                        :max="1"
+                        @remove="remove">
                         <n-button type="warning">
                             {{ $t('批量导入') }}
                             <template #icon>
                                 <TheIcon icon="ant-design:upload-outlined" :size="16" />
                             </template>
                         </n-button>
-                    </n-upload>
+                    </n-upload> -->
+                    <CustomuploadFile v-model:value="params.fileKey">
+                        <template #default>
+                            <n-button type="warning">
+                                {{ $t('批量导入') }}
+                                <template #icon>
+                                    <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                                </template>
+                            </n-button>
+                        </template>
+                    </CustomuploadFile>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

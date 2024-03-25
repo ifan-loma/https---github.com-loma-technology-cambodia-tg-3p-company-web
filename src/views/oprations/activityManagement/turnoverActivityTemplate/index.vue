@@ -9,7 +9,7 @@
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id || '');
-
+    const activeIndex = ref(0);
     const tabData = ref({
         basic: {
             id: null,
@@ -24,7 +24,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
-            showDevice: [],
+            showDevice: '1',
             fileUrl: '',
         },
         rule: {
@@ -35,8 +35,7 @@
                     { vipLevel: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
-                incentiveMethods: 0,
-                vipLevel: '',
+                vipLevel: null,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -58,7 +57,8 @@
     };
 
     const vali = async index => {
-        console.log('tabRef', tabRef.value, index);
+        console.log('tabRef.value[index].validate', tabRef.value[index].validate, index);
+
         try {
             if (tabRef.value[index].validate) await tabRef.value[index].validate();
             return true;
@@ -68,7 +68,7 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        const isVali = await vali(activeIndex.value);
         if (isVali) {
             setLoading(true);
             try {
@@ -103,6 +103,9 @@
     };
 
     getData();
+    const change = (index: number) => {
+        activeIndex.value = index;
+    };
 </script>
 
 <template>
@@ -116,8 +119,8 @@
                 {{ $t('全部保存') }}
             </n-button>
         </n-space>
-        <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+        <n-tabs type="line" animated :on-update:value="change">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
                     ref="tabRef"
                     :is="tab.content"

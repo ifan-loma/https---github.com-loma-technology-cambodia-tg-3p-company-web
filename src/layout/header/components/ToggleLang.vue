@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { useLangStore } from '@/store';
 
     import { loadLocaleMessages } from '@/locales';
@@ -9,12 +9,18 @@
 
     const options = [
         {
-            label: 'chinese',
+            label: '中文',
             key: 'zh',
+            icon: () => {
+                return <TheIcon class="cursor-pointer" icon="flagpack:cn" size={22} />;
+            },
         },
         {
-            label: 'english',
+            label: 'English',
             key: 'en',
+            icon: () => {
+                return <TheIcon class="cursor-pointer" icon="flagpack:gb-nir" size={22} />;
+            },
         },
     ];
 

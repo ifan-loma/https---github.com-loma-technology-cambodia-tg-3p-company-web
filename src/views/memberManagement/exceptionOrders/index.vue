@@ -8,12 +8,12 @@
     const { t } = useI18n();
     const showDetails = ref(false);
     const status = [
-        { value: 0, label: t('全部') },
-        { value: 1, label: t('待确认') },
-        { value: 2, label: t('审核通过') },
-        { value: 3, label: t('取消成功') },
-        { value: 4, label: t('审核通过上分 ') },
-        { value: 5, label: t('自动补单成功') },
+        { value: 0, label: '全部' },
+        { value: 1, label: '待确认' },
+        { value: 2, label: '审核通过' },
+        { value: 3, label: '取消成功' },
+        { value: 4, label: '审核通过上分' },
+        { value: 5, label: '自动补单成功' },
     ];
 
     const params = ref<Request_API.AbonormalOrderParams>({

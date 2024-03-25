@@ -27,7 +27,7 @@
 
         rule: {
             hotWheelRule: {
-                awardCos: {},
+                awardCos: [],
                 loginCnt: 0,
                 costAmount: 0,
                 freeLotteryRatio: 0,
@@ -48,10 +48,11 @@
         tabData.value[tabName] = data;
     };
 
-    const vali = async index => {
-        console.log('tabRef', tabRef.value, index);
+    const vali = async () => {
         try {
-            if (tabRef.value[index].validate) await tabRef.value[index].validate();
+            if (tabRef.value[0].validate) {
+                await tabRef.value[0].validate();
+            }
             return true;
         } catch (error) {
             return false;
@@ -59,7 +60,8 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        const isVali = await vali();
+
         if (isVali) {
             setLoading(true);
             try {
@@ -108,7 +110,7 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component ref="tabRef" :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>

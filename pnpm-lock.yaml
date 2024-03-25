@@ -11,6 +11,9 @@ dependencies:
   '@fingerprintjs/fingerprintjs':
     specifier: ^4.2.2
     version: 4.2.2
+  '@iconify/icons-circle-flags':
+    specifier: ^1.2.41
+    version: 1.2.41
   '@intlify/unplugin-vue-i18n':
     specifier: ^2.0.0
     version: 2.0.0(vue-i18n@9.9.1)
@@ -937,6 +940,12 @@ packages:
     resolution: {integrity: sha512-6EwiSjwWYP7pTckG6I5eyFANjPhmPjUX9JRLUSfNPC7FX7zK9gyZAfUEaECL6ALTpGX5AjnBq3C9XmVWPitNpw==}
     dev: true
 
+  /@iconify/icons-circle-flags@1.2.41:
+    resolution: {integrity: sha512-0a+X0tZQy8wWXw16jOpUr/Y/vr/3W6RcWm1VPdu+EaHpkmpXERroXq4k/V2Dpyboc+RRD5owX3jaDXjKqhTIqw==}
+    dependencies:
+      '@iconify/types': 2.0.0
+    dev: false
+
   /@iconify/json@2.2.181:
     resolution: {integrity: sha512-G7fQeyYVgnSDzPAftOkBH/mFjVXEGVRLMV21L8ilNuc/9HCVmqH+Nh0QMa5hV2Jl8UjTLBJ/B1rKCH8V1LdADg==}
     dependencies:
@@ -946,7 +955,6 @@ packages:
 
   /@iconify/types@2.0.0:
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
-    dev: true
 
   /@iconify/utils@2.1.22:
     resolution: {integrity: sha512-6UHVzTVXmvO8uS6xFF+L/QTSpTzA/JZxtgU+KYGFyDYMEObZ1bu/b5l+zNJjHy+0leWjHI+C0pXlzGvv3oXZMA==}

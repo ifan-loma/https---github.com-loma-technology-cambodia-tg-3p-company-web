@@ -1497,6 +1497,22 @@ declare namespace Request_API {
         checked: boolean;
     }
     interface getVipManageconfigRes {
+        rules: never[];
+        configurations: {
+            name: string;
+            VIP1: number;
+            VIP2: number;
+            VIP3: number;
+            VIP4: number;
+            VIP5: number;
+            VIP6: number;
+            VIP7: number;
+            VIP8: number;
+            VIP9: number;
+            VIP10: number;
+            status: number;
+            loading: false;
+        }[];
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
