@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-03-23 09:59:33
+ * @LastEditTime: 2024-03-25 10:16:05
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\views\home\route.ts
  */
@@ -16,11 +16,12 @@ export default {
     component: Layout,
     redirect: '/home',
     meta: {
+        title: '首页',
         order: 0,
     },
     children: [
         {
-            name: '首页',
+            name: 'home',
             path: 'home',
             component: () => import('./index.vue'),
             meta: {

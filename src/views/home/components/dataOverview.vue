@@ -4,8 +4,8 @@
     };
 </script>
 <script lang="ts" setup>
+    import { getMonth, getToday, getYesterday } from '@/utils';
     import GradientBg from './GradientBg.vue';
-    import { getToday, getYesterday, getMonth } from '@/utils';
 
     interface DateType {
         text: string;
@@ -77,7 +77,7 @@
         },
         {
             id: 'depositNumber',
-            title: t('提款单数/金额/金额'),
+            title: t('提款单数/金额'),
             value: 999999,
             unit: '',
             colors: ['#CE9FFC', '#7367F0'],
