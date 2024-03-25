@@ -1,132 +1,97 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, FormRules } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useLangStore } from '@/store';
+    import { useCustomForm, useParams, useLoading } from '@/hooks';
 
-    const { loading, setLoading } = useLoading();
+    interface Props {
+        curItemdetail: any;
+        gameVenueList: any;
+    }
+    interface Emits {
+        (e: 'update:data', val: any, val2: any): void;
+    }
+
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
 
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
-    };
-    const { t } = useI18n();
-
-    const { formRef, submit } = useCustomForm();
-    const { params } = useParams<Request_API.saveIPParams>(PARAMS);
-    const showModel = ref(false);
-    const curItemdetail = ref({});
-    const rules: FormRules = {
-        ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
-        ],
+        // rechargeAmount: 0,
+        getAwardSingleRechargeAmount: 0,
+        getAwardDaySumRechargeAmount: 0,
+        awardProgramme: [],
     };
 
-    const data = [
-        { id: 1, name: 1111 },
-        { id: 2, name: 2222 },
-        { id: 3, name: 333 },
-        { id: 4, name: 443534 },
-        { id: 5, name: 566 },
-    ];
+    const { formRef, validate } = useCustomForm();
+    const { params } = useParams<any>(PARAMS);
 
-    const columns: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'id',
-            width: 200,
-            align: 'center',
-        },
-        {
-            title: t('限定本金（¥）'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('报名费'),
-            key: 'name',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.name} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                    </NSpace>
-                );
-            },
-        },
-    ];
-
-    const postData = async () => {
-        setLoading(true);
-        try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑白名单') : t('新增白名单'), duration: 1000 });
-        } finally {
-            setLoading(false);
+    const updateParentData = () => {
+        const ruleData = {
+            rechargeAndRegisterRule: { ...params.value },
+        };
+        emit('update:data', ruleData, 'rule');
+    };
+    const generateParamsArray = () => {
+        console.log('props', props);
+        if (props) {
+            for (const key in params.value) {
+                params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key];
+            }
+        }
+        for (let i = 0; params.value.awardProgramme.length < 30; i++) {
+            params.value.awardProgramme.push({
+                day: i + 1,
+                amount: 0,
+            });
         }
     };
+
+    defineExpose({
+        validate,
+    });
+
+    generateParamsArray();
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1100 h-100%">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-space vertical class="mb-10">
-                <n-grid :cols="24" :x-gap="12">
-                    <template v-for="index in 30" :key="index">
-                        <n-form-item-gi :span="6" required="true" path="ip">
-                            <n-input v-model="params.ip" :placeholder="$t('站点名称')">
-                                <template #prefix>{{ index }} {{ '' }}{{ $t('级') }}</template>
-                            </n-input>
-                        </n-form-item-gi>
-                    </template>
-                </n-grid>
+    <n-card class="flex-1 p-5 max-w-100% h-100%">
+        <CustomForm ref="formRef" :model="params">
+            <!-- <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="rechargeAmount">
+                    <CustomInput v-model:value="params.rechargeAmount" :placeholder="$t(' 站点名称')" @change="updateParentData">
+                        <template #prefix>
+                            {{ $t('登陆送') }}
+                        </template>
+                        <template #suffix>{{ $t('次抽奖') }}</template>
+                    </CustomInput>
+                </n-form-item-gi>
+            </n-grid> -->
 
-                <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="ip">
-                        <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
-                            <template #prefix>
-                                {{ $t('没花费') }}
-                            </template>
-                            <template #suffix>{{ $t('元 送1次抽奖') }}</template>
-                        </n-input>
-                    </n-form-item-gi>
-                </n-grid>
-            </n-space>
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi
+                    v-for="(item, index) in params.awardProgramme"
+                    :key="item"
+                    :span="6"
+                    :required="true"
+                    :path="`awardProgramme[${index}].amount`"
+                    :rule="{
+                        required: true,
+                        message: `${$t('请输入')}`,
+                        trigger: ['input', 'blur'],
+                        type: 'number',
+                    }">
+                    <n-input-number v-model:value="item.amount" :placeholder="$t('站点名称')" :showButton="false" @change="updateParentData">
+                        <template #prefix>{{ index + 1 }} {{ '' }}{{ $t('级') }}</template>
+                    </n-input-number>
+                </n-form-item-gi>
+            </n-grid>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="12" :label="$t('领取条件')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                <n-form-item-gi :span="12" :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount">
+                    <n-input v-model:value="params.getAwardSingleRechargeAmount" :placeholder="$t(' 站点名称')" @change="updateParentData">
                         <template #prefix>{{ $t('单笔充值≥') }}</template>
                         <template #suffix>{{ $t('元') }}</template>
                     </n-input>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('或')" :required="true" path="ip">
-                    <n-input v-model:value="params.ip" :placeholder="$t(' 站点名称')">
+                <n-form-item-gi :span="12" :label="$t('或')" :required="true" path="getAwardDaySumRechargeAmount">
+                    <n-input v-model:value="params.getAwardDaySumRechargeAmount" :placeholder="$t(' 站点名称')" @change="updateParentData">
                         <template #prefix>{{ $t('当日累计有效流水≥') }}</template>
                     </n-input>
                 </n-form-item-gi>
