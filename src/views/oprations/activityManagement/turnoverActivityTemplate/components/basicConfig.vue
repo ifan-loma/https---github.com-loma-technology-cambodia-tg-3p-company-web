@@ -31,7 +31,6 @@
     });
 
     const { formRef, validate } = useCustomForm();
-    const selectAll = ref(false);
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
