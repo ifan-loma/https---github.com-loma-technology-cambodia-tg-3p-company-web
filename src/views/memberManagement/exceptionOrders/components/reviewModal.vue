@@ -34,7 +34,6 @@
     const { params, generateParams, initParams } = useParams<Request_API.updateAuditOrderByIdParams>(PARAMS, props);
 
     const postData = async () => {
-        console.log('params.value', params.value);
         const { message } = await postauditOrderById({ params: params.value });
         window.$notification?.success({ title: t(message), duration: 1000 });
         showModal.value = false;

@@ -17,7 +17,7 @@
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
     const params = ref({
-        vipLevel: '',
+        vipLevel: null,
         activeVenues: null,
         incentives: [],
     });
