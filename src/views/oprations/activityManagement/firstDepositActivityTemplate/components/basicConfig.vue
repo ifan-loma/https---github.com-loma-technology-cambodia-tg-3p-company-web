@@ -17,7 +17,7 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: 0,
+        target: '',
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
@@ -33,6 +33,8 @@
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
+        showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
+        activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
     };
 
     const activityObjects = [
@@ -83,13 +85,6 @@
         }
         updateParentData();
     };
-    // const dateDisabled = (ts: number) => {
-    //     const today = new Date().setHours(0, 0, 0, 0);
-    //     const date = new Date(ts).setHours(0, 0, 0, 0);
-
-    //     return date < today;
-    // };
-
     defineExpose({
         validate,
     });
@@ -134,12 +129,18 @@
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
                         </template>
                     </n-button>
-                    <n-button type="warning" @click="importTemplate">
-                        {{ $t('批量导入') }}
-                        <template #icon>
-                            <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="10">
+                    <CustomuploadFile v-model:value="params.fileKey">
+                        <template #default>
+                            <n-button type="warning">
+                                {{ $t('批量导入') }}
+                                <template #icon>
+                                    <TheIcon icon="ant-design:upload-outlined" :size="16" />
+                                </template>
+                            </n-button>
                         </template>
-                    </n-button>
+                    </CustomuploadFile>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -154,10 +155,10 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <template v-if="params.periodType">
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                         <n-date-picker v-model:formatted-value="rangeShowtime" type="datetime" @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeActivityTime"
                             type="datetime"
@@ -165,14 +166,14 @@
                     </n-form-item-gi>
                 </template>
                 <template v-else>
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeShowtime"
                             type="daterange"
                             value-format="yyyy-MM-dd"
                             @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeActivityTime"
                             type="daterange"
