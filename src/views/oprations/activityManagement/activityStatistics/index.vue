@@ -30,7 +30,9 @@
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label"></n-tab-pane>
             </n-tabs>
         </n-space>
-        <component :is="tabs[activeComponet].content"></component>
+        <template v-if="tabs.length">
+            <component :is="tabs[activeComponet].content"></component>
+        </template>
     </CommonPage>
 </template>
 
