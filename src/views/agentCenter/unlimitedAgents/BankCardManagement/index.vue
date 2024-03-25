@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 14:50:30
+ * @LastEditTime: 2024-03-25 10:34:18
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\BankCardManagement\index.vue
 -->
@@ -68,7 +68,7 @@
                 align: 'center',
             },
             {
-                title: t('银行卡号 '),
+                title: t('银行卡号'),
                 key: 'cardNumber',
                 align: 'center',
                 render(rowData: any) {

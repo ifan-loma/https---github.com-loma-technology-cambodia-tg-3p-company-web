@@ -2,19 +2,19 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-23 15:38:31
+ * @LastEditTime: 2024-03-25 10:08:41
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
-    import { NSpace, NSwitch, FormInst, FormItemRule } from 'naive-ui';
+    import { FormInst, NSpace, NSwitch } from 'naive-ui';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
     const loading = ref(false);
 
-    const rules: FormItemRule = {
+    const rules = {
         dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入每日奖励打码倍率') }],
         degradeDuePeriod: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入保级天数') }],
         upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入升级奖励打码倍率') }],
@@ -27,7 +27,12 @@
         checked: true,
     });
 
-    const languageList = ref([]);
+    interface languageListType {
+        content: string;
+        languageCode: string;
+    }
+
+    const languageList = ref<languageListType[]>([]);
 
     const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: any) => void }) => {
         return [
@@ -182,6 +187,7 @@
             },
         });
         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+        getData();
     };
 
     const updateEditorData = (value: string, index: number) => {
