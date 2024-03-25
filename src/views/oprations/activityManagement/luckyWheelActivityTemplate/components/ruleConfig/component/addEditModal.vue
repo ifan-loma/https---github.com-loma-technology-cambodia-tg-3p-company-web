@@ -56,7 +56,7 @@
             },
         ],
 
-        fileUrl: [
+        image: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
@@ -127,8 +127,8 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('奖品图片')" path="fileUrl" :required="true">
-                    <Customupload v-model:src="params.fileUrl" @finish="validate" />
+                <n-form-item-gi :span="18" :label="$t('奖品图片')" path="image" :required="true">
+                    <Customupload v-model:src="params.image" @finish="validate" />
                     <n-form-item-gi :span="4">
                         <n-space vertical class="text-12 color-#d03030">
                             <div>

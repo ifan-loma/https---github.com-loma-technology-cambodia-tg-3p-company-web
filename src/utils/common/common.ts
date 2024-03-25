@@ -48,3 +48,9 @@ export function noSideSpace(value: string) {
 export function validateWithoutWhitespace(value: string) {
     return /^\S+$/.test(value);
 }
+export function downloadTemplate() {
+    const link = document.createElement('a');
+    link.href = import.meta.env.BASE_URL + 'public/活动会员模板.xlsx';
+    link.download = '活动会员模板.xlsx';
+    link.click();
+}
