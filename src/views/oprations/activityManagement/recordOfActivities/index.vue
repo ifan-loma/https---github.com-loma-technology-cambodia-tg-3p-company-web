@@ -27,7 +27,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-tabs type="line" animated :on-update:value="change">
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label"></n-tab-pane>
+                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="index" :tab="tab.label"></n-tab-pane>
             </n-tabs>
         </n-space>
         <template v-if="tabs.length">
