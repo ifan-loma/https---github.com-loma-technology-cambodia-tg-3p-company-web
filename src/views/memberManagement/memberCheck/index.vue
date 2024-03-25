@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 11:04:33
+ * @LastEditTime: 2024-03-25 11:00:55
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\index.vue
 -->
@@ -41,7 +41,7 @@
                 align: 'center',
             },
             {
-                title: t('会员姓名 '),
+                title: t('会员姓名'),
                 key: 'memberName',
                 align: 'center',
             },

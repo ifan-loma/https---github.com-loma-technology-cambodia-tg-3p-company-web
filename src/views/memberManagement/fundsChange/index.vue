@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-13 09:57:32
+ * @LastEditTime: 2024-03-25 11:03:33
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\fundsChange\index.vue
 -->
@@ -81,7 +81,7 @@
                 },
             },
             {
-                title: t('会员账号 '),
+                title: t('会员账号'),
                 key: 'memberAccount',
                 align: 'center',
                 render(rowData: any) {

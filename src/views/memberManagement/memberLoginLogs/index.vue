@@ -98,7 +98,7 @@
             key: 'status',
             align: 'center',
             width: 150,
-            render(row) {
+            render(row: any) {
                 return row.status === 1 ? (
                     <NTag type="success">{t('新增')}</NTag>
                 ) : row.status === 2 ? (
