@@ -32,7 +32,8 @@
     const curItemAwardDetail = ref({});
 
     const index = ref(null);
-    const handleShowModal = (row, currIndex) => {
+
+    const handleShowModal = (row = {}, currIndex = null) => {
         index.value = currIndex;
         curItemAwardDetail.value = row;
         showModel.value = true;
@@ -85,7 +86,7 @@
                 width: 200,
                 align: 'center',
                 render(row) {
-                    return <CustomImage src={row.fileUrl}></CustomImage>;
+                    return <CustomImage src={row.image}></CustomImage>;
                 },
             },
             {
@@ -158,6 +159,10 @@
     });
 
     generateParamsArray();
+    // const handleCurrentItem = (item: any) => {
+    //     curItemAwardDetail.value = {};
+    //     showModel.value = true;
+    // };
 </script>
 
 <template>
@@ -165,7 +170,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt">
-                    <CustomInput v-model:value="params.loginCnt" :placeholder="$t(' 站点名称')" @change="updateParentData">
+                    <CustomInput v-model:value="params.loginCnt" :placeholder="$t(' 站点名称')">
                         <template #prefix>
                             {{ $t('登陆送') }}
                         </template>
@@ -174,7 +179,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
+                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount">
                     <CustomInput v-model:value="params.costAmount" :placeholder="$t(' 站点名称')">
                         <template #prefix>
                             {{ $t('没花费') }}
@@ -184,15 +189,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button
-                    @click="
-                        {
-                            (curItemAwardDetail = {}), (index = null);
-                            showModel = true;
-                        }
-                    "
-                    type="info"
-                    :loading="loading">
+                <n-button @click="handleShowModal()" type="info" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
@@ -201,7 +198,7 @@
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData">
+                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData" path="freeLotteryRatio">
                     <CustomInput v-model:value="params.freeLotteryRatio" :placeholder="$t('站点名称')">
                         <template #suffix>{{ $t('倍') }}</template>
                     </CustomInput>

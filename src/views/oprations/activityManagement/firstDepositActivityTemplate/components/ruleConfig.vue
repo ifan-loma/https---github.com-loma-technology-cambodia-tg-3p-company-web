@@ -18,7 +18,7 @@
     const { formRef, validate } = useCustomForm();
     const selectAllGameVenues = ref(false);
     const params = ref({
-        vipLevel: '',
+        vipLevel: null,
         incentiveMethods: 0,
         activeVenues: [],
         incentives: [],
@@ -114,7 +114,6 @@
     ];
 
     const updateParentData = () => {
-        console.log('params.value,', params.value.vipLevel);
         const activeVenues = props.gameVenueList
             .filter(venue => params.value.activeVenues.includes(venue.id))
             .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));

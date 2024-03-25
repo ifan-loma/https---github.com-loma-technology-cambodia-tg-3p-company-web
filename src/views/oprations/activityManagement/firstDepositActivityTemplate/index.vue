@@ -9,7 +9,6 @@
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id || '');
-    const activeIndex = ref(0);
     const tabData = ref({
         basic: {
             id: null,
@@ -34,7 +33,7 @@
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 incentiveMethods: 0,
-                vipLevel: '',
+                vipLevel: null,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -51,16 +50,14 @@
     ];
 
     const updateData = (data, tabName) => {
-        console.log('data11111', data, tabName);
         tabData.value[tabName] = data;
     };
 
-    const vali = async index => {
-        console.log('tabRef.value[index].validate', tabRef.value, index);
-        // console.log('tabRef.value[index].validate', tabRef.value[index].validate, index);
-
+    const vali = async () => {
         try {
-            if (tabRef.value[index].validate) await tabRef.value[index].validate();
+            if (tabRef.value[0].validate) {
+                await tabRef.value[0].validate();
+            }
             return true;
         } catch (error) {
             return false;
@@ -68,8 +65,7 @@
     };
 
     const saveAll = async () => {
-        // const isVali = (await vali(0))
-        const isVali = await vali(activeIndex.value);
+        const isVali = await vali();
         if (isVali) {
             setLoading(true);
             try {
@@ -104,9 +100,6 @@
     };
 
     getData();
-    const change = (index: number) => {
-        activeIndex.value = index;
-    };
 </script>
 
 <template>
@@ -120,7 +113,7 @@
                 {{ $t('全部保存') }}
             </n-button>
         </n-space>
-        <n-tabs type="line" animated :on-update:value="change">
+        <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
                     ref="tabRef"
