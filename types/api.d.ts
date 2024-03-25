@@ -1035,6 +1035,7 @@ declare namespace Request_API {
         paymentTypeId?: string;
         paymentCompany?: string;
         paymentChannelId?: string;
+        channelName?: string;
         vendorId?: number;
         payerId?: number;
         depositTypeId?: number;

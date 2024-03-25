@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { depositTabList, updateDepositTab } from '@/api';
+    import { depositTabList, updateDepositTabStatus } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -56,7 +56,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -74,7 +74,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {

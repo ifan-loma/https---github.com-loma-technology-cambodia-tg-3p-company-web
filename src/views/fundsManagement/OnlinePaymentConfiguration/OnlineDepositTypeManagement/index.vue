@@ -219,15 +219,25 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.paymentChannelId"
-                    :options="paymentChannelSelectList"
+                    :options="[{ id: '', channelName: t('全部') }, ...paymentChannelSelectList].push()"
                     label-field="channelName"
                     value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
-                <n-select class="w-150" v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
+                <n-select
+                    class="w-150"
+                    v-model:value="params.currencyId"
+                    :options="[{ id: '', currencyName: t('全部') }, ...currencySelectList]"
+                    label-field="currencyName"
+                    value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-select class="w-150" v-model:value="params.vendorId" :options="payerSelectList" label-field="payerName" value-field="id" />
+                <n-select
+                    class="w-150"
+                    v-model:value="params.vendorId"
+                    :options="[{ id: '', payerName: t('全部') }, ...payerSelectList]"
+                    label-field="payerName"
+                    value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
@@ -236,7 +246,7 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.paymentTypeId"
-                    :options="paymentTypeSelectList"
+                    :options="[{ id: '', payerName: t('全部') }, ...paymentTypeSelectList]"
                     label-field="payerName"
                     value-field="id" />
             </n-form-item>
@@ -254,7 +264,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="primary" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

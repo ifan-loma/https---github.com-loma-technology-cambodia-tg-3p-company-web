@@ -282,6 +282,11 @@ export const updateDepositTab = makeRequest<null, Request_API.DepositTab>({
     method: METHODS,
 });
 
+export const updateDepositTabStatus = makeRequest<null, Request_API.DepositTab>({
+    url: MERCHANT_PREFIX + 'depositTabConfig/editStatus',
+    method: METHODS,
+});
+
 export const depositChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
     url: MERCHANT_PREFIX + 'depositChannelManager/list',
     method: METHODS,
