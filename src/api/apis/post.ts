@@ -333,3 +333,8 @@ export const updateVipManagementConfig = ({ params }) => {
         params,
     })();
 };
+
+export const postOperationLogPageDropdown = makeRequest<any>({
+    url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
+    method: METHODS,
+});
