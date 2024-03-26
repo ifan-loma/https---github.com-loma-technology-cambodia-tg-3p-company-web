@@ -18,8 +18,7 @@
     };
 
     const computedTabs = computed(() => {
-        let filteredTabs = tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
-        return filteredTabs;
+        return tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
     });
 </script>
 
