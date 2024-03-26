@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-26 11:54:32
+ * @LastEditTime: 2024-03-26 15:03:49
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -32,6 +32,13 @@
     interface languageListType {
         content: string;
         languageCode: string;
+        languageIcon: string;
+        languageId: number;
+        languageName: string;
+        merchantCode: string;
+        merchantId: number;
+        merchantName: string;
+        status: number;
     }
 
     const languageList = ref<languageListType[]>([]);
@@ -191,6 +198,9 @@
     const updateData = async () => {
         btnLoading.value = true;
         try {
+            languageList.value.forEach(item => {
+                item.isRequired = true;
+            });
             await updateVipManagementConfig({
                 params: {
                     configurations: tableData.value,
@@ -276,7 +286,7 @@
                 label-width="100"
                 v-for="(item, index) in languageList"
                 :key="index">
-                <CustomEditor :value="item.content" :height="300" :disabled="false" @update:value="value => updateEditorData(value, index)" />
+                <CustomEditor :value="item.content ?? ''" :height="300" :disabled="false" @update:value="value => updateEditorData(value, index)" />
             </n-form-item>
             <n-form-item>
                 <n-button type="info" @click="saveConfig" :loading="btnLoading">
