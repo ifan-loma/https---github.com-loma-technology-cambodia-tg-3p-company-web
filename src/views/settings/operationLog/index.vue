@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postOperationLogs, postOperationLogPageDropdown } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
     import { NTag, type DataTableColumns } from 'naive-ui';
@@ -13,9 +13,11 @@
     const params = ref<Request_API.operationLogParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
         // operationStartDate: getToday().startDate,
         // operationEndDate: getToday().endDate,
+        operationPage: null,
+        type: 1,
+        operationIP: '',
     });
     const dataType = ref('today');
 
@@ -56,8 +58,8 @@
             },
         },
         {
-            title: t('操作对象'),
-            key: 'operationDescription',
+            title: t('操作功能'),
+            key: 'operationFunction',
             align: 'center',
             width: 200,
         },
@@ -193,19 +195,31 @@
         { value: 1, label: t('操作人') },
         { value: 2, label: t(' 操作IP') },
     ];
+    const operationLogDropDown = ref([]);
+
+    const _postOperationLogPageDropdown = async () => {
+        const { datas } = await postOperationLogPageDropdown({ params: {} });
+        operationLogDropDown.value = datas;
+    };
+    _postOperationLogPageDropdown();
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('操作页面')">
-                <n-select class="w-180" v-model:value="params.userId" :options="optionList" />
+                <n-select
+                    class="w-180"
+                    v-model:value="params.operationPage"
+                    :options="operationLogDropDown"
+                    value-field="operationPageVal"
+                    label-field="operationPage" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.userId" :options="optionList" />
+                <n-select class="w-180" v-model:value="params.type" :options="optionList" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.userId" />
+                <CustomInput v-model:value="params.operationIP" />
             </n-form-item>
             <!-- <n-form-item :label="$t('操作时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
