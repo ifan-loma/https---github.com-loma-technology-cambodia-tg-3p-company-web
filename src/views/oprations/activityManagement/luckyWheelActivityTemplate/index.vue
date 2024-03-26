@@ -45,6 +45,7 @@
     ];
 
     const updateData = (data, tabName) => {
+        console.log('data', tabName, data);
         tabData.value[tabName] = data;
     };
 

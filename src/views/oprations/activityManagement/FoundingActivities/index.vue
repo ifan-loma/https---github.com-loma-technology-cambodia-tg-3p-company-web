@@ -20,31 +20,37 @@
             activityId: 2,
             activityType: 4,
         },
-        { label: t('充值送top-up bonus'), component: topupActivityTemplate, name: 'topupActivityTemplate', activityId: 13, activityType: 5 },
+        {
+            label: t('充值送top-up bonus'),
+            component: shallowRef(topupActivityTemplate),
+            name: 'topupActivityTemplate',
+            activityId: 13,
+            activityType: 5,
+        },
         {
             label: t('注册送registration bonus '),
-            component: registrationActivityTemplate,
+            component: shallowRef(registrationActivityTemplate),
             name: 'registrationActivityTemplate',
             activityId: 3,
             activityType: 6,
         },
         {
             label: t('首存活动first deposit activity '),
-            component: firstDepositActivityTemplate,
+            component: shallowRef(firstDepositActivityTemplate),
             name: 'firstDepositActivityTemplate',
             activityId: 10,
             activityType: 1,
         },
         {
             label: t('单一api竞赛活动turnover '),
-            component: turnoverActivityTemplate,
+            component: shallowRef(turnoverActivityTemplate),
             name: 'turnoverActivityTemplate',
             activityId: 11,
             activityType: 3,
         },
         {
             label: t('单一api流水活动runningWater '),
-            component: runningWaterActivityTemplate,
+            component: shallowRef(runningWaterActivityTemplate),
             name: 'runningWaterActivityTemplate',
             activityId: 12,
             activityType: 2,
@@ -61,7 +67,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-tabs type="line" animated>
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.activityType" :tab="tab.label">
+                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityType" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
             </n-tabs>
