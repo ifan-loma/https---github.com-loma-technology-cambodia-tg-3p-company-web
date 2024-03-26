@@ -24,6 +24,8 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
+            fileUrl: '',
+            showDevice: [],
         },
         rule: {
             activeTemplateRule: {
@@ -33,8 +35,7 @@
                     { vipLevel: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
-                incentiveMethods: 0,
-                vipLevel: '',
+                vipLevel: null,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -51,14 +52,14 @@
     ];
 
     const updateData = (data, tabName) => {
-        console.log('data11111', data, tabName);
         tabData.value[tabName] = data;
     };
 
-    const vali = async index => {
-        console.log('tabRef', tabRef.value, index);
+    const vali = async () => {
         try {
-            if (tabRef.value[index].validate) await tabRef.value[index].validate();
+            if (tabRef.value[0].validate) {
+                await tabRef.value[0].validate();
+            }
             return true;
         } catch (error) {
             return false;
@@ -66,11 +67,14 @@
     };
 
     const saveAll = async () => {
-        const isVali = (await vali(0)) && (await vali(1)) && (await vali(2)) && (await vali(3));
+        const isVali = await vali();
         if (isVali) {
             setLoading(true);
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
+                    if (tab.showDevice) {
+                        tab.showDevice = tab.showDevice.toString();
+                    }
                     return { ...acc, ...tab };
                 }, {});
                 await saveTemplate({ params: allData });
@@ -115,7 +119,7 @@
             </n-button>
         </n-space>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
                     ref="tabRef"
                     :is="tab.content"

@@ -1,28 +1,34 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList, useActiveActivities } from '@/hooks';
+    import { useList } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
+    import { useActivityStore } from '@/store';
 
+    const activityStore = useActivityStore();
     const router = useRouter();
 
     const { t } = useI18n();
 
-    const { activeActivities } = useActiveActivities();
-
-    const params = ref<any>({
+    const params = ref<Request_API.activityListParams>({
         pageNum: 1,
         pageSize: 20,
+        activeName: '',
+        activeType: null,
+        mainTitle: '',
         status: '',
+        lastOperation: '',
+        periodType: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, getData } = useList<
-        Request_API.generalControlWalletParams,
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList<
+        Request_API.activityListParams,
         Request_API.activityListResult
     >({
         params,
         queryMethod: postqueryactivitiesList,
     });
+
     const handleStatus = async (rowData: Request_API.activityListResult) => {
         rowData.loading = true;
         try {
@@ -47,6 +53,22 @@
             key: 'activeType',
             width: 200,
             align: 'center',
+            render(row) {
+                switch (row.activeType) {
+                    case 1:
+                        return t('首存活动');
+                    case 2:
+                        return t('比赛活动（单一API');
+                    case 3:
+                        return t('流水活动');
+                    case 4:
+                        return t('幸运转盘');
+                    case 5:
+                        return t('充值送');
+                    case 6:
+                        return t('注册送');
+                }
+            },
         },
         {
             title: t('活动主标题'),
@@ -60,7 +82,7 @@
             width: 200,
             align: 'center',
             render(row) {
-                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="error">{t('全部会员')}</NTag>;
+                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="warning">{t('全部会员')}</NTag>;
             },
         },
         {
@@ -69,22 +91,22 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="error">{t('限时')}</NTag>;
+                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="info">{t('限时')}</NTag>;
             },
         },
         {
             title: t('活动时间'),
             key: 'periodType',
-            width: 250,
+            width: 350,
             align: 'center',
             render(row) {
-                return row.activityTimeStart + ' - ' + (row.activityTimeEnd ?? '');
+                return row.activityTimeStart + (row.activityTimeEnd ? ' - ' + row.activityTimeEnd : '');
             },
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 150,
+            width: 100,
             align: 'center',
             render(row) {
                 return (
@@ -160,7 +182,7 @@
                 <n-select
                     class="w-180"
                     v-model:value="params.activeType"
-                    :options="activeActivities"
+                    :options="activityStore.getactivityActiveList"
                     value-field="activityId"
                     label-field="activityName" />
             </n-form-item>
@@ -173,9 +195,9 @@
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
-            </n-form-item>
+            </n-form-item> -->
             <n-form-item :label="$t('活动时效')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>

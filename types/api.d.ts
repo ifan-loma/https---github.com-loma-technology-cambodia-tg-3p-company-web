@@ -1545,4 +1545,15 @@ declare namespace Request_API {
     interface UpdateConfigurationParams {}
 
     interface vipManagementConfigPutRes {}
+
+    interface activityListParams {
+        pageNum: number;
+        pageSize: number;
+        activeName: string;
+        activeType: number;
+        mainTitle: string;
+        status: number;
+        lastOperation: '';
+        periodType: number;
+    }
 }

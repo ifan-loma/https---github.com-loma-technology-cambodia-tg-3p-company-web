@@ -17,8 +17,7 @@
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
     const params = ref({
-        vipLevel: '',
-        incentiveMethods: 0,
+        vipLevel: null,
         activeVenues: null,
         incentives: [],
     });
@@ -39,44 +38,7 @@
         { value: 9, label: 'VIP9' },
         { value: 10, label: 'VIP10' },
     ];
-
     const columns: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'vipLevel',
-            width: 100,
-            align: 'center',
-        },
-        {
-            title: t('限定本金（¥）'),
-            key: 'amount',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('赠送金额 （¥）'),
-            key: 'entryFee',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('奖金打码倍率 （倍）'),
-            key: 'magnification',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
-            },
-        },
-    ];
-
-    const columns0: DataTableColumns<any> = [
         {
             title: t('等级'),
             key: 'vipLevel',
@@ -175,16 +137,6 @@
                         @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true">
-                    <n-radio-group v-model:value="params.incentiveMethods" @update:value="updateParentData">
-                        <n-space>
-                            <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
-                            <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
-                        </n-space>
-                    </n-radio-group>
-                </n-form-item-gi>
-            </n-grid>
             <n-space class="mb-10">
                 <n-button @click="addRow" type="info" :loading="loading">
                     <template #icon>
@@ -192,12 +144,7 @@
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <template v-if="params.incentiveMethods">
-                    <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" :remote="true" />
-                </template>
-                <template v-else>
-                    <CustomdataTable min-height="550" :columns="columns0" :data="params.incentives" :remote="true" />
-                </template>
+                <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" :remote="true" />
             </n-space>
         </CustomForm>
     </n-card>
