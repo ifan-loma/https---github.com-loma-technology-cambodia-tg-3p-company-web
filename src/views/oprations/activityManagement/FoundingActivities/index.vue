@@ -14,6 +14,13 @@
     const { t } = useI18n();
     const tabs = ref([
         {
+            label: t('首存活动first deposit activity '),
+            component: shallowRef(firstDepositActivityTemplate),
+            name: 'firstDepositActivityTemplate',
+            activityId: 10,
+            activityType: 1,
+        },
+        {
             label: t('幸运转盘The Lucky Wheel'),
             component: luckyWheelActivityTemplate,
             name: 'luckyWheelActivityTemplate',
@@ -34,13 +41,7 @@
             activityId: 3,
             activityType: 6,
         },
-        {
-            label: t('首存活动first deposit activity '),
-            component: shallowRef(firstDepositActivityTemplate),
-            name: 'firstDepositActivityTemplate',
-            activityId: 10,
-            activityType: 1,
-        },
+
         {
             label: t('单一api竞赛活动turnover '),
             component: shallowRef(turnoverActivityTemplate),
