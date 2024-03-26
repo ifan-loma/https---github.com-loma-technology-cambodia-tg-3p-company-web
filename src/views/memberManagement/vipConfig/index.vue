@@ -2,17 +2,19 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-25 10:08:41
+ * @LastEditTime: 2024-03-26 11:54:32
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
-    import { FormInst, NSpace, NSwitch } from 'naive-ui';
+    import { FormInst, NButton, NSpace, NSwitch } from 'naive-ui';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
-    const loading = ref(false);
+    const loading = ref(false); //表格LOADING
+    const btnLoading = ref(false); //保存配置LOADING
+    const switchLoading = ref(false); //控制语言总开关保存配置LOADING
 
     const rules = {
         dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入每日奖励打码倍率') }],
@@ -24,7 +26,7 @@
         dailyRewardMultiplier: 0,
         degradeDuePeriod: 0,
         upgradeRewardMultiplier: 0,
-        checked: true,
+        displayToggle: 0,
     });
 
     interface languageListType {
@@ -111,7 +113,16 @@
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
-                            <div>{rowData.displaySwitch === 1 ? t('启用') : t('禁用')}</div>
+                            {rowData.displaySwitch === 1 ? (
+                                <NButton type="success" text>
+                                    {t('启用')}
+                                </NButton>
+                            ) : (
+                                <NButton type="error" text>
+                                    {t('禁用')}
+                                </NButton>
+                            )}
+
                             <NSwitch
                                 checked-value={1}
                                 unchecked-value={0}
@@ -159,6 +170,7 @@
             searchFrom.value.upgradeRewardMultiplier = res.datas.upgradeRewardMultiplier;
             tableData.value = res.datas.configurations;
             languageList.value = res.datas.rules;
+            searchFrom.value.displayToggle = res.datas.displayToggle;
         } catch (error) {
             console.error(error);
         } finally {
@@ -177,22 +189,29 @@
     };
 
     const updateData = async () => {
-        await updateVipManagementConfig({
-            params: {
-                configurations: tableData.value,
-                degradeDuePeriod: searchFrom.value.degradeDuePeriod,
-                dailyRewardMultiplier: searchFrom.value.dailyRewardMultiplier,
-                upgradeRewardMultiplier: searchFrom.value.upgradeRewardMultiplier,
-                rules: languageList.value,
-            },
-        });
-        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-        getData();
+        btnLoading.value = true;
+        try {
+            await updateVipManagementConfig({
+                params: {
+                    configurations: tableData.value,
+                    degradeDuePeriod: searchFrom.value.degradeDuePeriod,
+                    dailyRewardMultiplier: searchFrom.value.dailyRewardMultiplier,
+                    upgradeRewardMultiplier: searchFrom.value.upgradeRewardMultiplier,
+                    rules: languageList.value,
+                    displayToggle: searchFrom.value.displayToggle,
+                },
+            });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            getData();
+        } finally {
+            btnLoading.value = false;
+        }
     };
 
     const updateEditorData = (value: string, index: number) => {
         languageList.value[index].content = value;
     };
+
     onMounted(() => {
         getData();
     });
@@ -241,15 +260,17 @@
                 <span class="font-bold text-14">{{ $t('说明（配置前端vip页面的说明信息，支持多种语言）：') }}</span>
                 <div class="flex items-center">
                     <span>{{ $t('显示开关') }}：</span>
-                    <n-switch v-model:value="searchFrom.checked">
+                    <n-switch v-model:value="searchFrom.displayToggle" :checked-value="1" :unchecked-value="0" :loading="switchLoading">
                         <template #checked>{{ $t('开启') }}</template>
-                        <template #unchecked>{{ $t('关闭') }}</template>
+                        <template #unchecked>
+                            <span class="text-gray-500">{{ $t('关闭') }}</span>
+                        </template>
                     </n-switch>
                 </div>
             </n-space>
 
             <n-form-item
-                :label="$t(item.languageCode) + '：'"
+                :label="item.languageCode + '：'"
                 require-mark-placement="left"
                 label-placement="top"
                 label-width="100"
@@ -258,7 +279,7 @@
                 <CustomEditor :value="item.content" :height="300" :disabled="false" @update:value="value => updateEditorData(value, index)" />
             </n-form-item>
             <n-form-item>
-                <n-button type="info" @click="saveConfig">
+                <n-button type="info" @click="saveConfig" :loading="btnLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:save-outlined" :size="16" />
                     </template>

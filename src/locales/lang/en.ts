@@ -386,6 +386,7 @@ const enlang = {
     查看订单: 'Check order',
     审核拒绝: 'Review and reject',
     审核: 'Review',
+    操作成功: 'Successful operation',
 };
 
 export { enlang };
