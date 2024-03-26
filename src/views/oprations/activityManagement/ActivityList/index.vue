@@ -21,12 +21,14 @@
         periodType: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList < Request_API.activityListParams;
-    Request_API.activityListResult >
-        {
-            params,
-            queryMethod: postqueryactivitiesList,
-        };
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList<
+        Request_API.activityListParams,
+        Request_API.activityListResult
+    >({
+        params,
+        queryMethod: postqueryactivitiesList,
+    });
+
     const handleStatus = async (rowData: Request_API.activityListResult) => {
         rowData.loading = true;
         try {
