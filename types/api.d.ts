@@ -1550,10 +1550,10 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         activeName: string;
-        activeType: number;
+        activeType: number | null;
         mainTitle: string;
-        status: number;
+        status: number | string;
         lastOperation: '';
-        periodType: number;
+        periodType: number | string;
     }
 }
