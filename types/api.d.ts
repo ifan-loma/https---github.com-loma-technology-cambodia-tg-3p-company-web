@@ -1493,9 +1493,10 @@ declare namespace Request_API {
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
-        checked: boolean;
+        displayToggle: number;
     }
     interface getVipManageconfigRes {
+        displayToggle: number;
         rules: never[];
         configurations: {
             name: string;

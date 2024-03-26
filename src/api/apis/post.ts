@@ -325,8 +325,9 @@ export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>
 /**
  * VIP更新多项配置数据
  */
+
 export const updateVipManagementConfig = ({ params }) => {
-    makeRequest<Request_API.vipManagementConfigPutRes>({
+    return makeRequest<Request_API.vipManagementConfigPutRes>({
         url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
         method: METHODS,
         params,
