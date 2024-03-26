@@ -61,7 +61,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-tabs type="line" animated>
-                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityType" :tab="tab.label">
+                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.activityType" :tab="tab.label">
                     <component :is="tab.component"></component>
                 </n-tab-pane>
             </n-tabs>

@@ -85,17 +85,6 @@
         updateParentData();
     };
 
-    // const status = [
-    //     { value: 1, label: t('开启') },
-    //     { value: 0, label: t('关闭') },
-    // ];
-    // const dateDisabled = (ts: number) => {
-    //     const today = new Date().setHours(0, 0, 0, 0);
-    //     const date = new Date(ts).setHours(0, 0, 0, 0);
-
-    //     return date < today;
-    // };
-
     defineExpose({
         validate,
     });
