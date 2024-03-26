@@ -14,7 +14,7 @@
         pageNum: 1,
         pageSize: 20,
         activeName: '',
-        activeType: null,
+        activeType: '',
         mainTitle: '',
         status: '',
         lastOperation: '',
@@ -27,6 +27,10 @@
     >({
         params,
         queryMethod: postqueryactivitiesList,
+    });
+
+    const activityActiveListOption = computed(() => {
+        return [{ activityName: t('全部'), activityId: '' }, ...activityStore.getactivityActiveList];
     });
 
     const handleStatus = async (rowData: Request_API.activityListResult) => {
@@ -169,7 +173,7 @@
                 <n-select
                     class="w-180"
                     v-model:value="params.activeType"
-                    :options="activityStore.getactivityActiveList"
+                    :options="activityActiveListOption"
                     value-field="activityId"
                     label-field="activityName" />
             </n-form-item>
