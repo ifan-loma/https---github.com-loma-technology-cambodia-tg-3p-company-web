@@ -46,6 +46,7 @@
     };
 
     const generateParams = () => {
+        console.log('55555555');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
@@ -67,6 +68,7 @@
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
+        console.log('updateActivityTimeRange');
         if (params.value.periodType) {
             params.value.activityTimeStart = v.toString();
         } else {
@@ -76,12 +78,15 @@
         updateParentData();
     };
     const updateShowtimeRange = (v: string[] | string) => {
+        console.log('updateShowtimeRange', rangeActivityTime);
         if (params.value.periodType) {
             params.value.showDatetimeStart = v.toString();
         } else {
             params.value.showDatetimeStart = v[0] + ' 00:00:00';
             params.value.showDatetimeEnd = v[1] + ' 23:59:59';
         }
+        console.log('updateShowtimeRange2', rangeActivityTime);
+
         updateParentData();
     };
 
