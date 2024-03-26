@@ -17,28 +17,24 @@
             label: t('首存活动first deposit activity '),
             component: shallowRef(firstDepositActivityTemplate),
             name: 'firstDepositActivityTemplate',
-            activityId: 10,
             activityType: 1,
         },
         {
             label: t('幸运转盘The Lucky Wheel'),
             component: luckyWheelActivityTemplate,
             name: 'luckyWheelActivityTemplate',
-            activityId: 2,
             activityType: 4,
         },
         {
             label: t('充值送top-up bonus'),
             component: shallowRef(topupActivityTemplate),
             name: 'topupActivityTemplate',
-            activityId: 13,
             activityType: 5,
         },
         {
             label: t('注册送registration bonus '),
             component: shallowRef(registrationActivityTemplate),
             name: 'registrationActivityTemplate',
-            activityId: 3,
             activityType: 6,
         },
 
@@ -46,20 +42,18 @@
             label: t('单一api竞赛活动turnover '),
             component: shallowRef(turnoverActivityTemplate),
             name: 'turnoverActivityTemplate',
-            activityId: 11,
             activityType: 3,
         },
         {
             label: t('单一api流水活动runningWater '),
             component: shallowRef(runningWaterActivityTemplate),
             name: 'runningWaterActivityTemplate',
-            activityId: 12,
             activityType: 2,
         },
     ]);
 
     const computedTabs = computed(() => {
-        let filteredTabs = tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
+        let filteredTabs = tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityType));
         if (activityType.value) filteredTabs = filteredTabs.filter(tab => tab.activityType === Number(activityType.value));
         return filteredTabs;
     });
