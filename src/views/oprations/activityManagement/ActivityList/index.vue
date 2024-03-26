@@ -1,28 +1,34 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList, useActiveActivities } from '@/hooks';
+    import { useList } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
+    import { useActivityStore } from '@/store';
 
+    const activityStore = useActivityStore();
     const router = useRouter();
 
     const { t } = useI18n();
 
-    const { activeActivities } = useActiveActivities();
-
-    const params = ref<any>({
+    const params = ref<Request_API.activityListParams>({
         pageNum: 1,
         pageSize: 20,
+        activeName: '',
+        activeType: null,
+        mainTitle: '',
         status: '',
+        lastOperation: '',
+        periodType: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, getData } = useList<
-        Request_API.generalControlWalletParams,
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList<
+        Request_API.activityListParams,
         Request_API.activityListResult
     >({
         params,
         queryMethod: postqueryactivitiesList,
     });
+
     const handleStatus = async (rowData: Request_API.activityListResult) => {
         rowData.loading = true;
         try {
@@ -47,6 +53,9 @@
             key: 'activeType',
             width: 200,
             align: 'center',
+            render(row) {
+                return activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName ?? '-';
+            },
         },
         {
             title: t('活动主标题'),
@@ -160,7 +169,7 @@
                 <n-select
                     class="w-180"
                     v-model:value="params.activeType"
-                    :options="activeActivities"
+                    :options="activityStore.getactivityActiveList"
                     value-field="activityId"
                     label-field="activityName" />
             </n-form-item>
@@ -173,9 +182,9 @@
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
             </n-form-item>
-            <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
-            </n-form-item>
+            </n-form-item> -->
             <n-form-item :label="$t('活动时效')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>

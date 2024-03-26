@@ -1,18 +1,16 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker, UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
+    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
-    import { useUserStore } from '@/store';
     import { downloadTemplate } from '@/utils';
-    const userStore = useUserStore();
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
-    const fileList = ref<UploadFileInfo[]>([]);
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -25,7 +23,7 @@
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
-        target: 0,
+        target: '',
         periodType: '',
         activityTimeStart: '',
         activityTimeEnd: '',
@@ -34,6 +32,7 @@
         activeType: 2,
         status: 1,
         fileKey: '',
+        showDevice: [],
     });
 
     const { formRef, validate } = useCustomForm();
@@ -43,6 +42,9 @@
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
+        showDevice: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'array' }],
+        showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
+        activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
     };
 
     const activityObjects = [
@@ -51,7 +53,6 @@
     ];
 
     const generateParams = () => {
-        console.log('1111111');
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
@@ -70,12 +71,8 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
-
-        // params.value.showDevice = params.value.showDevice.map(venue => venue.id);
-        // // params.value.showDevice = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
-        // console.log('params', params.value.showDevice);
-
-        // selectAll.value = params.value.showDevice.length == deviceList.length;
+        params.value.showDevice = params.value.showDevice.length ? JSON.parse('[' + params.value.showDevice + ']') : [];
+        selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
@@ -100,18 +97,7 @@
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
     const updateParentData = () => {
-        // const showDeviceData = deviceList.filter(venue => params.value.showDevice.includes(venue.id));
-        // const showDeviceData = deviceList.filter(venue => venue.id).map(venue => venue.id);
-        // const dd = showDeviceData.map(venue => venue.id);
-        // console.log('showDeviceData', showDeviceData);
-        // console.log('dd', dd);
-        const data = {
-            ...params.value,
-            // showDevice: dd,
-            // showDevice: showDeviceData,
-        };
-
-        emit('update:data', data, 'basic');
+        emit('update:data', params.value, 'basic');
     };
 
     const handleChange = () => {
@@ -129,39 +115,6 @@
     defineExpose({
         validate,
     });
-
-    const remove = ({ file }) => {
-        params.value.fileKey = '';
-    };
-
-    const customRequest = ({ file, action, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
-        const formData = new FormData();
-
-        formData.append('file', file.file as File);
-        fetch(action as string, {
-            method: 'POST',
-            body: formData,
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(json => {
-                console.log('json', json);
-                if (json.code === 1) {
-                    throw new Error('File upload failed');
-                } else {
-                    onFinish();
-                    params.value.fileKey = json.message;
-                }
-            })
-            .catch(error => {
-                console.error(error.message);
-                onError();
-            });
-    };
 </script>
 
 <template>
@@ -180,7 +133,18 @@
                     <n-input v-model:value="params.detailUrl" />
                 </n-form-item-gi>
             </n-grid>
-
+            <n-grid :cols="24" :x-gap="12">
+                <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
+                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
+                    <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
+                        <n-space>
+                            <n-checkbox v-for="item in deviceList" :key="item.label" :value="item.id">
+                                {{ item.label }}
+                            </n-checkbox>
+                        </n-space>
+                    </n-checkbox-group>
+                </n-form-item-gi>
+            </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" />
@@ -247,10 +211,10 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <template v-if="params.periodType">
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                         <n-date-picker v-model:formatted-value="rangeShowtime" type="datetime" @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeActivityTime"
                             type="datetime"
@@ -258,14 +222,14 @@
                     </n-form-item-gi>
                 </template>
                 <template v-else>
-                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeShowtime"
                             type="daterange"
                             value-format="yyyy-MM-dd"
                             @update:formatted-value="updateShowtimeRange" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true">
+                    <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
                         <n-date-picker
                             v-model:formatted-value="rangeActivityTime"
                             type="daterange"

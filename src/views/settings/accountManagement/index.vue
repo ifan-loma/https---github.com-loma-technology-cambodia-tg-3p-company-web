@@ -91,13 +91,13 @@
             },
             {
                 title: t('角色'),
-                key: 'roles',
+                key: 'roleName',
                 width: 150,
                 align: 'center',
-                render(row) {
-                    const role = roleListData.value.find(item => item.id === Number(row.roleId));
-                    return role ? role.name : '';
-                },
+                // render(row) {
+                //     const role = roleListData.value.find(item => item.id === Number(row.roleId));
+                //     return role ? role.name : '';
+                // },
             },
             {
                 title: t('创建人'),

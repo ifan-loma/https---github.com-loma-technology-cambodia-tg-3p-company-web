@@ -24,7 +24,6 @@ import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
 import useCarouselList from './useCarouselList';
 import useRedirectList from './useRedirectList';
-import useActiveActivities from './useActiveActivities';
 import useValidBankChannelSettings from './useValidBankChannelSettings';
 import usePaymentChannelSelectList from './usePaymentChannelSelectList';
 import usePayerSelectList from './usePayerSelectList';
@@ -58,10 +57,9 @@ export {
     usekeepAlive,
     useCarouselList,
     useRedirectList,
-    useActiveActivities,
     useValidBankChannelSettings,
     usePaymentChannelSelectList,
     usePayerSelectList,
     useCurrencySelectList,
-    usePaymentTypeSelectList
+    usePaymentTypeSelectList,
 };
