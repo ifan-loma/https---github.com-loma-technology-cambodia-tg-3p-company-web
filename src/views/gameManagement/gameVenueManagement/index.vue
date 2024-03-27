@@ -60,6 +60,9 @@
             key: 'gameCategoryCn',
             width: 150,
             align: 'center',
+            // render(row) {
+            //     return locale.value === 'zh' ? row.gameCategoryCn : row.gameCategoryEn;
+            // },
         },
         {
             title: t('排序'),
