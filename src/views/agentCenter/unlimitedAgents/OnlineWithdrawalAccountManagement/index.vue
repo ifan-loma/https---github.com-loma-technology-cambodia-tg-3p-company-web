@@ -7,31 +7,49 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\OnlineWithdrawalAccountManagement\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postonlineWithdrawalAccountManagement } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace, NSwitch, NButton } from 'naive-ui';
     import { unbind } from './components';
-
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
+    const statusList = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('启用中') },
+        { value: 0, label: t('禁用中') },
+    ];
+
+    const protocolList = [
+        { label: '全部', value: '' },
+        { label: 'TRC20', value: 'TRC20' },
+        { label: 'OMNI', value: 'OMNI' },
+        { label: 'ERC20', value: 'ERC20' },
+    ];
+    const accountTypeList = [
+        { label: 'Cash withdraw from bank', value: 1 },
+        { label: 'Virtual coin', value: 2 },
+        { label: 'Huione pay', value: 3 },
+        { label: ' Principle deposit withdrawal', value: 4 },
+    ];
+
+    const params = ref<Request_API.OnlineWithdrawalAccountManagementParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        address: '', //地址
-        protocol: '', //协议
-        operationStartDate: '',
-        operationEndDate: '',
+        address: '',
+        protocol: '',
+        latestOperator: '',
+        agentName: '',
+        accountType: null,
+        status: '',
     });
 
     const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+        Request_API.OnlineWithdrawalAccountManagementParams,
+        Request_API.OnlineWithdrawalAccountManagementRes
     >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postonlineWithdrawalAccountManagement,
     });
 
     const dataList = ref([
@@ -42,7 +60,7 @@
         },
     ]);
 
-    const createColumns = ({ unbind }: { unbind: () => void }): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = ({ unbind }: { unbind: () => void }): DataTableColumns<Request_API.OnlineWithdrawalAccountManagementRes> => {
         return [
             {
                 title: t('代理账号'),
@@ -128,8 +146,6 @@
             unbindShow.value = true;
         },
     });
-
-    const protocolList = [];
 </script>
 
 <template>
@@ -142,16 +158,16 @@
                 <n-select :placeholder="$t('请选择协议')" v-model:value="params.protocol" :options="protocolList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入最近操作人')" />
+                <n-input v-model:value="params.latestOperator" :placeholder="$t('请输入最近操作人')" />
             </n-form-item>
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.agentName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('账号类型')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.protocol" :options="protocolList" class="w-160" />
+                <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.accountType" :options="accountTypeList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('账号状态')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.protocol" :options="protocolList" class="w-160" />
+                <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.status" :options="statusList" class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
