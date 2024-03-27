@@ -87,11 +87,11 @@
         params.value.showDatetimeEnd = v[1] + ' 23:59:59';
         updateParentData();
     };
-    const updateActivityTimeRange2 = (v: string[] | string) => {
+    const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;
         updateParentData();
     };
-    const updateShowtimeRange2 = (v: string[] | string) => {
+    const updateShowtimeRange2 = (v: string) => {
         params.value.showDatetimeStart = v;
         updateParentData();
     };
@@ -149,8 +149,8 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target !== 0">
-                <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
+                <n-form-item-gi :span="6" :label="$t('导入名单')">
+                    <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />

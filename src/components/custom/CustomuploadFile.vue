@@ -2,11 +2,6 @@
     import { type UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
     import { useUserStore } from '@/store';
 
-    // interface Props {
-    //     src: string | undefined;
-    //     showPreview?: boolean;
-    // }
-
     interface Emits {
         (e: 'update:value', val: string): void;
         (e: 'finish'): void;
@@ -21,7 +16,7 @@
 
     const remove = () => emit('update:value', '');
 
-    const customRequest = ({ file, action, headers, onFinish, onError, onProgress }: UploadCustomRequestOptions) => {
+    const customRequest = ({ file, action, headers, onFinish, onError }: UploadCustomRequestOptions) => {
         console.log('headers', headers);
         const formData = new FormData();
 
