@@ -1,7 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-04 14:04:07
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-26 16:21:28
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\login\index.vue
+-->
 <script setup lang="ts">
     import bgImg from '@/assets/images/login_bg.webp';
 
-    import { ToggleLang, qrcode, login, changePassword } from './component';
+    import { ToggleLang, changePassword, login, qrcode } from './component';
 
     const activeComponent = ref(0);
 
@@ -30,4 +38,3 @@
         <changePassword />
     </AppPage>
 </template>
-<style></style>

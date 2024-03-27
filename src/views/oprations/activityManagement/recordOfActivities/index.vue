@@ -4,21 +4,20 @@
     const { t } = useI18n();
     const activeComponet = ref(0);
     const activityStore = useActivityStore();
-
     const tabs = ref([
-        { name: 'wheelofFortune', label: t('幸运转盘'), content: shallowRef(wheelofFortune), activityId: 2, activityType: 4 },
-        { name: 'recharge', label: t('充值送'), content: shallowRef(recharge), activityId: 13, activityType: 5 },
-        { name: 'freeRegister', label: t('注册送'), content: shallowRef(freeRegister), activityId: 3, activityType: 6 },
-        { name: 'firstDeposit', label: t('首存活动'), content: shallowRef(firstDeposit), activityId: 10, activityType: 1 },
-        { name: 'turnover', label: t('流水送'), content: shallowRef(turnover), activityId: 11, activityType: 3 },
-        { name: 'competition', label: t('竞赛'), content: shallowRef(competition), activityId: 12, activityType: 2 },
+        { name: 'wheelofFortune', label: t('幸运转盘'), content: shallowRef(wheelofFortune), activityType: 4 },
+        { name: 'recharge', label: t('充值送'), content: shallowRef(recharge), activityType: 5 },
+        { name: 'freeRegister', label: t('注册送'), content: shallowRef(freeRegister), activityType: 6 },
+        { name: 'firstDeposit', label: t('首存活动'), content: shallowRef(firstDeposit), activityType: 1 },
+        { name: 'turnover', label: t('流水送'), content: shallowRef(turnover), activityType: 3 },
+        { name: 'competition', label: t('竞赛'), content: shallowRef(competition), activityType: 2 },
     ]);
     const change = (val: number) => {
         activeComponet.value = val;
     };
 
     const computedTabs = computed(() => {
-        return tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityId));
+        return tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityType));
     });
 </script>
 
