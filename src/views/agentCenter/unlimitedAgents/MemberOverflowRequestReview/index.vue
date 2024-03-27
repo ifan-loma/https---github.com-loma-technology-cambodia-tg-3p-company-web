@@ -60,7 +60,8 @@
                 title: t('锁单'),
                 key: 'lockStatus',
                 align: 'center',
-                width: 60,
+                width: 80,
+                fixed: 'left',
                 render(row: any) {
                     return <NRadio v-model:value={row.suodan}></NRadio>;
                 },
@@ -69,6 +70,7 @@
                 title: t('操作'),
                 key: 'operationPageName',
                 align: 'center',
+                fixed: 'left',
                 width: 120,
                 render() {
                     return (
@@ -213,6 +215,18 @@
             label: t('全部'),
             value: '',
         },
+        {
+            label: t('审核处理'),
+            value: '0',
+        },
+        {
+            label: t('审核通过'),
+            value: '1',
+        },
+        {
+            label: t('一审拒绝'),
+            value: '2',
+        },
     ]);
 
     //锁单状态
@@ -220,6 +234,14 @@
         {
             label: t('全部'),
             value: '',
+        },
+        {
+            label: t('锁定'),
+            value: '0',
+        },
+        {
+            label: t('未锁定'),
+            value: '1',
         },
     ]);
 </script>
@@ -246,7 +268,7 @@
                 <n-select v-model:value="params.auditLevel" :options="REVIEWOPERATION" clearable class="min-w-180" />
             </n-form-item>
             <n-form-item :label="$t('审核状态')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.overflowStatus" :options="REVIEWSTATUS" class="w-180" clearable />
+                <n-select v-model:value="params.overflowStatus" :options="REVIEWSTATUS" class="min-w-180" clearable />
             </n-form-item>
 
             <n-form-item :label="$t('锁单状态')" label-placement="left" :show-feedback="false">

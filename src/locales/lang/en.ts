@@ -406,6 +406,9 @@ const enlang = {
     '一审审核（待处理）': 'First-instance review (pending)',
     '一审审核（处理中）': 'First-instance review (under processing)',
     结单查看: 'Statement view',
+    审核处理: 'Review',
+    一审拒绝: 'Rejects in the first instance',
+    未锁定: 'Unlock',
 };
 
 export { enlang };
