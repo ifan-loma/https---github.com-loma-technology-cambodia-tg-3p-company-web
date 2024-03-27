@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-27 14:11:21
+ * @LastEditTime: 2024-03-27 14:17:28
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -31,10 +31,6 @@
     });
 
     const languageList = ref<Request_API.languageListType[]>([]);
-
-    const getDataIndex = (key: any) => {
-        return tableData.value.findIndex(item => item.id === key);
-    };
 
     const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: any) => void }) => {
         return [

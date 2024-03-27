@@ -408,6 +408,8 @@ const enlang = {
     请输入溢出账号: 'Please enter the overflow account',
     一审审核人: 'A reviewer of the first instance',
     一审通过: 'Pass the first instance',
+    开始时间: 'Starting time',
+    结束时间: 'End Time',
 };
 
 export { enlang };
