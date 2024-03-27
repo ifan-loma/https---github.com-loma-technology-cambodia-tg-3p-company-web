@@ -58,7 +58,7 @@
             },
         },
         {
-            title: t('操作功能'),
+            title: t('操作对象'),
             key: 'operationFunction',
             align: 'center',
             width: 200,

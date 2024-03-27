@@ -57,12 +57,12 @@
         },
         {
             title: t('所属分类'),
-            key: 'gameCategoryId',
+            key: 'gameCategoryCn',
             width: 150,
             align: 'center',
-            render(row) {
-                return locale.value === 'zh' ? row.gameCategoryCn : row.gameCategoryEn;
-            },
+            // render(row) {
+            //     return locale.value === 'zh' ? row.gameCategoryCn : row.gameCategoryEn;
+            // },
         },
         {
             title: t('排序'),
@@ -120,11 +120,11 @@
         },
         {
             title: t('场馆费'),
-            key: 'gameRebate',
+            key: 'rate',
             width: 100,
             align: 'center',
             render(row) {
-                return row.gameRebate ? <div>{`${row.gameRebate}%`}</div> : '-';
+                return row.rate ? <div>{`${row.rate}%`}</div> : '-';
             },
         },
         {

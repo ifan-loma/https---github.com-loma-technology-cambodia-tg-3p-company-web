@@ -880,6 +880,7 @@ declare namespace Request_API {
         gameImgAppFile?: File;
         gameImgPcFile?: File;
         gameRebate?: number;
+        rate?: number;
     }
 
     interface Game extends ModelInterface {
@@ -1512,24 +1513,29 @@ declare namespace Request_API {
         upgradeRewardMultiplier: number;
         displayToggle: number;
     }
+
+    interface configurations {
+        id: number;
+        merchantId: number;
+        name: string;
+        vipOne: number;
+        vipTwo: number;
+        vipThree: number;
+        vipFour: number;
+        vipFive: number;
+        vipSix: number;
+        vipSeven: number;
+        vipEight: number;
+        vipNine: number;
+        vipTen: number;
+        displaySwitch: number;
+        loading?: boolean;
+    }
+
     interface getVipManageconfigRes {
         displayToggle: number;
         rules: never[];
-        configurations: {
-            name: string;
-            VIP1: number;
-            VIP2: number;
-            VIP3: number;
-            VIP4: number;
-            VIP5: number;
-            VIP6: number;
-            VIP7: number;
-            VIP8: number;
-            VIP9: number;
-            VIP10: number;
-            status: number;
-            loading: false;
-        }[];
+        configurations: configurations[];
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
@@ -1559,6 +1565,19 @@ declare namespace Request_API {
         messageContent: string;
     }
 
+    interface languageListType {
+        content: string;
+        languageCode: string;
+        languageIcon: string;
+        languageId: number;
+        languageName: string;
+        merchantCode: string;
+        merchantId: number;
+        merchantName: string;
+        status: number;
+        isRequired: boolean;
+    }
+
     interface UpdateConfigurationParams {}
 
     interface vipManagementConfigPutRes {}
@@ -1567,10 +1586,23 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         activeName: string;
-        activeType: number | null;
+        activeType: number | string;
         mainTitle: string;
         status: number | string;
         lastOperation: '';
         periodType: number | string;
     }
+
+    interface OnlineWithdrawalAccountManagementParams {
+        pageNum: number;
+        pageSize: number;
+        address: string;
+        protocol: string;
+        latestOperator: string;
+        agentName: string;
+        accountType: number | null;
+        status: number | string;
+    }
+
+    interface OnlineWithdrawalAccountManagementRes {}
 }
