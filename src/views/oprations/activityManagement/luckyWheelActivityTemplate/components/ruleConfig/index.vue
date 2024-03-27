@@ -169,23 +169,21 @@
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt">
-                    <CustomInput v-model:value="params.loginCnt" :placeholder="$t(' 站点名称')">
-                        <template #prefix>
-                            {{ $t('登陆送') }}
-                        </template>
-                        <template #suffix>{{ $t('次抽奖') }}</template>
-                    </CustomInput>
+                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt" @change="updateParentData">
+                    <n-input-group>
+                        <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
+                        <CustomInput v-model:value="params.loginCnt" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
+                    </n-input-group>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount">
-                    <CustomInput v-model:value="params.costAmount" :placeholder="$t(' 站点名称')">
-                        <template #prefix>
-                            {{ $t('没花费') }}
-                        </template>
-                        <template #suffix>{{ $t('元 送1次抽奖') }}</template>
-                    </CustomInput>
+                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
+                    <n-input-group>
+                        <n-input-group-label>{{ $t('没花费') }}</n-input-group-label>
+                        <CustomInput v-model:value="params.costAmount" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
+                    </n-input-group>
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
@@ -199,9 +197,10 @@
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData" path="freeLotteryRatio">
-                    <CustomInput v-model:value="params.freeLotteryRatio" :placeholder="$t('站点名称')">
-                        <template #suffix>{{ $t('倍') }}</template>
-                    </CustomInput>
+                    <n-input-group>
+                        <CustomInput v-model:value="params.freeLotteryRatio" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
+                    </n-input-group>
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
