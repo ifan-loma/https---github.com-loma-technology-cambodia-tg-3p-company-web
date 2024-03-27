@@ -10,7 +10,7 @@ import makeRequest from '../request';
 
 const METHODS = 'put';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
-
+const AGENT_PREFIX = 'agent-backend-center/';
 const BACKEND_PREFIX = '/api-company-backend/';
 const USER_PREFIX = '/api-user/';
 // const UAA_PREFIX = '/api-uaa/uaa/';
@@ -81,5 +81,9 @@ export const updateMerchantAnnouncementConfigStatus = ({ params }) =>
 
 export const vipManagementConfigPut = makeRequest<Request_API.configurations[]>({
     url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
+    method: METHODS,
+});
+export const putupdateAgentAuditLog = makeRequest<null, Request_API.UpdateAgentAuditLogParams>({
+    url: AGENT_PREFIX + 'agent/overflow/audit/updateAgentAuditLog',
     method: METHODS,
 });

@@ -27,6 +27,7 @@
         { label: 'ERC20', value: 'ERC20' },
     ];
     const accountTypeList = [
+        { label: '全部', value: 0 },
         { label: 'Cash withdraw from bank', value: 1 },
         { label: 'Virtual coin', value: 2 },
         { label: 'Huione pay', value: 3 },
@@ -40,41 +41,32 @@
         protocol: '',
         latestOperator: '',
         agentName: '',
-        accountType: null,
+        accountType: 1,
         status: '',
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading } = useList<
+    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList } = useList<
         Request_API.OnlineWithdrawalAccountManagementParams,
         Request_API.OnlineWithdrawalAccountManagementRes
     >({
         params,
         queryMethod: postonlineWithdrawalAccountManagement,
     });
-
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-            status: true,
-        },
-    ]);
-
     const createColumns = ({ unbind }: { unbind: () => void }): DataTableColumns<Request_API.OnlineWithdrawalAccountManagementRes> => {
         return [
             {
                 title: t('代理账号'),
-                key: 'key',
+                key: 'userName',
                 align: 'center',
             },
             {
                 title: t('账号类型 '),
-                key: 'operationType',
+                key: 'accountType',
                 align: 'center',
             },
             {
                 title: t('别名'),
-                key: 'operationDescription',
+                key: 'huionePayId',
                 align: 'center',
             },
             {

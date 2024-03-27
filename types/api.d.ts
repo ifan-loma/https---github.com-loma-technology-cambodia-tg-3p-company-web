@@ -1586,5 +1586,46 @@ declare namespace Request_API {
         status: number | string;
     }
 
-    interface OnlineWithdrawalAccountManagementRes {}
+    interface OnlineWithdrawalAccountManagementRes extends ModelInterface {}
+    interface UpdateFinanciaOfflineDisbursementParams {
+        id?: number | null;
+        status?: number;
+        withdrawalRemark?: string;
+    }
+
+    interface GetAllAgentOverflowAuditListingParams {
+        pageNum?: number;
+        pageSize?: number;
+        agentAccountName?: string;
+        state: number | string;
+        requestTimeFrom?: string;
+        requestTimeTo?: string;
+    }
+    interface GetAllAgentOverflowAuditListingRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        commissionRatio: number;
+        status: boolean;
+        registeredTime: string;
+        depositAmount: number;
+        quota: number;
+        agentHierarchy: number;
+        socialAccountType: boolean;
+        socialAccount: string;
+        state: number;
+        reviewer: string;
+        reviewTime: string;
+        remarks: string;
+        orderNumber: string;
+        depositAmountWarningRatio: number;
+        subordinatePermissions: boolean;
+    }
+    interface UpdateAgentAuditLogParams {
+        id: number | null;
+        depositAmount?: number;
+        state: number;
+        remarks: string;
+        subordinatePermissions: number | string;
+    }
 }

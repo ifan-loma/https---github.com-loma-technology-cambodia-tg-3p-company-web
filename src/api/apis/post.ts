@@ -5,6 +5,7 @@ const METHODS = 'post';
 const UAA_PREFIX = '/api-uaa/';
 const COMPANY_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
+const AGENT_PREFIX = 'agent-backend-center/';
 const USER_PREFIX = '/api-user/';
 const GAME_PREFIX = '/game-api-center/';
 
@@ -339,5 +340,16 @@ export const postonlineWithdrawalAccountManagement = makeRequest<
     Request_API.OnlineWithdrawalAccountManagementParams
 >({
     url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    method: METHODS,
+});
+export const postupdateFinanciaOfflineDisbursement = makeRequest<null, Request_API.UpdateFinanciaOfflineDisbursementParams>({
+    url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    method: METHODS,
+});
+export const postgetAllAgentOverflowAuditListing = makeRequest<
+    Request_API.GetAllAgentOverflowAuditListingRes,
+    Request_API.GetAllAgentOverflowAuditListingParams
+>({
+    url: AGENT_PREFIX + 'agent/overflow/audit/getAllAgentAuditLog',
     method: METHODS,
 });
