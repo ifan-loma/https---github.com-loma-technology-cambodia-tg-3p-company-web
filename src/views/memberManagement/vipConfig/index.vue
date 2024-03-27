@@ -268,6 +268,7 @@
             :min-height="296"
             :max-height="296"
             :scroll-x="1920"
+            :single-line="false"
             :row-key="(rowData:any) => rowData.id"
             :columns="columns"
             :data="tableData"
