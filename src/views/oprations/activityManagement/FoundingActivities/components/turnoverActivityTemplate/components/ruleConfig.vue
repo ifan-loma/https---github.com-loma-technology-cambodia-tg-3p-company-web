@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type FormItemRule, type FormItemInst, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
+    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
+    import { useCustomForm } from '@/hooks';
     import { useLoading } from '@/hooks';
 
-    const { loading, setLoading } = useLoading();
+    const { loading } = useLoading();
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
@@ -18,8 +18,8 @@
     const { formRef, validate } = useCustomForm();
     const params = ref({
         vipLevel: null,
-        activeVenues: null,
-        incentives: [],
+        activeVenues: [] as any[],
+        incentives: [] as any[],
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
@@ -119,7 +119,7 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
+                <n-form-item-gi :span="10" :label="$t('活动api')" :required="true" path="activeVenues">
                     <n-select
                         v-model:value="params.activeVenues"
                         :options="gameVenueList"
