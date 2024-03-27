@@ -338,6 +338,7 @@ export const postOperationLogPageDropdown = makeRequest<any>({
 
 export const queryAgentOverflowGetAll = makeRequest<any>({
     url: AGENT_PREFIX + 'agent/overflow/getAll',
+    method: METHODS,
 });
 
 export const postonlineWithdrawalAccountManagement = makeRequest<
