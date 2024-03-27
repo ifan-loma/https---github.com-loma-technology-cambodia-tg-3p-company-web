@@ -24,6 +24,7 @@
     }
 
     const props = withDefaults(defineProps<Props>(), { height: 300, disabled: false });
+
     const emit = defineEmits<Emits>();
 
     const { t, locale } = useI18n();
@@ -31,7 +32,8 @@
     const editorRef = shallowRef();
 
     const toolbarConfig = {};
-    const editorConfig = { placeholder: t('请输入内容'), readOnly: false };
+
+    const editorConfig = { placeholder: t('请输入内容'), readOnly: false, autoFocus: false };
 
     const handleCreated = editor => {
         editorRef.value = Object.seal(editor);

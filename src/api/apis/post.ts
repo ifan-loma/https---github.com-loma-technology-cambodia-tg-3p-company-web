@@ -334,3 +334,10 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
     method: METHODS,
 });
+export const postonlineWithdrawalAccountManagement = makeRequest<
+    Request_API.OnlineWithdrawalAccountManagementRes,
+    Request_API.OnlineWithdrawalAccountManagementParams
+>({
+    url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    method: METHODS,
+});
