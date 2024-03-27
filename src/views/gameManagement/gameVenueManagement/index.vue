@@ -120,11 +120,11 @@
         },
         {
             title: t('场馆费'),
-            key: 'gameRebate',
+            key: 'rate',
             width: 100,
             align: 'center',
             render(row) {
-                return row.gameRebate ? <div>{`${row.gameRebate}%`}</div> : '-';
+                return row.rate ? <div>{`${row.rate}%`}</div> : '-';
             },
         },
         {
