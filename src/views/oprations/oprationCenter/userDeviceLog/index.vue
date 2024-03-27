@@ -66,7 +66,7 @@
             title: t('udid'),
             key: 'deviceId',
             align: 'center',
-            width: 200,
+            width: 350,
         },
         {
             title: t('创建时间'),
@@ -84,7 +84,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 100,
+            width: 50,
             fixed: 'right',
             render(row) {
                 return (
