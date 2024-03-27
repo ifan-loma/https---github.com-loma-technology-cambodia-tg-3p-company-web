@@ -18,7 +18,7 @@
     const { formRef, validate } = useCustomForm();
     const params = ref({
         vipLevel: null,
-        activeVenues: null,
+        activeVenues: [] as any[],
         incentives: [] as any[],
     });
     const rules: FormRules = {
