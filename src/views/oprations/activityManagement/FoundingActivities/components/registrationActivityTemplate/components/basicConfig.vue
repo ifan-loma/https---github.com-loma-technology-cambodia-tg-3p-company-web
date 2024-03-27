@@ -4,7 +4,6 @@
     import { downloadTemplate } from '@/utils';
     interface Props {
         curItemdetail: any;
-        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -16,11 +15,6 @@
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const deviceList = [
-        { id: 1, label: t('PC') },
-        { id: 2, label: t('App') },
-        { id: 3, label: t('H5') },
-    ];
     const params = ref({
         activityName: '',
         mainTitleCn: '',
@@ -31,21 +25,17 @@
         activityTimeEnd: '',
         showDatetimeStart: '',
         showDatetimeEnd: '',
-        activeType: 2,
+        activeType: 6,
         status: 1,
-        fileKey: '',
-        showDevice: [],
         id: null,
     });
 
     const { formRef, validate } = useCustomForm();
-    const selectAll = ref(false);
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        showDevice: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'array' }],
         showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
         activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
     };
@@ -54,9 +44,11 @@
         { value: 0, label: t('全部会员') },
         { value: 1, label: t('名单内会员') },
     ];
+
     const updateParentData = () => {
         emit('update:data', params.value, 'basic');
     };
+
     const generateParams = () => {
         if (props) {
             for (const key in params.value) {
@@ -78,10 +70,7 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
-        params.value.showDevice = params.value.showDevice.length ? JSON.parse('[' + params.value.showDevice + ']') : [];
-        selectAll.value = params.value.showDevice.length == deviceList.length;
     };
-
     const updateActivityTimeRange = (v: string[] | string) => {
         params.value.activityTimeStart = v[0] + ' 00:00:00';
         params.value.activityTimeEnd = v[1] + ' 23:59:59';
@@ -101,23 +90,11 @@
         updateParentData();
     };
 
-    const handleChange = () => {
-        selectAll.value = params.value.showDevice.length === deviceList.length;
-        updateParentData();
-    };
-    const toggleAll = () => {
-        if (selectAll.value) {
-            params.value.showDevice = deviceList.map(venue => venue.id);
-        } else {
-            params.value.showDevice = [];
-        }
-        updateParentData();
-    };
     defineExpose({
         validate,
     });
-    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
+    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
     watch(
         () => params.value.periodType,
         () => {
@@ -155,18 +132,6 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
-                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
-                    <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
-                        <n-space>
-                            <n-checkbox v-for="item in deviceList" :key="item.label" :value="item.id">
-                                {{ item.label }}
-                            </n-checkbox>
-                        </n-space>
-                    </n-checkbox-group>
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" />
                 </n-form-item-gi>
@@ -180,7 +145,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
-                <n-form-item-gi :span="10" :label="$t('活动对象')">
+                <n-form-item-gi :span="6" :label="$t('导入名单')">
                     <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>

@@ -4,6 +4,7 @@
     import { downloadTemplate } from '@/utils';
     interface Props {
         curItemdetail: any;
+        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -15,6 +16,7 @@
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
+
     const params = ref({
         activityName: '',
         mainTitleCn: '',
@@ -25,8 +27,9 @@
         activityTimeEnd: '',
         showDatetimeStart: '',
         showDatetimeEnd: '',
-        activeType: 6,
+        activeType: 3,
         status: 1,
+        fileKey: '',
         id: null,
     });
 
@@ -44,11 +47,9 @@
         { value: 0, label: t('全部会员') },
         { value: 1, label: t('名单内会员') },
     ];
-
     const updateParentData = () => {
         emit('update:data', params.value, 'basic');
     };
-
     const generateParams = () => {
         if (props) {
             for (const key in params.value) {
@@ -71,6 +72,7 @@
                     : null;
         }
     };
+
     const updateActivityTimeRange = (v: string[] | string) => {
         params.value.activityTimeStart = v[0] + ' 00:00:00';
         params.value.activityTimeEnd = v[1] + ' 23:59:59';
@@ -81,20 +83,20 @@
         params.value.showDatetimeEnd = v[1] + ' 23:59:59';
         updateParentData();
     };
-    const updateActivityTimeRange2 = (v: string[] | string) => {
+    const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;
         updateParentData();
     };
-    const updateShowtimeRange2 = (v: string[] | string) => {
+    const updateShowtimeRange2 = (v: string) => {
         params.value.showDatetimeStart = v;
         updateParentData();
     };
 
+    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
+
     defineExpose({
         validate,
     });
-
-    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
     watch(
         () => params.value.periodType,
         () => {
@@ -145,7 +147,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
-                <n-form-item-gi :span="10" :label="$t('活动对象')">
+                <n-form-item-gi :span="6" :label="$t('导入名单')">
                     <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
