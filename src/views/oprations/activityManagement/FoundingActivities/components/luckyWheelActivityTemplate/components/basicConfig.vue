@@ -8,6 +8,7 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+
     const rangeShowtime = ref<any>('');
     const rangeActivityTime = ref<any>('');
     const showTime = ref<any>(null);
@@ -15,6 +16,7 @@
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
+
     const params = ref({
         activityName: '',
         mainTitleCn: '',
@@ -28,6 +30,7 @@
         activeType: 4,
         status: 1,
         id: null,
+        fileKey: '',
     });
 
     const { formRef, validate } = useCustomForm();
@@ -36,8 +39,8 @@
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
         mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
-        showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
-        activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
+        showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
+        activityTimeStart: [{ required: true, message: t('请输入活动时间'), trigger: ['blur', 'input'], type: 'date' }],
     };
 
     const activityObjects = [
@@ -120,10 +123,10 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="activityName">
-                    <n-input v-model:value="params.activityName" @update:value="updateParentData" :maxlength="20" />
+                    <n-input v-model:value="params.activityName" @update:value="updateParentData" :maxlength="20" :placeholder="$t('不超过20个字')" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动主标题')" :required="true" path="mainTitleCn">
-                    <n-input v-model:value="params.mainTitleCn" :maxlength="20" />
+                    <n-input v-model:value="params.mainTitleCn" :maxlength="20" :placeholder="$t('不超过20个字')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -145,7 +148,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
-                <n-form-item-gi :span="6" :label="$t('导入名单')">
+                <n-form-item-gi :span="8" :label="$t('导入名单')">
                     <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
@@ -153,7 +156,7 @@
                         </template>
                     </n-button>
                 </n-form-item-gi>
-                <n-form-item-gi :span="10">
+                <n-form-item-gi :span="8">
                     <CustomuploadFile v-model:value="params.fileKey">
                         <template #default>
                             <n-button type="warning">

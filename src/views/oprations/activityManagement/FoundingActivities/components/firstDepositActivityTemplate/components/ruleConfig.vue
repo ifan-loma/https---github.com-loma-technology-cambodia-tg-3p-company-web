@@ -1,32 +1,35 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
 
-    const { loading, setLoading } = useLoading();
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
     }
+
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+
     const { t } = useI18n();
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
     const selectAllGameVenues = ref(false);
+
     const params = ref({
         vipLevel: null,
         incentiveMethods: 0,
-        activeVenues: [],
-        incentives: [],
+        activeVenues: [] as any[],
+        incentives: [] as any[],
     });
+
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'array' }],
+        vipLevel: [{ required: true, message: t('请选择VIP等级要求'), trigger: ['blur', 'input'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('请选择活动场馆'), trigger: ['blur', 'input'], type: 'array' }],
     };
+
     const vipLevelList = [
         { value: 0, label: 'VIP0' },
         { value: 1, label: 'VIP1' },
@@ -199,7 +202,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button @click="addRow" type="info" :loading="loading">
+                <n-button @click="addRow" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>

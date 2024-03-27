@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { useLangStore } from '@/store';
-    import { useCustomForm, useParams, useLoading } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
+    import { useCustomForm, useParams } from '@/hooks';
 
     interface Props {
         curItemdetail: any;
@@ -70,7 +70,7 @@
                         type: 'number',
                     }">
                     <n-input-group>
-                        <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('级') }}</n-input-group-label>
+                        <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('天') }}</n-input-group-label>
                         <n-input-number
                             v-model:value="item.amount"
                             :placeholder="$t('站点名称')"
@@ -84,22 +84,14 @@
                 <n-form-item-gi :span="12" :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount" @change="updateParentData">
                     <n-input-group>
                         <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
-                        <n-input-number
-                            v-model:value="params.getAwardSingleRechargeAmount"
-                            :showButton="false"
-                            :placeholder="$t('站点名称')"
-                            :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" :style="{ width: '33%' }" />
                         <n-input-group-label>{{ $t('元') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('或')" :required="true" path="getAwardDaySumRechargeAmount" @change="updateParentData">
                     <n-input-group>
                         <n-input-group-label>{{ $t('当日累计有效流水≥') }}</n-input-group-label>
-                        <n-input-number
-                            v-model:value="params.getAwardDaySumRechargeAmount"
-                            :showButton="false"
-                            :placeholder="$t('站点名称')"
-                            :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" :style="{ width: '33%' }" />
                     </n-input-group>
                 </n-form-item-gi>
             </n-grid>

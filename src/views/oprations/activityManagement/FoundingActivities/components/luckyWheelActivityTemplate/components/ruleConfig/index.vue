@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { type DataTableColumns, type FormRules, NButton, NSpace, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import addEditModal from './component/addEditModal.vue';
     import { useLangStore } from '@/store';
-    import { useCustomForm, useParams, useLoading } from '@/hooks';
+    import { useCustomForm, useParams } from '@/hooks';
 
     interface Props {
         curItemdetail: any;
@@ -15,10 +15,10 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { loading, setLoading } = useLoading();
 
     const { t } = useI18n();
     const langStore = useLangStore();
+
     const PARAMS = {
         loginCnt: 0,
         costAmount: 0,
@@ -27,11 +27,11 @@
 
     const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
-    const awardData = ref([]);
+    const awardData = ref<any[]>([]);
     const showModel = ref(false);
     const curItemAwardDetail = ref({});
 
-    const index = ref(null);
+    const index = ref<any>(null);
 
     const handleShowModal = (row = {}, currIndex = null) => {
         index.value = currIndex;
@@ -169,25 +169,23 @@
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('免费转')" :required="true" path="loginCnt" @change="updateParentData">
+                <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt" @change="updateParentData">
                     <n-input-group>
                         <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
-                        <CustomInput v-model:value="params.loginCnt" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <CustomInput v-model:value="params.loginCnt" :style="{ width: '33%' }" />
                         <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
+                <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('没花费') }}</n-input-group-label>
-                        <CustomInput v-model:value="params.costAmount" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <n-input-group-label>{{ $t('每花费') }}</n-input-group-label>
+                        <CustomInput v-model:value="params.costAmount" :style="{ width: '33%' }" />
                         <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button @click="handleShowModal()" type="info" :loading="loading">
+                <n-button @click="handleShowModal()" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>

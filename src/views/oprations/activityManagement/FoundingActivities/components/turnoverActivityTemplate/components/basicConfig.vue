@@ -37,10 +37,10 @@
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
-        activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
+        detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
+        mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
+        showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
+        activityTimeStart: [{ required: true, message: t('请输入活动时间'), trigger: ['blur', 'input'], type: 'date' }],
     };
 
     const activityObjects = [
@@ -147,7 +147,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
-                <n-form-item-gi :span="6" :label="$t('导入名单')">
+                <n-form-item-gi :span="8" :label="$t('导入名单')">
                     <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
@@ -155,7 +155,7 @@
                         </template>
                     </n-button>
                 </n-form-item-gi>
-                <n-form-item-gi :span="10">
+                <n-form-item-gi :span="8">
                     <CustomuploadFile v-model:value="params.fileKey">
                         <template #default>
                             <n-button type="warning">
