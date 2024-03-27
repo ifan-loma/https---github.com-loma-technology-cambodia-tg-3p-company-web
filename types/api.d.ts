@@ -880,6 +880,7 @@ declare namespace Request_API {
         gameImgAppFile?: File;
         gameImgPcFile?: File;
         gameRebate?: number;
+        rate?: number;
     }
 
     interface Game extends ModelInterface {
@@ -1511,6 +1512,7 @@ declare namespace Request_API {
         vipNine: number;
         vipTen: number;
         displaySwitch: number;
+        loading?: boolean;
     }
 
     interface getVipManageconfigRes {
@@ -1573,4 +1575,17 @@ declare namespace Request_API {
         lastOperation: '';
         periodType: number | string;
     }
+
+    interface OnlineWithdrawalAccountManagementParams {
+        pageNum: number;
+        pageSize: number;
+        address: string;
+        protocol: string;
+        latestOperator: string;
+        agentName: string;
+        accountType: number | null;
+        status: number | string;
+    }
+
+    interface OnlineWithdrawalAccountManagementRes {}
 }
