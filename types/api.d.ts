@@ -1568,7 +1568,7 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         activeName: string;
-        activeType: number | null;
+        activeType: number | string;
         mainTitle: string;
         status: number | string;
         lastOperation: '';

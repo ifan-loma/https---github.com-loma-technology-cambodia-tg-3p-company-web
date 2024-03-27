@@ -3,8 +3,6 @@
 
     import { isDevelopment } from '@/utils';
 
-    console.log(isDevelopment());
-
     const appStore = useAppStore();
     const keepAliveStore = useKeepAliveStore();
 </script>
