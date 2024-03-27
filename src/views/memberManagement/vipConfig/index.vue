@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-26 19:05:12
+ * @LastEditTime: 2024-03-27 09:16:54
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -133,9 +133,14 @@
     const columns = createColumns({
         handleUpdateValue: async (rowData: any) => {
             rowData.loading = true;
-            await vipManagementConfigPut({ params: rowData });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.loading = false;
+            try {
+                await vipManagementConfigPut({ params: rowData });
+                window.$notification?.success({ title: t('操作成功'), duration: 1500 });
+            } catch (error) {
+                console.log(error);
+            } finally {
+                rowData.loading = false;
+            }
         },
     });
 

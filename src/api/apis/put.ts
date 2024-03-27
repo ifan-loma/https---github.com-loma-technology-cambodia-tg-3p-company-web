@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-23 14:19:33
+ * @LastEditTime: 2024-03-27 09:12:38
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\put.ts
  */
@@ -79,10 +79,7 @@ export const updateMerchantAnnouncementConfigStatus = ({ params }) =>
         method: METHODS,
     })();
 
-export const vipManagementConfigPut = ({ params }) => {
-    makeRequest<Request_API.vipManagementConfigPutRes>({
-        url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
-        method: METHODS,
-        params,
-    })();
-};
+export const vipManagementConfigPut = makeRequest<Request_API.configurations[]>({
+    url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
+    method: METHODS,
+});

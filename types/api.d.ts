@@ -1497,19 +1497,20 @@ declare namespace Request_API {
     }
 
     interface configurations {
+        id: number;
+        merchantId: number;
         name: string;
-        VIP1: number;
-        VIP2: number;
-        VIP3: number;
-        VIP4: number;
-        VIP5: number;
-        VIP6: number;
-        VIP7: number;
-        VIP8: number;
-        VIP9: number;
-        VIP10: number;
-        status: number;
-        loading: false;
+        vipOne: number;
+        vipTwo: number;
+        vipThree: number;
+        vipFour: number;
+        vipFive: number;
+        vipSix: number;
+        vipSeven: number;
+        vipEight: number;
+        vipNine: number;
+        vipTen: number;
+        displaySwitch: number;
     }
 
     interface getVipManageconfigRes {
