@@ -2,13 +2,14 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-27 09:16:54
+ * @LastEditTime: 2024-03-27 11:53:19
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
-    import { FormInst, NButton, NSpace, NSwitch } from 'naive-ui';
+    import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
+    import { defineComponent, h, nextTick, ref } from 'vue';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
@@ -30,6 +31,10 @@
     });
 
     const languageList = ref<Request_API.languageListType[]>([]);
+
+    const getDataIndex = (key: any) => {
+        return tableData.value.findIndex(item => item.id === key);
+    };
 
     const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: any) => void }) => {
         return [
@@ -56,51 +61,151 @@
                 key: 'vipOne',
                 title: 'VIP1',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipOne,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipOne = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipTwo',
                 title: 'VIP2',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipTwo,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipTwo = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipThree',
                 title: 'VIP3',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipThree,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipThree = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipFour',
                 title: 'VIP4',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipFour,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipFour = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipFive',
                 title: 'VIP5',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipFive,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipFive = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipSix',
                 title: 'VIP6',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipSix,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipSix = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipSeven',
                 title: 'VIP7',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipSeven,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipSeven = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipEight',
                 title: 'VIP8',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipEight,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipEight = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipNine',
                 title: 'VIP9',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipNine,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipNine = v;
+                        },
+                    });
+                },
             },
             {
                 key: 'vipTen',
                 title: 'VIP10',
                 align: 'center',
+                render(row: any) {
+                    const index = getDataIndex(row.id);
+                    console.log(index);
+                    return h(ShowOrEdit, {
+                        value: row.vipTen,
+                        onUpdateValue(v: any) {
+                            tableData.value[index].vipTen = v;
+                        },
+                    });
+                },
             },
             {
                 title: t('显示开关'),
@@ -141,6 +246,51 @@
             } finally {
                 rowData.loading = false;
             }
+        },
+    });
+
+    const ShowOrEdit = defineComponent({
+        props: {
+            value: [String, Number],
+            onUpdateValue: [Function, Array] as any,
+        },
+        setup(props) {
+            const isEdit = ref(false);
+            const inputRef = ref(null) as any;
+            const inputValue = ref(props.value);
+            function handleOnClick() {
+                isEdit.value = true;
+                nextTick(() => {
+                    inputRef.value.focus();
+                });
+            }
+            function handleChange() {
+                props.onUpdateValue(inputValue.value);
+                isEdit.value = false;
+            }
+            return () =>
+                h(
+                    'div',
+                    {
+                        style: 'min-height: 16px;',
+                        onClick: handleOnClick,
+                    },
+                    isEdit.value ? (
+                        <NInputNumber
+                            size="small"
+                            min={0}
+                            ref={inputRef}
+                            autofocus={true}
+                            v-model:value={inputValue.value}
+                            onUpdateValue={(v: number) => {
+                                inputValue.value = v;
+                            }}
+                            onBlur={handleChange}
+                        />
+                    ) : (
+                        props.value
+                    ),
+                );
         },
     });
 
@@ -207,7 +357,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-data-table :columns="columns" :data="tableData" :loading="loading"></n-data-table>
+        <n-data-table :row-key="(rowData:any) => rowData.id" :columns="columns" :data="tableData" :loading="loading"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
             <n-space justify="space-between">
