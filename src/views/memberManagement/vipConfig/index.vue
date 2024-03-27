@@ -2,14 +2,14 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-27 11:53:19
+ * @LastEditTime: 2024-03-27 14:05:03
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
 <script lang="tsx" setup>
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
     import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
-    import { defineComponent, h, nextTick, ref } from 'vue';
+    import { ref } from 'vue';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
@@ -42,18 +42,45 @@
                 key: 'name',
                 title: t('VIP等级'),
                 align: 'center',
+                minWidth: 160,
+                fixed: 'left',
                 render(rowData: any) {
                     switch (rowData.name) {
                         case 'turnover_promotion':
-                            return '*' + t('晋级有效流水');
+                            return (
+                                <span>
+                                    <span class="text-red-700">*</span>
+                                    <span>{{ default: () => t('晋级有效流水') }}</span>
+                                </span>
+                            );
                         case 'deposits_promotion':
-                            return '*' + t('晋级累计存款');
+                            return (
+                                <span>
+                                    <span class="text-red-700">*</span>
+                                    <span>{{ default: () => t('晋级累计存款') }}</span>
+                                </span>
+                            );
                         case 'flow_relegation':
-                            return '*' + t('保级有效流水');
+                            return (
+                                <span>
+                                    <span class="text-red-700">*</span>
+                                    <span>{{ default: () => t('保级有效流水') }}</span>
+                                </span>
+                            );
                         case 'daily_rewards':
-                            return '*' + t('每日奖励');
+                            return (
+                                <span>
+                                    <span class="text-red-700">*</span>
+                                    <span>{{ default: () => t('每日奖励') }}</span>
+                                </span>
+                            );
                         case 'promotion_rewards':
-                            return '*' + t('晋级奖励');
+                            return (
+                                <span>
+                                    <span class="text-red-700">*</span>
+                                    <span>{{ default: () => t('晋级奖励') }}</span>
+                                </span>
+                            );
                     }
                 },
             },
@@ -61,155 +88,97 @@
                 key: 'vipOne',
                 title: 'VIP1',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipOne,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipOne = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipOne} class="!w-120" />;
                 },
             },
             {
                 key: 'vipTwo',
                 title: 'VIP2',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipTwo,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipTwo = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipTwo} class="!w-120" />;
                 },
             },
             {
                 key: 'vipThree',
                 title: 'VIP3',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipThree,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipThree = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipThree} class="!w-120" />;
                 },
             },
             {
                 key: 'vipFour',
                 title: 'VIP4',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipFour,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipFour = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipFour} class="!w-120" />;
                 },
             },
             {
                 key: 'vipFive',
                 title: 'VIP5',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipFive,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipFive = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipFive} class="!w-120" />;
                 },
             },
             {
                 key: 'vipSix',
                 title: 'VIP6',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipSix,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipSix = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipSix} class="!w-120" />;
                 },
             },
             {
                 key: 'vipSeven',
                 title: 'VIP7',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipSeven,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipSeven = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipSeven} class="!w-120" />;
                 },
             },
             {
                 key: 'vipEight',
                 title: 'VIP8',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipEight,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipEight = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipEight} class="!w-120" />;
                 },
             },
             {
                 key: 'vipNine',
                 title: 'VIP9',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipNine,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipNine = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipNine} class="!w-120" />;
                 },
             },
             {
                 key: 'vipTen',
                 title: 'VIP10',
                 align: 'center',
+                minWidth: 160,
                 render(row: any) {
-                    const index = getDataIndex(row.id);
-                    console.log(index);
-                    return h(ShowOrEdit, {
-                        value: row.vipTen,
-                        onUpdateValue(v: any) {
-                            tableData.value[index].vipTen = v;
-                        },
-                    });
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipTen} class="!w-120" />;
                 },
             },
             {
                 title: t('显示开关'),
                 align: 'center',
+                minWidth: 140,
+                fixed: 'right',
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -246,51 +215,6 @@
             } finally {
                 rowData.loading = false;
             }
-        },
-    });
-
-    const ShowOrEdit = defineComponent({
-        props: {
-            value: [String, Number],
-            onUpdateValue: [Function, Array] as any,
-        },
-        setup(props) {
-            const isEdit = ref(false);
-            const inputRef = ref(null) as any;
-            const inputValue = ref(props.value);
-            function handleOnClick() {
-                isEdit.value = true;
-                nextTick(() => {
-                    inputRef.value.focus();
-                });
-            }
-            function handleChange() {
-                props.onUpdateValue(inputValue.value);
-                isEdit.value = false;
-            }
-            return () =>
-                h(
-                    'div',
-                    {
-                        style: 'min-height: 16px;',
-                        onClick: handleOnClick,
-                    },
-                    isEdit.value ? (
-                        <NInputNumber
-                            size="small"
-                            min={0}
-                            ref={inputRef}
-                            autofocus={true}
-                            v-model:value={inputValue.value}
-                            onUpdateValue={(v: number) => {
-                                inputValue.value = v;
-                            }}
-                            onBlur={handleChange}
-                        />
-                    ) : (
-                        props.value
-                    ),
-                );
         },
     });
 
@@ -357,7 +281,13 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-data-table :row-key="(rowData:any) => rowData.id" :columns="columns" :data="tableData" :loading="loading"></n-data-table>
+        <n-data-table
+            :row-key="(rowData:any) => rowData.id"
+            :columns="columns"
+            :data="tableData"
+            :loading="loading"
+            :bordered="true"
+            :single-line="false"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
             <n-space justify="space-between">
