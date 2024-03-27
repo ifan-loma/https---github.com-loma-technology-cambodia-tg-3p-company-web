@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-27 14:05:03
+ * @LastEditTime: 2024-03-27 14:11:21
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -290,15 +290,16 @@
             :single-line="false"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
-            <n-space justify="space-between">
+            <n-space>
                 <n-form-item label-width="auto" :label="$t('保级天数')" path="degradeDuePeriod" require-mark-placement="left">
                     <n-space vertical>
                         <n-input-number
                             v-model:value="searchFrom.degradeDuePeriod"
                             min="0"
                             :precision="0"
+                            :show-button="false"
                             :placeholder="$t('请输入保级天数')"
-                            class="!w-220">
+                            class="!w-120">
                             <template #suffix>
                                 {{ $t('天') }}
                             </template>
@@ -311,16 +312,18 @@
                         v-model:value="searchFrom.dailyRewardMultiplier"
                         :placeholder="$t('请输入每日奖励打码倍率')"
                         min="0"
-                        :precision="0"
-                        class="!w-220"></n-input-number>
+                        :show-button="false"
+                        :precision="3"
+                        class="!w-160"></n-input-number>
                 </n-form-item>
                 <n-form-item label-width="140" :label="$t('升级奖励打码倍率')" path="upgradeRewardMultiplier" require-mark-placement="left">
                     <n-input-number
                         v-model:value="searchFrom.upgradeRewardMultiplier"
                         :placeholder="$t('请输入升级奖励打码倍率')"
                         min="0"
-                        :precision="0"
-                        class="!w-220"></n-input-number>
+                        :show-button="false"
+                        :precision="3"
+                        class="!w-160"></n-input-number>
                 </n-form-item>
             </n-space>
             <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
