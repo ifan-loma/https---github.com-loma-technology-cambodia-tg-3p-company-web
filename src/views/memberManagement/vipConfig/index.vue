@@ -265,13 +265,12 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-data-table
-            fixedWidth
             :min-height="296"
             :max-height="296"
+            :scroll-x="1920"
             :row-key="(rowData:any) => rowData.id"
             :columns="columns"
             :data="tableData"
-            :flex-height="undefined"
             :loading="loading"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
