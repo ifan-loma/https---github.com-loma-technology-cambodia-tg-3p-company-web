@@ -108,7 +108,7 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="walletSort">
                     <NTag type="success" v-if="params.controlStatus">{{ t('启用') }}</NTag>
-                    <NTag type="warning" v-else>{{ t('维护') }}</NTag>
+                    <NTag type="warning" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')">

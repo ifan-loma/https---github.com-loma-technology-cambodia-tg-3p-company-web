@@ -399,17 +399,16 @@ const enlang = {
     申请人: 'Applicant',
     一审人: 'First instance',
     锁单状态: 'Lock-up state',
-    请输入审核单号: 'Please enter the audit form number',
-    请选择审核操作: 'Please select the review operation',
-    请选择审核状态: 'Please select the review status',
-    请输入申请人: 'Please enter the applicant',
-    请输入一审人: 'Please enter the first instance',
-    请选择锁单状态: 'Please select the lock single status',
-    请输入溢出账号: 'Please enter the overflow account',
     一审审核人: 'A reviewer of the first instance',
     一审通过: 'Pass the first instance',
     开始时间: 'Starting time',
     结束时间: 'End Time',
+    '一审审核（待处理）': 'First-instance review (pending)',
+    '一审审核（处理中）': 'First-instance review (under processing)',
+    结单查看: 'Statement view',
+    审核处理: 'Review',
+    一审拒绝: 'Rejects in the first instance',
+    未锁定: 'Unlock',
 };
 
 export { enlang };

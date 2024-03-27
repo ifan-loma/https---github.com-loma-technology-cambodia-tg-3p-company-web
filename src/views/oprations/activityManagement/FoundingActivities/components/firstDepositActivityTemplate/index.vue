@@ -9,7 +9,8 @@
     const { t } = useI18n();
     const router = useRoute();
     const id = ref(router.query.id || '');
-    const tabData = ref({
+
+    const PARAMS = {
         basic: {
             id: null,
             activeType: 1,
@@ -38,7 +39,9 @@
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
         content: { activeDetails: null },
-    });
+    };
+
+    const tabData = ref(cloneDeep(PARAMS));
 
     const tabRef = ref<any>();
 
@@ -74,6 +77,7 @@
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                tabData.value = cloneDeep(PARAMS);
             } finally {
                 setLoading(false);
             }
@@ -104,15 +108,12 @@
 
 <template>
     <n-space vertical class="mb-10">
-        <n-space inline>
-            <h1 class="text-20">{{ $t('活动模板：首存活动') }}</h1>
-            <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
-                <template #icon>
-                    <TheIcon icon="ant-design:check-circle-outlined" />
-                </template>
-                {{ $t('全部保存') }}
-            </n-button>
-        </n-space>
+        <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
+            <template #icon>
+                <TheIcon icon="ant-design:check-circle-outlined" />
+            </template>
+            {{ $t('全部保存') }}
+        </n-button>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component

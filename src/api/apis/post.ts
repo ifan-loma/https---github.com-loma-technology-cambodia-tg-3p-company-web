@@ -5,6 +5,7 @@ const METHODS = 'post';
 const UAA_PREFIX = '/api-uaa/';
 const COMPANY_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
+const AGENT_PREFIX = '/agent-backend-center/';
 const USER_PREFIX = '/api-user/';
 const GAME_PREFIX = '/game-api-center/';
 
@@ -334,6 +335,12 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
     method: METHODS,
 });
+
+export const queryAgentOverflowGetAll = makeRequest<any>({
+    url: AGENT_PREFIX + 'agent/overflow/getAll',
+    method: METHODS,
+});
+
 export const postonlineWithdrawalAccountManagement = makeRequest<
     Request_API.OnlineWithdrawalAccountManagementRes,
     Request_API.OnlineWithdrawalAccountManagementParams
