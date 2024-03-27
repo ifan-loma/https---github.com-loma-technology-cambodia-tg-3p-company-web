@@ -955,8 +955,8 @@ declare namespace Request_API {
     interface CommonSearchParams {
         pageNum: number;
         pageSize: number;
-        startTime: string;
-        endTime: string;
+        startTime?: string;
+        endTime?: string;
     }
 
     interface BankSearchParams extends CommonSearchParams {
@@ -1019,45 +1019,59 @@ declare namespace Request_API {
 
     interface PaymentTypeSearchParams extends CommonSearchParams {
         status?: number | string;
+        channelStatus?: number | string | boolean;
         paymentMethodId?: number | string;
         paymentChannelId?: number | string;
         paymentCompany?: string;
         currencyId?: number | string;
+        currencyCode?: string;
         vendorId?: number | string;
         vendorName?: number | string;
         channelName?: string;
         paymentTypeId?: number | string;
         paymentType?: string;
+        depositTypeId?: number | string;
     }
 
     interface PaymentType extends ModelInterface {
         displayName?: string;
         paymentTypeId?: string;
-        paymentCompany?: string;
-        paymentChannelId?: string;
+        paymentType?: number;
+        paymentCompany?: string | null;
+        paymentCompanyId?: number | null;
+        paymentChannelId?: number | string | null;
         channelName?: string;
+        paymentChannel?: string;
         vendorId?: number;
+        paymentVendorsId?: number;
+        paymentVendorId?: number;
         payerId?: number;
-        depositTypeId?: number;
+        depositTypeId?: number | null;
         depositType?: string;
         currencyId?: number;
-        currency?: string;
-        individualLimitMin?: number;
-        individualLimitMax?: number;
+        currencyCode?: string;
+        individualMin?: number;
+        individualMax?: number;
         fixedAmount?: number;
         dailyLimit?: number;
         singleLimit?: number;
+        singleLimitMinAmount?: number;
+        singleLimitMaxAmount?: number;
         weighting?: number;
         publicKey?: string;
         privateKey?: string;
         requestUrl?: string;
         fallbackUrl?: string;
         resultUrl?: string;
+        remarks?: string;
         remark?: string;
         status?: number | string | boolean;
-        sort?: number;
+        channelStatus?: number | string | boolean;
+        sort?: number | null;
+        order?: number;
         superscript?: string;
         depositPageSignature?: string;
+        depositTabConfigId?: number | null;
         depositTabId?: number;
         lastOperationTime?: string;
         lastOperation?: string;
@@ -1106,10 +1120,12 @@ declare namespace Request_API {
     }
 
     interface DisbursementSearchParams extends CommonSearchParams {
-        searchType?: number;
-        searchInput?: string;
-        orderNumber?: string;
+        accountType?: number;
+        userAccount?: string;
+        orderId?: number | null;
         searchTimeType?: number;
+        createStartDate?: string;
+        createEndDate?: string;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;

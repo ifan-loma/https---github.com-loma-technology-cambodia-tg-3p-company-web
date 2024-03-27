@@ -1,11 +1,14 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    // import { postSaveIp, putupdateIP } from '@/api';
+    import { saveOrUpdateDepositType } from '@/api';
 
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.PaymentType>;
+
+        currencySelectList: Partial<Request_API.allCurrenciesRes>[];
+        depositTabSelectList: Partial<Request_API.DepositTab>[];
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -16,20 +19,13 @@
 
     const initialParams: Request_API.PaymentType = {
         id: null,
-        paymentTypeId: undefined,
-        paymentChannelId: undefined,
-        vendorId: undefined,
+        depositType: '',
+        depositTabConfigId: null,
         currencyId: undefined,
-        individualLimitMin: undefined,
-        individualLimitMax: undefined,
-        fixedAmount: undefined,
-        weighting: undefined,
-        publicKey: '',
-        privateKey: '',
-        requestUrl: '',
-        fallbackUrl: '',
-        resultUrl: '',
-        remark: '',
+        displayName: '',
+        sort: null,
+        status: false,
+        superscript: '',
     };
 
     const { t } = useI18n();
@@ -38,30 +34,47 @@
         title: [t('新增存款类型'), t('编辑存款类型')],
     });
 
-    const { formRef, submit } = useCustomForm();
+    const { formRef, submit, validate } = useCustomForm();
 
     const { params, generateParams, initParams } = useParams<Request_API.PaymentType>(initialParams, props);
 
     const rules: FormRules = {
-        paymentTypeId: [
+        depositType: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付类型不能为空'),
+                message: t('存款类型不能为空'),
             },
         ],
-        paymentChannelId: [
+        depositTabConfigId: [
             {
+                type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付通道不能为空'),
+                message: t('存款页签不能为空'),
             },
         ],
-        vendorId: [
+        currencyId: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('支付币种不能为空'),
+            },
+        ],
+        displayName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付厂商不能为空'),
+                message: t('显示名称不能为空'),
+            },
+        ],
+        sort: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('排序不能为空'),
             },
         ],
     };
@@ -69,8 +82,8 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('编辑支付类型') : t('新增支付类型'), duration: 1000 });
+            isEdit.value ? await saveOrUpdateDepositType({ params: params.value }) : await saveOrUpdateDepositType({ params: params.value });
+            window.$notification?.success({ title: isEdit.value ? t('编辑存款类型') : t('新增存款类型'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -87,64 +100,37 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-1000" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :x-gap="12" :cols="2">
-                <n-grid-item>
-                    <n-form-item :label="$t('支付类型')" path="paymentTypeId">
-                        <n-select v-model:value="params.paymentTypeId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付通道')" path="paymentChannelId">
-                        <n-select v-model:value="params.paymentChannelId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付厂商')" path="vendorId">
-                        <n-select v-model:value="params.vendorId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付币种')" path="currencyId">
-                        <n-select v-model:value="params.currencyId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('单笔限额')" path="individualLimit">
-                        <n-input-number class="w-45%" v-model:value="params.individualLimitMin" :min="0" :showButton="false" :precision="2" />
-                        <span class="w-10% text-center">~</span>
-                        <n-input-number class="w-45%" v-model:value="params.individualLimitMax" :min="0" :showButton="false" :precision="2" />
-                    </n-form-item>
-                    <n-form-item :label="$t('固定金额')" :required="true" path="fixedAmount">
-                        <n-input v-model:value="params.fixedAmount" :placeholder="$t('支持多个金额，用，分隔')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('权重')" path="weighting">
-                        <n-input-number class="w-100%" v-model:value="params.weighting" :min="0" :showButton="false" :precision="0" />
-                    </n-form-item>
-                </n-grid-item>
-                <n-grid-item>
-                    <n-form-item :label="$t('公钥')" path="publicKey">
-                        <n-input v-model:value="params.publicKey" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('私钥')" path="privateKey">
-                        <n-input v-model:value="params.privateKey" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('请求url')" path="requestUrl">
-                        <n-input v-model:value="params.requestUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('回调url')" path="fallbackUrl">
-                        <n-input v-model:value="params.fallbackUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('结果url')" path="resultUrl">
-                        <n-input v-model:value="params.resultUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('备注')">
-                        <n-input
-                            type="textarea"
-                            v-model:value="params.remark"
-                            :maxlength="200"
-                            :placeholder="$t('200字以内')"
-                            :autosize="{
-                                minRows: 4,
-                                maxRows: 6,
-                            }"
-                            show-count />
-                    </n-form-item>
-                </n-grid-item>
-            </n-grid>
+            <n-form-item :label="$t('存款类型')" path="depositType">
+                <n-input v-model:value="params.depositType" :placeholder="$t('请输入存款类型')" />
+            </n-form-item>
+            <n-form-item :label="$t('存款页签')" path="depositTabConfigId">
+                <n-select v-model:value="params.depositTabConfigId" :options="depositTabSelectList" label-field="pageSignature" value-field="id" />
+            </n-form-item>
+            <n-form-item :label="$t('支付币种')" path="currencyId">
+                <n-select v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
+            </n-form-item>
+            <n-form-item :label="$t('显示名称')" path="displayName">
+                <n-input v-model:value="params.displayName" :placeholder="$t('请输入显示名称')" />
+            </n-form-item>
+            <n-form-item :label="$t('排序')" path="sort">
+                <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入排序')" />
+            </n-form-item>
+            <n-form-item :label="$t('状态')" :required="true" path="status">
+                <n-radio-group v-model:value="params.status" name="status">
+                    <n-space>
+                        <n-radio :value="true">{{ $t('开启') }}</n-radio>
+                        <n-radio :value="false">{{ $t('关闭') }}</n-radio>
+                    </n-space>
+                </n-radio-group>
+            </n-form-item>
+            <n-form-item :label="$t('银行图标')" path="superscript">
+                <Customupload v-model:src="params.superscript" @finish="validate" />
+                <div class="text-12 color-#d03030">
+                    {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
+                </div>
+            </n-form-item>
         </CustomForm>
     </CustomModal>
 </template>

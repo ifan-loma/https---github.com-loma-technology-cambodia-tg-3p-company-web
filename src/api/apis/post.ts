@@ -287,13 +287,38 @@ export const updateDepositTabStatus = makeRequest<null, Request_API.DepositTab>(
     method: METHODS,
 });
 
+export const saveOrUpdateDepositType = makeRequest<null, Request_API.PaymentType>({
+    url: MERCHANT_PREFIX + 'onlineDepositTypeManager/edit',
+    method: METHODS,
+});
+
 export const depositChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
     url: MERCHANT_PREFIX + 'depositChannelManager/list',
     method: METHODS,
 });
 
+export const saveOrUpdateDepositChannel = makeRequest<null, Request_API.PaymentType>({
+    url: MERCHANT_PREFIX + 'depositChannelManager/edit',
+    method: METHODS,
+});
+
+export const editDepositChannelStatus = makeRequest<null, Request_API.PaymentType>({
+    url: MERCHANT_PREFIX + 'depositChannelManager/editStatus',
+    method: METHODS,
+});
+
 export const payoutChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
     url: COMPANY_PREFIX + 'payout/channel/list',
+    method: METHODS,
+});
+
+export const addPayoutChannel = makeRequest<null, Request_API.PaymentType>({
+    url: COMPANY_PREFIX + 'payout/channel/add',
+    method: METHODS,
+});
+
+export const updatePayoutChannel = makeRequest<null, Request_API.PaymentType>({
+    url: COMPANY_PREFIX + 'payout/channel/update',
     method: METHODS,
 });
 
@@ -322,6 +347,16 @@ export const getPaymentTypeSelectlList = makeRequest<Request_API.Payer[]>({
     method: METHODS,
 });
 
+export const getDepositTypeSelectlList = makeRequest<Request_API.PaymentType[]>({
+    url: MERCHANT_PREFIX + 'onlineDepositTypeManager/selectList',
+    method: METHODS,
+});
+
+export const getDepositTabSelectlList = makeRequest<Request_API.DepositTab[]>({
+    url: MERCHANT_PREFIX + 'depositTabConfig/selectList',
+    method: METHODS,
+});
+
 export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>({
     url: MERCHANT_PREFIX + 'currency/currencySelectList',
     method: METHODS,
@@ -341,5 +376,10 @@ export const updateVipManagementConfig = ({ params }) => {
 
 export const postOperationLogPageDropdown = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
+    method: METHODS,
+});
+
+export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({
+    url: MERCHANT_PREFIX + 'financiaOffline/findAllFinanciaOfflineDisbursement',
     method: METHODS,
 });

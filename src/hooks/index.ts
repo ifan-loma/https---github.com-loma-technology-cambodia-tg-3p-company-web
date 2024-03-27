@@ -29,6 +29,8 @@ import usePaymentChannelSelectList from './usePaymentChannelSelectList';
 import usePayerSelectList from './usePayerSelectList';
 import useCurrencySelectList from './useCurrencySelectList';
 import usePaymentTypeSelectList from './usePamentTypeSelectList';
+import useDepositTypeSelectList from './useDepositTypeSelectList';
+import useDepositTabSelectList from './useDepositTabSelectList';
 
 export {
     useBoolean,
@@ -62,4 +64,6 @@ export {
     usePayerSelectList,
     useCurrencySelectList,
     usePaymentTypeSelectList,
+    useDepositTypeSelectList,
+    useDepositTabSelectList,
 };

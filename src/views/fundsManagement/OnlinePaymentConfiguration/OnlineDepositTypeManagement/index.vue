@@ -1,30 +1,23 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { onlineDepositTypeList, changeStatusOfOnlineDepositType } from '@/api';
-    import { useList, usePaymentChannelSelectList, usePayerSelectList, useCurrencySelectList, usePaymentTypeSelectList } from '@/hooks';
+    import { useList, useCurrencySelectList, useDepositTypeSelectList, useDepositTabSelectList } from '@/hooks';
 
     const { t } = useI18n();
-
-    const { paymentChannelSelectList } = usePaymentChannelSelectList();
-    const { payerSelectList } = usePayerSelectList();
     const { currencySelectList } = useCurrencySelectList();
-    const { paymentTypeSelectList } = usePaymentTypeSelectList();
+    const { depositTypeSelectList } = useDepositTypeSelectList();
+    const { depositTabSelectList } = useDepositTabSelectList();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        paymentTypeId: '',
-        paymentType: '',
-        paymentChannelId: '',
         currencyId: '',
         status: '',
-        vendorId: '',
-        vendorName: '',
-        channelName: '',
-        startTime: '',
-        endTime: '',
+        depositTypeId: '',
+        // startTime: '',
+        // endTime: '',
     });
 
     const STATUS = [
@@ -33,32 +26,8 @@
         { value: 0, label: t('禁用') },
     ];
 
-    const PAYMENT_Channel = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('paymentChannel0') },
-        { value: 1, label: t('paymentChannel2') },
-    ];
-
-    const SUPPORT_CURRENCY = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('currency0') },
-        { value: 1, label: t('currency1') },
-    ];
-
-    // const PAYMENT_VENDORS = [
-    //     { value: '', label: t('全部') },
-    //     { value: 0, label: t('vendor0') },
-    //     { value: 1, label: t('vendor1') },
-    // ];
-
-    const PAYMENT_TYPE = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('paymentType0') },
-        { value: 1, label: t('paymentType1') },
-    ];
-
     const {
-        range,
+        // range,
         showModel,
         dataList,
         tableLoading,
@@ -69,7 +38,7 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        handleupdateRange,
+        // handleupdateRange,
         getData,
     } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
         params,
@@ -149,12 +118,6 @@
             align: 'center',
         },
         {
-            title: t('角标'),
-            key: 'superscript',
-            width: 150,
-            align: 'center',
-        },
-        {
             title: t('存款页签'),
             key: 'depositPageSignature',
             width: 150,
@@ -175,11 +138,21 @@
             },
         },
         {
+            title: t('图标'),
+            key: 'superscript',
+            width: 150,
+            align: 'center',
+            render(row) {
+                return <CustomImage src={row.superscript}></CustomImage>;
+            },
+        },
+        {
             title: t('最后更新时间'),
             key: 'lastOperationTime',
             align: 'center',
             width: 200,
         },
+
         {
             title: t('操作人'),
             key: 'lastOperation',
@@ -215,14 +188,6 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
                 <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
-                <n-select
-                    class="w-150"
-                    v-model:value="params.paymentChannelId"
-                    :options="[{ id: '', channelName: t('全部') }, ...paymentChannelSelectList].push()"
-                    label-field="channelName"
-                    value-field="id" />
-            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
                 <n-select
                     class="w-150"
@@ -231,33 +196,15 @@
                     label-field="currencyName"
                     value-field="id" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('存款类型')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.vendorId"
-                    :options="[{ id: '', payerName: t('全部') }, ...payerSelectList]"
-                    label-field="payerName"
+                    v-model:value="params.depositTypeId"
+                    :options="[{ id: '', displayName: t('全部') }, ...depositTypeSelectList]"
+                    label-field="displayName"
                     value-field="id" />
             </n-form-item>
-            <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
-                <n-select
-                    class="w-150"
-                    v-model:value="params.paymentTypeId"
-                    :options="[{ id: '', payerName: t('全部') }, ...paymentTypeSelectList]"
-                    label-field="payerName"
-                    value-field="id" />
-            </n-form-item>
-            <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
-            </n-form-item>
+
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -285,7 +232,7 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" :currencySelectList="currencySelectList" :depositTabSelectList="depositTabSelectList" />
     </CommonPage>
 </template>
 
