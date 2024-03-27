@@ -1495,24 +1495,27 @@ declare namespace Request_API {
         upgradeRewardMultiplier: number;
         displayToggle: number;
     }
+
+    interface configurations {
+        name: string;
+        VIP1: number;
+        VIP2: number;
+        VIP3: number;
+        VIP4: number;
+        VIP5: number;
+        VIP6: number;
+        VIP7: number;
+        VIP8: number;
+        VIP9: number;
+        VIP10: number;
+        status: number;
+        loading: false;
+    }
+
     interface getVipManageconfigRes {
         displayToggle: number;
         rules: never[];
-        configurations: {
-            name: string;
-            VIP1: number;
-            VIP2: number;
-            VIP3: number;
-            VIP4: number;
-            VIP5: number;
-            VIP6: number;
-            VIP7: number;
-            VIP8: number;
-            VIP9: number;
-            VIP10: number;
-            status: number;
-            loading: false;
-        }[];
+        configurations: configurations[];
         degradeDuePeriod: number;
         dailyRewardMultiplier: number;
         upgradeRewardMultiplier: number;
@@ -1540,6 +1543,19 @@ declare namespace Request_API {
         languageCode: string;
         messageTitle: string;
         messageContent: string;
+    }
+
+    interface languageListType {
+        content: string;
+        languageCode: string;
+        languageIcon: string;
+        languageId: number;
+        languageName: string;
+        merchantCode: string;
+        merchantId: number;
+        merchantName: string;
+        status: number;
+        isRequired: boolean;
     }
 
     interface UpdateConfigurationParams {}

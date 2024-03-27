@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-26 15:03:49
+ * @LastEditTime: 2024-03-26 19:05:12
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -29,19 +29,7 @@
         displayToggle: 0,
     });
 
-    interface languageListType {
-        content: string;
-        languageCode: string;
-        languageIcon: string;
-        languageId: number;
-        languageName: string;
-        merchantCode: string;
-        merchantId: number;
-        merchantName: string;
-        status: number;
-    }
-
-    const languageList = ref<languageListType[]>([]);
+    const languageList = ref<Request_API.languageListType[]>([]);
 
     const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: any) => void }) => {
         return [
@@ -151,22 +139,7 @@
         },
     });
 
-    interface tableDataType {
-        name: string;
-        VIP1: number;
-        VIP2: number;
-        VIP3: number;
-        VIP4: number;
-        VIP5: number;
-        VIP6: number;
-        VIP7: number;
-        VIP8: number;
-        VIP9: number;
-        VIP10: number;
-        status: number;
-        loading: false;
-    }
-    const tableData = ref<tableDataType[]>([]);
+    const tableData = ref<Request_API.configurations[]>([]);
 
     const getData = async () => {
         loading.value = true;
