@@ -1512,6 +1512,7 @@ declare namespace Request_API {
         vipNine: number;
         vipTen: number;
         displaySwitch: number;
+        loading?: boolean;
     }
 
     interface getVipManageconfigRes {
