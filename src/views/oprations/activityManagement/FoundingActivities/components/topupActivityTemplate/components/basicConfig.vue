@@ -8,8 +8,8 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
-    const rangeShowtime = ref<any>('');
-    const rangeActivityTime = ref<any>('');
+    const rangeShowtime = ref<any>();
+    const rangeActivityTime = ref<any>();
     const showTime = ref<any>(null);
     const activityTime = ref<any>(null);
     const { t } = useI18n();
@@ -25,7 +25,7 @@
         activityTimeEnd: '',
         showDatetimeStart: '',
         showDatetimeEnd: '',
-        activeType: 4,
+        activeType: 5,
         status: 1,
         id: null,
     });
@@ -34,10 +34,8 @@
 
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
-        mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
-        showDatetimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
-        activityTimeStart: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'], type: 'date' }],
+        detailUrl: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
+        mainTitleCn: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
     };
 
     const activityObjects = [
@@ -48,13 +46,13 @@
     const updateParentData = () => {
         emit('update:data', params.value, 'basic');
     };
+
     const generateParams = () => {
-        if (props && props.curItemdetail) {
+        if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail[key];
             }
         }
-
         if (params.value.periodType) {
             showTime.value = params.value.showDatetimeStart !== '' ? params.value.showDatetimeStart : null;
             activityTime.value = params.value.activityTimeStart !== '' ? params.value.activityTimeStart : null;
@@ -71,6 +69,7 @@
                     : null;
         }
     };
+
     const updateActivityTimeRange = (v: string[] | string) => {
         params.value.activityTimeStart = v[0] + ' 00:00:00';
         params.value.activityTimeEnd = v[1] + ' 23:59:59';
@@ -81,11 +80,11 @@
         params.value.showDatetimeEnd = v[1] + ' 23:59:59';
         updateParentData();
     };
-    const updateActivityTimeRange2 = (v: string[] | string) => {
+    const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;
         updateParentData();
     };
-    const updateShowtimeRange2 = (v: string[] | string) => {
+    const updateShowtimeRange2 = (v: string) => {
         params.value.showDatetimeStart = v;
         updateParentData();
     };
@@ -145,7 +144,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
-                <n-form-item-gi :span="10" :label="$t('活动对象')">
+                <n-form-item-gi :span="6" :label="$t('导入名单')">
                     <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
