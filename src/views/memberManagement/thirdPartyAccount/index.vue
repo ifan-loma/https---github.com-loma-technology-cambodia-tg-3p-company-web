@@ -101,8 +101,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.accountType" :options="ACCOUNTTYPE" class="w-240" />
-                <n-input v-model:value="params.account" :placeholder="$t('请输入账号')" />
+                <n-input-group>
+                    <n-select v-model:value="params.accountType" :options="ACCOUNTTYPE" class="w-240" />
+                    <CustomInput v-model:value="params.account" :placeholder="$t('请输入账号')" />
+                </n-input-group>
             </n-form-item>
             <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.gamePlatform" :options="GAMEPLATFORM" filterable class="w-160" />
