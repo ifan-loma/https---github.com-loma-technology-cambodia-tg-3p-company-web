@@ -33,8 +33,8 @@
 
     const STATUS = [
         { value: '', label: t('全部') },
-        { value: true, label: t('启用') },
-        { value: false, label: t('禁用') },
+        { value: 1, label: t('启用') },
+        { value: 0, label: t('禁用') },
     ];
 
     const PAYMENT_CHANNEL = ref<Request_API.PaymentType[]>([]);
