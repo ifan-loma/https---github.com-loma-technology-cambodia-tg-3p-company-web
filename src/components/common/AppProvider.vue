@@ -23,23 +23,10 @@
             console.error('Error setting device ID:', error);
         }
     };
-    const _fetchIpRegion = async () => {
-        try {
-            const response = await fetch(userStore.getIPUrl);
-            if (!response.ok) {
-                throw new Error('Failed to fetch IP location');
-            }
-            const data = await response.json();
-            userStore.setIpLocation(data.region);
-        } catch (error) {
-            console.error('Error fetching IP location:', error);
-            userStore.setIpLocation('');
-        }
-    };
+
     onMounted(() => {
         handleWindowResize();
         setUserDeviceId();
-        _fetchIpRegion();
         window.addEventListener('resize', handleWindowResize);
     });
 

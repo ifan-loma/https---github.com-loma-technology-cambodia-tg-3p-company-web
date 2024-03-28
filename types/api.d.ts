@@ -17,7 +17,6 @@ declare namespace Request_API {
         grant_type: string;
         account_type: string;
         deviceId?: string;
-        login_area?: string;
         merchant_code: string;
     }
     interface loginResult {
