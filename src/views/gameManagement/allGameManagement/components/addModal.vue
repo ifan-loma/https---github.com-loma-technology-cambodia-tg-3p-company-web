@@ -128,7 +128,7 @@
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="sort">
                     <NTag type="success" v-if="params.gameEnable === 0">{{ t('启用') }}</NTag>
                     <NTag type="success" v-if="params.gameEnable === 1">{{ t('维护') }}</NTag>
-                    <NTag type="warning" v-else>{{ t('维护') }}</NTag>
+                    <NTag type="warning" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
