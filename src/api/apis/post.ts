@@ -354,3 +354,14 @@ export const queryMemberThirdAccountList = makeRequest<any>({
     url: MEMBER_PREFIX + '/merchant/member/third/account/list',
     method: METHODS,
 });
+
+//会员列表查询
+export const queryMemberList = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/list',
+    method: METHODS,
+});
+//修改会员状态
+export const updateMemberStatus = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/modify/status',
+    method: METHODS,
+});

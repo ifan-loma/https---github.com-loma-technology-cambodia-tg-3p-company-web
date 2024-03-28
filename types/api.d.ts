@@ -474,6 +474,7 @@ declare namespace Request_API {
     }
 
     interface merchantListRes {
+        [x: string]: any;
         id: number;
         merchantCode: string;
         merchantName: string;
@@ -1588,4 +1589,31 @@ declare namespace Request_API {
     }
 
     interface OnlineWithdrawalAccountManagementRes {}
+
+    interface memberListParams {
+        pageNum: number;
+        pageSize: number;
+        memberAccount: string;
+        basicAgent: string;
+        registrationDateStart: string;
+        registrationDateEnd: string;
+        memberStatus: string;
+    }
+
+    interface memberListRes {
+        memberId: number;
+        memberAccount: string;
+        basicAgentId: number;
+        basicAgent: string;
+        referrer: string;
+        vipLevel: string;
+        phoneNumber: string;
+        phoneCode: string;
+        centerBalance: number;
+        withdrawAmount: string;
+        pendingCashbackAmount: number;
+        remainingTurnovers: string;
+        registerDate: string;
+        status: number;
+    }
 }
