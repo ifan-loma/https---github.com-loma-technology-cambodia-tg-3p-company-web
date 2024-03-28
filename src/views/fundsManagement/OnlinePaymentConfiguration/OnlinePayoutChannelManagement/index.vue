@@ -224,7 +224,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('线上出款通道') }}
+                {{ $t('新增线上出款通道') }}
             </n-button>
         </n-space>
         <CustomdataTable

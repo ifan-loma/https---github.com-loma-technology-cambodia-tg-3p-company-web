@@ -20,12 +20,12 @@
         id: null,
         currencyCode: undefined,
         paymentCompanyId: null,
-        // paymentCompany: 'test',
+        paymentCompany: '',
         channelName: '',
         sort: undefined,
-        channelStatus: undefined,
-        singleLimitMinAmount: undefined,
-        singleLimitMaxAmount: undefined,
+        channelStatus: 0,
+        singleLimitMinAmount: 0,
+        singleLimitMaxAmount: 0,
         remark: '',
     };
 
@@ -120,6 +120,16 @@
     const handleInit = () => {
         props.curItemdetail.id ? generateParams() : handleInitParams();
     };
+    watch(
+        () => params.value.paymentCompanyId,
+        val => {
+            if (Number.isInteger(val)) {
+                params.value.paymentCompany = props.payerSelectList.filter(item => item.id === val)[0].payerName;
+            } else {
+                params.value.paymentCompany = '';
+            }
+        },
+    );
 </script>
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
