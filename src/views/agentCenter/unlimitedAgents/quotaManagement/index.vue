@@ -7,149 +7,136 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\quotaManagement\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postgetAllQuota } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
-        pageNum: 1,
+    const params = ref<Request_API.GetAllQuotaParams>({
         pageSize: 20,
-        userId: '',
-        operationStartDate: '',
-        operationEndDate: '',
+        pageNum: 1,
+        agentAccountName: '',
+        applicationPeriodFrom: '',
+        applicationPeriodTo: '',
     });
 
-    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const {
+        dataList,
+        showModel,
+        handleShowModal,
+        range,
+        tableLoading,
+        handleReset,
+        pagination,
+        searchLoading,
+        handleQuery,
+        resetLoading,
+        handleupdateRange,
+    } = useList<Request_API.GetAllQuotaParams, Request_API.GetAllQuotaRes>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postgetAllQuota,
+        rangeOptions: ['applicationPeriodFrom', 'applicationPeriodTo'],
     });
 
-    const dataList = ref([
+    const columns: DataTableColumns<Request_API.GetAllQuotaRes> = [
         {
-            operationPageName: '34324',
-            operationType: '23423',
+            title: t('代理账号'),
+            key: 'agentAccName',
+            align: 'center',
         },
-    ]);
+        {
+            title: t('层级 '),
+            key: 'agentLevel',
+            align: 'center',
+            render(row: Request_API.GetAllQuotaRes) {
+                switch (row.agentLevel) {
+                    case 0:
+                        return t('genearal agent');
+                    case 1:
+                        return t('regional agent');
+                    case 2:
+                        return t('basic agenty');
+                    case 3:
+                        return t('agent');
 
-    const createColumns = ({ review }: { review: (rowData: any) => void }): DataTableColumns<Request_API.operationLogResult> => {
-        return [
-            {
-                title: t('代理账号'),
-                key: 'operationPageName',
-                align: 'center',
+                    default:
+                        return '-';
+                }
             },
-            {
-                title: t('层级 '),
-                key: 'operationType',
-                align: 'center',
-            },
-            {
-                title: t('代理上级账号'),
-                key: 'operationDescription',
-                align: 'center',
-            },
-            {
-                title: t('押金本金'),
-                key: 'operated',
-                align: 'center',
-            },
-            {
-                title: t('佣金比例'),
-                key: 'operationTime',
-                align: 'center',
-            },
-            {
-                title: t('剩余押金额度'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('押金额度预警比例'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('状态'),
-                key: 'status',
-                align: 'center',
-                render(rowData: any) {
-                    return rowData.status;
-                },
-            },
-            {
-                title: t('操作人'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('最近操作时间'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('备注'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('操作'),
-                fixed: 'right',
-                key: 'operationBefore',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NSpace justify="center">
-                            <IconButton text={t('编辑押金额度预警比例')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
-                            <IconButton text={t('编辑押金本金')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
-                            <IconButton text={t('重置押金额度')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
-                        </NSpace>
-                    );
-                },
-            },
-        ];
-    };
-    const columns = createColumns({
-        review(rowData: any) {
-            auditShow.value = true;
-            console.log(rowData);
-        },
-    });
-
-    const status = ref(0);
-    const statusList = [
-        {
-            label: t('全部'),
-            value: 0,
         },
         {
-            label: t('待审核'),
-            value: 1,
+            title: t('代理上级账号'),
+            key: 'parentAgentId',
+            align: 'center',
         },
         {
-            label: t('审核通过'),
-            value: 2,
+            title: t('押金本金'),
+            key: 'depositAmount',
+            align: 'center',
         },
         {
-            label: t('审核拒绝'),
-            value: 3,
+            title: t('佣金比例'),
+            key: 'commissionRatio',
+            align: 'center',
+        },
+        {
+            title: t('剩余押金额度'),
+            key: 'remainingAmount',
+            align: 'center',
+        },
+        {
+            title: t('押金额度预警比例'),
+            key: 'depositAmountWarningRatio',
+            align: 'center',
+        },
+        {
+            title: t('状态'),
+            key: 'state',
+            align: 'center',
+            render(rowData: any) {
+                return rowData.state;
+            },
+        },
+        {
+            title: t('操作人'),
+            key: 'createdBy',
+            align: 'center',
+        },
+        {
+            title: t('最近操作时间'),
+            key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('备注'),
+            key: 'remarks',
+            align: 'center',
+        },
+        {
+            title: t('操作'),
+            fixed: 'right',
+            key: 'id',
+            align: 'center',
+            render(rowData: any) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton text={t('编辑押金额度预警比例')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
+                        <IconButton text={t('编辑押金本金')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
+                        <IconButton text={t('重置押金额度')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
+                    </NSpace>
+                );
+            },
         },
     ];
-
-    const auditShow = ref(false);
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.agentAccountName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
