@@ -25,7 +25,7 @@
             showDatetimeEnd: '',
             status: 1,
             fileUrl: '',
-            showDevice: [],
+            showDevice: [] as number[],
         },
         rule: {
             activeTemplateRule: {
@@ -73,8 +73,9 @@
             setLoading(true);
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
-                    if (tab.showDevice) {
-                        tab.showDevice = tab.showDevice.toString();
+                    console.log('tab-', tab);
+                    if (tab['showDevice']) {
+                        tab['showDevice'] = tab['showDevice'].toString();
                     }
                     return { ...acc, ...tab };
                 }, {});
