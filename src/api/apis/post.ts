@@ -382,3 +382,7 @@ export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_A
     url: AGENT_PREFIX + 'agent/quota/getAllQuota',
     method: METHODS,
 });
+export const posupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
+    url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
+    method: METHODS,
+});

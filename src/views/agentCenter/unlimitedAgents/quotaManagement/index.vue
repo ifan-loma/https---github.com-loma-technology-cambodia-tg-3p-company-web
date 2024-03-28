@@ -82,6 +82,9 @@
             title: t('佣金比例'),
             key: 'commissionRatio',
             align: 'center',
+            render(rowData: any) {
+                return rowData.commissionRatio + '%';
+            },
         },
         {
             title: t('剩余押金额度'),
@@ -92,6 +95,9 @@
             title: t('押金额度预警比例'),
             key: 'depositAmountWarningRatio',
             align: 'center',
+            render(rowData: any) {
+                return rowData.depositAmountWarningRatio + '%';
+            },
         },
         {
             title: t('状态'),
@@ -126,8 +132,8 @@
                     <NSpace justify="center">
                         <IconButton
                             text={t('编辑押金额度预警比例')}
-                            icon="ant-design:profile"
-                            type="warning"
+                            icon="ant-design:percentage-outlined"
+                            type="info"
                             onClick={() => {
                                 handleShowModal(rowData);
                                 type.value = 'editWarningAmount';
@@ -135,8 +141,8 @@
                         />
                         <IconButton
                             text={t('编辑押金本金')}
-                            icon="ant-design:profile"
-                            type="warning"
+                            icon="ant-design:money-collect-outlined"
+                            type="success"
                             onClick={() => {
                                 handleShowModal(rowData);
                                 type.value = 'editDepositAmount';
@@ -144,7 +150,7 @@
                         />
                         <IconButton
                             text={t('重置押金额度')}
-                            icon="ant-design:profile"
+                            icon="ant-design:reload-outlined"
                             type="warning"
                             onClick={() => {
                                 handleShowModal(rowData);

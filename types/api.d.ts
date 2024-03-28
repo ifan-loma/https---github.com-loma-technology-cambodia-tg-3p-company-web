@@ -17,7 +17,6 @@ declare namespace Request_API {
         grant_type: string;
         account_type: string;
         deviceId?: string;
-        login_area?: string;
         merchant_code: string;
     }
     interface loginResult {
@@ -1675,10 +1674,10 @@ declare namespace Request_API {
         agentAccName: string;
         agentLevel: number;
         parentAgentId: number;
-        depositAmount: number;
+        depositAmount: number | string;
         commissionRatio: number;
         remainingAmount: number;
-        depositAmountWarningRatio: number;
+        depositAmountWarningRatio: number | string;
         state: number;
         remarks: string;
     }
