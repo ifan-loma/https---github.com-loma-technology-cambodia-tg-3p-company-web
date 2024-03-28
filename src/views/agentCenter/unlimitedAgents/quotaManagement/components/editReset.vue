@@ -63,26 +63,30 @@
 <template>
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
-            <n-form-item :label="$t('代理账号')">{{ props.curItemdetail.agentAccName }}</n-form-item>
-            <n-form-item :label="$t('申请时间')">{{ props.curItemdetail.registeredTime }}</n-form-item>
-            <n-form-item :label="$t('社交账号类型')">{{ props.curItemdetail.socialAccountType }}</n-form-item>
-            <n-form-item :label="$t('社交账号')">{{ props.curItemdetail.socialAccount }}</n-form-item>
-            <n-form-item :label="$t('佣金比例')">{{ props.curItemdetail.commissionRatio }}%</n-form-item>
-            <n-form-item :label="$t('已交保证金')">{{ props.curItemdetail.depositAmount }}</n-form-item>
-            <n-form-item :label="$t('新增下级权限')" path="subordinatePermissions">
-                <n-radio-group v-model:value="params.subordinatePermissions">
-                    <n-space>
-                        <n-radio :value="0">{{ $t('无') }}</n-radio>
-                        <n-radio :value="1">{{ $t('有') }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <n-form-item :label="$t('状态')">
-                <n-select v-model:value="params.state" :options="statusList"></n-select>
-            </n-form-item>
-            <n-form-item :label="$t('备注')" path="remarks">
-                <n-input v-model:value="params.remarks" type="textarea"></n-input>
-            </n-form-item>
+            <template v-if="type === 'editWarningAmount'">
+                <n-form-item :label="$t('当前押金预警比例')">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('修改押金预警比例')">
+                    <n-input-number class="w-100%" v-model:value="params.demandFlow" :min="0" :showButton="false" :precision="2" :max="100" />
+                </n-form-item>
+            </template>
+            <template v-else-if="type === 'editDepositAmount'">
+                <n-form-item :label="$t('当前押金本金')">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('修改押金本金')" path="remarks">
+                    <CustomInput v-model="params.applyTime"></CustomInput>
+                </n-form-item>
+
+                <n-form-item :label="$t('备注')" path="remarks">
+                    <n-input v-model:value="params.remarks" type="textarea"></n-input>
+                </n-form-item>
+            </template>
+            <template v-else>
+                <n-form-item :label="$t('剩余押金额度')">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('应交押金额度')">{{ props.curItemdetail.registeredTime }}</n-form-item>
+                <div class="f-c-c">{{ $t('是否重置押金额度') }}</div>
+                <n-form-item :label="$t('备注')" path="remarks">
+                    <n-input v-model:value="params.remarks" type="textarea"></n-input>
+                </n-form-item>
+            </template>
         </CustomForm>
     </CustomModal>
 </template>

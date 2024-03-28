@@ -144,6 +144,12 @@
             },
         },
         {
+            title: t('Game Code'),
+            key: 'gameCode',
+            width: 150,
+            align: 'center',
+        },
+        {
             title: t('最后更新人'),
             key: 'updatedBy',
             width: 150,
