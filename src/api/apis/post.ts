@@ -5,7 +5,7 @@ const METHODS = 'post';
 const UAA_PREFIX = '/api-uaa/';
 const COMPANY_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
-const AGENT_PREFIX = '/agent-backend-center/';
+const AGENT_PREFIX = 'agent-backend-center/';
 const USER_PREFIX = '/api-user/';
 const GAME_PREFIX = '/game-api-center/';
 const MEMBER_PREFIX = 'member-backend/';
@@ -364,4 +364,15 @@ export const queryMemberList = makeRequest({
 export const updateMemberStatus = makeRequest({
     url: MEMBER_PREFIX + 'merchant/member/modify/status',
     method: METHODS,
+});
+
+export const postupdateFinanciaOfflineDisbursement = makeRequest<null, Request_API.UpdateFinanciaOfflineDisbursementParams>({
+    url: MERCHANT_PREFIX + 'financiaOffline/updateFinanciaOfflineDisbursement',
+    method: METHODS,
+});
+export const postgetAllAgentOverflowAuditListing = makeRequest<
+    Request_API.GetAllAgentOverflowAuditListingRes,
+    Request_API.GetAllAgentOverflowAuditListingParams
+>({
+    url: AGENT_PREFIX + 'agent/overflow/audit/getAllAgentAuditLog',
 });

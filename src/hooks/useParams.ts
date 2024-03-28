@@ -17,6 +17,7 @@ export default function useParams<T>(data: T, props?: any) {
 
     const handleInit = () => {
         if (props) {
+            console.log('props', props);
             props.curItemdetail && props.curItemdetail.id ? generateParams() : initParams();
         }
     };
