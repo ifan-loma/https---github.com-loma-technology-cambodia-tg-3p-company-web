@@ -1671,4 +1671,22 @@ declare namespace Request_API {
         remarks: string;
         subordinatePermissions: number | string;
     }
+    interface GetAllQuotaRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        depositAmount: number;
+        commissionRatio: number;
+        remainingAmount: number;
+        depositAmountWarningRatio: number;
+        state: number;
+        remarks: string;
+    }
+    interface GetAllQuotaParams {
+        pageNum: number;
+        pageSize: number;
+        agentAccountName?: string;
+        applicationPeriodFrom?: string;
+        applicationPeriodTo?: string;
+    }
 }

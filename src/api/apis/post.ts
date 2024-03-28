@@ -375,4 +375,10 @@ export const postgetAllAgentOverflowAuditListing = makeRequest<
     Request_API.GetAllAgentOverflowAuditListingParams
 >({
     url: AGENT_PREFIX + 'agent/overflow/audit/getAllAgentAuditLog',
+    method: METHODS,
+});
+
+export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_API.GetAllQuotaParams>({
+    url: AGENT_PREFIX + 'agent/quota/getAllQuota',
+    method: METHODS,
 });
