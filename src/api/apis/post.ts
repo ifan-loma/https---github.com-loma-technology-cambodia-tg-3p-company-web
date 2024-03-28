@@ -335,6 +335,12 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
     method: METHODS,
 });
+
+export const queryAgentOverflowGetAll = makeRequest<any>({
+    url: AGENT_PREFIX + 'agent/overflow/getAll',
+    method: METHODS,
+});
+
 export const postonlineWithdrawalAccountManagement = makeRequest<
     Request_API.OnlineWithdrawalAccountManagementRes,
     Request_API.OnlineWithdrawalAccountManagementParams
@@ -343,7 +349,7 @@ export const postonlineWithdrawalAccountManagement = makeRequest<
     method: METHODS,
 });
 export const postupdateFinanciaOfflineDisbursement = makeRequest<null, Request_API.UpdateFinanciaOfflineDisbursementParams>({
-    url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    url: MERCHANT_PREFIX + 'financiaOffline/updateFinanciaOfflineDisbursement',
     method: METHODS,
 });
 export const postgetAllAgentOverflowAuditListing = makeRequest<

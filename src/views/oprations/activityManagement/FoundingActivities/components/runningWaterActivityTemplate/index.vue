@@ -36,6 +36,7 @@
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 vipLevel: null,
+                incentiveMethods: 0,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -109,15 +110,12 @@
 
 <template>
     <n-space vertical class="mb-10">
-        <n-space inline>
-            <h1 class="text-20">{{ $t('活动模板：首存活动') }}</h1>
-            <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
-                <template #icon>
-                    <TheIcon icon="ant-design:check-circle-outlined" />
-                </template>
-                {{ $t('全部保存') }}
-            </n-button>
-        </n-space>
+        <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
+            <template #icon>
+                <TheIcon icon="ant-design:check-circle-outlined" />
+            </template>
+            {{ $t('全部保存') }}
+        </n-button>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component

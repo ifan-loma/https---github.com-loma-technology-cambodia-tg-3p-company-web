@@ -16,9 +16,9 @@
     const { formRef, validate } = useCustomForm();
     const params = ref({
         vipLevel: null,
-        activeVenues: null,
+        activeVenues: [] as any[],
+        incentives: [] as any[],
         incentiveMethods: 0,
-        incentives: [],
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
@@ -184,7 +184,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button @click="addRow" type="info" :loading="loading">
+                <n-button @click="addRow" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>

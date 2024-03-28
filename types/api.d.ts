@@ -1512,6 +1512,7 @@ declare namespace Request_API {
         vipNine: number;
         vipTen: number;
         displaySwitch: number;
+        loading?: boolean;
     }
 
     interface getVipManageconfigRes {
@@ -1582,14 +1583,27 @@ declare namespace Request_API {
         protocol: string;
         latestOperator: string;
         agentName: string;
-        accountType: number | null;
-        status: number | string;
+        accountType: string;
+        status: string;
     }
 
-    interface OnlineWithdrawalAccountManagementRes extends ModelInterface {}
+    interface OnlineWithdrawalAccountManagementRes extends ModelInterface {
+        accountType: string;
+        agentId: number;
+        bankAliasName: string;
+        bindingStatus: true;
+        huionePayId: string;
+        orderId: string;
+        protocol: string;
+        status: number;
+        userName: string;
+        withdrawalRemark: string;
+        loading?: boolean;
+    }
     interface UpdateFinanciaOfflineDisbursementParams {
         id?: number | null;
         status?: number;
+        bindingStatus?: number;
         withdrawalRemark?: string;
     }
 

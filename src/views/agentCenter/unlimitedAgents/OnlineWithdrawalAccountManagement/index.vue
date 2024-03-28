@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\OnlineWithdrawalAccountManagement\index.vue
 -->
 <script lang="tsx" setup>
-    import { postonlineWithdrawalAccountManagement } from '@/api';
+    import { postonlineWithdrawalAccountManagement, postupdateFinanciaOfflineDisbursement } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace, NSwitch, NButton } from 'naive-ui';
@@ -16,8 +16,8 @@
 
     const statusList = [
         { value: '', label: t('全部') },
-        { value: 1, label: t('启用中') },
-        { value: 0, label: t('禁用中') },
+        { value: '1', label: t('启用中') },
+        { value: '0', label: t('禁用中') },
     ];
 
     const protocolList = [
@@ -27,11 +27,11 @@
         { label: 'ERC20', value: 'ERC20' },
     ];
     const accountTypeList = [
-        { label: '全部', value: 0 },
-        { label: 'Cash withdraw from bank', value: 1 },
-        { label: 'Virtual coin', value: 2 },
-        { label: 'Huione pay', value: 3 },
-        { label: ' Principle deposit withdrawal', value: 4 },
+        { label: '全部', value: '' },
+        { label: 'Cash withdraw from bank', value: '1' },
+        { label: 'Virtual coin', value: '2' },
+        { label: 'Huione pay', value: '3 ' },
+        { label: ' Principle deposit withdrawal', value: '4' },
     ];
 
     const params = ref<Request_API.OnlineWithdrawalAccountManagementParams>({
@@ -41,103 +41,127 @@
         protocol: '',
         latestOperator: '',
         agentName: '',
-        accountType: 1,
+        accountType: '',
         status: '',
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList } = useList<
-        Request_API.OnlineWithdrawalAccountManagementParams,
-        Request_API.OnlineWithdrawalAccountManagementRes
-    >({
+    const {
+        tableLoading,
+        handleReset,
+        pagination,
+        searchLoading,
+        handleQuery,
+        resetLoading,
+        dataList,
+        showModel,
+        handleShowModal,
+        curItemdetail,
+        getData,
+    } = useList<Request_API.OnlineWithdrawalAccountManagementParams, Request_API.OnlineWithdrawalAccountManagementRes>({
         params,
         queryMethod: postonlineWithdrawalAccountManagement,
     });
-    const createColumns = ({ unbind }: { unbind: () => void }): DataTableColumns<Request_API.OnlineWithdrawalAccountManagementRes> => {
-        return [
-            {
-                title: t('代理账号'),
-                key: 'userName',
-                align: 'center',
-            },
-            {
-                title: t('账号类型 '),
-                key: 'accountType',
-                align: 'center',
-            },
-            {
-                title: t('别名'),
-                key: 'huionePayId',
-                align: 'center',
-            },
-            {
-                title: t('虚拟币账号地址'),
-                key: 'operated',
-                align: 'center',
-            },
-            {
-                title: t('协议'),
-                key: 'operationTime',
-                align: 'center',
-            },
-            {
-                title: t('账号新增时间'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('最近操作人'),
-                key: 'operationBefore',
-                align: 'center',
-            },
-            {
-                title: t('最近操作时间'),
-                key: 'status',
-                align: 'center',
-            },
-            {
-                title: t('账号状态'),
-                key: 'status',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NSpace justify="center">
-                            <NSwitch v-model:value={rowData.status} />
-                            <NButton type={rowData.status ? 'success' : 'error'} text>
-                                {rowData.status ? t('启用中') : t('禁用中')}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-            },
-            {
-                title: t('操作'),
-                fixed: 'right',
-                key: 'operationBefore',
-                align: 'center',
-                render() {
-                    return (
-                        <NSpace justify="center">
-                            <IconButton
-                                text={t('解绑')}
-                                icon="ant-design:disconnect-outlined"
-                                type="info"
-                                onClick={() => {
-                                    unbind();
-                                }}
-                            />
-                        </NSpace>
-                    );
-                },
-            },
-        ];
-    };
-
-    const unbindShow = ref(false);
-    const columns = createColumns({
-        unbind() {
-            unbindShow.value = true;
+    const columns: DataTableColumns<Request_API.OnlineWithdrawalAccountManagementRes> = [
+        {
+            title: t('代理账号'),
+            key: 'userName',
+            align: 'center',
         },
-    });
+        {
+            title: t('账号类型 '),
+            key: 'accountType',
+            align: 'center',
+            render(row: Request_API.OnlineWithdrawalAccountManagementRes) {
+                switch (row.accountType) {
+                    case '1':
+                        return t('Cash withdraw from bank');
+                    case '2':
+                        return t('Virtual coin');
+                    case '3':
+                        return t('Huione pay');
+                    case '4':
+                        return t(' Principle deposit withdrawal');
+                    default:
+                        return '';
+                }
+            },
+        },
+        {
+            title: t('别名'),
+            key: 'bankAliasName',
+            align: 'center',
+        },
+        {
+            title: t('虚拟币账号地'),
+            key: 'huionePayId',
+            align: 'center',
+        },
+        {
+            title: t('协议'),
+            key: 'protocol',
+            align: 'center',
+        },
+        {
+            title: t('账号新增时间'),
+            key: 'createdTime',
+            align: 'center',
+        },
+        {
+            title: t('最近操作人'),
+            key: 'updatedBy',
+            align: 'center',
+        },
+        {
+            title: t('最近操作时间'),
+            key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('账号状态'),
+            key: 'status',
+            align: 'center',
+            render(row: any) {
+                return (
+                    <NSpace justify="center">
+                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} loading={row.loading} />
+                        <NButton type={row.status ? 'success' : 'error'} text>
+                            {row.status ? t('启用中') : t('禁用中')}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+        },
+        {
+            title: t('操作'),
+            fixed: 'right',
+            key: 'bindingStatus',
+            align: 'center',
+            render(row) {
+                return row.bindingStatus ? (
+                    <NSpace justify="center">
+                        <IconButton
+                            text={t('解绑')}
+                            icon="ant-design:disconnect-outlined"
+                            type="info"
+                            onClick={() => {
+                                handleShowModal(row);
+                            }}
+                        />
+                    </NSpace>
+                ) : null;
+            },
+        },
+    ];
+    const handleStatus = async (rowData: Request_API.OnlineWithdrawalAccountManagementRes) => {
+        rowData.loading = true;
+        try {
+            await postupdateFinanciaOfflineDisbursement({ params: { id: Number(rowData.id), status: Number(!rowData.status) } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.status = Number(!rowData.status);
+        } finally {
+            rowData.loading = false;
+        }
+    };
 </script>
 
 <template>
@@ -182,7 +206,7 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-        <unbind v-model:show="unbindShow" />
+        <unbind v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 
