@@ -5,8 +5,10 @@ const METHODS = 'post';
 const UAA_PREFIX = '/api-uaa/';
 const COMPANY_PREFIX = '/api-company-backend/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
+const AGENT_PREFIX = '/agent-backend-center/';
 const USER_PREFIX = '/api-user/';
 const GAME_PREFIX = '/game-api-center/';
+const MEMBER_PREFIX = 'member-backend/';
 
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
     url: UAA_PREFIX + 'oauth/validate/prelogin',
@@ -334,10 +336,21 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     url: MERCHANT_PREFIX + 'merchant/operationLogDropdown',
     method: METHODS,
 });
+
+export const queryAgentOverflowGetAll = makeRequest<any>({
+    url: AGENT_PREFIX + 'agent/overflow/getAll',
+    method: METHODS,
+});
+
 export const postonlineWithdrawalAccountManagement = makeRequest<
     Request_API.OnlineWithdrawalAccountManagementRes,
     Request_API.OnlineWithdrawalAccountManagementParams
 >({
     url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    method: METHODS,
+});
+
+export const queryMemberThirdAccountList = makeRequest<any>({
+    url: MEMBER_PREFIX + '/merchant/member/third/account/list',
     method: METHODS,
 });
