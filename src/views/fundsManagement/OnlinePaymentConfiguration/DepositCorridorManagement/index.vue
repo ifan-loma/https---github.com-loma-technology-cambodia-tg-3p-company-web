@@ -3,7 +3,14 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { depositChannelList, editDepositChannelStatus } from '@/api';
-    import { useList, usePaymentChannelSelectList, usePayerSelectList, useCurrencySelectList, usePaymentTypeSelectList, useDepositTypeSelectList } from '@/hooks';
+    import {
+        useList,
+        usePaymentChannelSelectList,
+        usePayerSelectList,
+        useCurrencySelectList,
+        usePaymentTypeSelectList,
+        useDepositTypeSelectList,
+    } from '@/hooks';
 
     const { t } = useI18n();
 
@@ -136,7 +143,7 @@
         },
         {
             title: t('存款类型'),
-            key: 'paymentType',
+            key: 'depositType',
             align: 'center',
             width: 150,
             fixed: 'left',
@@ -266,7 +273,7 @@
                     value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-input v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.vendorName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
@@ -305,8 +312,7 @@
             :paymentChannelSelectList="paymentChannelSelectList"
             :payerSelectList="payerSelectList"
             :currencySelectList="currencySelectList"
-            :depositTypeSelectList="depositTypeSelectList"
-             />
+            :depositTypeSelectList="depositTypeSelectList" />
     </CommonPage>
 </template>
 
