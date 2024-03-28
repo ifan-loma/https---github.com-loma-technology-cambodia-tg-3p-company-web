@@ -144,7 +144,7 @@
             },
         },
         {
-            title: t('Game Code'),
+            title: t('游戏代码'),
             key: 'gameCode',
             width: 150,
             align: 'center',
