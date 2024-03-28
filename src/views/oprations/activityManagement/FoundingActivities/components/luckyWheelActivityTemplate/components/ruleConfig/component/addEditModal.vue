@@ -19,15 +19,15 @@
 
     const Params: any = {
         awardNames: [],
-        awardType: 1,
-        amount: 0,
-        freeWinRatio: 0,
-        superWinRatio: 0,
+        awardType: null,
+        amount: null,
+        freeWinRatio: null,
+        superWinRatio: null,
     };
 
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
+    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('添加奖品'), t('编辑奖品')],
     });
     const { formRef, validate, submit } = useCustomForm();
@@ -36,6 +36,7 @@
     const rules: FormRules = {
         freeWinRatio: [
             {
+                required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
@@ -43,6 +44,7 @@
         ],
         superWinRatio: [
             {
+                required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
@@ -50,12 +52,21 @@
         ],
         amount: [
             {
+                required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
             },
         ],
 
+        awardType: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('请选择奖品类型'),
+            },
+        ],
         image: [
             {
                 required: true,
@@ -113,7 +124,7 @@
                     :path="`awardNames[${index}].detail`"
                     :rule="{
                         required: true,
-                        message: `${$t('请输入标题')}`,
+                        message: `${$t('请输入奖品名称')}`,
                         trigger: ['input', 'blur'],
                         type: 'string',
                     }">

@@ -23,7 +23,7 @@
         formData.append('file', file.file as File);
         fetch(action as string, {
             method: 'POST',
-            headers: headers,
+            headers: headers as any,
             body: formData,
         })
             .then(response => {

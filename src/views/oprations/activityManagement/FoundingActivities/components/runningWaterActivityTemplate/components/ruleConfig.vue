@@ -1,9 +1,7 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type FormItemRule, type FormItemInst, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
+    import { useCustomForm } from '@/hooks';
 
-    const { loading, setLoading } = useLoading();
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
@@ -18,8 +16,8 @@
     const { formRef, validate } = useCustomForm();
     const params = ref({
         vipLevel: null,
-        activeVenues: null,
-        incentives: [],
+        activeVenues: [] as any[],
+        incentives: [] as any[],
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
@@ -139,7 +137,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
-                <n-button @click="addRow" type="info" :loading="loading">
+                <n-button @click="addRow" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>

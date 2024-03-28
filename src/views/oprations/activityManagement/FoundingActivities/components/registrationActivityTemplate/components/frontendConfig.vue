@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
-    import { useLoading } from '@/hooks';
 
     interface Props {
         curItemdetail: any;
@@ -30,7 +29,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传APP列表图表'),
+                message: t('请上传APP列表图'),
             },
         ],
         pcMainPic: [
@@ -44,7 +43,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传PC列表图表'),
+                message: t('请上传PC列表图'),
             },
         ],
     };
@@ -67,13 +66,13 @@
                     <Customupload v-model:src="formData.appMainPic" @finish="validate" />
 
                     <div class="text-12 color-#d03030">
-                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('APP列表图')" path="appListPic" :required="true">
                     <Customupload v-model:src="formData.appListPic" @finish="validate" />
                     <div class="text-12 color-#d03030">
-                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
             </n-grid>
@@ -83,13 +82,13 @@
                 <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcMainPic" :required="true">
                     <Customupload v-model:src="formData.pcMainPic" @finish="validate" />
                     <div class="text-12 color-#d03030">
-                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('PC列表图')" path="pcListPic" :required="true">
                     <Customupload v-model:src="formData.pcListPic" @finish="validate" />
                     <div class="text-12 color-#d03030">
-                        {{ $t('请上传图片！支持png,jpg,图片大小不超过5M') }}
+                        {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
             </n-grid>

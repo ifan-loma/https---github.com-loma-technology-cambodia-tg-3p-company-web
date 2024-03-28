@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
+
     import { useLangStore } from '@/store';
     interface Props {
         curItemdetail: any;
@@ -14,7 +13,7 @@
     const langStore = useLangStore();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const params = ref({ activeDetails: [] });
+    const params = ref({ activeDetails: [] as any[] });
     const updateParentData = () => {
         emit('update:data', params.value, 'content');
     };
@@ -39,6 +38,7 @@
         }
     };
     generateParamsArray();
+
     defineExpose({
         validate,
     });
