@@ -23,6 +23,7 @@
         amount: null,
         freeWinRatio: null,
         superWinRatio: null,
+        image: null,
     };
 
     const { t } = useI18n();

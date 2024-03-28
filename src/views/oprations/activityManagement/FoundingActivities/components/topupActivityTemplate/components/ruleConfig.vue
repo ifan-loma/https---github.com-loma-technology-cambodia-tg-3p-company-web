@@ -4,7 +4,6 @@
 
     interface Props {
         curItemdetail: any;
-        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -15,9 +14,9 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        rechargeAmount: '',
-        getAwardSingleRechargeAmount: '',
-        getAwardDaySumRechargeAmount: '',
+        rechargeAmount: null,
+        getAwardSingleRechargeAmount: null,
+        getAwardDaySumRechargeAmount: null,
         awardProgramme: [],
     };
     const rules: FormRules = {
@@ -36,13 +35,13 @@
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key];
+                params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key] || null;
             }
         }
         for (let i = 0; params.value.awardProgramme.length < 30; i++) {
             params.value.awardProgramme.push({
                 day: i + 1,
-                amount: '',
+                amount: null,
             });
         }
     };
@@ -60,7 +59,7 @@
             <n-form-item :label="$t('参与条件')" :required="true" path="rechargeAmount">
                 <n-input-group>
                     <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
-                    <n-input-number v-model:value="params.rechargeAmount" @change="updateParentData" :showButton="false" />
+                    <n-input-number v-model:value="params.rechargeAmount" @change:value="updateParentData" :showButton="false" />
                     <n-input-group-label>{{ $t('元') }}</n-input-group-label>
                 </n-input-group>
             </n-form-item>
@@ -80,18 +79,18 @@
                 </n-row>
             </n-form-item>
             <n-space>
-                <n-form-item :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount" @change="updateParentData">
+                <n-form-item :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" />
+                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" @change:value="updateParentData" />
                         <n-input-group-label>{{ $t('元') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
                 <span class="h-34 f-c-c">{{ $t('或') }}</span>
-                <n-form-item :required="true" path="getAwardDaySumRechargeAmount" @change="updateParentData">
+                <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('当日累计有效流水≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" />
+                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" @change:value="updateParentData" />
                     </n-input-group>
                 </n-form-item>
             </n-space>
