@@ -196,7 +196,7 @@
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData" path="freeLotteryRatio">
                     <n-input-group>
-                        <CustomInput v-model:value="params.freeLotteryRatio" :placeholder="$t('站点名称')" :style="{ width: '33%' }" />
+                        <CustomInput v-model:value="params.freeLotteryRatio" :style="{ width: '33%' }" />
                         <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
