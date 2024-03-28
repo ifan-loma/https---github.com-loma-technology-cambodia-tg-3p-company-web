@@ -11,7 +11,7 @@
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
-
+    import editReset from './components/editReset.vue';
     const { t } = useI18n();
 
     const params = ref<Request_API.GetAllQuotaParams>({
@@ -21,8 +21,10 @@
         applicationPeriodFrom: '',
         applicationPeriodTo: '',
     });
-
+    const type = ref('');
     const {
+        curItemdetail,
+        getData,
         dataList,
         showModel,
         handleShowModal,
@@ -122,9 +124,33 @@
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑押金额度预警比例')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
-                        <IconButton text={t('编辑押金本金')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
-                        <IconButton text={t('重置押金额度')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
+                        <IconButton
+                            text={t('编辑押金额度预警比例')}
+                            icon="ant-design:profile"
+                            type="warning"
+                            onClick={() => {
+                                handleShowModal(rowData);
+                                type.value = 'editWarningAmount';
+                            }}
+                        />
+                        <IconButton
+                            text={t('编辑押金本金')}
+                            icon="ant-design:profile"
+                            type="warning"
+                            onClick={() => {
+                                handleShowModal(rowData);
+                                type.value = 'editDepositAmount';
+                            }}
+                        />
+                        <IconButton
+                            text={t('重置押金额度')}
+                            icon="ant-design:profile"
+                            type="warning"
+                            onClick={() => {
+                                handleShowModal(rowData);
+                                type.value = 'reset';
+                            }}
+                        />
                     </NSpace>
                 );
             },
@@ -168,6 +194,7 @@
             :data="dataList"
             :remote="true" />
     </CommonPage>
+    <editReset v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :type="type" />
 </template>
 
 <style lang="scss" scoped></style>
