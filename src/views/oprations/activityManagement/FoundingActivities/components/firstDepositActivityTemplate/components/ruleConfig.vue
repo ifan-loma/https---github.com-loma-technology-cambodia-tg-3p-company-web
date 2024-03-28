@@ -172,7 +172,9 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true" path="activeVenues">
-                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change="toggleAllGameVenues">{{ $t('全选') }}</n-checkbox>
+                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @change:checked="toggleAllGameVenues">
+                        {{ $t('全选') }}
+                    </n-checkbox>
                     <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
