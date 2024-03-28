@@ -34,7 +34,7 @@
         activeType: 2,
         status: 1,
         fileKey: '',
-        showDevice: [] as any[],
+        showDevice: [] as any,
         id: null,
     });
 
@@ -78,7 +78,7 @@
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }
-        params.value.showDevice = params.value.showDevice.length ? JSON.parse('[' + params.value.showDevice + ']') : [];
+        params.value.showDevice = params.value.showDevice ? params.value.showDevice.splice(',') : [];
         selectAll.value = params.value.showDevice.length == deviceList.length;
     };
 
