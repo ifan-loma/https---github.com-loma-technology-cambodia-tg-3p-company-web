@@ -474,6 +474,7 @@ declare namespace Request_API {
     }
 
     interface merchantListRes {
+        [x: string]: any;
         id: number;
         merchantCode: string;
         merchantName: string;
@@ -1600,9 +1601,91 @@ declare namespace Request_API {
         protocol: string;
         latestOperator: string;
         agentName: string;
-        accountType: number | null;
-        status: number | string;
+        accountType: string;
+        status: string;
     }
 
     interface OnlineWithdrawalAccountManagementRes {}
+
+    interface memberListParams {
+        pageNum: number;
+        pageSize: number;
+        memberAccount: string;
+        basicAgent: string;
+        registrationDateStart: string;
+        registrationDateEnd: string;
+        memberStatus: string;
+    }
+
+    interface memberListRes {
+        memberId: number;
+        memberAccount: string;
+        basicAgentId: number;
+        basicAgent: string;
+        referrer: string;
+        vipLevel: string;
+        phoneNumber: string;
+        phoneCode: string;
+        centerBalance: number;
+        withdrawAmount: string;
+        pendingCashbackAmount: number;
+        remainingTurnovers: string;
+        registerDate: string;
+        status: number;
+    }
+    interface OnlineWithdrawalAccountManagementRes extends ModelInterface {
+        accountType: string;
+        agentId: number;
+        bankAliasName: string;
+        bindingStatus: true;
+        huionePayId: string;
+        orderId: string;
+        protocol: string;
+        status: number;
+        userName: string;
+        withdrawalRemark: string;
+        loading?: boolean;
+    }
+    interface UpdateFinanciaOfflineDisbursementParams {
+        id?: number | null;
+        status?: number;
+        bindingStatus?: number;
+        withdrawalRemark?: string;
+    }
+
+    interface GetAllAgentOverflowAuditListingParams {
+        pageNum?: number;
+        pageSize?: number;
+        agentAccountName?: string;
+        state: number | string;
+        requestTimeFrom?: string;
+        requestTimeTo?: string;
+    }
+    interface GetAllAgentOverflowAuditListingRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        commissionRatio: number;
+        status: boolean;
+        registeredTime: string;
+        depositAmount: number;
+        quota: number;
+        agentHierarchy: number;
+        socialAccountType: boolean;
+        socialAccount: string;
+        state: number;
+        reviewer: string;
+        reviewTime: string;
+        remarks: string;
+        orderNumber: string;
+        depositAmountWarningRatio: number;
+        subordinatePermissions: boolean;
+    }
+    interface UpdateAgentAuditLogParams {
+        id: number | null;
+        depositAmount?: number;
+        state: number;
+        remarks: string;
+        subordinatePermissions: number | string;
+    }
 }

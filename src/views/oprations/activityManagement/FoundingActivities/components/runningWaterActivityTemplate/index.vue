@@ -25,7 +25,7 @@
             showDatetimeEnd: '',
             status: 1,
             fileUrl: '',
-            showDevice: [],
+            showDevice: [] as number[],
         },
         rule: {
             activeTemplateRule: {
@@ -36,6 +36,7 @@
                     { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 vipLevel: null,
+                incentiveMethods: 0,
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
@@ -72,8 +73,9 @@
             setLoading(true);
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
-                    if (tab.showDevice) {
-                        tab.showDevice = tab.showDevice.toString();
+                    console.log('tab-', tab);
+                    if (tab['showDevice']) {
+                        tab['showDevice'] = tab['showDevice'].toString();
                     }
                     return { ...acc, ...tab };
                 }, {});

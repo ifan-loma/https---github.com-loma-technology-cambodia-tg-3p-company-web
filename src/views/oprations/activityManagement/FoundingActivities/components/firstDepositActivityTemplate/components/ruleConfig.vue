@@ -184,11 +184,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="vipLevel">
-                    <n-select
-                        v-model:value="params.vipLevel"
-                        :placeholder="$t(' 站点名称')"
-                        :options="vipLevelList"
-                        @update:value="updateParentData" />
+                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" @update:value="updateParentData" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
