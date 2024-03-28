@@ -1674,10 +1674,10 @@ declare namespace Request_API {
         agentAccName: string;
         agentLevel: number;
         parentAgentId: number;
-        depositAmount: number;
+        depositAmount: number | string;
         commissionRatio: number;
         remainingAmount: number;
-        depositAmountWarningRatio: number;
+        depositAmountWarningRatio: number | string;
         state: number;
         remarks: string;
     }
