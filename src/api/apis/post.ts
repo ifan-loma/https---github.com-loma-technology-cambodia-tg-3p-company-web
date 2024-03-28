@@ -8,6 +8,7 @@ const MERCHANT_PREFIX = 'merchant-backend-center/';
 const AGENT_PREFIX = '/agent-backend-center/';
 const USER_PREFIX = '/api-user/';
 const GAME_PREFIX = '/game-api-center/';
+const MEMBER_PREFIX = 'member-backend/';
 
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
     url: UAA_PREFIX + 'oauth/validate/prelogin',
@@ -346,5 +347,10 @@ export const postonlineWithdrawalAccountManagement = makeRequest<
     Request_API.OnlineWithdrawalAccountManagementParams
 >({
     url: MERCHANT_PREFIX + 'financiaOffline/onlineWithdrawalAccountManagement',
+    method: METHODS,
+});
+
+export const queryMemberThirdAccountList = makeRequest<any>({
+    url: MEMBER_PREFIX + '/merchant/member/third/account/list',
     method: METHODS,
 });

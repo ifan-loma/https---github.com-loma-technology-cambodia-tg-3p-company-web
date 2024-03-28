@@ -36,7 +36,7 @@
 </script>
 
 <template>
-    <n-input v-bind="props" v-model:value="inpValue" @blur="blur">
+    <n-input v-bind="props" v-model:value="inpValue" @blur="blur" clearable>
         <template #[slotName] v-for="(slot, slotName) in slots">
             <slot :name="slotName" />
         </template>

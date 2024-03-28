@@ -409,6 +409,7 @@ const enlang = {
     审核处理: 'Review',
     一审拒绝: 'Rejects in the first instance',
     未锁定: 'Unlock',
+    账号类型: 'Account type',
 };
 
 export { enlang };
