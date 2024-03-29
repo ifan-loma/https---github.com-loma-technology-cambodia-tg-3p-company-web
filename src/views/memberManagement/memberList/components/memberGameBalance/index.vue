@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-28 13:10:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-28 14:42:07
+ * @LastEditTime: 2024-03-29 16:13:32
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\memberGameBalance\index.vue
 -->
@@ -53,7 +53,7 @@
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" class="w-500" :hidenfooter="true">
         <n-descriptions label-placement="left" :column="3">
             <n-descriptions-item :label="item.gameName" v-for="(item, index) in walletList" :key="index">
-                <n-space inline justify="center" align="center">
+                <n-flex inline justify="center" align="center">
                     <span v-if="!item.balance">*****</span>
                     <span v-else>{{ item.balance }}</span>
                     <n-button text type="success" :loading="item.loading" @click="getBalance(item)">
@@ -61,7 +61,7 @@
                             <TheIcon icon="ant-design:reload-outlined" :size="18" />
                         </template>
                     </n-button>
-                </n-space>
+                </n-flex>
             </n-descriptions-item>
         </n-descriptions>
         <n-space justify="end" class="mt-30">
