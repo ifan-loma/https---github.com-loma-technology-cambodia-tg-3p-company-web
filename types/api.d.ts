@@ -17,7 +17,6 @@ declare namespace Request_API {
         grant_type: string;
         account_type: string;
         deviceId?: string;
-        login_area?: string;
         merchant_code: string;
     }
     interface loginResult {
@@ -368,8 +367,9 @@ declare namespace Request_API {
         pageNum?: number;
         pageSize?: number;
         userId?: string;
-        operationStartDate: string;
-        operationEndDate: string;
+        operationPage?: string | null;
+        operationIP?: string | null;
+        type?: number;
     }
     interface operationLogResult {
         userId: string;
@@ -1688,5 +1688,23 @@ declare namespace Request_API {
         state: number;
         remarks: string;
         subordinatePermissions: number | string;
+    }
+    interface GetAllQuotaRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        depositAmount: number | string;
+        commissionRatio: number;
+        remainingAmount: number;
+        depositAmountWarningRatio: number | string;
+        state: number;
+        remarks: string;
+    }
+    interface GetAllQuotaParams {
+        pageNum: number;
+        pageSize: number;
+        agentAccountName?: string;
+        applicationPeriodFrom?: string;
+        applicationPeriodTo?: string;
     }
 }

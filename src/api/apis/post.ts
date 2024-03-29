@@ -420,6 +420,16 @@ export const postgetAllAgentOverflowAuditListing = makeRequest<
     Request_API.GetAllAgentOverflowAuditListingParams
 >({
     url: AGENT_PREFIX + 'agent/overflow/audit/getAllAgentAuditLog',
+    method: METHODS,
+});
+
+export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_API.GetAllQuotaParams>({
+    url: AGENT_PREFIX + 'agent/quota/getAllQuota',
+    method: METHODS,
+});
+export const posupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
+    url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
+    method: METHODS,
 });
 
 export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({

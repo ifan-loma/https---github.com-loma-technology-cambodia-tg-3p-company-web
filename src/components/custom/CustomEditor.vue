@@ -12,9 +12,9 @@
     import { Editor, Toolbar } from '@wangeditor/editor-for-vue';
 
     interface Props {
-        height: number;
-        value: string;
-        disabled: boolean;
+        height?: number;
+        value?: string;
+        disabled?: boolean;
     }
 
     interface Emits {

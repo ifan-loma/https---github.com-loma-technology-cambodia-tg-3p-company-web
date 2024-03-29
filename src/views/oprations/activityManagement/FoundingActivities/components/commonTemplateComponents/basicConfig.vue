@@ -4,7 +4,6 @@
     import { downloadTemplate } from '@/utils';
     interface Props {
         curItemdetail: any;
-        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -12,7 +11,6 @@
 
     const props = withDefaults(defineProps<Props>(), {
         curItemdetail: () => ({}),
-        gameVenueList: () => [],
         show: false,
     });
 

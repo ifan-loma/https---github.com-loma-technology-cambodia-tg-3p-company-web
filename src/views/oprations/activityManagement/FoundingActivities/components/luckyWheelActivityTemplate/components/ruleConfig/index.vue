@@ -7,7 +7,6 @@
 
     interface Props {
         curItemdetail: any;
-        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -39,9 +38,9 @@
         showModel.value = true;
     };
     const rules: FormRules = {
-        loginCnt: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        costAmount: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        freeLotteryRatio: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        loginCnt: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        costAmount: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        freeLotteryRatio: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
     };
     const columns = computed(() => {
         const index = [
@@ -148,7 +147,7 @@
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.hotWheelRule[key];
+                params.value[key] = props.curItemdetail.hotWheelRule[key] || null;
             }
             awardData.value = props.curItemdetail.hotWheelRule.awardCos.length ? [...props.curItemdetail.hotWheelRule.awardCos] : [];
         }
@@ -169,17 +168,17 @@
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt" @change="updateParentData">
+                <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt">
                     <n-input-group>
                         <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
-                        <CustomInput v-model:value="params.loginCnt" :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.loginCnt" clearable @change:value="updateParentData" />
                         <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount" @change="updateParentData">
+                <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('每花费') }}</n-input-group-label>
-                        <CustomInput v-model:value="params.costAmount" :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.costAmount" clearable @change:value="updateParentData" />
                         <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
@@ -194,9 +193,9 @@
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" @change="updateParentData" path="freeLotteryRatio">
+                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="freeLotteryRatio">
                     <n-input-group>
-                        <CustomInput v-model:value="params.freeLotteryRatio" :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.freeLotteryRatio" clearable @change:value="updateParentData" />
                         <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
