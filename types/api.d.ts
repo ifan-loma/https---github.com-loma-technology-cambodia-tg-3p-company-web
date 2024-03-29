@@ -1634,6 +1634,11 @@ declare namespace Request_API {
         registerDate: string;
         status: number;
     }
+
+    interface memberGameWalletRes {
+        gameName: string;
+        walletId: number;
+    }
     interface OnlineWithdrawalAccountManagementRes extends ModelInterface {
         accountType: string;
         agentId: number;

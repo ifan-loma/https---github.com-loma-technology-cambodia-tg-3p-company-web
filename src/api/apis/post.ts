@@ -410,7 +410,26 @@ export const updateMemberStatus = makeRequest({
     url: MEMBER_PREFIX + 'merchant/member/modify/status',
     method: METHODS,
 });
-
+//新增会员
+export const addMember = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/add',
+    method: METHODS,
+});
+//编辑会员
+export const updateMember = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/edit',
+    method: METHODS,
+});
+//重置提现密码
+export const resetMemberWithdrawPasswrod = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/reset/withdraw/password',
+    method: METHODS,
+});
+//会员转移
+export const memberTransfer = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/transfer',
+    method: METHODS,
+});
 export const postupdateFinanciaOfflineDisbursement = makeRequest<null, Request_API.UpdateFinanciaOfflineDisbursementParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/updateFinanciaOfflineDisbursement',
     method: METHODS,
