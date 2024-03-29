@@ -49,7 +49,7 @@ export {
     useMerchantsList,
     useAcitvityList,
     useWithdrawalList,
-=    usePayerList,
+    usePayerList,
     useGameVenueList,
     useConstants,
     useGameCategoryList,

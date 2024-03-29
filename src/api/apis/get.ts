@@ -69,7 +69,6 @@ export const geteventAcitivity = makeRequest<Request_API.pageType<Request_API.Ac
     method: METHODS,
 });
 
-=
 export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
     url: PREFIX + 'master/withdrawals/list',
     method: METHODS,
