@@ -122,13 +122,13 @@
                 message: t('收款预警额度不能为空'),
             },
         ],
-        // remarks: [
-        //     {
-        //         required: true,
-        //         trigger: ['blur', 'input'],
-        //         message: t('备注不能为空'),
-        //     },
-        // ],
+        remarks: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('备注不能为空'),
+            },
+        ],
     };
 
     const postData = async () => {

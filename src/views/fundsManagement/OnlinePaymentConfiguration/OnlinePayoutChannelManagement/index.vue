@@ -2,24 +2,21 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { payoutChannelList } from '@/api';
-    import { useList } from '@/hooks';
+    import { payoutChannelList, updatePayoutChannel } from '@/api';
+    import { useList, useCurrencySelectList, usePayerSelectList } from '@/hooks';
 
     const { t } = useI18n();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        status: '',
-        paymentMethodId: '',
+        channelStatus: '',
+        currencyCode: '',
         paymentCompany: '',
-        currencyId: '',
-        vendorId: '',
-        channelName: '',
-        paymentTypeId: '',
-        startTime: '',
-        endTime: '',
     });
+
+    const { currencySelectList } = useCurrencySelectList();
+    const { payerSelectList } = usePayerSelectList();
 
     const STATUS = [
         { value: '', label: t('全部') },
@@ -27,32 +24,8 @@
         { value: 0, label: t('禁用') },
     ];
 
-    const PAYMENT_METHOD = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('paymentMethod0') },
-        { value: 1, label: t('paymentMethod1') },
-    ];
-
-    const SUPPORT_CURRENCY = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('currency0') },
-        { value: 1, label: t('currency1') },
-    ];
-
-    // const PAYMENT_VENDORS = [
-    //     { value: '', label: t('全部') },
-    //     { value: 0, label: t('vendor0') },
-    //     { value: 1, label: t('vendor1') },
-    // ];
-
-    // const PAYMENT_TYPE = [
-    //     { value: '', label: t('全部') },
-    //     { value: 0, label: t('paymentType0') },
-    //     { value: 1, label: t('paymentType1') },
-    // ];
-
     const {
-        range,
+        // range,
         showModel,
         dataList,
         tableLoading,
@@ -63,7 +36,7 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        handleupdateRange,
+        // handleupdateRange,
         getData,
     } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
         params,
@@ -86,7 +59,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -104,7 +77,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
+                        await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -118,58 +91,48 @@
 
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
-            title: t('支付类型'),
-            key: 'paymentTypeId',
-            align: 'center',
-            width: 150,
-            fixed: 'left',
-        },
-        {
             title: t('支付厂商'),
             key: 'paymentCompany',
             width: 150,
             align: 'center',
         },
         {
-            title: t('厂商编码'),
-            key: 'vendorId',
+            title: t('货币类型'),
+            key: 'currencyCode',
             width: 150,
             align: 'center',
         },
         {
-            title: t('支持币种'),
-            key: 'currencyId',
+            title: t('通道名称'),
+            key: 'channelName',
             width: 150,
             align: 'center',
         },
         {
             title: t('单笔限额'),
             key: 'individualLimit',
-            width: 150,
+            width: 250,
             align: 'center',
+            render(row) {
+                return row.singleLimitMinAmount + ' - ' + row.singleLimitMaxAmount;
+            },
         },
-        // {
-        //     title: t('固定金额'),
-        //     key: 'fixedAmount',
-        //     width: 150,
-        //     align: 'center',
-        // },
         {
             title: t('备注信息'),
             key: 'remark',
-            width: 400,
+            width: 300,
             align: 'center',
         },
         {
             title: t('状态'),
-            key: 'status',
+            key: 'channelStatus',
             align: 'center',
-            width: 100,
+            width: 150,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
+                        <div>{!!row.channelStatus ? t('启用') : t('禁用')}</div>
+                        <NSwitch value={!!row.channelStatus} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
             },
@@ -232,27 +195,18 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('出款类型')">
-                <n-select class="w-150" v-model:value="params.paymentMethodId" :options="PAYMENT_METHOD" />
+                <n-select class="w-150" v-model:value="params.channelStatus" :options="STATUS" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
-                <n-select class="w-150" v-model:value="params.currencyId" :options="SUPPORT_CURRENCY" />
+                <n-select
+                    class="w-150"
+                    v-model:value="params.currencyCode"
+                    :options="[{ currencyCode: '', currencyName: t('全部') }, ...currencySelectList]"
+                    label-field="currencyName"
+                    value-field="currencyCode" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
                 <n-input v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
-            </n-form-item>
-            <n-form-item :label="$t('厂商编码')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.vendorId" :placeholder="$t('请输入')" />
-            </n-form-item>
-            <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
@@ -270,7 +224,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('线上出款通道') }}
+                {{ $t('新增线上出款通道') }}
             </n-button>
         </n-space>
         <CustomdataTable
@@ -281,7 +235,12 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <addEditModal
+            v-model:show="showModel"
+            @getData="getData"
+            :curItemdetail="curItemdetail"
+            :payerSelectList="payerSelectList"
+            :currencySelectList="currencySelectList" />
     </CommonPage>
 </template>
 
