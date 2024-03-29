@@ -18,7 +18,7 @@
     } from './components';
     import { getapplicationSetting } from '@/api';
 
-    import { useLoading } from '@/hooks';
+    // import { useLoading } from '@/hooks';
     const { t } = useI18n();
 
     const target = ref(null);
@@ -26,7 +26,7 @@
     const curItemdetail = ref({});
     const showanchor = ref(false);
 
-    const { setLoading, loading } = useLoading();
+    // const { setLoading, loading } = useLoading();
 
     const tabs = [
         { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
@@ -54,21 +54,17 @@
     };
 
     const _getapplicationSetting = async () => {
-        setLoading(true);
+        // setLoading(true);
         try {
             const { datas } = await getapplicationSetting();
             curItemdetail.value = datas;
+            showanchor.value = true;
         } finally {
-            setLoading(false);
+            // setLoading(false);
         }
     };
 
-    onMounted(() => {
-        _getapplicationSetting();
-        setTimeout(() => {
-            showanchor.value = true;
-        }, 100);
-    });
+    _getapplicationSetting();
 </script>
 
 <template>
@@ -93,7 +89,7 @@
                 </n-space>
             </div>
             <div class="w-200px">
-                <div v-if="showanchor">
+                <div v-show="showanchor">
                     <transition name="scale" mode="out-in">
                         <n-anchor
                             v-show="!targetIsVisible"

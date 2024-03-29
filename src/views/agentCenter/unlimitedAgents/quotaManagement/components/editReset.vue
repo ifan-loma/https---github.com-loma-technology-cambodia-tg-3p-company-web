@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
-    import { posupdateQuotaManagementPage } from '@/api';
+    import { postupdateQuotaManagementPage } from '@/api';
     import { cloneDeep } from 'lodash-es';
     interface Props {
         show: boolean;
@@ -47,7 +47,7 @@
             } else {
                 delete data.remarks;
             }
-            await posupdateQuotaManagementPage({ params: data });
+            await postupdateQuotaManagementPage({ params: data });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -75,8 +75,8 @@
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="computedTitle" :handleInit="handleInit" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
             <template v-if="type === 'editWarningAmount'">
-                <n-form-item :label="$t('当前押金预警比例') + ' :'">{{ props.curItemdetail.depositAmountWarningRatio + '%' }}</n-form-item>
-                <n-form-item :label="$t('修改押金预警比例') + ' :'">
+                <n-form-item :label="$t('当前押金预警比例')">{{ props.curItemdetail.depositAmountWarningRatio + '%' }}</n-form-item>
+                <n-form-item :label="$t('修改押金预警比例')">
                     <n-input-number
                         class="w-100%"
                         v-model:value="params.depositAmountWarningRatio"
@@ -88,7 +88,7 @@
             </template>
             <template v-else-if="type === 'editDepositAmount'">
                 <n-form-item :label="$t('当前押金本金')">{{ props.curItemdetail.depositAmount }}</n-form-item>
-                <n-form-item :label="$t('修改押金本金') + ' :'" path="remarks">
+                <n-form-item :label="$t('修改押金本金')" path="remarks">
                     <CustomInput v-model="params.depositAmount"></CustomInput>
                 </n-form-item>
                 <n-form-item :label="$t('备注')" path="remarks">
@@ -96,11 +96,11 @@
                 </n-form-item>
             </template>
             <template v-else>
-                <n-form-item :label="$t('剩余押金额度') + ' :'">{{ props.curItemdetail.agentAccName }}</n-form-item>
-                <n-form-item :label="$t('应交押金额度') + ' :'">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('剩余押金额度')">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('应交押金额度')">{{ props.curItemdetail.agentAccName }}</n-form-item>
                 <span class="f-c-c mb-20">{{ $t('是否重置押金额度') }}</span>
                 <n-space vertical>
-                    <n-form-item :label="$t('备注') + ' :'" path="remarks">
+                    <n-form-item :label="$t('备注')" path="remarks">
                         <n-input v-model:value="params.remarks" type="textarea"></n-input>
                     </n-form-item>
                 </n-space>

@@ -103,7 +103,7 @@
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('存款类型')" path="depositType">
-                <n-input v-model:value="params.depositType" :placeholder="$t('请输入存款类型')" />
+                <CustomInput v-model:value="params.depositType" :placeholder="$t('请输入存款类型')" />
             </n-form-item>
             <n-form-item :label="$t('存款页签')" path="depositTabConfigId">
                 <n-select v-model:value="params.depositTabConfigId" :options="depositTabSelectList" label-field="pageSignature" value-field="id" />
@@ -112,7 +112,7 @@
                 <n-select v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('显示名称')" path="displayName">
-                <n-input v-model:value="params.displayName" :placeholder="$t('请输入显示名称')" />
+                <CustomInput v-model:value="params.displayName" :placeholder="$t('请输入显示名称')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入排序')" />

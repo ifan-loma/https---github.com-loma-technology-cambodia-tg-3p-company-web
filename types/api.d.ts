@@ -1634,6 +1634,11 @@ declare namespace Request_API {
         registerDate: string;
         status: number;
     }
+
+    interface memberGameWalletRes {
+        gameName: string;
+        walletId: number;
+    }
     interface OnlineWithdrawalAccountManagementRes extends ModelInterface {
         accountType: string;
         agentId: number;
@@ -1706,5 +1711,55 @@ declare namespace Request_API {
         agentAccountName?: string;
         applicationPeriodFrom?: string;
         applicationPeriodTo?: string;
+    }
+    interface FindMerchanAgenttListParams extends CommonSearchParams {
+        agentLevel?: number | null;
+        merchantId?: number | null;
+        userType?: number | null;
+        agentStatus?: number | null;
+        userName?: string;
+    }
+    interface FindMerchanAgenttListRes extends ModelInterface {
+        agentAccount: string;
+        agentId: number;
+        agentType: string;
+        baseAgentId: number;
+        centralAgentId: number;
+        del: Boolean;
+        isDel: Boolean;
+        merchantId: number;
+        regionAgentId: number;
+        status: Boolean;
+        subagentCount: number;
+        superiorAgentAccount: string;
+        superiorAgentId: number;
+        teamMemberCount: number;
+        twoFaEnabled: true;
+    }
+
+    interface GetAgentAccountChangesStatementRes extends ModelInterface {
+        agentAccount: string;
+        agentId: 10160;
+        agentType: string;
+        baseAgentId: number;
+        centralAgentId: number;
+        del: Boolean;
+        isDel: Boolean;
+        merchantId: number;
+        regionAgentId: number;
+        status: false;
+        subagentCount: number;
+        superiorAgentAccount: string;
+        superiorAgentId: number;
+        teamMemberCount: number;
+        twoFaEnabled: Boolean;
+    }
+    interface GetAgentAccountChangesStatementParams {
+        agentAccount: string;
+        accountChangeType: number | null;
+        startDate?: string;
+        endDate?: string;
+        pageNum: number;
+        pageSize: number;
     }
 }

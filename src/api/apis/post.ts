@@ -410,7 +410,26 @@ export const updateMemberStatus = makeRequest({
     url: MEMBER_PREFIX + 'merchant/member/modify/status',
     method: METHODS,
 });
-
+//新增会员
+export const addMember = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/add',
+    method: METHODS,
+});
+//编辑会员
+export const updateMember = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/edit',
+    method: METHODS,
+});
+//重置提现密码
+export const resetMemberWithdrawPasswrod = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/reset/withdraw/password',
+    method: METHODS,
+});
+//会员转移
+export const memberTransfer = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/transfer',
+    method: METHODS,
+});
 export const postupdateFinanciaOfflineDisbursement = makeRequest<null, Request_API.UpdateFinanciaOfflineDisbursementParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/updateFinanciaOfflineDisbursement',
     method: METHODS,
@@ -427,12 +446,25 @@ export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_A
     url: AGENT_PREFIX + 'agent/quota/getAllQuota',
     method: METHODS,
 });
-export const posupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
+export const postupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
     url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
     method: METHODS,
 });
 
 export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/findAllFinanciaOfflineDisbursement',
+    method: METHODS,
+});
+
+export const postgetAgentAccountChangesStatement = makeRequest<
+    Request_API.GetAgentAccountChangesStatementParams,
+    Request_API.GetAgentAccountChangesStatementRes
+>({
+    url: AGENT_PREFIX + 'agent/transaction/getAgentAccountChangesStatement',
+    method: METHODS,
+});
+
+export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
+    url: MERCHANT_PREFIX + 'agentRelationships/findMerchanAgenttList',
     method: METHODS,
 });

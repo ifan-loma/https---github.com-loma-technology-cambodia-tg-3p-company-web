@@ -303,13 +303,13 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bankName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.bankName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('银行卡号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
             <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
                 <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />

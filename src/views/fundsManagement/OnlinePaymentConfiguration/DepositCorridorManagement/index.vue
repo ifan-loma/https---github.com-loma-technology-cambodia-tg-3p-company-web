@@ -270,10 +270,10 @@
                     value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-input v-model:value="params.vendorName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.vendorName as string" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
                 <n-select
