@@ -65,7 +65,7 @@
             key: 'memberAccount',
             align: 'center',
             fixed: 'left',
-            width: 180,
+            width: 200,
             render(row) {
                 return (
                     <NFlex justify="center" align="center">
@@ -79,7 +79,7 @@
             title: t('基础代理'),
             key: 'basicAgent',
             align: 'center',
-            width: 140,
+            width: 200,
             render(row) {
                 return (
                     <NButton text type="success">
@@ -92,19 +92,19 @@
             title: t('推荐人'),
             key: 'referrer',
             align: 'center',
-            width: 120,
+            width: 200,
         },
         {
             title: t('VIP等级'),
             key: 'vipLevel',
             align: 'center',
-            width: 120,
+            width: 150,
         },
         {
             title: t('手机号'),
             key: 'phoneNumber',
             align: 'center',
-            width: 170,
+            width: 200,
             render(row: any) {
                 return row.phoneCode + row.phoneNumber;
             },
@@ -119,7 +119,7 @@
             title: t('可提款金额'),
             key: 'withdrawAmount',
             align: 'center',
-            width: 160,
+            width: 150,
         },
         {
             title: t('待领取洗码'),
@@ -144,7 +144,7 @@
             title: t('游戏余额'),
             key: '',
             align: 'center',
-            width: 120,
+            width: 150,
             render(row: any) {
                 return (
                     <NButton text type="success" loading={activeMemberId.value === row.memberId.toString()} onClick={() => queryGameBalance(row)}>
@@ -157,14 +157,14 @@
             title: t('注册时间'),
             key: 'registerDate',
             align: 'center',
-            width: 170,
+            width: 200,
         },
 
         {
             title: t('会员状态'),
             key: 'status',
             align: 'center',
-            width: 120,
+            width: 150,
             render(row: Request_API.memberListRes) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
@@ -412,20 +412,6 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员状态')">
                     <n-select class="w-180" v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" />
                 </n-form-item>
-                <n-space>
-                    <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
-                        <template #icon>
-                            <TheIcon icon="ant-design:search-outlined" />
-                        </template>
-                        {{ $t('查询') }}
-                    </n-button>
-                    <n-button @click="handleReset" type="warning" :loading="resetLoading">
-                        <template #icon>
-                            <TheIcon icon="ant-design:reload-outlined" />
-                        </template>
-                        {{ $t('重置') }}
-                    </n-button>
-                </n-space>
             </n-space>
             <n-space>
                 <n-button @click="handleDialog('clearTurnover')" type="info">
@@ -462,18 +448,28 @@
                     </template>
                     {{ $t('转移会员') }}
                 </n-button>
+                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:search-outlined" />
+                    </template>
+                    {{ $t('查询') }}
+                </n-button>
+                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:reload-outlined" />
+                    </template>
+                    {{ $t('重置') }}
+                </n-button>
             </n-space>
         </n-space>
-        <n-data-table
+        <CustomdataTable
             v-model:checked-row-keys="checkedRowKeys"
-            :row-key="rowKey"
             fixedWidth
-            :single-line="false"
+            :row-key="rowKey"
             :loading="tableLoading"
             :columns="columns"
             :pagination="pagination"
             :data="dataList"
-            :remote="true"
             :summary="createSummary"
             summary-placement="bottom" />
         <memberGameBalance v-model:show="memberGameBalanceShow" :walletList="walletList" :memberId="memberId" />
