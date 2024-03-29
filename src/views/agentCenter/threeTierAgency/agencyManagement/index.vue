@@ -1,52 +1,49 @@
 <script lang="tsx" setup>
-    import { postOperationLogs, postbatchReset2FA } from '@/api';
+    import { posfindMerchanAgenttList, postbatchReset2FA } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
-    import { DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
+    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
 
     const { t } = useI18n();
     const router = useRouter();
 
-    interface paramsType {
-        includingSubordinates: boolean;
-        agentAccount: string;
-        agentType: string;
-        agentStatus: string;
-        creationTimeFrom: string;
-        creationTimeTo: string;
-    }
-
-    interface responseType {
-        id?: string;
-        name?: string;
-        type?: string;
-        volume?: string;
-        status?: boolean;
-    }
-
-    const params = ref<paramsType>({
-        agentAccount: '',
-        includingSubordinates: false,
-        agentType: '0',
-        agentStatus: '0',
-        creationTimeFrom: '',
-        creationTimeTo: '',
+    const params = ref<Request_API.FindMerchanAgenttListParams>({
+        pageNum: 1,
+        pageSize: 20,
+        startTime: '',
+        endTime: '',
+        agentLevel: null,
+        merchantId: null,
+        userType: null,
+        agentStatus: null,
+        userName: '',
     });
 
-    const { curItemdetail, range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } =
-        useList<Partial<paramsType>, responseType>({
-            params,
-            queryMethod: postOperationLogs,
-            rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
-        });
+    const {
+        dataList,
+        curItemdetail,
+        range,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        getData,
+    } = useList<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
+        params,
+        queryMethod: posfindMerchanAgenttList,
+        rangeOptions: ['startTime', 'endTime'],
+    });
 
     const checkedId = ref('');
 
     const AGENTTYPE = {
-        1: '总代',
-        2: '区域代',
-        3: '基层代',
+        3: '是总代',
+        4: '是区域带',
+        5: '是基层代',
     };
 
     //查看详情
@@ -54,22 +51,12 @@
         router.push('/agentCenter/threeTierAgency/agentDetails?id=' + rowData.id);
     };
 
-    const columns = [
-        {
-            type: 'selection',
-            multiple: false,
-            align: 'center',
-            fixed: 'left',
-        },
-        {
-            title: t('设置'),
-            key: 'name',
-            align: 'center',
-            width: '80px',
-        },
+    const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
+        { type: 'selection', multiple: false, align: 'center', fixed: 'left' },
+
         {
             title: t('代理账号'),
-            key: 'type',
+            key: 'agentAccount',
             align: 'center',
         },
         {
@@ -82,17 +69,17 @@
         },
         {
             title: t('上级代理'),
-            key: 'name',
+            key: 'superiorAgentAccount',
             align: 'center',
         },
         {
             title: t('下级代理数'),
-            key: 'name',
+            key: 'subagentCount',
             align: 'center',
         },
         {
             title: t('团队会员数'),
-            key: 'name',
+            key: 'teamMemberCount',
             align: 'center',
         },
         {
@@ -102,11 +89,32 @@
         },
         {
             title: t('创建时间'),
-            key: 'name',
+            key: 'createdTime',
             align: 'center',
         },
         {
             title: t('正常/锁定'),
+            key: 'status',
+            align: 'center',
+            render(rowData: { status: boolean; loading: boolean }) {
+                return (
+                    <NSwitch
+                        value={rowData.status}
+                        loading={rowData.loading}
+                        onUpdateValue={async () => {
+                            rowData.loading = true;
+                            rowData.status = !rowData.status;
+
+                            setTimeout(function () {
+                                rowData.loading = false;
+                            }, 1500);
+                        }}
+                    />
+                );
+            },
+        },
+        {
+            title: t('谷歌验证码'),
             key: 'status',
             align: 'center',
             render(rowData: { status: boolean; loading: boolean }) {
@@ -134,7 +142,7 @@
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
-                        {rowData.agentType.toString() !== '3' ? (
+                        {rowData.agentType !== 3 ? (
                             <IconButton
                                 text={t('佣金分成比')}
                                 icon="ant-design:setting-outlined"
@@ -143,7 +151,7 @@
                             />
                         ) : null}
 
-                        {rowData.agentType.toString() !== '3' ? (
+                        {rowData.agentType !== 3 ? (
                             <IconButton
                                 text={t('转移下级')}
                                 icon="ant-design:merge-outlined"
@@ -159,30 +167,6 @@
             },
         },
     ];
-
-    const tableData = ref([
-        {
-            id: 1,
-            name: 'kk体育',
-            agentType: 1,
-            volume: '1000000',
-            status: false,
-        },
-        {
-            id: 2,
-            name: 'kk体育',
-            agentType: 2,
-            volume: '1000000',
-            status: true,
-        },
-        {
-            id: 2,
-            name: 'kk体育',
-            agentType: 3,
-            volume: '1000000',
-            status: true,
-        },
-    ]);
 
     const agentTypeOptions = [
         { label: '全部', value: '0' },
@@ -277,7 +261,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" path="agentAccount" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.agentAccount" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.userName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('含下级')" path="includingSubordinates" label-placement="left" :show-feedback="false">
                 <n-checkbox v-model:checked="params.includingSubordinates"></n-checkbox>
@@ -336,7 +320,7 @@
             </n-button>
         </n-space>
 
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
         <resetPassword v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
