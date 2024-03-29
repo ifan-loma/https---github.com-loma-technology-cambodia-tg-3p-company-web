@@ -72,6 +72,9 @@
             title: t('佣金账变类型/押金账变类型'),
             key: 'accountChangeType',
             align: 'center',
+            render(row: any) {
+                return accountChangeTypeList.find(r => r.value == row.accountChangeType)?.label;
+            },
         },
         {
             title: t('账变前金额'),

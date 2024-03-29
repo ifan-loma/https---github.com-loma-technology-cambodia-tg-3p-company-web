@@ -8,33 +8,16 @@
     const { t } = useI18n();
     const router = useRouter();
 
-    interface paramsType {
-        includingSubordinates: boolean;
-        agentAccount: string;
-        agentType: string;
-        agentStatus: string;
-        creationTimeFrom: string;
-        creationTimeTo: string;
-    }
-
-    interface responseType {
-        id?: string;
-        name?: string;
-        type?: string;
-        volume?: string;
-        status?: boolean;
-    }
-
     const params = ref<Request_API.FindMerchanAgenttListParams>({
-        // pageNum: 1,
-        // pageSize: 20,
-        // startTime: '',
-        // endTime: '',
-        // agentLevel: null,
-        // merchantId: null,
-        // userType: null,
-        // agentStatus: null,
-        // userName: '',
+        pageNum: 1,
+        pageSize: 20,
+        startTime: '',
+        endTime: '',
+        agentLevel: null,
+        merchantId: null,
+        userType: null,
+        agentStatus: null,
+        userName: '',
     });
 
     const {
@@ -58,9 +41,9 @@
     const checkedId = ref('');
 
     const AGENTTYPE = {
-        1: '总代',
-        2: '区域代',
-        3: '基层代',
+        3: '是总代',
+        4: '是区域带',
+        5: '是基层代',
     };
 
     //查看详情
@@ -69,21 +52,11 @@
     };
 
     const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
-        {
-            type: 'selection',
-            multiple: false,
-            align: 'center',
-            fixed: 'left',
-        },
-        {
-            title: t('设置'),
-            key: 'name',
-            align: 'center',
-            width: '80px',
-        },
+        { type: 'selection', multiple: false, align: 'center', fixed: 'left' },
+
         {
             title: t('代理账号'),
-            key: 'type',
+            key: 'agentAccount',
             align: 'center',
         },
         {
@@ -96,17 +69,17 @@
         },
         {
             title: t('上级代理'),
-            key: 'name',
+            key: 'superiorAgentAccount',
             align: 'center',
         },
         {
             title: t('下级代理数'),
-            key: 'name',
+            key: 'subagentCount',
             align: 'center',
         },
         {
             title: t('团队会员数'),
-            key: 'name',
+            key: 'teamMemberCount',
             align: 'center',
         },
         {
@@ -116,11 +89,32 @@
         },
         {
             title: t('创建时间'),
-            key: 'name',
+            key: 'createdTime',
             align: 'center',
         },
         {
             title: t('正常/锁定'),
+            key: 'status',
+            align: 'center',
+            render(rowData: { status: boolean; loading: boolean }) {
+                return (
+                    <NSwitch
+                        value={rowData.status}
+                        loading={rowData.loading}
+                        onUpdateValue={async () => {
+                            rowData.loading = true;
+                            rowData.status = !rowData.status;
+
+                            setTimeout(function () {
+                                rowData.loading = false;
+                            }, 1500);
+                        }}
+                    />
+                );
+            },
+        },
+        {
+            title: t('谷歌验证码'),
             key: 'status',
             align: 'center',
             render(rowData: { status: boolean; loading: boolean }) {
@@ -148,7 +142,7 @@
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
-                        {rowData.agentType.toString() !== '3' ? (
+                        {rowData.agentType !== 3 ? (
                             <IconButton
                                 text={t('佣金分成比')}
                                 icon="ant-design:setting-outlined"
@@ -157,7 +151,7 @@
                             />
                         ) : null}
 
-                        {rowData.agentType.toString() !== '3' ? (
+                        {rowData.agentType !== 3 ? (
                             <IconButton
                                 text={t('转移下级')}
                                 icon="ant-design:merge-outlined"
