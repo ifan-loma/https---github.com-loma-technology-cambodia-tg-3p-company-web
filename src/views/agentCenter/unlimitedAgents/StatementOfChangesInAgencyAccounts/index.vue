@@ -1,104 +1,121 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-07 10:19:48
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-13 09:12:57
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\RecordOfAgencyTransfers\index.vue
+-->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postgetAgentAccountChangesStatement } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { DataTableColumns, NSpace } from 'naive-ui';
     import { getToday } from '@/utils';
-    import { type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<Request_API.GetAgentAccountChangesStatementParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        account: '', //代理账号
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        agentAccount: '',
+        startDate: getToday().startDate,
+        endDate: getToday().endDate,
+        accountChangeType: null,
     });
-    const dataType = ref('today');
 
-    const timeList = ['全部', 'admin', '财务'].map(v => ({
-        label: v,
-        value: v,
-    }));
-
-    const timeIndex = ref('全部');
-
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const {
+        dataList,
+        range,
+        tableLoading,
+        handleReset,
+        pagination,
+        searchLoading,
+        handleQuery,
+        resetLoading,
+        handleupdateRange,
+        exportLoading,
+        handleExporttable,
+    } = useList<Request_API.GetAgentAccountChangesStatementParams, Request_API.GetAgentAccountChangesStatementRes>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postgetAgentAccountChangesStatement,
+        rangeOptions: ['startDate', 'endDate'],
     });
-
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const accountChangeTypeList = [
+        { value: 0, label: t('取款') },
+        { value: 1, label: t('佣金扣回') },
+        { value: 2, label: t('转账') },
+        { value: 3, label: t('佣金发放') },
+    ];
+    const columns: DataTableColumns<Request_API.GetAgentAccountChangesStatementRes> = [
         {
-            title: t('代理账号'),
-            key: 'operationPageName',
+            title: t('代理账号 '),
+            key: 'agentAccount',
             align: 'center',
         },
         {
-            title: t('上级'),
-            key: 'operationType',
+            title: t('上级代理'),
+            key: 'superior',
             align: 'center',
         },
         {
             title: t('代理层级'),
-            key: 'operationDescription',
+            key: 'agentLevel',
             align: 'center',
         },
         {
             title: t('订单号'),
-            key: 'operated',
+            key: 'orderNo',
             align: 'center',
         },
         {
             title: t('佣金账变类型/押金账变类型'),
-            key: 'operationTime',
+            key: 'accountChangeType',
             align: 'center',
         },
         {
             title: t('账变前金额'),
-            key: 'operationBefore',
+            key: 'originAmount',
             align: 'center',
         },
         {
             title: t('账变金额'),
-            key: 'operationAfter',
+            key: 'updateAmount',
             align: 'center',
         },
         {
             title: t('账变后金额'),
-            key: 'remark',
+            key: 'updatedAmount',
             align: 'center',
         },
         {
             title: t('账变时间'),
-            key: 'remark',
+            key: 'operationTime',
             align: 'center',
         },
         {
             title: t('操作人'),
-            key: 'remark',
+            key: 'operator',
             align: 'center',
         },
         {
             title: t('操作时间'),
-            key: 'remark',
+            key: 'approvalTime',
             align: 'center',
         },
         {
             title: t('备注'),
             key: 'remark',
             align: 'center',
+            ellipsis: {
+                tooltip: true,
+            },
         },
     ];
 
     const _handleReset = () => {
         handleReset;
         initRange();
-        dataType.value = 'today';
     };
 
     const initRange = () => {
@@ -112,10 +129,14 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:vlaue="params.account" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.agentAccount" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
-            <n-form-item :label="$t('账变类型')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择账变类型')" v-model:value="timeIndex" :options="timeList" class="w-160" />
+            <n-form-item :label="$t('账号类型')" label-placement="left" :show-feedback="false">
+                <n-select
+                    :placeholder="$t('请选择账号类型')"
+                    v-model:value="params.accountChangeType"
+                    :options="accountChangeTypeList"
+                    class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -137,8 +158,21 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" />
+                </template>
+                {{ $t('导出') }}
+            </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable
+            fixedWidth
+            :pagination="pagination"
+            :single-line="false"
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :remote="true" />
     </CommonPage>
 </template>
 
