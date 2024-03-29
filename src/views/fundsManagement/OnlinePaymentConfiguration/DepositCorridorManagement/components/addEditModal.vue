@@ -1,35 +1,36 @@
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
+    import type { FormRules, FormItemRule } from 'naive-ui';
     import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    // import { postSaveIp, putupdateIP } from '@/api';
+    import { saveOrUpdateDepositChannel } from '@/api';
 
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.PaymentType>;
+        paymentChannelSelectList: Partial<Request_API.PaymentType>[];
+        payerSelectList: Partial<Request_API.Payer>[];
+        currencySelectList: Partial<Request_API.allCurrenciesRes>[];
+        depositTypeSelectList: Partial<Request_API.PaymentType>[];
     }
+
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
+
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
     const initialParams: Request_API.PaymentType = {
         id: null,
-        paymentTypeId: undefined,
-        paymentChannelId: undefined,
-        vendorId: undefined,
+        depositTypeId: undefined,
+        channelName: '',
+        paymentVendorId: undefined,
         currencyId: undefined,
-        individualLimitMin: undefined,
-        individualLimitMax: undefined,
-        fixedAmount: undefined,
-        weighting: undefined,
-        publicKey: '',
-        privateKey: '',
-        requestUrl: '',
-        fallbackUrl: '',
-        resultUrl: '',
-        remark: '',
+        individualMin: 0,
+        individualMax: 0,
+        status: false,
+        sort: undefined,
+        remarks: '',
     };
 
     const { t } = useI18n();
@@ -42,26 +43,88 @@
 
     const { params, generateParams, initParams } = useParams<Request_API.PaymentType>(initialParams, props);
 
+    const PAYMENT_CHANNEL = ref<Request_API.PaymentType[]>([]);
+
+    watch(
+        () => params.value.paymentTypeId,
+        val => {
+            if (!Number.isInteger(val)) {
+                PAYMENT_CHANNEL.value = props.paymentChannelSelectList;
+            } else {
+                PAYMENT_CHANNEL.value = props.paymentChannelSelectList.filter(item => item.paymentType === val);
+            }
+            params.value.paymentChannelId = null;
+        },
+        { immediate: true },
+    );
+
+    const validateIndividualLimit = (rule: FormItemRule, value: any) => {
+        if (typeof params.value.individualMin !== 'number' && typeof params.value.individualMax !== 'number') {
+            return Promise.reject(new Error(t('最大最小单笔限额必须填数字')));
+        } else if (typeof params.value.individualMin !== 'number') {
+            return Promise.reject(new Error(t('最小单笔限额必须填数字')));
+        } else if (typeof params.value.individualMax !== 'number') {
+            return Promise.reject(new Error(t('最大单笔限额必须填数字')));
+        } else if (params.value.individualMin > params.value.individualMax) {
+            return Promise.reject(new Error(t('最小值不能大于最大值')));
+        } else {
+            return Promise.resolve();
+        }
+    };
+
     const rules: FormRules = {
-        paymentTypeId: [
+        depositTypeId: [
             {
+                type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付类型不能为空'),
+                message: t('存款类型不能为空'),
             },
         ],
-        paymentChannelId: [
+        channelName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付通道不能为空'),
+                message: t('通道名称不能为空'),
             },
         ],
-        vendorId: [
+        paymentVendorId: [
             {
+                type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付厂商不能为空'),
+                message: t('支付商不能为空'),
+            },
+        ],
+        currencyId: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('货币类型不能为空'),
+            },
+        ],
+        individualLimit: [
+            {
+                required: true,
+                validator: validateIndividualLimit,
+                trigger: ['blur', 'input'],
+            },
+        ],
+        sort: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('排序不能为空'),
+            },
+        ],
+        status: [
+            {
+                type: 'boolean',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('通道状态不能为空'),
             },
         ],
     };
@@ -69,8 +132,8 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('编辑支付类型') : t('新增支付类型'), duration: 1000 });
+            isEdit.value ? await saveOrUpdateDepositChannel({ params: params.value }) : await saveOrUpdateDepositChannel({ params: params.value });
+            window.$notification?.success({ title: isEdit.value ? t('编辑存款通道') : t('新增存款通道'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -87,64 +150,65 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-1000" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :x-gap="12" :cols="2">
-                <n-grid-item>
-                    <n-form-item :label="$t('支付类型')" path="paymentTypeId">
-                        <n-select v-model:value="params.paymentTypeId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付通道')" path="paymentChannelId">
-                        <n-select v-model:value="params.paymentChannelId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付厂商')" path="vendorId">
-                        <n-select v-model:value="params.vendorId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('支付币种')" path="currencyId">
-                        <n-select v-model:value="params.currencyId" :options="[]" label-field="paymentTypeName" value-field="id" />
-                    </n-form-item>
-                    <n-form-item :label="$t('单笔限额')" path="individualLimit">
-                        <n-input-number class="w-45%" v-model:value="params.individualLimitMin" :min="0" :showButton="false" :precision="2" />
-                        <span class="w-10% text-center">~</span>
-                        <n-input-number class="w-45%" v-model:value="params.individualLimitMax" :min="0" :showButton="false" :precision="2" />
-                    </n-form-item>
-                    <n-form-item :label="$t('固定金额')" :required="true" path="fixedAmount">
-                        <n-input v-model:value="params.fixedAmount" :placeholder="$t('支持多个金额，用，分隔')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('权重')" path="weighting">
-                        <n-input-number class="w-100%" v-model:value="params.weighting" :min="0" :showButton="false" :precision="0" />
-                    </n-form-item>
-                </n-grid-item>
-                <n-grid-item>
-                    <n-form-item :label="$t('公钥')" path="publicKey">
-                        <n-input v-model:value="params.publicKey" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('私钥')" path="privateKey">
-                        <n-input v-model:value="params.privateKey" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('请求url')" path="requestUrl">
-                        <n-input v-model:value="params.requestUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('回调url')" path="fallbackUrl">
-                        <n-input v-model:value="params.fallbackUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('结果url')" path="resultUrl">
-                        <n-input v-model:value="params.resultUrl" :placeholder="$t('请输入')" />
-                    </n-form-item>
-                    <n-form-item :label="$t('备注')">
-                        <n-input
-                            type="textarea"
-                            v-model:value="params.remark"
-                            :maxlength="200"
-                            :placeholder="$t('200字以内')"
-                            :autosize="{
-                                minRows: 4,
-                                maxRows: 6,
-                            }"
-                            show-count />
-                    </n-form-item>
-                </n-grid-item>
-            </n-grid>
+            <n-form-item :label="$t('货币类型')" path="currencyId">
+                <n-select
+                    v-model:value="params.currencyId"
+                    :options="currencySelectList"
+                    label-field="currencyName"
+                    value-field="id"
+                    :placeholder="$t('请选择货币类型')" />
+            </n-form-item>
+            <n-form-item :label="$t('支付商')" path="paymentVendorId">
+                <n-select
+                    v-model:value="params.paymentVendorId"
+                    :options="payerSelectList"
+                    label-field="payerName"
+                    value-field="id"
+                    :placeholder="$t('请选择支付商')" />
+            </n-form-item>
+            <n-form-item :label="$t('存款类型')" path="depositTypeId">
+                <n-select
+                    v-model:value="params.depositTypeId"
+                    :options="depositTypeSelectList"
+                    label-field="displayName"
+                    value-field="id"
+                    :placeholder="$t('请选择存款类型')" />
+            </n-form-item>
+            <n-form-item :label="$t('通道名称')" path="channelName">
+                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <n-form-item :label="$t('排序')" path="sort">
+                <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入')" />
+            </n-form-item>
+
+            <n-form-item :label="$t('通道状态')" :required="true" path="status">
+                <n-radio-group v-model:value="params.status" name="status">
+                    <n-space>
+                        <n-radio :value="true">{{ $t('开启') }}</n-radio>
+                        <n-radio :value="false">{{ $t('关闭') }}</n-radio>
+                    </n-space>
+                </n-radio-group>
+            </n-form-item>
+
+            <n-form-item :label="$t('单笔限额')" path="individualLimit">
+                <n-input-number class="w-45%" v-model:value="params.individualMin" :min="0" :showButton="false" :precision="2" />
+                <span class="w-10% text-center">~</span>
+                <n-input-number class="w-45%" v-model:value="params.individualMax" :min="0" :showButton="false" :precision="2" />
+            </n-form-item>
+            <n-form-item :label="$t('备注')">
+                <CustomInput
+                    type="textarea"
+                    v-model:value="params.remarks"
+                    :maxlength="200"
+                    :placeholder="$t('200字以内')"
+                    :autosize="{
+                        minRows: 4,
+                        maxRows: 6,
+                    }"
+                    show-count />
+            </n-form-item>
         </CustomForm>
     </CustomModal>
 </template>

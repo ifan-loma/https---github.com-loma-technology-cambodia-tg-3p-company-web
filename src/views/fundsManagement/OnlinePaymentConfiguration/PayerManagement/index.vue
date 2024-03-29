@@ -159,7 +159,7 @@
                 <n-select class="w-150" v-model:value="params.withdrawalStatus" :options="STATUS" />
             </n-form-item>
             <n-form-item :label="$t('商户号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.merchantCode" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.merchantCode" :placeholder="$t('请输入')" />
             </n-form-item>
             <!-- <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

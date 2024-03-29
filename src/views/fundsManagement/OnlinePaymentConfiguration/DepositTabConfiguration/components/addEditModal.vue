@@ -19,7 +19,7 @@
         pageSignature: '',
         pictures: '',
         status: 0,
-        sort: undefined,
+        // sort: undefined,
     };
 
     const { t } = useI18n();
@@ -47,14 +47,14 @@
                 message: t('请上传角标图片'),
             },
         ],
-        sort: [
-            {
-                type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('排序不能为空'),
-            },
-        ],
+        // sort: [
+        //     {
+        //         type: 'number',
+        //         required: true,
+        //         trigger: ['blur', 'input'],
+        //         message: t('排序不能为空'),
+        //     },
+        // ],
     };
 
     const postData = async () => {
@@ -84,7 +84,7 @@
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
             </n-form-item>
             <n-form-item :label="$t('页签名称')" :required="true" path="pageSignature">
-                <n-input v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
+                <CustomInput v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('角标图片')" path="pictures">
                 <Customupload v-model:src="params.pictures" @finish="validate" />
@@ -92,7 +92,7 @@
         </CustomForm>
         <n-space vertical align="center">
             <div class="text-12 color-#d03030">
-                {{ $t('支持格式：jpeg/jpg/webp，且不能超过500kb；w150xh150') }}
+                {{ $t('支持格式：jpeg/jpg/webp, 且不能超过500kb, 图片建议尺寸：w150xh150') }}
             </div>
         </n-space>
     </CustomModal>

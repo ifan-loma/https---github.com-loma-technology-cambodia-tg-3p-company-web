@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { postfindBlackListIps } from '@/api';
+    import { findAllFinanciaOfflineDisbursement } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { addEditModal } from './components';
 
@@ -12,24 +12,25 @@
     const params = ref<Request_API.DisbursementSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        startTime: '',
-        endTime: '',
-        searchType: 1,
-        searchInput: '',
-        orderNumber: '',
-        searchTimeType: 1,
+        createStartDate: '',
+        createEndDate: '',
+        accountType: 1,
+        userAccount: '',
+        orderId: null,
         status: '',
     });
 
     const FILTER_TYPE = [
-        { value: 1, label: t('会员账户') },
-        { value: 2, label: t('银行卡号') },
+        { value: 1, label: t('银行现金') },
+        { value: 2, label: t('虚拟货币') },
+        { value: 3, label: t('huione') },
+        { value: 4, label: t('deposit') },
     ];
 
-    const FILTER_TIME_TYPE = [
-        { value: 1, label: t('创建订单时间') },
-        { value: 2, label: t('出款时间') },
-    ];
+    // const FILTER_TIME_TYPE = [
+    //     { value: 1, label: t('创建订单时间') },
+    //     { value: 2, label: t('出款时间') },
+    // ];
 
     // const STATUS = [
     //     { value: '', label: t('全部') },
@@ -59,8 +60,8 @@
         getData,
     } = useList<Request_API.DisbursementSearchParams, Request_API.Disbursement>({
         params,
-        queryMethod: postfindBlackListIps,
-        rangeOptions: ['startTime', 'endTime'],
+        queryMethod: findAllFinanciaOfflineDisbursement,
+        rangeOptions: ['createStartDate', 'createEndDate'],
     });
 
     const columns: DataTableColumns<Request_API.Disbursement> = [
@@ -223,15 +224,18 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.searchType" :options="FILTER_TYPE" />
+                <n-select class="w-180" v-model:value="params.accountType" :options="FILTER_TYPE" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.searchInput" />
+                <CustomInput v-model:value="params.userAccount" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.orderId" :placeholder="$t('请输入')" />
+            </n-form-item>
+            <!-- <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.searchTimeType" :options="FILTER_TIME_TYPE" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
+            </n-form-item> -->
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('订单创建时间')">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
