@@ -44,8 +44,6 @@
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            showModal.value = false;
         } finally {
             setModalLoading(false);
         }
