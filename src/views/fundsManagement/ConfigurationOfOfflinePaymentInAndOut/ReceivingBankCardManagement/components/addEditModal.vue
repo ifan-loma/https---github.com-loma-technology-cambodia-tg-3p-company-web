@@ -152,7 +152,7 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item label-placement="left" :label="$t('银行名称')" path="bankId">
                 <n-select
