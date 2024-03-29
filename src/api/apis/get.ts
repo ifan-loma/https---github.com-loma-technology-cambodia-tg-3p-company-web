@@ -4,6 +4,8 @@ const METHODS = 'get';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
 const USER_PREFIX = '/api-user/';
 const PREFIX = '/api-company-backend/';
+const MEMBER_PREFIX = 'member-backend/';
+const AGENT_PREFIX = 'agent-backend-center/';
 
 export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>, Partial<Request_API.menuParams>>({
     url: USER_PREFIX + 'menus/findAll',
@@ -161,6 +163,44 @@ export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.p
 export const getactiveDetail = (id: string) => {
     return makeRequest<any>({
         url: MERCHANT_PREFIX + `merchant/active/detail/${id}`,
+        method: METHODS,
+    })();
+};
+
+//游戏钱包
+export const queryMemberGameWallet = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/game/wallet',
+});
+
+//游戏余额
+export const queryMemberGameWalletBalance = makeRequest({
+    url: MEMBER_PREFIX + 'merchant/member/game/wallet/balance',
+});
+
+//查询商户下代理信息
+export const queryMerchantAgentList = makeRequest({
+    url: AGENT_PREFIX + 'agent/merchant/list',
+});
+
+//打码清零
+export const memberClearTurnover = (memberId: number) => {
+    return makeRequest<any>({
+        url: MEMBER_PREFIX + `merchant/member/clear/turnover/${memberId}`,
+        method: METHODS,
+    })();
+};
+//解绑银行卡实名认证
+export const memberUnbundleRealName = (memberId: number) => {
+    return makeRequest<any>({
+        url: MEMBER_PREFIX + `merchant/member/unbundle/real/name/${memberId}`,
+        method: METHODS,
+    })();
+};
+
+//重置登录密码
+export const memberResetLoginPassword = (memberId: number) => {
+    return makeRequest<any>({
+        url: MEMBER_PREFIX + `merchant/member/reset/login/password/${memberId}`,
         method: METHODS,
     })();
 };

@@ -1,12 +1,20 @@
 <script lang="tsx" setup>
-    import { queryMemberList, updateMemberStatus } from '@/api';
+    import {
+        memberClearTurnover,
+        memberResetLoginPassword,
+        memberUnbundleRealName,
+        queryMemberGameWallet,
+        queryMemberList,
+        updateMemberStatus,
+    } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DialogReactive, NBadge, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { addModal, editModal, resetPasswordModal } from './components';
+    import { DialogReactive, NBadge, NButton, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
+    import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
     const router = useRouter();
+
     const ACCOUNTSTATUS = [
         { value: '', label: t('全部') },
         { value: '1', label: t('正常') },
@@ -22,28 +30,19 @@
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
         memberStatus: '', //会员状态 0-冻结 1-正常
     });
-    const showadd = ref(false);
-
-    const showReset = ref(false);
-
-    const checkedrowkeys = ref<Array<number>>([]);
-
-    const currencyList = [];
 
     const {
         range,
-        curItemdetail,
-        showModel,
         dataList,
         tableLoading,
         searchLoading,
         resetLoading,
         pagination,
-        rowKey,
         handleQuery,
         handleReset,
         getData,
         handleupdateRange,
+        curItemdetail,
     } = useList<Request_API.memberListParams, Request_API.memberListRes[]>({
         params,
         queryMethod: queryMemberList,
@@ -54,11 +53,11 @@
         router.push('/memberManagement/memberListDetails/' + row.memberId);
     };
 
+    const activeMemberId = ref('');
     const columns: DataTableColumns<Request_API.memberListRes> = [
         {
             type: 'selection',
             multiple: false,
-            align: 'center',
             fixed: 'left',
         },
         {
@@ -69,10 +68,10 @@
             width: 180,
             render(row) {
                 return (
-                    <NSpace justify="center">
-                        <NBadge dot type={row.status.toString() === '0' ? 'error' : 'success'} processing />
-                        <span>{row.memberAccount}</span>
-                    </NSpace>
+                    <div class="flex items-center justify-center">
+                        <NBadge dot type={row.status.toString() === '0' ? 'error' : 'success'} processing></NBadge>
+                        <span class="leading-1 ml-6">{row.memberAccount}</span>
+                    </div>
                 );
             },
         },
@@ -105,7 +104,10 @@
             title: t('手机号'),
             key: 'phoneNumber',
             align: 'center',
-            width: 140,
+            width: 160,
+            render(row: any) {
+                return row.phoneCode + row.phoneNumber;
+            },
         },
         {
             title: t('中心余额'),
@@ -142,11 +144,11 @@
             title: t('游戏余额'),
             key: '',
             align: 'center',
-            width: 100,
-            render() {
+            width: 120,
+            render(row: any) {
                 return (
-                    <NButton text type="success">
-                        {{ default: () => t('查询') }}
+                    <NButton text type="success" loading={activeMemberId.value === row.memberId.toString()} onClick={() => queryGameBalance(row)}>
+                        {{ default: () => t('查询'), icon: () => <TheIcon icon="ant-design:search-outlined" /> }}
                     </NButton>
                 );
             },
@@ -163,7 +165,7 @@
             key: 'status',
             align: 'center',
             width: 120,
-            render(row: any) {
+            render(row: Request_API.memberListRes) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('正常'), unchecked: () => t('冻结') }}
@@ -174,14 +176,14 @@
 
         {
             title: t('操作'),
-            key: 'index',
+            key: 'operate',
             align: 'center',
             width: 100,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => editMemberHandle(row)} />
                         <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(row)} />
                     </NSpace>
                 );
@@ -189,10 +191,42 @@
         },
     ];
 
-    const handleShowModal = async (item: Request_API.memberListRes) => {
-        console.log(item);
+    //编辑用户
+    const editMemberShow = ref(false);
+    const editMemberHandle = async (item: Request_API.memberListRes) => {
+        editMemberShow.value = true;
+        curItemdetail.value = item as any;
     };
 
+    //游戏钱包
+    const walletList = ref<Request_API.memberGameWalletRes[]>([]);
+    const memberGameBalanceShow = ref(false);
+    const memberId = ref(0);
+    const queryGameBalance = async (row: Request_API.memberListRes) => {
+        activeMemberId.value = row.memberId.toString();
+        try {
+            const { datas } = await queryMemberGameWallet({
+                params: {
+                    memberId: row.memberId,
+                },
+            });
+            if (datas.length > 0) {
+                datas.forEach((item: any) => {
+                    item.balance = '';
+                    item.loading = false;
+                });
+                walletList.value = datas;
+                memberGameBalanceShow.value = true;
+                memberId.value = row.memberId;
+            } else {
+                window.$notification?.success({ title: t('暂无数据'), duration: 1000 });
+            }
+        } finally {
+            activeMemberId.value = '';
+        }
+    };
+
+    //修改会员状态
     const handleStatus = (row: Request_API.memberListRes) => {
         if (row.status) {
             const dialog = window.$dialog?.error({
@@ -231,37 +265,127 @@
         }
     };
 
+    //新增会员
+    const createMemberShow = ref(false);
+    const addMember = () => {
+        createMemberShow.value = true;
+    };
+
+    //公共提示弹窗
+    const checkedRowKeys = ref([]);
+    const rowKey = (row: any) => row.memberId;
+    const content = {
+        clearTurnover: t('确定将此用户打码量清零吗') + ' ?',
+        resetLoginPassword: t('确定重置该账号登录密码') + ' ?',
+        resetWithdrawalPassword: t('确定重置此用户提现密码吗') + ' ?',
+        unbindBankCard: t('确定解除该用户银行卡实名') + ' ?',
+    };
+
     const handleDialog = (type: string) => {
-        if (!checkedrowkeys.value.length) {
+        if (!checkedRowKeys.value.length) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
             return;
         }
-        const content = (() => {
-            switch (type) {
-                case 'adjust':
-                    return t('确定将此用户打码量清零吗？');
-                case 'reset':
-                    return t('确定重置该账号登录密码？');
-                case 'withdraw':
-                    return t('确定重置此用户提现密码吗？');
-                case 'unbind':
-                    return t('确定解除该用户银行卡实名？');
-            }
-        })();
         const dialog = window.$dialog?.error({
             title: t('提示'),
-            content: content,
+            content: content[type],
             positiveText: t('确定'),
             negativeText: t('取消'),
             onPositiveClick: async () => {
                 dialog.loading = true;
-                try {
-                    type === 'reset' || type === 'withdraw' ? (showReset.value = true) : type === 'adjust' ? adjust() : unwind();
-                } finally {
-                    dialog.loading = false;
-                }
+                return new Promise(resolve => {
+                    if (type === 'resetLoginPassword') {
+                        queryLoginPassword()
+                            .then(() => {
+                                dialog.loading = false;
+                            })
+                            .then(resolve)
+                            .catch(() => {
+                                dialog.destroy();
+                            });
+                    } else if (type === 'resetWithdrawalPassword') {
+                        resetWithdrawalPasswordHandle()
+                            .then(resolve)
+                            .catch(() => {
+                                dialog.destroy();
+                            });
+                    } else if (type === 'clearTurnover') {
+                        clearTurnover()
+                            .then(resolve)
+                            .catch(() => {
+                                dialog.destroy();
+                            });
+                    } else {
+                        unbindBankCard()
+                            .then(resolve)
+                            .catch(() => {
+                                dialog.destroy();
+                            });
+                    }
+                });
             },
         }) as DialogReactive;
+    };
+
+    //获取系统生成的登录密码
+    const loginPasswordShow = ref(false);
+    const loginPassword = ref('');
+    const queryLoginPassword = async () => {
+        const res = await memberResetLoginPassword(checkedRowKeys.value[0]);
+        loginPassword.value = res.datas.password;
+        loginPasswordShow.value = true;
+    };
+
+    //打码清零
+    const clearTurnover = async () => {
+        const res = await memberClearTurnover(checkedRowKeys.value[0]);
+        window.$message?.success(t(res.message), { duration: 1000 });
+    };
+
+    //解绑银行卡认证
+    const unbindBankCard = async () => {
+        const res = await memberUnbundleRealName(checkedRowKeys.value[0]);
+        window.$message?.success(t(res.message), { duration: 1000 });
+    };
+    //重置提现密码
+    const resetWithdrawalPasswordShow = ref(false);
+    const resetWithdrawalPasswordHandle = async () => {
+        memberId.value = checkedRowKeys.value[0];
+        resetWithdrawalPasswordShow.value = true;
+    };
+
+    //总计
+    const createSummary: DataTableCreateSummary = () => {
+        return {
+            basicAgent: { value: h('span', '-') },
+            referrer: { value: h('span', '-') },
+            vipLevel: { value: h('span', '-') },
+            phoneNumber: { value: h('span', '-') },
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, '总计') },
+            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
+            centerBalance: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, '1000') },
+            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
+            remainingTurnovers: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
+            '': { value: h('span', '-') },
+            registerDate: { value: h('span', '-') },
+            status: { value: h('span', '-') },
+            operate: { value: h('span', '-') },
+        };
+    };
+
+    //转移会员
+    const transferMemberShow = ref(false);
+    const transferMemberhandle = () => {
+        if (!checkedRowKeys.value.length) {
+            window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
+            return;
+        }
+        dataList.value.forEach((item: any) => {
+            if (item.memberId === checkedRowKeys.value[0]) {
+                curItemdetail.value = item;
+            }
+        });
+        transferMemberShow.value = true;
     };
 </script>
 
@@ -288,7 +412,7 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员状态')">
                     <n-select class="w-180" v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false">
+                <n-space>
                     <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" />
@@ -301,68 +425,63 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                </n-form-item>
+                </n-space>
             </n-space>
             <n-space>
-                <n-button @click="handleDialog('reset')" type="info">
-                    <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
-                    {{ $t('重置登录密码') }}
-                </n-button>
-                <n-button @click="handleDialog('withdraw')" type="info">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('重置提现密码') }}
-                </n-button>
-                <n-button @click="handleDialog('unbind')" type="info">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('解绑银行卡认证') }}
-                </n-button>
-                <n-button @click="handleDialog('add')" type="info">
-                    <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
-                    </template>
-                    {{ $t('新增用户') }}
-                </n-button>
-                <n-button @click="handleDialog('transfer')" type="info">
-                    <template #icon>
-                        <TheIcon icon="ant-design:arrows-alt-outlined" />
-                    </template>
-                    {{ $t('转移会员') }}
-                </n-button>
-                <n-button @click="handleDialog('adjust')" type="info">
+                <n-button @click="handleDialog('clearTurnover')" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('打码清零') }}
                 </n-button>
+                <n-button @click="handleDialog('resetLoginPassword')" type="info">
+                    <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
+                    {{ $t('重置登录密码') }}
+                </n-button>
+                <n-button @click="handleDialog('resetWithdrawalPassword')" type="info">
+                    <template #icon>
+                        <TheIcon icon="ant-design:reload-outlined" />
+                    </template>
+                    {{ $t('重置提现密码') }}
+                </n-button>
+                <n-button @click="handleDialog('unbindBankCard')" type="info">
+                    <template #icon>
+                        <TheIcon icon="ant-design:reload-outlined" />
+                    </template>
+                    {{ $t('解绑银行卡认证') }}
+                </n-button>
+                <n-button @click="addMember" type="info">
+                    <template #icon>
+                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                    </template>
+                    {{ $t('新增用户') }}
+                </n-button>
+                <n-button @click="transferMemberhandle" type="info">
+                    <template #icon>
+                        <TheIcon icon="ant-design:arrows-alt-outlined" />
+                    </template>
+                    {{ $t('转移会员') }}
+                </n-button>
             </n-space>
         </n-space>
-        <CustomdataTable
-            v-model:checked-row-keys="checkedrowkeys"
+        <n-data-table
+            v-model:checked-row-keys="checkedRowKeys"
+            :row-key="rowKey"
             fixedWidth
             :single-line="false"
-            :rowKey="rowKey"
             :loading="tableLoading"
             :columns="columns"
             :pagination="pagination"
             :data="dataList"
-            :remote="true" />
-        <editModal
-            v-model:show="showModel"
-            :curItemdetail="curItemdetail"
-            @getData="getData"
-            :currencyList="currencyList"
-            :acitvitiesList="acitvitiesList" />
-        <addModal
-            v-model:show="showadd"
-            @getData="getData"
-            :_getfindMerchantCompleteData="_getfindMerchantCompleteData"
-            :currencyList="currencyList"
-            :acitvitiesList="acitvitiesList" />
-        <resetPasswordModal :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
+            :remote="true"
+            :summary="createSummary"
+            summary-placement="bottom" />
+        <memberGameBalance v-model:show="memberGameBalanceShow" :walletList="walletList" :memberId="memberId" />
+        <createMember v-model:show="createMemberShow" @getData="getData" />
+        <editMember v-model:show="editMemberShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <resetLoginPassword :loginPassword="loginPassword" v-model:show="loginPasswordShow" @getData="getData" />
+        <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
+        <transferMember :curItemdetail="curItemdetail" v-model:show="transferMemberShow" @getData="getData" />
     </CommonPage>
 </template>
 
