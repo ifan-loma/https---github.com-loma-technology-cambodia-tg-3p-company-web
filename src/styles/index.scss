@@ -98,20 +98,21 @@ body {
 }
 
 
-//  {
-//     .n-data-table-tbody {
-//         .n-data-table-tr {
-//             &:nth-last-child(2).n-data-table-tr--summary {
-//                 position: sticky;
-//                 bottom: 38px;
-//             }
-//             &:nth-last-child(1).n-data-table-tr--summary {
-//                 position: sticky;
-//                 bottom: 0;
-//             }
-//         }
-//     }
-// }
+.n-data-table-tbody {
+    .n-data-table-tr {
+        &:nth-last-child(2).n-data-table-tr--summary {
+            position: sticky;
+            bottom  : 38px;
+            z-index : 2;
+        }
+
+        &:nth-last-child(1).n-data-table-tr--summary {
+            position: sticky;
+            bottom  : 0;
+            z-index : 2;
+        }
+    }
+}
 
 .n-popover:not(.n-popover--raw):not(.n-popover--scrollable):not(.n-popover--show-header-or-footer) {
     padding: 8px !important;
