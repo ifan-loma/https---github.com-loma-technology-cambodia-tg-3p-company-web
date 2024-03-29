@@ -21,6 +21,7 @@
     });
 
     const {
+        rowKey,
         dataList,
         curItemdetail,
         range,
@@ -37,9 +38,7 @@
         queryMethod: posfindMerchanAgenttList,
         rangeOptions: ['startTime', 'endTime'],
     });
-
-    const checkedId = ref('');
-
+    const checkedId = ref<Array<number>>([]);
     const AGENTTYPE = {
         3: '是总代',
         4: '是区域带',
@@ -48,7 +47,7 @@
 
     //查看详情
     const handleShowDetails = (rowData: any) => {
-        router.push('/agentCenter/threeTierAgency/agentDetails?id=' + rowData.id);
+        router.push('/agentCenter/threeTierAgency/agentDetails?agentAccount=' + rowData.agentAccount);
     };
 
     const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
@@ -258,6 +257,7 @@
 </script>
 
 <template>
+    {{ console.log('checkedId', checkedId) }}
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" path="agentAccount" label-placement="left" :show-feedback="false">
@@ -320,7 +320,13 @@
             </n-button>
         </n-space>
 
-        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable
+            :columns="columns"
+            :data="dataList"
+            :loading="tableLoading"
+            :pagination="pagination"
+            v-model:checked-row-keys="checkedId"
+            :rowKey="rowKey"></CustomdataTable>
         <resetPassword v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />

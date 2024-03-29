@@ -2,7 +2,7 @@
     import type { FormRules } from 'naive-ui';
     import { putupdateMerchant } from '@/api';
     import { noSideSpace } from '@/utils/common';
-    import { useCustomForm, useCustomModal, useGameVenueList, useTopupList, useWithdrawalList } from '@/hooks';
+    import { useCustomForm, useCustomModal, useGameVenueList, useWithdrawalList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { useLangStore } from '@/store';
     import { agentModeOptions } from '@/constant';
@@ -42,7 +42,6 @@
 
     const { t, locale } = useI18n();
     const { gameVenueList } = useGameVenueList();
-    const { topupList } = useTopupList();
     const { withdrawalList } = useWithdrawalList();
     const { setModalLoading, modalLoading, showModal } = useCustomModal(props, emit);
     const { formRef, submit } = useCustomForm();
@@ -154,15 +153,7 @@
                     </n-scrollbar>
                 </n-card>
             </n-form-item>
-            <n-form-item :label="$t('在线充值')" :required="true" path="onlineTopUp">
-                <n-checkbox-group v-model:value="params.onlineTopUp">
-                    <n-space>
-                        <n-checkbox v-for="(option, index) in topupList" :key="index" :value="option.id">
-                            {{ option.topUpName }}
-                        </n-checkbox>
-                    </n-space>
-                </n-checkbox-group>
-            </n-form-item>
+            <n-form-item :label="$t('在线充值')" :required="true" path="onlineTopUp"></n-form-item>
             <n-form-item :label="$t('线上提款')" :required="true" path="onlineWithdrawal">
                 <n-checkbox-group v-model:value="params.onlineWithdrawal">
                     <n-space>
