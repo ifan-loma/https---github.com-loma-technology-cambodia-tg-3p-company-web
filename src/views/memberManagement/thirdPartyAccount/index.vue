@@ -38,6 +38,7 @@
         Request_API.operationLogResult
     >({
         params,
+        isInit: false,
         queryMethod: queryMemberThirdAccountList,
     });
 

@@ -177,7 +177,7 @@
                     :placeholder="$t('请选择存款类型')" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" path="channelName">
-                <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入')" />
@@ -198,7 +198,7 @@
                 <n-input-number class="w-45%" v-model:value="params.individualMax" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
             <n-form-item :label="$t('备注')">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remarks"
                     :maxlength="200"

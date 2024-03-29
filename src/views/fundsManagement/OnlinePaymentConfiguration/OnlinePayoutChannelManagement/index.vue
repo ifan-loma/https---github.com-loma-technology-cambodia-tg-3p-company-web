@@ -205,7 +205,7 @@
                     value-field="currencyCode" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-input v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>

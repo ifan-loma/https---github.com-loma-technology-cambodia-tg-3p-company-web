@@ -189,7 +189,7 @@
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
                 <n-select
-                    class="w-150"
+                    class="w-200"
                     v-model:value="params.currencyId"
                     :options="[{ id: '', currencyName: t('全部') }, ...currencySelectList]"
                     label-field="currencyName"
@@ -197,7 +197,7 @@
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('存款类型')">
                 <n-select
-                    class="w-150"
+                    class="w-200"
                     v-model:value="params.depositTypeId"
                     :options="[{ id: '', displayName: t('全部') }, ...depositTypeSelectList]"
                     label-field="displayName"

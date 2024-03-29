@@ -141,7 +141,7 @@
                 <n-select v-model:value="params.paymentCompanyId" :options="payerSelectList" label-field="payerName" value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" path="channelName">
-                <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="0" :showButton="false" :precision="0" />
@@ -160,7 +160,7 @@
                 <n-input-number class="w-45%" v-model:value="params.singleLimitMaxAmount" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
             <n-form-item :label="$t('备注')">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="200"
