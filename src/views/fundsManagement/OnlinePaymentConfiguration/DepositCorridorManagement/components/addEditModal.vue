@@ -11,10 +11,12 @@
         currencySelectList: Partial<Request_API.allCurrenciesRes>[];
         depositTypeSelectList: Partial<Request_API.PaymentType>[];
     }
+
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
+
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
@@ -79,7 +81,7 @@
                 message: t('存款类型不能为空'),
             },
         ],
-        paymentChannel: [
+        channelName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
@@ -181,7 +183,7 @@
                 <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入')" />
             </n-form-item>
 
-            <n-form-item :label="$t('状态')" :required="true" path="status">
+            <n-form-item :label="$t('通道状态')" :required="true" path="status">
                 <n-radio-group v-model:value="params.status" name="status">
                     <n-space>
                         <n-radio :value="true">{{ $t('开启') }}</n-radio>

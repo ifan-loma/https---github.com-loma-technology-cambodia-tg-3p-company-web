@@ -135,13 +135,14 @@
         {
             title: t('货币类型'),
             key: 'currency',
-            width: 150,
+            width: 200,
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('支付厂商'),
             key: 'paymentVendor',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
@@ -149,12 +150,11 @@
             key: 'depositType',
             align: 'center',
             width: 150,
-            fixed: 'left',
         },
         {
             title: t('通道名称'),
             key: 'channelName',
-            width: 150,
+            width: 200,
             align: 'center',
         },
 
@@ -168,7 +168,7 @@
         {
             title: t('单笔限额'),
             key: 'individualLimit',
-            width: 150,
+            width: 200,
             align: 'center',
             render(row) {
                 return row.individualMin + ' - ' + row.individualMax;
@@ -177,8 +177,11 @@
         {
             title: t('备注信息'),
             key: 'remarks',
-            width: 400,
+            width: 300,
             align: 'center',
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('状态'),
@@ -188,7 +191,6 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
@@ -226,7 +228,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 80,
             fixed: 'right',
             render(row) {
                 return (
@@ -251,14 +253,6 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
                 <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
-                <n-select
-                    class="w-150"
-                    v-model:value="params.paymentType"
-                    :options="[{ id: '', payerName: t('全部') }, ...paymentTypeSelectList]"
-                    label-field="payerName"
-                    value-field="id" />
-            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
                 <n-select
                     class="w-150"
@@ -281,6 +275,16 @@
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
+                <n-select
+                    class="w-150"
+                    v-model:value="params.paymentType"
+                    :options="[{ id: '', payerName: t('全部') }, ...paymentTypeSelectList]"
+                    label-field="payerName"
+                    value-field="id" />
+            </n-form-item>
+        </n-space>
+        <n-space inline class="mb-10">
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -297,7 +301,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增存款通道') }}
+                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable
