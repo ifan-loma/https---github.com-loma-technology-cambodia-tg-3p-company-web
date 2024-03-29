@@ -7,106 +7,143 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postgetAllAgentOverflowAuditListing } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NSpace } from 'naive-ui';
+    import { DataTableColumns, NSpace, NTag } from 'naive-ui';
     import { audit } from './components';
 
     const { t } = useI18n();
+    const stateList = [
+        { value: '', label: t('全部') },
+        { value: 0, label: t('待审核') },
+        { value: 1, label: t('通过') },
+        { value: 2, label: t('拒绝') },
+    ];
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<Request_API.GetAllAgentOverflowAuditListingParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: '',
-        operationEndDate: '',
+        agentAccountName: '',
+        state: '',
+        requestTimeFrom: '',
+        requestTimeTo: '',
     });
 
-    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const {
+        handleShowModal,
+        getData,
+        showModel,
+        curItemdetail,
+        range,
+        tableLoading,
+        handleReset,
+        pagination,
+        searchLoading,
+        handleQuery,
+        resetLoading,
+        handleupdateRange,
+        dataList,
+    } = useList<Request_API.GetAllAgentOverflowAuditListingParams, Request_API.GetAllAgentOverflowAuditListingRes>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postgetAllAgentOverflowAuditListing,
+        rangeOptions: ['requestTimeFrom', 'requestTimeTo'],
     });
 
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
-
-    const createColumns = ({ review }: { review: (rowData: any) => void }): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = ({ review }: { review: (rowData: any) => void }): DataTableColumns<Request_API.GetAllAgentOverflowAuditListingRes> => {
         return [
             {
                 title: t('订单号'),
-                key: 'operationPageName',
+                key: 'orderNumber',
                 align: 'center',
+                width: 200,
+                fixed: 'left',
             },
             {
                 title: t('代理账号 '),
-                key: 'operationType',
+                key: 'agentAccName',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('层级'),
-                key: 'operationDescription',
+                key: 'agentHierarchy',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('已交押金'),
-                key: 'operated',
+                key: 'depositAmount',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('社交账号类型'),
-                key: 'operationTime',
+                key: 'socialAccountType',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('社交账号'),
-                key: 'operationBefore',
+                key: 'socialAccount',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('申请时间'),
-                key: 'operationBefore',
+                key: 'registeredTime',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('状态'),
-                key: 'operationBefore',
+                key: 'tableStatus',
                 align: 'center',
+                width: 150,
+                render(row) {
+                    switch (row.state) {
+                        case 0:
+                            return <NTag type="warning">{t('待审核')}</NTag>;
+                        case 1:
+                            return <NTag type="success">{t('通过')}</NTag>;
+                        case 2:
+                            return <NTag type="error">{t('拒绝')}</NTag>;
+                    }
+                },
             },
             {
                 title: t('审核人'),
-                key: 'operationBefore',
+                key: 'updatedBy',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('审核时间'),
-                key: 'operationBefore',
+                key: 'reviewTime',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('备注'),
-                key: 'operationBefore',
+                key: 'remarks',
                 align: 'center',
+                width: 150,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('操作'),
                 fixed: 'right',
-                key: 'operationBefore',
+                key: 'state',
                 align: 'center',
-                render(rowData: any) {
-                    return (
+                width: 80,
+                render(row: any) {
+                    return row.state === 0 ? (
                         <NSpace justify="center">
-                            <IconButton text={t('审核')} icon="ant-design:profile" type="warning" onClick={() => review(rowData)} />
+                            <IconButton text={t('审核')} icon="ant-design:profile" type="warning" onClick={() => handleShowModal(row)} />
                         </NSpace>
-                    );
+                    ) : null;
                 },
             },
         ];
@@ -118,26 +155,6 @@
         },
     });
 
-    const status = ref(0);
-    const statusList = [
-        {
-            label: t('全部'),
-            value: 0,
-        },
-        {
-            label: t('待审核'),
-            value: 1,
-        },
-        {
-            label: t('审核通过'),
-            value: 2,
-        },
-        {
-            label: t('审核拒绝'),
-            value: 3,
-        },
-    ];
-
     const auditShow = ref(false);
 </script>
 
@@ -145,10 +162,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.agentAccountName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="status" :options="statusList" class="w-160" />
+                <n-select v-model:value="params.state" :options="stateList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -171,16 +188,8 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
-
-        <audit v-model:show="auditShow" />
+        <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <audit v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 

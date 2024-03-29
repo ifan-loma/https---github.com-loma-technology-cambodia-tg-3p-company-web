@@ -7,6 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\public\config.js
  */
 // eslint-disable-next-line no-unused-vars
+// var BASE_URL = 'https://kvc-gateway-int.kk88819.net';
 var BASE_URL = 'https://kvc-gateway-dev.kk88819.net';
 
 // eslint-disable-next-line no-unused-vars

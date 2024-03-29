@@ -4,7 +4,6 @@
 
     interface Props {
         curItemdetail: any;
-        gameVenueList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -15,8 +14,8 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        getAwardSingleRechargeAmount: '',
-        getAwardDaySumRechargeAmount: '',
+        getAwardSingleRechargeAmount: null,
+        getAwardDaySumRechargeAmount: null,
         awardProgramme: [],
     };
     const rules: FormRules = {
@@ -35,13 +34,13 @@
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key];
+                params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key] || null;
             }
         }
         for (let i = 0; params.value.awardProgramme.length < 30; i++) {
             params.value.awardProgramme.push({
                 day: i + 1,
-                amount: '',
+                amount: null,
             });
         }
     };
@@ -56,45 +55,37 @@
 <template>
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
-            <n-grid :cols="24" :x-gap="12" :rules="rules">
-                <n-form-item-gi
-                    v-for="(item, index) in params.awardProgramme"
-                    :key="item"
-                    :span="6"
-                    :required="true"
-                    :path="`awardProgramme[${index}].amount`"
-                    :rule="{
-                        required: true,
-                        message: `${$t('请输入')}`,
-                        trigger: ['input', 'blur'],
-                        type: 'number',
-                    }">
-                    <n-input-group>
-                        <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('天') }}</n-input-group-label>
-                        <n-input-number
-                            v-model:value="item.amount"
-                            :placeholder="$t('站点名称')"
-                            :showButton="false"
-                            @update:value="updateParentData"
-                            :style="{ width: '60%' }"></n-input-number>
-                    </n-input-group>
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="12" :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount" @change="updateParentData">
+            <n-form-item :label="$t('奖金方案')">
+                <n-row class="w-1000">
+                    <n-col :span="6" v-for="(item, index) in params.awardProgramme" :key="item">
+                        <n-form-item
+                            :required="true"
+                            :path="`awardProgramme[${index}].amount`"
+                            :rule="{ required: true, message: `${$t('请输入')}`, trigger: ['input', 'blur'], type: 'number' }">
+                            <n-input-group class="w-200">
+                                <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('天') }}</n-input-group-label>
+                                <n-input-number v-model:value="item.amount" :showButton="false" />
+                            </n-input-group>
+                        </n-form-item>
+                    </n-col>
+                </n-row>
+            </n-form-item>
+            <n-space>
+                <n-form-item :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" @change:value="updateParentData" />
                         <n-input-group-label>{{ $t('元') }}</n-input-group-label>
                     </n-input-group>
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('或')" :required="true" path="getAwardDaySumRechargeAmount" @change="updateParentData">
+                </n-form-item>
+                <span class="h-34 f-c-c">{{ $t('或') }}</span>
+                <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('当日累计有效流水≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" :style="{ width: '33%' }" />
+                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" @change:value="updateParentData" />
                     </n-input-group>
-                </n-form-item-gi>
-            </n-grid>
+                </n-form-item>
+            </n-space>
         </CustomForm>
     </n-card>
 </template>

@@ -17,7 +17,6 @@ declare namespace Request_API {
         grant_type: string;
         account_type: string;
         deviceId?: string;
-        login_area?: string;
         merchant_code: string;
     }
     interface loginResult {
@@ -368,8 +367,9 @@ declare namespace Request_API {
         pageNum?: number;
         pageSize?: number;
         userId?: string;
-        operationStartDate: string;
-        operationEndDate: string;
+        operationPage?: string | null;
+        operationIP?: string | null;
+        type?: number;
     }
     interface operationLogResult {
         userId: string;
@@ -957,8 +957,8 @@ declare namespace Request_API {
     interface CommonSearchParams {
         pageNum: number;
         pageSize: number;
-        startTime: string;
-        endTime: string;
+        startTime?: string;
+        endTime?: string;
     }
 
     interface BankSearchParams extends CommonSearchParams {
@@ -1021,44 +1021,60 @@ declare namespace Request_API {
 
     interface PaymentTypeSearchParams extends CommonSearchParams {
         status?: number | string;
+        channelStatus?: number | string | boolean;
         paymentMethodId?: number | string;
         paymentChannelId?: number | string;
+        depositChannelId?: number | string;
         paymentCompany?: string;
         currencyId?: number | string;
+        currencyCode?: string;
         vendorId?: number | string;
         vendorName?: number | string;
         channelName?: string;
         paymentTypeId?: number | string;
         paymentType?: string;
+        depositTypeId?: number | string;
     }
 
     interface PaymentType extends ModelInterface {
         displayName?: string;
         paymentTypeId?: string;
-        paymentCompany?: string;
-        paymentChannelId?: string;
+        paymentType?: number;
+        paymentCompany?: string | null;
+        paymentCompanyId?: number | null;
+        paymentChannelId?: number | string | null;
+        channelName?: string;
+        paymentChannel?: string;
         vendorId?: number;
+        paymentVendorsId?: number;
+        paymentVendorId?: number;
         payerId?: number;
-        depositTypeId?: number;
+        depositTypeId?: number | null;
         depositType?: string;
         currencyId?: number;
-        currency?: string;
-        individualLimitMin?: number;
-        individualLimitMax?: number;
+        currencyCode?: string;
+        individualMin?: number;
+        individualMax?: number;
         fixedAmount?: number;
         dailyLimit?: number;
         singleLimit?: number;
+        singleLimitMinAmount?: number;
+        singleLimitMaxAmount?: number;
         weighting?: number;
         publicKey?: string;
         privateKey?: string;
         requestUrl?: string;
         fallbackUrl?: string;
         resultUrl?: string;
+        remarks?: string;
         remark?: string;
         status?: number | string | boolean;
-        sort?: number;
+        channelStatus?: number | string | boolean;
+        sort?: number | null;
+        order?: number;
         superscript?: string;
         depositPageSignature?: string;
+        depositTabConfigId?: number | null;
         depositTabId?: number;
         lastOperationTime?: string;
         lastOperation?: string;
@@ -1107,10 +1123,12 @@ declare namespace Request_API {
     }
 
     interface DisbursementSearchParams extends CommonSearchParams {
-        searchType?: number;
-        searchInput?: string;
-        orderNumber?: string;
+        accountType?: number;
+        userAccount?: string;
+        orderId?: number | null;
         searchTimeType?: number;
+        createStartDate?: string;
+        createEndDate?: string;
         operatedBy?: string;
         auditedBy?: string;
         status?: number | string;
@@ -1584,8 +1602,8 @@ declare namespace Request_API {
         protocol: string;
         latestOperator: string;
         agentName: string;
-        accountType: number | null;
-        status: number | string;
+        accountType: string;
+        status: string;
     }
 
     interface OnlineWithdrawalAccountManagementRes {}
@@ -1620,5 +1638,78 @@ declare namespace Request_API {
     interface memberGameWalletRes {
         gameName: string;
         walletId: number;
+    }
+    interface OnlineWithdrawalAccountManagementRes extends ModelInterface {
+        accountType: string;
+        agentId: number;
+        bankAliasName: string;
+        bindingStatus: true;
+        huionePayId: string;
+        orderId: string;
+        protocol: string;
+        status: number;
+        userName: string;
+        withdrawalRemark: string;
+        loading?: boolean;
+    }
+    interface UpdateFinanciaOfflineDisbursementParams {
+        id?: number | null;
+        status?: number;
+        bindingStatus?: number;
+        withdrawalRemark?: string;
+    }
+
+    interface GetAllAgentOverflowAuditListingParams {
+        pageNum?: number;
+        pageSize?: number;
+        agentAccountName?: string;
+        state: number | string;
+        requestTimeFrom?: string;
+        requestTimeTo?: string;
+    }
+    interface GetAllAgentOverflowAuditListingRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        commissionRatio: number;
+        status: boolean;
+        registeredTime: string;
+        depositAmount: number;
+        quota: number;
+        agentHierarchy: number;
+        socialAccountType: boolean;
+        socialAccount: string;
+        state: number;
+        reviewer: string;
+        reviewTime: string;
+        remarks: string;
+        orderNumber: string;
+        depositAmountWarningRatio: number;
+        subordinatePermissions: boolean;
+    }
+    interface UpdateAgentAuditLogParams {
+        id: number | null;
+        depositAmount?: number;
+        state: number;
+        remarks: string;
+        subordinatePermissions: number | string;
+    }
+    interface GetAllQuotaRes extends ModelInterface {
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        depositAmount: number | string;
+        commissionRatio: number;
+        remainingAmount: number;
+        depositAmountWarningRatio: number | string;
+        state: number;
+        remarks: string;
+    }
+    interface GetAllQuotaParams {
+        pageNum: number;
+        pageSize: number;
+        agentAccountName?: string;
+        applicationPeriodFrom?: string;
+        applicationPeriodTo?: string;
     }
 }

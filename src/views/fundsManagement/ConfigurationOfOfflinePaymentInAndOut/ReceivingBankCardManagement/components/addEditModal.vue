@@ -122,13 +122,13 @@
                 message: t('收款预警额度不能为空'),
             },
         ],
-        // remarks: [
-        //     {
-        //         required: true,
-        //         trigger: ['blur', 'input'],
-        //         message: t('备注不能为空'),
-        //     },
-        // ],
+        remarks: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('备注不能为空'),
+            },
+        ],
     };
 
     const postData = async () => {
@@ -152,7 +152,7 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item label-placement="left" :label="$t('银行名称')" path="bankId">
                 <n-select
@@ -163,10 +163,10 @@
                     :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('持卡人姓名')" :required="true" path="cardholdersName">
-                <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('银行卡号')" :required="true" path="bankCardnumber">
-                <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
@@ -205,7 +205,7 @@
             </n-form-item> -->
 
             <n-form-item :label="$t('备注')" path="remarks">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remarks"
                     :maxlength="100"

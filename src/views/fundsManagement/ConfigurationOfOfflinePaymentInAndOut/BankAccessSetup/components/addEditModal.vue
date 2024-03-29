@@ -80,7 +80,7 @@
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('银行名称')" :required="true" path="bankName">
-                <n-input v-model:value="params.bankName" :placeholder="$t('5~10位字母和数字组合')" />
+                <CustomInput v-model:value="params.bankName" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('银行图标')" path="bankIcon">
                 <Customupload v-model:src="params.bankIcon" @finish="validate" />
@@ -89,7 +89,7 @@
                 </div>
             </n-form-item>
             <n-form-item :label="$t('备注')" path="bankRemarks">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.bankRemarks"
                     :maxlength="200"

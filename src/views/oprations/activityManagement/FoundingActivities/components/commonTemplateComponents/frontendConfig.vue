@@ -54,19 +54,25 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-450">
+    <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="formData" :rules="rules">
             <h1 class="mb-20 flex-y-center text-16">{{ $t('APP') }}</h1>
 
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('APP主图')" path="appMainPic" :required="true">
                     <Customupload v-model:src="formData.appMainPic" @finish="validate" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('APP列表图')" path="appListPic" :required="true">
+                    <Customupload v-model:src="formData.appListPic" @finish="validate" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12" class="mt-30">
+                <n-form-item-gi :span="12">
                     <div class="text-12 color-#d03030">
                         {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('APP列表图')" path="appListPic" :required="true">
-                    <Customupload v-model:src="formData.appListPic" @finish="validate" />
+                <n-form-item-gi :span="12">
                     <div class="text-12 color-#d03030">
                         {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
@@ -77,12 +83,18 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('PC主图')" path="pcMainPic" :required="true">
                     <Customupload v-model:src="formData.pcMainPic" @finish="validate" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('PC列表图')" path="pcListPic" :required="true">
+                    <Customupload v-model:src="formData.pcListPic" @finish="validate" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12" class="mt-30">
+                <n-form-item-gi :span="12">
                     <div class="text-12 color-#d03030">
                         {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('PC列表图')" path="pcListPic" :required="true">
-                    <Customupload v-model:src="formData.pcListPic" @finish="validate" />
+                <n-form-item-gi :span="12">
                     <div class="text-12 color-#d03030">
                         {{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}
                     </div>

@@ -125,14 +125,14 @@
             title: t('银行名称'),
             key: 'bankName',
             align: 'center',
-            width: 100,
+            width: 150,
             fixed: 'left',
         },
         {
             title: t('持卡人姓名'),
             key: 'cardholdersName',
             align: 'center',
-            width: 100,
+            width: 150,
             fixed: 'left',
         },
         {
@@ -140,7 +140,6 @@
             key: 'bankCardnumber',
             align: 'center',
             width: 200,
-            fixed: 'left',
         },
         {
             title: t('上架状态'),
@@ -160,7 +159,7 @@
             title: t('单笔最小出款金额'),
             key: 'singleMinPayout',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.singleMinPayout !== undefined ? row.singleMinPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -169,7 +168,7 @@
             title: t('单笔最大出款金额'),
             key: 'singleMaxPayout',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.singleMaxPayout !== undefined ? row.singleMaxPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -178,7 +177,7 @@
             title: t('单笔最小收款金额'),
             key: 'singleMinReceive',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.singleMinReceive !== undefined ? row.singleMinReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -187,7 +186,7 @@
             title: t('单笔最大收款金额'),
             key: 'singleMaxReceive',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.singleMaxReceive !== undefined ? row.singleMaxReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -196,7 +195,7 @@
             title: t('每月最大收款额度'),
             key: 'maxMonthlyDeposit',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.maxMonthlyDeposit !== undefined ? row.maxMonthlyDeposit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -205,7 +204,7 @@
             title: t('收款预警额度'),
             key: 'paymentWarningAmount',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.paymentWarningAmount !== undefined ? row.paymentWarningAmount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -214,7 +213,7 @@
             title: t('当前收款金额'),
             key: 'currentPaymentAmount',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.currentPaymentAmount !== undefined ? row.currentPaymentAmount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
             },
@@ -223,7 +222,7 @@
             title: t('剩余可用额度'),
             key: 'remainingAvailableCredit',
             align: 'center',
-            width: 150,
+            width: 200,
             render(row) {
                 return row?.remainingAvailableCredit !== undefined
                     ? row.remainingAvailableCredit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
@@ -304,13 +303,13 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bankName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.bankName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('银行卡号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
             <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
                 <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />
@@ -323,6 +322,8 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
+        </n-space>
+        <n-space inline class="mb-10">
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />

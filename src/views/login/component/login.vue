@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import type { FormInst, FormRules } from 'naive-ui';
+    import type { FormInst } from 'naive-ui';
 
     import { useUserStore } from '@/store';
 
@@ -30,7 +30,6 @@
         grant_type: 'password',
         account_type: 'MERCHANT',
         deviceId: userStore.deviceId,
-        login_area: userStore.region,
     });
 
     const formRef = ref<FormInst | null>(null);
@@ -84,8 +83,7 @@
         });
     };
 
-    watch([() => userStore.region, () => userStore.deviceId], () => {
-        loginInfo.value.login_area = userStore.region;
+    watch([() => userStore.deviceId], () => {
         loginInfo.value.deviceId = userStore.deviceId;
     });
 </script>

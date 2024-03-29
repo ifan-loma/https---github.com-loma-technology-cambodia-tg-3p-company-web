@@ -2,7 +2,7 @@
     import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { depositTabList, updateDepositTab } from '@/api';
+    import { depositTabList, updateDepositTabStatus } from '@/api';
     import { useList } from '@/hooks';
 
     const { t } = useI18n();
@@ -56,7 +56,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -74,7 +74,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateDepositTab({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -111,7 +111,6 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
@@ -133,7 +132,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 80,
             fixed: 'right',
             render(row) {
                 return (
@@ -156,7 +155,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('页签名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -182,7 +181,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增存款页签') }}
+                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable

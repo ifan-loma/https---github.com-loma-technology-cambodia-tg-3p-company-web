@@ -41,6 +41,7 @@
             key: 'userName',
             align: 'center',
             width: 200,
+            fixed: 'left',
         },
         {
             title: t('登录时间'),
@@ -67,6 +68,7 @@
             key: 'ipLocation',
             align: 'center',
             width: 200,
+            fixed: 'right',
         },
     ];
 
