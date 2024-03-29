@@ -104,7 +104,7 @@
             title: t('手机号'),
             key: 'phoneNumber',
             align: 'center',
-            width: 160,
+            width: 170,
             render(row: any) {
                 return row.phoneCode + row.phoneNumber;
             },
