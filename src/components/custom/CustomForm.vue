@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-02 16:15:00
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-28 15:01:52
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomForm.vue
+-->
 <script lang="ts" setup>
     import { type FormInst } from 'naive-ui';
 
@@ -9,7 +17,7 @@
 
     const formRef: Ref<FormInst | null> = ref(null);
 
-    const submit = (e: Event) => {
+    const submit = () => {
         formRef.value?.validate(errors => {
             if (!errors) {
                 emit('handle');

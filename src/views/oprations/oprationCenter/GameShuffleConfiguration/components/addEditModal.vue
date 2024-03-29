@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules, NFormItem, NInput } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { postupdateGameCashback } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { NFormItem, NInput, type FormRules } from 'naive-ui';
 
     interface Props {
         curItemdetail: Partial<Request_API.Game>;

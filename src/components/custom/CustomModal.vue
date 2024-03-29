@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-02 16:15:00
+ * @LastEditors: your name
+ * @LastEditTime: 2024-03-29 11:39:40
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomModal.vue
+-->
 <script lang="ts" setup>
     interface Props {
         show: boolean;
@@ -34,7 +42,7 @@
     );
 </script>
 <template>
-    <n-modal v-model:show="show" v-bind="$attrs" size="huge" preset="card" :mask-closable="false">
+    <n-modal v-model:show="show" v-bind="$attrs" size="huge" preset="card" :mask-closable="false" :auto-focus="false" :trap-focus="false">
         <slot></slot>
         <template #footer v-if="!hidenfooter">
             <slot name="footer">
