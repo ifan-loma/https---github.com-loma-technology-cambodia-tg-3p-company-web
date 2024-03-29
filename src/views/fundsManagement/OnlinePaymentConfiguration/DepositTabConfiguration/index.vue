@@ -111,7 +111,6 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
@@ -133,7 +132,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 80,
             fixed: 'right',
             render(row) {
                 return (
@@ -182,7 +181,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增存款页签') }}
+                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable
