@@ -49,8 +49,7 @@
         //     window.$message?.warning(t('您没有权限'));
         //     return;
         // }
-        console.log('status', row.status);
-        if (row.status) {
+        if (row.channelStatus) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('您确定要禁用吗') + '?',
@@ -95,6 +94,7 @@
             key: 'paymentCompany',
             width: 150,
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('货币类型'),
@@ -131,14 +131,13 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.channelStatus ? t('启用') : t('禁用')}</div>
                         <NSwitch value={!!row.channelStatus} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
             },
         },
         {
-            title: t('操作人'),
+            title: t('创建人'),
             key: 'createdBy',
             align: 'center',
             width: 200,
@@ -172,7 +171,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 80,
             fixed: 'right',
             render(row) {
                 return (
@@ -197,7 +196,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
                 <n-select class="w-150" v-model:value="params.channelStatus" :options="STATUS" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('货币类型')">
                 <n-select
                     class="w-150"
                     v-model:value="params.currencyCode"
@@ -224,7 +223,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增线上出款通道') }}
+                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable
