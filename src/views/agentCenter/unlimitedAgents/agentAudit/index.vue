@@ -137,7 +137,7 @@
                 fixed: 'right',
                 key: 'state',
                 align: 'center',
-                width: 100,
+                width: 80,
                 render(row: any) {
                     return row.state === 0 ? (
                         <NSpace justify="center">
