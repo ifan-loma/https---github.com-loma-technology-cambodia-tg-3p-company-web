@@ -82,6 +82,7 @@ export default function useList<T, k, U = any>({
     });
 
     const rowKey = (row: any) => row[key || 'id'];
+    const rowKeyCompleteData = (row: any) => row;
 
     const getData = async () => {
         tableLoading.value = true;
@@ -201,7 +202,6 @@ export default function useList<T, k, U = any>({
             getData();
         }
     });
-
     return {
         range,
         dataList,
@@ -215,6 +215,7 @@ export default function useList<T, k, U = any>({
         handleMap,
         total,
         rowKey,
+        rowKeyCompleteData,
         getData,
         handleQuery,
         handleReset,
