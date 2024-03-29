@@ -114,7 +114,7 @@
         {
             title: t('排序'),
             key: 'sort',
-            width: 150,
+            width: 100,
             align: 'center',
         },
         {
@@ -131,7 +131,6 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
@@ -163,7 +162,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 150,
+            width: 80,
             fixed: 'right',
             render(row) {
                 return (
@@ -221,7 +220,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增线上存款类型') }}
+                {{ $t('新增') }}
             </n-button>
         </n-space>
         <CustomdataTable
@@ -232,7 +231,12 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" :currencySelectList="currencySelectList" :depositTabSelectList="depositTabSelectList" />
+        <addEditModal
+            v-model:show="showModel"
+            @getData="getData"
+            :curItemdetail="curItemdetail"
+            :currencySelectList="currencySelectList"
+            :depositTabSelectList="depositTabSelectList" />
     </CommonPage>
 </template>
 

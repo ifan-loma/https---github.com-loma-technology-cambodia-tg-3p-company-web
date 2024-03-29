@@ -108,7 +108,7 @@
             <n-form-item :label="$t('存款页签')" path="depositTabConfigId">
                 <n-select v-model:value="params.depositTabConfigId" :options="depositTabSelectList" label-field="pageSignature" value-field="id" />
             </n-form-item>
-            <n-form-item :label="$t('支付币种')" path="currencyId">
+            <n-form-item :label="$t('货币类型')" path="currencyId">
                 <n-select v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('显示名称')" path="displayName">
@@ -125,7 +125,7 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('银行图标')" path="superscript">
+            <n-form-item :label="$t('图标')" path="superscript">
                 <Customupload v-model:src="params.superscript" @finish="validate" />
                 <div class="text-12 color-#d03030">
                     {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
