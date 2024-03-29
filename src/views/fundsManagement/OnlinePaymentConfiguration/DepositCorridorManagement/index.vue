@@ -262,7 +262,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.depositChannelId"
+                    v-model:value="params.paymentChannelId"
                     :options="[{ id: '', channelName: t('全部') }, ...DEPOSIT_CHANNEL]"
                     label-field="channelName"
                     value-field="id" />
