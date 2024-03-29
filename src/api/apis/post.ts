@@ -339,6 +339,11 @@ export const getPaymentChannelSelectList = makeRequest<Request_API.PaymentType[]
     method: METHODS,
 });
 
+export const getDepositChannelSelectList = makeRequest<Request_API.PaymentType[]>({
+    url: MERCHANT_PREFIX + 'depositChannelManager/selectList',
+    method: METHODS,
+});
+
 export const getPayerSelectlList = makeRequest<Request_API.Payer[]>({
     url: MERCHANT_PREFIX + 'payerManager/selectList',
     method: METHODS,

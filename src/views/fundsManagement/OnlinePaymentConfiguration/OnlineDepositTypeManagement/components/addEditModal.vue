@@ -24,7 +24,7 @@
         currencyId: undefined,
         displayName: '',
         sort: null,
-        status: false,
+        status: true,
         superscript: '',
     };
 

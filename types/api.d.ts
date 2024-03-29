@@ -1024,6 +1024,7 @@ declare namespace Request_API {
         channelStatus?: number | string | boolean;
         paymentMethodId?: number | string;
         paymentChannelId?: number | string;
+        depositChannelId?: number | string;
         paymentCompany?: string;
         currencyId?: number | string;
         currencyCode?: string;

@@ -111,7 +111,7 @@
         {
             title: t('单笔限额'),
             key: 'individualLimit',
-            width: 150,
+            width: 250,
             align: 'center',
             render(row) {
                 return row.singleLimitMinAmount + ' - ' + row.singleLimitMaxAmount;
@@ -120,14 +120,14 @@
         {
             title: t('备注信息'),
             key: 'remark',
-            width: 400,
+            width: 300,
             align: 'center',
         },
         {
             title: t('状态'),
             key: 'channelStatus',
             align: 'center',
-            width: 100,
+            width: 150,
             render(row) {
                 return (
                     <NSpace justify="center">

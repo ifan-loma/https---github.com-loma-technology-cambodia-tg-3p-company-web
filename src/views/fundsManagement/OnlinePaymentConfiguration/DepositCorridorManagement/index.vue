@@ -10,11 +10,13 @@
         useCurrencySelectList,
         usePaymentTypeSelectList,
         useDepositTypeSelectList,
+        useDepositChannelSelectList,
     } from '@/hooks';
 
     const { t } = useI18n();
 
     const { paymentChannelSelectList } = usePaymentChannelSelectList();
+    const { depositChannelSelectList } = useDepositChannelSelectList();
     const { payerSelectList } = usePayerSelectList();
     const { currencySelectList } = useCurrencySelectList();
     const { paymentTypeSelectList } = usePaymentTypeSelectList();
@@ -26,6 +28,7 @@
         status: '',
         paymentType: '',
         paymentChannelId: '',
+        depositChannelId: '',
         currencyId: '',
         channelName: '',
         vendorName: '',
@@ -37,31 +40,31 @@
         { value: 0, label: t('禁用') },
     ];
 
-    const PAYMENT_CHANNEL = ref<Request_API.PaymentType[]>([]);
+    const DEPOSIT_CHANNEL = ref<Request_API.PaymentType[]>([]);
 
     watch(
-        () => paymentChannelSelectList.value,
+        () => depositChannelSelectList.value,
         val => {
             if (val.length > 0) {
-                PAYMENT_CHANNEL.value = val;
+                DEPOSIT_CHANNEL.value = val;
             }
         },
         { immediate: true },
     );
 
-    watch(
-        () => params.value.paymentType,
-        paymentType => {
-            if (!Number.isInteger(paymentType)) {
-                console.log('change paymentType', paymentType, paymentChannelSelectList.value);
-                PAYMENT_CHANNEL.value = paymentChannelSelectList.value;
-            } else {
-                PAYMENT_CHANNEL.value = paymentChannelSelectList.value.filter(item => item.paymentType === paymentType);
-            }
-            params.value.paymentChannelId = '';
-        },
-        { immediate: true },
-    );
+    // watch(
+    //     () => params.value.paymentType,
+    //     paymentType => {
+    //         if (!Number.isInteger(paymentType)) {
+    //             console.log('change paymentType', paymentType, depositChannelSelectList.value);
+    //             DEPOSIT_CHANNEL.value = depositChannelSelectList.value;
+    //         } else {
+    //             DEPOSIT_CHANNEL.value = depositChannelSelectList.value.filter(item => item.paymentType === paymentType);
+    //         }
+    //         params.value.paymentChannelId = '';
+    //     },
+    //     { immediate: true },
+    // );
 
     const {
         // range,
@@ -259,8 +262,8 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.paymentChannelId"
-                    :options="[{ id: '', channelName: t('全部') }, ...PAYMENT_CHANNEL]"
+                    v-model:value="params.depositChannelId"
+                    :options="[{ id: '', channelName: t('全部') }, ...DEPOSIT_CHANNEL]"
                     label-field="channelName"
                     value-field="id" />
             </n-form-item>
