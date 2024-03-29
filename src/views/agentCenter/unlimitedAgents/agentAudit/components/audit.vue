@@ -33,7 +33,7 @@
     const rules = computed<FormRules>(() => {
         return {
             remarks: [{ required: true, message: t('请输入备注信息'), trigger: ['blur', 'input'] }],
-            subordinatePermissions: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+            subordinatePermissions: [{ required: true, message: t('请选择'), trigger: ['blur', 'input'], type: 'number' }],
         };
     });
 

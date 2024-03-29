@@ -56,41 +56,50 @@
                 title: t('订单号'),
                 key: 'orderNumber',
                 align: 'center',
+                width: 200,
+                fixed: 'left',
             },
             {
                 title: t('代理账号 '),
                 key: 'agentAccName',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('层级'),
                 key: 'agentHierarchy',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('已交押金'),
                 key: 'depositAmount',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('社交账号类型'),
                 key: 'socialAccountType',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('社交账号'),
                 key: 'socialAccount',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('申请时间'),
                 key: 'registeredTime',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('状态'),
-                key: 'state',
+                key: 'tableStatus',
                 align: 'center',
+                width: 150,
                 render(row) {
                     switch (row.state) {
                         case 0:
@@ -106,16 +115,19 @@
                 title: t('审核人'),
                 key: 'updatedBy',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('审核时间'),
                 key: 'reviewTime',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('备注'),
                 key: 'remarks',
                 align: 'center',
+                width: 150,
                 ellipsis: {
                     tooltip: true,
                 },
@@ -125,6 +137,7 @@
                 fixed: 'right',
                 key: 'state',
                 align: 'center',
+                width: 100,
                 render(row: any) {
                     return row.state === 0 ? (
                         <NSpace justify="center">
@@ -183,7 +196,6 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
-
         <audit v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
