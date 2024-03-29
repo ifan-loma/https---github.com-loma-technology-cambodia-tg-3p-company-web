@@ -9,7 +9,7 @@
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DialogReactive, NBadge, NButton, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
+    import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
     import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
@@ -68,10 +68,10 @@
             width: 180,
             render(row) {
                 return (
-                    <div class="flex items-center justify-center">
+                    <NFlex justify="center" align="center">
                         <NBadge dot type={row.status.toString() === '0' ? 'error' : 'success'} processing></NBadge>
-                        <span class="leading-1 ml-6">{row.memberAccount}</span>
-                    </div>
+                        <span class="leading-1">{row.memberAccount}</span>
+                    </NFlex>
                 );
             },
         },
