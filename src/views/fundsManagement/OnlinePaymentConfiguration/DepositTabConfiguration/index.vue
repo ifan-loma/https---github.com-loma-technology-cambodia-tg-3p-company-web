@@ -155,7 +155,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('页签名称')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
