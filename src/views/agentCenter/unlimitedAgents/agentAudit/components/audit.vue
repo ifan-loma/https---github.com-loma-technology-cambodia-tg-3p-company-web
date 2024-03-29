@@ -57,7 +57,7 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit" class="w-600">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit" class="w-800">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
             <n-grid :cols="2" :x-gap="24">
                 <n-form-item-gi :label="$t('代理账号') + ' :'">{{ props.curItemdetail.agentAccName }}</n-form-item-gi>
