@@ -1,6 +1,6 @@
 export default function useBoolean(initValue = false) {
     const bool = ref(initValue);
-
+    console.log('bool', bool.value);
     function setBool(value: boolean) {
         bool.value = value;
     }

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 11:21:31
+ * @LastEditTime: 2024-03-30 11:36:59
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\hooks\index.ts
  */
@@ -36,8 +36,6 @@ import usePermission from './usePermission';
 import useRedirectList from './useRedirectList';
 import useRouterPush from './useRouterPush';
 import useShowModal from './useShowModal';
-import useSmsChannelList from './useSmsChannelList';
-import useTopupList from './useTopupList';
 import useValidBankChannelSettings from './useValidBankChannelSettings';
 import useWithdrawalList from './useWithdrawalList';
 import usekeepAlive from './usekeepAlive';
