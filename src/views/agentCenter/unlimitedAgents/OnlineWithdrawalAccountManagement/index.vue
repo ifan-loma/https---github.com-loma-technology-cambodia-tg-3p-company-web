@@ -124,9 +124,7 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} loading={row.loading} />
-                        <NButton type={row.status ? 'success' : 'error'} text>
-                            {row.status ? t('启用中') : t('禁用中')}
-                        </NButton>
+                        <span style={{ color: row.status ? 'green' : '#ef2c2c' }}>{row.status ? t('启用中') : t('禁用中')}</span>
                     </NSpace>
                 );
             },

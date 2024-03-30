@@ -87,3 +87,17 @@ export const putupdateAgentAuditLog = makeRequest<null, Request_API.UpdateAgentA
     url: AGENT_PREFIX + 'agent/overflow/audit/updateAgentAuditLog',
     method: METHODS,
 });
+export const putresetPasswordAgent = makeRequest<null, Request_API.ResetPasswordParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/updateAgentPassword',
+    method: METHODS,
+});
+// export const putupdateGoogleVerificationCode = makeRequest<null, Request_API.ResetPasswordParams>({
+//     url: MERCHANT_PREFIX + 'agentRelationships/updateGoogleVerificationCode',
+//     method: METHODS,
+// });
+
+export const putupdateGoogleVerificationCode = (id: number) =>
+    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
+        url: MERCHANT_PREFIX + 'agentRelationships/updateGoogleVerificationCode?agentId=' + id,
+        method: METHODS,
+    })();

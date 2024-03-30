@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { posfindMerchanAgenttList, postbatchReset2FA } from '@/api';
+    import { posfindMerchanAgenttList, putupdateGoogleVerificationCode } from '@/api';
     import { IconButton } from '@/components/custom';
-    import { useList } from '@/hooks';
-    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
+    import { useList, useLoading } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
+    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns, DataTableRowKey } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
-
     const { t } = useI18n();
     const router = useRouter();
 
@@ -21,6 +21,7 @@
     });
 
     const {
+        rowKeyCompleteData,
         dataList,
         curItemdetail,
         range,
@@ -37,9 +38,7 @@
         queryMethod: posfindMerchanAgenttList,
         rangeOptions: ['startTime', 'endTime'],
     });
-
-    const checkedId = ref('');
-
+    const checkedId = ref<Array<number>>([]);
     const AGENTTYPE = {
         3: '是总代',
         4: '是区域带',
@@ -48,7 +47,7 @@
 
     //查看详情
     const handleShowDetails = (rowData: any) => {
-        router.push('/agentCenter/threeTierAgency/agentDetails?id=' + rowData.id);
+        router.push('/agentCenter/threeTierAgency/agentDetails?agentAccount=' + rowData.agentAccount);
     };
 
     const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
@@ -84,7 +83,7 @@
         },
         {
             title: t('佣金分成比'),
-            key: 'name',
+            key: 'commissionRatioDividedInto',
             align: 'center',
         },
         {
@@ -117,17 +116,17 @@
             title: t('谷歌验证码'),
             key: 'status',
             align: 'center',
-            render(rowData: { status: boolean; loading: boolean }) {
+            render(rowData: { twoFaEnabled: boolean; loadingGoogle: boolean }) {
                 return (
                     <NSwitch
-                        value={rowData.status}
-                        loading={rowData.loading}
+                        value={rowData.twoFaEnabled}
+                        loading={rowData.loadingGoogle}
                         onUpdateValue={async () => {
-                            rowData.loading = true;
-                            rowData.status = !rowData.status;
+                            rowData.loadingGoogle = true;
+                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
 
                             setTimeout(function () {
-                                rowData.loading = false;
+                                rowData.loadingGoogle = false;
                             }, 1500);
                         }}
                     />
@@ -212,7 +211,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await postbatchReset2FA({ params: [Number(checkedId.value)] });
+                    await putupdateGoogleVerificationCode(Number(curItemdetail.value.agentId));
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
@@ -254,6 +253,11 @@
     const transferubordinateHandle = (type: string) => {
         agentType.value = type;
         transferubordinateShow.value = true;
+    };
+    const handleCheck = (rowKeys: any) => {
+        console.log('rowKeys', rowKeys);
+
+        curItemdetail.value = cloneDeep(rowKeys[0]);
     };
 </script>
 
@@ -320,8 +324,15 @@
             </n-button>
         </n-space>
 
-        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
-        <resetPassword v-model:show="showReset" @getData="getData" />
+        <CustomdataTable
+            :columns="columns"
+            :data="dataList"
+            :loading="tableLoading"
+            :pagination="pagination"
+            v-model:checked-row-keys="checkedId"
+            @update:checked-row-keys="handleCheck"
+            :rowKey="rowKeyCompleteData"></CustomdataTable>
+        <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
         <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />

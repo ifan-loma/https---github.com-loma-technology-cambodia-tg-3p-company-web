@@ -69,19 +69,11 @@ export const geteventAcitivity = makeRequest<Request_API.pageType<Request_API.Ac
     method: METHODS,
 });
 
-export const getTopupList = makeRequest<Request_API.pageType<Request_API.TopUpListRes[]>>({
-    url: PREFIX + 'master/top-up/list',
-    method: METHODS,
-});
 export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
     url: PREFIX + 'master/withdrawals/list',
     method: METHODS,
 });
 
-export const getfindSmsChannelList = makeRequest<Request_API.pageType<Request_API.smsChannelManagementRes[]>>({
-    url: PREFIX + 'smsChannel/list',
-    method: METHODS,
-});
 export const getfindAllPayer = makeRequest<Request_API.pageType<Request_API.findAllPayerRes[]>, Request_API.payerParams>({
     url: PREFIX + 'company/payer/findAllPayer',
     method: METHODS,
@@ -91,10 +83,6 @@ export const getListOfPayerNameAndCode = makeRequest<Request_API.pageType<Reques
     method: METHODS,
 });
 
-export const getlistSmsChannelConfig = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
-    url: PREFIX + 'smsChannelConfig/list',
-    method: METHODS,
-});
 export const getfindAllPaymentChannel = makeRequest<Request_API.pageType<Request_API.FindAllPaymentChannelRes[]>, any>({
     url: PREFIX + 'company/merchant/payment/channel/findAll',
     method: METHODS,
@@ -204,3 +192,8 @@ export const memberResetLoginPassword = (memberId: number) => {
         method: METHODS,
     })();
 };
+
+export const getAgentRelationships = makeRequest<Request_API.FindMerchanAgenttListRes>({
+    url: MERCHANT_PREFIX + 'agentRelationships/getAgentRelationships',
+    method: METHODS,
+});
