@@ -1763,4 +1763,36 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
     }
+    interface baseInfoTypeRes {
+        value: any;
+        memberId: number;
+        memberAccount: string;
+        registerTime: string;
+        agentAccount: string;
+        status: Boolean;
+        registeredIP: string;
+        registeredDomain: string;
+        grassrootsAgent: string;
+        registeredTerminal: string;
+        offlineDays: string;
+        name: string;
+        gender: number;
+        phoneCode: number;
+        phoneNumber: string;
+        birthday: string;
+        email: string;
+        validBetInfoProgress: number;
+        relegationEffectiveTurnover: number;
+        vipLevel: string;
+    }
+
+    interface memberBankRes {
+        id: number;
+        bindingTime: string;
+        accountOpeningBank: string;
+        cardholderName: string;
+        cardNumber: string;
+        bindStatus: number;
+        defaultOption: number;
+    }
 }
