@@ -197,3 +197,10 @@ export const getAgentRelationships = makeRequest<Request_API.FindMerchanAgenttLi
     url: MERCHANT_PREFIX + 'agentRelationships/getAgentRelationships',
     method: METHODS,
 });
+
+export const getAgentRelationshipDropdownVo = (type: number | string) => {
+    return makeRequest<any>({
+        url: MERCHANT_PREFIX + 'agentRelationships/getAgentRelationshipDropdownVo?agentLevel=' + type,
+        method: METHODS,
+    })();
+};

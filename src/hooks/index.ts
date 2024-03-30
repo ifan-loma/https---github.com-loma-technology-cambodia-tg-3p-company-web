@@ -71,8 +71,6 @@ export {
     useRedirectList,
     useRouterPush,
     useShowModal,
-    useSmsChannelList,
-    useTopupList,
     useValidBankChannelSettings,
     useWithdrawalList,
     usekeepAlive,

@@ -51,7 +51,15 @@
     };
 
     const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
-        { type: 'selection', multiple: false, align: 'center', fixed: 'left' },
+        {
+            type: 'selection',
+            multiple: false,
+            align: 'center',
+            fixed: 'left',
+            disabled(row: Request_API.FindMerchanAgenttListRes) {
+                return row.isDel;
+            },
+        },
 
         {
             title: t('代理账号'),
@@ -106,6 +114,7 @@
                                 rowData.loading = true;
                                 rowData.status = !rowData.status;
                                 await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
+                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                                 rowData.loading = false;
                             }}
                         />
@@ -127,6 +136,7 @@
                             rowData.loadingGoogle = true;
                             rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
+                            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                             rowData.loadingGoogle = false;
                         }}
                     />
@@ -202,9 +212,28 @@
 
     //重置密码
     const showReset = ref(false);
+    const password = ref('');
     const resetPasswordHandle = () => {
         if (curItemdetail.value.id) {
-            showReset.value = true;
+            const dialog = window.$dialog?.error({
+                title: t('提示'),
+                content: t('您确定要重置该帐户的密码吗?'),
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await new Promise<void>(resolve => {
+                            setTimeout(() => {
+                                showReset.value = true;
+                                resolve();
+                            }, 2000);
+                        });
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
         } else {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
         }
@@ -270,7 +299,6 @@
     };
     const handleCheck = (rowKeys: any) => {
         console.log('rowKeys', rowKeys);
-
         curItemdetail.value = cloneDeep(rowKeys[0]);
     };
 </script>
@@ -346,7 +374,9 @@
             v-model:checked-row-keys="checkedId"
             @update:checked-row-keys="handleCheck"
             :rowKey="rowKeyCompleteData"></CustomdataTable>
-        <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
+        <!-- <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" /> -->
+        <resetPassword :password="password" v-model:show="showReset" @getData="getData" />
+
         <createAgent v-model:show="createAgentShow" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
         <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
