@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { posfindMerchanAgenttList, putupdateGoogleVerificationCode } from '@/api';
+    import { posfindMerchanAgenttList, putresetGoogleAgent, putupdateStatusAgent, putupdateGoogleVerificationCodeAgent } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns, DataTableRowKey } from 'naive-ui';
+    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
     const { t } = useI18n();
     const router = useRouter();
@@ -95,7 +95,7 @@
             title: t('正常/锁定'),
             key: 'status',
             align: 'center',
-            render(rowData: { status: boolean; loading: boolean }) {
+            render(rowData: { agentId: number; status: boolean; loading: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.status}
@@ -103,10 +103,8 @@
                         onUpdateValue={async () => {
                             rowData.loading = true;
                             rowData.status = !rowData.status;
-
-                            setTimeout(function () {
-                                rowData.loading = false;
-                            }, 1500);
+                            await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
+                            rowData.loading = false;
                         }}
                     />
                 );
@@ -116,7 +114,7 @@
             title: t('谷歌验证码'),
             key: 'status',
             align: 'center',
-            render(rowData: { twoFaEnabled: boolean; loadingGoogle: boolean }) {
+            render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.twoFaEnabled}
@@ -124,10 +122,8 @@
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
                             rowData.twoFaEnabled = !rowData.twoFaEnabled;
-
-                            setTimeout(function () {
-                                rowData.loadingGoogle = false;
-                            }, 1500);
+                            await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
+                            rowData.loadingGoogle = false;
                         }}
                     />
                 );
@@ -211,7 +207,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await putupdateGoogleVerificationCode(Number(curItemdetail.value.agentId));
+                    await putresetGoogleAgent(Number(curItemdetail.value.agentId));
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
@@ -308,19 +304,19 @@
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
-                重置密码
+                {{ $t('重置密码') }}
             </n-button>
             <n-button type="info" @click="resetGoogleCodeHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
-                重置谷歌验证码
+                {{ $t('重置谷歌验证码') }}
             </n-button>
             <n-button type="info" @click="createAgentHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-outlined" :size="16" />
                 </template>
-                创建代理
+                {{ $t('创建代理') }}
             </n-button>
         </n-space>
 

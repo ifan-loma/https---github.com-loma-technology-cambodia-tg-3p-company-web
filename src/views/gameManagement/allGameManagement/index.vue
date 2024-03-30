@@ -83,23 +83,23 @@
         },
         {
             title: t('所属场馆'),
-            key: 'gameVenueId',
+            key: 'gameVenueName',
             width: 200,
             align: 'center',
-            render(row) {
-                const item = gameVenueListOptions.value.find(item => item.id === Number(row.gameVenueId));
-                return item ? item.gameVenueNameCn : '-';
-            },
+            // render(row) {
+            //     const item = gameVenueListOptions.value.find(item => item.id === Number(row.gameVenueId));
+            //     return item ? item.gameVenueNameCn : '-';
+            // },
         },
         {
             title: t('所属分类'),
-            key: 'categoryId',
+            key: 'categoryName',
             width: 200,
             align: 'center',
-            render(row) {
-                const item = allGameCategoryList.value.find(item => item.id === Number(row.categoryId));
-                return item ? item.categoryNameCn : '-';
-            },
+            // render(row) {
+            //     const item = allGameCategoryList.value.find(item => item.id === Number(row.categoryId));
+            //     return item ? item.categoryNameCn : '-';
+            // },
         },
         {
             title: t('排序'),
