@@ -2,33 +2,33 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-28 09:29:54
+ * @LastEditTime: 2024-03-30 11:15:22
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\thirdPartyAccount\index.vue
 -->
 <script lang="tsx" setup>
-    import { postqueryGameListBasedonVenue, queryMemberThirdAccountList } from '@/api';
+    import { queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useAllGameVenueList, useList } from '@/hooks';
     import { useLangStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const lang = useLangStore().getLanguage;
-
+    const { gameVenueList } = useAllGameVenueList();
     const { t } = useI18n();
 
     interface paramsType {
         pageNum: number;
         pageSize: number;
         account: string;
-        accountType: number | null;
+        accountType: number | string;
         gamePlatform: string;
     }
 
     const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        accountType: null, //账号类型
+        accountType: 1, //账号类型
         account: '', //账号
         gamePlatform: '', //游戏平台
     });
@@ -76,25 +76,21 @@
         },
     ];
 
-    const GAMEPLATFORM = ref([
+    const arr = ref([
         {
             label: t('全部'),
             value: '',
         },
     ]);
 
-    const getAllGameList = async () => {
-        const { datas } = await postqueryGameListBasedonVenue({ params: { venueId: 0, paramsFlag: 1 } });
-        datas.forEach((item: any) => {
-            GAMEPLATFORM.value.push({
-                label: lang === 'zh' ? item.gameNameCn : item.gameNameEn,
+    const GAMEPLATFORM = computed(() => {
+        gameVenueList.value.forEach((item: any) => {
+            arr.value.push({
+                label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
                 value: item.id,
             });
         });
-    };
-
-    onMounted(() => {
-        getAllGameList();
+        return arr.value;
     });
 </script>
 
@@ -103,8 +99,8 @@
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input-group>
-                    <n-select v-model:value="params.accountType" :options="ACCOUNTTYPE" class="w-240" />
-                    <CustomInput v-model:value="params.account" :placeholder="$t('请输入账号')" />
+                    <n-select v-model:value="params.accountType" :options="ACCOUNTTYPE" class="w-160" />
+                    <CustomInput v-model:value="params.account" :placeholder="$t('请输入账号')" class="!w-180" />
                 </n-input-group>
             </n-form-item>
             <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">

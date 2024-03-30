@@ -111,8 +111,14 @@ export const postqueryGameListBasedonVenue = makeRequest<any, any>({
     method: METHODS,
 });
 
+//查询游戏下拉列表
 export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
     url: MERCHANT_PREFIX + 'gameVenue/queryGameVenuePage',
+    method: METHODS,
+});
+
+export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
+    url: COMPANY_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 
@@ -395,6 +401,7 @@ export const postonlineWithdrawalAccountManagement = makeRequest<
     method: METHODS,
 });
 
+//三方账号查询
 export const queryMemberThirdAccountList = makeRequest<any>({
     url: MEMBER_PREFIX + '/merchant/member/third/account/list',
     method: METHODS,
@@ -466,5 +473,17 @@ export const postgetAgentAccountChangesStatement = makeRequest<
 
 export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
     url: MERCHANT_PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: METHODS,
+});
+
+//会员详情-》基本信息
+export const queryBaseInfo = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/basicInformation',
+    method: METHODS,
+});
+
+//会员详情-会员银行卡列表
+export const queryMemberBankList = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/bankCardInformation',
     method: METHODS,
 });
