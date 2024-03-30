@@ -68,13 +68,13 @@
                 :end-placeholder="$t('结束日期')"
                 @update:formatted-value="handleupdateRangeWithoutTime" />
         </n-form-item>
-        <n-button class="mr-2" color="#149f63" @click="handleQuery" :loading="searchLoading">
+        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>
             {{ $t('查询') }}
         </n-button>
-        <n-button @click="handleReset" color="#ef9f1d" :loading="resetLoading">
+        <n-button @click="handleReset" type="warning" :loading="resetLoading">
             <template #icon>
                 <TheIcon icon="ant-design:reload-outlined" :size="16" />
             </template>
