@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, DataTableCreateSummary, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList, useGameVenueList } from '@/hooks';
     import { postqueryBettingRecords, postqueryGameListBasedonVenue } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
+    import { useGameVenueList, useList } from '@/hooks';
+    import { DataTableCreateSummary, NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     interface totalKey {
         totalBetAmount: number;

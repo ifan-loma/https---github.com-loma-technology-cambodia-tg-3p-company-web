@@ -93,6 +93,7 @@ export default function useList<T, k, U = any>({
             if (datas && datas.pageResult) {
                 dataList.value = datas.pageResult.data;
                 pagination.itemCount = datas.pageResult.count;
+                console.log(totalKey);
                 if (totalKey) {
                     total.value = datas[totalKey];
                 }
