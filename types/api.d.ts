@@ -1795,4 +1795,68 @@ declare namespace Request_API {
         bindStatus: number;
         defaultOption: number;
     }
+    interface exceptionOrdersParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        memberPhone: string;
+        betNo: string;
+        auditStatus: number;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface exceptionOrdersRes {
+        id: number;
+        betNo: string;
+        memberId: number;
+        memberName: string;
+        memberPhone: string;
+        venueId: number;
+        venueName: string;
+        gameId: number;
+        gameName: string;
+        fromWalletId: number;
+        fromWalletName: string;
+        toWalletId: number;
+        toWalletName: string;
+        changeBeforeAmount: number;
+        changeAmount: number;
+        changeAfterAmount: number;
+        changeDate: string;
+        auditDate: string;
+        auditStatus: number;
+        auditId: number;
+        auditName: string;
+        recordRemark: string;
+        createdBy: string;
+        updatedBy: string;
+        createdTime: string;
+        updatedTime: string;
+        merchantId: number;
+        merchantName: string;
+    }
+
+    interface memberCheckParams {
+        pageNum: number;
+        pageSize: number;
+        checkType: number; //反查类型(1-ip 2-bankCard)
+        checkValue: string; //反查值
+    }
+
+    interface memberIpCheckRes {
+        id: number;
+        memberAccount: string;
+        usedType: string;
+        dataSource: string;
+        registerTime: string;
+        firstUsed: number;
+        ip: string;
+        ipAddress: string;
+        cardHolderName: string;
+        bankCardNo: string;
+        bankName: string;
+        defaultCardType: number;
+    }
+    interface memberBankCardCheckRes {}
 }

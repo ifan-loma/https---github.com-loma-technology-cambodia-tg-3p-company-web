@@ -2,13 +2,14 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-26 16:09:52
+ * @LastEditTime: 2024-03-30 15:33:52
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\layout\header\components\ToggleLang.vue
 -->
 <script lang="tsx" setup>
     import { useLangStore } from '@/store';
 
+    import { TheIcon } from '@/components/custom';
     import { loadLocaleMessages } from '@/locales';
 
     const langStore = useLangStore();
