@@ -15,12 +15,10 @@ import useCustomForm from './useCustomForm';
 import useMerchantsList from './useMerchantsList';
 import useAcitvityList from './useAcitvityList';
 import useWithdrawalList from './useWithdrawalList';
-import useTopupList from './useTopupList';
 import usePayerList from './usePayerList';
 import useGameVenueList from './useGameVenueList';
 import useConstants from './useConstants';
 import useGameCategoryList from './useGameCategoryList';
-import useSmsChannelList from './useSmsChannelList';
 import usekeepAlive from './usekeepAlive';
 import useCarouselList from './useCarouselList';
 import useRedirectList from './useRedirectList';
@@ -51,12 +49,10 @@ export {
     useMerchantsList,
     useAcitvityList,
     useWithdrawalList,
-    useTopupList,
     usePayerList,
     useGameVenueList,
     useConstants,
     useGameCategoryList,
-    useSmsChannelList,
     usekeepAlive,
     useCarouselList,
     useRedirectList,

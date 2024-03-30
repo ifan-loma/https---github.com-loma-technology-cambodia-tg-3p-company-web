@@ -1,9 +1,11 @@
 <script lang="ts" setup>
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { putresetPasswordAgent } from '@/api';
     import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
+        curItemdetail: Request_API.FindMerchanAgenttListRes;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -15,9 +17,7 @@
     const emit = defineEmits<Emits>();
 
     const PARAMS = {
-        oldPassword: '',
-        newPassword: '',
-        confirmPassword: '',
+        password: '',
     };
 
     const { t } = useI18n();
@@ -51,13 +51,12 @@
     const _resetPassword = async () => {
         setModalLoading(true);
         try {
-            // await putresetPassword({
-            //     params: {
-            //         id: props.curItemdetail.id,
-            //         newPassword: params.value.newPassword,
-            //         confirmPassword: params.value.confirmPassword,
-            //     },
-            // });
+            await putresetPasswordAgent({
+                params: {
+                    agentId: props.curItemdetail.id,
+                    password: params.value.password,
+                },
+            });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
         } finally {

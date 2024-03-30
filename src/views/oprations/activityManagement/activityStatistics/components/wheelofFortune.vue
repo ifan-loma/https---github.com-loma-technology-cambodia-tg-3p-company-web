@@ -18,6 +18,7 @@
         pageSize: 20,
         startDate: '',
         endDate: '',
+        activeType: 4,
     });
     const dataType = ref('');
 
