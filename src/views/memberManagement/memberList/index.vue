@@ -31,9 +31,17 @@
         memberStatus: '', //会员状态 0-冻结 1-正常
     });
 
+    interface totalKey {
+        pendingCashbackAmount: number;
+        centerBalance: number;
+        withdrawAmount: number;
+        remainingTurnovers: number;
+    }
+
     const {
         range,
         dataList,
+        total,
         tableLoading,
         searchLoading,
         resetLoading,
@@ -43,10 +51,11 @@
         getData,
         handleupdateRange,
         curItemdetail,
-    } = useList<Request_API.memberListParams, Request_API.memberListRes[]>({
+    } = useList<Request_API.memberListParams, Request_API.memberListRes[], totalKey>({
         params,
         queryMethod: queryMemberList,
         rangeOptions: ['registrationDateStart', 'registrationDateEnd'],
+        totalKey: 'total',
     });
 
     const handleShowDetails = (row: Request_API.memberListRes) => {
@@ -81,11 +90,7 @@
             align: 'center',
             width: 200,
             render(row) {
-                return (
-                    <NButton text type="success">
-                        {{ default: () => row.basicAgent ?? '-' }}
-                    </NButton>
-                );
+                return <span class="text-green-600">{{ default: () => row.basicAgent ?? '-' }}</span>;
             },
         },
         {
@@ -127,11 +132,7 @@
             align: 'center',
             width: 150,
             render(row) {
-                return (
-                    <NButton text type="success">
-                        {{ default: () => row.pendingCashbackAmount ?? '-' }}
-                    </NButton>
-                );
+                return <span class="text-green-600">{{ default: () => row.pendingCashbackAmount ?? '-' }}</span>;
             },
         },
         {
@@ -361,11 +362,11 @@
             referrer: { value: h('span', '-') },
             vipLevel: { value: h('span', '-') },
             phoneNumber: { value: h('span', '-') },
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, '总计') },
-            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
-            centerBalance: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, '1000') },
-            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
-            remainingTurnovers: { value: h('span', { style: { fontWeight: 'bold', fontSize: '16px' } }, 0) },
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
+            centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
+            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawAmount) },
+            remainingTurnovers: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnovers) },
             '': { value: h('span', '-') },
             registerDate: { value: h('span', '-') },
             status: { value: h('span', '-') },
