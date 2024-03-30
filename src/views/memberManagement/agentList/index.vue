@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-25 10:53:54
+ * @LastEditTime: 2024-03-30 18:13:46
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\agentList\index.vue
 -->
@@ -145,13 +145,15 @@
                 <n-input v-model:value="params.memberAccount" :placeholder="$t('请输入会员账号')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择反查类型')" v-model:value="params.rangTime" :options="RANGTIMETYPE" class="w-160" />
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
+                <n-input-group>
+                    <n-select :placeholder="$t('请选择反查类型')" v-model:value="params.rangTime" :options="RANGTIMETYPE" class="w-160" />
+                    <n-date-picker
+                        v-model:value="range"
+                        type="daterange"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
+                        @update:formatted-value="handleupdateRange" />
+                </n-input-group>
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

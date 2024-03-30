@@ -2,107 +2,105 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-25 11:00:55
+ * @LastEditTime: 2024-03-30 18:14:59
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { memberCheckSelectMemberCheckPage } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    interface paramsType {
-        ip: string;
-        backcheckType: string;
-    }
-
-    const params = ref<paramsType>({
-        ip: '',
-        backcheckType: '', //关联订单号
+    const params = ref<Request_API.memberCheckParams>({
+        pageNum: 1,
+        pageSize: 20,
+        checkType: 1, //反查类型(1-ip 2-bankCard)
+        checkValue: '', //反查值
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList } = useList<
-        paramsType,
-        Request_API.operationLogResult
+    const { tableLoading, pagination, searchLoading, handleQuery, resetLoading, dataList, handleReset, getData } = useList<
+        Request_API.memberCheckParams,
+        any
     >({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: memberCheckSelectMemberCheckPage,
     });
 
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createIpColumns = (): DataTableColumns<Request_API.memberIpCheckRes> => {
         return [
+            { title: t('会员账号'), key: 'memberAccount', align: 'center' },
+            { title: t('使用行为'), key: 'usedType', align: 'center' },
+            { title: t('来源'), key: 'dataSource', align: 'center' },
+            { title: t('会员注册时间'), key: 'registerTime', align: 'center' },
             {
-                title: t('会员账号'),
-                key: 'memberAccount',
+                title: t('是否首次使用'),
+                key: 'firstUsed',
                 align: 'center',
-            },
-            {
-                title: t('会员姓名'),
-                key: 'memberName',
-                align: 'center',
-            },
-            {
-                title: t('基础代理'),
-                key: 'basicAgent',
-                align: 'center',
-            },
-            {
-                title: t('账号状态'),
-                key: 'accountStatus',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NTag type={rowData.accountStatus.toString() === '1' ? 'success' : 'error'}>
-                            {rowData.accountStatus.toString() === '1' ? t('正常') : t('锁定')}
-                        </NTag>
-                    );
+                render(row: any) {
+                    return row.firstUsed === 1 ? t('是') : t('否');
                 },
             },
-            {
-                title: t('VIP等级'),
-                key: 'VIPLevel',
-                align: 'center',
-            },
-            { title: t('会员注册时间'), key: 'memberRegistrationTime', align: 'center' },
-            { title: t('IP首次使用时间'), key: 'ipFirstUseTime', align: 'center' },
-            { title: t('IP地址'), key: 'ipAddress', align: 'center' },
+            { title: t('IP地址'), key: 'ip', align: 'center' },
+            { title: t('地址'), key: 'ipAddress', align: 'center' },
         ];
     };
 
-    const columns = createColumns();
-
-    const _handleReset = () => {
-        handleReset;
-        initRange();
+    const createBankCardColumns = (): DataTableColumns<Request_API.memberBankCardCheckRes> => {
+        return [
+            { title: t('会员账号'), key: 'memberAccount', align: 'center' },
+            { title: t('持卡人姓名'), key: 'cardHolderName', align: 'center' },
+            { title: t('银行卡号'), key: 'bankCardNo', align: 'center' },
+            { title: t('银行名称'), key: 'bankName', align: 'center' },
+            {
+                title: t('默认卡片'),
+                key: 'defaultCardType',
+                align: 'center',
+                render(row: any) {
+                    return row.defaultCardType === 1 ? t('是') : t('否');
+                },
+            },
+        ];
     };
 
-    const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
-    };
-
-    initRange();
+    const ipColumns = createIpColumns();
+    const bankCardColumns = createBankCardColumns();
 
     //反查类型
     const BACKCHECKTYPE = [
         {
-            label: '全部',
-            value: '',
+            label: 'IP地址',
+            value: 1,
+        },
+        {
+            label: '银行卡号',
+            value: 2,
         },
     ];
+
+    const selectChangehandle = (val: any) => {
+        params.value.checkType = val;
+        params.value.checkValue = '';
+        dataList.value = [];
+        getData();
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('IP')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.ip" :placeholder="$t('请输入IP')" />
-            </n-form-item>
-            <n-form-item :label="$t('反查类型')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择反查类型')" v-model:value="params.backcheckType" :options="BACKCHECKTYPE" class="w-160" />
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input-group>
+                    <n-select
+                        :placeholder="$t('请选择反查类型')"
+                        v-model:value="params.checkType"
+                        @on-update:value="selectChangehandle"
+                        :options="BACKCHECKTYPE"
+                        class="w-160" />
+                    <n-input v-model:value="params.checkValue" :placeholder="params.checkType === 1 ? $t('请输入IP') : $t('请输入银行卡号')" />
+                </n-input-group>
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -110,7 +108,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
@@ -118,11 +116,21 @@
             </n-button>
         </n-space>
         <CustomdataTable
+            v-if="params.checkType === 1"
             fixedWidth
             :pagination="pagination"
             :single-line="false"
             :loading="tableLoading"
-            :columns="columns"
+            :columns="ipColumns"
+            :data="dataList"
+            :remote="true" />
+        <CustomdataTable
+            v-else
+            fixedWidth
+            :pagination="pagination"
+            :single-line="false"
+            :loading="tableLoading"
+            :columns="bankCardColumns"
             :data="dataList"
             :remote="true" />
     </CommonPage>
