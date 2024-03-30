@@ -1836,4 +1836,27 @@ declare namespace Request_API {
         merchantId: number;
         merchantName: string;
     }
+
+    interface memberCheckParams {
+        pageNum: number;
+        pageSize: number;
+        checkType: number; //反查类型(1-ip 2-bankCard)
+        checkValue: string; //反查值
+    }
+
+    interface memberIpCheckRes {
+        id: number;
+        memberAccount: string;
+        usedType: string;
+        dataSource: string;
+        registerTime: string;
+        firstUsed: number;
+        ip: string;
+        ipAddress: string;
+        cardHolderName: string;
+        bankCardNo: string;
+        bankName: string;
+        defaultCardType: number;
+    }
+    interface memberBankCardCheckRes {}
 }

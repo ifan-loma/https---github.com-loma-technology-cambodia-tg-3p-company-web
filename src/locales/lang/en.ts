@@ -459,6 +459,12 @@ const enlang = {
     查看: 'Check',
     金额: 'Amount',
     请输入备注: 'Please enter the remarks',
+    使用行为: 'Use',
+    来源: 'Source',
+    是否首次使用: 'Whether to use for the first time',
+    地址: 'Address',
+    持卡人姓名: `Cardholder's Name`,
+    默认卡片: 'Default card',
 };
 
 export { enlang };

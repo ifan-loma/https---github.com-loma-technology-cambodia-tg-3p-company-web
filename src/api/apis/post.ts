@@ -498,3 +498,8 @@ export const gameBetAbnormalRecordAuditOrderById = makeRequest({
     url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
     method: METHODS,
 });
+//分页查询会员反查列表
+export const memberCheckSelectMemberCheckPage = makeRequest({
+    url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
+    method: METHODS,
+});
