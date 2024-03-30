@@ -91,13 +91,24 @@ export const putresetPasswordAgent = makeRequest<null, Request_API.ResetPassword
     url: MERCHANT_PREFIX + 'agentRelationships/updateAgentPassword',
     method: METHODS,
 });
-// export const putupdateGoogleVerificationCode = makeRequest<null, Request_API.ResetPasswordParams>({
-//     url: MERCHANT_PREFIX + 'agentRelationships/updateGoogleVerificationCode',
-//     method: METHODS,
-// });
 
-export const putupdateGoogleVerificationCode = (id: number) =>
+export const putupdateGoogleVerificationCodeAgent = ({ params }) =>
     makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
-        url: MERCHANT_PREFIX + 'agentRelationships/updateGoogleVerificationCode?agentId=' + id,
+        url:
+            MERCHANT_PREFIX +
+            'agentRelationships/updateGoogleVerificationCode?agentId=' +
+            params.agentId +
+            '&googleVerificationCodeStatus=' +
+            params.twoFaEnabled,
+        method: METHODS,
+    })();
+export const putupdateStatusAgent = ({ params }) =>
+    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
+        url: MERCHANT_PREFIX + 'agentRelationships/updateStatus?agentId=' + params.agentId + '&status=' + params.status,
+        method: METHODS,
+    })();
+export const putresetGoogleAgent = (agentId: number) =>
+    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
+        url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?agentId=' + agentId,
         method: METHODS,
     })();
