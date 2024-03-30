@@ -456,6 +456,9 @@ const enlang = {
     代理归属: 'Agent',
     晋级进度: 'Promotion progress',
     保级进度: 'Relegation progress',
+    查看: 'Check',
+    金额: 'Amount',
+    请输入备注: 'Please enter the remarks',
 };
 
 export { enlang };

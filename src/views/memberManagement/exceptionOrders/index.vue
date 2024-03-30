@@ -1,27 +1,36 @@
 <script lang="tsx" setup>
-    import { postqueryAbnormalRecords } from '@/api';
+    import { gameBetAbnormalRecordQueryListPage } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { checkOrderModal, reviewModal } from './components';
 
     const { t } = useI18n();
     const showDetails = ref(false);
-    const status = [
-        { value: 0, label: '全部' },
-        { value: 1, label: '待确认' },
-        { value: 2, label: '审核通过' },
-        { value: 3, label: '取消成功' },
-        { value: 4, label: '审核通过上分' },
-        { value: 5, label: '自动补单成功' },
+    const AUDITSTATUS = [
+        { value: 0, label: t('全部') },
+        { value: 1, label: t('待确认') },
+        { value: 2, label: t('审核通过') },
+        { value: 3, label: t('取消成功') },
+        { value: 4, label: t('审核通过上分') },
+        { value: 5, label: t('自动补单成功') },
     ];
+    const STATUSCOLOR = {
+        0: '',
+        1: 'info',
+        2: 'success',
+        3: 'default',
+        4: 'success',
+        5: 'success',
+    };
 
-    const params = ref<Request_API.AbonormalOrderParams>({
+    const params = ref<Request_API.exceptionOrdersParams>({
         pageNum: 1,
         pageSize: 20,
         memberName: '',
         memberPhone: '',
-        auditStatus: '',
+        betNo: '',
+        auditStatus: 0,
         dateStart: '',
         dateEnd: '',
     });
@@ -40,82 +49,93 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Request_API.AbonormalOrderParams, Request_API.AbonormalOrderRes>({
+    } = useList<Request_API.exceptionOrdersParams, Request_API.exceptionOrdersRes>({
         params,
-        queryMethod: postqueryAbnormalRecords,
+        queryMethod: gameBetAbnormalRecordQueryListPage,
         rangeOptions: ['dateStart', 'dateEnd'],
     });
     const handleShowDetails = (row: any) => {
         showDetails.value = true;
         curItemdetail.value = row as any;
     };
-    const columns: DataTableColumns<Request_API.AbonormalOrderRes> = [
+
+    const getAuditStatus = (row: any) => {
+        const label = ref('');
+        AUDITSTATUS.forEach(item => {
+            if (item.value.toString() === row.toString()) {
+                label.value = item.label;
+            }
+        });
+        return label.value;
+    };
+
+    const columns: DataTableColumns<Request_API.exceptionOrdersRes> = [
         {
             title: t('订单号'),
             key: 'betNo',
-            width: 200,
+            width: 180,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('会员账号'),
             key: 'memberName',
-            width: 200,
+            width: 140,
             align: 'center',
         },
         {
             title: t('手机号'),
             key: 'memberPhone',
-            width: 200,
+            width: 170,
             align: 'center',
         },
         {
             title: t('游戏平台'),
-            key: 'venueName',
-            width: 200,
+            key: 'gameName',
+            width: 140,
             align: 'center',
         },
         {
             title: t('转账钱包'),
             key: 'fromWalletName',
-            width: 150,
+            width: 140,
             align: 'center',
         },
 
         {
             title: t('目标钱包'),
             key: 'toWalletName',
-            width: 150,
+            width: 140,
             align: 'center',
         },
         {
             title: t('账变前金额'),
             key: 'changeBeforeAmount',
-            width: 150,
+            width: 140,
             align: 'center',
         },
         {
             title: t('账变金额'),
-            key: 'changeAfterAmount',
-            width: 150,
+            key: 'changeAmount',
+            width: 140,
             align: 'center',
         },
         {
             title: t('账变后金额'),
-            key: 'changeAmount  ',
-            width: 150,
+            key: 'changeAfterAmount  ',
+            width: 140,
             align: 'center',
         },
         {
             title: t('账变时间'),
             key: 'changeDate',
-            width: 150,
+            width: 170,
             align: 'center',
         },
         {
             title: t('审核时间'),
             key: 'auditDate',
-            width: 150,
+            width: 170,
             align: 'center',
         },
         {
@@ -124,18 +144,16 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.auditStatus === 0 ? (
-                    <NTag type="success">{t('待确认')}</NTag>
-                ) : row.auditStatus === 1 ? (
-                    <NTag type="warning">{t('审核通过')}</NTag>
-                ) : (
-                    <NTag type="error">{t('审核拒绝')}</NTag>
+                return (
+                    <NButton text type={STATUSCOLOR[row.auditStatus]}>
+                        {getAuditStatus(row.auditStatus)}
+                    </NButton>
                 );
             },
         },
         {
             title: t('审核人'),
-            key: 'updatedBy',
+            key: 'auditName',
             width: 150,
             align: 'center',
         },
@@ -150,15 +168,15 @@
             fixed: 'right',
             key: 'status',
             align: 'center',
-            width: '200px',
+            width: '120px',
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        {row.auditStatus === 1 ? (
-                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="info" onClick={() => handleShowDetails(row)} />
-                        ) : row.auditStatus === 2 ? (
-                            <IconButton text={t('审核')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowModal(row)} />
-                        ) : null}
+                        {row.auditStatus === 1 || row.auditStatus === 4 ? (
+                            <IconButton text={t('审核')} icon="ant-design:verified-outlined" type="info" onClick={() => handleShowModal(row)} />
+                        ) : (
+                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowDetails(row)} />
+                        )}
                     </NSpace>
                 );
             },
@@ -169,22 +187,22 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
+                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入会员账号')" />
             </n-form-item>
             <n-form-item :label="$t('手机号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入')" />
-            </n-form-item>
-
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
+                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入手机号')" />
             </n-form-item>
             <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入订单号')" />
+                <CustomInput type="text" v-model:value="params.betNo" :placeholder="$t('请输入订单号')" />
+            </n-form-item>
+            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" type="text" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="AUDITSTATUS" />
             </n-form-item>
             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />

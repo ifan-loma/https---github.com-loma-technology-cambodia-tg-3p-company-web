@@ -1795,4 +1795,45 @@ declare namespace Request_API {
         bindStatus: number;
         defaultOption: number;
     }
+    interface exceptionOrdersParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        memberPhone: string;
+        betNo: string;
+        auditStatus: number;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface exceptionOrdersRes {
+        id: number;
+        betNo: string;
+        memberId: number;
+        memberName: string;
+        memberPhone: string;
+        venueId: number;
+        venueName: string;
+        gameId: number;
+        gameName: string;
+        fromWalletId: number;
+        fromWalletName: string;
+        toWalletId: number;
+        toWalletName: string;
+        changeBeforeAmount: number;
+        changeAmount: number;
+        changeAfterAmount: number;
+        changeDate: string;
+        auditDate: string;
+        auditStatus: number;
+        auditId: number;
+        auditName: string;
+        recordRemark: string;
+        createdBy: string;
+        updatedBy: string;
+        createdTime: string;
+        updatedTime: string;
+        merchantId: number;
+        merchantName: string;
+    }
 }
