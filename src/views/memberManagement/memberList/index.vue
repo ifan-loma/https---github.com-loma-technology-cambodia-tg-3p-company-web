@@ -50,7 +50,7 @@
     });
 
     const handleShowDetails = (row: Request_API.memberListRes) => {
-        router.push('/memberManagement/memberListDetails/' + row.memberId);
+        router.push('/memberManagement/memberListDetails/' + row.memberAccount);
     };
 
     const activeMemberId = ref('');

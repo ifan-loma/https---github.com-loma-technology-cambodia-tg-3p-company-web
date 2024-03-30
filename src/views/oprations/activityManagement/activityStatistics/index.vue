@@ -1,37 +1,39 @@
 <script lang="tsx" setup>
     import { wheelofFortune, competition, firstDeposit, recharge, turnover, freeRegister } from './components';
+
     import { useActivityStore } from '@/store';
-    const { t } = useI18n();
-    const activeComponet = ref(0);
+
     const activityStore = useActivityStore();
 
-    const tabs = ref([
-        { name: 'wheelofFortune', label: t('幸运转盘'), content: shallowRef(wheelofFortune), activityType: 4 },
-        { name: 'recharge', label: t('充值送'), content: shallowRef(recharge), activityType: 5 },
-        { name: 'freeRegister', label: t('注册送'), content: shallowRef(freeRegister), activityType: 6 },
-        { name: 'firstDeposit', label: t('首存活动'), content: shallowRef(firstDeposit), activityType: 1 },
-        { name: 'turnover', label: t('流水送'), content: shallowRef(turnover), activityType: 3 },
-        { name: 'competition', label: t('竞赛'), content: shallowRef(competition), activityType: 2 },
-    ]);
+    const activeComponet = ref(1);
+
+    const COMPONENTS = ref({
+        1: shallowRef(firstDeposit),
+        2: shallowRef(competition),
+        3: shallowRef(turnover),
+        4: shallowRef(wheelofFortune),
+        5: shallowRef(recharge),
+        6: shallowRef(freeRegister),
+    });
 
     const change = (val: number) => {
         activeComponet.value = val;
     };
-
-    const computedTabs = computed(() => {
-        return tabs.value.filter(tab => activityStore.getactivityActiveList.some(activity => activity.activityId === tab.activityType));
-    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-tabs type="line" animated :on-update:value="change">
-                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="index" :tab="tab.label"></n-tab-pane>
+                <n-tab-pane
+                    v-for="(tab, index) in activityStore.getactivityActiveList"
+                    :key="index"
+                    :name="tab.activityId"
+                    :tab="tab.activityName"></n-tab-pane>
             </n-tabs>
         </n-space>
-        <template v-if="tabs.length">
-            <component :is="tabs[activeComponet].content"></component>
+        <template v-if="activityStore.getactivityActiveList.length">
+            <component :is="COMPONENTS[activeComponet]"></component>
         </template>
     </CommonPage>
 </template>
