@@ -198,6 +198,11 @@ export const getAgentRelationships = makeRequest<Request_API.FindMerchanAgenttLi
     method: METHODS,
 });
 
+//手机号列表
+export const queryPhoneList = makeRequest({
+    url: PREFIX + 'phone/list',
+});
+
 export const getAgentRelationshipDropdownVo = (type: number | string) => {
     return makeRequest<any>({
         url: MERCHANT_PREFIX + 'agentRelationships/getAgentRelationshipDropdownVo?agentLevel=' + type,

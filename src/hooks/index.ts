@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 11:36:59
+ * @LastEditTime: 2024-03-30 13:49:06
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\hooks\index.ts
  */
@@ -33,6 +33,7 @@ import usePayerList from './usePayerList';
 import usePayerSelectList from './usePayerSelectList';
 import usePaymentChannelSelectList from './usePaymentChannelSelectList';
 import usePermission from './usePermission';
+import usePhoneList from './usePhoneList';
 import useRedirectList from './useRedirectList';
 import useRouterPush from './useRouterPush';
 import useShowModal from './useShowModal';
@@ -68,6 +69,7 @@ export {
     usePaymentChannelSelectList,
     usePaymentTypeSelectList,
     usePermission,
+    usePhoneList,
     useRedirectList,
     useRouterPush,
     useShowModal,
