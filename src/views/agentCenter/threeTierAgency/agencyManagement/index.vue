@@ -95,11 +95,12 @@
             title: t('正常/锁定'),
             key: 'status',
             align: 'center',
-            render(rowData: { agentId: number; status: boolean; loading: boolean }) {
+            render(rowData: { agentId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.status}
                         loading={rowData.loading}
+                        disbaled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loading = true;
                             rowData.status = !rowData.status;
@@ -114,11 +115,12 @@
             title: t('谷歌验证码'),
             key: 'status',
             align: 'center',
-            render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean }) {
+            render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.twoFaEnabled}
                         loading={rowData.loadingGoogle}
+                        disbaled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
                             rowData.twoFaEnabled = !rowData.twoFaEnabled;
