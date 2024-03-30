@@ -97,30 +97,32 @@
             align: 'center',
             render(rowData: { agentId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
-                    <NSwitch
-                        value={rowData.status}
-                        loading={rowData.loading}
-                        disbaled={rowData.isDel}
-                        onUpdateValue={async () => {
-                            rowData.loading = true;
-                            rowData.status = !rowData.status;
-                            await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
-                            rowData.loading = false;
-                        }}
-                    />
+                    <>
+                        <NSwitch
+                            value={rowData.status}
+                            loading={rowData.loading}
+                            disabled={rowData.isDel}
+                            onUpdateValue={async () => {
+                                rowData.loading = true;
+                                rowData.status = !rowData.status;
+                                await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
+                                rowData.loading = false;
+                            }}
+                        />
+                    </>
                 );
             },
         },
         {
             title: t('谷歌验证码'),
-            key: 'status',
+            key: 'twoFaEnabled',
             align: 'center',
             render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.twoFaEnabled}
                         loading={rowData.loadingGoogle}
-                        disbaled={rowData.isDel}
+                        disabled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
                             rowData.twoFaEnabled = !rowData.twoFaEnabled;
@@ -141,6 +143,7 @@
                     <NSpace justify="center">
                         {rowData.agentType !== 3 ? (
                             <IconButton
+                                disabled={rowData.isDel}
                                 text={t('佣金分成比')}
                                 icon="ant-design:setting-outlined"
                                 type="success"
@@ -150,6 +153,7 @@
 
                         {rowData.agentType !== 3 ? (
                             <IconButton
+                                disabled={rowData.isDel}
                                 text={t('转移下级')}
                                 icon="ant-design:merge-outlined"
                                 type="info"
@@ -157,8 +161,20 @@
                             />
                         ) : null}
 
-                        <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => deletehandle(rowData)} />
-                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(rowData)} />
+                        <IconButton
+                            disabled={rowData.isDel}
+                            text={t('删除')}
+                            icon="ant-design:delete-outlined"
+                            type="error"
+                            onClick={() => deletehandle(rowData)}
+                        />
+                        <IconButton
+                            disabled={rowData.isDel}
+                            text={t('详情')}
+                            icon="ant-design:profile"
+                            type="warning"
+                            onClick={() => handleShowDetails(rowData)}
+                        />
                     </NSpace>
                 );
             },
