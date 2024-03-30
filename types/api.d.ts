@@ -1725,11 +1725,11 @@ declare namespace Request_API {
         agentType: string;
         baseAgentId: number;
         centralAgentId: number;
-        del: Boolean;
-        isDel: Boolean;
+        del: boolean;
+        isDel: boolean;
         merchantId: number;
         regionAgentId: number;
-        status: Boolean;
+        status: boolean;
         subagentCount: number;
         superiorAgentAccount: string;
         superiorAgentId: number;
