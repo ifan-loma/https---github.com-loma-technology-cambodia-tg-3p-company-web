@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 18:14:59
+ * @LastEditTime: 2024-03-30 18:54:01
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\index.vue
 -->
@@ -71,16 +71,17 @@
     //反查类型
     const BACKCHECKTYPE = [
         {
-            label: 'IP地址',
+            label: t('IP地址'),
             value: 1,
         },
         {
-            label: '银行卡号',
+            label: t('银行卡号'),
             value: 2,
         },
     ];
 
     const selectChangehandle = (val: any) => {
+        console.log(val);
         params.value.checkType = val;
         params.value.checkValue = '';
         dataList.value = [];
@@ -96,10 +97,13 @@
                     <n-select
                         :placeholder="$t('请选择反查类型')"
                         v-model:value="params.checkType"
-                        @on-update:value="selectChangehandle"
+                        :on-update:value="selectChangehandle"
                         :options="BACKCHECKTYPE"
-                        class="w-160" />
-                    <n-input v-model:value="params.checkValue" :placeholder="params.checkType === 1 ? $t('请输入IP') : $t('请输入银行卡号')" />
+                        class="w-140" />
+                    <n-input
+                        v-model:value="params.checkValue"
+                        :placeholder="params.checkType === 1 ? $t('请输入IP') : $t('请输入银行卡号')"
+                        class="!w-260" />
                 </n-input-group>
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
