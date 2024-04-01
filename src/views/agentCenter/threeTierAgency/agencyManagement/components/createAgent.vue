@@ -18,7 +18,7 @@
 
     const emit = defineEmits<Emits>();
 
-    const showDetails = ref(true);
+    const showDetails = ref(false);
     const currentItem = ref({ password: '', agentAccount: '' });
     const { t } = useI18n();
 

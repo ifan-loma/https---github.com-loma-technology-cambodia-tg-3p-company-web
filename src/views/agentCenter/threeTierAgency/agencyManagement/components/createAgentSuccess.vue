@@ -1,5 +1,6 @@
 <script lang="ts" setup>
     import { useClipboard, useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { IconButton } from '@/components/custom';
 
     interface Props {
         show: boolean;
@@ -47,7 +48,7 @@
         :title="title"
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params">
-            <n-row>
+            <n-row class="f-c-c">
                 <n-col :span="10">
                     <n-form-item :label="$t('代理账号')" path="agentAccount">
                         {{ params.agentAccount }}
@@ -57,12 +58,12 @@
                     <n-button type="info" @click="copy(params.agentAccount)">
                         {{ $t('复制') }}
                         <template #icon>
-                            <TheIcon icon="ant-design:copy-outlined" :size="18" @click="copy(params.agentAccount)" />
+                            <TheIcon icon="ant-design:copy-outlined" :size="16" @click="copy(params.agentAccount)" />
                         </template>
                     </n-button>
                 </n-col>
             </n-row>
-            <n-row>
+            <n-row class="f-c-c">
                 <n-col :span="10">
                     <n-form-item :label="$t('登录密码')" path="password">
                         {{ params.password }}
@@ -72,7 +73,7 @@
                     <n-button type="info" @click="copy(params.password)">
                         {{ $t('复制') }}
                         <template #icon>
-                            <TheIcon icon="ant-design:copy-outlined" :size="18" />
+                            <TheIcon icon="ant-design:copy-outlined" :size="16" />
                         </template>
                     </n-button>
                 </n-col>

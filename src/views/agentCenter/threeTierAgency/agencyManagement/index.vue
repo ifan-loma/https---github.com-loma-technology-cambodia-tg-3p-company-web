@@ -8,7 +8,7 @@
         deleteAgent,
     } from '@/api';
     import { IconButton } from '@/components/custom';
-    import { useList, useLoading } from '@/hooks';
+    import { useList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
