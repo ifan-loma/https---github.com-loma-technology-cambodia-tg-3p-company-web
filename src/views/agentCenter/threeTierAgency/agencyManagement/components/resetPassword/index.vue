@@ -3,14 +3,14 @@
 
     interface Props {
         show: boolean;
-        loginPassword: string;
+        password: string;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        loginPassword: '',
+        password: '',
         show: false,
     });
     const emit = defineEmits<Emits>();
@@ -30,7 +30,7 @@
 
     const close = () => initParams();
     const handleInit = () => {
-        params.value.password = props.loginPassword;
+        params.value.password = props.password;
     };
 </script>
 

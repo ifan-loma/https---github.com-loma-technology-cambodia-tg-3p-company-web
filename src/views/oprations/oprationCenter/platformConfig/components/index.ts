@@ -12,7 +12,7 @@ import registrationSwitch from './registrationSwitch.vue';
 import risk from './risk.vue';
 import siteSwitch from './siteSwitch.vue';
 import subordinates from './subordinates.vue';
-import venuConfig from './venuConfig.vue';
+import venueConfig from './venueConfig.vue';
 
 export {
     platformConfig,
@@ -29,5 +29,5 @@ export {
     risk,
     siteSwitch,
     subordinates,
-    venuConfig,
+    venueConfig,
 };
