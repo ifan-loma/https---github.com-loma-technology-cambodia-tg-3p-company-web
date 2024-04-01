@@ -44,3 +44,8 @@ export const deleteMerchantAnnouncementConfig = (id: number) =>
         url: MERCHANT_PREFIX + `merchantAnnouncementConfig/deleteMerchantAnnouncementConfig/${id}`,
         method: METHODS,
     })();
+export const deleteAgent = ({ params }) =>
+    makeRequest<{}>({
+        url: MERCHANT_PREFIX + `agentRelationships/delete?id=${params.id}&agentId=${params.agentId}`,
+        method: METHODS,
+    })();

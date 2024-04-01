@@ -1,12 +1,16 @@
 <script setup lang="ts">
+    import { createAgentSuccess } from './index';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
     import { getAgentRelationshipDropdownVo, postsaveAgentRelationship } from '@/api';
+    import { useLoading } from '@/hooks';
+
     interface Props {
         show: boolean;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
@@ -14,27 +18,45 @@
 
     const emit = defineEmits<Emits>();
 
+    const showDetails = ref(true);
+    const currentItem = ref({ password: '', agentAccount: '' });
     const { t } = useI18n();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
         title: [t('创建代理')],
     });
 
-    const PARAMS = {
+    const PARAMS: Request_API.SaveAgentRelationshipParams = {
         agentLevel: 3,
-        superiorAgentId: null,
+        superiorAgentId: 0,
         password: '',
         agentAccount: '',
     };
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
+    const { loading, setLoading } = useLoading();
 
     const rules = computed<FormRules>(() => {
         return {
             agentLevel: [{ required: true, message: t('请选择代理级别'), trigger: ['change'], type: 'number' }],
-            account: [{ required: true, message: t('请输入代理账号'), trigger: ['blur', 'input'] }],
-            password: [{ required: true, message: t('请输入密码'), trigger: ['blur', 'input'] }],
+            superiorAgentId: [{ required: true, message: t('请选择代理级别'), trigger: ['change'], type: 'number' }],
+            agentAccount: [
+                { required: true, message: t('请确认密码'), trigger: ['blur', 'input'] },
+                {
+                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
+                    message: t('新密码必须包含5至15位字母和数字的组合'),
+                    trigger: 'blur',
+                },
+            ],
+            password: [
+                { required: true, message: t('请确认密码'), trigger: ['blur', 'input'] },
+                {
+                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
+                    message: t('新密码必须包含5至15位字母和数字的组合'),
+                    trigger: 'blur',
+                },
+            ],
         };
     });
     const optionList = ref([]);
@@ -43,34 +65,40 @@
     const createAgent = async () => {
         setModalLoading(true);
         try {
-            // await putresetPassword({
-            //     params: {
-            //         id: props.curItemdetail.id,
-            //         newPassword: params.value.newPassword,
-            //         confirmPassword: params.value.confirmPassword,
-            //     },
-            // });
             await postsaveAgentRelationship({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
+            showDetails.value = true;
+            currentItem.value.password = params.value.password;
+            currentItem.value.agentAccount = params.value.agentAccount;
+            emit('getData');
         } finally {
             setModalLoading(false);
         }
     };
-    const _getAgentRelationshipDropdownVo = async (val: number) => {
-        if (val == 3) return;
-        const { datas } = await getAgentRelationshipDropdownVo(val);
-        console.log('datas', datas);
-        optionList.value = datas;
+    const handleChange = async (val: number) => {
+        params.value.agentAccount = '';
+        params.value.password = '';
+        if (val == 3) {
+            params.value.superiorAgentId = 0;
+            return;
+        }
+        try {
+            params.value.superiorAgentId = null;
+            setLoading(true);
+            const { datas } = await getAgentRelationshipDropdownVo(val);
+            optionList.value = datas;
+        } finally {
+            setLoading(false);
+        }
     };
-    // _getAgentRelationshipDropdownVo();
 </script>
 
 <template>
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
             <n-form-item :label="$t('代理级别')" path="agentLevel">
-                <n-radio-group v-model:value="params.agentLevel" @change="_getAgentRelationshipDropdownVo($event.target.value)">
+                <n-radio-group v-model:value="params.agentLevel" @change="handleChange($event.target.value)">
                     <n-space>
                         <n-radio :value="3">{{ $t('总代') }}</n-radio>
                         <n-radio :value="4">{{ $t('区域代理') }}</n-radio>
@@ -84,14 +112,21 @@
                     :placeholder="$t('请输入代理账号')"
                     :options="optionList"
                     label-field="agentAccount"
-                    value-field="agentLevel" />
+                    value-field="id"
+                    :loading="loading" />
             </n-form-item>
             <n-form-item :label="$t('代理账号')" path="agentAccount">
-                <CustomInput v-model:value="params.agentAccount" :placeholder="$t('请输入代理账号')" />
+                <CustomInput v-model:value="params.agentAccount" :placeholder="$t('请输入代理账号')" :maxlength="15" />
             </n-form-item>
             <n-form-item :label="$t('密码')" path="password">
-                <n-input v-model:value="params.password" :placeholder="$t('请输入密码')" type="password" show-password-on="click"></n-input>
+                <n-input
+                    v-model:value="params.password"
+                    :placeholder="$t('请输入密码')"
+                    type="password"
+                    show-password-on="click"
+                    :maxlength="15"></n-input>
             </n-form-item>
         </CustomForm>
     </CustomModal>
+    <createAgentSuccess :curItemdetail="currentItem" v-model:show="showDetails" />
 </template>

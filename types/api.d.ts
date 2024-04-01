@@ -1863,7 +1863,7 @@ declare namespace Request_API {
     interface SaveAgentRelationshipParams {
         agentAccount: string;
         agentLevel: number;
-        superiorAgentId: number;
+        superiorAgentId: number | null;
         password: string;
     }
 }

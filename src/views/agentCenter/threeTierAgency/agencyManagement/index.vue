@@ -1,5 +1,12 @@
 <script lang="tsx" setup>
-    import { posfindMerchanAgenttList, putresetGoogleAgent, putupdateStatusAgent, putupdateGoogleVerificationCodeAgent } from '@/api';
+    import {
+        posfindMerchanAgenttList,
+        putresetPasswordAgent,
+        putresetGoogleAgent,
+        putupdateStatusAgent,
+        putupdateGoogleVerificationCodeAgent,
+        deleteAgent,
+    } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
@@ -214,29 +221,28 @@
     const showReset = ref(false);
     const password = ref('');
     const resetPasswordHandle = () => {
-        if (curItemdetail.value.id) {
-            const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('您确定要重置该帐户的密码吗?'),
-                positiveText: t('确定'),
-                negativeText: t('取消'),
-                onPositiveClick: async () => {
-                    dialog.loading = true;
-                    try {
-                        await new Promise<void>(resolve => {
-                            setTimeout(() => {
-                                showReset.value = true;
-                                resolve();
-                            }, 2000);
-                        });
-                    } finally {
-                        dialog.loading = false;
-                    }
-                },
-            }) as DialogReactive;
-        } else {
+        if (!curItemdetail.value.id) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
+            return;
         }
+
+        const dialog = window.$dialog?.error({
+            title: t('提示'),
+            content: t('是否重置谷歌验证码?'),
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    const { datas } = await putresetPasswordAgent(Number(curItemdetail.value.agentId));
+                    showReset.value = true;
+                    password.value = datas ?? '';
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
     };
 
     //重置谷歌验证码
@@ -266,15 +272,22 @@
 
     //删除
     const deletehandle = (rowData: any) => {
-        window.$dialog?.error({
+        const dialog = window.$dialog?.error({
             title: t('提示'),
             content: t('是否删除该代理?'),
             positiveText: t('确定'),
             negativeText: t('取消'),
-            onPositiveClick: () => {
-                console.log(rowData.id);
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await deleteAgent({ params: { id: rowData.id, agentId: rowData.agentId } });
+                    getData();
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                } finally {
+                    dialog.loading = false;
+                }
             },
-        });
+        }) as DialogReactive;
     };
 
     //创建代理
@@ -298,7 +311,6 @@
         transferubordinateShow.value = true;
     };
     const handleCheck = (rowKeys: any) => {
-        console.log('rowKeys', rowKeys);
         curItemdetail.value = cloneDeep(rowKeys[0]);
     };
 </script>
@@ -365,7 +377,6 @@
                 {{ $t('创建代理') }}
             </n-button>
         </n-space>
-
         <CustomdataTable
             :columns="columns"
             :data="dataList"
@@ -374,10 +385,8 @@
             v-model:checked-row-keys="checkedId"
             @update:checked-row-keys="handleCheck"
             :rowKey="rowKeyCompleteData"></CustomdataTable>
-        <!-- <resetPassword :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" /> -->
         <resetPassword :password="password" v-model:show="showReset" @getData="getData" />
-
-        <createAgent v-model:show="createAgentShow" />
+        <createAgent v-model:show="createAgentShow" @getData="getData" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
         <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
     </CommonPage>
