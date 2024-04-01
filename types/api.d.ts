@@ -1859,4 +1859,11 @@ declare namespace Request_API {
         defaultCardType: number;
     }
     interface memberBankCardCheckRes {}
+
+    interface SaveAgentRelationshipParams {
+        agentAccount: string;
+        agentLevel: number;
+        superiorAgentId: number;
+        password: string;
+    }
 }

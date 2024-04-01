@@ -471,8 +471,12 @@ export const postgetAgentAccountChangesStatement = makeRequest<
     method: METHODS,
 });
 
-export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
+export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListRes, Request_API.FindMerchanAgenttListParams>({
     url: MERCHANT_PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: METHODS,
+});
+export const postsaveAgentRelationship = makeRequest<null, Request_API.SaveAgentRelationshipParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/save',
     method: METHODS,
 });
 

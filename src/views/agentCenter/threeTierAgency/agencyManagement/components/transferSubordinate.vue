@@ -48,7 +48,7 @@
 
     const close = () => initParams();
 
-    const createAgent = async () => {
+    const transferAgent = async () => {
         setModalLoading(true);
         try {
             // await putresetPassword({
@@ -74,7 +74,7 @@
         :on-after-leave="close"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
+        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="transferAgent">
             <n-form-item :label="LABEL[props.agentType]" path="rate">
                 <n-select v-model:value="params.agents" :placeholder="PLACEHOLDER[props.agentType]" :options="options"></n-select>
             </n-form-item>
