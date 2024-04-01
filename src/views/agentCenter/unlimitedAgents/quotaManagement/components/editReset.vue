@@ -45,7 +45,8 @@
             } else if (props.type === 'editDepositAmount') {
                 delete data.depositAmountWarningRatio;
             } else {
-                delete data.remarks;
+                delete data.depositAmount;
+                delete data.depositAmountWarningRatio;
             }
             await postupdateQuotaManagementPage({ params: data });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -96,8 +97,8 @@
                 </n-form-item>
             </template>
             <template v-else>
-                <n-form-item :label="$t('剩余押金额度')">{{ props.curItemdetail.agentAccName }}</n-form-item>
-                <n-form-item :label="$t('应交押金额度')">{{ props.curItemdetail.agentAccName }}</n-form-item>
+                <n-form-item :label="$t('剩余押金额度')">{{ props.curItemdetail.remainingAmount }}</n-form-item>
+                <n-form-item :label="$t('应交押金额度')">{{ props.curItemdetail.depositAmount }}</n-form-item>
                 <span class="f-c-c mb-20">{{ $t('是否重置押金额度') }}</span>
                 <n-space vertical>
                     <n-form-item :label="$t('备注')" path="remarks">

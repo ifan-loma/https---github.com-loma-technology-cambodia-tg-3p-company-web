@@ -453,10 +453,6 @@ export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_A
     url: AGENT_PREFIX + 'agent/quota/getAllQuota',
     method: METHODS,
 });
-export const postupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
-    url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
-    method: METHODS,
-});
 
 export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/findAllFinanciaOfflineDisbursement',
