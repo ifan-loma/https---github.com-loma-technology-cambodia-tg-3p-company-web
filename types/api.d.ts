@@ -1713,11 +1713,12 @@ declare namespace Request_API {
         applicationPeriodTo?: string;
     }
     interface FindMerchanAgenttListParams extends CommonSearchParams {
-        agentLevel?: number | null;
-        merchantId?: number | null;
-        userType?: number | null;
-        agentStatus?: number | null;
+        agentLevel?: number;
+        merchantId?: number;
+        userType?: number | string;
+        agentStatus?: number | string;
         userName?: string;
+        includeSubordinates?: boolean;
     }
     interface FindMerchanAgenttListRes extends ModelInterface {
         agentAccount: string;
@@ -1859,4 +1860,28 @@ declare namespace Request_API {
         defaultCardType: number;
     }
     interface memberBankCardCheckRes {}
+
+    interface SaveAgentRelationshipParams {
+        agentAccount: string;
+        agentLevel: number;
+        superiorAgentId: number | null;
+        password: string;
+    }
+    interface TransferAgentParams {
+        transferredId: number | null;
+        receiveTransferId: number | null;
+        agentType: number | null;
+    }
+    interface SaveAgentCommissionRateParams {
+        venueId: number | null;
+        baseAgentId: number | null;
+        rebateRatio: number | null;
+        gameVenueNameCn?: string;
+        gameVenueNameEn?: string;
+    }
+    interface GetAgentRelationshipDropdownVoRes {
+        agentAccount: string;
+        agentLevel: string;
+        id: number;
+    }
 }
