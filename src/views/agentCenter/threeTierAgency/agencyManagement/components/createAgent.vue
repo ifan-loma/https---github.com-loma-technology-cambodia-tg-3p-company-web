@@ -59,7 +59,7 @@
             ],
         };
     });
-    const optionList = ref([]);
+    const options = ref<Request_API.GetAgentRelationshipDropdownVoRes[]>([]);
     const close = () => initParams();
 
     const createAgent = async () => {
@@ -87,7 +87,7 @@
             params.value.superiorAgentId = null;
             setLoading(true);
             const { datas } = await getAgentRelationshipDropdownVo(val);
-            optionList.value = datas;
+            options.value = datas;
         } finally {
             setLoading(false);
         }
@@ -106,11 +106,11 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('总代账号')" path="superiorAgentId" v-show="params.agentLevel !== 3">
+            <n-form-item :label="params.agentLevel === 4 ? $t('总代账号') : $t('区域代账号')" path="superiorAgentId" v-show="params.agentLevel !== 3">
                 <n-select
                     v-model:value="params.superiorAgentId"
                     :placeholder="$t('请输入代理账号')"
-                    :options="optionList"
+                    :options="options"
                     label-field="agentAccount"
                     value-field="id"
                     :loading="loading" />

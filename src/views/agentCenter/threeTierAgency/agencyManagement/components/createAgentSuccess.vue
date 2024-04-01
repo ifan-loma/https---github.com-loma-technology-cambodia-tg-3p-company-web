@@ -1,6 +1,5 @@
 <script lang="ts" setup>
     import { useClipboard, useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { IconButton } from '@/components/custom';
 
     interface Props {
         show: boolean;

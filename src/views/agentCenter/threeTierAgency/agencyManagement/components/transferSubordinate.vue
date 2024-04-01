@@ -1,9 +1,12 @@
 <script setup lang="ts">
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { getAgentRelationshipDropdownVo, posttransferAgent } from '@/api';
+
     interface Props {
         show: boolean;
         agentType: string;
+        curItemdetail: any;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -11,6 +14,7 @@
     const props = withDefaults(defineProps<Props>(), {
         show: false,
         agentType: '',
+        curItemdetail: {},
     });
 
     const emit = defineEmits<Emits>();
@@ -19,30 +23,32 @@
 
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
 
-    const TITLE = {
-        1: '转移下级',
-        2: '转移会员',
-    };
-    const LABEL = {
-        1: '选择区域代',
-        2: '选择目标基层代理',
-    };
+    // const TITLE = {
+    //     1: '转移下级',
+    //     2: '转移会员',
+    // };
+    // const LABEL = {
+    //     1: '选择区域代',
+    //     2: '选择目标基层代理',
+    // };
     const PLACEHOLDER = {
         1: '请选择区域代',
         2: '请选择基层代',
     };
-    const PARAMS = {
-        agents: '',
+    const PARAMS: Request_API.TransferAgentParams = {
+        transferredId: null,
+        receiveTransferId: null,
+        agentType: null,
     };
 
-    const options = [];
+    const options = ref<Request_API.GetAgentRelationshipDropdownVoRes[]>([]);
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
 
     const rules = computed<FormRules>(() => {
         return {
-            agents: [{ required: true, message: t('请选择区域代'), trigger: ['change'] }],
+            receiveTransferId: [{ required: true, message: t('请选择区域代'), trigger: ['change'], type: 'number' }],
         };
     });
 
@@ -51,18 +57,18 @@
     const transferAgent = async () => {
         setModalLoading(true);
         try {
-            // await putresetPassword({
-            //     params: {
-            //         id: props.curItemdetail.id,
-            //         newPassword: params.value.newPassword,
-            //         confirmPassword: params.value.confirmPassword,
-            //     },
-            // });
+            await posttransferAgent({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
         } finally {
             setModalLoading(false);
         }
+    };
+    const handleInit = async () => {
+        const { datas } = await getAgentRelationshipDropdownVo(props.curItemdetail.agentType);
+        params.value.transferredId = props.curItemdetail.id;
+        params.value.agentType = Number(props.curItemdetail.agentType);
+        options.value = datas;
     };
 </script>
 
@@ -70,13 +76,19 @@
     <CustomModal
         v-model:show="showModal"
         :loading="modalLoading"
-        :title="TITLE[props.agentType]"
+        :title="$t('转移下级')"
         :on-after-leave="close"
+        :handleInit="handleInit"
         @submit="submit"
         class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="transferAgent">
-            <n-form-item :label="LABEL[props.agentType]" path="rate">
-                <n-select v-model:value="params.agents" :placeholder="PLACEHOLDER[props.agentType]" :options="options"></n-select>
+            <n-form-item :label="$t('转移目标')" path="receiveTransferId">
+                <n-select
+                    v-model:value="params.receiveTransferId"
+                    :placeholder="PLACEHOLDER[props.agentType]"
+                    :options="options"
+                    label-field="agentAccount"
+                    value-field="id"></n-select>
             </n-form-item>
         </CustomForm>
     </CustomModal>

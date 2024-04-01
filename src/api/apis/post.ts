@@ -479,6 +479,14 @@ export const postsaveAgentRelationship = makeRequest<null, Request_API.SaveAgent
     url: MERCHANT_PREFIX + 'agentRelationships/save',
     method: METHODS,
 });
+export const postsaveAgentCommissionRate = makeRequest<null, Request_API.SaveAgentCommissionRateParams>({
+    url: MERCHANT_PREFIX + 'agentCommissionConfig/saveAgentCommissionRate',
+    method: METHODS,
+});
+export const posttransferAgent = makeRequest<null, Request_API.TransferAgentParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/transferAgent',
+    method: METHODS,
+});
 
 //会员详情-》基本信息
 export const queryBaseInfo = makeRequest({

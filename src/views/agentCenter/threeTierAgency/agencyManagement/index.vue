@@ -6,6 +6,7 @@
         putupdateStatusAgent,
         putupdateGoogleVerificationCodeAgent,
         deleteAgent,
+        getAgentCommissionRate,
     } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
@@ -18,13 +19,12 @@
     const params = ref<Request_API.FindMerchanAgenttListParams>({
         pageNum: 1,
         pageSize: 20,
+        userType: '',
+        agentStatus: '',
         startTime: '',
         endTime: '',
-        agentLevel: null,
-        merchantId: null,
-        userType: null,
-        agentStatus: null,
         userName: '',
+        includeSubordinates: undefined,
     });
 
     const {
@@ -158,25 +158,23 @@
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
-                        {rowData.agentType !== 3 ? (
+                        {rowData.agentType == 5 ? (
                             <IconButton
                                 disabled={rowData.isDel}
                                 text={t('佣金分成比')}
                                 icon="ant-design:setting-outlined"
                                 type="success"
-                                onClick={() => setCommissionShareRatioHandle(rowData.agentType)}
+                                onClick={() => setCommissionShareRatioHandle(rowData)}
                             />
                         ) : null}
 
-                        {rowData.agentType !== 3 ? (
-                            <IconButton
-                                disabled={rowData.isDel}
-                                text={t('转移下级')}
-                                icon="ant-design:merge-outlined"
-                                type="info"
-                                onClick={() => transferubordinateHandle(rowData.agentType)}
-                            />
-                        ) : null}
+                        <IconButton
+                            disabled={rowData.isDel}
+                            text={t('转移下级')}
+                            icon="ant-design:merge-outlined"
+                            type="info"
+                            onClick={() => transferubordinateHandle(rowData)}
+                        />
 
                         <IconButton
                             disabled={rowData.isDel}
@@ -199,22 +197,17 @@
     ];
 
     const agentTypeOptions = [
-        { label: '全部', value: '0' },
-        {
-            label: '区域代',
-            value: '2',
-        },
-        { label: '基层代', value: '3' },
+        { label: t('全部'), value: '' },
+        { label: t('是总代'), value: 3 },
+        { label: t('是区域带'), value: 4 },
+        { label: t('是基层代'), value: 5 },
     ];
 
     const agentStatusOptions = [
-        { label: '全部', value: '0' },
-        {
-            label: '正常',
-            value: '1',
-        },
-        { label: '锁定', value: '2' },
-        { label: '删除', value: '3' },
+        { label: t('全部'), value: '' },
+        { label: t('锁定'), value: 0 },
+        { label: t('正常'), value: 1 },
+        { label: t('已删除'), value: 3 },
     ];
 
     //重置密码
@@ -299,15 +292,16 @@
     //佣金分成比例设置
     const agentType = ref('');
     const commissionShareRatioShow = ref(false);
-    const setCommissionShareRatioHandle = (type: string) => {
-        agentType.value = type;
+    const setCommissionShareRatioHandle = async (data: any) => {
+        const { datas } = await getAgentCommissionRate(data.id);
+        const newData = datas.map(item => ({ ...item, baseAgentId: data.id }));
+        curItemdetail.value = newData as any;
         commissionShareRatioShow.value = true;
     };
-
     //转移下级
     const transferubordinateShow = ref(false);
-    const transferubordinateHandle = (type: string) => {
-        agentType.value = type;
+    const transferubordinateHandle = async rowData => {
+        curItemdetail.value = rowData;
         transferubordinateShow.value = true;
     };
     const handleCheck = (rowKeys: any) => {
@@ -322,10 +316,10 @@
                 <n-input v-model:value="params.userName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('含下级')" path="includingSubordinates" label-placement="left" :show-feedback="false">
-                <n-checkbox v-model:checked="params.includingSubordinates"></n-checkbox>
+                <n-checkbox v-model:checked="params.includeSubordinates"></n-checkbox>
             </n-form-item>
             <n-form-item :label="$t('代理类型')" path="agentType" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.agentType" :options="agentTypeOptions" class="w-160" />
+                <n-select v-model:value="params.userType" :options="agentTypeOptions" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('代理状态')" path="agentStatus" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.agentStatus" :options="agentStatusOptions" class="w-160" />
@@ -387,8 +381,8 @@
             :rowKey="rowKeyCompleteData"></CustomdataTable>
         <resetPassword :password="password" v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" @getData="getData" />
-        <commissionShareRatio v-model:show="commissionShareRatioShow" :agentType="agentType" />
-        <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" />
+        <commissionShareRatio v-model:show="commissionShareRatioShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
 
