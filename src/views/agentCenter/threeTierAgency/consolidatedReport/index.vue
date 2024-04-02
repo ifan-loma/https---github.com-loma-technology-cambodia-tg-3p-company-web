@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { queryAgentReportDailyList } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
@@ -15,88 +15,139 @@
     const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
     const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    interface paramsType {
+        pageNum: number;
+        pageSize: number;
+        agentLevel: number | string;
+        agentAccName: string;
+        startDate: string;
+        endDate: string;
+    }
+
+    interface resDataType {
+        id: number;
+        reportDate: string;
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        parentAgentAccName: string;
+        childAgentCount: number;
+        memberCount: number;
+        validBetAmount: number;
+        winLossAmount: number;
+        newMemberCount: number;
+        activeMemberCount: number;
+        depositAmount: number;
+        withdrawAmount: number;
+        betAmount: number;
+    }
+
+    const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
-    });
-    const dataType = ref('today');
-
-    const agentList = ['全部代理', '总代', '区域代理', '基础代理'].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const agentType = ref('全部代理');
-
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
-        params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        agentLevel: '',
+        agentAccName: '',
+        startDate: '',
+        endDate: '',
     });
 
-    const dataList = ref([
+    const agentList = ref([
         {
-            operationPageName: '34324',
-            operationType: '23423',
+            label: t('全部代理'),
+            value: '',
+        },
+        {
+            label: t('总代'),
+            value: 0,
+        },
+        {
+            label: t('区域代理'),
+            value: 1,
+        },
+        {
+            label: t('基础代理'),
+            value: 2,
         },
     ]);
 
+    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList<
+        paramsType,
+        resDataType
+    >({
+        params,
+        queryMethod: queryAgentReportDailyList,
+        rangeOptions: ['startDate', 'endDate'],
+    });
+
+    const AGENTLEVEL = reactive({
+        0: t('总代'),
+        1: t('区域代理'),
+        2: t('基础代理'),
+    });
     const createColumns = ({ viewDetails }: { viewDetails: (rowData: any) => void }): DataTableColumns<Request_API.operationLogResult> => {
         return [
             {
                 title: t('代理账号'),
-                key: 'operationPageName',
+                key: 'agentAccName',
                 align: 'center',
+                minWidth: 160,
             },
             {
                 title: t('代理级别'),
-                key: 'operationType',
+                key: 'agentLevel',
                 align: 'center',
+                width: 120,
+                render(row: any) {
+                    return AGENTLEVEL[row.agentLevel] ?? '-';
+                },
             },
             {
                 title: t('上级代理'),
-                key: 'operationDescription',
+                key: 'parentAgentAccName',
                 align: 'center',
+                width: 160,
             },
             {
                 title: t('下级代理数'),
-                key: 'operated',
+                key: 'childAgentCount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('团队会员数'),
-                key: 'operationTime',
+                key: 'memberCount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('活跃玩家数'),
-                key: 'operationBefore',
+                key: 'activeMemberCount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('团队充值'),
-                key: 'operationAfter',
+                key: 'depositAmount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('团队提款'),
-                key: 'remark',
+                key: 'withdrawAmount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('团队有效投注'),
-                key: 'remark',
+                key: 'validBetAmount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('团队输赢'),
-                key: 'remark',
+                key: 'winLossAmount',
                 align: 'center',
+                width: 140,
             },
             {
                 title: t('操作'),
@@ -115,11 +166,13 @@
         ];
     };
     const columns = createColumns({
-        viewDetails: (rowData: any) => {
-            console.log(rowData);
-            router.push('/agentCenter/ThreeTierAgency/dailySettlementDetails');
+        viewDetails: (row: any) => {
+            router.push('/agentCenter/ThreeTierAgency/dailySettlementDetails?agentId=' + row.agentId);
         },
     });
+
+    const dataType = ref('');
+
     const getDataList = (type: string) => {
         switch (type) {
             case 'today':
@@ -144,121 +197,115 @@
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.startDate = getToday().startDate;
+        params.value.endDate = getToday().endDate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
         setTodayLoading(true);
         try {
-            await getData();
             dataType.value = 'today';
+            await getData();
         } finally {
             setTodayLoading(false);
         }
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.startDate = getYesterday().startDate;
+        params.value.endDate = getYesterday().endDate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
         setYesterdayLoading(true);
         try {
-            await getData();
             dataType.value = 'yesterday';
+            await getData();
         } finally {
             setYesterdayLoading(false);
         }
     };
 
     const getWeekDate = async () => {
-        params.value.operationStartDate = getWeek().startDate;
-        params.value.operationEndDate = getWeek().endDate;
+        params.value.startDate = getWeek().startDate;
+        params.value.endDate = getWeek().endDate;
         range.value = [];
         range.value[0] = getWeek().startTime;
         range.value[1] = getWeek().endTime;
         setWeekLoading(true);
         try {
-            await getData();
             dataType.value = 'week';
+            await getData();
         } finally {
             setWeekLoading(false);
         }
     };
 
     const getLastWeekDate = async () => {
-        params.value.operationStartDate = getLastWeek().startDate;
-        params.value.operationEndDate = getLastWeek().endDate;
+        params.value.startDate = getLastWeek().startDate;
+        params.value.endDate = getLastWeek().endDate;
         range.value = [];
         range.value[0] = getLastWeek().startTime;
         range.value[1] = getLastWeek().endTime;
         setLastWeekLoading(true);
         try {
-            await getData();
             dataType.value = 'lastWeek';
+            await getData();
         } finally {
             setLastWeekLoading(false);
         }
     };
 
     const getMonthDate = async () => {
-        params.value.operationStartDate = getMonth().startDate;
-        params.value.operationEndDate = getMonth().endDate;
+        params.value.startDate = getMonth().startDate;
+        params.value.endDate = getMonth().endDate;
         range.value = [];
         range.value[0] = getMonth().startTime;
         range.value[1] = getMonth().endTime;
         setMonthLoading(true);
         try {
-            await getData();
             dataType.value = 'month';
+            await getData();
         } finally {
             setMonthLoading(false);
         }
     };
 
     const getLastMonthDate = async () => {
-        params.value.operationStartDate = getLastMonth().startDate;
-        params.value.operationEndDate = getLastMonth().endDate;
+        params.value.startDate = getLastMonth().startDate;
+        params.value.endDate = getLastMonth().endDate;
         range.value = [];
         range.value[0] = getLastMonth().startTime;
         range.value[1] = getLastMonth().endTime;
         setLastMonthLoading(true);
         try {
-            await getData();
             dataType.value = 'lastMonth';
+            await getData();
         } finally {
             setLastMonthLoading(false);
         }
     };
 
     const _handleReset = () => {
-        handleReset;
-        initRange();
-        dataType.value = 'today';
+        dataType.value = '';
+        handleReset();
     };
-
-    const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
-    };
-
-    initRange();
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('账户')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('账户')" label-placement="left" :show-feedback="false" path="agentAccName">
+                <n-input v-model:value="params.agentAccName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('代理类型')" path="agentType" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="agentType" :options="agentList" class="w-160" />
+                <n-select v-model:value="params.agentLevel" :options="agentList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('统计时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />

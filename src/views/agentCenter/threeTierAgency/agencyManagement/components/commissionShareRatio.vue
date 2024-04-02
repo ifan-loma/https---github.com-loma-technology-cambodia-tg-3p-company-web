@@ -1,6 +1,14 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-16 17:23:41
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-02 15:46:40
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\threeTierAgency\agencyManagement\components\commissionShareRatio.vue
+-->
 <script setup lang="ts">
-    import { useCustomForm, useCustomModal } from '@/hooks';
     import { postsaveAgentCommissionRate } from '@/api';
+    import { useCustomForm, useCustomModal } from '@/hooks';
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -47,7 +55,7 @@
 
     const TIPSMESSAGE = {
         1: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是区域代和基层代理获得的'),
-        2: t('温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金'),
+        2: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金'),
     };
     const handleInit = () => {
         params.value.gameVenueRebate = props.curItemdetail.map((item: any) => ({ ...item }));

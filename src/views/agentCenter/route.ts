@@ -49,7 +49,7 @@ export default {
                     path: 'dailySettlementDetails',
                     component: () => import('./threeTierAgency/dailySettlementDetails/index.vue'),
                     meta: {
-                        title: '每日结算细节',
+                        title: '每日结算明细',
                         activeMenu: 'consolidatedReport',
                     },
                     isHidden: true,
@@ -125,7 +125,7 @@ export default {
                             path: 'HuiOne',
                             component: () => import('./unlimitedAgents/withdrawalsManagement/HuiOne/index.vue'),
                             meta: {
-                                title: 'HUIONE',
+                                title: 'HUIONE提现',
                             },
                         },
                         {

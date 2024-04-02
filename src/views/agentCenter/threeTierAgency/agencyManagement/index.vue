@@ -1,17 +1,17 @@
 <script lang="tsx" setup>
     import {
-        posfindMerchanAgenttList,
-        putresetPasswordAgent,
-        putresetGoogleAgent,
-        putupdateStatusAgent,
-        putupdateGoogleVerificationCodeAgent,
         deleteAgent,
         getAgentCommissionRate,
+        posfindMerchanAgenttList,
+        putresetGoogleAgent,
+        putresetPasswordAgent,
+        putupdateGoogleVerificationCodeAgent,
+        putupdateStatusAgent,
     } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
     const { t } = useI18n();
     const router = useRouter();
@@ -47,9 +47,9 @@
     });
     const checkedId = ref<Array<number>>([]);
     const AGENTTYPE = {
-        3: '是总代',
-        4: '是区域带',
-        5: '是基层代',
+        3: '总代',
+        4: '区域代理',
+        5: '基层代理',
     };
 
     //查看详情
@@ -198,9 +198,9 @@
 
     const agentTypeOptions = [
         { label: t('全部'), value: '' },
-        { label: t('是总代'), value: 3 },
-        { label: t('是区域带'), value: 4 },
-        { label: t('是基层代'), value: 5 },
+        { label: t('总代'), value: 3 },
+        { label: t('区域代理'), value: 4 },
+        { label: t('基层代理'), value: 5 },
     ];
 
     const agentStatusOptions = [
