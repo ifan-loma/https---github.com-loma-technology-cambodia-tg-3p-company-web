@@ -1,13 +1,14 @@
 <script setup lang="ts">
+    import { getapplicationSetting } from '@/api';
     import {
-        platformConfig,
-        memberBankCard,
         allSwitch,
         bankCardSwitch,
         codeConfig,
         frontendLoginConfig,
         frontendRegistrationConfig,
         googleSwitch,
+        memberBankCard,
+        platformConfig,
         promotionConfig,
         rechargeSwitch,
         registrationSwitch,
@@ -16,7 +17,6 @@
         subordinates,
         venuConfig,
     } from './components';
-    import { getapplicationSetting } from '@/api';
 
     // import { useLoading } from '@/hooks';
     const { t } = useI18n();

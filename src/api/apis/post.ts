@@ -111,8 +111,14 @@ export const postqueryGameListBasedonVenue = makeRequest<any, any>({
     method: METHODS,
 });
 
+//查询游戏下拉列表
 export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.GameVenue[]>>({
     url: MERCHANT_PREFIX + 'gameVenue/queryGameVenuePage',
+    method: METHODS,
+});
+
+export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
+    url: COMPANY_PREFIX + 'gameVenue/queryGameVenueList',
     method: METHODS,
 });
 
@@ -382,7 +388,7 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     method: METHODS,
 });
 
-export const queryAgentOverflowGetAll = makeRequest<any>({
+export const queryAgentOverflowGetAll = makeRequest<Request_API.GetAllAgentOverflowListingRes, Request_API.GetAllAgentOverflowListingParams>({
     url: AGENT_PREFIX + 'agent/overflow/getAll',
     method: METHODS,
 });
@@ -395,6 +401,7 @@ export const postonlineWithdrawalAccountManagement = makeRequest<
     method: METHODS,
 });
 
+//三方账号查询
 export const queryMemberThirdAccountList = makeRequest<any>({
     url: MEMBER_PREFIX + '/merchant/member/third/account/list',
     method: METHODS,
@@ -446,10 +453,6 @@ export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_A
     url: AGENT_PREFIX + 'agent/quota/getAllQuota',
     method: METHODS,
 });
-export const postupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
-    url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
-    method: METHODS,
-});
 
 export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/findAllFinanciaOfflineDisbursement',
@@ -464,7 +467,51 @@ export const postgetAgentAccountChangesStatement = makeRequest<
     method: METHODS,
 });
 
-export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
+export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListRes, Request_API.FindMerchanAgenttListParams>({
     url: MERCHANT_PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: METHODS,
+});
+export const postsaveAgentRelationship = makeRequest<null, Request_API.SaveAgentRelationshipParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/save',
+    method: METHODS,
+});
+export const postsaveAgentCommissionRate = makeRequest<null, Request_API.SaveAgentCommissionRateParams>({
+    url: MERCHANT_PREFIX + 'agentCommissionConfig/saveAgentCommissionRate',
+    method: METHODS,
+});
+export const posttransferAgent = makeRequest<null, Request_API.TransferAgentParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/transferAgent',
+    method: METHODS,
+});
+
+//会员详情-》基本信息
+export const queryBaseInfo = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/basicInformation',
+    method: METHODS,
+});
+
+//会员详情-会员银行卡列表
+export const queryMemberBankList = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/bankCardInformation',
+    method: METHODS,
+});
+
+//异常游戏投注列表分页查询
+export const gameBetAbnormalRecordQueryListPage = makeRequest({
+    url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/queryListPage',
+    method: METHODS,
+});
+//异常订单审核操作
+export const gameBetAbnormalRecordAuditOrderById = makeRequest({
+    url: MERCHANT_PREFIX + 'gameBetAbnormalRecord/auditOrderById',
+    method: METHODS,
+});
+//分页查询会员反查列表
+export const memberCheckSelectMemberCheckPage = makeRequest({
+    url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
+    method: METHODS,
+});
+export const postagentCommissionsStatement = makeRequest<Request_API.AgentCommissionsRes, Request_API.AgentCommissionsParams>({
+    url: AGENT_PREFIX + 'agent/commission/list',
     method: METHODS,
 });

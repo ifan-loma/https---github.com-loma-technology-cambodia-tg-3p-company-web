@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { addMember, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { useCustomForm, useCustomModal, useParams, usePhoneList } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
@@ -17,6 +17,7 @@
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
+    const { phoneList } = usePhoneList();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
         title: [t('创建会员')],
@@ -66,6 +67,16 @@
         };
     });
 
+    //获取手机区号
+    const phoneCodeList = computed(() => {
+        return phoneList.value.map(item => {
+            return {
+                label: `${item.country}（+${item.code}）`,
+                value: item.code,
+            };
+        });
+    });
+
     const close = () => initParams();
 
     const createAgent = async () => {
@@ -82,16 +93,6 @@
         }
     };
 
-    const phoneCodeList = ref([
-        {
-            label: '中国 +86',
-            value: '86',
-        },
-        {
-            label: '柬埔寨 +855',
-            value: '855',
-        },
-    ]);
     const basicAgentList = ref([]);
 
     const getBasicAgent = async () => {
@@ -118,10 +119,10 @@
             </n-form-item>
             <n-form-item :label="$t('手机号码')" required class="-mb-22">
                 <n-form-item path="phoneCode">
-                    <n-select v-model:value="params.phoneCode" :options="phoneCodeList" class="w-120" />
+                    <n-select v-model:value="params.phoneCode" :options="phoneCodeList" class="min-w-140" />
                 </n-form-item>
                 <n-form-item path="phoneNumber">
-                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" class="!w-220" />
+                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" class="!w-200" />
                 </n-form-item>
             </n-form-item>
             <n-form-item :label="$t('基层代理')" path="basicAgentId">

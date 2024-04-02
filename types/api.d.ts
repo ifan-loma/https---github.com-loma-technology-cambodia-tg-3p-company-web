@@ -1713,11 +1713,12 @@ declare namespace Request_API {
         applicationPeriodTo?: string;
     }
     interface FindMerchanAgenttListParams extends CommonSearchParams {
-        agentLevel?: number | null;
-        merchantId?: number | null;
-        userType?: number | null;
-        agentStatus?: number | null;
+        agentLevel?: number;
+        merchantId?: number;
+        userType?: number | string;
+        agentStatus?: number | string;
         userName?: string;
+        includeSubordinates?: boolean;
     }
     interface FindMerchanAgenttListRes extends ModelInterface {
         agentAccount: string;
@@ -1725,11 +1726,11 @@ declare namespace Request_API {
         agentType: string;
         baseAgentId: number;
         centralAgentId: number;
-        del: Boolean;
-        isDel: Boolean;
+        del: boolean;
+        isDel: boolean;
         merchantId: number;
         regionAgentId: number;
-        status: Boolean;
+        status: boolean;
         subagentCount: number;
         superiorAgentAccount: string;
         superiorAgentId: number;
@@ -1762,5 +1763,230 @@ declare namespace Request_API {
         endDate?: string;
         pageNum: number;
         pageSize: number;
+    }
+    interface baseInfoTypeRes {
+        value: any;
+        memberId: number;
+        memberAccount: string;
+        registerTime: string;
+        agentAccount: string;
+        status: Boolean;
+        registeredIP: string;
+        registeredDomain: string;
+        grassrootsAgent: string;
+        registeredTerminal: string;
+        offlineDays: string;
+        name: string;
+        gender: number;
+        phoneCode: number;
+        phoneNumber: string;
+        birthday: string;
+        email: string;
+        validBetInfoProgress: number;
+        relegationEffectiveTurnover: number;
+        vipLevel: string;
+    }
+
+    interface memberBankRes {
+        id: number;
+        bindingTime: string;
+        accountOpeningBank: string;
+        cardholderName: string;
+        cardNumber: string;
+        bindStatus: number;
+        defaultOption: number;
+    }
+    interface exceptionOrdersParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        memberPhone: string;
+        betNo: string;
+        auditStatus: number;
+        dateStart: string;
+        dateEnd: string;
+    }
+
+    interface exceptionOrdersRes {
+        id: number;
+        betNo: string;
+        memberId: number;
+        memberName: string;
+        memberPhone: string;
+        venueId: number;
+        venueName: string;
+        gameId: number;
+        gameName: string;
+        fromWalletId: number;
+        fromWalletName: string;
+        toWalletId: number;
+        toWalletName: string;
+        changeBeforeAmount: number;
+        changeAmount: number;
+        changeAfterAmount: number;
+        changeDate: string;
+        auditDate: string;
+        auditStatus: number;
+        auditId: number;
+        auditName: string;
+        recordRemark: string;
+        createdBy: string;
+        updatedBy: string;
+        createdTime: string;
+        updatedTime: string;
+        merchantId: number;
+        merchantName: string;
+    }
+
+    interface memberCheckParams {
+        pageNum: number;
+        pageSize: number;
+        checkType: number; //反查类型(1-ip 2-bankCard)
+        checkValue: string; //反查值
+    }
+
+    interface memberIpCheckRes {
+        id: number;
+        memberAccount: string;
+        usedType: string;
+        dataSource: string;
+        registerTime: string;
+        firstUsed: number;
+        ip: string;
+        ipAddress: string;
+        cardHolderName: string;
+        bankCardNo: string;
+        bankName: string;
+        defaultCardType: number;
+    }
+    interface memberBankCardCheckRes {}
+
+    interface SaveAgentRelationshipParams {
+        agentAccount: string;
+        agentLevel: number;
+        superiorAgentId: number | null;
+        password: string;
+    }
+    interface TransferAgentParams {
+        transferredId: number | null;
+        receiveTransferId: number | null;
+        agentType: number | null;
+    }
+    interface SaveAgentCommissionRateParams {
+        venueId: number | null;
+        baseAgentId: number | null;
+        rebateRatio: number | null;
+        gameVenueNameCn?: string;
+        gameVenueNameEn?: string;
+    }
+    interface GetAgentRelationshipDropdownVoRes {
+        agentAccount: string;
+        agentLevel: string;
+        id: number;
+    }
+    interface AgentCommissionsParams {
+        agentAccount: string;
+        startDate?: string;
+        endDate?: string;
+        pageNum: number;
+        pageSize: number;
+    }
+
+    // 响应接口
+    export interface AgentCommissionsRes {
+        /* */
+
+        /*代理佣金ID */
+        id: number;
+
+        /*订单号 */
+        orderNo: string;
+
+        /*代理账号 */
+        agentAccount: string;
+
+        /*月份 */
+        months: string;
+
+        /*应发放日期 */
+        releaseDate: Record<string, unknown>;
+
+        /*活跃会员数 */
+        activeMember: number;
+
+        /*会员输赢 */
+        memberWinning: number;
+
+        /*发放福利 */
+        providingBenefit: number;
+
+        /*充值成功金额 */
+        topUpSucAmount: number;
+
+        /*提现成功金额 */
+        withdrawalSucAmount: number;
+
+        /*代理实际盈亏 */
+        actualProfit: number;
+
+        /*佣金比例 */
+        commissionRate: string;
+
+        /*佣金 */
+        commissionAmount: number;
+
+        /*押金本金 */
+        depositAmount: number;
+
+        /*状态: 0：未发放, 1: 已扣回, 2: 已取消, 3: 已发放, 4: 已欠款清零 */
+        status: string;
+
+        /*发放时间 */
+        approvalTime: string;
+
+        /*操作 */
+        operation: Number[];
+    }
+
+    interface GetAllAgentOverflowListingParams {
+        pageNum: number;
+        pageSize: number;
+        applicationTimeFrom: string;
+        applicationTimeTo: string;
+        firstTrialCompletionTimeFrom: string;
+        firstTrialCompletionTimeTo: string;
+        agentId: number | string;
+        orderNumber: string;
+        auditLevel: number | string;
+        overflowStatus: string;
+        applicant: string;
+        firstInstancePeople: string;
+        isLocked: number | string;
+        overFlowAccount: number | string;
+    }
+
+    interface agentOverflowAuditRes extends ModelInterface {
+        agentOverflowId: number;
+        remark: string;
+        status: boolean;
+    }
+    interface GetAllAgentOverflowListingRes extends ModelInterface {
+        agentId: number;
+        orderNumber: string;
+        overflowAgentId: number;
+        applicationTime: Record<string, unknown>;
+        firstTrialCompletionTime: Record<string, unknown>;
+        requestRemark: string;
+        overflowStatus: string;
+        promotionalLink: string;
+        promotionalLinkSource: string;
+        auditLevel: number;
+        isLocked: number;
+        lockedBy: string;
+        agentOverflowAudit: agentOverflowAuditRes[];
+        agentOverflowDocuments: {
+            documentName: string;
+            documentPath: string;
+        }[];
     }
 }

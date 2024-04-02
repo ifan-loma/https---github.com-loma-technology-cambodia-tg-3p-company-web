@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-08 10:07:25
+ * @LastEditTime: 2024-03-30 19:19:40
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -61,15 +61,17 @@
             {
                 align: 'center',
                 type: 'selection',
+                fixed: 'left',
                 multiple: true,
             },
             {
                 title: t('操作'),
                 key: 'operationPageName',
                 align: 'center',
+                fixed: 'left',
             },
             {
-                title: t('审核员 '),
+                title: t('审核员'),
                 key: 'operationType',
                 align: 'center',
             },
@@ -155,6 +157,26 @@
             value: 3,
         },
     ];
+
+    const refreshTime = ref('');
+    const timeOptions = ref([
+        {
+            label: t('不刷新'),
+            value: '',
+        },
+        {
+            label: t('30秒'),
+            value: 1,
+        },
+        {
+            label: t('60秒'),
+            value: 2,
+        },
+        {
+            label: t('90秒'),
+            value: 3,
+        },
+    ]);
 </script>
 
 <template>
@@ -189,6 +211,10 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+        </n-space>
+        <n-space class="mb-10" align="center">
+            <span class="text-red-600">{{ $t('数据更新时间') }}：2019-01-01 12:00:59</span>
+            <n-select v-model:value="refreshTime" :options="timeOptions" class="w-80" size="small" />
         </n-space>
         <CustomdataTable
             v-model:checked-row-keys="checkedrowkeys"
