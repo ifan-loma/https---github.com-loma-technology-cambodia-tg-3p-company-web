@@ -503,3 +503,8 @@ export const memberCheckSelectMemberCheckPage = makeRequest({
     url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
     method: METHODS,
 });
+//分页查询代理提现记录
+export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({
+    url: MERCHANT_PREFIX + 'financiaOffline/findAllFinancialWithdrawalDisbursement',
+    method: METHODS,
+});

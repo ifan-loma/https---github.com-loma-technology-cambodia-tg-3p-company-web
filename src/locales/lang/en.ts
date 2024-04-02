@@ -486,6 +486,21 @@ const enlang = {
     押金本金: 'Deposit principal',
     押金额度: 'Deposit amount',
     可提押金: 'Deposit available',
+    代理层级: 'Proxy level',
+    已交保证金: 'Already paid a deposit',
+    佣金比例: 'Commission rate',
+    额度: 'Quota',
+    团队人数: 'Number of teams',
+    直属会员: 'Direct member',
+    直属代理: 'Direct agent',
+    新增总代: 'New general generation',
+    默认佣金比例上限设置: 'Default commission ratio limit settings',
+    调整上级: 'Adjust the superior',
+    调整保证金: 'Adjust the security deposit',
+    调整佣金比例: 'Adjust the commission ratio',
+    保证金调整: 'Margin adjustment',
+    佣金比例调整: 'Commission ratio adjustment',
+    佣金比例上限: 'The upper limit of commission ratio',
 };
 
 export { enlang };

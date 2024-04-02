@@ -125,7 +125,7 @@ export default {
                             path: 'HuiOne',
                             component: () => import('./unlimitedAgents/withdrawalsManagement/HuiOne/index.vue'),
                             meta: {
-                                title: 'HUIONE',
+                                title: 'HUIONE提现',
                             },
                         },
                         {

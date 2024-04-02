@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-06 10:32:52
  * @LastEditors: your name
- * @LastEditTime: 2024-03-09 14:44:36
+ * @LastEditTime: 2024-04-02 10:09:46
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\index.vue
 -->
@@ -56,7 +56,7 @@
                 align: 'center',
             },
             {
-                title: t('上级 '),
+                title: t('上级'),
                 key: 'operationType',
                 align: 'center',
             },
