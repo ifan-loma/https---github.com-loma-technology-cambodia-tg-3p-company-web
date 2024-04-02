@@ -2,7 +2,7 @@
     import { postagentCommissionsStatement } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { type DataTableColumns } from 'naive-ui';
+    import { type DataTableColumns, NSpace, NButton } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -42,7 +42,7 @@
 
     const checkedrowkeys = ref<Array<number>>([]);
 
-    const columns: DataTableColumns<Request_API.AgentCommissionsParams> = [
+    const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
         {
             type: 'selection',
             align: 'center',
@@ -76,47 +76,47 @@
         },
         {
             title: t('会员输赢'),
-            key: 'operationBefore',
+            key: 'memberWinning',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('发放福利'),
-            key: 'operationAfter',
+            key: 'topUpSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('充值成功金额'),
-            key: 'remark',
+            key: 'withdrawalSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('提现成功金额'),
-            key: 'remark',
+            key: 'actualProfit',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('代理实际盈亏'),
-            key: 'remark',
+            key: 'commissionRate',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('佣金比例'),
-            key: 'remark',
+            key: 'commissionAmount',
             align: 'center',
         },
         {
             title: t('佣金'),
-            key: 'remark',
+            key: 'depositAmount',
             align: 'center',
         },
         {
@@ -128,18 +128,29 @@
         },
         {
             title: t('状态'),
-            key: 'remark',
+            key: 'status',
             align: 'center',
         },
         {
             title: t('发放时间'),
-            key: 'remark',
+            key: 'approvalTime',
             align: 'center',
         },
         {
             title: t('操作'),
-            key: 'remark',
+            key: 'operation',
             align: 'center',
+            render(rowData) {
+                rowData.operation.map((item, index) => {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {{ item }} {{ index }}
+                            </NButton>
+                        </NSpace>
+                    );
+                });
+            },
         },
     ];
 

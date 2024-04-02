@@ -388,7 +388,7 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     method: METHODS,
 });
 
-export const queryAgentOverflowGetAll = makeRequest<any>({
+export const queryAgentOverflowGetAll = makeRequest<Request_API.GetAllAgentOverflowListingRes, Request_API.GetAllAgentOverflowListingParams>({
     url: AGENT_PREFIX + 'agent/overflow/getAll',
     method: METHODS,
 });

@@ -1945,6 +1945,48 @@ declare namespace Request_API {
         approvalTime: string;
 
         /*操作 */
-        operation: Record<string, unknown>;
+        operation: Number[];
+    }
+
+    interface GetAllAgentOverflowListingParams {
+        pageNum: number;
+        pageSize: number;
+        applicationTimeFrom: string;
+        applicationTimeTo: string;
+        firstTrialCompletionTimeFrom: string;
+        firstTrialCompletionTimeTo: string;
+        agentId: number;
+        orderNumber: string;
+        auditLevel: number;
+        overflowStatus: string;
+        applicant: string;
+        firstInstancePeople: string;
+        isLocked: number;
+        overFlowAccount: number;
+    }
+
+    interface agentOverflowAuditRes extends ModelInterface {
+        agentOverflowId: number;
+        remark: string;
+        status: boolean;
+    }
+    interface GetAllAgentOverflowListingRes extends ModelInterface {
+        agentId: number;
+        orderNumber: string;
+        overflowAgentId: number;
+        applicationTime: Record<string, unknown>;
+        firstTrialCompletionTime: Record<string, unknown>;
+        requestRemark: string;
+        overflowStatus: string;
+        promotionalLink: string;
+        promotionalLinkSource: string;
+        auditLevel: number;
+        isLocked: number;
+        lockedBy: string;
+        agentOverflowAudit: agentOverflowAuditRes[];
+        agentOverflowDocuments: {
+            documentName: string;
+            documentPath: string;
+        }[];
     }
 }
