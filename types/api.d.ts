@@ -1955,14 +1955,14 @@ declare namespace Request_API {
         applicationTimeTo: string;
         firstTrialCompletionTimeFrom: string;
         firstTrialCompletionTimeTo: string;
-        agentId: number;
+        agentId: number | string;
         orderNumber: string;
-        auditLevel: number;
+        auditLevel: number | string;
         overflowStatus: string;
         applicant: string;
         firstInstancePeople: string;
-        isLocked: number;
-        overFlowAccount: number;
+        isLocked: number | string;
+        overFlowAccount: number | string;
     }
 
     interface agentOverflowAuditRes extends ModelInterface {
