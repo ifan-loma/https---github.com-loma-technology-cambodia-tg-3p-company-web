@@ -1,10 +1,11 @@
 <script setup lang="ts">
     import { addMember, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams, usePhoneList } from '@/hooks';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
+        phoneList: any[];
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -12,12 +13,12 @@
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
+        phoneList: [] as any,
     });
 
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
-    const { phoneList } = usePhoneList();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
         title: [t('创建会员')],
@@ -69,7 +70,7 @@
 
     //获取手机区号
     const phoneCodeList = computed(() => {
-        return phoneList.value.map(item => {
+        return props.phoneList.map((item: any) => {
             return {
                 label: `${item.country}（+${item.code}）`,
                 value: item.code,

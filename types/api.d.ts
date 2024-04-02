@@ -1859,6 +1859,46 @@ declare namespace Request_API {
         bankName: string;
         defaultCardType: number;
     }
+    interface queryFindAllFinancialWithdrawalDisbursementParams {
+        pageNum: number;
+        pageSize: number;
+        userAccount: string;
+        orderId: string;
+        createStartDate: string;
+        createEndDate: string;
+        accountType: number;
+        status: number | string;
+    }
+
+    interface queryFindAllFinancialWithdrawalDisbursementRes {
+        orderId: string;
+        merchantId: number;
+        userAccount: string;
+        bankName: string;
+        bankCardNumber: string;
+        userName: string;
+        withdrawalAmount: number;
+        fee: number;
+        actualWithdrawalAmount: number;
+        status: number;
+        withdrawalRemark: string;
+        approveBy: string;
+        approveTime: string;
+        withdrawalBy: string;
+        withdrawalTime: string;
+        transactionType: string;
+        agentId: number;
+        superiorAgent: string;
+        cardHolderName: string;
+        huionePayId: string;
+        protocol: string;
+        accountType: string;
+        bankAliasName: string;
+        bindingStatus: number;
+        lockBy: string;
+        submitReviewInformation: string;
+        clientRemarks: string;
+    }
     interface memberBankCardCheckRes {}
 
     interface SaveAgentRelationshipParams {
@@ -1883,5 +1923,110 @@ declare namespace Request_API {
         agentAccount: string;
         agentLevel: string;
         id: number;
+    }
+    interface AgentCommissionsParams {
+        agentAccount: string;
+        startDate?: string;
+        endDate?: string;
+        pageNum: number;
+        pageSize: number;
+    }
+
+    // 响应接口
+    export interface AgentCommissionsRes {
+        /* */
+
+        /*代理佣金ID */
+        id: number;
+
+        /*订单号 */
+        orderNo: string;
+
+        /*代理账号 */
+        agentAccount: string;
+
+        /*月份 */
+        months: string;
+
+        /*应发放日期 */
+        releaseDate: Record<string, unknown>;
+
+        /*活跃会员数 */
+        activeMember: number;
+
+        /*会员输赢 */
+        memberWinning: number;
+
+        /*发放福利 */
+        providingBenefit: number;
+
+        /*充值成功金额 */
+        topUpSucAmount: number;
+
+        /*提现成功金额 */
+        withdrawalSucAmount: number;
+
+        /*代理实际盈亏 */
+        actualProfit: number;
+
+        /*佣金比例 */
+        commissionRate: string;
+
+        /*佣金 */
+        commissionAmount: number;
+
+        /*押金本金 */
+        depositAmount: number;
+
+        /*状态: 0：未发放, 1: 已扣回, 2: 已取消, 3: 已发放, 4: 已欠款清零 */
+        status: string;
+
+        /*发放时间 */
+        approvalTime: string;
+
+        /*操作 */
+        operation: Number[];
+    }
+
+    interface GetAllAgentOverflowListingParams {
+        pageNum: number;
+        pageSize: number;
+        applicationTimeFrom: string;
+        applicationTimeTo: string;
+        firstTrialCompletionTimeFrom: string;
+        firstTrialCompletionTimeTo: string;
+        agentId: number | string;
+        orderNumber: string;
+        auditLevel: number | string;
+        overflowStatus: string;
+        applicant: string;
+        firstInstancePeople: string;
+        isLocked: number | string;
+        overFlowAccount: number | string;
+    }
+
+    interface agentOverflowAuditRes extends ModelInterface {
+        agentOverflowId: number;
+        remark: string;
+        status: boolean;
+    }
+    interface GetAllAgentOverflowListingRes extends ModelInterface {
+        agentId: number;
+        orderNumber: string;
+        overflowAgentId: number;
+        applicationTime: Record<string, unknown>;
+        firstTrialCompletionTime: Record<string, unknown>;
+        requestRemark: string;
+        overflowStatus: string;
+        promotionalLink: string;
+        promotionalLinkSource: string;
+        auditLevel: number;
+        isLocked: number;
+        lockedBy: string;
+        agentOverflowAudit: agentOverflowAuditRes[];
+        agentOverflowDocuments: {
+            documentName: string;
+            documentPath: string;
+        }[];
     }
 }

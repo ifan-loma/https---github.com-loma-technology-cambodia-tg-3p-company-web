@@ -1,30 +1,31 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { queryDailySettlementDetails } from '@/api';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
+    import { useRoute } from 'vue-router';
 
     const { t } = useI18n();
+    const { query } = useRoute();
 
-    const params = ref<Request_API.operationLogParams>({
-        pageNum: 1,
-        pageSize: 20,
-        userId: '',
-        operationStartDate: '',
-        operationEndDate: '',
+    interface paramType {
+        agentId: string;
+        startDate: string;
+        endDate: string;
+    }
+
+    interface resDataType {}
+
+    const params = ref<paramType>({
+        agentId: query.agentId as string,
+        startDate: '',
+        endDate: '',
     });
 
-    const { range, tableLoading, pagination, handleupdateRange } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
+    const { range, tableLoading, pagination, handleupdateRange, dataList } = useList<paramType, resDataType>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryDailySettlementDetails,
+        rangeOptions: ['startDate', 'endDate'],
     });
-
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
 
     const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
         return [
@@ -34,7 +35,7 @@
                 align: 'center',
             },
             {
-                title: t('团队新增玩家数 '),
+                title: t('团队新增玩家数'),
                 key: 'operationType',
                 align: 'center',
             },
@@ -54,7 +55,7 @@
                 align: 'center',
             },
             {
-                title: t('团队业绩（流水'),
+                title: t('团队业绩（流水）'),
                 key: 'operationBefore',
                 align: 'center',
             },
@@ -66,7 +67,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('创建日期')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('统计时段')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"

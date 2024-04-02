@@ -388,7 +388,7 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     method: METHODS,
 });
 
-export const queryAgentOverflowGetAll = makeRequest<any>({
+export const queryAgentOverflowGetAll = makeRequest<Request_API.GetAllAgentOverflowListingRes, Request_API.GetAllAgentOverflowListingParams>({
     url: AGENT_PREFIX + 'agent/overflow/getAll',
     method: METHODS,
 });
@@ -509,5 +509,31 @@ export const gameBetAbnormalRecordAuditOrderById = makeRequest({
 //分页查询会员反查列表
 export const memberCheckSelectMemberCheckPage = makeRequest({
     url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
+    method: METHODS,
+});
+//分页查询代理提现记录
+export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({
+    url: MERCHANT_PREFIX + 'financiaOffline/findAllFinancialWithdrawalDisbursement',
+    method: METHODS,
+});
+
+//代理综合报表列表
+export const queryAgentReportDailyList = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/report/daily/list',
+    method: METHODS,
+});
+
+//每日结算明细
+export const queryDailySettlementDetails = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/report/daily/detail',
+    method: METHODS,
+});
+//代理中心-》三层代理-》操作记录
+export const queryMerchantAgentOperationList = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/operationList',
+    method: METHODS,
+});
+export const postagentCommissionsStatement = makeRequest<Request_API.AgentCommissionsRes, Request_API.AgentCommissionsParams>({
+    url: AGENT_PREFIX + 'agent/commission/list',
     method: METHODS,
 });

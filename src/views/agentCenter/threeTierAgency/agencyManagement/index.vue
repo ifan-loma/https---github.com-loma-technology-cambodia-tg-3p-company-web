@@ -1,17 +1,17 @@
 <script lang="tsx" setup>
     import {
-        posfindMerchanAgenttList,
-        putresetPasswordAgent,
-        putresetGoogleAgent,
-        putupdateStatusAgent,
-        putupdateGoogleVerificationCodeAgent,
         deleteAgent,
         getAgentCommissionRate,
+        posfindMerchanAgenttList,
+        putresetGoogleAgent,
+        putresetPasswordAgent,
+        putupdateGoogleVerificationCodeAgent,
+        putupdateStatusAgent,
     } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import { DialogReactive, NButton, NSpace, NSwitch, DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
     const { t } = useI18n();
     const router = useRouter();
@@ -48,8 +48,8 @@
     const checkedId = ref<Array<number>>([]);
     const AGENTTYPE = {
         3: '总代',
-        4: '区域代',
-        5: '基层代',
+        4: '区域代理',
+        5: '基层代理',
     };
 
     //查看详情
@@ -122,18 +122,20 @@
             width: 150,
             render(rowData: { agentId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
-                    <NSwitch
-                        value={rowData.status}
-                        loading={rowData.loading}
-                        disabled={rowData.isDel}
-                        onUpdateValue={async () => {
-                            rowData.loading = true;
-                            rowData.status = !rowData.status;
-                            await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
-                            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                            rowData.loading = false;
-                        }}
-                    />
+                    <>
+                        <NSwitch
+                            value={rowData.status}
+                            loading={rowData.loading}
+                            disabled={rowData.isDel}
+                            onUpdateValue={async () => {
+                                rowData.loading = true;
+                                await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
+                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                rowData.status = !rowData.status;
+                                rowData.loading = false;
+                            }}
+                        />
+                    </>
                 );
             },
         },
@@ -150,9 +152,9 @@
                         disabled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
-                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
                             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             rowData.loadingGoogle = false;
                         }}
                     />
@@ -207,8 +209,8 @@
     const agentTypeOptions = [
         { label: t('全部'), value: '' },
         { label: t('总代'), value: 3 },
-        { label: t('区域带'), value: 4 },
-        { label: t('基层代'), value: 5 },
+        { label: t('区域代理'), value: 4 },
+        { label: t('基层代理'), value: 5 },
     ];
 
     const agentStatusOptions = [
@@ -262,7 +264,6 @@
                 dialog.loading = true;
                 try {
                     await putresetGoogleAgent(Number(curItemdetail.value.agentId));
-                    getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
