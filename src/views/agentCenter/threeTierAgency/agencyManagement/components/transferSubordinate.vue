@@ -10,6 +10,7 @@
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
@@ -48,7 +49,7 @@
 
     const rules = computed<FormRules>(() => {
         return {
-            receiveTransferId: [{ required: true, message: t('请选择区域代'), trigger: ['change'], type: 'number' }],
+            receiveTransferId: [{ required: true, message: t('请选择代理'), trigger: ['change'], type: 'number' }],
         };
     });
 
@@ -60,6 +61,7 @@
             await posttransferAgent({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
+            emit('getData');
         } finally {
             setModalLoading(false);
         }
@@ -81,9 +83,10 @@
         :handleInit="handleInit"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="transferAgent">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="transferAgent">
             <n-form-item :label="$t('转移目标')" path="receiveTransferId">
                 <n-select
+                    filterable
                     v-model:value="params.receiveTransferId"
                     :placeholder="PLACEHOLDER[props.agentType]"
                     :options="options"
