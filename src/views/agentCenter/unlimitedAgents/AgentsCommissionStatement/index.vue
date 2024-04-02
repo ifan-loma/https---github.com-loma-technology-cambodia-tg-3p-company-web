@@ -1,22 +1,17 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postagentCommissionsStatement } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { type DataTableColumns } from 'naive-ui';
+    import { type DataTableColumns, NSpace, NButton } from 'naive-ui';
 
     const { t } = useI18n();
 
-    interface paramsType {
-        agentAccount: string;
-        accountChangeType: string | number;
-        operationStartDate: string;
-        operationEndDate: string;
-    }
-    const params = ref<paramsType>({
-        agentAccount: '', //代理账号
-        accountChangeType: '', //账变类型
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+    const params = ref<Request_API.AgentCommissionsParams>({
+        agentAccount: '',
+        startDate: getToday().startDate,
+        endDate: getToday().endDate,
+        pageNum: 1,
+        pageSize: 20,
     });
     const dataType = ref('today');
 
@@ -27,90 +22,101 @@
         },
     ];
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, rowKey } =
-        useList<paramsType, Request_API.operationLogResult>({
-            params,
-            queryMethod: postOperationLogs,
-            rangeOptions: ['operationStartDate', 'operationEndDate'],
-        });
+    const {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        rowKey,
+        handleExporttable,
+    } = useList<Request_API.AgentCommissionsParams, Request_API.AgentCommissionsParams>({
+        params,
+        queryMethod: postagentCommissionsStatement,
+        rangeOptions: ['startDate', 'endDate'],
+    });
 
     const checkedrowkeys = ref<Array<number>>([]);
 
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
         {
             type: 'selection',
             align: 'center',
         },
         {
             title: t('订单号'),
-            key: 'operationPageName',
+            key: 'orderNo',
             align: 'center',
         },
         {
             title: t('代理账号'),
-            key: 'operationType',
+            key: 'agentAccount',
             align: 'center',
         },
         {
             title: t('月份'),
-            key: 'operationDescription',
+            key: 'months',
             align: 'center',
         },
         {
             title: t('应发放日期'),
-            key: 'operated',
+            key: 'releaseDate',
             align: 'center',
         },
         {
             title: t('活跃会员数'),
-            key: 'operationTime',
+            key: 'activeMember',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('会员输赢'),
-            key: 'operationBefore',
+            key: 'memberWinning',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('发放福利'),
-            key: 'operationAfter',
+            key: 'topUpSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('充值成功金额'),
-            key: 'remark',
+            key: 'withdrawalSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('提现成功金额'),
-            key: 'remark',
+            key: 'actualProfit',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('代理实际盈亏'),
-            key: 'remark',
+            key: 'commissionRate',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('佣金比例'),
-            key: 'remark',
+            key: 'commissionAmount',
             align: 'center',
         },
         {
             title: t('佣金'),
-            key: 'remark',
+            key: 'depositAmount',
             align: 'center',
         },
         {
@@ -122,18 +128,29 @@
         },
         {
             title: t('状态'),
-            key: 'remark',
+            key: 'status',
             align: 'center',
         },
         {
             title: t('发放时间'),
-            key: 'remark',
+            key: 'approvalTime',
             align: 'center',
         },
         {
             title: t('操作'),
-            key: 'remark',
+            key: 'operation',
             align: 'center',
+            render(rowData) {
+                rowData.operation.map((item, index) => {
+                    return (
+                        <NSpace vertical justify="center">
+                            <NButton text text-color="black">
+                                {{ item }} {{ index }}
+                            </NButton>
+                        </NSpace>
+                    );
+                });
+            },
         },
     ];
 
@@ -164,9 +181,6 @@
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:vlaue="params.agentAccount" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
-            <n-form-item :label="$t('账变类型')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择账变类型')" v-model:value="params.accountChangeType" :options="ACCOUNTCHANGETYPE" class="w-160" />
-            </n-form-item>
             <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
@@ -187,13 +201,17 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-        </n-space>
-        <n-space inline class="mb-10">
             <n-button type="info" @click="issueInBatchesHandle">
                 <template #icon>
                     <TheIcon icon="ant-design:delivered-procedure-outlined" :size="16" />
                 </template>
                 {{ $t('批量发放') }}
+            </n-button>
+            <n-button type="default" @click="handleExporttable('file.xlsx')">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" :size="16" />
+                </template>
+                {{ $t('导出') }}
             </n-button>
         </n-space>
         <CustomdataTable

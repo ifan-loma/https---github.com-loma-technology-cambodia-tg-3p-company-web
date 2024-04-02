@@ -388,7 +388,7 @@ export const postOperationLogPageDropdown = makeRequest<any>({
     method: METHODS,
 });
 
-export const queryAgentOverflowGetAll = makeRequest<any>({
+export const queryAgentOverflowGetAll = makeRequest<Request_API.GetAllAgentOverflowListingRes, Request_API.GetAllAgentOverflowListingParams>({
     url: AGENT_PREFIX + 'agent/overflow/getAll',
     method: METHODS,
 });
@@ -509,5 +509,9 @@ export const gameBetAbnormalRecordAuditOrderById = makeRequest({
 //分页查询会员反查列表
 export const memberCheckSelectMemberCheckPage = makeRequest({
     url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
+    method: METHODS,
+});
+export const postagentCommissionsStatement = makeRequest<Request_API.AgentCommissionsRes, Request_API.AgentCommissionsParams>({
+    url: AGENT_PREFIX + 'agent/commission/list',
     method: METHODS,
 });
