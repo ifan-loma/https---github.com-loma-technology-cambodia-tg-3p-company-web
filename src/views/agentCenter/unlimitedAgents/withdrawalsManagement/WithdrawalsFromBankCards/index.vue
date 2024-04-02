@@ -2,67 +2,54 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 19:19:40
+ * @LastEditTime: 2024-04-01 16:11:31
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { queryFindAllFinancialWithdrawalDisbursement } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<Request_API.queryFindAllFinancialWithdrawalDisbursementParams>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: '',
-        operationEndDate: '',
+        accountType: 1, //1:银行卡提现 2 虚拟币提现 3 HUIONE 4 押金本金提现
+        userAccount: '', //账号
+        orderId: '', //订单号
+        status: '', //审核状态
+        createStartDate: '', //申请开始时间
+        createEndDate: '', //申请结束时间
     });
 
-    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, rowKey, resetLoading, handleupdateRange } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, rowKey, resetLoading, handleupdateRange, dataList } = useList<
+        Request_API.queryFindAllFinancialWithdrawalDisbursementParams,
+        Request_API.queryFindAllFinancialWithdrawalDisbursementRes
     >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryFindAllFinancialWithdrawalDisbursement,
+        rangeOptions: ['createStartDate', 'createEndDate'],
     });
 
-    const checkedrowkeys = ref<Array<number>>([]);
+    const checkedrowkeys = ref<Array<number | string>>([4, 2]);
+    const STATUSLIST = ref({
+        1: t('待审核'),
+        2: t('审核成功'),
+        3: t('审核拒绝'),
+        4: t('他人已锁定'),
+        5: t('一审审核'),
+        6: t('他人已锁定'),
+    });
 
-    const dataList = ref([
-        {
-            id: 1,
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-        {
-            id: 2,
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-        {
-            id: 3,
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-        {
-            id: 4,
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
-
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = (): DataTableColumns<Request_API.queryFindAllFinancialWithdrawalDisbursementRes> => {
         return [
             {
                 align: 'center',
                 type: 'selection',
                 fixed: 'left',
-                multiple: true,
             },
             {
                 title: t('操作'),
@@ -72,89 +59,99 @@
             },
             {
                 title: t('审核员'),
-                key: 'operationType',
+                key: 'approveBy',
                 align: 'center',
             },
             {
                 title: t('订单号'),
-                key: 'operationDescription',
+                key: 'orderId',
                 align: 'center',
             },
             {
                 title: t('代理账号'),
-                key: 'operated',
+                key: 'userAccount',
                 align: 'center',
             },
             {
                 title: t('上级'),
-                key: 'operationTime',
+                key: 'superiorAgent',
                 align: 'center',
             },
             {
                 title: t('提现类型'),
-                key: 'operationBefore',
+                key: 'transactionType',
                 align: 'center',
             },
             {
                 title: t('银行名称'),
-                key: 'operationBefore',
+                key: 'bankName',
                 align: 'center',
             },
             {
                 title: t('名字'),
-                key: 'operationBefore',
+                key: 'userName',
                 align: 'center',
             },
             {
                 title: t('卡号'),
-                key: 'operationBefore',
+                key: 'bankCardNumber',
                 align: 'center',
             },
             {
                 title: t('提款金额'),
-                key: 'operationBefore',
+                key: 'withdrawalAmount',
                 align: 'center',
             },
             {
                 title: t('申请时间'),
-                key: 'operationBefore',
+                key: 'createdTime',
                 align: 'center',
             },
             {
                 title: t('审核状态'),
-                key: 'operationBefore',
+                key: 'status',
                 align: 'center',
+                render(row: any) {
+                    return STATUSLIST[row.status];
+                },
             },
             {
                 title: t('提现备注'),
-                key: 'operationBefore',
+                key: 'clientRemarks',
                 align: 'center',
             },
         ];
     };
     const columns = createColumns();
 
-    const status = ref(0);
     const statusList = [
         {
             label: t('全部'),
-            value: 0,
+            value: '',
         },
         {
-            label: t('待认领'),
+            label: t('待审核'),
             value: 1,
         },
         {
-            label: t('审核中'),
+            label: t('审核成功'),
             value: 2,
-        },
-        {
-            label: t('审核通过'),
-            value: 3,
         },
         {
             label: t('审核拒绝'),
             value: 3,
+        },
+        {
+            label: t('他人已锁定'),
+            value: 4,
+        },
+        {
+            label: t('一审审核'),
+            value: 5,
+        },
+        {
+            label: t('他人已锁定'),
+            value: 6,
         },
     ];
 
@@ -188,8 +185,14 @@
             <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.userId" :placeholder="$t('请输入订单号')" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="status" :options="statusList" class="w-160" />
+            <n-form-item :label="$t('审核状态')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.status" :options="statusList" class="w-160" />
+            </n-form-item>
+            <n-form-item :label="$t('订单状态')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.status" :options="statusList" class="w-160" />
+            </n-form-item>
+            <n-form-item :label="$t('锁单状态')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.status" :options="statusList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker

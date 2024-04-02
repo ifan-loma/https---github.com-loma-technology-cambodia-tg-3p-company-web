@@ -1859,6 +1859,46 @@ declare namespace Request_API {
         bankName: string;
         defaultCardType: number;
     }
+    interface queryFindAllFinancialWithdrawalDisbursementParams {
+        pageNum: number;
+        pageSize: number;
+        userAccount: string;
+        orderId: string;
+        createStartDate: string;
+        createEndDate: string;
+        accountType: number;
+        status: number | string;
+    }
+
+    interface queryFindAllFinancialWithdrawalDisbursementRes {
+        orderId: string;
+        merchantId: number;
+        userAccount: string;
+        bankName: string;
+        bankCardNumber: string;
+        userName: string;
+        withdrawalAmount: number;
+        fee: number;
+        actualWithdrawalAmount: number;
+        status: number;
+        withdrawalRemark: string;
+        approveBy: string;
+        approveTime: string;
+        withdrawalBy: string;
+        withdrawalTime: string;
+        transactionType: string;
+        agentId: number;
+        superiorAgent: string;
+        cardHolderName: string;
+        huionePayId: string;
+        protocol: string;
+        accountType: string;
+        bankAliasName: string;
+        bindingStatus: number;
+        lockBy: string;
+        submitReviewInformation: string;
+        clientRemarks: string;
+    }
     interface memberBankCardCheckRes {}
 
     interface SaveAgentRelationshipParams {

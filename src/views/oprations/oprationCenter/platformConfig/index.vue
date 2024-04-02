@@ -15,7 +15,7 @@
         risk,
         siteSwitch,
         subordinates,
-        venuConfig,
+        venueConfig,
     } from './components';
 
     // import { useLoading } from '@/hooks';
@@ -43,7 +43,7 @@
         { name: 'googleSwitch', label: t('后台登录谷歌验证码开关'), content: googleSwitch, id: 'googleSwitch' },
         { name: 'frontendRegistrationConfig', label: t('前端注册项配置'), content: frontendRegistrationConfig, id: 'frontendRegistrationConfig' },
         { name: 'frontendLoginConfig', label: t('前端登录配置'), content: frontendLoginConfig, id: 'frontendLoginConfig' },
-        { name: 'venuConfig', label: t('场馆返利比例配置'), content: venuConfig, id: 'venuConfig' },
+        { name: 'venuConfig', label: t('场馆返利比例配置'), content: venueConfig, id: 'venuConfig' },
     ];
 
     const scrollToDiv = id => {

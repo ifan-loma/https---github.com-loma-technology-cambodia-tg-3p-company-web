@@ -2,14 +2,15 @@
  * @Author: your name
  * @Date: 2024-03-08 18:31:12
  * @LastEditors: your name
- * @LastEditTime: 2024-03-09 10:24:04
+ * @LastEditTime: 2024-04-02 09:49:43
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\treeTable.vue
 -->
 
 <script lang="tsx" setup>
+    import { queryAgentTreeList } from '@/api';
+    import { TheIcon } from '@/components/custom';
     import { TreeOption } from 'naive-ui';
-    import { TheIcon } from '~/src/components/custom';
 
     const agentAccount = ref('');
     const treeData = [
@@ -105,6 +106,19 @@
             </span>
         );
     };
+
+    const getData = async () => {
+        const { datas } = await queryAgentTreeList({
+            params: {
+                accountName: '',
+            },
+        });
+        console.log(datas);
+    };
+
+    onMounted(() => {
+        getData();
+    });
 </script>
 <template>
     <n-layout-sider>

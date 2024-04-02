@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { queryMerchantAgentOperationList } from '@/api';
     import { useList, useLoading } from '@/hooks';
-    import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
+    import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
@@ -9,33 +9,61 @@
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
     const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
+    const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
+    const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    interface paramsType {
+        pageNum: number;
+        pageSize: number;
+        queryType: number;
+        queryValue: string;
+        startDateTime: string;
+        endDateTime: string;
+    }
+
+    interface resDataType {
+        operationPageName: string; //操作页面
+        operationType: number; //操作类型
+        operationFunction: string; //操作功能
+        operated: string; //操作人
+        operationTime: string; //操作时间
+        operationBefore: string; //操作前
+        operationAfter: string; //操作后
+        remark: string; //备注
+    }
+    const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        queryType: 1,
+        queryValue: '',
+        startDateTime: '',
+        endDateTime: '',
     });
-    const dataType = ref('today');
-
-    const timeList = ['全部', 'admin', '财务'].map(v => ({
-        label: v,
-        value: v,
-    }));
-
-    const timeIndex = ref('全部');
+    const dataType = ref('');
 
     const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+        paramsType,
+        resDataType
     >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryMerchantAgentOperationList,
+        rangeOptions: ['startDateTime', 'endDateTime'],
     });
 
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const QUERYTYPE = ref([
+        {
+            label: t('操作人'),
+            value: 1,
+        },
+    ]);
+
+    const OPERATIONTYPE = reactive({
+        1: t('新增'),
+        2: t('编辑'),
+        3: t('删除'),
+    });
+
+    const columns: DataTableColumns<resDataType> = [
         {
             title: t('操作页面'),
             key: 'operationPageName',
@@ -45,10 +73,13 @@
             title: t('操作类型'),
             key: 'operationType',
             align: 'center',
+            render(row: any) {
+                return OPERATIONTYPE[row.operationType];
+            },
         },
         {
             title: t('操作功能'),
-            key: 'operationDescription',
+            key: 'operationFunction',
             align: 'center',
         },
         {
@@ -86,6 +117,12 @@
             case 'yesterday':
                 getYesterdayDate();
                 break;
+            case 'week':
+                getWeekDate();
+                break;
+            case 'lastWeek':
+                getLastWeekDate();
+                break;
             case 'month':
                 getMonthDate();
                 break;
@@ -96,89 +133,116 @@
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.startDateTime = getToday().startDate;
+        params.value.endDateTime = getToday().endDate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
         setTodayLoading(true);
         try {
-            await getData();
             dataType.value = 'today';
+            await getData();
         } finally {
             setTodayLoading(false);
         }
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.startDateTime = getYesterday().startDate;
+        params.value.endDateTime = getYesterday().endDate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
         setYesterdayLoading(true);
         try {
-            await getData();
             dataType.value = 'yesterday';
+            await getData();
         } finally {
             setYesterdayLoading(false);
         }
     };
 
+    const getWeekDate = async () => {
+        params.value.startDateTime = getWeek().startDate;
+        params.value.endDateTime = getWeek().endDate;
+        range.value = [];
+        range.value[0] = getWeek().startTime;
+        range.value[1] = getWeek().endTime;
+        setWeekLoading(true);
+        try {
+            dataType.value = 'week';
+            await getData();
+        } finally {
+            setWeekLoading(false);
+        }
+    };
+
+    const getLastWeekDate = async () => {
+        params.value.startDateTime = getLastWeek().startDate;
+        params.value.endDateTime = getLastWeek().endDate;
+        range.value = [];
+        range.value[0] = getLastWeek().startTime;
+        range.value[1] = getLastWeek().endTime;
+        setLastWeekLoading(true);
+        try {
+            dataType.value = 'lastWeek';
+            await getData();
+        } finally {
+            setLastWeekLoading(false);
+        }
+    };
+
     const getMonthDate = async () => {
-        params.value.operationStartDate = getMonth().startDate;
-        params.value.operationEndDate = getMonth().endDate;
+        params.value.startDateTime = getMonth().startDate;
+        params.value.endDateTime = getMonth().endDate;
         range.value = [];
         range.value[0] = getMonth().startTime;
         range.value[1] = getMonth().endTime;
         setMonthLoading(true);
         try {
-            await getData();
             dataType.value = 'month';
+            await getData();
         } finally {
             setMonthLoading(false);
         }
     };
 
     const getLastMonthDate = async () => {
-        params.value.operationStartDate = getLastMonth().startDate;
-        params.value.operationEndDate = getLastMonth().endDate;
+        params.value.startDateTime = getLastMonth().startDate;
+        params.value.endDateTime = getLastMonth().endDate;
         range.value = [];
         range.value[0] = getLastMonth().startTime;
         range.value[1] = getLastMonth().endTime;
         setLastMonthLoading(true);
         try {
-            await getData();
             dataType.value = 'lastMonth';
+            await getData();
         } finally {
             setLastMonthLoading(false);
         }
     };
 
     const _handleReset = () => {
-        handleReset;
-        initRange();
-        dataType.value = 'today';
+        handleReset();
+        dataType.value = '';
     };
-
-    const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
-    };
-
-    initRange();
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('操作人')" label-placement="left" :show-feedback="false">
-                <n-select :placeholder="$t('请选择操作人')" v-model:value="timeIndex" :options="timeList" class="w-160" />
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input-group>
+                    <n-select v-model:value="params.queryType" :options="QUERYTYPE" class="w-160" />
+                    <n-input v-model:value="params.queryValue" />
+                </n-input-group>
             </n-form-item>
 
             <n-form-item :label="$t('操作时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
@@ -208,6 +272,18 @@
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('昨日') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('本周') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('上周') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
                 <template #icon>
