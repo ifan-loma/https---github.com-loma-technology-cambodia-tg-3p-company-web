@@ -197,14 +197,6 @@ export default {
                     },
                 },
                 {
-                    name: 'RecordOfAgencyTransfers',
-                    path: 'RecordOfAgencyTransfers',
-                    component: () => import('./unlimitedAgents/RecordOfAgencyTransfers/index.vue'),
-                    meta: {
-                        title: '代理转账记录',
-                    },
-                },
-                {
                     name: 'MemberOverflowRequestReview',
                     path: 'MemberOverflowRequestReview',
                     meta: {

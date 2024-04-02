@@ -5,7 +5,7 @@
 
     import { addDynamicRoutes } from '@/router';
 
-    import { useUserStore } from '@/store';
+    import { useUserStore, usePermissionStore } from '@/store';
 
     interface Emits {
         (e: 'switchComponent', val: number): void;
@@ -18,6 +18,7 @@
     const { loading, setLoading } = useLoading();
 
     const userStore = useUserStore();
+    const permissionStore = usePermissionStore();
     const route = useRoute();
     const query = route.query;
     const params = ref<any>({
@@ -52,7 +53,7 @@
                 Reflect.deleteProperty(query, 'redirect');
                 router.push({ path, query });
             } else {
-                router.push('/');
+                router.push(permissionStore.menus[0].path);
             }
         } finally {
             setLoading(false);
