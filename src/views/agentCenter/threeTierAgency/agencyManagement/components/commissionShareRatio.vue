@@ -27,10 +27,10 @@
     const { t } = useI18n();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('编辑佣金分成比')],
+        title: [t('代理返利比例')],
     });
 
-    const params = ref({
+    const params = ref<any>({
         gameVenueRebate: [] as {
             venueId: number | null | undefined;
             rebateRatio: number | null | undefined;
@@ -53,10 +53,10 @@
         }
     };
 
-    const TIPSMESSAGE = {
-        1: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是区域代和基层代理获得的'),
-        2: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金'),
-    };
+    // const TIPSMESSAGE = {
+    //     1: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是区域代和基层代理获得的'),
+    //     2: t('*温馨提示：该分成比决定自己分的多少比例的佣金，剩余的就是基层代理获得的佣金'),
+    // };
     const handleInit = () => {
         params.value.gameVenueRebate = props.curItemdetail.map((item: any) => ({ ...item }));
     };
@@ -64,7 +64,7 @@
 
 <template>
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit" class="w-500">
-        <CustomForm ref="formRef" :model="params" require-mark-placement="left" @handle="createAgent">
+        <CustomForm ref="formRef" :model="params" @handle="createAgent">
             <template v-if="params.gameVenueRebate.length">
                 <n-form-item
                     v-for="(item, index) in params.gameVenueRebate"

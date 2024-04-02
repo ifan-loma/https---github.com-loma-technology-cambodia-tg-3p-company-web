@@ -80,62 +80,62 @@
         {
             title: t('会员账号'),
             key: 'memberName',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('手机号'),
             key: 'memberPhone',
-            width: 170,
+            width: 150,
             align: 'center',
         },
         {
             title: t('游戏平台'),
             key: 'gameName',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('转账钱包'),
             key: 'fromWalletName',
-            width: 140,
+            width: 150,
             align: 'center',
         },
 
         {
             title: t('目标钱包'),
             key: 'toWalletName',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('账变前金额'),
             key: 'changeBeforeAmount',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('账变金额'),
             key: 'changeAmount',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('账变后金额'),
             key: 'changeAfterAmount  ',
-            width: 140,
+            width: 150,
             align: 'center',
         },
         {
             title: t('账变时间'),
             key: 'changeDate',
-            width: 170,
+            width: 200,
             align: 'center',
         },
         {
             title: t('审核时间'),
             key: 'auditDate',
-            width: 170,
+            width: 200,
             align: 'center',
         },
         {
@@ -161,14 +161,15 @@
             title: t('备注'),
             key: 'recordRemark',
             align: 'center',
-            width: 100,
+            width: 150,
+            ellipsis: { tooltip: true },
         },
         {
             title: t('操作'),
             fixed: 'right',
-            key: 'status',
+            key: 'operate',
             align: 'center',
-            width: '120px',
+            width: 100,
             render(row: any) {
                 return (
                     <NSpace justify="center">

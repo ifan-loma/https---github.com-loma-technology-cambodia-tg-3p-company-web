@@ -33,7 +33,7 @@
         agentAccount: '',
     };
 
-    const { formRef, submit } = useCustomForm();
+    const { formRef, submit, restoreValidation } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
     const { loading, setLoading } = useLoading();
 
@@ -42,7 +42,7 @@
             agentLevel: [{ required: true, message: t('请选择代理级别'), trigger: ['change'], type: 'number' }],
             superiorAgentId: [{ required: true, message: t('请选择代理级别'), trigger: ['change'], type: 'number' }],
             agentAccount: [
-                { required: true, message: t('请确认密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('请输入代理账号'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('新密码必须包含5至15位字母和数字的组合'),
@@ -79,6 +79,7 @@
     const handleChange = async (val: number) => {
         params.value.agentAccount = '';
         params.value.password = '';
+        restoreValidation();
         if (val == 3) {
             params.value.superiorAgentId = 0;
             return;
@@ -86,7 +87,7 @@
         try {
             params.value.superiorAgentId = null;
             setLoading(true);
-            const { datas } = await getAgentRelationshipDropdownVo(val);
+            const { datas } = await getAgentRelationshipDropdownVo(val - 1);
             options.value = datas;
         } finally {
             setLoading(false);
@@ -95,8 +96,8 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-600">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
             <n-form-item :label="$t('代理级别')" path="agentLevel">
                 <n-radio-group v-model:value="params.agentLevel" @change="handleChange($event.target.value)">
                     <n-space>
@@ -106,10 +107,19 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="params.agentLevel === 4 ? $t('总代账号') : $t('区域代账号')" path="superiorAgentId" v-show="params.agentLevel !== 3">
+            <n-form-item :label="$t('总代账号')" path="superiorAgentId" v-if="params.agentLevel === 4">
                 <n-select
+                    filterable
                     v-model:value="params.superiorAgentId"
-                    :placeholder="$t('请输入代理账号')"
+                    :options="options"
+                    label-field="agentAccount"
+                    value-field="id"
+                    :loading="loading" />
+            </n-form-item>
+            <n-form-item :label="$t('区域代账号')" path="superiorAgentId" v-if="params.agentLevel === 5">
+                <n-select
+                    filterable
+                    v-model:value="params.superiorAgentId"
                     :options="options"
                     label-field="agentAccount"
                     value-field="id"
