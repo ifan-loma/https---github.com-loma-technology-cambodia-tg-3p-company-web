@@ -2,18 +2,19 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 14:12:36
+ * @LastEditTime: 2024-04-02 12:26:43
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\editMember\index.vue
 -->
 <script setup lang="ts">
     import { updateMember } from '@/api';
-    import { useCustomForm, useCustomModal, useParams, usePhoneList } from '@/hooks';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
         curItemdetail: any;
+        phoneList: any[];
     }
 
     interface Emits {
@@ -24,12 +25,12 @@
     const props = withDefaults(defineProps<Props>(), {
         show: false,
         curItemdetail: {} as any,
+        phoneList: [] as any,
     });
 
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
-    const { phoneList } = usePhoneList();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
         title: [t('编辑会员')],
@@ -69,7 +70,7 @@
 
     //获取手机区号
     const phoneCodeList = computed(() => {
-        return phoneList.value.map(item => {
+        return props.phoneList.map((item: any) => {
             return {
                 label: `${item.country}（+${item.code}）`,
                 value: item.code,
