@@ -204,7 +204,7 @@ export const queryPhoneList = makeRequest({
 });
 
 export const getAgentRelationshipDropdownVo = (type: number | string) => {
-    return makeRequest<any>({
+    return makeRequest<Request_API.GetAgentRelationshipDropdownVoRes[]>({
         url: MERCHANT_PREFIX + 'agentRelationships/getAgentRelationshipDropdownVo?agentLevel=' + type,
         method: METHODS,
     })();
@@ -216,3 +216,10 @@ export const queryAgentTreeList = makeRequest({
     url: AGENT_PREFIX + 'agent/search/accountName',
     method: METHODS,
 });
+
+export const getAgentCommissionRate = (id: number) => {
+    return makeRequest<Request_API.SaveAgentCommissionRateParams[]>({
+        url: MERCHANT_PREFIX + `agentCommissionConfig/getAgentCommissionRate/${id}`,
+        method: METHODS,
+    })();
+};

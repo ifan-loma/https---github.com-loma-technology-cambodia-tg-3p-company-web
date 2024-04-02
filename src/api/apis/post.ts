@@ -453,10 +453,6 @@ export const postgetAllQuota = makeRequest<Request_API.GetAllQuotaRes, Request_A
     url: AGENT_PREFIX + 'agent/quota/getAllQuota',
     method: METHODS,
 });
-export const postupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
-    url: AGENT_PREFIX + 'agent/updateDepositRatioAndAmount',
-    method: METHODS,
-});
 
 export const findAllFinanciaOfflineDisbursement = makeRequest<Request_API.Disbursement, Request_API.DisbursementSearchParams>({
     url: MERCHANT_PREFIX + 'financiaOffline/findAllFinanciaOfflineDisbursement',
@@ -471,8 +467,20 @@ export const postgetAgentAccountChangesStatement = makeRequest<
     method: METHODS,
 });
 
-export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListParams, Request_API.FindMerchanAgenttListRes>({
+export const posfindMerchanAgenttList = makeRequest<Request_API.FindMerchanAgenttListRes, Request_API.FindMerchanAgenttListParams>({
     url: MERCHANT_PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: METHODS,
+});
+export const postsaveAgentRelationship = makeRequest<null, Request_API.SaveAgentRelationshipParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/save',
+    method: METHODS,
+});
+export const postsaveAgentCommissionRate = makeRequest<null, Request_API.SaveAgentCommissionRateParams>({
+    url: MERCHANT_PREFIX + 'agentCommissionConfig/saveAgentCommissionRate',
+    method: METHODS,
+});
+export const posttransferAgent = makeRequest<null, Request_API.TransferAgentParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/transferAgent',
     method: METHODS,
 });
 
