@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 18:54:01
+ * @LastEditTime: 2024-04-02 15:21:17
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\index.vue
 -->
@@ -81,7 +81,6 @@
     ];
 
     const selectChangehandle = (val: any) => {
-        console.log(val);
         params.value.checkType = val;
         params.value.checkValue = '';
         dataList.value = [];

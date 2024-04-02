@@ -516,3 +516,20 @@ export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({
     url: MERCHANT_PREFIX + 'financiaOffline/findAllFinancialWithdrawalDisbursement',
     method: METHODS,
 });
+
+//代理综合报表列表
+export const queryAgentReportDailyList = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/report/daily/list',
+    method: METHODS,
+});
+
+//每日结算明细
+export const queryDailySettlementDetails = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/report/daily/detail',
+    method: METHODS,
+});
+//代理中心-》三层代理-》操作记录
+export const queryMerchantAgentOperationList = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/agent/operationList',
+    method: METHODS,
+});
