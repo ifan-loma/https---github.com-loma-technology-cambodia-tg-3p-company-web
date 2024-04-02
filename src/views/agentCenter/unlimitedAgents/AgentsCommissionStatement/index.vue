@@ -40,89 +40,100 @@
         {
             type: 'selection',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('订单号'),
             key: 'orderNo',
+            width: 100,
             align: 'center',
         },
         {
             title: t('代理账号'),
             key: 'agentAccount',
+            width: 100,
             align: 'center',
         },
         {
             title: t('月份'),
             key: 'months',
+            width: 100,
             align: 'center',
         },
         {
             title: t('应发放日期'),
             key: 'releaseDate',
+            width: 100,
             align: 'center',
         },
         {
             title: t('活跃会员数'),
             key: 'activeMember',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.activeMember - row2.activeMember,
         },
         {
             title: t('会员输赢'),
             key: 'memberWinning',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.memberWinning - row2.memberWinning,
         },
         {
             title: t('发放福利'),
             key: 'providingBenefit',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.providingBenefit - row2.providingBenefit,
         },
         {
             title: t('充值成功金额'),
             key: 'topUpSucAmount',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.topUpSucAmount - row2.topUpSucAmount,
         },
         {
             title: t('提现成功金额'),
             key: 'withdrawalSucAmount',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.withdrawalSucAmount - row2.withdrawalSucAmount,
         },
         {
             title: t('代理实际盈亏'),
             key: 'actualProfit',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.actualProfit - row2.actualProfit,
+            render(row: any) {
+                return <span style={{ color: row.actualProfit > 0 ? 'green' : '#ef2c2c' }}>{row.actualProfit}</span>;
+            },
         },
         {
             title: t('佣金比例'),
             key: 'commissionRate',
+            width: 100,
             align: 'center',
         },
         {
             title: t('佣金'),
             key: 'commissionAmount',
+            width: 100,
             align: 'center',
         },
         {
             title: t('押金本金'),
             key: 'depositAmount',
             align: 'center',
-            sortOrder: false,
-            sorter: 'default',
+            width: 100,
+            sorter: (row1, row2) => row1.depositAmount - row2.depositAmount,
         },
         {
             title: t('状态'),
             key: 'status',
+            width: 100,
             align: 'center',
             render(rowData) {
                 let type, text;
@@ -154,12 +165,14 @@
         {
             title: t('发放时间'),
             key: 'approvalTime',
+            width: 100,
             align: 'center',
         },
         {
             title: t('操作'),
             key: 'status',
             align: 'center',
+            fixed: 'right',
             width: 150,
             render(rowData) {
                 let icon, text, type;
@@ -268,14 +281,15 @@
             </n-button>
         </n-space>
         <CustomdataTable
+            fixedWidth
             v-model:checked-row-keys="checkedrowkeys"
             :rowKey="rowKey"
             :pagination="pagination"
             :single-line="false"
             :loading="tableLoading"
             :columns="columns"
-            :data="dataList"
-            :remote="true" />
+            :remote="true"
+            :data="dataList" />
     </CommonPage>
 </template>
 
