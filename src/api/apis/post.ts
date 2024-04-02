@@ -511,3 +511,7 @@ export const memberCheckSelectMemberCheckPage = makeRequest({
     url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
     method: METHODS,
 });
+export const postagentCommissionsStatement = makeRequest<Request_API.AgentCommissionsRes, Request_API.AgentCommissionsParams>({
+    url: AGENT_PREFIX + 'agent/commission/list',
+    method: METHODS,
+});
