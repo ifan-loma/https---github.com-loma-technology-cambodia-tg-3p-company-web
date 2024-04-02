@@ -30,22 +30,22 @@ export default {
             },
             isHidden: true,
         },
-        {
-            name: 'memberLoginLogs',
-            path: 'memberLoginLogs',
-            component: () => import('./memberLoginLogs/index.vue'),
-            meta: {
-                title: '会员登录日志',
-            },
-        },
-        {
-            name: 'bankCardManagement',
-            path: 'bankCardManagement',
-            component: () => import('./bankCardManagement/index.vue'),
-            meta: {
-                title: '银行卡管理',
-            },
-        },
+        // {
+        //     name: 'memberLoginLogs',
+        //     path: 'memberLoginLogs',
+        //     component: () => import('./memberLoginLogs/index.vue'),
+        //     meta: {
+        //         title: '会员登录日志',
+        //     },
+        // },
+        // {
+        //     name: 'bankCardManagement',
+        //     path: 'bankCardManagement',
+        //     component: () => import('./bankCardManagement/index.vue'),
+        //     meta: {
+        //         title: '银行卡管理',
+        //     },
+        // },
         {
             name: 'thirdPartyAccount',
             path: 'thirdPartyAccount',
@@ -70,14 +70,14 @@ export default {
                 title: '会员反查',
             },
         },
-        {
-            name: 'fundsChange',
-            path: 'fundsChange',
-            component: () => import('./fundsChange/index.vue'),
-            meta: {
-                title: '会员资金账变',
-            },
-        },
+        // {
+        //     name: 'fundsChange',
+        //     path: 'fundsChange',
+        //     component: () => import('./fundsChange/index.vue'),
+        //     meta: {
+        //         title: '会员资金账变',
+        //     },
+        // },
         {
             name: 'exceptionOrders',
             path: 'exceptionOrders',
