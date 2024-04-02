@@ -8,12 +8,13 @@
         updateMemberStatus,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, usePhoneList } from '@/hooks';
     import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
     import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
     const router = useRouter();
+    const { phoneList } = usePhoneList();
 
     const ACCOUNTSTATUS = [
         { value: '', label: t('全部') },
@@ -474,8 +475,8 @@
             :summary="createSummary"
             summary-placement="bottom" />
         <memberGameBalance v-model:show="memberGameBalanceShow" :walletList="walletList" :memberId="memberId" />
-        <createMember v-model:show="createMemberShow" @getData="getData" />
-        <editMember v-model:show="editMemberShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <createMember v-model:show="createMemberShow" @getData="getData" :phoneList="phoneList" />
+        <editMember v-model:show="editMemberShow" :curItemdetail="curItemdetail" @getData="getData" :phoneList="phoneList" />
         <resetLoginPassword :loginPassword="loginPassword" v-model:show="loginPasswordShow" @getData="getData" />
         <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
         <transferMember :curItemdetail="curItemdetail" v-model:show="transferMemberShow" @getData="getData" />

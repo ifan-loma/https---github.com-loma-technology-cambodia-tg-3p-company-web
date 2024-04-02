@@ -209,6 +209,14 @@ export const getAgentRelationshipDropdownVo = (type: number | string) => {
         method: METHODS,
     })();
 };
+
+//获取平台代理treeList
+
+export const queryAgentTreeList = makeRequest({
+    url: AGENT_PREFIX + 'agent/search/accountName',
+    method: METHODS,
+});
+
 export const getAgentCommissionRate = (id: number) => {
     return makeRequest<Request_API.SaveAgentCommissionRateParams[]>({
         url: MERCHANT_PREFIX + `agentCommissionConfig/getAgentCommissionRate/${id}`,
