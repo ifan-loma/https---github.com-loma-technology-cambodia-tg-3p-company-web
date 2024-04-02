@@ -2,7 +2,8 @@
     import { postagentCommissionsStatement, putbatchReleaseCommission } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { type DataTableColumns, NSpace, NButton } from 'naive-ui';
+    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
+    import { IconButton } from '@/components/custom/index';
 
     const { t } = useI18n();
 
@@ -123,6 +124,32 @@
             title: t('状态'),
             key: 'status',
             align: 'center',
+            render(rowData) {
+                let type, text;
+                switch (rowData.status) {
+                    case '1': {
+                        text = t('已扣回');
+                        type = 'error';
+                        break;
+                    }
+                    case '2': {
+                        text = t('已取消');
+                        type = 'warning';
+                        break;
+                    }
+                    case '3': {
+                        text = t('已发放');
+                        type = 'info';
+                        break;
+                    }
+                    case '4': {
+                        text = t('已欠款清零');
+                        type = 'success';
+                        break;
+                    }
+                }
+                return <NTag type={type}>{text}</NTag>;
+            },
         },
         {
             title: t('发放时间'),
@@ -131,18 +158,48 @@
         },
         {
             title: t('操作'),
-            key: 'operation',
+            key: 'status',
             align: 'center',
+            width: 150,
             render(rowData) {
-                rowData.operation.map((item, index) => {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {{ item }} {{ index }}
-                            </NButton>
-                        </NSpace>
-                    );
-                });
+                let icon, text, type;
+
+                return (
+                    <NSpace justify="center">
+                        {rowData.operation.map((item, index) => {
+                            {
+                                switch (item) {
+                                    case 1: {
+                                        icon = 'ant-design:minus-circle-outlined';
+                                        text = '已扣回';
+                                        type = 'error';
+                                        break;
+                                    }
+                                    case 2: {
+                                        icon = 'ant-design:close-circle-outlined';
+                                        text = '已取消';
+                                        type = 'warning';
+                                        break;
+                                    }
+                                    case 3: {
+                                        icon = 'ant-design:carry-out-outlined';
+                                        text = '已发放';
+                                        type = 'info';
+                                        break;
+                                    }
+                                    case 4: {
+                                        icon = 'ant-design:clear-outlined';
+                                        text = '已欠款清零';
+                                        type = 'success';
+                                        break;
+                                    }
+                                }
+                            }
+
+                            return <IconButton key={index} text={t(text)} icon={icon} type={type} />;
+                        })}
+                    </NSpace>
+                );
             },
         },
     ];
