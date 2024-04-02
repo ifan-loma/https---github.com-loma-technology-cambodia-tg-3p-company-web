@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postagentCommissionsStatement } from '@/api';
+    import { postagentCommissionsStatement, putbatchReleaseCommission } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { type DataTableColumns, NSpace, NButton } from 'naive-ui';
@@ -14,13 +14,6 @@
         pageSize: 20,
     });
     const dataType = ref('today');
-
-    const ACCOUNTCHANGETYPE = [
-        {
-            label: t('全部'),
-            value: '',
-        },
-    ];
 
     const {
         range,
@@ -83,45 +76,45 @@
         },
         {
             title: t('发放福利'),
-            key: 'topUpSucAmount',
+            key: 'providingBenefit',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('充值成功金额'),
-            key: 'withdrawalSucAmount',
+            key: 'topUpSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('提现成功金额'),
-            key: 'actualProfit',
+            key: 'withdrawalSucAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('代理实际盈亏'),
-            key: 'commissionRate',
+            key: 'actualProfit',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
         },
         {
             title: t('佣金比例'),
-            key: 'commissionAmount',
+            key: 'commissionRate',
             align: 'center',
         },
         {
             title: t('佣金'),
-            key: 'depositAmount',
+            key: 'commissionAmount',
             align: 'center',
         },
         {
             title: t('押金本金'),
-            key: 'remark',
+            key: 'depositAmount',
             align: 'center',
             sortOrder: false,
             sorter: 'default',
@@ -167,10 +160,13 @@
     initRange();
 
     //批量发放
-    const issueInBatchesHandle = () => {
+    const issueInBatchesHandle = async () => {
         if (!checkedrowkeys.value.length) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
             return;
+        } else {
+            const res = await putbatchReleaseCommission({ params: { ids: checkedrowkeys.value } });
+            window.$message?.success(t(res.message), { duration: 1000 });
         }
     };
 </script>
@@ -207,7 +203,7 @@
                 </template>
                 {{ $t('批量发放') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('file.xlsx')">
+            <n-button type="default" @click="handleExporttable('file')">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

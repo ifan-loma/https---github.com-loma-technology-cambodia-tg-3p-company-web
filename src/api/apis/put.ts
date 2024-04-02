@@ -114,7 +114,11 @@ export const putresetGoogleAgent = (agentId: number) =>
         url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?agentId=' + agentId,
         method: METHODS,
     })();
-export const postupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
+export const putupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
     url: AGENT_PREFIX + 'agent/quota/updateDepositRatioAndAmount',
+    method: METHODS,
+});
+export const putbatchReleaseCommission = makeRequest({
+    url: AGENT_PREFIX + 'agent/commission/batchRelease',
     method: METHODS,
 });
