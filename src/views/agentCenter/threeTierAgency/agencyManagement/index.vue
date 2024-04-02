@@ -119,9 +119,9 @@
                             disabled={rowData.isDel}
                             onUpdateValue={async () => {
                                 rowData.loading = true;
-                                rowData.status = !rowData.status;
                                 await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
                                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                rowData.status = !rowData.status;
                                 rowData.loading = false;
                             }}
                         />
@@ -141,9 +141,9 @@
                         disabled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
-                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
                             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             rowData.loadingGoogle = false;
                         }}
                     />
@@ -254,7 +254,6 @@
                 dialog.loading = true;
                 try {
                     await putresetGoogleAgent(Number(curItemdetail.value.agentId));
-                    getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;

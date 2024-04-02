@@ -7,34 +7,17 @@
     const { t } = useI18n();
     const { copy } = useClipboard();
 
-    interface paramsType {
-        pageNum: number;
-        pageSize: number;
-        applicationTimeFrom: string;
-        applicationTimeTo: string;
-        firstTrialCompletionTimeFrom: string;
-        firstTrialCompletionTimeTo: string;
-        agentId: string;
-        orderNumber: string;
-        auditLevel: string;
-        overflowStatus: string;
-        applicant: string;
-        firstInstancePeople: string;
-        isLocked: string;
-        overFlowAccount: string;
-    }
-
     const appplyTime = ref([getToday().startTime, getToday().endTime]);
 
     const firstTrialCompletionTime = ref([getToday().startTime, getToday().endTime]);
 
-    const params = ref<paramsType>({
+    const params = ref<Request_API.GetAllAgentOverflowListingParams>({
         pageNum: 1,
         pageSize: 20,
-        applicationTimeFrom: getToday().startTime, //申请开始时间
-        applicationTimeTo: getToday().endTime, //申请结束时间
-        firstTrialCompletionTimeFrom: getToday().startTime, //一审完成开始时间
-        firstTrialCompletionTimeTo: getToday().endTime, //一审完成结束时间
+        applicationTimeFrom: getToday().startDate, //申请开始时间
+        applicationTimeTo: getToday().endDate, //申请结束时间
+        firstTrialCompletionTimeFrom: getToday().startDate, //一审完成开始时间
+        firstTrialCompletionTimeTo: getToday().endDate, //一审完成结束时间
         agentId: '', //代理账号
         orderNumber: '', //审核单号
         auditLevel: '', //审核操作
@@ -46,15 +29,14 @@
     });
 
     const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, dataList } = useList<
-        paramsType,
-        Request_API.operationLogResult
+        Request_API.GetAllAgentOverflowListingParams,
+        Request_API.GetAllAgentOverflowListingRes
     >({
         params,
         queryMethod: queryAgentOverflowGetAll,
     });
 
-    console.log(dataList);
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = (): DataTableColumns<Request_API.GetAllAgentOverflowListingRes> => {
         return [
             {
                 title: t('锁单'),

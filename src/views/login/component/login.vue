@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import type { FormInst } from 'naive-ui';
 
-    import { useUserStore } from '@/store';
+    import { useUserStore, usePermissionStore } from '@/store';
 
     import { addDynamicRoutes } from '@/router';
 
@@ -14,6 +14,7 @@
     const emit = defineEmits<Emits>();
 
     const userStore = useUserStore();
+    const permissionStore = usePermissionStore();
 
     const { t } = useI18n();
 
@@ -67,7 +68,7 @@
                     Reflect.deleteProperty(query, 'redirect');
                     router.push({ path, query });
                 } else {
-                    router.push('/');
+                    router.push(permissionStore.menus[0].path);
                 }
             } else {
                 emit('switchComponent', 1);
