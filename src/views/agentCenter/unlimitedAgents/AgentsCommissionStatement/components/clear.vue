@@ -48,7 +48,7 @@
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="$t('欠款清零')" :handleInit="handleInit" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" require-mark-placement="left" @handle="postData">
             <n-form-item :label="$t('用户名')">{{ props.curItemdetail.commissionAmount }}</n-form-item>
-            <n-form-item :label="$t('上月欠款')">{{ props.curItemdetail.commissionAmount }}</n-form-item>
+            <n-form-item :label="$t('上月欠款')">{{ props.curItemdetail.agentAccount }}</n-form-item>
             <n-space justify="center">{{ $t('确认将该代理的欠款清零吗？') }}</n-space>
         </CustomForm>
     </CustomModal>
