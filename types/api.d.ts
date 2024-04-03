@@ -1737,6 +1737,7 @@ declare namespace Request_API {
         teamMemberCount: number;
         twoFaEnabled: true;
         commissionRatioDividedInto: string;
+        userId: number;
     }
 
     interface GetAgentAccountChangesStatementRes extends ModelInterface {

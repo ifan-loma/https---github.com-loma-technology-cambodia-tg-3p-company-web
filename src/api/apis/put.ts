@@ -88,9 +88,9 @@ export const putupdateAgentAuditLog = makeRequest<null, Request_API.UpdateAgentA
     method: METHODS,
 });
 
-export const putresetPasswordAgent = (agentId: number) =>
+export const putresetPasswordAgent = (userId: number) =>
     makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/updateAgentPassword?agentId=' + agentId,
+        url: MERCHANT_PREFIX + 'agentRelationships/updateAgentPassword?userId=' + userId,
 
         method: METHODS,
     })();
@@ -98,20 +98,20 @@ export const putupdateGoogleVerificationCodeAgent = ({ params }) =>
     makeRequest<null>({
         url:
             MERCHANT_PREFIX +
-            'agentRelationships/updateGoogleVerificationCode?agentId=' +
-            params.agentId +
+            'agentRelationships/updateGoogleVerificationCode?userId=' +
+            params.userId +
             '&googleVerificationCodeStatus=' +
             params.twoFaEnabled,
         method: METHODS,
     })();
 export const putupdateStatusAgent = ({ params }) =>
     makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/updateStatus?agentId=' + params.agentId + '&status=' + params.status,
+        url: MERCHANT_PREFIX + 'agentRelationships/updateStatus?userId=' + params.userId + '&status=' + params.status,
         method: METHODS,
     })();
-export const putresetGoogleAgent = (agentId: number) =>
+export const putresetGoogleAgent = (userId: number) =>
     makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?agentId=' + agentId,
+        url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?userId=' + userId,
         method: METHODS,
     })();
 export const putupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
