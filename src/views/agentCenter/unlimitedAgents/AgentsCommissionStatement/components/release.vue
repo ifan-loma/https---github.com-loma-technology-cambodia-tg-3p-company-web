@@ -23,6 +23,7 @@
     const PARAMS: Partial<Request_API.GetAllQuotaRes> = {
         operationCode: null,
         commissionAdjustmentAmount: null,
+        finalAmount: null,
         id: null,
     };
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
@@ -62,13 +63,15 @@
                 <n-form-item :label="$t('佣金调整')">
                     <n-input-number
                         class="w-100%"
-                        v-model:value="params.depositAmountWarningRatio"
+                        v-model:value="params.commissionAdjustmentAmount"
                         :min="0"
                         :showButton="false"
                         :precision="2"
                         :max="100" />
                 </n-form-item>
-                <n-form-item :label="$t('最终佣金')">{{ props.curItemdetail.depositAmountWarningRatio }}</n-form-item>
+                <n-form-item :label="$t('最终佣金')">
+                    <n-input-number class="w-100%" v-model:value="params.finalAmount" :min="0" :showButton="false" :precision="2" :max="100" />
+                </n-form-item>
             </template>
         </CustomForm>
     </CustomModal>
