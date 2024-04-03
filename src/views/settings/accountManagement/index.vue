@@ -169,7 +169,7 @@
                                 text={t('重置谷歌验证码')}
                                 icon="ant-design:google-outlined"
                                 type="warning"
-                                onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.status) } })}
+                                onClick={() => handleMap.reset({ params: { userId: row.userId, status: Number(!row.status) } })}
                             />
                             <IconButton
                                 text={t('修改登录密码')}
@@ -192,7 +192,7 @@
         async handleStatus(rowData) {
             rowData.loading = true;
             try {
-                await postTurnonoff2FA({ params: { userId: rowData.id, status: Number(!rowData.twoFaEnabled) } });
+                await postTurnonoff2FA({ params: { userId: rowData.userId, status: Number(!rowData.twoFaEnabled) } });
                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 rowData.twoFaEnabled = !rowData.twoFaEnabled;
             } finally {

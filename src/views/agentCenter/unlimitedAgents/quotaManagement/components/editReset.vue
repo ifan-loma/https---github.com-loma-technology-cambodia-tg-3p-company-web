@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
-    import { postupdateQuotaManagementPage } from '@/api';
+    import { putupdateQuotaManagementPage } from '@/api';
     import { cloneDeep } from 'lodash-es';
     interface Props {
         show: boolean;
@@ -48,7 +48,7 @@
                 delete data.depositAmount;
                 delete data.depositAmountWarningRatio;
             }
-            await postupdateQuotaManagementPage({ params: data });
+            await putupdateQuotaManagementPage({ params: data });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');

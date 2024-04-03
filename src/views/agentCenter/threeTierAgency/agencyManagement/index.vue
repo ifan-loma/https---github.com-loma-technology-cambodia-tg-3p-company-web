@@ -120,7 +120,7 @@
             key: 'status',
             align: 'center',
             width: 150,
-            render(rowData: { agentId: number; status: boolean; loading: boolean; isDel: boolean }) {
+            render(rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
                     <>
                         <NSwitch
@@ -129,7 +129,7 @@
                             disabled={rowData.isDel}
                             onUpdateValue={async () => {
                                 rowData.loading = true;
-                                await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
+                                await putupdateStatusAgent({ params: { userId: rowData.userId, status: rowData.status } });
                                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                                 rowData.status = !rowData.status;
                                 rowData.loading = false;
@@ -144,7 +144,7 @@
             key: 'twoFaEnabled',
             align: 'center',
             width: 150,
-            render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
+            render(rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
                     <NSwitch
                         value={rowData.twoFaEnabled}
@@ -152,7 +152,7 @@
                         disabled={rowData.isDel}
                         onUpdateValue={async () => {
                             rowData.loadingGoogle = true;
-                            await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
+                            await putupdateGoogleVerificationCodeAgent({ params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled } });
                             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                             rowData.twoFaEnabled = !rowData.twoFaEnabled;
                             rowData.loadingGoogle = false;
@@ -237,7 +237,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    const { datas } = await putresetPasswordAgent(Number(curItemdetail.value.agentId));
+                    const { datas } = await putresetPasswordAgent(Number(curItemdetail.value.userId));
                     showReset.value = true;
                     password.value = datas ?? '';
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -263,7 +263,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await putresetGoogleAgent(Number(curItemdetail.value.agentId));
+                    await putresetGoogleAgent(Number(curItemdetail.value.userId));
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
@@ -282,7 +282,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await deleteAgent({ params: { id: rowData.id, agentId: rowData.agentId } });
+                    await deleteAgent({ params: { userId: rowData.userId, id: rowData.id } });
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
