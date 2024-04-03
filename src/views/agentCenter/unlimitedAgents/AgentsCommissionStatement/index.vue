@@ -1,9 +1,10 @@
 <script lang="tsx" setup>
-    import { postagentCommissionsStatement, putbatchReleaseCommission } from '@/api';
+    import { type DataTableColumns, NSpace, NButton, NTag, DialogReactive } from 'naive-ui';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { IconButton } from '@/components/custom/index';
+    import { release, clear } from './components';
+    import { postagentCommissionsStatement, putbatchReleaseCommission, putcommissionOperation } from '@/api';
 
     const { t } = useI18n();
 
@@ -15,14 +16,17 @@
         pageSize: 20,
     });
     const dataType = ref('today');
-
+    const showClearModel = ref(false);
     const {
+        curItemdetail,
+        showModel,
         range,
         dataList,
         tableLoading,
         searchLoading,
         resetLoading,
         pagination,
+        getData,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -138,6 +142,11 @@
             render(rowData) {
                 let type, text;
                 switch (rowData.status) {
+                    case '0': {
+                        text = t('未发放');
+                        type = 'error';
+                        break;
+                    }
                     case '1': {
                         text = t('已扣回');
                         type = 'error';
@@ -175,7 +184,7 @@
             fixed: 'right',
             width: 150,
             render(rowData) {
-                let icon, text, type;
+                let icon, text, type, fn;
 
                 return (
                     <NSpace justify="center">
@@ -186,30 +195,34 @@
                                         icon = 'ant-design:minus-circle-outlined';
                                         text = '已扣回';
                                         type = 'error';
+                                        fn = () => handleOperation(rowData.id, 1, '确认扣回佣金？');
                                         break;
                                     }
                                     case 2: {
                                         icon = 'ant-design:close-circle-outlined';
                                         text = '已取消';
                                         type = 'warning';
+                                        fn = () => handleOperation(rowData.id, 2, '确认取消佣金发放?');
                                         break;
                                     }
                                     case 3: {
                                         icon = 'ant-design:carry-out-outlined';
                                         text = '已发放';
                                         type = 'info';
+                                        fn = () => handleReleaseOperation(rowData, 3);
                                         break;
                                     }
                                     case 4: {
                                         icon = 'ant-design:clear-outlined';
                                         text = '已欠款清零';
                                         type = 'success';
+                                        fn = () => handleClearOperation(rowData, 4);
                                         break;
                                     }
                                 }
                             }
 
-                            return <IconButton key={index} text={t(text)} icon={icon} type={type} />;
+                            return <IconButton key={index} text={t(text)} icon={icon} type={type} onClick={fn} />;
                         })}
                     </NSpace>
                 );
@@ -217,6 +230,36 @@
         },
     ];
 
+    const handleReleaseOperation = (rowData: any, operationCode: number) => {
+        const data = { commissionAmount: rowData.commissionAmount, operationCode: operationCode, id: rowData.id };
+
+        curItemdetail.value = data as any;
+        showModel.value = true;
+    };
+    const handleClearOperation = (rowData: any, operationCode: number) => {
+        const data = { operationCode: operationCode, id: rowData.id, commissionAmount: rowData.commissionAmount, agentAccount: rowData.agentAccount };
+        curItemdetail.value = data as any;
+        showClearModel.value = true;
+    };
+    const handleOperation = (id: number, operationCode: number, content: string) => {
+        const dialog = window.$dialog?.error({
+            title: t('提示'),
+            content: t(content),
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    const { datas } = await putcommissionOperation({ params: { id: id, operationCode: operationCode } });
+                    console.log('datas', datas);
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
     const _handleReset = () => {
         handleReset;
         initRange();
@@ -291,6 +334,8 @@
             :remote="true"
             :data="dataList" />
     </CommonPage>
+    <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+    <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
 </template>
 
 <style lang="scss" scoped></style>

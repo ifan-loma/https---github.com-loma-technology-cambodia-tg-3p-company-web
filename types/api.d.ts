@@ -1931,6 +1931,12 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
     }
+    interface commissionOperationParams {
+        id: number | null;
+        operationCode: number | null;
+        commissionAdjustmentAmount?: number | null;
+        finalAmount?: number | null;
+    }
 
     // 响应接口
     export interface AgentCommissionsRes {

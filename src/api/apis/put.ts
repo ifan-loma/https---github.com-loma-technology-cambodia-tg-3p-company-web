@@ -122,3 +122,7 @@ export const putbatchReleaseCommission = makeRequest({
     url: AGENT_PREFIX + 'agent/commission/batchRelease',
     method: METHODS,
 });
+export const putcommissionOperation = makeRequest<Request_API.commissionOperationParams>({
+    url: AGENT_PREFIX + 'agent/commission/operation',
+    method: METHODS,
+});
