@@ -122,20 +122,26 @@
             width: 150,
             render(rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
-                    <>
+                    <NSpace justify="center">
+                        <NButton type={rowData.status ? 'error' : 'success'} text>
+                            {rowData.status ? t('锁定') : t('正常')}
+                        </NButton>
                         <NSwitch
                             value={rowData.status}
                             loading={rowData.loading}
                             disabled={rowData.isDel}
                             onUpdateValue={async () => {
                                 rowData.loading = true;
-                                await putupdateStatusAgent({ params: { userId: rowData.userId, status: rowData.status } });
-                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                                rowData.status = !rowData.status;
-                                rowData.loading = false;
+                                try {
+                                    await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
+                                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                } finally {
+                                    rowData.status = !rowData.status;
+                                    rowData.loading = false;
+                                }
                             }}
                         />
-                    </>
+                    </NSpace>
                 );
             },
         },
@@ -146,18 +152,25 @@
             width: 150,
             render(rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
-                    <NSwitch
-                        value={rowData.twoFaEnabled}
-                        loading={rowData.loadingGoogle}
-                        disabled={rowData.isDel}
-                        onUpdateValue={async () => {
-                            rowData.loadingGoogle = true;
-                            await putupdateGoogleVerificationCodeAgent({ params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled } });
-                            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
-                            rowData.loadingGoogle = false;
-                        }}
-                    />
+                    <NSpace justify="center">
+                        <NButton type={rowData.twoFaEnabled ? 'error' : 'success'} text>
+                            {rowData.twoFaEnabled ? t('关闭') : t('开启')}
+                        </NButton>
+                        <NSwitch
+                            value={rowData.twoFaEnabled}
+                            loading={rowData.loadingGoogle}
+                            disabled={rowData.isDel}
+                            onUpdateValue={async () => {
+                                rowData.loadingGoogle = true;
+                                await putupdateGoogleVerificationCodeAgent({
+                                    params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled },
+                                });
+                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                rowData.twoFaEnabled = !rowData.twoFaEnabled;
+                                rowData.loadingGoogle = false;
+                            }}
+                        />
+                    </NSpace>
                 );
             },
         },
@@ -173,18 +186,28 @@
                         {rowData.agentType == 5 ? (
                             <IconButton
                                 disabled={rowData.isDel}
+                                text={t('移动代理')}
+                                icon="ant-design:swap-outlined"
+                                type="info"
+                                onClick={() => transferubordinateHandle(rowData, 4)}
+                            />
+                        ) : null}
+                        {rowData.agentType == 5 ? (
+                            <IconButton
+                                disabled={rowData.isDel}
                                 text={t('佣金分成比')}
                                 icon="ant-design:setting-outlined"
                                 type="success"
                                 onClick={() => setCommissionShareRatioHandle(rowData)}
                             />
                         ) : null}
+
                         <IconButton
                             disabled={rowData.isDel}
                             text={t('转移下级')}
                             icon="ant-design:merge-outlined"
                             type="info"
-                            onClick={() => transferubordinateHandle(rowData)}
+                            onClick={() => transferubordinateHandle(rowData, 0)}
                         />
                         <IconButton
                             disabled={rowData.isDel}
@@ -299,7 +322,7 @@
     };
 
     //佣金分成比例设置
-    const agentType = ref('');
+    const agentType = ref(0);
     const commissionShareRatioShow = ref(false);
     const setCommissionShareRatioHandle = async (data: any) => {
         const { datas } = await getAgentCommissionRate(data.id);
@@ -309,9 +332,10 @@
     };
     //转移下级
     const transferubordinateShow = ref(false);
-    const transferubordinateHandle = async rowData => {
+    const transferubordinateHandle = async (rowData: Request_API.FindMerchanAgenttListRes, type: number) => {
         curItemdetail.value = rowData;
         transferubordinateShow.value = true;
+        agentType.value = type;
     };
     const handleCheck = (rowKeys: any) => {
         curItemdetail.value = cloneDeep(rowKeys[0]);
