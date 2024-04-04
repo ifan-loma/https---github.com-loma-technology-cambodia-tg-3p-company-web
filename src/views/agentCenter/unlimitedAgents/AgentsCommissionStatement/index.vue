@@ -39,6 +39,8 @@
     });
 
     const checkedrowkeys = ref<Array<number>>([]);
+    const showNext = ref(false);
+    const showNextTitle = ref('');
 
     const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
         {
@@ -57,6 +59,20 @@
             key: 'agentAccount',
             width: 100,
             align: 'center',
+            render(rowData: Request_API.AgentCommissionsRes) {
+                return (
+                    <n-button
+                        quaternary
+                        type="info"
+                        onClick={() => {
+                            showNext.value = true;
+                            showNextTitle.value = rowData.agentAccount;
+                        }}
+                        text>
+                        {rowData.agentAccount}
+                    </n-button>
+                );
+            },
         },
         {
             title: t('月份'),
@@ -111,7 +127,7 @@
             align: 'center',
             width: 100,
             sorter: (row1, row2) => row1.actualProfit - row2.actualProfit,
-            render(row: any) {
+            render(row: Request_API.AgentCommissionsRes) {
                 return <span style={{ color: row.actualProfit > 0 ? 'green' : '#ef2c2c' }}>{row.actualProfit}</span>;
             },
         },
@@ -250,7 +266,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    const { datas } = await putcommissionOperation({ params: { id: id, operationCode: operationCode } });
+                    await putcommissionOperation({ params: { id: id, operationCode: operationCode } });
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     getData();
                 } finally {
@@ -322,16 +338,41 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            v-model:checked-row-keys="checkedrowkeys"
-            :rowKey="rowKey"
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :remote="true"
-            :data="dataList" />
+        <template v-if="showNext">
+            <n-space inline class="my-10">
+                <n-breadcrumb separator=">">
+                    <n-breadcrumb-item @click="showNext = false">
+                        {{ showNextTitle }}
+                    </n-breadcrumb-item>
+                    <n-breadcrumb-item>title</n-breadcrumb-item>
+                </n-breadcrumb>
+            </n-space>
+        </template>
+        <template v-if="showNext">
+            <CustomdataTable
+                :v-show="showNext"
+                fixedWidth
+                v-model:checked-row-keys="checkedrowkeys"
+                :rowKey="rowKey"
+                :pagination="pagination"
+                :single-line="false"
+                :loading="tableLoading"
+                :columns="columns"
+                :remote="true"
+                :data="[]" />
+        </template>
+        <template v-else>
+            <CustomdataTable
+                fixedWidth
+                v-model:checked-row-keys="checkedrowkeys"
+                :rowKey="rowKey"
+                :pagination="pagination"
+                :single-line="false"
+                :loading="tableLoading"
+                :columns="columns"
+                :remote="true"
+                :data="dataList" />
+        </template>
     </CommonPage>
     <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
