@@ -64,11 +64,14 @@
             }
         }
         if (params.value.periodType) {
+            console.log('1111111111');
             showTime.value = params.value.showDatetimeStart !== '' ? params.value.showDatetimeStart : null;
             activityTime.value = params.value.activityTimeStart !== '' ? params.value.activityTimeStart : null;
             rangeShowtime.value = null;
             rangeActivityTime.value = null;
         } else {
+            console.log('2222222222');
+
             rangeShowtime.value =
                 params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== ''
                     ? [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]]
@@ -117,12 +120,12 @@
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    watch(
-        () => params.value.periodType,
-        () => {
-            resetDate();
-        },
-    );
+    // watch(
+    //     () => params.value.periodType,
+    //     () => {
+    //         resetDate();
+    //     },
+    // );
 
     defineExpose({
         validate,
@@ -130,6 +133,8 @@
 </script>
 
 <template>
+    {{ console.log('showTime', showTime) }}
+    {{ console.log('activityTime', activityTime) }}
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
