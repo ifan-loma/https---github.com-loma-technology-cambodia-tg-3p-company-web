@@ -33,7 +33,7 @@ export default function useList<T, k, U = any>({
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
-    exportMethod: Function;
+    exportMethod?: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
@@ -151,9 +151,11 @@ export default function useList<T, k, U = any>({
             const _params = cloneDeep(params.value);
             delete _params.pageNum;
             delete _params.pageSize;
-            const { datas } = await exportMethod({ params: params.value });
-            console.log('datas', datas);
-            handleExport(datas, t('声明详情'));
+            if (exportMethod) {
+                const { datas } = await exportMethod({ params: params.value });
+                console.log('datas', datas);
+                handleExport(datas, t('声明详情'));
+            }
         } finally {
             exportLoading.value = false;
         }
