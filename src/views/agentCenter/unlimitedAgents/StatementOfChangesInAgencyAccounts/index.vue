@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\RecordOfAgencyTransfers\index.vue
 -->
 <script lang="tsx" setup>
-    import { postgetAgentAccountChangesStatement } from '@/api';
+    import { postgetAgentAccountChangesStatement, getExportAgentAccountChangesStatement } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
@@ -39,7 +39,7 @@
     } = useList<Request_API.GetAgentAccountChangesStatementParams, Request_API.GetAgentAccountChangesStatementRes>({
         params,
         queryMethod: postgetAgentAccountChangesStatement,
-        exportMethod: postExportAgentAccountChangesStatement,
+        exportMethod: getExportAgentAccountChangesStatement,
         rangeOptions: ['startDate', 'endDate'],
     });
     const accountChangeTypeList = [

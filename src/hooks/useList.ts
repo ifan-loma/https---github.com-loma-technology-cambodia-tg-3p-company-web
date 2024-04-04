@@ -148,13 +148,12 @@ export default function useList<T, k, U = any>({
     const Export = async () => {
         exportLoading.value = true;
         try {
-            // console.log('fdgdfg', params.value);
             const _params = cloneDeep(params.value);
             delete _params.pageNum;
             delete _params.pageSize;
             const { datas } = await exportMethod({ params: params.value });
             console.log('datas', datas);
-            handleExport(datas, 'demo');
+            handleExport(datas, t('声明详情'));
         } finally {
             exportLoading.value = false;
         }
