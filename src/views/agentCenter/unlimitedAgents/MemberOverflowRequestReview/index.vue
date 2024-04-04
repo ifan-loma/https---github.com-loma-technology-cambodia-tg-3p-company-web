@@ -1,11 +1,15 @@
 <script lang="tsx" setup>
-    import { queryAgentOverflowGetAll } from '@/api';
+    import { queryAgentOverflowGetAll, updateAgentOverflowLocked } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useClipboard, useList } from '@/hooks';
+    import { useUserStore } from '@/store';
     import { getToday } from '@/utils';
-    import { NButton, NRadio, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { DialogReactive, NButton, NCheckbox, NGradientText, NSpace, type DataTableColumns } from 'naive-ui';
+
     const { t } = useI18n();
     const { copy } = useClipboard();
+    const userStore = useUserStore();
+    const router = useRouter();
 
     const appplyTime = ref([getToday().startTime, getToday().endTime]);
 
@@ -28,7 +32,7 @@
         overFlowAccount: '', //溢出账号
     });
 
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, dataList } = useList<
+    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, dataList, getData } = useList<
         Request_API.GetAllAgentOverflowListingParams,
         Request_API.GetAllAgentOverflowListingRes
     >({
@@ -36,128 +40,224 @@
         queryMethod: queryAgentOverflowGetAll,
     });
 
+    const handleLockedStatus = (row: Request_API.GetAllAgentOverflowListingRes) => {
+        if (row.isLocked.toString() === '0') {
+            const dialog = window.$dialog?.error({
+                title: t('提示'),
+                content: t('您确定要锁定该订单吗') + '?(' + t('锁定后，他人不能进行操作') + ')',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                maskClosable: false,
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateAgentOverflowLocked({
+                            params: {
+                                id: Number(row.id),
+                                isLocked: 1,
+                                remark: '',
+                            },
+                        });
+                        getData();
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        } else {
+            const dialog = window.$dialog?.success({
+                title: t('提示'),
+                content: t('确定要解锁该订单吗') + '?(' + t('解锁后，他人可操作该订单') + ')',
+                positiveText: t('确定'),
+                negativeText: t('取消'),
+                maskClosable: false,
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await updateAgentOverflowLocked({
+                            params: {
+                                id: Number(row.id),
+                                isLocked: 0,
+                                remark: '',
+                            },
+                        });
+                        getData();
+                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        }
+    };
+
+    const OVERFLOWSTATUS = reactive({
+        '1': t('待审核'),
+        '2': t('审核通过'),
+        '3': t('审核拒绝'),
+    });
+    const OVERFLOWSTATUSTYPE = reactive({
+        '1': 'info',
+        '2': 'success',
+        '3': 'error',
+    });
+
     const createColumns = (): DataTableColumns<Request_API.GetAllAgentOverflowListingRes> => {
         return [
             {
                 title: t('锁单'),
-                key: 'lockStatus',
+                key: 'isLocked',
                 align: 'center',
-                width: 80,
+                width: 60,
                 fixed: 'left',
                 render(row: any) {
-                    return <NRadio v-model:value={row.suodan}></NRadio>;
+                    return (
+                        <NSpace justify="center">
+                            {row.overflowStatus === 1 ? <NCheckbox checked={!!row.isLocked} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                        </NSpace>
+                    );
                 },
             },
             {
                 title: t('操作'),
-                key: 'operationPageName',
+                key: 'operate',
                 align: 'center',
                 fixed: 'left',
-                width: 120,
-                render() {
+                minWidth: 120,
+                render(row: any) {
                     return (
-                        <NSpace vertical justify="center">
-                            <NTag type="info" bordered={false} size="small">
-                                {t('一审通过')}
-                            </NTag>
+                        <NSpace justify="center">
+                            {row.overflowStatus === 1 ? (
+                                <NButton
+                                    text
+                                    type={row.isLocked ? (row.lockedBy === userStore.username ? 'info' : 'default') : 'info'}
+                                    onClick={() =>
+                                        router.push(
+                                            `../unlimitedAgents/memberAuditDetails?type=${
+                                                row.isLocked ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details'
+                                            }&id=${row.agentId}`,
+                                        )
+                                    }>
+                                    {{
+                                        default: () =>
+                                            row.isLocked ? (row.lockedBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                        icon: () =>
+                                            row.isLocked ? (
+                                                row.lockedBy === userStore.username ? (
+                                                    <TheIcon icon="ant-design:audit-outlined" />
+                                                ) : (
+                                                    <TheIcon icon="ant-design:lock-outlined" />
+                                                )
+                                            ) : (
+                                                <TheIcon icon="ant-design:container-outlined" />
+                                            ),
+                                    }}
+                                </NButton>
+                            ) : (
+                                <NButton
+                                    text
+                                    type="info"
+                                    onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&id=${row.agentId}`)}>
+                                    {{
+                                        default: () => t('查看详情'),
+                                        icon: () => <TheIcon icon="ant-design:container-outlined" />,
+                                    }}
+                                </NButton>
+                            )}
                         </NSpace>
                     );
                 },
             },
             {
                 title: t('审核单号'),
-                key: 'order',
+                key: 'orderNumber',
                 align: 'center',
+                minWidth: 170,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('申请代理'),
-                key: 'applyAgency',
+                key: 'agentName',
                 align: 'center',
+                minWidth: 170,
                 render(rowData: any) {
                     return (
                         <div class="flex">
-                            <div class="flex-1 f-c-c">{rowData.applyAgency}</div>
-                            <n-button quaternary circle type="info" onClick={() => copy(rowData.applyAgency)}>
+                            <div class="flex-1 f-c-c">{rowData.agentName}</div>
+                            <NButton quaternary circle type="info" onClick={() => copy(rowData.agentName)}>
                                 {{
                                     icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                                 }}
-                            </n-button>
+                            </NButton>
                         </div>
                     );
                 },
             },
             {
                 title: t('溢出账号'),
-                key: 'overflowAccount',
+                key: 'overflowAgentName',
                 align: 'center',
+                minWidth: 170,
                 render(rowData: any) {
                     return (
                         <div class="flex">
-                            <div class="flex-1 f-c-c">{rowData.overflowAccount}</div>
-                            <n-button quaternary circle type="info" onClick={() => copy(rowData.overflowAccount)}>
+                            <div class="flex-1 f-c-c">{rowData.overflowAgentName}</div>
+                            <NButton quaternary circle type="info" onClick={() => copy(rowData.overflowAgentName)}>
                                 {{
                                     icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                                 }}
-                            </n-button>
+                            </NButton>
                         </div>
                     );
                 },
             },
             {
                 title: t('申请时间'),
-                key: 'operationTime',
+                key: 'applicationTime',
                 align: 'center',
                 sortOrder: false,
                 sorter: 'default',
-                width: '170px',
+                width: 180,
             },
             {
                 title: t('申请信息'),
-                key: 'operationBefore',
+                key: 'requestRemark',
                 align: 'center',
+                width: 200,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('审核状态'),
-                key: 'operationAfter',
+                key: 'overflowStatus',
                 align: 'center',
-                render() {
+                minWidth: 120,
+                render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NTag type="success" bordered={false} size="small">
-                                {t('审核通过')}
-                            </NTag>
+                            <NGradientText text type={OVERFLOWSTATUSTYPE[row.overflowStatus]}>
+                                {OVERFLOWSTATUS[row.overflowStatus]}
+                            </NGradientText>
                         </NSpace>
                     );
                 },
             },
+
             {
-                title: () => {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {t('一审审核人')}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {t('一审完成时间')}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-                key: 'remark',
+                title: t('审核人'),
+                key: 'updatedBy',
                 align: 'center',
-                width: '200px',
-                render(rowData: any) {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {rowData.userName}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {rowData.time}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
+                width: 120,
+            },
+            {
+                title: t('审核时间'),
+                key: 'firstTrialCompletionTime',
+                align: 'center',
+                width: 180,
             },
         ];
     };
@@ -198,16 +298,16 @@
             value: '',
         },
         {
-            label: t('审核处理'),
-            value: '0',
-        },
-        {
-            label: t('审核通过'),
+            label: t('待审核'),
             value: '1',
         },
         {
-            label: t('一审拒绝'),
+            label: t('审核通过'),
             value: '2',
+        },
+        {
+            label: t('审核拒绝'),
+            value: '3',
         },
     ]);
 
@@ -218,11 +318,11 @@
             value: '',
         },
         {
-            label: t('锁定'),
+            label: t('未锁单'),
             value: '0',
         },
         {
-            label: t('未锁定'),
+            label: t('已锁单'),
             value: '1',
         },
     ]);
@@ -240,8 +340,8 @@
             <n-form-item :label="$t('申请人')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.applicant" :placeholder="$t('申请人')" clearable />
             </n-form-item>
-            <n-form-item :label="$t('一审人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.firstInstancePeople" :placeholder="$t('一审人')" clearable />
+            <n-form-item :label="$t('审核人')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.firstInstancePeople" :placeholder="$t('审核人')" clearable />
             </n-form-item>
             <n-form-item :label="$t('溢出账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.overFlowAccount" :placeholder="$t('溢出账号')" clearable />
@@ -266,7 +366,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     clearable />
             </n-form-item>
-            <n-form-item :label="$t('一审完成时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('审核时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="firstTrialCompletionTime"
                     type="datetimerange"
@@ -288,6 +388,13 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable
+            fixedWidth
+            :pagination="pagination"
+            :single-line="false"
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList"
+            :remote="true" />
     </CommonPage>
 </template>

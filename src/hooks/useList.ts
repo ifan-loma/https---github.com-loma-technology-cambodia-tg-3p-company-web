@@ -151,10 +151,8 @@ export default function useList<T, k, U = any>({
             const _params = cloneDeep(params.value);
             delete _params.pageNum;
             delete _params.pageSize;
-            if (exportMethod) {
-                const data = await exportMethod({ params: params.value });
-                handleExport(data.datas, t('商户报表详情'));
-            }
+            const { datas } = exportMethod && (await exportMethod({ params: params.value }));
+            handleExport(datas, t('声明详情'));
         } finally {
             exportLoading.value = false;
         }

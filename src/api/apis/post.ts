@@ -533,7 +533,18 @@ export const queryMerchantAgentOperationList = makeRequest({
     url: MERCHANT_PREFIX + 'merchant/agent/operationList',
     method: METHODS,
 });
-export const postagentCommissionsStatement = makeRequest<Request_API.AgentCommissionsRes, Request_API.AgentCommissionsParams>({
+export const postagentCommissionsStatement = makeRequest({
     url: AGENT_PREFIX + 'agent/commission/list',
+    method: METHODS,
+});
+
+//会员溢出申请审核-》更新锁单状态
+export const updateAgentOverflowLocked = makeRequest({
+    url: AGENT_PREFIX + 'agent/overflow/locked/update',
+    method: METHODS,
+});
+//会员溢出审核
+export const updateAgentOverflowAction = makeRequest({
+    url: AGENT_PREFIX + 'agent/overflow/action/update',
     method: METHODS,
 });

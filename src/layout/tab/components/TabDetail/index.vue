@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import ChromeTab from '../ChromeTab/index.vue';
     import { useTabStore } from '@/store';
+    import ChromeTab from '../ChromeTab/index.vue';
     import { ContextMenu } from './components';
 
     defineOptions({ name: 'TabDetail' });

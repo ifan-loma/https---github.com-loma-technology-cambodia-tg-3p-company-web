@@ -1867,8 +1867,10 @@ declare namespace Request_API {
         orderId: string;
         createStartDate: string;
         createEndDate: string;
-        accountType: number;
-        status: number | string;
+        accountType: number | string;
+        reviewStatus: number | string;
+        orderStatus: number | string;
+        lockOrderStatus: number | string;
     }
 
     interface queryFindAllFinancialWithdrawalDisbursementRes {
@@ -2000,5 +2002,17 @@ declare namespace Request_API {
             documentName: string;
             documentPath: string;
         }[];
+    }
+    interface AentOverflowLockedRes {}
+    interface AgentOverflowLockedParams {
+        id: number;
+        isLocked: number;
+        remark: string;
+    }
+
+    interface overflowActionUpdateGarams {
+        id: number;
+        overflowStatus: string;
+        remark: string;
     }
 }
