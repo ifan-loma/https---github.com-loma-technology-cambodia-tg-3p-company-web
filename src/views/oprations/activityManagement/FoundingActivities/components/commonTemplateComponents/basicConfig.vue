@@ -66,14 +66,11 @@
             }
         }
         if (params.value.periodType) {
-            console.log('1111111111');
             showTime.value = params.value.showDatetimeStart !== '' ? params.value.showDatetimeStart : null;
             activityTime.value = params.value.activityTimeStart !== '' ? params.value.activityTimeStart : null;
             rangeShowtime.value = null;
             rangeActivityTime.value = null;
         } else {
-            console.log('2222222222');
-
             rangeShowtime.value =
                 params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== ''
                     ? [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]]

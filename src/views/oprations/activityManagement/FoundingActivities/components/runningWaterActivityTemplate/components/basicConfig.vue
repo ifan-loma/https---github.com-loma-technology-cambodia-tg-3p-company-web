@@ -9,6 +9,8 @@
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
+    const router = useRoute();
+    const activityType = ref(Number(router.query.activityType) || '');
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
     const showTime = ref<any>(null);
@@ -118,13 +120,9 @@
     });
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    watch(
-        () => params.value.periodType,
-        () => {
-            resetDate();
-        },
-    );
-
+    const disablePreviousDate = (ts: number) => {
+        return ts < Date.now();
+    };
     const resetDate = () => {
         rangeShowtime.value = null;
         rangeActivityTime.value = null;
@@ -181,7 +179,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-show="params.target">
                 <n-form-item-gi :span="8" :label="$t('导入名单')">
-                    <n-button type="warning" class="mr-20" @click="() => downloadTemplate">
+                    <n-button type="warning" class="mr-20" @click="downloadTemplate">
                         {{ $t('下载模板') }}
                         <template #icon>
                             <TheIcon icon="ant-design:download-outlined" :size="16" />
@@ -203,7 +201,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('活动周期')">
-                    <n-radio-group v-model:value="params.periodType">
+                    <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
                             <n-radio :value="0">{{ $t('指定时间') }}</n-radio>
                             <n-radio :value="1">{{ $t('永久') }}</n-radio>
@@ -215,12 +213,14 @@
                 <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                     <n-date-picker
                         v-if="params.periodType"
+                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
                         v-model:formatted-value="showTime"
                         type="datetime"
                         @update:formatted-value="updateShowtimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeShowtime"
+                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
                         type="daterange"
                         value-format="yyyy-MM-dd"
                         @update:formatted-value="updateShowtimeRange" />
@@ -229,12 +229,14 @@
                     <n-date-picker
                         v-if="params.periodType"
                         v-model:formatted-value="activityTime"
+                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
                         type="datetime"
                         @update:formatted-value="updateActivityTimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeActivityTime"
                         type="daterange"
+                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
                         value-format="yyyy-MM-dd"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
