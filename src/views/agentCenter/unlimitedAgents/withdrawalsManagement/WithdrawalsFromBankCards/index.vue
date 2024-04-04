@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-04 15:47:16
+ * @LastEditTime: 2024-04-04 15:43:41
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -12,7 +12,6 @@
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
     import { DataTableColumns, DialogReactive, NButton, NCheckbox, NSpace } from 'naive-ui';
-    import { LOCKORDERSTATUS, ORDERSTATUS, REVIEWSTATUS, TIMEOPTIONS, TRANSACTIONTYPE } from './status';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -31,12 +30,93 @@
         createEndDate: '', //申请结束时间
     });
 
-    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, rowKey, resetLoading, handleupdateRange, dataList, getData } =
-        useList<Request_API.queryFindAllFinancialWithdrawalDisbursementParams, Request_API.queryFindAllFinancialWithdrawalDisbursementRes>({
-            params,
-            queryMethod: queryFindAllFinancialWithdrawalDisbursement,
-            rangeOptions: ['createStartDate', 'createEndDate'],
-        });
+    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange, dataList, getData } = useList<
+        Request_API.queryFindAllFinancialWithdrawalDisbursementParams,
+        Request_API.queryFindAllFinancialWithdrawalDisbursementRes
+    >({
+        params,
+        queryMethod: queryFindAllFinancialWithdrawalDisbursement,
+        rangeOptions: ['createStartDate', 'createEndDate'],
+    });
+
+    const REVIEWSTATUS = reactive([
+        {
+            label: t('全部'),
+            value: '',
+        },
+        {
+            label: t('待审核'),
+            value: 5,
+        },
+        {
+            label: t('审核通过'),
+            value: 2,
+        },
+        {
+            label: t('审核拒绝'),
+            value: 3,
+        },
+    ]);
+
+    const ORDERSTATUS = reactive([
+        {
+            label: t('全部'),
+            value: '',
+        },
+        {
+            label: t('待出款'),
+            value: 1,
+        },
+        {
+            label: t('已出款'),
+            value: 2,
+        },
+        {
+            label: t('出款失败'),
+            value: 3,
+        },
+    ]);
+
+    const LOCKORDERSTATUS = reactive([
+        {
+            label: t('全部'),
+            value: '',
+        },
+        {
+            label: t('已锁单'),
+            value: 4,
+        },
+        {
+            label: t('未锁单'),
+            value: 1,
+        },
+    ]);
+
+    const TIMEOPTIONS = ref([
+        {
+            label: t('不刷新'),
+            value: '',
+        },
+        {
+            label: t('30秒'),
+            value: 1,
+        },
+        {
+            label: t('60秒'),
+            value: 2,
+        },
+        {
+            label: t('90秒'),
+            value: 3,
+        },
+    ]);
+
+    const TRANSACTIONTYPE = reactive({
+        1: t('银行卡提现'),
+        2: t('虚拟币提现'),
+        3: t('HUIONE提现'),
+        4: t('押金本金提现'),
+    });
 
     //锁单
     const handleLockedStatus = (row: Request_API.GetAllAgentOverflowListingRes) => {
@@ -95,16 +175,14 @@
         return [
             {
                 title: t('锁单'),
-                key: 'lockOrderStatus',
+                key: 'isLocked',
                 align: 'center',
                 width: 60,
                 fixed: 'left',
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.reviewStatus === 1 ? (
-                                <NCheckbox checked={!!row.lockOrderStatus} onUpdateChecked={() => handleLockedStatus(row)} />
-                            ) : null}
+                            {row.reviewStatus === 1 ? <NCheckbox checked={!!row.isLocked} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
                         </NSpace>
                     );
                 },
@@ -133,7 +211,7 @@
                                         default: () =>
                                             row.lockOrderStatus ? (row.lockedBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
                                         icon: () =>
-                                            row.lockOrderStatus ? (
+                                            row.isLocked ? (
                                                 row.lockedBy === userStore.username ? (
                                                     <TheIcon icon="ant-design:audit-outlined" />
                                                 ) : (
