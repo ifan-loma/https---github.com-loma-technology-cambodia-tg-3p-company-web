@@ -188,12 +188,20 @@ export default function useList<T, k, U = any>({
     };
 
     const handleupdateRange = (v: string[]) => {
-        if (rangeOptions) {
-            if (rangeOptions[0]) {
-                params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
-            }
-            if (rangeOptions[1]) {
-                params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+        console.log(v);
+        if (!v) {
+            range.value = null;
+            params.value[rangeOptions![0]] = '';
+            params.value[rangeOptions![1]] = '';
+            console.log(range.value);
+        } else {
+            if (rangeOptions) {
+                if (rangeOptions[0]) {
+                    params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
+                }
+                if (rangeOptions[1]) {
+                    params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+                }
             }
         }
     };
