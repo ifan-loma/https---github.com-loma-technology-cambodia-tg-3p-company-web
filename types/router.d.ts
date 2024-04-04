@@ -8,6 +8,7 @@ interface Meta {
     role?: Array<string>;
     requireAuth?: boolean;
     keepAlive?: boolean;
+    isHiddenTab?: boolean;
 }
 
 interface RouteItem {
