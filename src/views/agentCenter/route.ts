@@ -204,6 +204,15 @@ export default {
                     },
                     component: () => import('./unlimitedAgents/MemberOverflowRequestReview/index.vue'),
                 },
+                {
+                    name: 'memberAuditDetails',
+                    path: 'memberAuditDetails',
+                    meta: {
+                        title: '会员溢出审核详情',
+                    },
+                    isHidden: true,
+                    component: () => import('./unlimitedAgents/MemberOverflowRequestReview/memberAuditDetails/index.vue'),
+                },
             ],
         },
     ],
