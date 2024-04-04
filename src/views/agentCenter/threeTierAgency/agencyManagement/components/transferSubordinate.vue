@@ -5,7 +5,7 @@
 
     interface Props {
         show: boolean;
-        agentType: string;
+        agentType: number;
         curItemdetail: any;
     }
     interface Emits {
@@ -14,7 +14,7 @@
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
-        agentType: '',
+        agentType: 0,
         curItemdetail: {},
     });
 
@@ -67,7 +67,7 @@
         }
     };
     const handleInit = async () => {
-        const { datas } = await getAgentRelationshipDropdownVo(props.curItemdetail.agentType);
+        const { datas } = await getAgentRelationshipDropdownVo(props.agentType ? props.agentType : props.curItemdetail.agentType);
         params.value.transferredId = props.curItemdetail.id;
         params.value.agentType = Number(props.curItemdetail.agentType);
         options.value = datas;

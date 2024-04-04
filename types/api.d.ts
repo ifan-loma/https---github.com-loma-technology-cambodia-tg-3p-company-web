@@ -1737,6 +1737,7 @@ declare namespace Request_API {
         teamMemberCount: number;
         twoFaEnabled: true;
         commissionRatioDividedInto: string;
+        userId: number;
     }
 
     interface GetAgentAccountChangesStatementRes extends ModelInterface {
@@ -1931,60 +1932,31 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
     }
+    interface commissionOperationParams {
+        id: number | null;
+        operationCode: number | null;
+        commissionAdjustmentAmount?: number | null;
+        finalAmount?: number | null;
+    }
 
     // 响应接口
     export interface AgentCommissionsRes {
-        /* */
-
-        /*代理佣金ID */
         id: number;
-
-        /*订单号 */
         orderNo: string;
-
-        /*代理账号 */
         agentAccount: string;
-
-        /*月份 */
         months: string;
-
-        /*应发放日期 */
         releaseDate: Record<string, unknown>;
-
-        /*活跃会员数 */
         activeMember: number;
-
-        /*会员输赢 */
         memberWinning: number;
-
-        /*发放福利 */
         providingBenefit: number;
-
-        /*充值成功金额 */
         topUpSucAmount: number;
-
-        /*提现成功金额 */
         withdrawalSucAmount: number;
-
-        /*代理实际盈亏 */
         actualProfit: number;
-
-        /*佣金比例 */
         commissionRate: string;
-
-        /*佣金 */
         commissionAmount: number;
-
-        /*押金本金 */
         depositAmount: number;
-
-        /*状态: 0：未发放, 1: 已扣回, 2: 已取消, 3: 已发放, 4: 已欠款清零 */
         status: string;
-
-        /*发放时间 */
         approvalTime: string;
-
-        /*操作 */
         operation: Number[];
     }
 
