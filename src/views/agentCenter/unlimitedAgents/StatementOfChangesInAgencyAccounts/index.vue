@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\RecordOfAgencyTransfers\index.vue
 -->
 <script lang="tsx" setup>
-    import { postgetAgentAccountChangesStatement } from '@/api';
+    import { postgetAgentAccountChangesStatement, getExportAgentAccountChangesStatement } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
@@ -35,10 +35,11 @@
         resetLoading,
         handleupdateRange,
         exportLoading,
-        handleExporttable,
+        Export,
     } = useList<Request_API.GetAgentAccountChangesStatementParams, Request_API.GetAgentAccountChangesStatementRes>({
         params,
         queryMethod: postgetAgentAccountChangesStatement,
+        exportMethod: getExportAgentAccountChangesStatement,
         rangeOptions: ['startDate', 'endDate'],
     });
     const accountChangeTypeList = [
@@ -161,7 +162,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
+            <n-button type="default" :loading="exportLoading" @click="Export">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" />
                 </template>
