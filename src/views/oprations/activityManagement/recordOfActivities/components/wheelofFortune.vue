@@ -60,7 +60,7 @@
         <n-form-item label-placement="left" :show-feedback="false" :label="$t('奖品类型')">
             <CustomInput v-model:value="params.awardMatter" />
         </n-form-item>
-        <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
+        <n-form-item :label="$t('抽奖时间')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
                 type="daterange"
