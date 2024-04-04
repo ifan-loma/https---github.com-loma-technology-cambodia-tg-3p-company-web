@@ -25,6 +25,12 @@ const handleCode = {
     },
     response: {
         onFulfilled: (response: ResponseConfig) => {
+            if (response.config.isExport) {
+                const data = response.data;
+                response.data = {};
+                response.data.datas = data;
+                return response;
+            }
             const { code, message } = response.data;
             if (code !== 0) {
                 const { noNeedTip } = response.config as RequestConfig;
