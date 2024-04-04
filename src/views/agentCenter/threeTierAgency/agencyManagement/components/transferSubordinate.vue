@@ -5,15 +5,16 @@
 
     interface Props {
         show: boolean;
-        agentType: string;
+        agentType: number;
         curItemdetail: any;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
-        agentType: '',
+        agentType: 0,
         curItemdetail: {},
     });
 
@@ -48,7 +49,7 @@
 
     const rules = computed<FormRules>(() => {
         return {
-            receiveTransferId: [{ required: true, message: t('请选择区域代'), trigger: ['change'], type: 'number' }],
+            receiveTransferId: [{ required: true, message: t('请选择代理'), trigger: ['change'], type: 'number' }],
         };
     });
 
@@ -60,12 +61,13 @@
             await posttransferAgent({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
+            emit('getData');
         } finally {
             setModalLoading(false);
         }
     };
     const handleInit = async () => {
-        const { datas } = await getAgentRelationshipDropdownVo(props.curItemdetail.agentType);
+        const { datas } = await getAgentRelationshipDropdownVo(props.agentType ? props.agentType : props.curItemdetail.agentType);
         params.value.transferredId = props.curItemdetail.id;
         params.value.agentType = Number(props.curItemdetail.agentType);
         options.value = datas;
@@ -81,9 +83,10 @@
         :handleInit="handleInit"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="transferAgent">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="transferAgent">
             <n-form-item :label="$t('转移目标')" path="receiveTransferId">
                 <n-select
+                    filterable
                     v-model:value="params.receiveTransferId"
                     :placeholder="PLACEHOLDER[props.agentType]"
                     :options="options"

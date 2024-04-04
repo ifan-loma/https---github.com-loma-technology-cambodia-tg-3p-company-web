@@ -24,7 +24,7 @@
         startTime: '',
         endTime: '',
         userName: '',
-        includeSubordinates: undefined,
+        includeSubordinates: false,
     });
 
     const {
@@ -63,6 +63,7 @@
             multiple: false,
             align: 'center',
             fixed: 'left',
+            width: 60,
             disabled(row: Request_API.FindMerchanAgenttListRes) {
                 return row.isDel;
             },
@@ -72,11 +73,14 @@
             title: t('代理账号'),
             key: 'agentAccount',
             align: 'center',
+            fixed: 'left',
+            width: 150,
         },
         {
             title: t('代理级别'),
             key: 'agentType',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return AGENTTYPE[rowData.agentType];
             },
@@ -85,47 +89,59 @@
             title: t('上级代理'),
             key: 'superiorAgentAccount',
             align: 'center',
+            width: 150,
         },
         {
             title: t('下级代理数'),
             key: 'subagentCount',
             align: 'center',
+            width: 150,
         },
         {
             title: t('团队会员数'),
             key: 'teamMemberCount',
             align: 'center',
+            width: 150,
         },
         {
             title: t('佣金分成比'),
             key: 'commissionRatioDividedInto',
             align: 'center',
+            width: 250,
         },
         {
             title: t('创建时间'),
             key: 'createdTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('正常/锁定'),
             key: 'status',
             align: 'center',
-            render(rowData: { agentId: number; status: boolean; loading: boolean; isDel: boolean }) {
+            width: 150,
+            render(rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
-                    <>
+                    <NSpace justify="center">
+                        <NButton type={rowData.status ? 'error' : 'success'} text>
+                            {rowData.status ? t('锁定') : t('正常')}
+                        </NButton>
                         <NSwitch
                             value={rowData.status}
                             loading={rowData.loading}
                             disabled={rowData.isDel}
                             onUpdateValue={async () => {
                                 rowData.loading = true;
-                                await putupdateStatusAgent({ params: { agentId: rowData.agentId, status: rowData.status } });
-                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                                rowData.status = !rowData.status;
-                                rowData.loading = false;
+                                try {
+                                    await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
+                                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                } finally {
+                                    rowData.status = !rowData.status;
+                                    rowData.loading = false;
+                                }
                             }}
                         />
-                    </>
+                    </NSpace>
                 );
             },
         },
@@ -133,31 +149,49 @@
             title: t('谷歌验证码'),
             key: 'twoFaEnabled',
             align: 'center',
-            render(rowData: { agentId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
+            width: 150,
+            render(rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
-                    <NSwitch
-                        value={rowData.twoFaEnabled}
-                        loading={rowData.loadingGoogle}
-                        disabled={rowData.isDel}
-                        onUpdateValue={async () => {
-                            rowData.loadingGoogle = true;
-                            await putupdateGoogleVerificationCodeAgent({ params: { agentId: rowData.agentId, twoFaEnabled: rowData.twoFaEnabled } });
-                            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                            rowData.twoFaEnabled = !rowData.twoFaEnabled;
-                            rowData.loadingGoogle = false;
-                        }}
-                    />
+                    <NSpace justify="center">
+                        <NButton type={rowData.twoFaEnabled ? 'error' : 'success'} text>
+                            {rowData.twoFaEnabled ? t('关闭') : t('开启')}
+                        </NButton>
+                        <NSwitch
+                            value={rowData.twoFaEnabled}
+                            loading={rowData.loadingGoogle}
+                            disabled={rowData.isDel}
+                            onUpdateValue={async () => {
+                                rowData.loadingGoogle = true;
+                                await putupdateGoogleVerificationCodeAgent({
+                                    params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled },
+                                });
+                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                                rowData.twoFaEnabled = !rowData.twoFaEnabled;
+                                rowData.loadingGoogle = false;
+                            }}
+                        />
+                    </NSpace>
                 );
             },
         },
         {
             title: t('操作'),
-            key: 'name',
+            key: 'Operation',
             align: 'center',
-            width: '200px',
+            width: 250,
+            fixed: 'right',
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
+                        {rowData.agentType == 5 ? (
+                            <IconButton
+                                disabled={rowData.isDel}
+                                text={t('移动代理')}
+                                icon="ant-design:swap-outlined"
+                                type="info"
+                                onClick={() => transferubordinateHandle(rowData, 4)}
+                            />
+                        ) : null}
                         {rowData.agentType == 5 ? (
                             <IconButton
                                 disabled={rowData.isDel}
@@ -173,9 +207,8 @@
                             text={t('转移下级')}
                             icon="ant-design:merge-outlined"
                             type="info"
-                            onClick={() => transferubordinateHandle(rowData)}
+                            onClick={() => transferubordinateHandle(rowData, 0)}
                         />
-
                         <IconButton
                             disabled={rowData.isDel}
                             text={t('删除')}
@@ -207,7 +240,7 @@
         { label: t('全部'), value: '' },
         { label: t('锁定'), value: 0 },
         { label: t('正常'), value: 1 },
-        { label: t('已删除'), value: 3 },
+        { label: t('删除'), value: 3 },
     ];
 
     //重置密码
@@ -221,13 +254,13 @@
 
         const dialog = window.$dialog?.error({
             title: t('提示'),
-            content: t('是否重置谷歌验证码?'),
+            content: t('是否重置密码?'),
             positiveText: t('确定'),
             negativeText: t('取消'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    const { datas } = await putresetPasswordAgent(Number(curItemdetail.value.agentId));
+                    const { datas } = await putresetPasswordAgent(Number(curItemdetail.value.userId));
                     showReset.value = true;
                     password.value = datas ?? '';
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -253,7 +286,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await putresetGoogleAgent(Number(curItemdetail.value.agentId));
+                    await putresetGoogleAgent(Number(curItemdetail.value.userId));
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
@@ -272,7 +305,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await deleteAgent({ params: { id: rowData.id, agentId: rowData.agentId } });
+                    await deleteAgent({ params: { userId: rowData.userId, id: rowData.id } });
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
@@ -289,7 +322,7 @@
     };
 
     //佣金分成比例设置
-    const agentType = ref('');
+    const agentType = ref(0);
     const commissionShareRatioShow = ref(false);
     const setCommissionShareRatioHandle = async (data: any) => {
         const { datas } = await getAgentCommissionRate(data.id);
@@ -299,9 +332,10 @@
     };
     //转移下级
     const transferubordinateShow = ref(false);
-    const transferubordinateHandle = async rowData => {
+    const transferubordinateHandle = async (rowData: Request_API.FindMerchanAgenttListRes, type: number) => {
         curItemdetail.value = rowData;
         transferubordinateShow.value = true;
+        agentType.value = type;
     };
     const handleCheck = (rowKeys: any) => {
         curItemdetail.value = cloneDeep(rowKeys[0]);
@@ -349,7 +383,6 @@
                 </n-space>
             </n-form-item>
         </n-space>
-
         <n-space inline class="mb-10" justify="start">
             <n-button type="info" @click="resetPasswordHandle">
                 <template #icon>
@@ -371,6 +404,7 @@
             </n-button>
         </n-space>
         <CustomdataTable
+            fixedWidth
             :columns="columns"
             :data="dataList"
             :loading="tableLoading"
@@ -381,7 +415,7 @@
         <resetPassword :password="password" v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" @getData="getData" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :curItemdetail="curItemdetail" @getData="getData" />
-        <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" :curItemdetail="curItemdetail" />
+        <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 

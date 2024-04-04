@@ -23,6 +23,7 @@ type paramsType<T> = T & pageType;
 export default function useList<T, k, U = any>({
     params,
     queryMethod,
+    exportMethod,
     key,
     rangeOptions,
     handleOptions,
@@ -32,6 +33,7 @@ export default function useList<T, k, U = any>({
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
+    exportMethod: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
@@ -143,6 +145,19 @@ export default function useList<T, k, U = any>({
             exportLoading.value = false;
         }
     };
+    const Export = async () => {
+        exportLoading.value = true;
+        try {
+            const _params = cloneDeep(params.value);
+            delete _params.pageNum;
+            delete _params.pageSize;
+            const { datas } = await exportMethod({ params: params.value });
+            console.log('datas', datas);
+            handleExport(datas, t('声明详情'));
+        } finally {
+            exportLoading.value = false;
+        }
+    };
 
     const initHandleEvent = () => {
         if (handleOptions) {
@@ -172,12 +187,20 @@ export default function useList<T, k, U = any>({
     };
 
     const handleupdateRange = (v: string[]) => {
-        if (rangeOptions) {
-            if (rangeOptions[0]) {
-                params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
-            }
-            if (rangeOptions[1]) {
-                params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+        console.log(v);
+        if (!v) {
+            range.value = null;
+            params.value[rangeOptions![0]] = '';
+            params.value[rangeOptions![1]] = '';
+            console.log(range.value);
+        } else {
+            if (rangeOptions) {
+                if (rangeOptions[0]) {
+                    params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
+                }
+                if (rangeOptions[1]) {
+                    params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+                }
             }
         }
     };
@@ -224,5 +247,6 @@ export default function useList<T, k, U = any>({
         handleupdateRange,
         handleupdateRangeWithoutTime,
         handleExporttable,
+        Export,
     };
 }

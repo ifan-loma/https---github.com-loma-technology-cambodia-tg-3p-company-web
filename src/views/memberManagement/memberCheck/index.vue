@@ -31,26 +31,31 @@
 
     const createIpColumns = (): DataTableColumns<Request_API.memberIpCheckRes> => {
         return [
-            { title: t('会员账号'), key: 'memberAccount', align: 'center' },
-            { title: t('使用行为'), key: 'usedType', align: 'center' },
-            { title: t('来源'), key: 'dataSource', align: 'center' },
-            { title: t('会员注册时间'), key: 'registerTime', align: 'center' },
+            { title: t('会员账号'), key: 'memberAccount', align: 'center', width: 150, fixed: 'left' },
+            { title: t('使用行为'), key: 'usedType', align: 'center', width: 150 },
+            { title: t('来源'), key: 'dataSource', align: 'center', width: 150 },
+            { title: t('会员注册时间'), key: 'registerTime', align: 'center', width: 200 },
             {
                 title: t('是否首次使用'),
                 key: 'firstUsed',
                 align: 'center',
+                width: 100,
                 render(row: any) {
-                    return row.firstUsed === 1 ? t('是') : t('否');
+                    return row.firstUsed === 1 ? (
+                        <span style={{ color: '#007200' }}>{t('是')}</span>
+                    ) : (
+                        <span style={{ color: 'red' }}>{t('否')}</span>
+                    );
                 },
             },
-            { title: t('IP地址'), key: 'ip', align: 'center' },
-            { title: t('地址'), key: 'ipAddress', align: 'center' },
+            { title: t('IP地址'), key: 'ip', align: 'center', width: 200 },
+            { title: t('地址'), key: 'ipAddress', align: 'center', width: 200, fixed: 'right' },
         ];
     };
 
     const createBankCardColumns = (): DataTableColumns<Request_API.memberBankCardCheckRes> => {
         return [
-            { title: t('会员账号'), key: 'memberAccount', align: 'center' },
+            { title: t('会员账号'), key: 'memberAccount', align: 'center', fixed: 'left' },
             { title: t('持卡人姓名'), key: 'cardHolderName', align: 'center' },
             { title: t('银行卡号'), key: 'bankCardNo', align: 'center' },
             { title: t('银行名称'), key: 'bankName', align: 'center' },
@@ -58,6 +63,7 @@
                 title: t('默认卡片'),
                 key: 'defaultCardType',
                 align: 'center',
+                fixed: 'right',
                 render(row: any) {
                     return row.defaultCardType === 1 ? t('是') : t('否');
                 },
