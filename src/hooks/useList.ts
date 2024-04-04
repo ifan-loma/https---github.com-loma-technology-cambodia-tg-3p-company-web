@@ -33,7 +33,7 @@ export default function useList<T, k, U = any>({
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
-    exportMethod?: Function;
+    exportMethod: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
