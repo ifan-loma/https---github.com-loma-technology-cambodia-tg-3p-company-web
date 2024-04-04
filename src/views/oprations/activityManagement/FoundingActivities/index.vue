@@ -75,7 +75,7 @@
         <n-space inline class="mb-10">
             <n-tabs type="line" animated>
                 <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">
-                    <component :is="firstDepositActivityTemplate"></component>
+                    <component :is="COMPONENTS[tab.activityId]"></component>
                 </n-tab-pane>
             </n-tabs>
         </n-space>
