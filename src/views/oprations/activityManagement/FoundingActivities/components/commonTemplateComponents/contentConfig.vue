@@ -51,12 +51,12 @@
         <CustomForm ref="formRef" :model="params">
             <template v-for="(item, index) in params.activeDetails" :key="index">
                 <n-form-item
-                    :label="item.language + ' ' + $t('内容')"
+                    :label="item.language"
                     :required="true"
                     :path="`activeDetails[${index}].detail`"
                     :rule="{
                         required: true,
-                        message: `${$t('请输入内容')}`,
+                        message: `${$t('请输入正文')}`,
                     }">
                     <CustomEditor v-model:value="item.detail" @blur="updateParentData" @change="validate" />
                 </n-form-item>
