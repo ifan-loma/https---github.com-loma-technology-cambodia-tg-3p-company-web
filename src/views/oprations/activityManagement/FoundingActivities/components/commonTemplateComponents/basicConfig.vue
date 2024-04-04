@@ -122,21 +122,12 @@
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    // watch(
-    //     () => params.value.periodType,
-    //     () => {
-    //         resetDate();
-    //     },
-    // );
-
     defineExpose({
         validate,
     });
 </script>
 
 <template>
-    {{ console.log('showTime', showTime) }}
-    {{ console.log('activityTime', activityTime) }}
     <n-card class="flex-1 p-5 max-w-1000 h-550">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
@@ -191,7 +182,7 @@
             </div>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('活动周期')">
-                    <n-radio-group v-model:value="params.periodType">
+                    <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
                             <n-radio :value="0">{{ $t('指定时间') }}</n-radio>
                             <n-radio :value="1">{{ $t('永久') }}</n-radio>
