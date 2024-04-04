@@ -25,6 +25,7 @@
 
                 return {
                     language: item.langCode,
+                    name: item.languageName,
                     detail: detailsValue,
                 };
             });
@@ -32,6 +33,7 @@
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
                 return {
                     language: item.langCode,
+                    name: item.languageName,
                     detail: '',
                 };
             });
@@ -51,7 +53,7 @@
         <CustomForm ref="formRef" :model="params">
             <template v-for="(item, index) in params.activeDetails" :key="index">
                 <n-form-item
-                    :label="item.language"
+                    :label="item.name"
                     :required="true"
                     :path="`activeDetails[${index}].detail`"
                     :rule="{
