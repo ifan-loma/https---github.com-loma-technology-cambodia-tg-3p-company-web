@@ -153,8 +153,8 @@
 
     const status = [
         { value: '', label: t('全部') },
-        { value: 1, label: t('成功') },
-        { value: 0, label: t('失败') },
+        { value: 1, label: t('启用') },
+        { value: 0, label: t('禁用') },
     ];
     const periodType = [
         { value: '', label: t('全部') },
