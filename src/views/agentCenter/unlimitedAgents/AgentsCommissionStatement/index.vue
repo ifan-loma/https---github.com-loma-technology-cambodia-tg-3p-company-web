@@ -4,7 +4,7 @@
     import { getToday } from '@/utils';
     import { IconButton } from '@/components/custom/index';
     import { release, clear } from './components';
-    import { postagentCommissionsStatement, putbatchReleaseCommission, putcommissionOperation } from '@/api';
+    import { postagentCommissionsStatement, putbatchReleaseCommission, putcommissionOperation, getexportExcelAgentComission } from '@/api';
 
     const { t } = useI18n();
 
@@ -31,10 +31,11 @@
         handleupdateRange,
         handleReset,
         rowKey,
-        handleExporttable,
+        Export,
     } = useList<Request_API.AgentCommissionsParams, Request_API.AgentCommissionsParams>({
         params,
         queryMethod: postagentCommissionsStatement,
+        exportMethod: getexportExcelAgentComission,
         rangeOptions: ['startDate', 'endDate'],
     });
 
@@ -331,7 +332,7 @@
                 </template>
                 {{ $t('批量发放') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('file')">
+            <n-button type="default" @click="Export">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

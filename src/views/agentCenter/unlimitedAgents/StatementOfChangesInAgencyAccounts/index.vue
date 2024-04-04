@@ -35,10 +35,11 @@
         resetLoading,
         handleupdateRange,
         exportLoading,
-        handleExporttable,
+        Export,
     } = useList<Request_API.GetAgentAccountChangesStatementParams, Request_API.GetAgentAccountChangesStatementRes>({
         params,
         queryMethod: postgetAgentAccountChangesStatement,
+        exportMethod: postExportAgentAccountChangesStatement,
         rangeOptions: ['startDate', 'endDate'],
     });
     const accountChangeTypeList = [
@@ -161,7 +162,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
+            <n-button type="default" :loading="exportLoading" @click="Export">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" />
                 </template>

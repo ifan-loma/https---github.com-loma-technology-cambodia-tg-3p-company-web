@@ -23,6 +23,7 @@ type paramsType<T> = T & pageType;
 export default function useList<T, k, U = any>({
     params,
     queryMethod,
+    exportMethod,
     key,
     rangeOptions,
     handleOptions,
@@ -32,6 +33,7 @@ export default function useList<T, k, U = any>({
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
+    exportMethod?: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
@@ -143,6 +145,20 @@ export default function useList<T, k, U = any>({
             exportLoading.value = false;
         }
     };
+    const Export = async () => {
+        exportLoading.value = true;
+        try {
+            // console.log('fdgdfg', params.value);
+            const _params = cloneDeep(params.value);
+            delete _params.pageNum;
+            delete _params.pageSize;
+            const { datas } = await exportMethod({ params: params.value });
+            console.log('datas', datas);
+            handleExport(datas, 'demo');
+        } finally {
+            exportLoading.value = false;
+        }
+    };
 
     const initHandleEvent = () => {
         if (handleOptions) {
@@ -224,5 +240,6 @@ export default function useList<T, k, U = any>({
         handleupdateRange,
         handleupdateRangeWithoutTime,
         handleExporttable,
+        Export,
     };
 }

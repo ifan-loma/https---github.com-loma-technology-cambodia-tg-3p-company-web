@@ -223,3 +223,15 @@ export const getAgentCommissionRate = (id: number) => {
         method: METHODS,
     })();
 };
+
+export const getexportExcelAgentComission = makeRequest<null, Request_API.AgentCommissionsParams>({
+    url: AGENT_PREFIX + 'agent/commission/exportExcel',
+    method: METHODS,
+    isExport: true,
+});
+
+export const postExportAgentAccountChangesStatement = makeRequest<null, Request_API.GetAgentAccountChangesStatementRes>({
+    url: AGENT_PREFIX + 'agent/transaction/exportExcel',
+    method: METHODS,
+    isExport: true,
+});
