@@ -178,7 +178,7 @@
             title: t('操作'),
             key: 'Operation',
             align: 'center',
-            width: 200,
+            width: 250,
             fixed: 'right',
             render(rowData: any) {
                 return (
