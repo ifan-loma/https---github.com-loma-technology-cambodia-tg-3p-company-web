@@ -5,8 +5,9 @@
     import { useLoading } from '@/hooks';
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
-    const router = useRoute();
-    const id = ref(router.query.id || '');
+    const router = useRouter();
+    const route = useRoute();
+    const id = ref(route.query.id || '');
     const tabRef = ref<any>();
 
     const PARAMS = {
@@ -72,7 +73,7 @@
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                tabData.value = cloneDeep(PARAMS);
+                router.push({ name: 'ActivityList' });
             } finally {
                 setLoading(false);
             }
