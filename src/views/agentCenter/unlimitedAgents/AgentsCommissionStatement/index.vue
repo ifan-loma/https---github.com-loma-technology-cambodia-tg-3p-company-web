@@ -26,6 +26,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        exportLoading,
         getData,
         handleQuery,
         handleupdateRange,
@@ -332,7 +333,7 @@
                 </template>
                 {{ $t('批量发放') }}
             </n-button>
-            <n-button type="default" @click="Export">
+            <n-button :loading="exportLoading" @click="Export">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

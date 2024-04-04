@@ -152,9 +152,8 @@ export default function useList<T, k, U = any>({
             delete _params.pageNum;
             delete _params.pageSize;
             if (exportMethod) {
-                const { datas } = await exportMethod({ params: params.value });
-                console.log('datas', datas);
-                handleExport(datas, t('声明详情'));
+                const data = await exportMethod({ params: params.value });
+                handleExport(data.datas, t('商户报表详情'));
             }
         } finally {
             exportLoading.value = false;
@@ -189,7 +188,6 @@ export default function useList<T, k, U = any>({
     };
 
     const handleupdateRange = (v: string[]) => {
-        console.log(v);
         if (!v) {
             range.value = null;
             params.value[rangeOptions![0]] = '';
