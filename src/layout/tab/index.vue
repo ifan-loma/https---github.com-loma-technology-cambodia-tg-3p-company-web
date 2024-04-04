@@ -46,8 +46,11 @@
     watch(
         () => route.fullPath,
         () => {
-            tab.addTab(route);
-            tab.setActiveTab(route.fullPath);
+            const { meta } = route;
+            if (!meta.isHiddenTab) {
+                tab.addTab(route);
+                tab.setActiveTab(route.fullPath);
+            }
         },
     );
 
