@@ -117,11 +117,6 @@ export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.Gam
     method: METHODS,
 });
 
-export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: COMPANY_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: MERCHANT_PREFIX + 'game/queryMerchantListPage',
     method: METHODS,

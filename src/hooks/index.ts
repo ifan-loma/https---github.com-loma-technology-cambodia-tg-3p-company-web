@@ -7,7 +7,6 @@
  * @FilePath: \kk-merchant-web-vue\src\hooks\index.ts
  */
 import useAcitvityList from './useAcitvityList';
-import useAllGameVenueList from './useAllGameVenueList';
 import useBoolean from './useBoolean';
 import useCarouselList from './useCarouselList';
 import useClipboard from './useClipboard';
@@ -43,7 +42,6 @@ import usekeepAlive from './usekeepAlive';
 
 export {
     useAcitvityList,
-    useAllGameVenueList,
     useBoolean,
     useCarouselList,
     useClipboard,

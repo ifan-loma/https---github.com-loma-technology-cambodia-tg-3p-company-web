@@ -9,12 +9,12 @@
 <script lang="tsx" setup>
     import { queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useAllGameVenueList, useList } from '@/hooks';
+    import { useGameVenueList, useList } from '@/hooks';
     import { useLangStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const lang = useLangStore().getLanguage;
-    const { gameVenueList } = useAllGameVenueList();
+    const { gameVenueList } = useGameVenueList();
     const { t } = useI18n();
 
     interface paramsType {

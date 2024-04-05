@@ -26,18 +26,6 @@ const handleCode = {
     response: {
         onFulfilled: (response: ResponseConfig) => {
             if (response.config.isExport) {
-                let filename = '';
-                const disposition = response.headers['content-disposition'];
-
-                if (disposition && disposition.includes('attachment')) {
-                    const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-                    const matches = disposition.match(filenameRegex);
-
-                    if (matches && matches[1]) {
-                        filename = matches[1].replace(/['"]/g, '');
-                    }
-                }
-                console.log('fileName: ', filename);
                 const data = response.data;
                 response.data = {};
                 response.data.datas = data;
