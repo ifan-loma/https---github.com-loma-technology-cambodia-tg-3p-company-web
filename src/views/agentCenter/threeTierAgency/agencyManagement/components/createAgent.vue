@@ -1,9 +1,8 @@
 <script setup lang="ts">
     import { createAgentSuccess } from './index';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
     import { type FormRules } from 'naive-ui';
     import { getAgentRelationshipDropdownVo, postsaveAgentRelationship } from '@/api';
-    import { useLoading } from '@/hooks';
 
     interface Props {
         show: boolean;

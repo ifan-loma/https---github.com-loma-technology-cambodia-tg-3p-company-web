@@ -7,7 +7,6 @@
  * @FilePath: \kk-merchant-web-vue\src\hooks\index.ts
  */
 import useAcitvityList from './useAcitvityList';
-import useAllGameVenueList from './useAllGameVenueList';
 import useBoolean from './useBoolean';
 import useCarouselList from './useCarouselList';
 import useClipboard from './useClipboard';
@@ -21,7 +20,6 @@ import useDepositTypeSelectList from './useDepositTypeSelectList';
 import useDevice from './useDevice';
 import useDeviceInfo from './useDeviceInfo';
 import useGameCategoryList from './useGameCategoryList';
-import useGameVenueList from './useGameVenueList';
 import useGlobalEvents from './useGlobalEvents';
 import useList from './useList';
 import useLoading from './useLoading';
@@ -43,7 +41,6 @@ import usekeepAlive from './usekeepAlive';
 
 export {
     useAcitvityList,
-    useAllGameVenueList,
     useBoolean,
     useCarouselList,
     useClipboard,
@@ -57,7 +54,6 @@ export {
     useDevice,
     useDeviceInfo,
     useGameCategoryList,
-    useGameVenueList,
     useGlobalEvents,
     useList,
     useLoading,

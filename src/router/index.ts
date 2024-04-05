@@ -4,7 +4,7 @@ import type { RouteType, RoutesType } from '~/types/router';
 import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
 import { setupRouterGuard } from './guard';
 import { EMPTY_ROUTE, NOT_FOUND_ROUTE, basicRoutes } from './routes';
-import { useUserStore, usePermissionStore, useLangStore, useActivityStore } from '@/store';
+import { useUserStore, usePermissionStore, useLangStore, useActivityStore, useGameVenueStore } from '@/store';
 
 const isHash = import.meta.env.VITE_USE_HASH === 'true';
 
@@ -30,7 +30,13 @@ export async function addDynamicRoutes() {
         const permissionStore = usePermissionStore();
         const langStore = useLangStore();
         const activityStore = useActivityStore();
-        await Promise.all([permissionStore.getUserMenus(), langStore.getLanguageList(), activityStore.getMerchantMappedActivities()]);
+        const gameVenueStore = useGameVenueStore();
+        await Promise.all([
+            permissionStore.getUserMenus(),
+            langStore.getLanguageList(),
+            activityStore.getMerchantMappedActivities(),
+            gameVenueStore.getMerchantMappedGameVenues(),
+        ]);
         permissionStore.createAsyncRoutes();
         permissionStore.menus.forEach((route: RouteType) => {
             router.addRoute(route);

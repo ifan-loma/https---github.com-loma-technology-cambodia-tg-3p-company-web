@@ -165,3 +165,12 @@ export function getLastMonth(): any {
         endDateWithoutTime,
     };
 }
+
+/**
+ * Returns the current date and time as a string in the format "YYYYMMDDHHmmss".
+ */
+export function getCurrentDateTimeString(): string {
+    const now = dayjs();
+    const formattedDate = now.format('YYYYMMDDHHmmss');
+    return formattedDate;
+}

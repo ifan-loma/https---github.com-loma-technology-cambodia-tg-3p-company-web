@@ -117,11 +117,6 @@ export const getGameVenueList = makeRequest<Request_API.pageType<Request_API.Gam
     method: METHODS,
 });
 
-export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: COMPANY_PREFIX + 'gameVenue/queryGameVenueList',
-    method: METHODS,
-});
-
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: MERCHANT_PREFIX + 'game/queryMerchantListPage',
     method: METHODS,
@@ -546,5 +541,15 @@ export const updateAgentOverflowLocked = makeRequest({
 //会员溢出审核
 export const updateAgentOverflowAction = makeRequest({
     url: AGENT_PREFIX + 'agent/overflow/action/update',
+    method: METHODS,
+});
+//人人贷分页查询
+export const queryRenrendai = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/report/queryListAgencyPage',
+    method: METHODS,
+});
+
+export const postagentSubordinateCommissions = makeRequest({
+    url: AGENT_PREFIX + 'agent/commission/subordinate/list',
     method: METHODS,
 });

@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-16 17:23:41
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-05 18:35:45
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\threeTierAgency\dailySettlementDetails\index.vue
+-->
 <script lang="tsx" setup>
     import { queryDailySettlementDetails } from '@/api';
     import { useList } from '@/hooks';
@@ -21,42 +29,45 @@
         endDate: '',
     });
 
-    const { range, tableLoading, pagination, handleupdateRange, dataList } = useList<paramType, resDataType>({
+    const { range, tableLoading, handleupdateRange, dataList, searchLoading, resetLoading, handleQuery, handleReset } = useList<
+        paramType,
+        resDataType
+    >({
         params,
         queryMethod: queryDailySettlementDetails,
         rangeOptions: ['startDate', 'endDate'],
     });
 
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = (): DataTableColumns<any> => {
         return [
             {
                 title: t('统计时段'),
-                key: 'operationPageName',
+                key: 'reportDate',
                 align: 'center',
             },
             {
                 title: t('团队新增玩家数'),
-                key: 'operationType',
+                key: 'newMemberCount',
                 align: 'center',
             },
             {
                 title: t('活跃玩家数'),
-                key: 'operationDescription',
+                key: 'activeMemberCount',
                 align: 'center',
             },
             {
                 title: t('团队充值'),
-                key: 'operated',
+                key: 'depositAmount',
                 align: 'center',
             },
             {
                 title: t('团队提款'),
-                key: 'operationTime',
+                key: 'withdrawAmount',
                 align: 'center',
             },
             {
                 title: t('团队业绩（流水）'),
-                key: 'operationBefore',
+                key: 'betAmount',
                 align: 'center',
             },
         ];
@@ -75,16 +86,19 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable fixedWidth :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

@@ -2,7 +2,7 @@ import { type DialogReactive } from 'naive-ui';
 
 import { cloneDeep } from 'lodash-es';
 
-import { handleExport } from '@/utils';
+import { handleExport, getCurrentDateTimeString } from '@/utils';
 
 interface pageType {
     page?: number;
@@ -95,7 +95,6 @@ export default function useList<T, k, U = any>({
             if (datas && datas.pageResult) {
                 dataList.value = datas.pageResult.data;
                 pagination.itemCount = datas.pageResult.count;
-                console.log(totalKey);
                 if (totalKey) {
                     total.value = datas[totalKey];
                 }
@@ -152,7 +151,7 @@ export default function useList<T, k, U = any>({
             delete _params.pageNum;
             delete _params.pageSize;
             const { datas } = exportMethod && (await exportMethod({ params: params.value }));
-            handleExport(datas, t('声明详情'));
+            handleExport(datas, getCurrentDateTimeString());
         } finally {
             exportLoading.value = false;
         }
@@ -190,14 +189,13 @@ export default function useList<T, k, U = any>({
             range.value = null;
             params.value[rangeOptions![0]] = '';
             params.value[rangeOptions![1]] = '';
-            console.log(range.value);
         } else {
             if (rangeOptions) {
                 if (rangeOptions[0]) {
-                    params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
+                    params.value[rangeOptions[0]] = v[0];
                 }
                 if (rangeOptions[1]) {
-                    params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+                    params.value[rangeOptions[1]] = v[1];
                 }
             }
         }

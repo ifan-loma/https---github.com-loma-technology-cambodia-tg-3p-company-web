@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-04 15:43:41
+ * @LastEditTime: 2024-04-04 17:02:36
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -192,7 +192,7 @@
                 key: 'operate',
                 align: 'center',
                 fixed: 'left',
-                minWidth: 120,
+                width: 160,
                 render(row: any) {
                     return (
                         <NSpace justify="center">
@@ -241,33 +241,45 @@
                 title: t('审核员'),
                 key: 'approveBy',
                 align: 'center',
-                width: 140,
+                width: 160,
             },
             {
                 title: t('订单号'),
                 key: 'orderId',
                 align: 'center',
-                width: 170,
+                width: 180,
+                resizable: true,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('代理账号'),
                 key: 'userAccount',
                 align: 'center',
-                width: 160,
+                minWidth: 180,
+                resizable: true,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('上级'),
                 key: 'superiorAgent',
                 align: 'center',
-                width: 140,
+                minWidth: 140,
             },
             {
                 title: t('提现类型'),
                 key: 'transactionType',
                 align: 'center',
                 width: 140,
+                resizable: true,
                 render(row: any) {
                     return TRANSACTIONTYPE[row.transactionType];
+                },
+                ellipsis: {
+                    tooltip: true,
                 },
             },
             {
@@ -275,6 +287,10 @@
                 key: 'bankName',
                 align: 'center',
                 width: 160,
+                resizable: true,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('名字'),
@@ -287,11 +303,16 @@
                 key: 'bankCardNumber',
                 width: 180,
                 align: 'center',
+                resizable: true,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('提款金额'),
                 key: 'withdrawalAmount',
                 align: 'center',
+                width: 170,
             },
             {
                 title: t('申请时间'),
@@ -303,6 +324,7 @@
                 title: t('审核状态'),
                 key: 'reviewStatus',
                 align: 'center',
+                width: 170,
                 render(row: any) {
                     return (REVIEWSTATUS[row.reviewStatus] as any) ?? '-';
                 },
@@ -311,6 +333,7 @@
                 title: t('订单状态'),
                 key: 'orderStatus',
                 align: 'center',
+                width: 170,
                 render(row: any) {
                     return (ORDERSTATUS[row.orderStatus] as any) ?? '-';
                 },
@@ -319,6 +342,11 @@
                 title: t('提现备注'),
                 key: 'clientRemarks',
                 align: 'center',
+                resizable: true,
+                width: 170,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
         ];
     };

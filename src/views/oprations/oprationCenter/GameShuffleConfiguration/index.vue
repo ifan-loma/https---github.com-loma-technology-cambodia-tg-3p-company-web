@@ -3,12 +3,11 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { getGameList, postupdateGameCashback } from '@/api';
-    import { useList, useGameVenueList } from '@/hooks';
+    import { useList } from '@/hooks';
+    import { useGameVenueStore } from '@/store';
 
+    const gameVenueStore = useGameVenueStore();
     const { t } = useI18n();
-
-    const { gameVenueList } = useGameVenueList();
-
     interface PARAMS {
         gameVenuId?: number | null;
     }
@@ -99,7 +98,7 @@
                     <n-select
                         class="w-180"
                         v-model:value="params.gameVenuId"
-                        :options="gameVenueList"
+                        :options="gameVenueStore.gameVenueList"
                         value-field="id"
                         label-field="gameVenueNameCn" />
                 </n-form-item>
