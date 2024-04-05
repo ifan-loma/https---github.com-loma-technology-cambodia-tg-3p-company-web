@@ -33,9 +33,11 @@
     //     2: '选择目标基层代理',
     // };
     const PLACEHOLDER = {
-        1: '请选择区域代',
-        2: '请选择基层代',
+        3: t('请选择总代'),
+        4: t('请选择区域代'),
+        5: t('请选择基层代'),
     };
+
     const PARAMS: Request_API.TransferAgentParams = {
         transferredId: null,
         receiveTransferId: null,
@@ -46,6 +48,10 @@
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
+
+    const isMoveMember = computed(() => {
+        return props.agentType === 4 && props.curItemdetail.agentType === '5';
+    });
 
     const rules = computed<FormRules>(() => {
         return {
@@ -78,7 +84,7 @@
     <CustomModal
         v-model:show="showModal"
         :loading="modalLoading"
-        :title="$t('转移下级')"
+        :title="isMoveMember ? $t('移动代理') : props.curItemdetail.agentType === '5' ? $t('转移会员') : $t('转移下级')"
         :on-after-leave="close"
         :handleInit="handleInit"
         @submit="submit"
@@ -88,7 +94,7 @@
                 <n-select
                     filterable
                     v-model:value="params.receiveTransferId"
-                    :placeholder="PLACEHOLDER[props.agentType]"
+                    :placeholder="isMoveMember ? t('请选择区域代') : PLACEHOLDER[curItemdetail.agentType]"
                     :options="options"
                     label-field="agentAccount"
                     value-field="id"></n-select>
