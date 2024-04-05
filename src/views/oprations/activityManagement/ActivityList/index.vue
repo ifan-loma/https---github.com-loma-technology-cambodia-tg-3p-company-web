@@ -100,7 +100,11 @@
             width: 100,
             align: 'center',
             render(row) {
-                return (
+                return row.status === 2 ? (
+                    '未开始'
+                ) : row.status === 3 ? (
+                    '已结束'
+                ) : (
                     <NSwitch
                         value={Boolean(row.status)}
                         loading={row.loading}

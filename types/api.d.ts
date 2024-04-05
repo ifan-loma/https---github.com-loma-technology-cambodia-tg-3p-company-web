@@ -1504,7 +1504,7 @@ declare namespace Request_API {
         lastOperationDate: string;
         mainTitle: string;
         periodType: number;
-        status: boolean;
+        status: number | boolean;
         target: number;
         loading?: boolean;
     }
