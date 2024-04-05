@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-02 16:15:00
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-05 18:42:27
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomdataTable.vue
+-->
 <script lang="ts" setup>
     import type { PaginationProps } from 'naive-ui';
 
@@ -16,7 +24,7 @@
 
     const { columns } = attrs;
 
-    (columns as []).forEach((item: any) => !item.render && (item.render = (row: any) => row[item.key] || '-'));
+    (columns as []).forEach((item: any) => !item.render && (item.render = (row: any) => row[item.key] ?? '-'));
 
     const scrollX = computed(() => (columns as []).reduce((acc, item: any) => acc + Number(item.width || 150), 0));
 </script>

@@ -11,9 +11,8 @@
     const userStore = useUserStore();
     const router = useRouter();
 
-    const appplyTime = ref([getToday().startTime, getToday().endTime]);
-
-    const firstTrialCompletionTime = ref([getToday().startTime, getToday().endTime]);
+    const applyTime = ref([getToday().startDate, getToday().startDate]);
+    const firstTrialCompletionTime = ref([getToday().startDate, getToday().endDate]);
 
     const params = ref<Request_API.GetAllAgentOverflowListingParams>({
         pageNum: 1,
@@ -266,9 +265,9 @@
 
     //重置搜索表单数据
     const resetFormData = () => {
+        firstTrialCompletionTime.value = [getToday().startDate, getToday().endDate];
+        applyTime.value = [getToday().startDateDate, getToday().endDate];
         handleReset();
-        firstTrialCompletionTime.value = [getToday().startTime, getToday().endTime];
-        appplyTime.value = [getToday().startTime, getToday().endTime];
     };
 
     //审核操作
@@ -326,6 +325,16 @@
             value: '1',
         },
     ]);
+
+    const handleupdateApplicationTime = (v: string[]) => {
+        params.value.applicationTimeFrom = v !== null ? v[0] : '';
+        params.value.applicationTimeTo = v !== null ? v[1] : '';
+    };
+
+    const handleupdateFirstTrialCompletionTime = (v: string[]) => {
+        params.value.firstTrialCompletionTimeFrom = v !== null ? v[0] : '';
+        params.value.firstTrialCompletionTimeTo = v !== null ? v[1] : '';
+    };
 </script>
 
 <template>
@@ -359,21 +368,25 @@
 
             <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
-                    v-model:value="appplyTime"
+                    v-model:formatted-value="applyTime"
                     type="datetimerange"
                     :start-placeholder="$t('开始时间')"
                     :end-placeholder="$t('结束时间')"
+                    value-format="yyyy-MM-dd HH:mm:ss"
                     :default-time="['00:00:00', '23:59:59']"
-                    clearable />
+                    clearable
+                    @update:formatted-value="handleupdateApplicationTime" />
             </n-form-item>
             <n-form-item :label="$t('审核时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
-                    v-model:value="firstTrialCompletionTime"
+                    v-model:formatted-value="firstTrialCompletionTime"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
+                    value-format="yyyy-MM-dd HH:mm:ss"
                     :start-placeholder="$t('开始时间')"
                     :end-placeholder="$t('结束时间')"
-                    clearable />
+                    clearable
+                    @update:formatted-value="handleupdateFirstTrialCompletionTime" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

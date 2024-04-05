@@ -555,6 +555,8 @@ const enlang = {
     推广设备: 'Promotional equipment',
     申请理由: 'Reasons for application',
     申请附图: 'Application drawings',
+    代理详情: 'Proxy details',
+    代理返利比例: 'Agency rebate ratio',
 };
 
 export { enlang };

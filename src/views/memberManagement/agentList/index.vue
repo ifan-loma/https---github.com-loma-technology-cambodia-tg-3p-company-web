@@ -2,49 +2,56 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 18:13:46
+ * @LastEditTime: 2024-04-05 14:48:25
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\agentList\index.vue
 -->
 <script lang="tsx" setup>
+    import { queryRenrendai } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
-    import { getToday, getYesterday } from '@/utils';
-    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
     interface paramsType {
-        memberAccount: string;
-        rangTime: number | string;
-        operationStartDate: string;
-        operationEndDate: string;
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        startTime: string;
+        endTime: string;
     }
 
     const params = ref<paramsType>({
-        memberAccount: '',
-        rangTime: 1,
-        operationStartDate: '',
-        operationEndDate: '',
+        pageNum: 1,
+        pageSize: 20,
+        memberName: '',
+        startTime: '',
+        endTime: '',
     });
 
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
+    const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
+    const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
+    const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
+    const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
     const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
+        paramsType,
+        any
     >({
         params,
-        queryMethod: () => {},
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryRenrendai,
+        rangeOptions: ['startTime', 'endTime'],
     });
 
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = (): DataTableColumns<any> => {
         return [
             {
                 title: t('会员账号'),
-                key: 'memberAccount',
+                key: 'memberAccountNumber',
                 align: 'center',
             },
             {
@@ -54,7 +61,7 @@
             },
             {
                 title: t('上级人人代账号'),
-                key: 'superiorAgentAccount',
+                key: 'recommender',
                 align: 'center',
             },
             {
@@ -64,14 +71,24 @@
             },
             {
                 title: t('个人有效投注'),
-                key: 'individualValidBets',
+                key: 'betAmount',
                 align: 'center',
             },
-            { title: t('贡献佣金'), key: 'contributionCommission', align: 'center' },
+            {
+                title: t('团队有效投注'),
+                key: 'teamAmount',
+                align: 'center',
+            },
+            {
+                title: t('贡献佣金'),
+                key: 'rebate',
+                align: 'center',
+            },
         ];
     };
-    const dataType = ref('today');
+
     const columns = createColumns();
+    const dataType = ref('');
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -81,79 +98,139 @@
             case 'yesterday':
                 getYesterdayDate();
                 break;
+            case 'week':
+                getWeekDate();
+                break;
+            case 'lastWeek':
+                getLastWeekDate();
+                break;
+            case 'month':
+                getMonthDate();
+                break;
+            case 'lastMonth':
+                getLastMonthDate();
+                break;
         }
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.startTime = getToday().startDate;
+        params.value.endTime = getToday().endDate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
         setTodayLoading(true);
         try {
-            await getData();
             dataType.value = 'today';
+            await getData();
         } finally {
             setTodayLoading(false);
         }
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.startTime = getYesterday().startDate;
+        params.value.endTime = getYesterday().endDate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
         setYesterdayLoading(true);
         try {
-            await getData();
             dataType.value = 'yesterday';
+            await getData();
         } finally {
             setYesterdayLoading(false);
         }
     };
 
-    const _handleReset = () => {
-        handleReset;
-        initRange();
+    const getWeekDate = async () => {
+        params.value.startTime = getWeek().startDate;
+        params.value.endTime = getWeek().endDate;
+        range.value = [];
+        range.value[0] = getWeek().startTime;
+        range.value[1] = getWeek().endTime;
+        setWeekLoading(true);
+        try {
+            dataType.value = 'week';
+            await getData();
+        } finally {
+            setWeekLoading(false);
+        }
     };
 
-    const initRange = () => {
-        range.value = [getToday().startTime, getToday().endTime];
+    const getLastWeekDate = async () => {
+        params.value.startTime = getLastWeek().startDate;
+        params.value.endTime = getLastWeek().endDate;
+        range.value = [];
+        range.value[0] = getLastWeek().startTime;
+        range.value[1] = getLastWeek().endTime;
+        setLastWeekLoading(true);
+        try {
+            dataType.value = 'lastWeek';
+            await getData();
+        } finally {
+            setLastWeekLoading(false);
+        }
     };
 
-    initRange();
+    const getMonthDate = async () => {
+        params.value.startTime = getMonth().startDate;
+        params.value.endTime = getMonth().endDate;
+        range.value = [];
+        range.value[0] = getMonth().startTime;
+        range.value[1] = getMonth().endTime;
+        setMonthLoading(true);
+        try {
+            dataType.value = 'month';
+            await getData();
+        } finally {
+            setMonthLoading(false);
+        }
+    };
 
-    //反查类型
-    const RANGTIMETYPE = [
-        {
-            label: t('美东时间查询'),
-            value: 1,
-        },
-        {
-            label: t('北京时间查询'),
-            value: 2,
-        },
-    ];
+    const getLastMonthDate = async () => {
+        params.value.startTime = getLastMonth().startDate;
+        params.value.endTime = getLastMonth().endDate;
+        range.value = [];
+        range.value[0] = getLastMonth().startTime;
+        range.value[1] = getLastMonth().endTime;
+        setLastMonthLoading(true);
+        try {
+            dataType.value = 'lastMonth';
+            await getData();
+        } finally {
+            setLastMonthLoading(false);
+        }
+    };
+
+    //总计
+    const createSummary: DataTableCreateSummary = () => {
+        return {
+            memberAccountNumber: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            level: { value: h('span', '-') },
+            recommender: { value: h('span', '-') },
+            numberOfSubordinateplayers: { value: h('span', '-') },
+            betAmount: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
+            teamAmount: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
+            rebate: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
+        };
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberAccount" :placeholder="$t('请输入会员账号')" />
+                <n-input v-model:value="params.memberName" :placeholder="$t('请输入会员账号')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-input-group>
-                    <n-select :placeholder="$t('请选择反查类型')" v-model:value="params.rangTime" :options="RANGTIMETYPE" class="w-160" />
-                    <n-date-picker
-                        v-model:value="range"
-                        type="daterange"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
-                        @update:formatted-value="handleupdateRange" />
-                </n-input-group>
+            <n-form-item :label="$t('北京时间查询')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -161,7 +238,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
@@ -181,6 +258,30 @@
                 </template>
                 {{ $t('昨日') }}
             </n-button>
+            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('本周') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('上周') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('本月') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('上月') }}
+            </n-button>
         </n-space>
         <CustomdataTable
             fixedWidth
@@ -189,7 +290,9 @@
             :loading="tableLoading"
             :columns="columns"
             :data="dataList"
-            :remote="true" />
+            :remote="true"
+            :summary="createSummary"
+            summary-placement="bottom" />
     </CommonPage>
 </template>
 
