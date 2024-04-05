@@ -6,7 +6,6 @@
     import { useGameVenueStore } from '@/store';
     const gameVenueStore = useGameVenueStore();
     const { loading, setLoading } = useLoading();
-
     const { t } = useI18n();
     const router = useRouter();
     const route = useRoute();

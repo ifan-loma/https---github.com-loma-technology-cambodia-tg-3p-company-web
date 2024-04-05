@@ -9,12 +9,11 @@
 <script lang="tsx" setup>
     import { queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useGameVenueList, useList } from '@/hooks';
-    import { useLangStore } from '@/store';
+    import { useList } from '@/hooks';
+    import { useLangStore, useGameVenueStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
-
     const lang = useLangStore().getLanguage;
-    const { gameVenueList } = useGameVenueList();
+    const gameVenueStore = useGameVenueStore();
     const { t } = useI18n();
 
     interface paramsType {
@@ -84,7 +83,7 @@
     ]);
 
     const GAMEPLATFORM = computed(() => {
-        gameVenueList.value.forEach((item: any) => {
+        gameVenueStore.gameVenueList.forEach((item: any) => {
             arr.value.push({
                 label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
                 value: item.id,

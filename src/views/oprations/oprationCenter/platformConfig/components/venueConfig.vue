@@ -3,7 +3,6 @@
     import { postsaveapplicationSetting } from '@/api';
     import { useGameVenueStore } from '@/store';
     const gameVenueStore = useGameVenueStore();
-    console.log('gameVenueStore.gameVenueList111111111', gameVenueStore.gameVenueList);
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
