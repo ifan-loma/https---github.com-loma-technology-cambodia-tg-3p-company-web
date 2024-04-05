@@ -34,6 +34,8 @@ const handlerRequestHeader = {
                 config.headers.language = langStore.getLanguage;
             }
 
+            if (config.isExport) config.responseType = 'blob';
+
             return config;
         },
     },
