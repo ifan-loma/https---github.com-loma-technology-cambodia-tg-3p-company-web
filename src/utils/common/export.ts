@@ -13,7 +13,6 @@ export function handleExport(content: any, customFileName: string) {
     a.remove();
     URL.revokeObjectURL(objectUrl);
 }
-
 export const getAssetsFile = (url: string) => {
     return new URL(`../../assets/images/${url}`, import.meta.url).href;
 };

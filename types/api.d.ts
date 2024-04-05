@@ -1960,6 +1960,8 @@ declare namespace Request_API {
         status: string;
         approvalTime: string;
         operation: Number[];
+        agentId: number;
+        directAgent: boolean;
     }
 
     interface GetAllAgentOverflowListingParams {

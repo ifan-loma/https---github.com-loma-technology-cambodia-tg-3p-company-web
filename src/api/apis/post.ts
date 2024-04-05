@@ -548,3 +548,7 @@ export const updateAgentOverflowAction = makeRequest({
     url: AGENT_PREFIX + 'agent/overflow/action/update',
     method: METHODS,
 });
+export const postagentSubordinateCommissions = makeRequest({
+    url: AGENT_PREFIX + 'agent/commission/subordinate/list',
+    method: METHODS,
+});
