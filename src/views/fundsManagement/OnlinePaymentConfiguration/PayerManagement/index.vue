@@ -52,11 +52,10 @@
                     params[type] = Boolean(!row[type]);
                     try {
                         await updatePayerStatus({ params });
-                        getData();
+                        row[type] = Boolean(!row[type]);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -72,11 +71,10 @@
                         const params = { id: row.id };
                         params[type] = Boolean(!row[type]);
                         await updatePayerStatus({ params });
-                        getData();
+                        row[type] = Boolean(!row[type]);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -105,8 +103,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        {/* <div>{!!row.depositStatus ? t('启用') : t('禁用')}</div> */}
-                        <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 'depositStatus')} />
+                        <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 'depositStatus')}>
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },
@@ -119,8 +118,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        {/* <div>{!!row.withdrawalStatus ? t('启用') : t('禁用')}</div> */}
-                        <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 'withdrawalStatus')} />
+                        <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 'withdrawalStatus')}>
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },

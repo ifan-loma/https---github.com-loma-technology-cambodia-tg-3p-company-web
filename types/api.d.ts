@@ -901,6 +901,7 @@ declare namespace Request_API {
         id: number;
         kkOwnStatus: number;
         merchantStatus: number;
+        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
@@ -1504,7 +1505,7 @@ declare namespace Request_API {
         lastOperationDate: string;
         mainTitle: string;
         periodType: number;
-        status: boolean;
+        status: number | boolean;
         target: number;
         loading?: boolean;
     }
@@ -1960,6 +1961,8 @@ declare namespace Request_API {
         status: string;
         approvalTime: string;
         operation: Number[];
+        agentId: number;
+        directAgent: boolean;
     }
 
     interface GetAllAgentOverflowListingParams {

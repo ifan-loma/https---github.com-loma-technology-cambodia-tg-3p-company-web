@@ -151,6 +151,7 @@ export default function useList<T, k, U = any>({
             delete _params.pageNum;
             delete _params.pageSize;
             const { datas } = exportMethod && (await exportMethod({ params: params.value }));
+            console.log('datasdatasdatasdatas', datas);
             handleExport(datas, t('声明详情'));
         } finally {
             exportLoading.value = false;

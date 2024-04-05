@@ -10,9 +10,9 @@
     } from '@/api';
     import { IconButton } from '@/components/custom';
     import { useList } from '@/hooks';
-    import { cloneDeep } from 'lodash-es';
-    import { DataTableColumns, DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NSpace, NSwitch } from 'naive-ui';
     import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
+
     const { t } = useI18n();
     const router = useRouter();
 
@@ -28,7 +28,7 @@
     });
 
     const {
-        rowKeyCompleteData,
+        rowKey,
         dataList,
         curItemdetail,
         range,
@@ -45,7 +45,7 @@
         queryMethod: posfindMerchanAgenttList,
         rangeOptions: ['startTime', 'endTime'],
     });
-    const checkedId = ref<Array<number>>([]);
+
     const AGENTTYPE = {
         3: '总代',
         4: '区域代理',
@@ -123,24 +123,13 @@
             render(rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
                     <NSpace justify="center">
-                        <NButton type={rowData.status ? 'error' : 'success'} text>
-                            {rowData.status ? t('锁定') : t('正常')}
-                        </NButton>
                         <NSwitch
                             value={rowData.status}
                             loading={rowData.loading}
                             disabled={rowData.isDel}
-                            onUpdateValue={async () => {
-                                rowData.loading = true;
-                                try {
-                                    await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
-                                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                                } finally {
-                                    rowData.status = !rowData.status;
-                                    rowData.loading = false;
-                                }
-                            }}
-                        />
+                            onUpdateValue={() => handleStatus(rowData)}>
+                            {{ checked: () => t('正常'), unchecked: () => t('锁定') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },
@@ -153,23 +142,13 @@
             render(rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) {
                 return (
                     <NSpace justify="center">
-                        <NButton type={rowData.twoFaEnabled ? 'error' : 'success'} text>
-                            {rowData.twoFaEnabled ? t('关闭') : t('开启')}
-                        </NButton>
                         <NSwitch
                             value={rowData.twoFaEnabled}
                             loading={rowData.loadingGoogle}
                             disabled={rowData.isDel}
-                            onUpdateValue={async () => {
-                                rowData.loadingGoogle = true;
-                                await putupdateGoogleVerificationCodeAgent({
-                                    params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled },
-                                });
-                                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                                rowData.twoFaEnabled = !rowData.twoFaEnabled;
-                                rowData.loadingGoogle = false;
-                            }}
-                        />
+                            onUpdateValue={async () => handleGoogleStatus(rowData)}>
+                            {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },
@@ -178,7 +157,7 @@
             title: t('操作'),
             key: 'Operation',
             align: 'center',
-            width: 250,
+            width: 220,
             fixed: 'right',
             render(rowData: any) {
                 return (
@@ -271,6 +250,30 @@
         }) as DialogReactive;
     };
 
+    const handleStatus = async (rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) => {
+        rowData.loading = true;
+        try {
+            await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+        } finally {
+            rowData.status = !rowData.status;
+            rowData.loading = false;
+        }
+    };
+
+    const handleGoogleStatus = async (rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) => {
+        rowData.loadingGoogle = true;
+        try {
+            await putupdateGoogleVerificationCodeAgent({
+                params: { userId: rowData.userId, twoFaEnabled: rowData.twoFaEnabled },
+            });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            rowData.twoFaEnabled = !rowData.twoFaEnabled;
+        } finally {
+            rowData.loadingGoogle = false;
+        }
+    };
+
     //重置谷歌验证码
     const resetGoogleCodeHandle = () => {
         if (!curItemdetail.value.id) {
@@ -338,7 +341,7 @@
         agentType.value = type;
     };
     const handleCheck = (rowKeys: any) => {
-        curItemdetail.value = cloneDeep(rowKeys[0]);
+        curItemdetail.value = dataList.value.find(item => item.id === rowKeys[0]) as Request_API.FindMerchanAgenttListRes;
     };
 </script>
 
@@ -365,7 +368,6 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
                     <n-button type="primary" :loading="searchLoading" @click="handleQuery">
@@ -409,9 +411,8 @@
             :data="dataList"
             :loading="tableLoading"
             :pagination="pagination"
-            v-model:checked-row-keys="checkedId"
-            @update:checked-row-keys="handleCheck"
-            :rowKey="rowKeyCompleteData"></CustomdataTable>
+            :rowKey="rowKey"
+            @update:checked-row-keys="handleCheck"></CustomdataTable>
         <resetPassword :password="password" v-model:show="showReset" @getData="getData" />
         <createAgent v-model:show="createAgentShow" @getData="getData" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :curItemdetail="curItemdetail" @getData="getData" />

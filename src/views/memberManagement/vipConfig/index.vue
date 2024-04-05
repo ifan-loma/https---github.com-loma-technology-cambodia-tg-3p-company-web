@@ -181,9 +181,11 @@
                             <NSwitch
                                 checked-value={1}
                                 unchecked-value={0}
-                                v-model:value={rowData.displaySwitch}
+                                value={rowData.displaySwitch}
                                 loading={rowData.loading}
-                                onUpdateValue={() => handleUpdateValue(rowData)}></NSwitch>
+                                onUpdateValue={() => handleUpdateValue(rowData)}>
+                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            </NSwitch>
                         </NSpace>
                     );
                 },
@@ -197,8 +199,7 @@
             try {
                 await vipManagementConfigPut({ params: rowData });
                 window.$notification?.success({ title: t('操作成功'), duration: 1500 });
-            } catch (error) {
-                console.log(error);
+                rowData.displaySwitch = rowData.displaySwitch === 1 ? 0 : 1;
             } finally {
                 rowData.loading = false;
             }

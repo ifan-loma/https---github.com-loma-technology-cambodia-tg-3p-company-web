@@ -4,7 +4,13 @@
     import { getToday } from '@/utils';
     import { IconButton } from '@/components/custom/index';
     import { release, clear } from './components';
-    import { postagentCommissionsStatement, putbatchReleaseCommission, putcommissionOperation, getexportExcelAgentComission } from '@/api';
+    import {
+        postagentCommissionsStatement,
+        putbatchReleaseCommission,
+        putcommissionOperation,
+        getexportExcelAgentComission,
+        postagentSubordinateCommissions,
+    } from '@/api';
 
     const { t } = useI18n();
 
@@ -26,6 +32,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        exportLoading,
         getData,
         handleQuery,
         handleupdateRange,
@@ -40,8 +47,20 @@
     });
 
     const checkedrowkeys = ref<Array<number>>([]);
+    const subordinateList = ref<Array<Request_API.AgentCommissionsRes>>([]);
     const showNext = ref(false);
     const showNextTitle = ref('');
+    const handleSubordinateList = async (rowData: any) => {
+        const { datas } = await postagentSubordinateCommissions({ params: { agentId: rowData.agentId } });
+        console.log(datas.data);
+        subordinateList.value = datas.data;
+        showNext.value = true;
+        showNextTitle.value = rowData.agentAccount;
+    };
+    const handlePrevious = async (rowData: any) => {
+        subordinateList.value = [];
+        showNext.value = false;
+    };
 
     const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
         {
@@ -60,16 +79,9 @@
             key: 'agentAccount',
             width: 100,
             align: 'center',
-            render(rowData: Request_API.AgentCommissionsRes) {
+            render(rowData: any) {
                 return (
-                    <n-button
-                        quaternary
-                        type="info"
-                        onClick={() => {
-                            showNext.value = true;
-                            showNextTitle.value = rowData.agentAccount;
-                        }}
-                        text>
+                    <n-button quaternary type="info" onClick={() => (rowData.directAgent ? handleSubordinateList(rowData) : undefined)} text>
                         {rowData.agentAccount}
                     </n-button>
                 );
@@ -196,51 +208,55 @@
         },
         {
             title: t('操作'),
-            key: 'status',
+            key: 'directAgent',
             align: 'center',
             fixed: 'right',
             width: 150,
             render(rowData) {
                 let icon, text, type, fn;
+                if (!rowData.directAgent) {
+                    return null;
+                }
 
                 return (
                     <NSpace justify="center">
-                        {rowData.operation.map((item, index) => {
-                            {
-                                switch (item) {
-                                    case 1: {
-                                        icon = 'ant-design:minus-circle-outlined';
-                                        text = '已扣回';
-                                        type = 'error';
-                                        fn = () => handleOperation(rowData.id, 1, '确认扣回佣金？');
-                                        break;
-                                    }
-                                    case 2: {
-                                        icon = 'ant-design:close-circle-outlined';
-                                        text = '已取消';
-                                        type = 'warning';
-                                        fn = () => handleOperation(rowData.id, 2, '确认取消佣金发放?');
-                                        break;
-                                    }
-                                    case 3: {
-                                        icon = 'ant-design:carry-out-outlined';
-                                        text = '已发放';
-                                        type = 'info';
-                                        fn = () => handleReleaseOperation(rowData, 3);
-                                        break;
-                                    }
-                                    case 4: {
-                                        icon = 'ant-design:clear-outlined';
-                                        text = '已欠款清零';
-                                        type = 'success';
-                                        fn = () => handleClearOperation(rowData, 4);
-                                        break;
+                        {rowData.directAgent &&
+                            rowData.operation.map((item, index) => {
+                                {
+                                    switch (item) {
+                                        case 1: {
+                                            icon = 'ant-design:minus-circle-outlined';
+                                            text = '已扣回';
+                                            type = 'error';
+                                            fn = () => handleOperation(rowData.id, 1, '确认扣回佣金？');
+                                            break;
+                                        }
+                                        case 2: {
+                                            icon = 'ant-design:close-circle-outlined';
+                                            text = '已取消';
+                                            type = 'warning';
+                                            fn = () => handleOperation(rowData.id, 2, '确认取消佣金发放?');
+                                            break;
+                                        }
+                                        case 3: {
+                                            icon = 'ant-design:carry-out-outlined';
+                                            text = '已发放';
+                                            type = 'info';
+                                            fn = () => handleReleaseOperation(rowData, 3);
+                                            break;
+                                        }
+                                        case 4: {
+                                            icon = 'ant-design:clear-outlined';
+                                            text = '已欠款清零';
+                                            type = 'success';
+                                            fn = () => handleClearOperation(rowData, 4);
+                                            break;
+                                        }
                                     }
                                 }
-                            }
 
-                            return <IconButton key={index} text={t(text)} icon={icon} type={type} onClick={fn} />;
-                        })}
+                                return <IconButton key={index} text={t(text)} icon={icon} type={type} onClick={fn} />;
+                            })}
                     </NSpace>
                 );
             },
@@ -332,7 +348,7 @@
                 </template>
                 {{ $t('批量发放') }}
             </n-button>
-            <n-button type="default" @click="Export">
+            <n-button :loading="exportLoading" @click="Export">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
@@ -342,7 +358,7 @@
         <template v-if="showNext">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
-                    <n-breadcrumb-item @click="showNext = false">
+                    <n-breadcrumb-item @click="handlePrevious">
                         {{ showNextTitle }}
                     </n-breadcrumb-item>
                     <n-breadcrumb-item>title</n-breadcrumb-item>
@@ -360,7 +376,7 @@
                 :loading="tableLoading"
                 :columns="columns"
                 :remote="true"
-                :data="[]" />
+                :data="subordinateList" />
         </template>
         <template v-else>
             <CustomdataTable
