@@ -2,10 +2,11 @@
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
     import { saveTemplate, getactiveDetail } from '@/api';
     import { cloneDeep } from 'lodash-es';
-    import { useGameVenueList, useLoading } from '@/hooks';
-
-    const { gameVenueList } = useGameVenueList();
+    import { useLoading } from '@/hooks';
+    import { useGameVenueStore } from '@/store';
+    const gameVenueStore = useGameVenueStore();
     const { loading, setLoading } = useLoading();
+
     const { t } = useI18n();
     const router = useRouter();
     const route = useRoute();
@@ -94,7 +95,7 @@
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
-                    if (datas.hasOwnProperty(subKey)) {
+                    if (Object.hasOwn(datas, subKey)) {
                         tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);
                     } else {
                         tabData.value[tabKey][subKey] = '';
@@ -122,7 +123,7 @@
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
-                    :gameVenueList="gameVenueList"></component>
+                    :gameVenueList="gameVenueStore.gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>

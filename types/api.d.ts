@@ -901,6 +901,7 @@ declare namespace Request_API {
         id: number;
         kkOwnStatus: number;
         merchantStatus: number;
+        loading?: boolean;
     }
 
     interface GameCategory extends ModelInterface {
