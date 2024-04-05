@@ -555,6 +555,11 @@ const enlang = {
     推广设备: 'Promotional equipment',
     申请理由: 'Reasons for application',
     申请附图: 'Application drawings',
+    代理详情: 'Proxy details',
+    代理返利比例: 'Agency rebate ratio',
+    请选择总代: 'Please choose the general generation',
+    请选择区域代: 'Please select the area generation',
+    请选择基层代: 'Please select the grassroots generation',
 };
 
 export { enlang };
