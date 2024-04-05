@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-    import { useCustomForm, useGameVenueList, useLoading } from '@/hooks';
+    import { useCustomForm, useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
-
+    import { useGameVenueStore } from '@/store';
+    const gameVenueStore = useGameVenueStore();
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
@@ -10,10 +11,8 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueRebate: [] as { gameVenueId: number | null | undefined; gameRebate: number }[],
+        gameVenueRebate: [] as { gameVenueId: number; gameRebate: number }[],
     });
-
-    const { gameVenueList } = useGameVenueList();
 
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -33,18 +32,15 @@
     };
 
     const generateParams = () => {
-        params.value.gameVenueRebate = gameVenueList.value.map(item => {
+        params.value.gameVenueRebate = gameVenueStore.gameVenueList.map(item => {
             return {
-                gameVenueId: item.id,
+                gameVenueId: item.id as number,
                 gameRebate: item.gameRebate ?? 0,
             };
         });
     };
 
-    watch(
-        () => gameVenueList.value.length > 0,
-        () => generateParams(),
-    );
+    generateParams();
 </script>
 
 <template>
@@ -59,7 +55,7 @@
                     <n-form-item
                         v-for="(item, index) in params.gameVenueRebate"
                         :key="item"
-                        :label="gameVenueList[index].gameVenueNameCn"
+                        :label="gameVenueStore.gameVenueList[index].gameVenueNameCn"
                         :required="true"
                         :path="`gameVenueRebate[${index}].gameRebate`"
                         :rule="{

@@ -24,14 +24,6 @@
 
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
 
-    // const TITLE = {
-    //     1: '转移下级',
-    //     2: '转移会员',
-    // };
-    // const LABEL = {
-    //     1: '选择区域代',
-    //     2: '选择目标基层代理',
-    // };
     const PLACEHOLDER = {
         3: t('请选择总代'),
         4: t('请选择区域代'),
