@@ -59,7 +59,7 @@
                     dialog.loading = true;
                     try {
                         await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        getData();
+                        row.channelStatus = Boolean(!row.channelStatus);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -77,7 +77,7 @@
                     dialog.loading = true;
                     try {
                         await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        getData();
+                        row.channelStatus = Boolean(!row.channelStatus);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -131,7 +131,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.channelStatus} onUpdateValue={() => handleStatus(row)} />
+                        <NSwitch value={!!row.channelStatus} onUpdateValue={() => handleStatus(row)}>
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },

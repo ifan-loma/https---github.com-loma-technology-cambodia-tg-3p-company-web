@@ -57,11 +57,10 @@
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        getData();
+                        row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -75,11 +74,10 @@
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        getData();
+                        row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -111,7 +109,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
+                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)}>
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },

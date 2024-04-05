@@ -86,7 +86,7 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
-                        getData();
+                        row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -103,7 +103,7 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
-                        getData();
+                        row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -149,8 +149,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        {/* <div>{!!row.status ? t('启用') : t('禁用')}</div> */}
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
+                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)}>
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },

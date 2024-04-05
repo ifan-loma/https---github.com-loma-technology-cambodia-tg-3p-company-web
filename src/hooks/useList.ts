@@ -186,7 +186,6 @@ export default function useList<T, k, U = any>({
     };
 
     const handleupdateRange = (v: string[]) => {
-        console.log(v);
         if (!v) {
             range.value = null;
             params.value[rangeOptions![0]] = '';
