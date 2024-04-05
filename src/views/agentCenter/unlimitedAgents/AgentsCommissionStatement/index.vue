@@ -81,7 +81,7 @@
             align: 'center',
             render(rowData: any) {
                 return (
-                    <n-button quaternary type="info" onClick={() => (rowData.id ? handleSubordinateList(rowData) : undefined)} text>
+                    <n-button quaternary type="info" onClick={() => (rowData.directAgent ? handleSubordinateList(rowData) : undefined)} text>
                         {rowData.agentAccount}
                     </n-button>
                 );
