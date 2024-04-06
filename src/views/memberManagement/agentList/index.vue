@@ -11,7 +11,7 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
-    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
+    import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -52,6 +52,7 @@
                 title: t('会员账号'),
                 key: 'memberAccountNumber',
                 align: 'center',
+                fixed: 'left',
             },
             {
                 title: t('层级'),
@@ -82,11 +83,13 @@
                 title: t('贡献佣金'),
                 key: 'rebate',
                 align: 'center',
+                fixed: 'right',
             },
         ];
     };
 
     const columns = createColumns();
+
     const dataType = ref('');
 
     const getDataList = (type: string) => {

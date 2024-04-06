@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import { createAgentSuccess } from './index';
-    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
     import { type FormRules } from 'naive-ui';
+    // import createAgentSuccess from './createAgentSuccess.vue';
+    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
     import { getAgentRelationshipDropdownVo, postsaveAgentRelationship } from '@/api';
 
     interface Props {
@@ -18,7 +18,7 @@
     const emit = defineEmits<Emits>();
 
     const showDetails = ref(false);
-    const currentItem = ref({ password: '', agentAccount: '' });
+    const currentItem = ref({ password: '', agentAccount: '', agentLevel: 0 });
     const { t } = useI18n();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
@@ -70,6 +70,7 @@
             showDetails.value = true;
             currentItem.value.password = params.value.password;
             currentItem.value.agentAccount = params.value.agentAccount;
+            currentItem.value.agentLevel = params.value.agentLevel;
             emit('getData');
         } finally {
             setModalLoading(false);
@@ -137,5 +138,5 @@
             </n-form-item>
         </CustomForm>
     </CustomModal>
-    <createAgentSuccess :curItemdetail="currentItem" v-model:show="showDetails" />
+    <!-- <createAgentSuccess :curItemdetail="currentItem" v-model:show="showDetails" /> -->
 </template>

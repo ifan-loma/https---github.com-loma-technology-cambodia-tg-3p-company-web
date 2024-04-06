@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { getAgentRelationshipDropdownVo, posttransferAgent } from '@/api';
 
     interface Props {
@@ -12,13 +12,13 @@
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
+    const emit = defineEmits<Emits>();
+
     const props = withDefaults(defineProps<Props>(), {
         show: false,
         agentType: 0,
         curItemdetail: {},
     });
-
-    const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
 

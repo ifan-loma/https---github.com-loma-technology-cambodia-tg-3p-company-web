@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import { addMember, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
+    import { addMember, queryMerchantAgentList } from '@/api';
+    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -34,6 +34,7 @@
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
+    const { loading, setLoading } = useLoading();
 
     const memberAccountValidate = (rule: FormItemRule, val: string) => {
         if (!val) {
@@ -97,37 +98,53 @@
     const basicAgentList = ref([]);
 
     const getBasicAgent = async () => {
-        const { datas } = await queryMerchantAgentList({
-            params: {
-                type: 2,
-            },
-        });
-        basicAgentList.value = datas;
+        setLoading(true);
+        try {
+            const { datas } = await queryMerchantAgentList({
+                params: {
+                    type: 2,
+                },
+            });
+            basicAgentList.value = datas;
+        } finally {
+            setLoading(false);
+        }
     };
-    onMounted(() => {
+
+    const handleInit = () => {
         getBasicAgent();
-    });
+    };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
+    <CustomModal
+        v-model:show="showModal"
+        :loading="modalLoading"
+        :title="title"
+        :on-after-leave="close"
+        @submit="submit"
+        :handleInit="handleInit"
+        class="w-500">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
             <n-form-item :label="$t('会员账号')" path="memberAccount">
                 <CustomInput v-model:value="params.memberAccount" :placeholder="$t('请输入会员账号')" />
             </n-form-item>
             <n-form-item :label="$t('密码')" path="password">
                 <CustomInput v-model:value="params.password" :placeholder="$t('请输入密码')" type="password" show-password-on="click" />
             </n-form-item>
-            <n-form-item :label="$t('手机号码')" required class="-mb-22">
-                <n-form-item path="phoneCode">
-                    <n-select v-model:value="params.phoneCode" :options="phoneCodeList" class="min-w-140" />
-                </n-form-item>
-                <n-form-item path="phoneNumber">
-                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" class="!w-200" />
-                </n-form-item>
+            <n-form-item :label="$t('手机号码')" path="phoneNumber">
+                <n-input-group>
+                    <n-select class="w-300" v-model:value="params.phoneCode" :options="phoneCodeList" />
+                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" />
+                </n-input-group>
             </n-form-item>
             <n-form-item :label="$t('基层代理')" path="basicAgentId">
-                <n-select v-model:value="params.basicAgentId" :options="basicAgentList" label-field="agentName" value-field="agentId" />
+                <n-select
+                    :loading="loading"
+                    v-model:value="params.basicAgentId"
+                    :options="basicAgentList"
+                    label-field="agentName"
+                    value-field="agentId" />
             </n-form-item>
         </CustomForm>
     </CustomModal>
