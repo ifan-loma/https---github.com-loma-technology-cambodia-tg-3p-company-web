@@ -1,7 +1,9 @@
 <script lang="ts" setup>
     import type { FormRules, NDatePicker } from 'naive-ui';
+
     import { useCustomForm } from '@/hooks';
-    import { downloadTemplate } from '@/utils';
+    import { jsonToSheetXlsx } from '@/utils';
+
     interface Props {
         curItemdetail: any;
     }
@@ -42,6 +44,8 @@
 
     const { formRef, validate } = useCustomForm();
 
+    // console.log(XLSX);/.
+
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
@@ -54,6 +58,20 @@
         { value: 0, label: t('全部会员') },
         { value: 1, label: t('名单内会员') },
     ];
+
+    const downloadTemplate = () => {
+        jsonToSheetXlsx({
+            data: [],
+            header: {
+                name: t('会员账号（请逐行输入会员账号）'),
+            },
+            filename: `${t('活动会员模板')}.xlsx`,
+            json2sheetOpts: {
+                // 指定顺序
+                header: ['name'],
+            },
+        });
+    };
 
     const updateParentData = () => {
         emit('update:data', params.value, 'basic');
