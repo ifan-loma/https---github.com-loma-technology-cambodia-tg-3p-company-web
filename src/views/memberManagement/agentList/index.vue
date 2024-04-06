@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-05 14:48:25
+ * @LastEditTime: 2024-04-06 09:28:33
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\agentList\index.vue
 -->
@@ -38,14 +38,13 @@
     const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
     const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
-    const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList, getData } = useList<
-        paramsType,
-        any
-    >({
-        params,
-        queryMethod: queryRenrendai,
-        rangeOptions: ['startTime', 'endTime'],
-    });
+    const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList, getData, total } =
+        useList<paramsType, any>({
+            params,
+            queryMethod: queryRenrendai,
+            rangeOptions: ['startTime', 'endTime'],
+            totalKey: 'agencyBetTotalVo',
+        });
 
     const createColumns = (): DataTableColumns<any> => {
         return [
@@ -210,10 +209,14 @@
             level: { value: h('span', '-') },
             recommender: { value: h('span', '-') },
             numberOfSubordinateplayers: { value: h('span', '-') },
-            betAmount: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
-            teamAmount: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
-            rebate: { value: h('span', { style: { fontWeight: 'bold' } }, 0) },
+            betAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalBetAmount ?? '-') },
+            teamAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalTeamAmount ?? '-') },
+            rebate: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalRebate ?? '-') },
         };
+    };
+    const _handleReset = () => {
+        dataType.value = '';
+        handleReset();
     };
 </script>
 
@@ -238,7 +241,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
