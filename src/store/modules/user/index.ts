@@ -101,8 +101,8 @@ export const useUserStore = defineStore('userStore', {
             this.merchant_code = '';
             this.password = '';
             this.oldPassword = '';
-            removeToken();
             toLogin();
+            removeToken();
             resetPermission();
             resetTabStore();
             resetRouter();
