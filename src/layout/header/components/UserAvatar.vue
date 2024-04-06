@@ -32,7 +32,7 @@
                 positiveText: t('确定'),
                 negativeText: t('取消'),
                 async onPositiveClick() {
-                    userStore.logout();
+                    await userStore.logout();
                     window.$notification?.success({ title: `${t('已退出登录')}!`, duration: 1000 });
                 },
             });
