@@ -40,7 +40,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            await postupdateFinanciaOfflineDisbursement({ params: params.value });
+            await postupdateFinanciaOfflineDisbursement({ params: { ...params.value, bindingStatus: Number(!props.curItemdetail.bindingStatus) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -63,7 +63,7 @@
                     :minlength="2"
                     show-count />
             </n-form-item>
-            <n-text class="text-5xl text-red-500">*{{ $t('无需审核，提交成功直接变更') }}！</n-text>
+            <n-text class="f-c-c text-5xl text-red-500">*{{ $t('无需审核，提交成功直接变更') }}！</n-text>
         </CustomForm>
     </CustomModal>
 </template>
