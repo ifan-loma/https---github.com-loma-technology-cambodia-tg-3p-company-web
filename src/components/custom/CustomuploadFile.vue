@@ -17,9 +17,7 @@
     const remove = () => emit('update:value', '');
 
     const customRequest = ({ file, action, headers, onFinish, onError }: UploadCustomRequestOptions) => {
-        console.log('headers', headers);
         const formData = new FormData();
-
         formData.append('file', file.file as File);
         fetch(action as string, {
             method: 'POST',
@@ -34,6 +32,7 @@
             })
             .then(json => {
                 if (json.code === 1) {
+                    window.$notification?.error({ title: json.message, duration: 1000 });
                     throw new Error('File upload failed');
                 } else {
                     onFinish();
