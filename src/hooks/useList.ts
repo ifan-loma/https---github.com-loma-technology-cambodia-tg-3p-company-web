@@ -2,7 +2,7 @@ import { type DialogReactive } from 'naive-ui';
 
 import { cloneDeep } from 'lodash-es';
 
-import { handleExport } from '@/utils';
+import { handleExport, getCurrentDateTimeString } from '@/utils';
 
 interface pageType {
     page?: number;
@@ -151,8 +151,7 @@ export default function useList<T, k, U = any>({
             delete _params.pageNum;
             delete _params.pageSize;
             const { datas } = exportMethod && (await exportMethod({ params: params.value }));
-            console.log('datasdatasdatasdatas', datas);
-            handleExport(datas, t('声明详情'));
+            handleExport(datas, getCurrentDateTimeString());
         } finally {
             exportLoading.value = false;
         }
