@@ -7,9 +7,10 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\transferMember\index.vue
 -->
 <script lang="ts" setup>
-    import { memberTransfer, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { memberTransfer, queryMerchantAgentList } from '@/api';
+    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
+
     const { t } = useI18n();
     interface Props {
         show: boolean;
@@ -28,7 +29,7 @@
 
     const PARAMS = {
         memberId: '',
-        newAgentId: '',
+        newAgentId: null,
     };
 
     const rules = computed<FormRules>(() => {
@@ -42,6 +43,7 @@
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
+    const { loading, setLoading } = useLoading();
 
     const close = () => initParams();
 
@@ -64,12 +66,17 @@
     const basicAgentList = ref([]);
 
     const getBasicAgent = async () => {
-        const { datas } = await queryMerchantAgentList({
-            params: {
-                type: 2,
-            },
-        });
-        basicAgentList.value = datas;
+        setLoading(true);
+        try {
+            const { datas } = await queryMerchantAgentList({
+                params: {
+                    type: 2,
+                },
+            });
+            basicAgentList.value = datas;
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleInit = () => {
@@ -93,7 +100,12 @@
                 <n-input v-model:value="memberAccount" disabled></n-input>
             </n-form-item>
             <n-form-item :label="$t('基层代理')" path="newAgentId">
-                <n-select v-model:value="params.newAgentId" :options="basicAgentList" label-field="agentName" value-field="agentId" />
+                <n-select
+                    :loading="loading"
+                    v-model:value="params.newAgentId"
+                    :options="basicAgentList"
+                    label-field="agentName"
+                    value-field="agentId" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

@@ -1,4 +1,8 @@
 <script lang="tsx" setup>
+    import { commissionShareRatio, createAgent, resetPassword, transferSubordinate, agentDetails } from './components';
+    import { IconButton } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { DataTableColumns, DialogReactive, NSpace, NSwitch } from 'naive-ui';
     import {
         deleteAgent,
         getAgentCommissionRate,
@@ -8,13 +12,8 @@
         putupdateGoogleVerificationCodeAgent,
         putupdateStatusAgent,
     } from '@/api';
-    import { IconButton } from '@/components/custom';
-    import { useList } from '@/hooks';
-    import { DataTableColumns, DialogReactive, NSpace, NSwitch } from 'naive-ui';
-    import { commissionShareRatio, createAgent, resetPassword, transferSubordinate } from './components';
 
     const { t } = useI18n();
-    const router = useRouter();
 
     const params = ref<Request_API.FindMerchanAgenttListParams>({
         pageNum: 1,
@@ -26,6 +25,9 @@
         userName: '',
         includeSubordinates: false,
     });
+
+    const agentDetailData = ref<Request_API.FindMerchanAgenttListRes>();
+    const agentDetailsShow = ref(false);
 
     const {
         rowKey,
@@ -53,8 +55,17 @@
     };
 
     //查看详情
-    const handleShowDetails = (rowData: any) => {
-        router.push('/agentCenter/threeTierAgency/agentDetails?agentAccount=' + rowData.agentAccount);
+    const handleShowDetails = async (rowData: any) => {
+        rowData.loading = true;
+        try {
+            // const { datas } = await getAgentRelationships({
+            //     params: { agentAccount: rowData.agentAccount },
+            // });
+            agentDetailData.value = rowData;
+            agentDetailsShow.value = true;
+        } finally {
+            rowData.loading = false;
+        }
     };
 
     const columns: DataTableColumns<Request_API.FindMerchanAgenttListRes> = [
@@ -63,7 +74,7 @@
             multiple: false,
             align: 'center',
             fixed: 'left',
-            width: 60,
+            width: 50,
             disabled(row: Request_API.FindMerchanAgenttListRes) {
                 return row.isDel;
             },
@@ -175,7 +186,7 @@
                             <IconButton
                                 disabled={rowData.isDel}
                                 text={t('佣金分成比')}
-                                icon="ant-design:setting-outlined"
+                                icon="ant-design:dollar-circle-outlined"
                                 type="success"
                                 onClick={() => setCommissionShareRatioHandle(rowData)}
                             />
@@ -368,22 +379,6 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
-                        <template #icon>
-                            <TheIcon icon="ant-design:search-outlined" :size="16" />
-                        </template>
-                        {{ $t('查询') }}
-                    </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleReset">
-                        <template #icon>
-                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                        </template>
-                        {{ $t('重置') }}
-                    </n-button>
-                </n-space>
-            </n-form-item>
         </n-space>
         <n-space inline class="mb-10" justify="start">
             <n-button type="info" @click="resetPasswordHandle">
@@ -404,6 +399,18 @@
                 </template>
                 {{ $t('创建代理') }}
             </n-button>
+            <n-button type="primary" :loading="searchLoading" @click="handleQuery">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button type="warning" :loading="resetLoading" @click="handleReset">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
         </n-space>
         <CustomdataTable
             fixedWidth
@@ -417,6 +424,7 @@
         <createAgent v-model:show="createAgentShow" @getData="getData" />
         <commissionShareRatio v-model:show="commissionShareRatioShow" :curItemdetail="curItemdetail" @getData="getData" />
         <transferSubordinate v-model:show="transferubordinateShow" :agentType="agentType" :curItemdetail="curItemdetail" @getData="getData" />
+        <agentDetails v-model:show="agentDetailsShow" :agentDetailData="agentDetailData as Request_API.FindMerchanAgenttListRes" />
     </CommonPage>
 </template>
 

@@ -68,7 +68,9 @@
         {
             type: 'selection',
             multiple: false,
+            align: 'center',
             fixed: 'left',
+            width: 50,
         },
         {
             title: t('会员账号'),
@@ -79,7 +81,7 @@
             render(row) {
                 return (
                     <NFlex justify="center" align="center">
-                        <NBadge dot type={row.status.toString() === '0' ? 'error' : 'success'} processing></NBadge>
+                        <NBadge dot type={!row.status ? 'error' : 'success'} processing></NBadge>
                         <span class="leading-1">{row.memberAccount}</span>
                     </NFlex>
                 );
@@ -341,13 +343,13 @@
     //打码清零
     const clearTurnover = async () => {
         const res = await memberClearTurnover(checkedRowKeys.value[0]);
-        window.$message?.success(t(res.message), { duration: 1000 });
+        window.$notification?.success({ title: res.message, duration: 1000 });
     };
 
     //解绑银行卡认证
     const unbindBankCard = async () => {
         const res = await memberUnbundleRealName(checkedRowKeys.value[0]);
-        window.$message?.success(t(res.message), { duration: 1000 });
+        window.$notification?.success({ title: res.message, duration: 1000 });
     };
     //重置提现密码
     const resetWithdrawalPasswordShow = ref(false);
@@ -401,7 +403,6 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('代理线')">
                     <CustomInput v-model:value="params.basicAgent" />
                 </n-form-item>
-
                 <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
     import { useClipboard, useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { IconButton } from '@/components/custom';
 
     interface Props {
         show: boolean;
@@ -31,6 +30,10 @@
     const { formRef } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
 
+    const userTitle = computed(() =>
+        props.curItemdetail.agentLevel === 3 ? t('总代账号') : props.curItemdetail.agentLevel === 4 ? t('区域代理账号') : t('基层代理账号'),
+    );
+
     const close = () => initParams();
     const handleInit = () => {
         params.value.password = props.curItemdetail.password;
@@ -49,30 +52,14 @@
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params">
             <n-result status="success" :title="t('创建成功')">
-                <n-row class="f-c-c mt-20">
-                    <n-col :span="10">
-                        <n-form-item :label="$t('代理账号')" path="agentAccount">
-                            {{ params.agentAccount }}
-                        </n-form-item>
-                    </n-col>
-                    <n-col :span="4" class="ml-8">
-                        <n-form-item>
-                            <IconButton icon="ant-design:copy-outlined" :text="t('抄袭')" type="success" @click="copy(params.agentAccount)" />
-                        </n-form-item>
-                    </n-col>
-                </n-row>
-                <n-row class="f-c-c">
-                    <n-col :span="10">
-                        <n-form-item :label="$t('登录密码')" path="password">
-                            {{ params.password }}
-                        </n-form-item>
-                    </n-col>
-                    <n-col :span="4" class="ml-8">
-                        <n-form-item>
-                            <IconButton icon="ant-design:copy-outlined" :text="t('抄袭')" type="success" @click="copy(params.password)" />
-                        </n-form-item>
-                    </n-col>
-                </n-row>
+                <n-form-item :label="userTitle" path="agentAccount">
+                    <n-input :value="params.agentAccount" type="text" readonly />
+                    <IconButton class="ml-10" icon="ant-design:copy-outlined" :text="t('复制')" type="success" @click="copy(params.agentAccount)" />
+                </n-form-item>
+                <n-form-item :label="$t('登录密码')" path="password">
+                    <n-input :value="params.password" type="text" readonly />
+                    <IconButton class="ml-10" icon="ant-design:copy-outlined" :text="t('复制')" type="success" @click="copy(params.password)" />
+                </n-form-item>
             </n-result>
             <n-space justify="center">
                 <n-button type="success" @click="showModal = false">
