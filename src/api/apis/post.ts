@@ -553,3 +553,7 @@ export const postagentSubordinateCommissions = makeRequest({
     url: AGENT_PREFIX + 'agent/commission/subordinate/list',
     method: METHODS,
 });
+export const postgetBankCardManagement = makeRequest<Request_API.GetBankCardManagementRes, Request_API.GetBankCardManagementParams>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/getBankCardManagement',
+    method: METHODS,
+});
