@@ -63,7 +63,7 @@
             multiple: false,
             align: 'center',
             fixed: 'left',
-            width: 60,
+            width: 50,
             disabled(row: Request_API.FindMerchanAgenttListRes) {
                 return row.isDel;
             },

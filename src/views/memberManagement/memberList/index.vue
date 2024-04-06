@@ -68,7 +68,9 @@
         {
             type: 'selection',
             multiple: false,
+            align: 'center',
             fixed: 'left',
+            width: 50,
         },
         {
             title: t('会员账号'),
