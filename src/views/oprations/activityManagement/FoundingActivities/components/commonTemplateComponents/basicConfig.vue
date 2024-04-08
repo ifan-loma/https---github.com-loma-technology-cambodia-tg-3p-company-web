@@ -172,7 +172,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="detailUrl">
-                    <n-input v-model:value="params.detailUrl" :max="200" />
+                    <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
