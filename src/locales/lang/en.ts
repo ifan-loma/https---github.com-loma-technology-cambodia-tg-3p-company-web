@@ -580,6 +580,11 @@ const enlang = {
     请输入已交保证金: 'Please enter the deposit paid',
     无: 'None',
     有: 'Have',
+    平台代理: 'Platform agent',
+    一代: 'Generation',
+    二代: 'Second generation',
+    三代: 'Three generations',
+    移动代理: 'Mobile agent',
 };
 
 export { enlang };

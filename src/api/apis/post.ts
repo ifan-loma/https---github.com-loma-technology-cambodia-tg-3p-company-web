@@ -553,3 +553,9 @@ export const postagentSubordinateCommissions = makeRequest({
     url: AGENT_PREFIX + 'agent/commission/subordinate/list',
     method: METHODS,
 });
+
+//代理中心-》无限代理-》获取代理列表
+export const queryAgentGetAll = makeRequest({
+    url: AGENT_PREFIX + 'agent/getAll',
+    method: METHODS,
+});
