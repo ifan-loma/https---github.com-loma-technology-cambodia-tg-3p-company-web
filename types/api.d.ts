@@ -2027,12 +2027,12 @@ declare namespace Request_API {
         agentSuperiorAccount?: string;
         agentName?: string;
         updatedBy?: string;
-        agentWithdrawalRejectMin?: number;
-        agentWithdrawalRejectMax?: number;
-        agentWithdrawalSuccessMin?: number;
-        agentWithdrawalSuccessMax?: number;
-        numberAgentWithdrawalMin?: number;
-        numberAgentWithdrawalMax?: number;
+        agentWithdrawalRejectMin?: number | string;
+        agentWithdrawalRejectMax?: number | string;
+        agentWithdrawalSuccessMin?: number | string;
+        agentWithdrawalSuccessMax?: number | string;
+        numberAgentWithdrawalMin?: number | string;
+        numberAgentWithdrawalMax?: number | string;
     }
 
     // 响应接口
