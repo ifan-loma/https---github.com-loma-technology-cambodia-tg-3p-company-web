@@ -12,7 +12,7 @@
     }
     interface Props {
         show: boolean;
-        curItemdetail: currentItem;
+        curItemdetail: currentItem | any;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
