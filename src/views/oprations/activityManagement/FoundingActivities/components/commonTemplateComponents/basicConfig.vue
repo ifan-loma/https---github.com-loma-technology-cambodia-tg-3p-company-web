@@ -23,8 +23,15 @@
     const { t } = useI18n();
     const router = useRoute();
     const activityType = ref(Number(router.query.activityType) || '');
+    const selectAll = ref(false);
 
     const emit = defineEmits<Emits>();
+
+    const deviceList = [
+        { id: 1, label: t('PC') },
+        { id: 2, label: t('App') },
+        { id: 3, label: t('H5') },
+    ];
 
     const params = ref({
         activityName: '',
@@ -40,6 +47,7 @@
         status: 1,
         id: null,
         fileKey: '',
+        showDevice: [] as any,
     });
 
     const { formRef, validate } = useCustomForm();
@@ -75,10 +83,11 @@
     };
 
     const generateParams = () => {
-        if (props) {
-            for (const key in params.value) {
-                params.value[key] = props.curItemdetail[key];
-            }
+        if (!props.curItemdetail.id) {
+            return;
+        }
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail[key];
         }
         if (params.value.periodType) {
             showTime.value = params.value.showDatetimeStart !== '' ? params.value.showDatetimeStart : null;
@@ -94,6 +103,16 @@
                 params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== ''
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
+        }
+
+        const showDevice = props.curItemdetail.showDevice;
+        if (props.curItemdetail.activeType === 2 && showDevice) {
+            if (typeof showDevice === 'string') {
+                params.value.showDevice = showDevice.split(',').map((item: string) => Number(item));
+            } else {
+                params.value.showDevice = showDevice;
+            }
+            selectAll.value = params.value.showDevice.length == deviceList.length;
         }
     };
 
@@ -112,6 +131,13 @@
         params.value.showDatetimeStart = v;
     };
 
+    const handleChange = () => {
+        selectAll.value = params.value.showDevice.length === deviceList.length;
+    };
+    const toggleAll = () => {
+        params.value.showDevice = selectAll.value ? deviceList.map(venue => venue.id) : [];
+    };
+
     const resetDate = () => {
         rangeShowtime.value = null;
         rangeActivityTime.value = null;
@@ -127,9 +153,11 @@
         return ts < Date.now();
     };
 
-    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
-
     watch(() => params.value, updateParentData, { deep: true });
+
+    watchEffect(() => {
+        props.curItemdetail.id && generateParams();
+    });
 
     defineExpose({
         validate,
@@ -150,6 +178,18 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="detailUrl">
                     <n-input v-model:value="params.detailUrl" />
+                </n-form-item-gi>
+            </n-grid>
+            <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
+                <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
+                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
+                    <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
+                        <n-space>
+                            <n-checkbox v-for="item in deviceList" :key="item.label" :value="item.id">
+                                {{ item.label }}
+                            </n-checkbox>
+                        </n-space>
+                    </n-checkbox-group>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
