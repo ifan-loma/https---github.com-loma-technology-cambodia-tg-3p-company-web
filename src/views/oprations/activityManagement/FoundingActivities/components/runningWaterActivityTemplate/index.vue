@@ -25,7 +25,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
-            fileUrl: '',
+            fileKey: '',
             showDevice: [] as number[],
         },
         rule: {
@@ -74,10 +74,7 @@
             setLoading(true);
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
-                    console.log('tab-', tab);
-                    if (tab['showDevice']) {
-                        tab['showDevice'] = tab['showDevice'].toString();
-                    }
+                    if (tab['showDevice']) tab['showDevice'] = tab['showDevice'].toString();
                     return { ...acc, ...tab };
                 }, {});
                 await saveTemplate({ params: allData });

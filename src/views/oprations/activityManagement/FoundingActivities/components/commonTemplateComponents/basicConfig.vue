@@ -44,8 +44,6 @@
 
     const { formRef, validate } = useCustomForm();
 
-    // console.log(XLSX);/.
-
     const rules: FormRules = {
         activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
         detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
@@ -67,7 +65,6 @@
             },
             filename: `${t('活动会员模板')}.xlsx`,
             json2sheetOpts: {
-                // 指定顺序
                 header: ['name'],
             },
         });
@@ -103,20 +100,16 @@
     const updateActivityTimeRange = (v: string[] | string) => {
         params.value.activityTimeStart = v[0] + ' 00:00:00';
         params.value.activityTimeEnd = v[1] + ' 23:59:59';
-        updateParentData();
     };
     const updateShowtimeRange = (v: string[] | string) => {
         params.value.showDatetimeStart = v[0] + ' 00:00:00';
         params.value.showDatetimeEnd = v[1] + ' 23:59:59';
-        updateParentData();
     };
     const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;
-        updateParentData();
     };
     const updateShowtimeRange2 = (v: string) => {
         params.value.showDatetimeStart = v;
-        updateParentData();
     };
 
     const resetDate = () => {
@@ -128,7 +121,6 @@
         params.value.activityTimeEnd = '';
         params.value.showDatetimeStart = '';
         params.value.showDatetimeEnd = '';
-        updateParentData();
     };
 
     const disablePreviousDate = (ts: number) => {
@@ -136,6 +128,8 @@
     };
 
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
+
+    watch(() => params.value, updateParentData, { deep: true });
 
     defineExpose({
         validate,
@@ -147,7 +141,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="activityName">
-                    <n-input v-model:value="params.activityName" @update:value="updateParentData" :maxlength="20" :placeholder="$t('不超过20个字')" />
+                    <n-input v-model:value="params.activityName" :maxlength="20" :placeholder="$t('不超过20个字')" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动主标题')" :required="true" path="mainTitleCn">
                     <n-input v-model:value="params.mainTitleCn" :maxlength="20" :placeholder="$t('不超过20个字')" />

@@ -110,6 +110,8 @@
         // : window.$message?.error('Cant add more than 10 rows');
     };
 
+    watch(() => params.value, updateParentData, { deep: true });
+
     defineExpose({
         validate,
     });
@@ -120,17 +122,12 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动api')" :required="true" path="activeVenues">
-                    <n-select
-                        v-model:value="params.activeVenues"
-                        :options="gameVenueList"
-                        label-field="gameVenueNameCn"
-                        value-field="id"
-                        @update:value="updateParentData" />
+                    <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueNameCn" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" @update:value="updateParentData" />
+                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
@@ -140,7 +137,7 @@
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" :remote="true" />
+                <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />
             </n-space>
         </CustomForm>
     </n-card>
