@@ -83,9 +83,6 @@
     };
 
     const generateParams = () => {
-        if (!props.curItemdetail.id) {
-            return;
-        }
         for (const key in params.value) {
             params.value[key] = props.curItemdetail[key];
         }
@@ -153,11 +150,9 @@
         return ts < Date.now();
     };
 
-    watch(() => params.value, updateParentData, { deep: true });
+    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    watchEffect(() => {
-        props.curItemdetail.id && generateParams();
-    });
+    watch(() => params.value, updateParentData, { deep: true });
 
     defineExpose({
         validate,
