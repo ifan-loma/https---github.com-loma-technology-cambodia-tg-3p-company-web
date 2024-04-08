@@ -62,8 +62,6 @@
         showNextTitle.value.push({ agentId: rowData.agentId, agentAccount: rowData.agentAccount });
     };
     const handlePrevious = async (rowData: any) => {
-        console.log('showNextTitle', showNextTitle.value);
-        console.log('rowData', rowData);
         showNextTitle.value.pop();
         if (showNextTitle.value.length) {
             _postagentSubordinateCommissions(rowData.agentId);
@@ -269,7 +267,7 @@
             },
         },
     ];
-    const columnsSubordinate: DataTableColumns<Request_API.AgentCommissionsRes> = [
+    const subordinateColumns: DataTableColumns<Request_API.AgentCommissionsRes> = [
         {
             type: 'selection',
             align: 'center',
@@ -424,7 +422,6 @@
 
     const handleReleaseOperation = (rowData: any, operationCode: number) => {
         const data = { commissionAmount: rowData.commissionAmount, operationCode: operationCode, id: rowData.id };
-
         curItemdetail.value = data as any;
         showModel.value = true;
     };
@@ -455,6 +452,8 @@
         handleReset;
         initRange();
         dataType.value = 'today';
+        showNextTitle.value = [];
+        subordinateList.value = [];
     };
 
     const initRange = () => {
@@ -517,7 +516,7 @@
         <template v-if="showNextTitle.length">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
-                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious">
+                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious(item)">
                         {{ item.agentAccount }}
                     </n-breadcrumb-item>
                     <n-breadcrumb-item>{{ showNextTitle[showNextTitle.length - 1].agentAccount }}</n-breadcrumb-item>
@@ -532,7 +531,7 @@
                 :pagination="pagination"
                 :single-line="false"
                 :loading="tableLoading"
-                :columns="columnsSubordinate"
+                :columns="subordinateColumns"
                 :remote="true"
                 :data="subordinateList" />
         </template>

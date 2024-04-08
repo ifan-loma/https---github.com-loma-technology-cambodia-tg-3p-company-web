@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { getDepositList } from '@/api';
+    import { getDepositList, postexportDepositReport } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
@@ -30,22 +30,13 @@
         rechargeChannels: '',
     });
 
-    const {
-        range,
-        tableLoading,
-        handleReset,
-        pagination,
-        searchLoading,
-        handleQuery,
-        resetLoading,
-        handleupdateRange,
-        exportLoading,
-        handleExporttable,
-    } = useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
-        params,
-        queryMethod: getDepositList,
-        rangeOptions: ['fromDate', 'toDate'],
-    });
+    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange, exportLoading, Export } =
+        useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
+            params,
+            queryMethod: getDepositList,
+            exportMethod: postexportDepositReport,
+            rangeOptions: ['fromDate', 'toDate'],
+        });
 
     const dataList = ref([
         {
@@ -225,9 +216,9 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable('押金充值审核.xlsx')">
+            <n-button type="default" :loading="exportLoading" @click="Export">
                 <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" />
+                    <TheIcon icon="ant-design:export-outlined" />
                 </template>
                 {{ $t('导出') }}
             </n-button>
