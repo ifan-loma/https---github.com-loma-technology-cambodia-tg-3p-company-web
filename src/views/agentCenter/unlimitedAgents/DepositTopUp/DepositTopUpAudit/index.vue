@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { getDepositList, postexportDepositReport, postsynchronizeAgentData } from '@/api';
+    import { getDepositList, getexportDepositReport, postsynchronizeAgentData } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace, type DialogReactive } from 'naive-ui';
@@ -48,7 +48,7 @@
     } = useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
         params,
         queryMethod: getDepositList,
-        exportMethod: postexportDepositReport,
+        exportMethod: getexportDepositReport,
         rangeOptions: ['fromDate', 'toDate'],
     });
 
@@ -90,7 +90,7 @@
                 key: 'rechargeChannels',
                 align: 'center',
                 render(rowData) {
-                    return rechargeChannelsOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                    return rechargeChannelsOptions.find(item => item.value == rowData.rechargeChannels)?.label;
                 },
             },
             {
@@ -113,7 +113,7 @@
                 key: 'rechargeStatus',
                 align: 'center',
                 render(rowData) {
-                    return rechargeStatusOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                    return rechargeStatusOptions.find(item => item.value == rowData.rechargeStatus)?.label;
                 },
             },
             {
@@ -121,7 +121,7 @@
                 key: 'sourceTerminal',
                 align: 'center',
                 render(rowData) {
-                    return sourceOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                    return sourceOptions.find(item => item.value == rowData.sourceTerminal)?.label;
                 },
             },
             {
@@ -200,7 +200,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await postsynchronizeAgentData({ params: { id: id, syncRequired: !syncRequired } });
+                    await postsynchronizeAgentData({ params: { id: id, syncRequired: syncRequired } });
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     getData();
                 } finally {
