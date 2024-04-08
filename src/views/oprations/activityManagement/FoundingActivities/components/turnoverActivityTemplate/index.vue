@@ -25,7 +25,7 @@
             showDatetimeEnd: '',
             status: 1,
             showDevice: '1',
-            fileUrl: '',
+            fileKey: '',
         },
         rule: {
             activeTemplateRule: {

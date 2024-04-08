@@ -8,6 +8,7 @@
     const { t } = useI18n();
 
     const router = useRouter();
+
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
@@ -90,13 +91,14 @@
                 title: t('代理账号'),
                 key: 'agentAccName',
                 align: 'center',
-                minWidth: 160,
+                width: 150,
+                fixed: 'left',
             },
             {
                 title: t('代理级别'),
                 key: 'agentLevel',
                 align: 'center',
-                width: 120,
+                width: 100,
                 render(row: any) {
                     return AGENTLEVEL[row.agentLevel] ?? '-';
                 },
@@ -105,56 +107,56 @@
                 title: t('上级代理'),
                 key: 'parentAgentAccName',
                 align: 'center',
-                width: 160,
+                width: 150,
             },
             {
                 title: t('下级代理数'),
                 key: 'childAgentCount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('团队会员数'),
                 key: 'memberCount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('活跃玩家数'),
                 key: 'activeMemberCount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('团队充值'),
                 key: 'depositAmount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('团队提款'),
                 key: 'withdrawAmount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('团队有效投注'),
                 key: 'validBetAmount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('团队输赢'),
                 key: 'winLossAmount',
                 align: 'center',
-                width: 140,
+                width: 150,
             },
             {
                 title: t('操作'),
                 key: 'remark',
                 align: 'center',
                 fixed: 'right',
-                width: '120px',
+                width: 100,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -310,19 +312,6 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:search-outlined" :size="16" />
-                </template>
-                {{ $t('查询') }}
-            </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                </template>
-                {{ $t('重置') }}
-            </n-button>
         </n-space>
         <n-space inline class="mb-10">
             <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
@@ -361,8 +350,20 @@
                 </template>
                 {{ $t('上月') }}
             </n-button>
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

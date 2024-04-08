@@ -136,7 +136,6 @@
         } else {
             awardData.value.push(childData);
         }
-        updateParentData();
     };
     const updateParentData = () => {
         const ruleData = {
@@ -153,15 +152,13 @@
         }
     };
 
+    watch(() => params.value, updateParentData, { deep: true });
+
     defineExpose({
         validate,
     });
 
     generateParamsArray();
-    // const handleCurrentItem = (item: any) => {
-    //     curItemAwardDetail.value = {};
-    //     showModel.value = true;
-    // };
 </script>
 
 <template>
@@ -171,14 +168,14 @@
                 <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt">
                     <n-input-group>
                         <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.loginCnt" clearable @change:value="updateParentData" />
+                        <n-input-number v-model:value="params.loginCnt" clearable />
                         <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('每花费') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.costAmount" clearable @change:value="updateParentData" />
+                        <n-input-number v-model:value="params.costAmount" clearable />
                         <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
@@ -195,7 +192,7 @@
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="freeLotteryRatio">
                     <n-input-group>
-                        <n-input-number v-model:value="params.freeLotteryRatio" clearable @change:value="updateParentData" />
+                        <n-input-number v-model:value="params.freeLotteryRatio" clearable />
                         <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
