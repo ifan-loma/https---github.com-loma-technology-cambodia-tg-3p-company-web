@@ -240,14 +240,14 @@
                         v-if="params.periodType"
                         v-model:formatted-value="showTime"
                         type="datetime"
-                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
+                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateShowtimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeShowtime"
                         type="daterange"
                         value-format="yyyy-MM-dd"
-                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
+                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
@@ -255,14 +255,14 @@
                         v-if="params.periodType"
                         v-model:formatted-value="activityTime"
                         type="datetime"
-                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
+                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateActivityTimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeActivityTime"
                         type="daterange"
                         value-format="yyyy-MM-dd"
-                        :is-date-disabled="!activityType ? disablePreviousDate : undefined"
+                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
             </n-grid>
