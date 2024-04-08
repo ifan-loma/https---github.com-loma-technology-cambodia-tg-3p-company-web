@@ -12,15 +12,15 @@
     const router = useRouter();
 
     const applyTime = ref([getToday().startDate, getToday().startDate]);
-    const firstTrialCompletionTime = ref([getToday().startDate, getToday().endDate]);
+    const firstTrialCompletionTime: any = ref(null);
 
     const params = ref<Request_API.GetAllAgentOverflowListingParams>({
         pageNum: 1,
         pageSize: 20,
         applicationTimeFrom: getToday().startDate, //申请开始时间
         applicationTimeTo: getToday().endDate, //申请结束时间
-        firstTrialCompletionTimeFrom: getToday().startDate, //一审完成开始时间
-        firstTrialCompletionTimeTo: getToday().endDate, //一审完成结束时间
+        firstTrialCompletionTimeFrom: '', //一审完成开始时间
+        firstTrialCompletionTimeTo: '', //一审完成结束时间
         agentId: '', //代理账号
         orderNumber: '', //审核单号
         auditLevel: '', //审核操作
@@ -135,7 +135,7 @@
                                         router.push(
                                             `../unlimitedAgents/memberAuditDetails?type=${
                                                 row.isLocked ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details'
-                                            }&id=${row.agentId}`,
+                                            }&agentId=${row.id}`,
                                         )
                                     }>
                                     {{
@@ -157,7 +157,7 @@
                                 <NButton
                                     text
                                     type="info"
-                                    onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&id=${row.agentId}`)}>
+                                    onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&agentId=${row.agentId}`)}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
