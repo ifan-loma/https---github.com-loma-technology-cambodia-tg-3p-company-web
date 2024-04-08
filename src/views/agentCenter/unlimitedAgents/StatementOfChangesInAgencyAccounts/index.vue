@@ -48,31 +48,38 @@
         { value: 2, label: t('转账') },
         { value: 3, label: t('佣金发放') },
     ];
+
     const columns: DataTableColumns<Request_API.GetAgentAccountChangesStatementRes> = [
         {
             title: t('代理账号 '),
             key: 'agentAccount',
             align: 'center',
+            width: 200,
+            fixed: 'left',
         },
         {
             title: t('上级代理'),
             key: 'superior',
             align: 'center',
+            width: 200,
         },
         {
             title: t('代理层级'),
             key: 'agentLevel',
             align: 'center',
+            width: 200,
         },
         {
             title: t('订单号'),
             key: 'orderNo',
             align: 'center',
+            width: 200,
         },
         {
             title: t('佣金账变类型/押金账变类型'),
             key: 'accountChangeType',
             align: 'center',
+            width: 250,
             render(row: any) {
                 return accountChangeTypeList.find(r => r.value == row.accountChangeType)?.label;
             },
@@ -81,36 +88,44 @@
             title: t('账变前金额'),
             key: 'originAmount',
             align: 'center',
+            width: 200,
         },
         {
             title: t('账变金额'),
             key: 'updateAmount',
             align: 'center',
+            width: 200,
         },
         {
             title: t('账变后金额'),
             key: 'updatedAmount',
             align: 'center',
+            width: 200,
         },
         {
             title: t('账变时间'),
             key: 'operationTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('操作人'),
             key: 'operator',
             align: 'center',
+            width: 200,
         },
         {
             title: t('操作时间'),
             key: 'approvalTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('备注'),
             key: 'remark',
             align: 'center',
+            width: 150,
+            fixed: 'right',
             ellipsis: {
                 tooltip: true,
             },

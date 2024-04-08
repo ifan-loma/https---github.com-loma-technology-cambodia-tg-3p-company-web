@@ -97,7 +97,7 @@
             },
             {
                 title: t('状态'),
-                key: 'state',
+                key: '',
                 align: 'center',
                 width: 150,
                 render(row) {
@@ -151,7 +151,6 @@
     const columns = createColumns({
         review(rowData: any) {
             auditShow.value = true;
-            console.log(rowData);
         },
     });
 
