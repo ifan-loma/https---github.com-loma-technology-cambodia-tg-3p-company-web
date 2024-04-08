@@ -44,6 +44,14 @@
         }
     };
 
+    const handleEdit = (row: Request_API.activityListResult) => {
+        if (!row.activeType) return;
+        router.push({
+            path: '/oprations/activityManagement/FoundingActivities',
+            query: { id: row.activeId, activityType: row.activeType },
+        });
+    };
+
     const columns: DataTableColumns<Request_API.activityListResult> = [
         {
             title: t('活动名称'),
@@ -137,18 +145,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() =>
-                                router.push({
-                                    path: '/oprations/activityManagement/FoundingActivities',
-                                    query: { id: row.activeId, activityType: row.activeType },
-                                })
-                            }
-                            auth="edit"
-                        />
+                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleEdit(row)} auth="edit" />
                     </NSpace>
                 );
             },
@@ -190,9 +187,6 @@
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
             </n-form-item>
-            <!-- <n-form-item :label="$t('活动支持账户类型')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.onlineStatus" :options="status" />
-            </n-form-item> -->
             <n-form-item :label="$t('活动时效')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>
