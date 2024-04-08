@@ -77,13 +77,13 @@
         {
             title: t('订单号'),
             key: 'orderNo',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('代理账号'),
             key: 'agentAccount',
-            width: 100,
+            width: 200,
             align: 'center',
             render(rowData: any) {
                 const handleClick = rowData.directAgent ? handleSubordinateList.bind(null, rowData) : () => void 0;
@@ -103,49 +103,49 @@
         {
             title: t('应发放日期'),
             key: 'releaseDate',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('活跃会员数'),
             key: 'activeMember',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.activeMember - row2.activeMember,
         },
         {
             title: t('会员输赢'),
             key: 'memberWinning',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.memberWinning - row2.memberWinning,
         },
         {
             title: t('发放福利'),
             key: 'providingBenefit',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.providingBenefit - row2.providingBenefit,
         },
         {
             title: t('充值成功金额'),
             key: 'topUpSucAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.topUpSucAmount - row2.topUpSucAmount,
         },
         {
             title: t('提现成功金额'),
             key: 'withdrawalSucAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.withdrawalSucAmount - row2.withdrawalSucAmount,
         },
         {
             title: t('代理实际盈亏'),
             key: 'actualProfit',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.actualProfit - row2.actualProfit,
             render(row: Request_API.AgentCommissionsRes) {
                 return <span style={{ color: row.actualProfit > 0 ? 'green' : '#ef2c2c' }}>{row.actualProfit}</span>;
@@ -154,26 +154,26 @@
         {
             title: t('佣金比例'),
             key: 'commissionRate',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('佣金'),
             key: 'commissionAmount',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('押金本金'),
             key: 'depositAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.depositAmount - row2.depositAmount,
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 100,
+            width: 200,
             align: 'center',
             render(rowData) {
                 let type, text;
@@ -210,7 +210,7 @@
         {
             title: t('发放时间'),
             key: 'approvalTime',
-            width: 100,
+            width: 200,
             align: 'center',
         },
 
@@ -221,10 +221,6 @@
             fixed: 'right',
             width: 150,
             render(rowData) {
-                // if (!rowData.directAgent || !rowData.operation) {
-                //     return null;
-                // }
-
                 return (
                     <NSpace justify="center">
                         {rowData.operation.map((item, index) => {
@@ -259,7 +255,6 @@
                                     break;
                                 }
                             }
-
                             return <IconButton key={index} text={t(text)} icon={icon} type={type} onClick={fn} />;
                         })}
                     </NSpace>
@@ -276,13 +271,13 @@
         {
             title: t('订单号'),
             key: 'orderNo',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('代理账号'),
             key: 'agentAccount',
-            width: 100,
+            width: 200,
             align: 'center',
             render(rowData: any) {
                 const handleClick = rowData.directAgent ? handleSubordinateList.bind(null, rowData) : () => void 0;
@@ -296,7 +291,7 @@
         {
             title: t('上级代理'),
             key: 'superiors',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
@@ -308,49 +303,49 @@
         {
             title: t('应发放日期'),
             key: 'releaseDate',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('活跃会员数'),
             key: 'activeMember',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.activeMember - row2.activeMember,
         },
         {
             title: t('会员输赢'),
             key: 'memberWinning',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.memberWinning - row2.memberWinning,
         },
         {
             title: t('发放福利'),
             key: 'providingBenefit',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.providingBenefit - row2.providingBenefit,
         },
         {
             title: t('充值成功金额'),
             key: 'topUpSucAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.topUpSucAmount - row2.topUpSucAmount,
         },
         {
             title: t('提现成功金额'),
             key: 'withdrawalSucAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.withdrawalSucAmount - row2.withdrawalSucAmount,
         },
         {
             title: t('代理实际盈亏'),
             key: 'actualProfit',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.actualProfit - row2.actualProfit,
             render(row: Request_API.AgentCommissionsRes) {
                 return <span style={{ color: row.actualProfit > 0 ? 'green' : '#ef2c2c' }}>{row.actualProfit}</span>;
@@ -359,26 +354,26 @@
         {
             title: t('佣金比例'),
             key: 'commissionRate',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('佣金'),
             key: 'commissionAmount',
-            width: 100,
+            width: 200,
             align: 'center',
         },
         {
             title: t('押金本金'),
             key: 'depositAmount',
             align: 'center',
-            width: 100,
+            width: 200,
             sorter: (row1, row2) => row1.depositAmount - row2.depositAmount,
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 100,
+            width: 200,
             align: 'center',
             render(rowData) {
                 let type, text;
@@ -415,7 +410,7 @@
         {
             title: t('发放时间'),
             key: 'approvalTime',
-            width: 100,
+            width: 200,
             align: 'center',
         },
     ];
@@ -425,11 +420,13 @@
         curItemdetail.value = data as any;
         showModel.value = true;
     };
+
     const handleClearOperation = (rowData: any, operationCode: number) => {
         const data = { operationCode: operationCode, id: rowData.id, commissionAmount: rowData.commissionAmount, agentAccount: rowData.agentAccount };
         curItemdetail.value = data as any;
         showClearModel.value = true;
     };
+
     const handleOperation = (id: number, operationCode: number, content: string) => {
         const dialog = window.$dialog?.error({
             title: t('提示'),
@@ -448,6 +445,7 @@
             },
         }) as DialogReactive;
     };
+
     const _handleReset = () => {
         handleReset;
         initRange();
@@ -468,8 +466,8 @@
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
             return;
         } else {
-            const res = await putbatchReleaseCommission({ params: { ids: checkedrowkeys.value } });
-            window.$message?.success(t(res.message), { duration: 1000 });
+            await putbatchReleaseCommission({ params: { ids: checkedrowkeys.value } });
+            window.$message?.success(t('操作成功'), { duration: 1000 });
         }
     };
 </script>
