@@ -1,7 +1,7 @@
 import commissionShareRatio from './commissionShareRatio.vue';
 import createAgent from './createAgent.vue';
-import createAgentSuccess from './createAgentSuccess.vue';
-import resetPassword from './resetPassword/index.vue';
+import resetPassword from './resetPassword.vue';
 import transferSubordinate from './transferSubordinate.vue';
+import agentDetails from './agentDetails.vue';
 
-export { commissionShareRatio, createAgent, resetPassword, transferSubordinate, createAgentSuccess };
+export { commissionShareRatio, createAgent, resetPassword, transferSubordinate, agentDetails };

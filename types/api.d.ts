@@ -2018,4 +2018,81 @@ declare namespace Request_API {
         overflowStatus: string;
         remark: string;
     }
+    interface GetBankCardManagementParams {
+        pageNum?: number;
+        pageSize?: number;
+        bankCardNumber?: string;
+        bankName?: string;
+        agentSuperiorAccount?: string;
+        agentName?: string;
+        updatedBy?: string;
+        agentWithdrawalRejectMin?: number;
+        agentWithdrawalRejectMax?: number;
+        agentWithdrawalSuccessMin?: number;
+        agentWithdrawalSuccessMax?: number;
+        numberAgentWithdrawalMin?: number;
+        numberAgentWithdrawalMax?: number;
+    }
+
+    // 响应接口
+    interface GetBankCardManagementRes {
+        agentName: string;
+        agentSuperiorName: string;
+        agentWithdrawalReject: number;
+        agentWithdrawalSuccess: number;
+        bankCardStatus: number;
+        bankName: string;
+        bindStatus: number;
+        cardNumber: string;
+        createdTime: string;
+        id: number;
+        lastWithdrawalTime: string;
+        mostRecentOperator: string;
+        totalAmountWithdrawn: number;
+        loading?: boolean;
+    }
+
+    interface UpdateByBindingStatusParams {
+        id?: number | null;
+        bankCardStatus?: number;
+        bindStatus?: number;
+        remarks?: string;
+    }
+
+    interface GetDepositListRes {
+        id: number;
+
+        /*订单号 */
+        orderNumber: string;
+
+        /*代理账号 */
+        agentAccount: string;
+
+        /*渠道订单号 */
+        channelOrderNumber: number;
+
+        /*充值方式 */
+        rechargeMethods: number;
+
+        /*充值渠道 */
+        rechargeChannels: number;
+
+        /*充值金额 */
+        rechargeAmount: number;
+
+        /*申请时间 */
+        applyingDate: Record<string, unknown>;
+
+        /*到账时间 */
+        accountingDate: Record<string, unknown>;
+
+        /*充值状态 */
+        rechargeStatus: number;
+
+        /*来源终端 */
+        sourceTerminal: number;
+
+        /*是否需要同步计费时间状态 */
+        syncRequired: boolean;
+    }
 }

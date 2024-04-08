@@ -94,15 +94,13 @@
         :on-after-leave="close"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
             <n-form-item :label="$t('会员账号')" path="memberAccount">{{ curItemdetail?.memberAccount }}</n-form-item>
-            <n-form-item :label="$t('手机号码')" required class="-mb-22">
-                <n-form-item path="phoneCode">
-                    <n-select v-model:value="params.phoneCode" :options="phoneCodeList" class="min-w-140" />
-                </n-form-item>
-                <n-form-item path="phoneNumber">
-                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" class="!min-w-200" />
-                </n-form-item>
+            <n-form-item :label="$t('手机号码')" path="phoneNumber">
+                <n-input-group>
+                    <n-select class="w-300" v-model:value="params.phoneCode" :options="phoneCodeList" />
+                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" />
+                </n-input-group>
             </n-form-item>
         </CustomForm>
     </CustomModal>

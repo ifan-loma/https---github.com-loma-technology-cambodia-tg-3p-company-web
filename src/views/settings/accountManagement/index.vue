@@ -1,5 +1,13 @@
 <script lang="tsx" setup>
-    import { getRolesList, getfindUsers, postReset2FA, postTurnonoff2FA, postbatchReset2FA, postbatchturnoff2FA, postbatchturnon2FA } from '@/api';
+    import {
+        getfindRolesForMerchantId,
+        getfindUsers,
+        postReset2FA,
+        postTurnonoff2FA,
+        postbatchReset2FA,
+        postbatchturnoff2FA,
+        postbatchturnon2FA,
+    } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
@@ -161,21 +169,31 @@
                 align: 'center',
                 width: 150,
                 fixed: 'right',
+
                 render(row) {
                     return (
                         <NSpace justify="center">
-                            <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                            {row.roleId !== '2' && (
+                                <>
+                                    <IconButton
+                                        text={t('编辑')}
+                                        icon="ant-design:edit-outlined"
+                                        type="primary"
+                                        onClick={() => handleShowModal(row)}
+                                    />
+                                    <IconButton
+                                        text={t('修改登录密码')}
+                                        icon="ant-design:setting-filled"
+                                        type="error"
+                                        onClick={() => handleResetPassword(row)}
+                                    />
+                                </>
+                            )}
                             <IconButton
                                 text={t('重置谷歌验证码')}
                                 icon="ant-design:google-outlined"
                                 type="warning"
-                                onClick={() => handleMap.reset({ params: { userId: row.userId, status: Number(!row.status) } })}
-                            />
-                            <IconButton
-                                text={t('修改登录密码')}
-                                icon="ant-design:setting-filled"
-                                type="error"
-                                onClick={() => handleResetPassword(row)}
+                                onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.status) } })}
                             />
                         </NSpace>
                     );
@@ -192,7 +210,7 @@
         async handleStatus(rowData) {
             rowData.loading = true;
             try {
-                await postTurnonoff2FA({ params: { userId: rowData.userId, status: Number(!rowData.twoFaEnabled) } });
+                await postTurnonoff2FA({ params: { userId: rowData.id, status: Number(!rowData.twoFaEnabled) } });
                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 rowData.twoFaEnabled = !rowData.twoFaEnabled;
             } finally {
@@ -229,7 +247,7 @@
     };
 
     const _getRoleList = async () => {
-        const { datas } = await getRolesList();
+        const { datas } = await getfindRolesForMerchantId();
         roleListData.value = datas.data;
     };
 

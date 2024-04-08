@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-07 18:51:44
+ * @LastEditTime: 2024-04-06 10:02:44
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\quotaManagement\index.vue
 -->
@@ -49,24 +49,9 @@
             align: 'center',
         },
         {
-            title: t('层级 '),
+            title: t('层级'),
             key: 'agentLevel',
             align: 'center',
-            render(row: Request_API.GetAllQuotaRes) {
-                switch (row.agentLevel) {
-                    case 0:
-                        return t('genearal agent');
-                    case 1:
-                        return t('regional agent');
-                    case 2:
-                        return t('basic agenty');
-                    case 3:
-                        return t('agent');
-
-                    default:
-                        return '-';
-                }
-            },
         },
         {
             title: t('代理上级账号'),
@@ -199,8 +184,8 @@
             :columns="columns"
             :data="dataList"
             :remote="true" />
+        <editReset v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :type="type" />
     </CommonPage>
-    <editReset v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :type="type" />
 </template>
 
 <style lang="scss" scoped></style>

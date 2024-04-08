@@ -126,3 +126,11 @@ export const putcommissionOperation = makeRequest<Request_API.commissionOperatio
     url: AGENT_PREFIX + 'agent/commission/operation',
     method: METHODS,
 });
+export const putupdateByRemarks = makeRequest<Request_API.UpdateByBindingStatusParams>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/updateByRemarks',
+    method: METHODS,
+});
+export const putupdateByCardStatus = makeRequest<Request_API.UpdateByBindingStatusParams>({
+    url: MERCHANT_PREFIX + 'bankCardManagement/updateByCardStatus',
+    method: METHODS,
+});
