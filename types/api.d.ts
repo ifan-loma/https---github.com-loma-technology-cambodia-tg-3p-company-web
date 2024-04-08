@@ -1714,11 +1714,11 @@ declare namespace Request_API {
         applicationPeriodTo?: string;
     }
     interface FindMerchanAgenttListParams extends CommonSearchParams {
-        agentLevel?: number;
+        agentLevel?: number | string;
         merchantId?: number;
         userType?: number | string;
         agentStatus?: number | string;
-        userName?: string;
+        agentUserName?: string;
         includeSubordinates?: boolean;
     }
     interface FindMerchanAgenttListRes extends ModelInterface {
@@ -2062,38 +2062,31 @@ declare namespace Request_API {
 
     interface GetDepositListRes {
         id: number;
-
-        /*订单号 */
         orderNumber: string;
-
-        /*代理账号 */
         agentAccount: string;
-
-        /*渠道订单号 */
         channelOrderNumber: number;
-
-        /*充值方式 */
         rechargeMethods: number;
-
-        /*充值渠道 */
         rechargeChannels: number;
-
-        /*充值金额 */
         rechargeAmount: number;
-
-        /*申请时间 */
         applyingDate: Record<string, unknown>;
-
-        /*到账时间 */
         accountingDate: Record<string, unknown>;
-
-        /*充值状态 */
         rechargeStatus: number;
-
-        /*来源终端 */
         sourceTerminal: number;
-
-        /*是否需要同步计费时间状态 */
         syncRequired: boolean;
+    }
+    interface GetDepositListParams {
+        memberAccount: string;
+        orderNumber: string;
+        channelOrderNumber: string;
+        rechargeChannels: string;
+        rechargeStatus: number;
+        rechargeAmount: string;
+        rechargeMethod: number;
+        fromDate: string;
+        toDate: string;
+        pageNum: number;
+        pageSize: number;
+        timeFrame: number;
+        source: number;
     }
 }

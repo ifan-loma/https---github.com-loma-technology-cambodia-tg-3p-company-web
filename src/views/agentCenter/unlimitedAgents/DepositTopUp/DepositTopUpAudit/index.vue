@@ -7,48 +7,36 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { getDepositList } from '@/api';
+    import { getDepositList, postexportDepositReport } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    interface paramsType {
-        memberAccount: string;
-        orderNumber: string;
-        channelOrderNumber: string;
-        rechargeChannels: string;
-        source: string;
-        rechargeStatus: string | number;
-        rechargeAmount: string;
-        rechargeMethods: string | number;
-        timeType: string | number;
-        operationStartDate: string;
-        operationEndDate: string;
-    }
-
-    const params = ref<paramsType>({
+    const params = ref<Request_API.GetDepositListParams>({
         pageNum: 1,
         pageSize: 20,
+        timeFrame: 1,
+        rechargeMethod: 1,
+        rechargeStatus: 1,
+        memberAccount: '',
+        channelOrderNumber: '',
+        fromDate: '',
+        toDate: '',
+        source: 1,
+        rechargeAmount: '',
+        orderNumber: '',
+        rechargeChannels: '',
     });
 
-    const {
-        range,
-        tableLoading,
-        handleReset,
-        pagination,
-        searchLoading,
-        handleQuery,
-        resetLoading,
-        handleupdateRange,
-        exportLoading,
-        handleExporttable,
-    } = useList<paramsType, Request_API.GetDepositListRes>({
-        params,
-        queryMethod: getDepositList,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
-    });
+    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange, exportLoading, Export } =
+        useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
+            params,
+            queryMethod: getDepositList,
+            exportMethod: postexportDepositReport,
+            rangeOptions: ['fromDate', 'toDate'],
+        });
 
     const dataList = ref([
         {
@@ -63,61 +51,64 @@
                 title: t('序号'),
                 key: 'key',
                 align: 'center',
+                render(_, index) {
+                    return index + 1;
+                },
             },
             {
                 title: t('订单号 '),
-                key: 'operationType',
+                key: 'orderNumber',
                 align: 'center',
             },
             {
                 title: t('代理账号'),
-                key: 'operationDescription',
+                key: 'agentAccount',
                 align: 'center',
             },
             {
                 title: t('渠道订单号'),
-                key: 'operated',
+                key: 'channelOrderNumber',
                 align: 'center',
             },
             {
                 title: t('充值方式'),
-                key: 'operationTime',
+                key: 'rechargeMethods',
                 align: 'center',
             },
             {
                 title: t('充值渠道'),
-                key: 'operationBefore',
+                key: 'rechargeChannels',
                 align: 'center',
             },
             {
                 title: t('充值金额'),
-                key: 'operationBefore',
+                key: 'rechargeAmount',
                 align: 'center',
             },
             {
                 title: t('申请时间'),
-                key: 'status',
+                key: 'applyingDate',
                 align: 'center',
             },
             {
                 title: t('到账时间'),
-                key: 'operationBefore',
+                key: 'accountingDate',
                 align: 'center',
             },
             {
                 title: t('充值状态'),
-                key: 'operationBefore',
+                key: 'rechargeStatus',
                 align: 'center',
             },
             {
                 title: t('来源终端'),
-                key: 'operationBefore',
+                key: 'sourceTerminal',
                 align: 'center',
             },
             {
                 title: t('操作'),
                 fixed: 'right',
-                key: 'operationBefore',
+                key: 'id',
                 align: 'center',
                 render() {
                     return (
@@ -130,25 +121,51 @@
         ];
     };
     const columns = createColumns();
-
-    const rechargeChannelsOptions = [];
-
-    const sourceOptions = [];
-
-    const rechargeStatusOptions = [];
-
+    const rechargeChannelsOptions = [
+        { value: 1, label: t('全部') },
+        { value: 2, label: t('网银充值-') },
+        { value: 3, label: t('银行卡充值-') },
+        { value: 4, label: t('扫码充值') },
+        { value: 5, label: t('点卡充值') },
+        { value: 6, label: t('充值') },
+        { value: 1, label: t('全部') },
+    ];
+    const sourceOptions = [
+        { value: 1, label: t('全部') },
+        { value: 2, label: t('PC') },
+        { value: 3, label: t('H5') },
+        { value: 4, label: t('Android') },
+        { value: 5, label: t('iOS') },
+        { value: 6, label: t('iPAD') },
+    ];
+    const rechargeStatusOptions = [
+        { value: 1, label: t('全部') },
+        { value: 2, label: t('充值失败-') },
+        { value: 3, label: t('待处理') },
+        { value: 4, label: t('成功') },
+        { value: 5, label: t('掉单') },
+        { value: 6, label: t('订单取消') },
+        { value: 7, label: t('订单超时') },
+        { value: 8, label: t('已付款') },
+    ];
+    const rechargeMethodsOptions = [
+        { value: 1, label: t('全部') },
+        { value: 2, label: t('微信') },
+        { value: 3, label: t('支付宝') },
+        { value: 4, label: t('QQ-QQ') },
+        { value: 5, label: t('银联') },
+        { value: 6, label: t('网银') },
+    ];
     const timeTypeOptions = [
         {
-            label: '申请时间',
+            label: '到账时间',
             value: 1,
         },
         {
-            label: '到账时间',
+            label: '申请时间',
             value: 2,
         },
     ];
-
-    const rechargeMethodsOptions = [];
 </script>
 
 <template>
@@ -176,10 +193,10 @@
                 <n-input v-model:value="params.rechargeAmount" pair separator="-" class="!w-240" />
             </n-form-item>
             <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.rechargeMethods" :options="rechargeMethodsOptions" class="w-160"></n-select>
+                <n-select v-model:value="params.rechargeMethod" :options="rechargeMethodsOptions" class="w-160"></n-select>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.timeType" :options="timeTypeOptions" class="w-120"></n-select>
+                <n-select v-model:value="params.timeFrame" :options="timeTypeOptions" class="w-120"></n-select>
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
@@ -199,9 +216,9 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable('押金充值审核.xlsx')">
+            <n-button type="default" :loading="exportLoading" @click="Export">
                 <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" />
+                    <TheIcon icon="ant-design:export-outlined" />
                 </template>
                 {{ $t('导出') }}
             </n-button>

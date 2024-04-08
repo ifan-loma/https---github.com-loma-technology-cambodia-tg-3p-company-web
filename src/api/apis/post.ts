@@ -563,3 +563,7 @@ export const postgetBankCardManagement = makeRequest<Request_API.GetBankCardMana
     url: MERCHANT_PREFIX + 'bankCardManagement/getBankCardManagement',
     method: METHODS,
 });
+export const postexportDepositReport = makeRequest<Request_API.GetDepositListParams, null>({
+    url: AGENT_PREFIX + 'agent/deposit/audit/export',
+    method: METHODS,
+});
