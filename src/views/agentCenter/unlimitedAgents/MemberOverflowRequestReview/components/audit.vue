@@ -7,7 +7,7 @@
     interface Props {
         show: boolean;
         title: string;
-        id: number;
+        id: string;
         auditStatus: string;
     }
     interface Emits {
@@ -17,7 +17,7 @@
 
     const props = withDefaults(defineProps<Props>(), {
         show: true,
-        id: 0,
+        id: '',
         auditStatus: '',
     });
 
@@ -27,7 +27,7 @@
 
     const PARAMS: Request_API.overflowActionUpdateGarams = {
         id: 0,
-        overflowStatus: '',
+        overflowStatus: 0,
         remark: '',
     };
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
@@ -51,10 +51,15 @@
             setModalLoading(false);
         }
     };
+
+    const handleInit = () => {
+        params.value.id = Number(props.id);
+        params.value.overflowStatus = Number(props.auditStatus);
+    };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="props.title" class="w-500" @submit="submit">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="props.title" class="w-500" @submit="submit" :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
             <n-form-item :label="$t('备注')" path="remark">
                 <n-input v-model:value="params.remark" type="textarea" :maxlength="200" :placeholder="$t('请输入备注')"></n-input>
