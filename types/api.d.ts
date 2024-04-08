@@ -1966,20 +1966,20 @@ declare namespace Request_API {
     }
 
     interface GetAllAgentOverflowListingParams {
-        pageNum: number;
-        pageSize: number;
-        applicationTimeFrom: string;
-        applicationTimeTo: string;
-        firstTrialCompletionTimeFrom: string;
-        firstTrialCompletionTimeTo: string;
-        agentId: number | string;
-        orderNumber: string;
-        auditLevel: number | string;
-        overflowStatus: string;
-        applicant: string;
-        firstInstancePeople: string;
-        isLocked: number | string;
-        overFlowAccount: number | string;
+        pageNum?: number;
+        pageSize?: number;
+        applicationTimeFrom?: string;
+        applicationTimeTo?: string;
+        firstTrialCompletionTimeFrom?: string;
+        firstTrialCompletionTimeTo?: string;
+        agentId?: number | string;
+        orderNumber?: string;
+        auditLevel?: number | string;
+        overflowStatus?: string;
+        applicant?: string;
+        firstInstancePeople?: string;
+        isLocked?: number | string;
+        overFlowAccount?: number | string;
     }
 
     interface agentOverflowAuditRes extends ModelInterface {
@@ -1988,6 +1988,7 @@ declare namespace Request_API {
         status: boolean;
     }
     interface GetAllAgentOverflowListingRes extends ModelInterface {
+        data?: any;
         agentId: number;
         orderNumber: string;
         overflowAgentId: number;
@@ -2015,7 +2016,7 @@ declare namespace Request_API {
 
     interface overflowActionUpdateGarams {
         id: number;
-        overflowStatus: string;
+        overflowStatus: number;
         remark: string;
     }
     interface GetBankCardManagementParams {
