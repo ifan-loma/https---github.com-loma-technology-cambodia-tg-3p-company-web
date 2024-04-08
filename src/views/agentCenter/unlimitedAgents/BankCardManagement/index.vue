@@ -12,10 +12,13 @@
     import { useClipboard, useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace, NSwitch } from 'naive-ui';
     import { unbind } from './components';
+    import { onlyAllowNumber } from '@/utils/common';
 
     const { t } = useI18n();
     const { copy } = useClipboard();
-
+    const agentWithdrawalReject = ref('');
+    const agentWithdrawalSuccess = ref('');
+    const numberAgentWithdrawal = ref('');
     const params = ref<Request_API.GetBankCardManagementParams>({
         pageNum: 1,
         pageSize: 20,
@@ -24,12 +27,12 @@
         agentSuperiorAccount: '',
         agentName: '',
         updatedBy: '',
-        agentWithdrawalRejectMin: 0,
-        agentWithdrawalRejectMax: 0,
-        agentWithdrawalSuccessMin: 0,
-        agentWithdrawalSuccessMax: 0,
-        numberAgentWithdrawalMin: 0,
-        numberAgentWithdrawalMax: 0,
+        agentWithdrawalRejectMin: '',
+        agentWithdrawalRejectMax: '',
+        agentWithdrawalSuccessMin: '',
+        agentWithdrawalSuccessMax: '',
+        numberAgentWithdrawalMin: '',
+        numberAgentWithdrawalMax: '',
     });
 
     const {
@@ -59,153 +62,168 @@
             rowData.loading = false;
         }
     };
-    const createColumns = ({ unbind }: { unbind: () => void }): DataTableColumns<Request_API.GetBankCardManagementRes> => {
-        return [
-            {
-                title: t('银行名称'),
-                key: 'bankName',
-                align: 'center',
-            },
-            {
-                title: t('银行卡号'),
-                key: 'cardNumber',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <div class="flex">
-                            <div class="flex-1 f-c-c">{rowData.cardNumber}</div>
-                            <NButton quaternary circle type="info" onClick={() => copy(rowData.cardNumber)}>
-                                {{
-                                    icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
-                                }}
-                            </NButton>
-                        </div>
-                    );
-                },
-            },
-            {
-                title: () => {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {t('当前绑定会员账号')}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {t('会员姓名')}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-                key: 'gamePlatform',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {rowData.agentSuperiorName}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {rowData.agentName}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-            },
-            {
-                title: () => {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {t('会员提款成功次数')}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {t('会员提款被拒次数')}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-                key: 'gamePlatform',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NSpace vertical justify="center">
-                            <NButton text text-color="black">
-                                {rowData.agentWithdrawalSuccess}
-                            </NButton>
-                            <NButton text text-color="black">
-                                {rowData.agentWithdrawalReject}
-                            </NButton>
-                        </NSpace>
-                    );
-                },
-            },
-            {
-                title: t('会员提款总金额'),
-                key: 'totalAmountWithdrawn',
-                align: 'center',
-            },
-            {
-                title: t('银行卡新增时间'),
-                key: 'createdTime	',
-                align: 'center',
-            },
-            {
-                title: t('最近操作人'),
-                key: 'mostRecentOperator',
-                align: 'center',
-            },
-            {
-                title: t('最近操作时间'),
-                key: 'lastWithdrawalTime',
-                align: 'center',
-            },
-            {
-                title: t('银行卡状态'),
-                key: 'bankCardStatus',
-                align: 'center',
-                render(rowData: any) {
-                    return (
-                        <NSpace justify="center">
-                            <NSwitch value={!!rowData.bankCardStatus} onUpdateValue={() => handleStatus(rowData)} loading={rowData.loading}>
-                                {/* {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }} */}
-                            </NSwitch>
-                            <span style={{ color: rowData.bankCardStatus ? 'green' : '#ef2c2c' }}>
-                                {rowData.bankCardStatus ? t('启用中') : t('禁用中')}
-                            </span>
-                        </NSpace>
-                    );
-                },
-            },
-            {
-                title: t('操作'),
-                fixed: 'right',
-                key: 'operationBefore',
-                align: 'center',
-                render(row) {
-                    return row.bindStatus ? (
-                        <NSpace justify="center">
-                            <IconButton
-                                text={t('解绑')}
-                                icon="ant-design:disconnect-outlined"
-                                type="info"
-                                onClick={() => {
-                                    handleShowModal(row);
-                                }}
-                            />
-                        </NSpace>
-                    ) : null;
-                },
-            },
-        ];
-    };
 
-    const columns = createColumns({});
+    const columns: DataTableColumns<Request_API.GetBankCardManagementRes> = [
+        {
+            title: t('银行名称'),
+            key: 'bankName',
+            align: 'center',
+        },
+        {
+            title: t('银行卡号'),
+            key: 'cardNumber',
+            align: 'center',
+            render(rowData: any) {
+                return (
+                    <div class="flex">
+                        <div class="flex-1 f-c-c">{rowData.cardNumber}</div>
+                        <NButton quaternary circle type="info" onClick={() => copy(rowData.cardNumber)}>
+                            {{
+                                icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
+                            }}
+                        </NButton>
+                    </div>
+                );
+            },
+        },
+        {
+            title: () => {
+                return (
+                    <NSpace vertical justify="center">
+                        <NButton text text-color="black">
+                            {t('当前绑定会员账号')}
+                        </NButton>
+                        <NButton text text-color="black">
+                            {t('会员姓名')}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+            key: 'gamePlatform',
+            align: 'center',
+            render(rowData: any) {
+                return (
+                    <NSpace vertical justify="center">
+                        <NButton text text-color="black">
+                            {rowData.agentSuperiorName}
+                        </NButton>
+                        <NButton text text-color="black">
+                            {rowData.agentName}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+        },
+        {
+            title: () => {
+                return (
+                    <NSpace vertical justify="center">
+                        <NButton text text-color="black">
+                            {t('会员提款成功次数')}
+                        </NButton>
+                        <NButton text text-color="black">
+                            {t('会员提款被拒次数')}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+            key: 'gamePlatform',
+            align: 'center',
+            render(rowData: any) {
+                return (
+                    <NSpace vertical justify="center">
+                        <NButton text text-color="black">
+                            {rowData.agentWithdrawalSuccess}
+                        </NButton>
+                        <NButton text text-color="black">
+                            {rowData.agentWithdrawalReject}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+        },
+        {
+            title: t('会员提款总金额'),
+            key: 'totalAmountWithdrawn',
+            align: 'center',
+        },
+        {
+            title: t('银行卡新增时间'),
+            key: 'createdTime	',
+            align: 'center',
+        },
+        {
+            title: t('最近操作人'),
+            key: 'mostRecentOperator',
+            align: 'center',
+        },
+        {
+            title: t('最近操作时间'),
+            key: 'lastWithdrawalTime',
+            align: 'center',
+        },
+        {
+            title: t('银行卡状态'),
+            key: 'bankCardStatus',
+            align: 'center',
+            render(rowData: any) {
+                return (
+                    <NSpace justify="center">
+                        <NSwitch value={!!rowData.bankCardStatus} onUpdateValue={() => handleStatus(rowData)} loading={rowData.loading}>
+                            {/* {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }} */}
+                        </NSwitch>
+                        <span style={{ color: rowData.bankCardStatus ? 'green' : '#ef2c2c' }}>
+                            {rowData.bankCardStatus ? t('启用中') : t('禁用中')}
+                        </span>
+                    </NSpace>
+                );
+            },
+        },
+        {
+            title: t('操作'),
+            fixed: 'right',
+            key: 'operationBefore',
+            align: 'center',
+            render(row) {
+                return row.bindStatus ? (
+                    <NSpace justify="center">
+                        <IconButton
+                            text={t('解绑')}
+                            icon="ant-design:disconnect-outlined"
+                            type="info"
+                            onClick={() => {
+                                handleShowModal(row);
+                            }}
+                        />
+                    </NSpace>
+                ) : null;
+            },
+        },
+    ];
 
     const _handleReset = () => {
-        handleReset;
+        handleReset();
+        agentWithdrawalReject.value = '';
+        agentWithdrawalSuccess.value = '';
+        numberAgentWithdrawal.value = '';
     };
 
     const placeholder = [t('最小值'), t('最大值')] as const;
+
+    const handleAgentWithdrawalReject = (v: string[]) => {
+        params.value.agentWithdrawalRejectMin = Number(v[0]);
+        params.value.agentWithdrawalRejectMax = Number(v[1]);
+    };
+
+    const handleAgentWithdrawalSuccess = (v: string[]) => {
+        params.value.agentWithdrawalSuccessMin = Number(v[0]);
+        params.value.agentWithdrawalSuccessMax = Number(v[1]);
+    };
+
+    const handleNumberAgentWithdrawal = (v: string[]) => {
+        params.value.numberAgentWithdrawalMin = Number(v[0]);
+        params.value.numberAgentWithdrawalMax = Number(v[1]);
+    };
 </script>
 
 <template>
@@ -218,22 +236,40 @@
                 <n-input v-model:value="params.bankName" :placeholder="$t('请输入银行名称')" />
             </n-form-item>
             <n-form-item :label="$t('会员提款被拒次数')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.agentWithdrawalReject" pair :placeholder="placeholder" separator="-" />
+                <n-input
+                    v-model:value="agentWithdrawalReject"
+                    pair
+                    :placeholder="placeholder"
+                    separator="-"
+                    @update:value="handleAgentWithdrawalReject"
+                    :allow-input="onlyAllowNumber" />
             </n-form-item>
             <n-form-item :label="$t('当前绑定会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bindMemberAccount" :placeholder="$t('请输入当前绑定会员账号')" />
+                <n-input v-model:value="params.agentSuperiorAccount" :placeholder="$t('请输入当前绑定会员账号')" />
             </n-form-item>
             <n-form-item :label="$t('会员姓名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberName" :placeholder="$t('请输入会员姓名')" />
+                <n-input v-model:value="params.agentName" :placeholder="$t('请输入会员姓名')" />
             </n-form-item>
             <n-form-item :label="$t('会员提款次数')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.withdrawalsNumber" pair :placeholder="placeholder" separator="-" />
+                <n-input
+                    v-model:value="agentWithdrawalSuccess"
+                    pair
+                    :placeholder="placeholder"
+                    separator="-"
+                    @update:value="handleAgentWithdrawalSuccess"
+                    :allow-input="onlyAllowNumber" />
             </n-form-item>
             <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.operatorRecently" :placeholder="$t('请输入最近操作人')" />
+                <n-input v-model:value="params.updatedBy" :placeholder="$t('请输入最近操作人')" />
             </n-form-item>
             <n-form-item :label="$t('会员提款总金额')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.totalAmount" pair :placeholder="placeholder" separator="-" />
+                <n-input
+                    v-model:value="numberAgentWithdrawal"
+                    pair
+                    :placeholder="placeholder"
+                    separator="-"
+                    @update:value="handleNumberAgentWithdrawal"
+                    :allow-input="onlyAllowNumber" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
