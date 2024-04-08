@@ -83,9 +83,6 @@
     };
 
     const generateParams = () => {
-        if (!props.curItemdetail.id) {
-            return;
-        }
         for (const key in params.value) {
             params.value[key] = props.curItemdetail[key];
         }
@@ -153,11 +150,9 @@
         return ts < Date.now();
     };
 
-    watch(() => params.value, updateParentData, { deep: true });
+    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
-    watchEffect(() => {
-        props.curItemdetail.id && generateParams();
-    });
+    watch(() => params.value, updateParentData, { deep: true });
 
     defineExpose({
         validate,
@@ -177,7 +172,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="detailUrl">
-                    <n-input v-model:value="params.detailUrl" :max="200" />
+                    <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
