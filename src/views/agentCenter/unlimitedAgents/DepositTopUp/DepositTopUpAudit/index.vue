@@ -11,9 +11,10 @@
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace, type DialogReactive } from 'naive-ui';
+    import { onlyAllowNumber } from '@/utils/common';
 
     const { t } = useI18n();
-
+    const rechargeAmount = ref('');
     const params = ref<Request_API.GetDepositListParams>({
         pageNum: 1,
         pageSize: 20,
@@ -25,7 +26,8 @@
         fromDate: '',
         toDate: '',
         source: 1,
-        rechargeAmount: '',
+        rechargeAmountMin: '',
+        rechargeAmountMax: '',
         orderNumber: '',
         rechargeChannels: '',
     });
@@ -79,11 +81,17 @@
                 title: t('充值方式'),
                 key: 'rechargeMethods',
                 align: 'center',
+                render(rowData) {
+                    return rechargeMethodsOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                },
             },
             {
                 title: t('充值渠道'),
                 key: 'rechargeChannels',
                 align: 'center',
+                render(rowData) {
+                    return rechargeChannelsOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                },
             },
             {
                 title: t('充值金额'),
@@ -104,11 +112,17 @@
                 title: t('充值状态'),
                 key: 'rechargeStatus',
                 align: 'center',
+                render(rowData) {
+                    return rechargeStatusOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                },
             },
             {
                 title: t('来源终端'),
                 key: 'sourceTerminal',
                 align: 'center',
+                render(rowData) {
+                    return sourceOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                },
             },
             {
                 title: t('操作'),
@@ -116,7 +130,7 @@
                 key: 'id',
                 align: 'center',
                 render(rowData) {
-                    return (
+                    return rowData.syncRequired ? (
                         <NSpace justify="center">
                             <IconButton
                                 text={t('同步到账状态')}
@@ -125,7 +139,7 @@
                                 onClick={() => _update(rowData.id, rowData.syncRequired)}
                             />
                         </NSpace>
-                    );
+                    ) : null;
                 },
             },
         ];
@@ -195,6 +209,10 @@
             },
         }) as DialogReactive;
     };
+    const handleAgentWithdrawalReject = (v: string[]) => {
+        params.value.rechargeAmountMin = v[0];
+        params.value.rechargeAmountMax = v[1];
+    };
 </script>
 
 <template>
@@ -219,7 +237,13 @@
                 <n-select v-model:value="params.rechargeStatus" :options="rechargeStatusOptions" class="w-160"></n-select>
             </n-form-item>
             <n-form-item :label="$t('充值金额')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.rechargeAmount" pair separator="-" class="!w-240" />
+                <n-input
+                    v-model:value="rechargeAmount"
+                    pair
+                    separator="-"
+                    class="!w-240"
+                    @update:value="handleAgentWithdrawalReject"
+                    :allow-input="onlyAllowNumber" />
             </n-form-item>
             <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.rechargeMethod" :options="rechargeMethodsOptions" class="w-160"></n-select>

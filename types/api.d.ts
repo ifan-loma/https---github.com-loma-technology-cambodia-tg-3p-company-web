@@ -2094,7 +2094,8 @@ declare namespace Request_API {
         channelOrderNumber: string;
         rechargeChannels: string;
         rechargeStatus: number;
-        rechargeAmount: string;
+        rechargeAmountMin: string;
+        rechargeAmountMax: string;
         rechargeMethod: number;
         fromDate: string;
         toDate: string;

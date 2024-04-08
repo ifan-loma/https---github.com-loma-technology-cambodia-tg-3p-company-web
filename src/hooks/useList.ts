@@ -149,10 +149,8 @@ export default function useList<T, k, U = any>({
     const Export = async () => {
         exportLoading.value = true;
         try {
-            const _params = cloneDeep(params.value);
-            delete _params.pageNum;
-            delete _params.pageSize;
             const { datas } = exportMethod && (await exportMethod({ params: params.value }));
+            console.log('datas', datas);
             handleExport(datas, getCurrentDateTimeString());
         } finally {
             exportLoading.value = false;
