@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-04 17:02:36
+ * @LastEditTime: 2024-04-08 11:35:35
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -175,14 +175,16 @@
         return [
             {
                 title: t('锁单'),
-                key: 'isLocked',
+                key: 'lockOrderStatus',
                 align: 'center',
                 width: 60,
                 fixed: 'left',
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.reviewStatus === 1 ? <NCheckbox checked={!!row.isLocked} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.reviewStatus === 1 ? (
+                                <NCheckbox checked={!!row.lockOrderStatus} onUpdateChecked={() => handleLockedStatus(row)} />
+                            ) : null}
                         </NSpace>
                     );
                 },
