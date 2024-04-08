@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { getDepositList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace } from 'naive-ui';
@@ -29,17 +29,8 @@
     }
 
     const params = ref<paramsType>({
-        memberAccount: '', //会员账号
-        orderNumber: '', //订单号
-        channelOrderNumber: '', //渠道订单号
-        rechargeChannels: '', //充值渠道
-        source: '', //来源
-        rechargeStatus: '', //充值状态
-        rechargeAmount: '', //充值金额
-        rechargeMethods: '', //充值方式
-        timeType: 1, //时间类型
-        operationStartDate: '',
-        operationEndDate: '',
+        pageNum: 1,
+        pageSize: 20,
     });
 
     const {
@@ -53,9 +44,9 @@
         handleupdateRange,
         exportLoading,
         handleExporttable,
-    } = useList<paramsType, Request_API.operationLogResult>({
+    } = useList<paramsType, Request_API.GetDepositListRes>({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: getDepositList,
         rangeOptions: ['operationStartDate', 'operationEndDate'],
     });
 
@@ -66,7 +57,7 @@
         },
     ]);
 
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
+    const createColumns = (): DataTableColumns<Request_API.GetDepositListRes> => {
         return [
             {
                 title: t('序号'),
