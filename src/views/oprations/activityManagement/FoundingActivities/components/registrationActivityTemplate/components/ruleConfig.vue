@@ -45,6 +45,8 @@
         }
     };
 
+    watch(() => params.value, updateParentData, { deep: true });
+
     defineExpose({
         validate,
     });
@@ -74,7 +76,7 @@
                 <n-form-item :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" @change:value="updateParentData" />
+                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" />
                         <n-input-group-label>{{ $t('元') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
@@ -82,7 +84,7 @@
                 <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('当日累计有效流水≥') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" @change:value="updateParentData" />
+                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" />
                     </n-input-group>
                 </n-form-item>
             </n-space>

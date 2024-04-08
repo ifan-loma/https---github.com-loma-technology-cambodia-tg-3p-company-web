@@ -7,6 +7,7 @@
     const themeStore = useThemeStore();
     const langStore = useLangStore();
     const userStore = useUserStore();
+    const route = useRoute();
 
     const localeMode = langStore.getLanguage === 'zh' ? zhCN : enUS;
     const dateTimelocaleMode = langStore.getLanguage === 'zh' ? dateZhCN : dateEnUS;
@@ -33,6 +34,13 @@
     onBeforeUnmount(() => {
         window.removeEventListener('resize', handleWindowResize);
     });
+
+    watch(
+        () => route.path,
+        n => {
+            if (n === '/login') window.$dialog?.destroyAll();
+        },
+    );
 </script>
 
 <template>

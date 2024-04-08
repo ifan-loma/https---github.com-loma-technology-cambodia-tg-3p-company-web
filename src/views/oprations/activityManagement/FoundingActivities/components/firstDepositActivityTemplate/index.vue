@@ -25,6 +25,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
+            fileKey: '',
         },
         rule: {
             activeTemplateRule: {

@@ -1714,11 +1714,11 @@ declare namespace Request_API {
         applicationPeriodTo?: string;
     }
     interface FindMerchanAgenttListParams extends CommonSearchParams {
-        agentLevel?: number;
+        agentLevel?: number | string;
         merchantId?: number;
         userType?: number | string;
         agentStatus?: number | string;
-        userName?: string;
+        agentUserName?: string;
         includeSubordinates?: boolean;
     }
     interface FindMerchanAgenttListRes extends ModelInterface {
@@ -1845,6 +1845,20 @@ declare namespace Request_API {
         pageSize: number;
         checkType: number; //反查类型(1-ip 2-bankCard)
         checkValue: string; //反查值
+    }
+    interface memberCheckResult {
+        bankCardNo: string;
+        bankName: string;
+        cardHolderName: string;
+        dataSource: string;
+        defaultCardType: string;
+        firstUsed: number;
+        id: number;
+        ip: string;
+        ipAddress: string;
+        memberAccount: string;
+        registerTime: string;
+        usedType: string;
     }
 
     interface memberIpCheckRes {
@@ -2027,12 +2041,12 @@ declare namespace Request_API {
         agentSuperiorAccount?: string;
         agentName?: string;
         updatedBy?: string;
-        agentWithdrawalRejectMin?: number;
-        agentWithdrawalRejectMax?: number;
-        agentWithdrawalSuccessMin?: number;
-        agentWithdrawalSuccessMax?: number;
-        numberAgentWithdrawalMin?: number;
-        numberAgentWithdrawalMax?: number;
+        agentWithdrawalRejectMin?: number | string;
+        agentWithdrawalRejectMax?: number | string;
+        agentWithdrawalSuccessMin?: number | string;
+        agentWithdrawalSuccessMax?: number | string;
+        numberAgentWithdrawalMin?: number | string;
+        numberAgentWithdrawalMax?: number | string;
     }
 
     // 响应接口
@@ -2062,38 +2076,57 @@ declare namespace Request_API {
 
     interface GetDepositListRes {
         id: number;
-
-        /*订单号 */
         orderNumber: string;
-
-        /*代理账号 */
         agentAccount: string;
-
-        /*渠道订单号 */
         channelOrderNumber: number;
-
-        /*充值方式 */
         rechargeMethods: number;
-
-        /*充值渠道 */
         rechargeChannels: number;
-
-        /*充值金额 */
         rechargeAmount: number;
-
-        /*申请时间 */
         applyingDate: Record<string, unknown>;
-
-        /*到账时间 */
         accountingDate: Record<string, unknown>;
-
-        /*充值状态 */
         rechargeStatus: number;
-
-        /*来源终端 */
         sourceTerminal: number;
-
-        /*是否需要同步计费时间状态 */
         syncRequired: boolean;
+    }
+    interface GetDepositListParams {
+        memberAccount: string;
+        orderNumber: string;
+        channelOrderNumber: string;
+        rechargeChannels: string;
+        rechargeStatus: number;
+        rechargeAmount: string;
+        rechargeMethod: number;
+        fromDate: string;
+        toDate: string;
+        pageNum: number;
+        pageSize: number;
+        timeFrame: number;
+        source: number;
+    }
+
+    interface queryListAgencyPageResult {
+        memberId: number;
+        memberAccountNumber: string;
+        recommender: string;
+        level: string;
+        betAmount: number;
+        teamAmount: number;
+        numberOfSubordinateplayers: number;
+        rebateLevelOne: number;
+        rebateLevelTwo: number;
+        rebate: number;
+    }
+
+    interface queryListAgencyPageParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        startTime: string;
+        endTime: string;
+    }
+    interface queryListAgencyPageTotalResult {
+        totalBetAmount: number;
+        totalTeamAmount: number;
+        totalRebate: number;
     }
 }

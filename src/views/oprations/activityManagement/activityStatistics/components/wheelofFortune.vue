@@ -281,14 +281,7 @@
             {{ $t('上月') }}
         </n-button>
     </n-space>
-    <CustomdataTable
-        fixedWidth
-        :pagination="pagination"
-        :single-line="false"
-        :loading="tableLoading"
-        :columns="columns"
-        :data="dataList"
-        :flex-height="undefined" />
+    <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
 </template>
 
 <style lang="scss" scoped></style>

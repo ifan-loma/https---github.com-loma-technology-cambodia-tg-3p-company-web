@@ -247,13 +247,10 @@
         </n-space>
         <CustomdataTable
             :row-key="(row:RowData) => row.agentAccount"
-            fixedWidth
             :pagination="pagination"
-            :single-line="false"
             :loading="tableLoading"
             :columns="columns"
-            :data="tableData"
-            :remote="true" />
+            :data="tableData" />
     </CommonPage>
 </template>
 

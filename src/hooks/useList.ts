@@ -96,7 +96,7 @@ export default function useList<T, k, U = any>({
                 dataList.value = datas.pageResult.data;
                 pagination.itemCount = datas.pageResult.count;
                 if (totalKey) {
-                    total.value = datas[totalKey];
+                    total.value = datas[totalKey] || {};
                 }
                 return;
             }
@@ -123,6 +123,7 @@ export default function useList<T, k, U = any>({
     };
 
     const handleReset = async (event?: any, Params?: paramsType<T>) => {
+        console.log('Params'), Params;
         resetLoading.value = true;
         try {
             range.value = null;
@@ -134,6 +135,7 @@ export default function useList<T, k, U = any>({
         } finally {
             resetLoading.value = false;
         }
+        console.log('params', params);
     };
 
     const handleExporttable = async (fileName: string) => {

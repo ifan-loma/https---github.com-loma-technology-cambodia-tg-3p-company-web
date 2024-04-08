@@ -236,10 +236,9 @@ export const getExportAgentAccountChangesStatement = makeRequest<null, Request_A
     isExport: true,
 });
 
-export const getDepositList = makeRequest<null, Request_API.GetDepositListRes>({
+export const getDepositList = makeRequest<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
     url: AGENT_PREFIX + 'agent/deposit/audit/enquiry',
     method: METHODS,
-    isExport: true,
 });
 export const getfindRolesForMerchantId = makeRequest({
     url: USER_PREFIX + 'findRolesForMerchantId',
