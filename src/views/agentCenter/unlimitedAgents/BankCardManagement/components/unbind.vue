@@ -1,11 +1,14 @@
 <script setup lang="ts">
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { putupdateByRemarks } from '@/api';
     interface Props {
         show: boolean;
+        curItemdetail: Partial<Request_API.GetBankCardManagementRes>;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }
     const props = withDefaults(defineProps<Props>(), {
         show: false,
@@ -19,33 +22,28 @@
         title: [t('解除绑定')],
     });
 
-    const PARAMS = {
-        rate: '',
+    const PARAMS: Request_API.UpdateByBindingStatusParams = {
+        remarks: '',
+        id: null,
+        bindStatus: 1,
     };
 
     const { formRef, submit } = useCustomForm();
-    const { params, initParams } = useParams(PARAMS);
+    const { params, handleInit } = useParams<Request_API.UpdateByBindingStatusParams>(PARAMS, props);
 
     const rules = computed<FormRules>(() => {
         return {
-            remark: [{ required: true, message: t('请输入备注信息'), trigger: ['blur', 'input'] }],
+            remarks: [{ required: true, message: t('请输入备注信息'), trigger: ['blur', 'input'] }],
         };
     });
 
-    const close = () => initParams();
-
-    const createAgent = async () => {
+    const postData = async () => {
         setModalLoading(true);
         try {
-            // await putresetPassword({
-            //     params: {
-            //         id: props.curItemdetail.id,
-            //         newPassword: params.value.newPassword,
-            //         confirmPassword: params.value.confirmPassword,
-            //     },
-            // });
+            await putupdateByRemarks({ params: { ...params.value, bindStatus: Number(!props.curItemdetail.bindStatus) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
+            emit('getData');
         } finally {
             setModalLoading(false);
         }
@@ -53,12 +51,19 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
-            <n-form-item :label="$t('备注信息')" path="remark">
-                <n-input rows="4" v-model:value="params.remark" type="textarea" :placeholder="$t('请输入备注信息')" :maxlength="50" show-count />
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit" class="w-500">
+        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
+            <n-form-item :label="$t('备注信息')" path="remarks">
+                <n-input
+                    rows="4"
+                    v-model:value="params.remarks"
+                    type="textarea"
+                    :placeholder="$t('请输入备注信息')"
+                    :maxlength="50"
+                    :minlength="2"
+                    show-count />
             </n-form-item>
-            <n-text class="text-5xl text-red-500">*无需审核，提交成功直接变更！</n-text>
+            <n-text class="f-c-c text-5xl text-red-500">*{{ $t('无需审核，提交成功直接变更') }}！</n-text>
         </CustomForm>
     </CustomModal>
 </template>

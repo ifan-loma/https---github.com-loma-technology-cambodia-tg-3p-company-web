@@ -2018,4 +2018,44 @@ declare namespace Request_API {
         overflowStatus: string;
         remark: string;
     }
+    interface GetBankCardManagementParams {
+        pageNum?: number;
+        pageSize?: number;
+        bankCardNumber?: string;
+        bankName?: string;
+        agentSuperiorAccount?: string;
+        agentName?: string;
+        updatedBy?: string;
+        agentWithdrawalRejectMin?: number;
+        agentWithdrawalRejectMax?: number;
+        agentWithdrawalSuccessMin?: number;
+        agentWithdrawalSuccessMax?: number;
+        numberAgentWithdrawalMin?: number;
+        numberAgentWithdrawalMax?: number;
+    }
+
+    // 响应接口
+    interface GetBankCardManagementRes {
+        agentName: string;
+        agentSuperiorName: string;
+        agentWithdrawalReject: number;
+        agentWithdrawalSuccess: number;
+        bankCardStatus: number;
+        bankName: string;
+        bindStatus: number;
+        cardNumber: string;
+        createdTime: string;
+        id: number;
+        lastWithdrawalTime: string;
+        mostRecentOperator: string;
+        totalAmountWithdrawn: number;
+        loading?: boolean;
+    }
+
+    interface UpdateByBindingStatusParams {
+        id?: number | null;
+        bankCardStatus?: number;
+        bindStatus?: number;
+        remarks?: string;
+    }
 }

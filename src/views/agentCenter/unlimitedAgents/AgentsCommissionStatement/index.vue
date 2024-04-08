@@ -48,18 +48,24 @@
 
     const checkedrowkeys = ref<Array<number>>([]);
     const subordinateList = ref<Array<Request_API.AgentCommissionsRes>>([]);
-    const showNext = ref(false);
-    const showNextTitle = ref('');
-    const handleSubordinateList = async (rowData: any) => {
-        const { datas } = await postagentSubordinateCommissions({ params: { agentId: rowData.agentId } });
-        console.log(datas.data);
+    const showNextTitle = ref<Array<{ agentId: number; agentAccount: string }>>([]);
+
+    const _postagentSubordinateCommissions = async (agentId: number) => {
+        const { datas } = await postagentSubordinateCommissions({ params: { agentId: agentId } });
         subordinateList.value = datas.data;
-        showNext.value = true;
-        showNextTitle.value = rowData.agentAccount;
+    };
+
+    const handleSubordinateList = (rowData: Request_API.AgentCommissionsRes) => {
+        _postagentSubordinateCommissions(rowData.agentId);
+        showNextTitle.value.push({ agentId: rowData.agentId, agentAccount: rowData.agentAccount });
     };
     const handlePrevious = async (rowData: any) => {
-        subordinateList.value = [];
-        showNext.value = false;
+        console.log('showNextTitle', showNextTitle.value);
+        console.log('rowData', rowData);
+        showNextTitle.value.pop();
+        if (showNextTitle.value.length) {
+            _postagentSubordinateCommissions(rowData.agentId);
+        }
     };
 
     const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
@@ -355,19 +361,18 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <template v-if="showNext">
+        <template v-if="showNextTitle.length">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
-                    <n-breadcrumb-item @click="handlePrevious">
-                        {{ showNextTitle }}
+                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious">
+                        {{ item.agentAccount }}
                     </n-breadcrumb-item>
-                    <n-breadcrumb-item>title</n-breadcrumb-item>
+                    <n-breadcrumb-item>{{ showNextTitle[showNextTitle.length - 1].agentAccount }}</n-breadcrumb-item>
                 </n-breadcrumb>
             </n-space>
         </template>
-        <template v-if="showNext">
+        <template v-if="showNextTitle.length">
             <CustomdataTable
-                :v-show="showNext"
                 fixedWidth
                 v-model:checked-row-keys="checkedrowkeys"
                 :rowKey="rowKey"

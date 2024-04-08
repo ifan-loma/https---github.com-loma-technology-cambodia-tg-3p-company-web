@@ -27,16 +27,6 @@ export default {
                     },
                 },
                 {
-                    name: 'agentDetails',
-                    path: 'agentDetails',
-                    component: () => import('./threeTierAgency/agentDetails/index.vue'),
-                    meta: {
-                        title: '代理详情',
-                        activeMenu: 'agencyManagement',
-                    },
-                    isHidden: true,
-                },
-                {
                     name: 'consolidatedReport',
                     path: 'consolidatedReport',
                     component: () => import('./threeTierAgency/consolidatedReport/index.vue'),
