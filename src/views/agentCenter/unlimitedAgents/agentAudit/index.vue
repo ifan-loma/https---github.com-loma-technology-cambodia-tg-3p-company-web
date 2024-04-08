@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-07 18:20:28
+ * @LastEditTime: 2024-04-06 10:13:24
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentAudit\index.vue
 -->
@@ -17,8 +17,8 @@
     const stateList = [
         { value: '', label: t('全部') },
         { value: 0, label: t('待审核') },
-        { value: 1, label: t('通过') },
-        { value: 2, label: t('拒绝') },
+        { value: 1, label: t('审核通过') },
+        { value: 2, label: t('审核拒绝') },
     ];
 
     const params = ref<Request_API.GetAllAgentOverflowAuditListingParams>({
@@ -60,7 +60,7 @@
                 fixed: 'left',
             },
             {
-                title: t('代理账号 '),
+                title: t('代理账号'),
                 key: 'agentAccName',
                 align: 'center',
                 width: 200,
@@ -97,7 +97,7 @@
             },
             {
                 title: t('状态'),
-                key: 'tableStatus',
+                key: 'state',
                 align: 'center',
                 width: 150,
                 render(row) {
@@ -105,9 +105,9 @@
                         case 0:
                             return <NTag type="warning">{t('待审核')}</NTag>;
                         case 1:
-                            return <NTag type="success">{t('通过')}</NTag>;
+                            return <NTag type="success">{t('审核通过')}</NTag>;
                         case 2:
-                            return <NTag type="error">{t('拒绝')}</NTag>;
+                            return <NTag type="error">{t('审核拒绝')}</NTag>;
                     }
                 },
             },
