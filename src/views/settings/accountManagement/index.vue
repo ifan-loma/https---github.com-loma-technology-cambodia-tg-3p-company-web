@@ -1,5 +1,13 @@
 <script lang="tsx" setup>
-    import { getRolesList, getfindUsers, postReset2FA, postTurnonoff2FA, postbatchReset2FA, postbatchturnoff2FA, postbatchturnon2FA } from '@/api';
+    import {
+        getfindRolesForMerchantId,
+        getfindUsers,
+        postReset2FA,
+        postTurnonoff2FA,
+        postbatchReset2FA,
+        postbatchturnoff2FA,
+        postbatchturnon2FA,
+    } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
@@ -239,7 +247,7 @@
     };
 
     const _getRoleList = async () => {
-        const { datas } = await getRolesList();
+        const { datas } = await getfindRolesForMerchantId();
         roleListData.value = datas.data;
     };
 
