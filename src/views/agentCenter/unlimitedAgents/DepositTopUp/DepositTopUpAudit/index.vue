@@ -7,10 +7,10 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\DepositTopUp\DepositTopUpAudit\index.vue
 -->
 <script lang="tsx" setup>
-    import { getDepositList, postexportDepositReport } from '@/api';
+    import { getDepositList, postexportDepositReport, postsynchronizeAgentData } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NSpace } from 'naive-ui';
+    import { DataTableColumns, NSpace, type DialogReactive } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -30,20 +30,25 @@
         rechargeChannels: '',
     });
 
-    const { range, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange, exportLoading, Export } =
-        useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
-            params,
-            queryMethod: getDepositList,
-            exportMethod: postexportDepositReport,
-            rangeOptions: ['fromDate', 'toDate'],
-        });
-
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-        },
-    ]);
+    const {
+        dataList,
+        range,
+        tableLoading,
+        handleReset,
+        pagination,
+        searchLoading,
+        handleQuery,
+        resetLoading,
+        handleupdateRange,
+        exportLoading,
+        Export,
+        getData,
+    } = useList<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
+        params,
+        queryMethod: getDepositList,
+        exportMethod: postexportDepositReport,
+        rangeOptions: ['fromDate', 'toDate'],
+    });
 
     const createColumns = (): DataTableColumns<Request_API.GetDepositListRes> => {
         return [
@@ -110,10 +115,15 @@
                 fixed: 'right',
                 key: 'id',
                 align: 'center',
-                render() {
+                render(rowData) {
                     return (
                         <NSpace justify="center">
-                            <IconButton text={t('同步到账状态')} icon="ant-design:profile" type="warning" />
+                            <IconButton
+                                text={t('同步到账状态')}
+                                icon="ant-design:profile"
+                                type="warning"
+                                onClick={() => _update(rowData.id, rowData.syncRequired)}
+                            />
                         </NSpace>
                     );
                 },
@@ -166,6 +176,25 @@
             value: 2,
         },
     ];
+
+    const _update = async (id: number, syncRequired: boolean) => {
+        const dialog = window.$dialog?.success({
+            title: t('提示'),
+            content: t('同步到账状态') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await postsynchronizeAgentData({ params: { id: id, syncRequired: !syncRequired } });
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
 </script>
 
 <template>

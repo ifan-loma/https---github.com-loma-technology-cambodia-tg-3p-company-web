@@ -567,3 +567,7 @@ export const postexportDepositReport = makeRequest<Request_API.GetDepositListPar
     url: AGENT_PREFIX + 'agent/deposit/audit/export',
     method: METHODS,
 });
+export const postsynchronizeAgentData = makeRequest({
+    url: AGENT_PREFIX + 'agent/deposit/audit/synchronize',
+    method: METHODS,
+});
