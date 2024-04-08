@@ -18,11 +18,11 @@
     const params = ref<Request_API.FindMerchanAgenttListParams>({
         pageNum: 1,
         pageSize: 20,
-        userType: '',
+        agentLevel: '',
         agentStatus: '',
         startTime: '',
         endTime: '',
-        userName: '',
+        agentUserName: '',
         includeSubordinates: false,
     });
 
@@ -359,14 +359,14 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('代理账号')" path="agentAccount" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userName" :placeholder="$t('请输入代理账号')" />
+            <n-form-item :label="$t('代理账号')" path="agentUserName" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.agentUserName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('含下级')" path="includingSubordinates" label-placement="left" :show-feedback="false">
                 <n-checkbox v-model:checked="params.includeSubordinates"></n-checkbox>
             </n-form-item>
             <n-form-item :label="$t('代理类型')" path="agentType" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.userType" :options="agentTypeOptions" class="w-160" />
+                <n-select v-model:value="params.agentLevel" :options="agentTypeOptions" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('代理状态')" path="agentStatus" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.agentStatus" :options="agentStatusOptions" class="w-160" />

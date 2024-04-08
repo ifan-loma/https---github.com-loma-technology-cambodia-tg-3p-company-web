@@ -1714,11 +1714,11 @@ declare namespace Request_API {
         applicationPeriodTo?: string;
     }
     interface FindMerchanAgenttListParams extends CommonSearchParams {
-        agentLevel?: number;
+        agentLevel?: number | string;
         merchantId?: number;
         userType?: number | string;
         agentStatus?: number | string;
-        userName?: string;
+        agentUserName?: string;
         includeSubordinates?: boolean;
     }
     interface FindMerchanAgenttListRes extends ModelInterface {
