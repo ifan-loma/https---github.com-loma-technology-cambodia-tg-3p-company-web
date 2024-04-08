@@ -40,6 +40,9 @@
         }
     };
     generateParamsArray();
+
+    watch(() => params.value, updateParentData, { deep: true });
+
     defineExpose({
         validate,
     });
@@ -60,7 +63,7 @@
                         required: true,
                         message: `${$t('请输入正文')}`,
                     }">
-                    <CustomEditor v-model:value="item.detail" @blur="updateParentData" @change="validate" />
+                    <CustomEditor v-model:value="item.detail" @change="validate" />
                 </n-form-item>
             </template>
         </CustomForm>
