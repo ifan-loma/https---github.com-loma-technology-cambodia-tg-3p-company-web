@@ -116,14 +116,7 @@
                 </n-button>
             </n-space>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :pagination="pagination"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />
         <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>

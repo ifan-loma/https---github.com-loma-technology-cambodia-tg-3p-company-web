@@ -141,7 +141,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <editModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
     </CommonPage>
 </template>

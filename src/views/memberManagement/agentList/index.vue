@@ -290,13 +290,10 @@
             </n-button>
         </n-space>
         <CustomdataTable
-            fixedWidth
             :pagination="pagination"
-            :single-line="false"
             :loading="tableLoading"
             :columns="columns"
             :data="dataList"
-            :remote="true"
             :summary="createSummary"
             summary-placement="bottom" />
     </CommonPage>

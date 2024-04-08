@@ -12,12 +12,10 @@
     interface Props {
         pagination?: PaginationProps;
         fixedWidth?: boolean;
-        remote?: boolean;
-        align?: string;
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        remote: true,
+        fixedWidth: true,
     });
 
     const attrs = useAttrs();

@@ -234,7 +234,7 @@
                 {{ $t('新增菜单') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" children-key="subMenus" :data="dataList" :row-key="rowKey" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" children-key="subMenus" :data="dataList" :row-key="rowKey" />
         <addEditModal v-model:show="showModel" :dataList="dataList" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
