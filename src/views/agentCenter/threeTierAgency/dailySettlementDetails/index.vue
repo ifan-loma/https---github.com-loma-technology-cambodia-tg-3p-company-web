@@ -99,6 +99,6 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
     </CommonPage>
 </template>

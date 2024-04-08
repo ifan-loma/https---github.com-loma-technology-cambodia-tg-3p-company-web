@@ -132,7 +132,7 @@
                 {{ $t('新增角色') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" :menus="menus" @getData="getData" />
     </CommonPage>
 </template>

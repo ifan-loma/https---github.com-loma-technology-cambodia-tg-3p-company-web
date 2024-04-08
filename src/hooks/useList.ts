@@ -96,7 +96,7 @@ export default function useList<T, k, U = any>({
                 dataList.value = datas.pageResult.data;
                 pagination.itemCount = datas.pageResult.count;
                 if (totalKey) {
-                    total.value = datas[totalKey];
+                    total.value = datas[totalKey] || {};
                 }
                 return;
             }

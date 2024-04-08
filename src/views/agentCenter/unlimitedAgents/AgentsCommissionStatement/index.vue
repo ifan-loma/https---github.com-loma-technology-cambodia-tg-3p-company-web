@@ -525,31 +525,25 @@
         </template>
         <template v-if="showNextTitle.length">
             <CustomdataTable
-                fixedWidth
                 v-model:checked-row-keys="checkedrowkeys"
                 :rowKey="rowKey"
                 :pagination="pagination"
-                :single-line="false"
                 :loading="tableLoading"
                 :columns="subordinateColumns"
-                :remote="true"
                 :data="subordinateList" />
         </template>
         <template v-else>
             <CustomdataTable
-                fixedWidth
                 v-model:checked-row-keys="checkedrowkeys"
                 :rowKey="rowKey"
                 :pagination="pagination"
-                :single-line="false"
                 :loading="tableLoading"
                 :columns="columns"
-                :remote="true"
                 :data="dataList" />
         </template>
+        <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+        <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
-    <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
-    <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
 </template>
 
 <style lang="scss" scoped></style>
