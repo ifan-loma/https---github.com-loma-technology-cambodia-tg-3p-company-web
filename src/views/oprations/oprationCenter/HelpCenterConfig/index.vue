@@ -195,7 +195,7 @@
                 </n-button>
             </n-space>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>

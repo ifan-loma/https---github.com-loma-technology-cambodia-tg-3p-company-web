@@ -220,14 +220,11 @@
         </n-space>
         <CustomdataTable
             v-model:checked-row-keys="checkedrowkeys"
-            fixedWidth
             :pagination="pagination"
-            :single-line="false"
             :loading="tableLoading"
             :rowKey="rowKey"
             :columns="columns"
-            :data="dataList"
-            :remote="true" />
+            :data="dataList" />
     </CommonPage>
 </template>
 

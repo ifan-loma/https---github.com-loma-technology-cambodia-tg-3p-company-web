@@ -317,14 +317,11 @@
         </n-space>
         <CustomdataTable
             v-model:checked-row-keys="checkedrowkeys"
-            fixedWidth
-            :single-line="false"
             :rowKey="rowKey"
             :loading="tableLoading"
             :columns="columns"
             :pagination="pagination"
-            :data="dataList"
-            :remote="true" />
+            :data="dataList" />
         <addEditModal :curItemdetail="curItemdetail" :roleListData="roleListData" v-model:show="showModel" @getData="getData" />
         <resetPasswordModal :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
     </CommonPage>

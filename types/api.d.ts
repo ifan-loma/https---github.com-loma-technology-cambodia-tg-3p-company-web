@@ -1846,6 +1846,20 @@ declare namespace Request_API {
         checkType: number; //反查类型(1-ip 2-bankCard)
         checkValue: string; //反查值
     }
+    interface memberCheckResult {
+        bankCardNo: string;
+        bankName: string;
+        cardHolderName: string;
+        dataSource: string;
+        defaultCardType: string;
+        firstUsed: number;
+        id: number;
+        ip: string;
+        ipAddress: string;
+        memberAccount: string;
+        registerTime: string;
+        usedType: string;
+    }
 
     interface memberIpCheckRes {
         id: number;
@@ -2088,5 +2102,31 @@ declare namespace Request_API {
         pageSize: number;
         timeFrame: number;
         source: number;
+    }
+
+    interface queryListAgencyPageResult {
+        memberId: number;
+        memberAccountNumber: string;
+        recommender: string;
+        level: string;
+        betAmount: number;
+        teamAmount: number;
+        numberOfSubordinateplayers: number;
+        rebateLevelOne: number;
+        rebateLevelTwo: number;
+        rebate: number;
+    }
+
+    interface queryListAgencyPageParams {
+        pageNum: number;
+        pageSize: number;
+        memberName: string;
+        startTime: string;
+        endTime: string;
+    }
+    interface queryListAgencyPageTotalResult {
+        totalBetAmount: number;
+        totalTeamAmount: number;
+        totalRebate: number;
     }
 }

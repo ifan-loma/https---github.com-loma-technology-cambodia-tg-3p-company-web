@@ -467,7 +467,6 @@
         </n-space>
         <CustomdataTable
             v-model:checked-row-keys="checkedRowKeys"
-            fixedWidth
             :row-key="rowKey"
             :loading="tableLoading"
             :columns="columns"
