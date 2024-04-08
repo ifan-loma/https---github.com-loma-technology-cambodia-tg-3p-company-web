@@ -145,7 +145,14 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleEdit(row)} auth="edit" />
+                        <IconButton
+                            disabled={!activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName}
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => handleEdit(row)}
+                            auth="edit"
+                        />
                     </NSpace>
                 );
             },
