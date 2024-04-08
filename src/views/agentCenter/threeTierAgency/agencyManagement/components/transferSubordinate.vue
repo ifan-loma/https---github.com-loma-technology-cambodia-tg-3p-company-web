@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { getAgentRelationshipDropdownVo, posttransferAgent } from '@/api';
+    import { getAgentRelationshipDropdownVo, posttransferAgent, putmobileAgentMerchant } from '@/api';
 
     interface Props {
         show: boolean;
@@ -53,6 +53,22 @@
 
     const close = () => initParams();
 
+    const _putmobileAgentMerchant = async () => {
+        setModalLoading(true);
+        try {
+            const putparams = {
+                baseId: props.curItemdetail.id as unknown as number,
+                receiveTransferId: params.value.receiveTransferId as number,
+            };
+            await putmobileAgentMerchant({ params: putparams });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            showModal.value = false;
+            emit('getData');
+        } finally {
+            setModalLoading(false);
+        }
+    };
+
     const transferAgent = async () => {
         setModalLoading(true);
         try {
@@ -81,7 +97,7 @@
         :handleInit="handleInit"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="transferAgent">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="isMoveMember ? _putmobileAgentMerchant() : transferAgent()">
             <n-form-item :label="$t('转移目标')" path="receiveTransferId">
                 <n-select
                     filterable

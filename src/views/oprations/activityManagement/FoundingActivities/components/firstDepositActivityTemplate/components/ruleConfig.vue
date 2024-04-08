@@ -88,7 +88,7 @@
             align: 'center',
         },
         {
-            title: t('限定本金（¥）'),
+            title: t('存款金额（¥）'),
             key: 'amount',
             width: 200,
             align: 'center',
