@@ -122,15 +122,20 @@ export const putbatchReleaseCommission = makeRequest({
     url: AGENT_PREFIX + 'agent/commission/batchRelease',
     method: METHODS,
 });
-export const putcommissionOperation = makeRequest<Request_API.commissionOperationParams>({
+export const putcommissionOperation = makeRequest<null, Request_API.commissionOperationParams>({
     url: AGENT_PREFIX + 'agent/commission/operation',
     method: METHODS,
 });
-export const putupdateByRemarks = makeRequest<Request_API.UpdateByBindingStatusParams>({
+export const putupdateByRemarks = makeRequest<null, Request_API.UpdateByBindingStatusParams>({
     url: MERCHANT_PREFIX + 'bankCardManagement/updateByRemarks',
     method: METHODS,
 });
-export const putupdateByCardStatus = makeRequest<Request_API.UpdateByBindingStatusParams>({
+export const putupdateByCardStatus = makeRequest<null, Request_API.UpdateByBindingStatusParams>({
     url: MERCHANT_PREFIX + 'bankCardManagement/updateByCardStatus',
+    method: METHODS,
+});
+
+export const putmobileAgentMerchant = makeRequest<null, Request_API.mobileAgentMerchantParams>({
+    url: MERCHANT_PREFIX + 'agentRelationships/mobileAgentMerchant',
     method: METHODS,
 });
