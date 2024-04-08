@@ -2,142 +2,170 @@
  * @Author: your name
  * @Date: 2024-03-06 10:32:52
  * @LastEditors: your name
- * @LastEditTime: 2024-04-02 10:09:46
+ * @LastEditTime: 2024-04-08 09:14:13
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { addAgent, adjustSuperiors, commissionRate, commissionRateCap, margin, resetPassword, treeTable } from './components';
-
-    import { postOperationLogs } from '@/api';
+    import { queryAgentGetAll } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { addAgent, adjustSuperiors, commissionRate, commissionRateCap, margin, resetPassword, treeTable } from './components';
 
     const { t } = useI18n();
-    const params = ref<Request_API.operationLogParams>({
+    interface paramsType {
+        pageNum: number;
+        pageSize: number;
+        registrationTimeFrom: string;
+        registrationTimeTo: string;
+        creationTimeFrom: string;
+        creationTimeTo: string;
+        accountName: string;
+        createdBy: string;
+        isExport: boolean;
+    }
+
+    const regsterTime = ref(null);
+    const createTime = ref(null);
+
+    const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: '',
-        operationEndDate: '',
+        registrationTimeFrom: '', //注册开始时间
+        registrationTimeTo: '', //注册结束时间
+        creationTimeFrom: '', //创建开始时间
+        creationTimeTo: '', //创建结束时间
+        accountName: '', //代理账号
+        createdBy: '', //代理人
+        isExport: false, //是否导出
     });
 
-    const {
-        range,
-        handleupdateRange,
-        tableLoading,
-        handleReset,
-        pagination,
-        searchLoading,
-        handleQuery,
-        resetLoading,
-        exportLoading,
-        handleExporttable,
-    } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
+    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, exportLoading, handleExporttable, dataList } = useList<
+        paramsType,
+        any
+    >({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryAgentGetAll,
     });
 
-    const dataList = ref([
-        {
-            operationPageName: '34324',
-            operationType: '23423',
-            status: true,
-        },
-    ]);
+    const AGENTLEVEL = reactive({
+        1: t('总代'),
+        2: t('一代'),
+        3: t('二代'),
+        4: t('三代'),
+    });
 
-    const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
-        return [
+    const columns = computed(() => {
+        const cols: DataTableColumns<any> = [
             {
                 title: t('代理账号'),
-                key: 'key',
+                key: 'agentAccName',
                 align: 'center',
+                minWidth: 140,
             },
             {
                 title: t('上级'),
-                key: 'operationType',
+                key: 'parentAgentName',
                 align: 'center',
+                width: 120,
             },
             {
                 title: t('代理层级'),
-                key: 'operationDescription',
+                key: 'agentLevel',
                 align: 'center',
+                width: 120,
+                render(row: any) {
+                    return AGENTLEVEL[row.agentLevel];
+                },
             },
             {
                 title: t('已交保证金'),
-                key: 'operated',
+                key: 'depositAmount',
                 align: 'center',
                 sortOrder: false,
                 sorter: 'default',
+                minWidth: 120,
             },
             {
                 title: t('佣金比例'),
-                key: 'operationTime',
+                key: 'commissionRatio',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('额度'),
-                key: 'operationBefore',
+                key: 'quota',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('团队人数'),
-                key: 'operationBefore',
+                key: 'groupSize',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('直属会员'),
-                key: 'status',
+                key: 'directMember',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('直属代理'),
-                key: 'status',
+                key: 'directAgent',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('注册时间'),
-                key: 'status',
+                key: 'registeredTime',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('创建人'),
-                key: 'status',
+                key: 'createdBy',
                 align: 'center',
+                minWidth: 120,
             },
             {
                 title: t('创建时间'),
-                key: 'status',
+                key: 'createTime',
                 align: 'center',
+                width: 170,
             },
             {
                 title: t('操作'),
                 fixed: 'right',
-                key: 'status',
+                key: '',
                 align: 'center',
-                width: '200px',
+                width: '240px',
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
                             <IconButton
                                 text={t('调整上级')}
-                                icon="ant-design:setting-outlined"
-                                type="success"
+                                icon="ant-design:cluster-outlined"
+                                type="info"
                                 onClick={() => adjustSuperiorsHandle(rowData)}
                             />
-                            <IconButton text={t('调整保证金')} icon="ant-design:setting-outlined" type="info" onClick={() => adjustMargin(rowData)} />
+                            <IconButton
+                                text={t('调整保证金')}
+                                icon="ant-design:verified-outlined"
+                                type="info"
+                                onClick={() => adjustMargin(rowData)}
+                            />
                             <IconButton
                                 text={t('调整佣金比例')}
-                                icon="ant-design:setting-outlined"
-                                type="warning"
+                                icon="ant-design:dollar-outlined"
+                                type="info"
                                 onClick={() => adjustCommissionRatio(rowData)}
                             />
                             <IconButton
                                 text={t('重置密码')}
-                                icon="ant-design:reload-outlined"
-                                type="warning"
+                                icon="ant-design:key-outlined"
+                                type="info"
                                 onClick={() => resetPasswordHandle(rowData)}
                             />
                         </NSpace>
@@ -145,9 +173,9 @@
                 },
             },
         ];
-    };
 
-    const columns = createColumns();
+        return cols.filter(i => i.width || i.minWidth);
+    });
 
     const adjustSuperiorsShow = ref(false);
     const username = ref('123');
@@ -209,40 +237,61 @@
     const commissionRateCapHandle = () => {
         commissionRateCapShow.value = true;
     };
+
+    const _handleReset = () => {
+        regsterTime.value = null;
+        createTime.value = null;
+        handleReset();
+    };
+
+    const updateRegisterTime = (v: string[]) => {
+        params.value.registrationTimeFrom = v !== null ? v[0] : '';
+        params.value.registrationTimeTo = v !== null ? v[1] : '';
+    };
+
+    const updateCreateTime = (v: string[]) => {
+        params.value.creationTimeFrom = v !== null ? v[0] : '';
+        params.value.creationTimeTo = v !== null ? v[1] : '';
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-layout has-sider>
-            <n-split direction="horizontal" :default-size="0.2">
+            <n-split direction="horizontal" :default-size="0.17">
                 <template #1>
                     <treeTable />
                 </template>
                 <template #2>
                     <div class="cus-scroll-y wh-full pl-15 flex-col">
                         <n-space inline class="mb-10">
-                            <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
-                                <n-date-picker
-                                    v-model:value="range"
-                                    type="daterange"
-                                    :start-placeholder="$t('开始日期')"
-                                    :end-placeholder="$t('结束日期')"
-                                    @update:formatted-value="handleupdateRange" />
-                            </n-form-item>
-
                             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                                <n-input v-model:value="params.userId" :placeholder="$t('请输入代理账号')" />
+                                <n-input v-model:value="params.accountName" :placeholder="$t('请输入代理账号')" />
                             </n-form-item>
                             <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                                <n-input v-model:value="params.userId" :placeholder="$t('请输入订单号')" />
+                                <n-input v-model:value="params.createdBy" :placeholder="$t('请输入订单号')" />
+                            </n-form-item>
+                            <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
+                                <n-date-picker
+                                    v-model:formatted-value="regsterTime"
+                                    type="datetimerange"
+                                    :default-time="['00:00:00', '23:59:59']"
+                                    value-format="yyyy-MM-dd HH:mm:ss"
+                                    :start-placeholder="$t('开始时间')"
+                                    :end-placeholder="$t('结束时间')"
+                                    clearable
+                                    @update:formatted-value="updateRegisterTime" />
                             </n-form-item>
                             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                                 <n-date-picker
-                                    v-model:value="range"
-                                    type="daterange"
+                                    v-model:formatted-value="createTime"
+                                    type="datetimerange"
+                                    :default-time="['00:00:00', '23:59:59']"
+                                    value-format="yyyy-MM-dd HH:mm:ss"
                                     :start-placeholder="$t('开始日期')"
                                     :end-placeholder="$t('结束日期')"
-                                    @update:formatted-value="handleupdateRange" />
+                                    clearable
+                                    @update:formatted-value="updateCreateTime" />
                             </n-form-item>
                             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                                 <template #icon>
@@ -250,7 +299,7 @@
                                 </template>
                                 {{ $t('查询') }}
                             </n-button>
-                            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                                 <template #icon>
                                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                                 </template>

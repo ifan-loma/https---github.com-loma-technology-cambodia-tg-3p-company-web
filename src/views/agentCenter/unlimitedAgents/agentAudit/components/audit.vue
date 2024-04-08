@@ -1,7 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-16 17:23:41
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-06 10:15:46
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentAudit\components\audit.vue
+-->
 <script setup lang="ts">
+    import { putupdateAgentAuditLog } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
-    import { putupdateAgentAuditLog } from '@/api';
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.GetAllAgentOverflowAuditListingRes>;
@@ -34,7 +42,7 @@
     const rules = computed<FormRules>(() => {
         return {
             remarks: [{ required: true, message: t('请输入备注信息'), trigger: ['blur', 'input'] }],
-            subordinatePermissions: [{ required: true, message: t('请选择'), trigger: ['blur', 'input'], type: 'number' }],
+            subordinatePermissions: [{ required: true, message: t('请选择新增下级权限'), trigger: ['blur', 'input'], type: 'number' }],
         };
     });
 
@@ -81,8 +89,8 @@
                 <n-form-item-gi :label="$t('状态')">
                     <n-radio-group v-model:value="params.state">
                         <n-space>
-                            <n-radio :value="1">{{ $t('通过') }}</n-radio>
-                            <n-radio :value="2">{{ $t('拒绝') }}</n-radio>
+                            <n-radio :value="1">{{ $t('审核通过') }}</n-radio>
+                            <n-radio :value="2">{{ $t('审核拒绝') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
