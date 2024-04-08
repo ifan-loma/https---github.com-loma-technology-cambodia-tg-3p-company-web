@@ -26,7 +26,11 @@ const handleCode = {
     response: {
         onFulfilled: (response: ResponseConfig) => {
             if (response.config.isExport) {
+                console.log(response);
+
                 const data = response.data;
+
+                console.log('data--------', data);
                 response.data = {};
                 response.data.datas = data;
                 return response;
