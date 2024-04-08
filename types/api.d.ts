@@ -1727,6 +1727,7 @@ declare namespace Request_API {
         agentType: string;
         baseAgentId: number;
         centralAgentId: number;
+        centralAccount: string;
         del: boolean;
         isDel: boolean;
         merchantId: number;
@@ -2128,5 +2129,10 @@ declare namespace Request_API {
         totalBetAmount: number;
         totalTeamAmount: number;
         totalRebate: number;
+    }
+
+    interface mobileAgentMerchantParams {
+        baseId: number;
+        receiveTransferId: number;
     }
 }
