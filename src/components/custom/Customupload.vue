@@ -4,7 +4,7 @@
 
     interface Props {
         src: string | undefined;
-        showPreview?: boolean
+        showPreview?: boolean;
     }
 
     interface Emits {
