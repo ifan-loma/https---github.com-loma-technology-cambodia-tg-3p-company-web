@@ -52,7 +52,8 @@
                     params[type] = Boolean(!row[type]);
                     try {
                         await updatePayerStatus({ params });
-                        row[type] = Boolean(!row[type]);
+                        getData();
+                        // row[type] = Boolean(!row[type]);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -71,7 +72,8 @@
                         const params = { id: row.id };
                         params[type] = Boolean(!row[type]);
                         await updatePayerStatus({ params });
-                        row[type] = Boolean(!row[type]);
+                        // row[type] = Boolean(!row[type]);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
