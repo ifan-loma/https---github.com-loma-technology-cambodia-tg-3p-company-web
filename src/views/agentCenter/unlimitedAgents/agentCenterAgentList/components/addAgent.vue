@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 11:03:35
  * @LastEditors: your name
- * @LastEditTime: 2024-04-09 15:57:47
+ * @LastEditTime: 2024-04-09 16:48:33
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\addAgent.vue
 -->
@@ -10,6 +10,7 @@
     import { addAgent, querySocialAccountList } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { divisionOperation } from '@pureadmin/utils';
 
     interface Props {
         show: boolean;
@@ -38,7 +39,7 @@
         socialAccount: '', //社交账号
         commissionRatio: undefined, //佣金比例
         depositAmount: undefined, //保证金
-        quota: '', //额度
+        quota: undefined, //额度
     };
 
     const socialAccountTypeOptions = ref([]);
@@ -79,7 +80,7 @@
     const getSocialTypeList = async () => {
         try {
             const { datas } = await querySocialAccountList();
-            // socialAccountTypeOptions.value = datas.data;
+            socialAccountTypeOptions.value = datas.data;
             console.log(datas);
         } catch (error) {
             console.error(error);
@@ -134,7 +135,14 @@
                 <n-input-number v-model:value="params.depositAmount" :min="0" :show-button="false" :placeholder="$t('请输入保证金')" />
             </n-form-item>
             <n-form-item :label="$t('额度')">
-                <span>{{ params.depositAmount / params.commissionRatio ?? '-' }}</span>
+                <span>
+                    {{
+                        (params.depositAmount &&
+                            params.commissionRatio &&
+                            divisionOperation(params.depositAmount, divisionOperation(params.commissionRatio, 100))) ??
+                        '-'
+                    }}
+                </span>
             </n-form-item>
         </CustomForm>
     </CustomModal>
