@@ -149,7 +149,7 @@
                         <IconButton
                             text={isView ? t('查看') : t('编辑')}
                             icon={isView ? 'ant-design:folder-view-outlined' : 'ant-design:edit-outlined'}
-                            type={isView ? 'warning' : 'primary'}
+                            type="primary"
                             onClick={() => handleEdit(row, isView)}
                             auth="edit"
                         />
