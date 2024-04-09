@@ -61,11 +61,14 @@
         _postagentSubordinateCommissions(rowData.agentId);
         showNextTitle.value.push({ agentId: rowData.agentId, agentAccount: rowData.agentAccount });
     };
-    const handlePrevious = async (rowData: any) => {
-        showNextTitle.value.pop();
-        if (showNextTitle.value.length) {
-            _postagentSubordinateCommissions(rowData.agentId);
-        }
+
+    const handlePrevious = async (index: number) => {
+        showNextTitle.value.splice(index + 1);
+        const { agentId } = showNextTitle.value[index];
+        await _postagentSubordinateCommissions(agentId);
+    };
+    const handleHome = () => {
+        showNextTitle.value = [];
     };
 
     const columns: DataTableColumns<Request_API.AgentCommissionsRes> = [
@@ -415,13 +418,13 @@
         },
     ];
 
-    const handleReleaseOperation = (rowData: any, operationCode: number) => {
+    const handleReleaseOperation = (rowData: Request_API.AgentCommissionsRes, operationCode: number) => {
         const data = { commissionAmount: rowData.commissionAmount, operationCode: operationCode, id: rowData.id };
         curItemdetail.value = data as any;
         showModel.value = true;
     };
 
-    const handleClearOperation = (rowData: any, operationCode: number) => {
+    const handleClearOperation = (rowData: Request_API.AgentCommissionsRes, operationCode: number) => {
         const data = { operationCode: operationCode, id: rowData.id, commissionAmount: rowData.commissionAmount, agentAccount: rowData.agentAccount };
         curItemdetail.value = data as any;
         showClearModel.value = true;
@@ -514,10 +517,10 @@
         <template v-if="showNextTitle.length">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
-                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious(item)">
+                    <n-breadcrumb-item @click="handleHome">{{ t('Home') }}</n-breadcrumb-item>
+                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious(index)">
                         {{ item.agentAccount }}
                     </n-breadcrumb-item>
-                    <n-breadcrumb-item>{{ showNextTitle[showNextTitle.length - 1].agentAccount }}</n-breadcrumb-item>
                 </n-breadcrumb>
             </n-space>
         </template>
