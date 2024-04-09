@@ -9,6 +9,7 @@
     const route = useRoute();
     const id = ref(route.query.id || '');
     const tabRef = ref<any>();
+    const viewtype = ref(Number(route.query.viewtype) || '');
 
     const tabData = ref({
         basic: {
@@ -103,7 +104,7 @@
 
 <template>
     <n-space vertical class="mb-10">
-        <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
+        <n-button class="mr-2" type="success" @click="saveAll" :loading="loading" v-if="viewtype !== 1">
             <template #icon>
                 <TheIcon icon="ant-design:check-circle-outlined" />
             </template>
