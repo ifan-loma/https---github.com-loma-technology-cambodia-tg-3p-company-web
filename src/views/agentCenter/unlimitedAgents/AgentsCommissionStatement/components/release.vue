@@ -26,7 +26,7 @@
 
     const { t } = useI18n();
 
-    const PARAMS: Partial<Request_API.commissionOperationParams> = {
+    const PARAMS: Request_API.commissionOperationParams = {
         operationCode: null,
         commissionAdjustmentAmount: null,
         finalAmount: null,
