@@ -8,7 +8,7 @@
         usePaymentChannelSelectList,
         usePayerSelectList,
         useCurrencySelectList,
-        usePaymentTypeSelectList,
+        // usePaymentTypeSelectList,
         useDepositTypeSelectList,
         useDepositChannelSelectList,
     } from '@/hooks';
@@ -19,7 +19,7 @@
     const { depositChannelSelectList } = useDepositChannelSelectList();
     const { payerSelectList } = usePayerSelectList();
     const { currencySelectList } = useCurrencySelectList();
-    const { paymentTypeSelectList } = usePaymentTypeSelectList();
+    // const { paymentTypeSelectList } = usePaymentTypeSelectList();
     const { depositTypeSelectList } = useDepositTypeSelectList();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
@@ -102,7 +102,8 @@
                     dialog.loading = true;
                     try {
                         await editDepositChannelStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -120,7 +121,8 @@
                     dialog.loading = true;
                     try {
                         await editDepositChannelStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -281,8 +283,8 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.paymentType"
-                    :options="[{ id: '', payerName: t('全部') }, ...paymentTypeSelectList]"
-                    label-field="payerName"
+                    :options="[{ id: '', displayName: t('全部') }, ...depositTypeSelectList]"
+                    label-field="displayName"
                     value-field="id" />
             </n-form-item>
         </n-space>
@@ -306,14 +308,7 @@
                 {{ $t('新增') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal
             v-model:show="showModel"
             @getData="getData"

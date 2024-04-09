@@ -12,5 +12,6 @@ export default function useDepositTypeSelectList() {
 
     return {
         depositTypeSelectList,
+        _useDepositTypeSelectList
     };
 }

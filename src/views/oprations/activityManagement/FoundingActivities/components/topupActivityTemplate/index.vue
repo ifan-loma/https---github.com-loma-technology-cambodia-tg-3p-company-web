@@ -24,6 +24,7 @@
             showDatetimeStart: '',
             showDatetimeEnd: '',
             status: 1,
+            fileKey: '',
         },
 
         rule: {
@@ -40,7 +41,7 @@
 
     const tabs = [
         { name: 'basic', label: t('基础配置'), content: basicConfig },
-        { name: 'rule', label: t('财务信息'), content: ruleConfig },
+        { name: 'rule', label: t('规则配置'), content: ruleConfig },
         { name: 'frontend', label: t('前端配置'), content: frontendConfig },
         { name: 'content', label: t('前端配置'), content: contentConfig },
     ];

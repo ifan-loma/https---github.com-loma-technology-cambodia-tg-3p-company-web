@@ -52,7 +52,8 @@
                     params[type] = Boolean(!row[type]);
                     try {
                         await updatePayerStatus({ params });
-                        row[type] = Boolean(!row[type]);
+                        getData();
+                        // row[type] = Boolean(!row[type]);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -71,7 +72,8 @@
                         const params = { id: row.id };
                         params[type] = Boolean(!row[type]);
                         await updatePayerStatus({ params });
-                        row[type] = Boolean(!row[type]);
+                        // row[type] = Boolean(!row[type]);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -182,14 +184,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

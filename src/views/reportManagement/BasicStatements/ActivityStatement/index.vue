@@ -215,14 +215,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

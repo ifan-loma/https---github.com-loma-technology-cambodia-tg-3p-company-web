@@ -7,7 +7,7 @@
 
     const { t } = useI18n();
     const { currencySelectList } = useCurrencySelectList();
-    const { depositTypeSelectList } = useDepositTypeSelectList();
+    const { depositTypeSelectList, _useDepositTypeSelectList } = useDepositTypeSelectList();
     const { depositTabSelectList } = useDepositTabSelectList();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
@@ -46,6 +46,11 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
+    const refresh = () => {
+        _useDepositTypeSelectList();
+        getData();
+    };
+
     const handleStatus = (row: Request_API.PaymentType) => {
         // if (!hasPermission('edit')) {
         //     window.$message?.warning(t('您没有权限'));
@@ -62,7 +67,8 @@
                     dialog.loading = true;
                     try {
                         await changeStatusOfOnlineDepositType({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -80,7 +86,8 @@
                     dialog.loading = true;
                     try {
                         await changeStatusOfOnlineDepositType({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status)
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -218,27 +225,21 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <!-- <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
                 {{ $t('新增') }}
-            </n-button>
+            </n-button> -->
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal
             v-model:show="showModel"
-            @getData="getData"
+            @getData="refresh"
             :curItemdetail="curItemdetail"
             :currencySelectList="currencySelectList"
-            :depositTabSelectList="depositTabSelectList" />
+            :depositTabSelectList="depositTabSelectList"
+            :_useDepositTypeSelectList="_useDepositTypeSelectList" />
     </CommonPage>
 </template>
 

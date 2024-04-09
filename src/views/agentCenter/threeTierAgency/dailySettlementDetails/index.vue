@@ -21,7 +21,24 @@
         endDate: string;
     }
 
-    interface resDataType {}
+    interface resDataType {
+        id: number;
+        agentId: number;
+        reportDate: string;
+        agentAccName: string;
+        agentLevel: number;
+        parentAgentId: number;
+        parentAgentAccName: string;
+        childAgentCount: number;
+        memberCount: number;
+        validBetAmount: number;
+        winLossAmount: number;
+        newMemberCount: number;
+        activeMemberCount: number;
+        depositAmount: number;
+        withdrawAmount: number;
+        betAmount: number;
+    }
 
     const params = ref<paramType>({
         agentId: query.agentId as string,
@@ -38,12 +55,13 @@
         rangeOptions: ['startDate', 'endDate'],
     });
 
-    const createColumns = (): DataTableColumns<any> => {
+    const createColumns = (): DataTableColumns<resDataType> => {
         return [
             {
                 title: t('统计时段'),
                 key: 'reportDate',
                 align: 'center',
+                fixed: 'left',
             },
             {
                 title: t('团队新增玩家数'),
@@ -69,6 +87,7 @@
                 title: t('团队业绩（流水）'),
                 key: 'betAmount',
                 align: 'center',
+                fixed: 'right',
             },
         ];
     };
@@ -99,6 +118,6 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>

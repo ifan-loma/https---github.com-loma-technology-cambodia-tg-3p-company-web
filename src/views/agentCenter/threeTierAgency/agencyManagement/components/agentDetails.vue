@@ -31,7 +31,7 @@
                     {{ agentDetailData.agentType === '3' ? $t('总代') : agentDetailData.agentType === '4' ? $t('区域代理') : $t('基础代理') }}
                 </n-descriptions-item>
                 <n-descriptions-item :label="$t('上级代理')">{{ agentDetailData.superiorAgentAccount || '-' }}</n-descriptions-item>
-                <n-descriptions-item :label="$t('所属总代')">{{ agentDetailData.agentAccount || '-' }}</n-descriptions-item>
+                <n-descriptions-item :label="$t('所属总代')">{{ agentDetailData.centralAccount || '-' }}</n-descriptions-item>
                 <n-descriptions-item :label="$t('团队会员数')">{{ agentDetailData.teamMemberCount ?? '-' }}</n-descriptions-item>
                 <n-descriptions-item :label="$t('全线佣金分成比')">{{ agentDetailData.commissionRatioDividedInto ?? '-' }}</n-descriptions-item>
                 <n-descriptions-item :label="$t('账号状态')">

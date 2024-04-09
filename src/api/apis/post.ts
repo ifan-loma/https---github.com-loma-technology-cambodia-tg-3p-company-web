@@ -502,7 +502,7 @@ export const gameBetAbnormalRecordAuditOrderById = makeRequest({
     method: METHODS,
 });
 //分页查询会员反查列表
-export const memberCheckSelectMemberCheckPage = makeRequest({
+export const memberCheckSelectMemberCheckPage = makeRequest<any, Request_API.memberCheckParams>({
     url: MERCHANT_PREFIX + 'memberCheck/selectMemberCheckPage',
     method: METHODS,
 });
@@ -544,7 +544,7 @@ export const updateAgentOverflowAction = makeRequest({
     method: METHODS,
 });
 //人人贷分页查询
-export const queryRenrendai = makeRequest({
+export const queryRenrendai = makeRequest<Request_API.queryListAgencyPageResult, Request_API.queryListAgencyPageParams>({
     url: MERCHANT_PREFIX + 'merchant/report/queryListAgencyPage',
     method: METHODS,
 });
@@ -573,5 +573,10 @@ export const queryAgentTreeDatas = makeRequest({
 //新增代理
 export const addAgent = makeRequest({
     url: AGENT_PREFIX + 'agent/saveOrUpdate',
+method: METHODS,
+});
+
+export const postsynchronizeAgentData = makeRequest({
+    url: AGENT_PREFIX + 'agent/deposit/audit/synchronize',
     method: METHODS,
 });

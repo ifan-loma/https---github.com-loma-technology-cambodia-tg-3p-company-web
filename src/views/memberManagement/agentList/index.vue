@@ -15,15 +15,7 @@
 
     const { t } = useI18n();
 
-    interface paramsType {
-        pageNum: number;
-        pageSize: number;
-        memberName: string;
-        startTime: string;
-        endTime: string;
-    }
-
-    const params = ref<paramsType>({
+    const params = ref<Request_API.queryListAgencyPageParams>({
         pageNum: 1,
         pageSize: 20,
         memberName: '',
@@ -39,7 +31,7 @@
     const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
 
     const { handleupdateRange, tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, range, dataList, getData, total } =
-        useList<paramsType, any>({
+        useList<Request_API.queryListAgencyPageParams, Request_API.queryListAgencyPageResult, Request_API.queryListAgencyPageTotalResult>({
             params,
             queryMethod: queryRenrendai,
             rangeOptions: ['startTime', 'endTime'],
@@ -212,9 +204,9 @@
             level: { value: h('span', '-') },
             recommender: { value: h('span', '-') },
             numberOfSubordinateplayers: { value: h('span', '-') },
-            betAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalBetAmount ?? '-') },
-            teamAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalTeamAmount ?? '-') },
-            rebate: { value: h('span', { style: { fontWeight: 'bold' } }, total.value.totalRebate ?? '-') },
+            betAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.totalBetAmount ?? '-') },
+            teamAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.totalTeamAmount ?? '-') },
+            rebate: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.totalRebate ?? '-') },
         };
     };
     const _handleReset = () => {
@@ -290,13 +282,10 @@
             </n-button>
         </n-space>
         <CustomdataTable
-            fixedWidth
             :pagination="pagination"
-            :single-line="false"
             :loading="tableLoading"
             :columns="columns"
             :data="dataList"
-            :remote="true"
             :summary="createSummary"
             summary-placement="bottom" />
     </CommonPage>

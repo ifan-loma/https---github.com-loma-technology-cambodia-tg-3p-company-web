@@ -322,7 +322,7 @@
                 {{ $t('新增') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <addEditModal
             v-model:show="showModel"
             @getData="getData"

@@ -400,14 +400,7 @@
             <span class="text-red-600">{{ $t('数据更新时间') }}：2019-01-01 12:00:59</span>
             <n-select v-model:value="refreshTime" :options="TIMEOPTIONS" class="w-80" size="small" />
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

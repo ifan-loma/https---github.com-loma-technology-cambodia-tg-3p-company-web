@@ -88,6 +88,7 @@
                         await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
                         row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
                     } finally {
                         dialog.loading = false;
                     }
@@ -105,6 +106,7 @@
                         await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
                         row.status = Boolean(!row.status);
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        getData();
                     } finally {
                         dialog.loading = false;
                     }
@@ -344,14 +346,7 @@
                 {{ $t('新增收款银行卡') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal
             v-model:show="showModel"
             @getData="getData"

@@ -47,21 +47,21 @@
                 message: t('请上传角标图片'),
             },
         ],
-        // sort: [
-        //     {
-        //         type: 'number',
-        //         required: true,
-        //         trigger: ['blur', 'input'],
-        //         message: t('排序不能为空'),
-        //     },
-        // ],
+        sort: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('排序不能为空'),
+            },
+        ],
     };
 
     const postData = async () => {
         setModalLoading(true);
         try {
             isEdit.value ? await updateDepositTab({ params: params.value }) : await updateDepositTab({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('编辑存款页签') : t('新增存款页签'), duration: 1000 });
+            window.$notification?.success({ title: isEdit.value ? t('已保存修改') : t('新增存款页签'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {

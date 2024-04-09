@@ -45,6 +45,9 @@ export function noSideSpace(value: string) {
     return !/ /g.test(value);
 }
 
+export function onlyAllowNumber(value: string) {
+    return !value || /^\d+$/.test(value);
+}
 export function validateWithoutWhitespace(value: string) {
     return /^\S+$/.test(value);
 }

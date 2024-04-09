@@ -46,7 +46,7 @@
 <template>
     <n-descriptions :title="$t('银行卡列表')">
         <n-descriptions-item>
-            <n-data-table fixedWidth :loading="tableLoading" :columns="columns" :data="dataList" bordered :single-line="false" />
+            <n-data-table :loading="tableLoading" :columns="columns" :data="dataList" bordered />
         </n-descriptions-item>
     </n-descriptions>
 </template>

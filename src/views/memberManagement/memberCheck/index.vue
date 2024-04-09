@@ -124,24 +124,8 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            v-if="params.checkType === 1"
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="ipColumns"
-            :data="dataList"
-            :remote="true" />
-        <CustomdataTable
-            v-else
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="bankCardColumns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable v-if="params.checkType === 1" :pagination="pagination" :loading="tableLoading" :columns="ipColumns" :data="dataList" />
+        <CustomdataTable v-else :pagination="pagination" :loading="tableLoading" :columns="bankCardColumns" />
     </CommonPage>
 </template>
 

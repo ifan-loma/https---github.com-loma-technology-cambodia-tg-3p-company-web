@@ -10,7 +10,7 @@
     import { postgetAllQuota } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NSpace } from 'naive-ui';
+    import { DataTableColumns, NSpace, NTag } from 'naive-ui';
     import editReset from './components/editReset.vue';
     const { t } = useI18n();
 
@@ -47,26 +47,32 @@
             title: t('代理账号'),
             key: 'agentAccName',
             align: 'center',
+            fixed: 'left',
+            width: 150,
         },
         {
             title: t('层级'),
             key: 'agentLevel',
             align: 'center',
+            width: 150,
         },
         {
             title: t('代理上级账号'),
             key: 'parentAgentId',
             align: 'center',
+            width: 150,
         },
         {
             title: t('押金本金'),
             key: 'depositAmount',
             align: 'center',
+            width: 150,
         },
         {
             title: t('佣金比例'),
             key: 'commissionRatio',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return rowData.commissionRatio + '%';
             },
@@ -75,43 +81,58 @@
             title: t('剩余押金额度'),
             key: 'remainingAmount',
             align: 'center',
+            width: 150,
         },
         {
             title: t('押金额度预警比例'),
             key: 'depositAmountWarningRatio',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return rowData.depositAmountWarningRatio + '%';
             },
         },
         {
             title: t('状态'),
-            key: 'state',
+            key: '',
             align: 'center',
-            render(rowData: any) {
-                return rowData.state;
+            width: 150,
+            render(row) {
+                switch (row.state) {
+                    case 0:
+                        return <NTag type="warning">{t('已欠款')}</NTag>;
+                    case 1:
+                        return <NTag type="success">{t('正常')}</NTag>;
+                }
             },
         },
         {
             title: t('操作人'),
             key: 'createdBy',
             align: 'center',
+            width: 150,
         },
         {
             title: t('最近操作时间'),
             key: 'updatedTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('备注'),
             key: 'remarks',
             align: 'center',
+            width: 150,
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('操作'),
             fixed: 'right',
             key: 'id',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
@@ -176,14 +197,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="false"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <editReset v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :type="type" />
     </CommonPage>
 </template>

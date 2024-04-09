@@ -97,7 +97,7 @@
             },
             {
                 title: t('状态'),
-                key: 'state',
+                key: '',
                 align: 'center',
                 width: 150,
                 render(row) {
@@ -151,7 +151,6 @@
     const columns = createColumns({
         review(rowData: any) {
             auditShow.value = true;
-            console.log(rowData);
         },
     });
 
@@ -188,7 +187,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <audit v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>

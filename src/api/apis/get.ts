@@ -228,11 +228,14 @@ export const getExportAgentAccountChangesStatement = makeRequest<null, Request_A
     method: METHODS,
     isExport: true,
 });
-
-export const getDepositList = makeRequest<null, Request_API.GetDepositListRes>({
-    url: AGENT_PREFIX + 'agent/deposit/audit/enquiry',
+export const getexportDepositReport = makeRequest<Request_API.GetDepositListParams, null>({
+    url: AGENT_PREFIX + 'agent/deposit/audit/export',
     method: METHODS,
     isExport: true,
+});
+export const getDepositList = makeRequest<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
+    url: AGENT_PREFIX + 'agent/deposit/audit/enquiry',
+    method: METHODS,
 });
 export const getfindRolesForMerchantId = makeRequest({
     url: USER_PREFIX + 'findRolesForMerchantId',
