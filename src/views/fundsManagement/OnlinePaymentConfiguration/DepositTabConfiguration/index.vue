@@ -1,6 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    // import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
+    import { type DataTableColumns, type DialogReactive, NSpace, NSwitch } from 'naive-ui';
+    // import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
+    import { IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { depositTabList, updateDepositTabStatus } from '@/api';
     import { useList } from '@/hooks';
@@ -22,18 +24,18 @@
     // ];
 
     const {
-        range,
+        // range,
         showModel,
         dataList,
         tableLoading,
-        searchLoading,
-        resetLoading,
+        // searchLoading,
+        // resetLoading,
         pagination,
         curItemdetail,
-        handleQuery,
-        handleReset,
+        // handleQuery,
+        // handleReset,
         handleShowModal,
-        handleupdateRange,
+        // handleupdateRange,
         getData,
     } = useList<Request_API.DepositTabSearchParams, Request_API.DepositTab>({
         params,
@@ -57,7 +59,8 @@
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -74,7 +77,8 @@
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -153,7 +157,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <!-- <n-space inline class="mb-10">
             <n-form-item :label="$t('页签名称')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.pageSignature" :placeholder="$t('请输入')" />
             </n-form-item>
@@ -183,7 +187,7 @@
                 </template>
                 {{ $t('新增') }}
             </n-button>
-        </n-space>
+        </n-space> -->
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
     </CommonPage>

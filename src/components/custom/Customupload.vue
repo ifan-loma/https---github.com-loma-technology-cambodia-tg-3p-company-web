@@ -5,6 +5,7 @@
     interface Props {
         src: string | undefined;
         showPreview?: boolean;
+        type?: number;
     }
 
     interface Emits {
@@ -20,6 +21,12 @@
 
     const fileList = ref<UploadFileInfo[]>([]);
 
+    const accept = ref('image/png, image/jpeg, image/jpg');
+
+    if (!!props.type) {
+        accept.value = 'image/webp, image/jpeg, image/jpg';
+    }
+
     const remove = () => emit('update:src', '');
 
     const finish = ({ event }: { file: UploadFileInfo; event?: ProgressEvent }) => {
@@ -30,12 +37,22 @@
 
     const beforeUpload = async ({ file }: { file: UploadFileInfo }) => {
         if (file.file) {
-            if (file.file?.size > 1024 * 1024) {
-                window.$notification?.error({
-                    title: t('请上传大小不超过1MB格式为png/jpg/jpeg的图片'),
-                    duration: 1000,
-                });
-                return false;
+            if (!!props.type) {
+                if (file.file?.size > 500 * 1024) {
+                    window.$notification?.error({
+                        title: t('请上传大小不超过500KB,格式为webp/jpg/jpeg的图片'),
+                        duration: 1000,
+                    });
+                    return false;
+                }
+            } else {
+                if (file.file?.size > 1024 * 1024) {
+                    window.$notification?.error({
+                        title: t('请上传大小不超过1MB格式为png/jpg/jpeg的图片'),
+                        duration: 1000,
+                    });
+                    return false;
+                }
             }
         }
         return true;
@@ -66,7 +83,7 @@
         :show-preview-button="showPreview"
         list-type="image-card"
         :max="1"
-        accept="image/png, image/jpeg, image/jpg"
+        :accept="accept"
         @remove="remove"
         @error="remove"
         @before-upload="beforeUpload"

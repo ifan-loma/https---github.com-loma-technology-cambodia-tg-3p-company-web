@@ -126,9 +126,9 @@
                 </n-radio-group>
             </n-form-item>
             <n-form-item :label="$t('图标')" path="superscript">
-                <Customupload v-model:src="params.superscript" @finish="validate" />
+                <Customupload v-model:src="params.superscript" @finish="validate" :type="1" />
                 <div class="text-12 color-#d03030">
-                    {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
+                    {{ $t('请上传大小不超过500KB, w150*h150, 格式为webp/jpg/jpeg的图片') }}
                 </div>
             </n-form-item>
         </CustomForm>

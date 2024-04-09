@@ -59,7 +59,8 @@
                     dialog.loading = true;
                     try {
                         await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        row.channelStatus = Boolean(!row.channelStatus);
+                        // row.channelStatus = Boolean(!row.channelStatus);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -77,7 +78,8 @@
                     dialog.loading = true;
                     try {
                         await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        row.channelStatus = Boolean(!row.channelStatus);
+                        // row.channelStatus = Boolean(!row.channelStatus);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;

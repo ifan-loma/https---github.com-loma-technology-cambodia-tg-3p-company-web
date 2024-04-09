@@ -2089,6 +2089,23 @@ declare namespace Request_API {
         sourceTerminal: number;
         syncRequired: boolean;
     }
+
+    interface queryAgentTreeDatasResParams {
+        agentId: number;
+        agentName: string;
+        directAgent: number;
+        directMember: number;
+        loading: boolean;
+        children: [];
+    }
+
+    interface queryAgentTreeDatasRes {
+        data: queryAgentTreeDatasResParams[];
+    }
+
+    interface queryAgentTreeDatasParams {
+        agentId: number;
+    }
     interface GetDepositListParams {
         memberAccount: string;
         orderNumber: string;

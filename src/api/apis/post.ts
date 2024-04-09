@@ -564,6 +564,18 @@ export const postgetBankCardManagement = makeRequest<Request_API.GetBankCardMana
     method: METHODS,
 });
 
+//获取代理treeDatas
+export const queryAgentTreeDatas = makeRequest({
+    url: AGENT_PREFIX + 'agent/get/subordinates/name',
+    method: METHODS,
+});
+
+//新增代理
+export const addAgent = makeRequest({
+    url: AGENT_PREFIX + 'agent/saveOrUpdate',
+    method: METHODS,
+});
+
 export const postsynchronizeAgentData = makeRequest({
     url: AGENT_PREFIX + 'agent/deposit/audit/synchronize',
     method: METHODS,
