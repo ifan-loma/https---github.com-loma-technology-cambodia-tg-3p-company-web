@@ -16,6 +16,7 @@ export const useUserStore = defineStore('userStore', {
         return {
             JWT: getToken(),
             upLoadUrl: window.UP_LOAD_URL,
+            upLoadImgUrl: window.UPLOAD_IMG_URL,
             templateupLoadUrl: window.TEMP_UPLOAD_URL,
             region: '',
             first_time: false,
@@ -30,6 +31,7 @@ export const useUserStore = defineStore('userStore', {
     getters: {
         getJWT: state => (state.JWT ? `${TOKEN_TYPE} ${state.JWT}` : ''),
         getUploadUrl: state => state.upLoadUrl,
+        getUploadImgUrl: state => state.upLoadImgUrl,
         gettemplateupLoadUrl: state => state.templateupLoadUrl,
         getFirstTime: state => state.first_time,
         getUserName: state => state.username,
