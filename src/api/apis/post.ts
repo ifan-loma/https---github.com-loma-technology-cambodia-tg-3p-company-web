@@ -573,7 +573,7 @@ export const queryAgentTreeDatas = makeRequest({
 //新增代理
 export const addAgent = makeRequest({
     url: AGENT_PREFIX + 'agent/saveOrUpdate',
-method: METHODS,
+    method: METHODS,
 });
 
 export const postsynchronizeAgentData = makeRequest({
