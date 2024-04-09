@@ -265,8 +265,8 @@
 
     //重置搜索表单数据
     const resetFormData = () => {
-        firstTrialCompletionTime.value = [getToday().startDate, getToday().endDate];
-        applyTime.value = [getToday().startDateDate, getToday().endDate];
+        firstTrialCompletionTime.value = null;
+        applyTime.value = [getToday().startDate, getToday().endDate];
         handleReset();
     };
 

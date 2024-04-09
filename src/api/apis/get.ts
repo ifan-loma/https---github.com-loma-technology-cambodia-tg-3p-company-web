@@ -210,13 +210,6 @@ export const getAgentRelationshipDropdownVo = (type: number | string) => {
     })();
 };
 
-//获取平台代理treeList
-
-export const queryAgentTreeList = makeRequest({
-    url: AGENT_PREFIX + 'agent/search/accountName',
-    method: METHODS,
-});
-
 export const getAgentCommissionRate = (id: number) => {
     return makeRequest<Request_API.SaveAgentCommissionRateParams[]>({
         url: MERCHANT_PREFIX + `agentCommissionConfig/getAgentCommissionRate/${id}`,
@@ -243,5 +236,17 @@ export const getDepositList = makeRequest<null, Request_API.GetDepositListRes>({
 });
 export const getfindRolesForMerchantId = makeRequest({
     url: USER_PREFIX + 'findRolesForMerchantId',
+    method: METHODS,
+});
+
+//按代理账号查询tree
+export const queryTreeAgentAccountName = makeRequest({
+    url: AGENT_PREFIX + 'agent/search/accountName',
+    method: METHODS,
+});
+
+//获取社交类型列表
+export const querySocialAccountList = makeRequest({
+    url: MERCHANT_PREFIX + 'merchant/master/socialAccount/list',
     method: METHODS,
 });

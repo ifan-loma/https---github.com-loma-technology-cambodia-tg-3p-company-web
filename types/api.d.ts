@@ -2096,4 +2096,21 @@ declare namespace Request_API {
         /*是否需要同步计费时间状态 */
         syncRequired: boolean;
     }
+
+    interface queryAgentTreeDatasResParams {
+        agentId: number;
+        agentName: string;
+        directAgent: number;
+        directMember: number;
+        loading: boolean;
+        children: [];
+    }
+
+    interface queryAgentTreeDatasRes {
+        data: queryAgentTreeDatasResParams[];
+    }
+
+    interface queryAgentTreeDatasParams {
+        agentId: number;
+    }
 }

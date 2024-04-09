@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-06 10:32:52
  * @LastEditors: your name
- * @LastEditTime: 2024-04-08 09:14:13
+ * @LastEditTime: 2024-04-09 14:36:50
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\index.vue
 -->
@@ -253,90 +253,98 @@
         params.value.creationTimeFrom = v !== null ? v[0] : '';
         params.value.creationTimeTo = v !== null ? v[1] : '';
     };
+
+    const updateAccountName = (value: string) => {
+        params.value.accountName = value;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-layout has-sider>
-            <n-split direction="horizontal" :default-size="0.17">
-                <template #1>
-                    <treeTable />
-                </template>
-                <template #2>
-                    <div class="cus-scroll-y wh-full pl-15 flex-col">
-                        <n-space inline class="mb-10">
-                            <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                                <n-input v-model:value="params.accountName" :placeholder="$t('请输入代理账号')" />
-                            </n-form-item>
-                            <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                                <n-input v-model:value="params.createdBy" :placeholder="$t('请输入订单号')" />
-                            </n-form-item>
-                            <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
-                                <n-date-picker
-                                    v-model:formatted-value="regsterTime"
-                                    type="datetimerange"
-                                    :default-time="['00:00:00', '23:59:59']"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    :start-placeholder="$t('开始时间')"
-                                    :end-placeholder="$t('结束时间')"
-                                    clearable
-                                    @update:formatted-value="updateRegisterTime" />
-                            </n-form-item>
-                            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
-                                <n-date-picker
-                                    v-model:formatted-value="createTime"
-                                    type="datetimerange"
-                                    :default-time="['00:00:00', '23:59:59']"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    :start-placeholder="$t('开始日期')"
-                                    :end-placeholder="$t('结束日期')"
-                                    clearable
-                                    @update:formatted-value="updateCreateTime" />
-                            </n-form-item>
-                            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
-                                <template #icon>
-                                    <TheIcon icon="ant-design:search-outlined" :size="16" />
-                                </template>
-                                {{ $t('查询') }}
-                            </n-button>
-                            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
-                                <template #icon>
-                                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                                </template>
-                                {{ $t('重置') }}
-                            </n-button>
-                            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
-                                <template #icon>
-                                    <TheIcon icon="ant-design:export-outlined" />
-                                </template>
-                                {{ $t('导出') }}
-                            </n-button>
-                        </n-space>
-                        <n-space class="mb-10" inline>
-                            <n-button type="info" @click="addAgentHandle">
-                                <template #icon>
-                                    <TheIcon icon="ant-design:plus-outlined" />
-                                </template>
-                                {{ $t('新增总代') }}
-                            </n-button>
-                            <n-button type="info" @click="commissionRateCapHandle">
-                                <template #icon>
-                                    <TheIcon icon="ant-design:setting-outlined" />
-                                </template>
-                                {{ $t('默认佣金比例上限设置') }}
-                            </n-button>
-                        </n-space>
-                        <CustomdataTable
-                            fixedWidth
-                            :pagination="pagination"
-                            :single-line="false"
-                            :loading="tableLoading"
-                            :columns="columns"
-                            :data="dataList"
-                            :remote="true" />
-                    </div>
-                </template>
-            </n-split>
+            <n-layout-sider
+                collapse-mode="width"
+                :collapsed-width="0"
+                :width="280"
+                show-trigger="arrow-circle"
+                content-style="padding-right: 15px;"
+                bordered>
+                <treeTable :accountName="params.accountName" @unpdate:accountName="updateAccountName" />
+            </n-layout-sider>
+            <n-layout-content>
+                <div class="cus-scroll-y wh-full pl-15 flex-col">
+                    <n-space inline class="mb-10">
+                        <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
+                            <CustomInput v-model:value="params.accountName" :placeholder="$t('请输入代理账号')" clearable />
+                        </n-form-item>
+                        <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
+                            <CustomInput v-model:value="params.createdBy" :placeholder="$t('请输入订单号')" clearable />
+                        </n-form-item>
+                        <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
+                            <n-date-picker
+                                v-model:formatted-value="regsterTime"
+                                type="datetimerange"
+                                :default-time="['00:00:00', '23:59:59']"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                :start-placeholder="$t('开始时间')"
+                                :end-placeholder="$t('结束时间')"
+                                clearable
+                                @update:formatted-value="updateRegisterTime" />
+                        </n-form-item>
+                        <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                            <n-date-picker
+                                v-model:formatted-value="createTime"
+                                type="datetimerange"
+                                :default-time="['00:00:00', '23:59:59']"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                :start-placeholder="$t('开始日期')"
+                                :end-placeholder="$t('结束日期')"
+                                clearable
+                                @update:formatted-value="updateCreateTime" />
+                        </n-form-item>
+                        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                            <template #icon>
+                                <TheIcon icon="ant-design:search-outlined" :size="16" />
+                            </template>
+                            {{ $t('查询') }}
+                        </n-button>
+                        <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+                            <template #icon>
+                                <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                            </template>
+                            {{ $t('重置') }}
+                        </n-button>
+                        <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
+                            <template #icon>
+                                <TheIcon icon="ant-design:export-outlined" />
+                            </template>
+                            {{ $t('导出') }}
+                        </n-button>
+                    </n-space>
+                    <n-space class="mb-10" inline>
+                        <n-button type="info" @click="addAgentHandle">
+                            <template #icon>
+                                <TheIcon icon="ant-design:plus-outlined" />
+                            </template>
+                            {{ $t('新增总代') }}
+                        </n-button>
+                        <n-button type="info" @click="commissionRateCapHandle">
+                            <template #icon>
+                                <TheIcon icon="ant-design:setting-outlined" />
+                            </template>
+                            {{ $t('默认佣金比例上限设置') }}
+                        </n-button>
+                    </n-space>
+                    <CustomdataTable
+                        fixedWidth
+                        :pagination="pagination"
+                        :single-line="false"
+                        :loading="tableLoading"
+                        :columns="columns"
+                        :data="dataList"
+                        :remote="true" />
+                </div>
+            </n-layout-content>
         </n-layout>
 
         <adjustSuperiors v-model:show="adjustSuperiorsShow" :username="username" />
