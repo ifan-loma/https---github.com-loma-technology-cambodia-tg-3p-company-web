@@ -44,11 +44,11 @@
         }
     };
 
-    const handleEdit = (row: Request_API.activityListResult, isView) => {
+    const handleEdit = (row: Request_API.activityListResult) => {
         if (!row.activeType) return;
         router.push({
             path: '/oprations/activityManagement/FoundingActivities',
-            query: { id: row.activeId, activityType: row.activeType, viewtype: isView ? 1 : 0 },
+            query: { id: row.activeId, activityType: row.activeType },
         });
     };
 
@@ -143,14 +143,14 @@
             width: 100,
             fixed: 'right',
             render(row) {
-                const isView = !activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName;
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={isView ? t('查看') : t('编辑')}
-                            icon={isView ? 'ant-design:folder-view-outlined' : 'ant-design:edit-outlined'}
-                            type={isView ? 'warning' : 'primary'}
-                            onClick={() => handleEdit(row, isView)}
+                            disabled={!activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName}
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => handleEdit(row)}
                             auth="edit"
                         />
                     </NSpace>
