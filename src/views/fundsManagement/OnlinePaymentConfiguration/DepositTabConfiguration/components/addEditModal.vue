@@ -44,7 +44,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传角标图片'),
+                message: t('请上传正确图片'),
             },
         ],
         sort: [
@@ -87,12 +87,12 @@
                 <CustomInput v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
             </n-form-item>
             <n-form-item :label="$t('角标图片')" path="pictures">
-                <Customupload v-model:src="params.pictures" @finish="validate" />
+                <Customupload v-model:src="params.pictures" @finish="validate" :type="1" />
             </n-form-item>
         </CustomForm>
         <n-space vertical align="center">
             <div class="text-12 color-#d03030">
-                {{ $t('支持格式：jpeg/jpg/webp, 且不能超过500kb, 图片建议尺寸：w150xh150') }}
+                {{ $t('支持格式：jpeg/jpg/webp, 且不能超过500kb, 图片建议尺寸：w150 x h150') }}
             </div>
         </n-space>
     </CustomModal>

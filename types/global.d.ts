@@ -6,6 +6,7 @@ interface Window {
     BASE_URL: string;
     UP_LOAD_URL: string;
     TEMP_UPLOAD_URL: string;
+    UPLOAD_IMG_URL: string;
 }
 
 declare namespace App {
