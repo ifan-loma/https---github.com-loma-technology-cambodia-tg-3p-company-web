@@ -47,14 +47,15 @@
     const agentListRef = ref<any>();
     const checkedrowkeys = ref<Array<number>>([]);
     const subordinateList = ref<Array<Request_API.AgentCommissionsRes>>([]);
-    const showNextTitle = ref<Array<{ agentId: number; agentAccount: string }>>([]);
+    const showNextDetails = ref<Array<{ agentId: number; agentAccount: string }>>([]);
 
     const _postagentSubordinateCommissions = async (agentId: number) => {
         checkedrowkeys.value = [];
         tableLoading.value = true;
         try {
-            const { datas } = await postagentSubordinateCommissions({ params: { agentId: agentId } });
+            const { datas } = await postagentSubordinateCommissions({ params: { ...params.value, agentId: agentId } });
             subordinateList.value = datas.data;
+            pagination.itemCount = datas ? datas.count : 0;
         } finally {
             tableLoading.value = false;
         }
@@ -62,17 +63,17 @@
 
     const handleSubordinateList = (rowData: Request_API.AgentCommissionsRes) => {
         _postagentSubordinateCommissions(rowData.agentId);
-        showNextTitle.value.push({ agentId: rowData.agentId, agentAccount: rowData.agentAccount });
+        showNextDetails.value.push({ agentId: rowData.agentId, agentAccount: rowData.agentAccount });
     };
 
     const handlePrevious = async (index: number) => {
-        showNextTitle.value.splice(index + 1);
-        const { agentId } = showNextTitle.value[index];
+        showNextDetails.value.splice(index + 1);
+        const { agentId } = showNextDetails.value[index];
         await _postagentSubordinateCommissions(agentId);
     };
     const handleHome = () => {
         checkedrowkeys.value = [];
-        showNextTitle.value = [];
+        showNextDetails.value = [];
     };
 
     const handleReleaseOperation = (rowData: Request_API.AgentCommissionsRes, operationCode: number) => {
@@ -110,7 +111,7 @@
         handleReset();
         initRange();
         dataType.value = 'today';
-        showNextTitle.value = [];
+        showNextDetails.value = [];
         subordinateList.value = [];
     };
 
@@ -124,7 +125,6 @@
     const issueInBatchesHandle = async () => {
         if (!checkedrowkeys.value.length) {
             window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
-            return;
         } else {
             await putbatchReleaseCommission({ params: { ids: checkedrowkeys.value } });
             window.$message?.success(t('操作成功'), { duration: 1000 });
@@ -133,13 +133,19 @@
     const handleCheck = (val: number[]) => {
         checkedrowkeys.value = val;
     };
+
+    const _handleQuery = () => {
+        showNextDetails.value.length
+            ? _postagentSubordinateCommissions(showNextDetails.value[showNextDetails.value.length - 1].agentId)
+            : handleQuery();
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:vlaue="params.agentAccount" :placeholder="$t('请输入代理账号')" />
+                <n-input v-model:value="params.agentAccount" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -149,7 +155,7 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="_handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
@@ -174,40 +180,42 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <template v-if="showNextTitle.length">
+        <template v-if="showNextDetails.length">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
                     <n-breadcrumb-item @click="handleHome">{{ t('Home') }}</n-breadcrumb-item>
-                    <n-breadcrumb-item v-for="(item, index) in showNextTitle" :key="index" @click="handlePrevious(index)">
+                    <n-breadcrumb-item v-for="(item, index) in showNextDetails" :key="index" @click="handlePrevious(index)">
                         {{ item.agentAccount }}
                     </n-breadcrumb-item>
                 </n-breadcrumb>
             </n-space>
         </template>
-        <template v-if="showNextTitle.length">
-            <subagentList
-                ref="subagentListRef"
-                :data="subordinateList"
-                :pagination="pagination"
-                @handleSubordinateList="handleSubordinateList"
-                :rowKey="rowKey"
-                :checkedrowkeys="checkedrowkeys"
-                @handleCheck="handleCheck" />
-        </template>
-        <template v-else>
-            <agentList
-                ref="agentListRef"
-                :data="dataList"
-                :pagination="pagination"
-                :loading="tableLoading"
-                :rowKey="rowKey"
-                :checkedrowkeys="checkedrowkeys"
-                @handleSubordinateList="handleSubordinateList"
-                @handleOperation="handleOperation"
-                @handleReleaseOperation="handleReleaseOperation"
-                @handleClearOperation="handleClearOperation"
-                @handleCheck="handleCheck" />
-        </template>
+
+        <subagentList
+            v-if="showNextDetails.length"
+            ref="subagentListRef"
+            :data="subordinateList"
+            :loading="tableLoading"
+            :pagination="pagination"
+            @handleSubordinateList="handleSubordinateList"
+            :rowKey="rowKey"
+            :checkedrowkeys="checkedrowkeys"
+            @handleCheck="handleCheck" />
+
+        <agentList
+            v-else
+            ref="agentListRef"
+            :data="dataList"
+            :pagination="pagination"
+            :loading="tableLoading"
+            :rowKey="rowKey"
+            :checkedrowkeys="checkedrowkeys"
+            @handleSubordinateList="handleSubordinateList"
+            @handleOperation="handleOperation"
+            @handleReleaseOperation="handleReleaseOperation"
+            @handleClearOperation="handleClearOperation"
+            @handleCheck="handleCheck" />
+
         <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
         <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
