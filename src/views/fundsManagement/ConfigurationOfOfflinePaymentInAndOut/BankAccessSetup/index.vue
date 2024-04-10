@@ -66,7 +66,8 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
@@ -84,7 +85,8 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        // row.status = Boolean(!row.status);
+                        getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;

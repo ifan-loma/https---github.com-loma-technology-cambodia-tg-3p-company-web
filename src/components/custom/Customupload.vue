@@ -76,7 +76,7 @@
     <n-upload
         v-bind="$attrs"
         v-model:file-list="fileList"
-        :action="userStore.getUploadUrl"
+        :action="!props.type ? userStore.getUploadUrl : userStore.getUploadImgUrl"
         :headers="{
             Authorization: userStore.getJWT,
         }"

@@ -51,14 +51,16 @@
     });
 
     const { formRef, validate } = useCustomForm();
-
-    const rules: FormRules = {
-        activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
-        detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
-        mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
-        showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
-        activityTimeStart: [{ required: true, message: t('请输入活动时间'), trigger: ['blur', 'input'], type: 'date' }],
-    };
+    const rules = computed<FormRules>(() => {
+        return {
+            activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
+            detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
+            mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
+            showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
+            activityTimeStart: [{ required: true, message: t('请输入活动时间'), trigger: ['blur', 'input'], type: 'date' }],
+            fileKey: [{ required: params.value.target ? true : false, message: t('请上传excel文件'), trigger: ['blur', 'input'] }],
+        };
+    });
 
     const activityObjects = [
         { value: 0, label: t('全部会员') },
@@ -157,6 +159,13 @@
     defineExpose({
         validate,
     });
+
+    const handleSelect = (v: number) => {
+        if (!v) params.value.fileKey = '';
+    };
+    const validateFile = async () => {
+        await formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
+    };
 </script>
 
 <template>
@@ -189,7 +198,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动对象')">
-                    <n-select :options="activityObjects" v-model:value="params.target" />
+                    <n-select :options="activityObjects" v-model:value="params.target" @update:value="handleSelect" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="10" :label="$t('活动开关')">
                     <n-radio-group v-model:value="params.status">
@@ -210,8 +219,8 @@
                             </template>
                         </n-button>
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8">
-                        <CustomuploadFile v-model:value="params.fileKey">
+                    <n-form-item-gi :span="8" path="fileKey">
+                        <CustomuploadFile v-model:value="params.fileKey" :target="params.target" @finish="validateFile">
                             <template #default>
                                 <n-button type="warning">
                                     {{ $t('批量导入') }}

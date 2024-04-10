@@ -1,13 +1,17 @@
 <script lang="ts" setup>
     import { type UploadFileInfo, UploadCustomRequestOptions } from 'naive-ui';
     import { useUserStore } from '@/store';
+    interface Props {
+        value: string | undefined;
+        target: number;
+    }
 
     interface Emits {
         (e: 'update:value', val: string): void;
         (e: 'finish'): void;
     }
 
-    // const props = defineProps<Props>();
+    const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
     const userStore = useUserStore();
@@ -37,6 +41,7 @@
                 } else {
                     onFinish();
                     emit('update:value', json.datas);
+                    emit('finish');
                     window.$notification?.success({ title: json.message, duration: 1000 });
                 }
             })
@@ -45,6 +50,20 @@
                 onError();
             });
     };
+
+    watchEffect(() => {
+        if (props.target && props.value) {
+            fileList.value = [
+                {
+                    id: 'excel',
+                    name: props.value,
+                    status: 'finished',
+                },
+            ];
+        } else {
+            fileList.value = [];
+        }
+    });
 </script>
 
 <template>

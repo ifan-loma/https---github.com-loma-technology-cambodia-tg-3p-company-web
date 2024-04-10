@@ -1052,6 +1052,7 @@ declare namespace Request_API {
         payerId?: number;
         depositTypeId?: number | null;
         depositType?: string;
+        depositName?: string;
         currencyId?: number;
         currencyCode?: string;
         individualMin?: number;
@@ -2088,6 +2089,23 @@ declare namespace Request_API {
         rechargeStatus: number;
         sourceTerminal: number;
         syncRequired: boolean;
+    }
+
+    interface queryAgentTreeDatasResParams {
+        agentId: number;
+        agentName: string;
+        directAgent: number;
+        directMember: number;
+        loading: boolean;
+        children: [];
+    }
+
+    interface queryAgentTreeDatasRes {
+        data: queryAgentTreeDatasResParams[];
+    }
+
+    interface queryAgentTreeDatasParams {
+        agentId: number;
     }
     interface GetDepositListParams {
         memberAccount: string;

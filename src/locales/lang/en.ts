@@ -585,6 +585,12 @@ const enlang = {
     二代: 'Second generation',
     三代: 'Three generations',
     移动代理: 'Mobile agent',
+    请输入确认密码: 'Please enter the confirmation password',
+    请选择社交账号类型: 'Please select social account type',
+    请输入社交账号: 'Please enter the social account',
+    请输入佣金比例: 'Please enter the commission ratio',
+    请输入保证金: 'Please enter the security deposit',
+    保证金: 'Deposit',
 };
 
 export { enlang };
