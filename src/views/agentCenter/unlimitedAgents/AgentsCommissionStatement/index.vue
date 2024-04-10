@@ -88,6 +88,7 @@
             key: 'agentAccount',
             width: 200,
             align: 'center',
+            fixed: 'left',
             render(rowData: any) {
                 const handleClick = rowData.directAgent ? handleSubordinateList.bind(null, rowData) : () => void 0;
                 return (
@@ -157,7 +158,7 @@
         {
             title: t('佣金比例'),
             key: 'commissionRate',
-            width: 200,
+            width: 150,
             align: 'center',
         },
         {
@@ -176,7 +177,7 @@
         {
             title: t('状态'),
             key: 'status',
-            width: 200,
+            width: 150,
             align: 'center',
             render(rowData) {
                 let type, text;
@@ -188,7 +189,7 @@
                     }
                     case '1': {
                         text = t('已扣回');
-                        type = 'error';
+                        type = 'info';
                         break;
                     }
                     case '2': {
@@ -198,16 +199,20 @@
                     }
                     case '3': {
                         text = t('已发放');
-                        type = 'info';
+                        type = 'success';
                         break;
                     }
                     case '4': {
                         text = t('已欠款清零');
-                        type = 'success';
+                        type = '';
                         break;
                     }
                 }
-                return <NTag type={type}>{text}</NTag>;
+                return (
+                    <NTag round type={type}>
+                        {text}
+                    </NTag>
+                );
             },
         },
         {
