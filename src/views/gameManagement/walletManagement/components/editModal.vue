@@ -6,7 +6,6 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.generalControlWalletResult>;
-        merchantList: Request_API.merchantNameAndCodeRes[];
     }
 
     interface Emits {
