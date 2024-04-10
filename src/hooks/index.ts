@@ -23,7 +23,6 @@ import useGameCategoryList from './useGameCategoryList';
 import useGlobalEvents from './useGlobalEvents';
 import useList from './useList';
 import useLoading from './useLoading';
-import useMerchantsList from './useMerchantsList';
 import usePagination from './usePagination';
 import usePaymentTypeSelectList from './usePamentTypeSelectList';
 import useParams from './useParams';
@@ -57,7 +56,6 @@ export {
     useGlobalEvents,
     useList,
     useLoading,
-    useMerchantsList,
     usePagination,
     useParams,
     usePayerList,

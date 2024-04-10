@@ -374,7 +374,8 @@
             <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
