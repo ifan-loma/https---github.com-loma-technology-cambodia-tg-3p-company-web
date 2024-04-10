@@ -42,7 +42,7 @@
     const { validBankChannelSettings } = useValidBankChannelSettings();
 
     const {
-        range,
+        // range,
         showModel,
         dataList,
         tableLoading,
@@ -54,7 +54,7 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        handleupdateRange,
+        // handleupdateRange,
         getData,
     } = useList<Request_API.BankSearchParams, Request_API.Bank>({
         params,
@@ -317,14 +317,14 @@
             <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
                 <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />
             </n-form-item> -->
-            <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
-            </n-form-item>
+            </n-form-item> -->
         </n-space>
         <n-space inline class="mb-10">
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
