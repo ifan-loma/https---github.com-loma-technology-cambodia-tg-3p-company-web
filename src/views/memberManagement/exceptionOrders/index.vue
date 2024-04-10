@@ -2,7 +2,7 @@
     import { gameBetAbnormalRecordQueryListPage } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     import { checkOrderModal, reviewModal } from './components';
 
     const { t } = useI18n();
@@ -16,10 +16,10 @@
         { value: 5, label: t('自动补单成功') },
     ];
     const STATUSCOLOR = {
-        0: '',
+        0: 'warning',
         1: 'info',
         2: 'success',
-        3: 'default',
+        3: 'warning',
         4: 'success',
         5: 'success',
     };
@@ -144,11 +144,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                return (
-                    <NButton text type={STATUSCOLOR[row.auditStatus]}>
-                        {getAuditStatus(row.auditStatus)}
-                    </NButton>
-                );
+                return <NTag type={STATUSCOLOR[row.auditStatus]}>{getAuditStatus(row.auditStatus)}</NTag>;
             },
         },
         {
