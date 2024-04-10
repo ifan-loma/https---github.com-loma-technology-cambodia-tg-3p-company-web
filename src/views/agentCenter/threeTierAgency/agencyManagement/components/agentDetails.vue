@@ -35,10 +35,10 @@
                 <n-descriptions-item :label="$t('团队会员数')">{{ agentDetailData.teamMemberCount ?? '-' }}</n-descriptions-item>
                 <n-descriptions-item :label="$t('全线佣金分成比')">{{ agentDetailData.commissionRatioDividedInto ?? '-' }}</n-descriptions-item>
                 <n-descriptions-item :label="$t('账号状态')">
-                    <n-tag type="success" v-if="agentDetailData.status">
+                    <n-tag type="success" round v-if="agentDetailData.status">
                         {{ $t('正常') }}
                     </n-tag>
-                    <n-tag type="error" v-else>
+                    <n-tag type="error" round v-else>
                         {{ $t('锁定') }}
                     </n-tag>
                 </n-descriptions-item>
