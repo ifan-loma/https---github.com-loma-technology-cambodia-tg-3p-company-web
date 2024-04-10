@@ -208,7 +208,11 @@
                         break;
                     }
                 }
-                return <NTag type={type}>{text}</NTag>;
+                return (
+                    <NTag round type={type}>
+                        {text}
+                    </NTag>
+                );
             },
         },
         {

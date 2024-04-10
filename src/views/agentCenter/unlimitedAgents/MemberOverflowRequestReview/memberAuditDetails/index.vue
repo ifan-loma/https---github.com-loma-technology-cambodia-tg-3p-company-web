@@ -237,7 +237,7 @@
             <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
             <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
             <n-descriptions-item :label="$t('审核状态')" :span="1">
-                <n-tag :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
+                <n-tag round :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
                     {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
                 </n-tag>
             </n-descriptions-item>
