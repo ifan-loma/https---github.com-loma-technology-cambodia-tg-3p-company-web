@@ -75,7 +75,15 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.walletStatus ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                return row.walletStatus ? (
+                    <NTag round type="success">
+                        {t('启用')}
+                    </NTag>
+                ) : (
+                    <NTag round type="error">
+                        {t('下架')}
+                    </NTag>
+                );
             },
         },
         {

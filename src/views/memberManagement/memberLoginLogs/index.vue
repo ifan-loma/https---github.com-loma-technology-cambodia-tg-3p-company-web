@@ -100,11 +100,17 @@
             width: 150,
             render(row: any) {
                 return row.status === 1 ? (
-                    <NTag type="success">{t('新增')}</NTag>
+                    <NTag round type="success">
+                        {t('新增')}
+                    </NTag>
                 ) : row.status === 2 ? (
-                    <NTag type="info">{t('修改')}</NTag>
+                    <NTag round type="info">
+                        {t('修改')}
+                    </NTag>
                 ) : row.operationType === 3 ? (
-                    <NTag type="error">{t('删除')}</NTag>
+                    <NTag round type="error">
+                        {t('删除')}
+                    </NTag>
                 ) : (
                     ''
                 );

@@ -103,11 +103,23 @@
                 render(row) {
                     switch (row.state) {
                         case 0:
-                            return <NTag type="warning">{t('待审核')}</NTag>;
+                            return (
+                                <NTag round type="warning">
+                                    {t('待审核')}
+                                </NTag>
+                            );
                         case 1:
-                            return <NTag type="success">{t('审核通过')}</NTag>;
+                            return (
+                                <NTag round type="success">
+                                    {t('审核通过')}
+                                </NTag>
+                            );
                         case 2:
-                            return <NTag type="error">{t('审核拒绝')}</NTag>;
+                            return (
+                                <NTag round type="error">
+                                    {t('审核拒绝')}
+                                </NTag>
+                            );
                     }
                 },
             },

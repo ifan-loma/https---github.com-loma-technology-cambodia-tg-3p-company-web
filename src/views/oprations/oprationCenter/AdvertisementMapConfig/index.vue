@@ -141,9 +141,13 @@
             align: 'center',
             render(row) {
                 return row.timeLimitType === 1 ? (
-                    <NTag type="info">{t('限时')}</NTag>
+                    <NTag round type="info">
+                        {t('限时')}
+                    </NTag>
                 ) : row.timeLimitType === 2 ? (
-                    <NTag type="success">{t('永久')}</NTag>
+                    <NTag round type="success">
+                        {t('永久')}
+                    </NTag>
                 ) : null;
             },
         },
@@ -167,7 +171,15 @@
             width: 100,
             align: 'center',
             render(row) {
-                return row.isRedirect ? <NTag type="success">{t('是')}</NTag> : <NTag type="error">{t('否')}</NTag>;
+                return row.isRedirect ? (
+                    <NTag round type="success">
+                        {t('是')}
+                    </NTag>
+                ) : (
+                    <NTag round type="error">
+                        {t('否')}
+                    </NTag>
+                );
             },
         },
         {

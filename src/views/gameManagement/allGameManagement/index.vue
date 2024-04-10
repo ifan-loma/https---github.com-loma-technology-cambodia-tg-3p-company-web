@@ -118,11 +118,17 @@
             align: 'center',
             render(row) {
                 return row.merchantStatus === 0 ? (
-                    <NTag type="success">{t('启用')}</NTag>
+                    <NTag round type="success">
+                        {t('启用')}
+                    </NTag>
                 ) : row.merchantStatus === 1 ? (
-                    <NTag type="warning">{t('维护')}</NTag>
+                    <NTag round type="warning">
+                        {t('维护')}
+                    </NTag>
                 ) : (
-                    <NTag type="error">{t('下架')}</NTag>
+                    <NTag round type="error">
+                        {t('下架')}
+                    </NTag>
                 );
             },
         },
