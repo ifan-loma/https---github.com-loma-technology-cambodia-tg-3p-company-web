@@ -38,6 +38,8 @@
     const rules: FormRules = {
         sort: [
             {
+                required: true,
+                type: 'number',
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('请输入自然数'),
                 trigger: ['blur', 'input'],
