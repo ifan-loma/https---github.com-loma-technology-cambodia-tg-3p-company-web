@@ -25,7 +25,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('PLATFORM_REGISTRATION_CONFIG')({ params: { agentConfig: params.value } });
+            await postsaveapplicationSetting('PLATFORM_REGISTRATION_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
