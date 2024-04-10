@@ -31,18 +31,26 @@
 
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" hidenfooter :loading="modalLoading" :handleInit="handleInit">
-        <n-descriptions :column="1" label-placement="left" label-align="right">
-            <n-descriptions-item :label="$t('订单号')">{{ props.curItemdetail.betNo ?? '--' }}</n-descriptions-item>
-            <n-descriptions-item :label="$t('会员账号')">{{ props.curItemdetail.memberName ?? '--' }}</n-descriptions-item>
-            <n-descriptions-item :label="$t('金额')">{{ props.curItemdetail.changeAmount ?? '--' }}</n-descriptions-item>
-            <n-descriptions-item :label="$t('备注')">{{ props.curItemdetail.recordRemark ?? '--' }}</n-descriptions-item>
-        </n-descriptions>
+        <CustomForm ref="formRef">
+            <n-form-item :label="$t('订单号')">
+                {{ props.curItemdetail.betNo }}
+            </n-form-item>
+            <n-form-item :label="$t('会员账号')">
+                {{ props.curItemdetail.memberName }}
+            </n-form-item>
+            <n-form-item :label="$t('金额')">
+                {{ props.curItemdetail.changeAmount }}
+            </n-form-item>
+            <n-form-item :label="$t('备注')">
+                {{ props.curItemdetail.recordRemark }}
+            </n-form-item>
+        </CustomForm>
         <n-space justify="center" class="mt-25">
-            <n-button type="success" @click="showModal = false">
+            <n-button type="warning" @click="showModal = false">
                 <template #icon>
-                    <TheIcon icon="ant-design:logout-outlined" />
+                    <TheIcon icon="ion:ios-close-circle-outline" />
                 </template>
-                {{ $t('取消') }}
+                {{ $t('关闭') }}
             </n-button>
         </n-space>
     </CustomModal>
