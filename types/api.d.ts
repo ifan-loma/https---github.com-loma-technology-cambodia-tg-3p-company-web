@@ -2119,7 +2119,7 @@ declare namespace Request_API {
         memberAccount: string;
         orderNumber: string;
         channelOrderNumber: string;
-        rechargeChannels: string;
+        rechargeChannels: number;
         rechargeStatus: number;
         rechargeAmountMin: string;
         rechargeAmountMax: string;
