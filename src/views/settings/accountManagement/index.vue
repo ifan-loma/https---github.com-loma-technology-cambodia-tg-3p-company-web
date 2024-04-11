@@ -133,7 +133,16 @@
                 align: 'center',
                 width: 100,
                 render(row) {
-                    return row.status ? <NTag type="success">{t('开启')}</NTag> : <NTag type="error"> {t('停用')}</NTag>;
+                    return row.status ? (
+                        <NTag round type="success">
+                            {t('开启')}
+                        </NTag>
+                    ) : (
+                        <NTag round type="error">
+                            {' '}
+                            {t('停用')}
+                        </NTag>
+                    );
                 },
             },
 

@@ -108,7 +108,15 @@
             width: 100,
             align: 'center',
             render(row) {
-                return row.status ? <NTag type="success">{t('正常')}</NTag> : <NTag type="error">{t('停用')}</NTag>;
+                return row.status ? (
+                    <NTag round type="success">
+                        {t('正常')}
+                    </NTag>
+                ) : (
+                    <NTag round type="error">
+                        {t('停用')}
+                    </NTag>
+                );
             },
         },
         {
@@ -123,7 +131,15 @@
             width: 80,
             align: 'center',
             render(row) {
-                return row.visible ? <NTag type="success">{t('是')}</NTag> : <NTag type="error">{t('否')}</NTag>;
+                return row.visible ? (
+                    <NTag round type="success">
+                        {t('是')}
+                    </NTag>
+                ) : (
+                    <NTag round type="error">
+                        {t('否')}
+                    </NTag>
+                );
             },
         },
         {

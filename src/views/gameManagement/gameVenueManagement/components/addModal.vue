@@ -140,9 +140,9 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')">
-                    <NTag type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
-                    <NTag type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
-                    <NTag type="error" v-else>{{ t('下架') }}</NTag>
+                    <NTag round type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
+                    <NTag round type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
+                    <NTag round type="error" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
