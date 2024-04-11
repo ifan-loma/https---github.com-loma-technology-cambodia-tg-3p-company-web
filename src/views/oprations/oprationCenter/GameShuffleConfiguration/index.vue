@@ -9,12 +9,12 @@
     const gameVenueStore = useGameVenueStore();
     const { t } = useI18n();
     interface PARAMS {
-        gameVenuId?: number | null;
+        gameVenueId?: number | null;
     }
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        gameVenuId: null,
+        gameVenueId: null,
     });
 
     const {
@@ -97,7 +97,7 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('游戏场馆')">
                     <n-select
                         class="w-180"
-                        v-model:value="params.gameVenuId"
+                        v-model:value="params.gameVenueId"
                         :options="gameVenueStore.gameVenueList"
                         value-field="id"
                         label-field="gameVenueNameCn" />
