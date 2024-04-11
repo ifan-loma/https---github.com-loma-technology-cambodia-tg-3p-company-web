@@ -137,7 +137,7 @@
                 align: 'center',
                 render(rowData: any) {
                     return (
-                        <NTag type={rowData.accountStatus.toString() === '1' ? 'success' : 'error'}>
+                        <NTag round type={rowData.accountStatus.toString() === '1' ? 'success' : 'error'}>
                             {rowData.accountStatus.toString() === '1' ? t('正常') : t('锁定')}
                         </NTag>
                     );

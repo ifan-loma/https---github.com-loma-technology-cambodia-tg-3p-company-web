@@ -61,7 +61,7 @@
         const ids = Array.from(getCheckedDataIds()) as number[];
         const reqParams = {
             ...params.value,
-            menuIds: ids,
+            menuIds: ids.filter(item => item),
         };
         setModalLoading(true);
         try {

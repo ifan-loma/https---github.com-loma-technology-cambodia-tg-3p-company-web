@@ -113,7 +113,15 @@
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.status ? <NTag type="success">{t('上架')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                    return row.status ? (
+                        <NTag round type="success">
+                            {t('上架')}
+                        </NTag>
+                    ) : (
+                        <NTag round type="error">
+                            {t('下架')}
+                        </NTag>
+                    );
                 },
             },
             {
