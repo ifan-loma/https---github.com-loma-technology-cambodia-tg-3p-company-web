@@ -14,5 +14,5 @@ var UP_LOAD_URL = 'https://kvc-gateway-test.kk88819.net/api-file/files/files-ano
 // eslint-disable-next-line no-unused-vars
 var TEMP_UPLOAD_URL = 'https://kvc-gateway-test.kk88819.net/merchant-backend-center/merchant/active/upload/file';
 
-var UPLOAD_IMG_URL = 'https://kvc-gateway-dev.kk88819.net/api-file/files/uploadImage';
+var UPLOAD_IMG_URL = 'https://kvc-gateway-test.kk88819.net/api-file/files/uploadImage';
  
