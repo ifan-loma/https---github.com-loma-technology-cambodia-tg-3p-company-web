@@ -512,6 +512,12 @@ export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({
     method: METHODS,
 });
 
+//代理提现管理锁单
+export const updateAgentWithdrawalLock = makeRequest({
+    url: MERCHANT_PREFIX + 'financiaOffline/lockOrUnlockWithdrawalOrders',
+    method: METHODS,
+});
+
 //代理综合报表列表
 export const queryAgentReportDailyList = makeRequest({
     url: MERCHANT_PREFIX + 'merchant/agent/report/daily/list',
@@ -578,5 +584,11 @@ export const addAgent = makeRequest({
 
 export const postsynchronizeAgentData = makeRequest({
     url: AGENT_PREFIX + 'agent/deposit/audit/synchronize',
+    method: METHODS,
+});
+
+//调整上级-调整保证金-调整佣金比例
+export const updateAgentConfig = makeRequest({
+    url: AGENT_PREFIX + 'agent/config/update',
     method: METHODS,
 });

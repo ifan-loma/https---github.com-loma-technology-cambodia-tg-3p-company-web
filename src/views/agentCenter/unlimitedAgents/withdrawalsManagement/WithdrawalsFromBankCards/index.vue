@@ -2,16 +2,16 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-08 11:35:35
+ * @LastEditTime: 2024-04-11 10:53:32
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryFindAllFinancialWithdrawalDisbursement } from '@/api';
+    import { queryFindAllFinancialWithdrawalDisbursement, updateAgentWithdrawalLock } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NSpace } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NGradientText, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -22,10 +22,10 @@
         pageSize: 20,
         userAccount: '', //会员账号
         orderId: '', //订单号
-        accountType: 1, //1 银行卡提现 2 虚拟币提现 3 HUIONE提现 4 押金本金提现
-        reviewStatus: '', //审核状态 5 待审核 2 审核通过 3 审核拒绝
-        orderStatus: '', //订单状态
-        lockOrderStatus: '', //锁单状态 1 未锁单 4 已锁单
+        accountType: 1, //1 银行提现 2 虚拟币 3 汇旺支付 4 本金提现
+        auditStatus: 6, //审核状态 1 待审核 2 审核通过 3 审核拒绝 6 全部
+        orderStatus: 6, //订单状态 1 待出款2 已出款 3 出款失败 6 全部
+        lockOrderStatus: 6, //锁单状态 0 未锁单 1 已锁单 6 全部
         createStartDate: '', //申请开始时间
         createEndDate: '', //申请结束时间
     });
@@ -39,14 +39,14 @@
         rangeOptions: ['createStartDate', 'createEndDate'],
     });
 
-    const REVIEWSTATUS = reactive([
+    const auditStatusOption = reactive([
         {
             label: t('全部'),
-            value: '',
+            value: 6,
         },
         {
             label: t('待审核'),
-            value: 5,
+            value: 1,
         },
         {
             label: t('审核通过'),
@@ -57,11 +57,21 @@
             value: 3,
         },
     ]);
+    const REVIEWSTATUS = {
+        1: t('待审核'),
+        2: t('审核通过'),
+        3: t('审核拒绝'),
+    };
+    const COLORTYPE = reactive({
+        1: 'info',
+        2: 'success',
+        3: 'error',
+    });
 
-    const ORDERSTATUS = reactive([
+    const orderStatusOption = reactive([
         {
             label: t('全部'),
-            value: '',
+            value: 6,
         },
         {
             label: t('待出款'),
@@ -77,37 +87,24 @@
         },
     ]);
 
+    const ORDERSTATUS = {
+        1: t('待出款'),
+        2: t('已出款'),
+        3: t('出款失败'),
+    };
+
     const LOCKORDERSTATUS = reactive([
         {
             label: t('全部'),
-            value: '',
-        },
-        {
-            label: t('已锁单'),
-            value: 4,
+            value: 6,
         },
         {
             label: t('未锁单'),
+            value: 0,
+        },
+        {
+            label: t('已锁单'),
             value: 1,
-        },
-    ]);
-
-    const TIMEOPTIONS = ref([
-        {
-            label: t('不刷新'),
-            value: '',
-        },
-        {
-            label: t('30秒'),
-            value: 1,
-        },
-        {
-            label: t('60秒'),
-            value: 2,
-        },
-        {
-            label: t('90秒'),
-            value: 3,
         },
     ]);
 
@@ -119,8 +116,8 @@
     });
 
     //锁单
-    const handleLockedStatus = (row: Request_API.GetAllAgentOverflowListingRes) => {
-        if (row.isLocked.toString() === '0') {
+    const handleLockedStatus = (row: Request_API.queryFindAllFinancialWithdrawalDisbursementRes) => {
+        if (row.lockStatus.toString() === '0') {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('您确定要锁定该订单吗') + '?(' + t('锁定后，他人不能进行操作') + ')',
@@ -130,13 +127,13 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await updateAgentOverflowLocked({
-                        //     params: {
-                        //         id: Number(row.id),
-                        //         isLocked: 1,
-                        //         remark: '',
-                        //     },
-                        // });
+                        await updateAgentWithdrawalLock({
+                            params: {
+                                id: Number(row.id),
+                                lockStatus: 1,
+                                remark: '',
+                            },
+                        });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -154,13 +151,13 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await updateAgentOverflowLocked({
-                        //     params: {
-                        //         id: Number(row.id),
-                        //         isLocked: 0,
-                        //         remark: '',
-                        //     },
-                        // });
+                        await updateAgentWithdrawalLock({
+                            params: {
+                                id: Number(row.id),
+                                lockStatus: 0,
+                                remark: '',
+                            },
+                        });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -171,20 +168,18 @@
         }
     };
 
-    const createColumns = (): DataTableColumns<Request_API.queryFindAllFinancialWithdrawalDisbursementRes> => {
+    const createColumns = (): DataTableColumns<any> => {
         return [
             {
                 title: t('锁单'),
-                key: 'lockOrderStatus',
+                key: 'lockStatus',
                 align: 'center',
                 width: 60,
                 fixed: 'left',
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.reviewStatus === 1 ? (
-                                <NCheckbox checked={!!row.lockOrderStatus} onUpdateChecked={() => handleLockedStatus(row)} />
-                            ) : null}
+                            {row.auditStatus === 1 ? <NCheckbox checked={!!row.lockStatus} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
                         </NSpace>
                     );
                 },
@@ -198,23 +193,23 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.reviewStatus === 1 ? (
+                            {row.lockStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.lockOrderStatus ? (row.lockedBy === userStore.username ? 'info' : 'default') : 'info'}
+                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
                                     onClick={() =>
                                         router.push(
-                                            `../unlimitedAgents/memberAuditDetails?type=${
-                                                row.lockOrderStatus ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details'
-                                            }&id=${row.agentId}`,
+                                            `../withdrawalsManagement/bankAuditDetails?type=${
+                                                row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details'
+                                            }&orderId=${row.orderId}`,
                                         )
                                     }>
                                     {{
                                         default: () =>
-                                            row.lockOrderStatus ? (row.lockedBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
                                         icon: () =>
-                                            row.isLocked ? (
-                                                row.lockedBy === userStore.username ? (
+                                            row.lockStatus ? (
+                                                row.lockBy === userStore.username ? (
                                                     <TheIcon icon="ant-design:audit-outlined" />
                                                 ) : (
                                                     <TheIcon icon="ant-design:lock-outlined" />
@@ -228,7 +223,7 @@
                                 <NButton
                                     text
                                     type="info"
-                                    onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&id=${row.agentId}`)}>
+                                    onClick={() => router.push(`../withdrawalsManagement/bankAuditDetails?type=details&orderId=${row.orderId}`)}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
@@ -243,13 +238,13 @@
                 title: t('审核员'),
                 key: 'approveBy',
                 align: 'center',
-                width: 160,
+                width: 120,
             },
             {
                 title: t('订单号'),
                 key: 'orderId',
                 align: 'center',
-                width: 180,
+                width: 160,
                 resizable: true,
                 ellipsis: {
                     tooltip: true,
@@ -259,7 +254,7 @@
                 title: t('代理账号'),
                 key: 'userAccount',
                 align: 'center',
-                minWidth: 180,
+                minWidth: 120,
                 resizable: true,
                 ellipsis: {
                     tooltip: true,
@@ -269,26 +264,23 @@
                 title: t('上级'),
                 key: 'superiorAgent',
                 align: 'center',
-                minWidth: 140,
+                width: 120,
             },
             {
                 title: t('提现类型'),
-                key: 'transactionType',
+                key: 'accountType',
                 align: 'center',
                 width: 140,
                 resizable: true,
                 render(row: any) {
-                    return TRANSACTIONTYPE[row.transactionType];
-                },
-                ellipsis: {
-                    tooltip: true,
+                    return TRANSACTIONTYPE[row.accountType];
                 },
             },
             {
                 title: t('银行名称'),
                 key: 'bankName',
                 align: 'center',
-                width: 160,
+                width: 120,
                 resizable: true,
                 ellipsis: {
                     tooltip: true,
@@ -298,12 +290,12 @@
                 title: t('名字'),
                 key: 'userName',
                 align: 'center',
-                width: 160,
+                width: 120,
             },
             {
                 title: t('卡号'),
                 key: 'bankCardNumber',
-                width: 180,
+                width: 170,
                 align: 'center',
                 resizable: true,
                 ellipsis: {
@@ -324,11 +316,17 @@
             },
             {
                 title: t('审核状态'),
-                key: 'reviewStatus',
+                key: 'auditStatus',
                 align: 'center',
                 width: 170,
                 render(row: any) {
-                    return (REVIEWSTATUS[row.reviewStatus] as any) ?? '-';
+                    return (
+                        <NSpace vertical justify="center">
+                            <NGradientText text type={COLORTYPE[row.auditStatus]}>
+                                {REVIEWSTATUS[row.auditStatus]}
+                            </NGradientText>
+                        </NSpace>
+                    );
                 },
             },
             {
@@ -337,12 +335,18 @@
                 align: 'center',
                 width: 170,
                 render(row: any) {
-                    return (ORDERSTATUS[row.orderStatus] as any) ?? '-';
+                    return (
+                        <NSpace vertical justify="center">
+                            <NGradientText text type={COLORTYPE[row.orderStatus]}>
+                                {ORDERSTATUS[row.orderStatus]}
+                            </NGradientText>
+                        </NSpace>
+                    );
                 },
             },
             {
                 title: t('提现备注'),
-                key: 'clientRemarks',
+                key: 'withdrawalRemark',
                 align: 'center',
                 resizable: true,
                 width: 170,
@@ -353,8 +357,6 @@
         ];
     };
     const columns = createColumns();
-
-    const refreshTime = ref('');
 </script>
 
 <template>
@@ -367,10 +369,10 @@
                 <n-input v-model:value="params.orderId" :placeholder="$t('请输入订单号')" />
             </n-form-item>
             <n-form-item :label="$t('审核状态')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.reviewStatus" :options="REVIEWSTATUS" class="w-160" />
+                <n-select v-model:value="params.auditStatus" :options="auditStatusOption" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('订单状态')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.orderStatus" :options="ORDERSTATUS" class="w-160" />
+                <n-select v-model:value="params.orderStatus" :options="orderStatusOption" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('锁单状态')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.lockOrderStatus" :options="LOCKORDERSTATUS" class="w-160" />
@@ -396,11 +398,11 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <n-space class="mb-10" align="center">
+        <!-- <n-space class="mb-10" align="center">
             <span class="text-red-600">{{ $t('数据更新时间') }}：2019-01-01 12:00:59</span>
             <n-select v-model:value="refreshTime" :options="TIMEOPTIONS" class="w-80" size="small" />
-        </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        </n-space> -->
+        <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

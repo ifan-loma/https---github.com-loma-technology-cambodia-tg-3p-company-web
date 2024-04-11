@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 11:03:35
  * @LastEditors: your name
- * @LastEditTime: 2024-04-09 16:48:33
+ * @LastEditTime: 2024-04-10 11:37:45
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\addAgent.vue
 -->
@@ -55,7 +55,7 @@
         return {
             agentAccName: [{ required: true, message: t('请输入代理账号'), trigger: ['blur', 'input'] }],
             confirmPassword: [{ required: false, validator: validatePasswordSame, message: t('两次密码输入不一致'), trigger: ['blur', 'input'] }],
-            socialAccountType: [{ required: true, message: t('请选择社交账号类型'), trigger: ['blur', 'change'] }],
+            socialAccountType: [{ type: 'number', required: true, message: t('请选择社交账号类型'), trigger: ['blur', 'change'] }],
             socialAccount: [{ required: true, message: t('请输入社交账号'), trigger: ['blur', 'input'] }],
             commissionRatio: [{ type: 'number', required: true, message: t('请输入佣金比例'), trigger: ['blur', 'input'] }],
             depositAmount: [{ type: 'number', required: true, message: t('请输入保证金'), trigger: ['blur', 'input'] }],
@@ -80,8 +80,7 @@
     const getSocialTypeList = async () => {
         try {
             const { datas } = await querySocialAccountList();
-            socialAccountTypeOptions.value = datas.data;
-            console.log(datas);
+            socialAccountTypeOptions.value = datas;
         } catch (error) {
             console.error(error);
         }
