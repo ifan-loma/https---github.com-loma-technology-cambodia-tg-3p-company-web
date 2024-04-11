@@ -1,10 +1,6 @@
 <script lang="ts" setup>
     import { inputProps } from 'naive-ui';
 
-    interface props {
-        value: string;
-    }
-
     interface Emits {
         (e: 'update:value', val: string): void;
         (e: 'blur'): void;

@@ -6,7 +6,6 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.generalControlWalletResult>;
-        merchantList: Request_API.merchantNameAndCodeRes[];
     }
 
     interface Emits {
@@ -107,8 +106,8 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')" path="walletSort">
-                    <NTag type="success" v-if="params.controlStatus">{{ t('启用') }}</NTag>
-                    <NTag type="warning" v-else>{{ t('下架') }}</NTag>
+                    <NTag round type="success" v-if="params.controlStatus">{{ t('启用') }}</NTag>
+                    <NTag round type="warning" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')">

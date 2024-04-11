@@ -81,7 +81,15 @@
             width: 200,
             align: 'center',
             render(row) {
-                return row.target ? <NTag type="success">{t('名单内会员')}</NTag> : <NTag type="warning">{t('全部会员')}</NTag>;
+                return row.target ? (
+                    <NTag round type="success">
+                        {t('名单内会员')}
+                    </NTag>
+                ) : (
+                    <NTag round type="warning">
+                        {t('全部会员')}
+                    </NTag>
+                );
             },
         },
         {
@@ -90,7 +98,15 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.periodType ? <NTag type="success">{t('永久')}</NTag> : <NTag type="info">{t('限时')}</NTag>;
+                return row.periodType ? (
+                    <NTag round type="success">
+                        {t('永久')}
+                    </NTag>
+                ) : (
+                    <NTag round type="info">
+                        {t('限时')}
+                    </NTag>
+                );
             },
         },
         {

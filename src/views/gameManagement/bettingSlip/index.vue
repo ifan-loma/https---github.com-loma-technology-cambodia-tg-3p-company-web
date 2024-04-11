@@ -129,11 +129,17 @@
             align: 'center',
             render(row) {
                 return row.betOrderStatus === 1 ? (
-                    <NTag type="success">{t('已结算')}</NTag>
+                    <NTag round type="success">
+                        {t('已结算')}
+                    </NTag>
                 ) : row.betOrderStatus === 2 ? (
-                    <NTag type="warning">{t('未结算')}</NTag>
+                    <NTag round type="warning">
+                        {t('未结算')}
+                    </NTag>
                 ) : row.betOrderStatus === 3 ? (
-                    <NTag type="error">{t('已取消')}</NTag>
+                    <NTag round type="error">
+                        {t('已取消')}
+                    </NTag>
                 ) : null;
             },
         },

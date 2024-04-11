@@ -1,3 +1,5 @@
 import release from './release.vue';
 import clear from './clear.vue';
-export { release, clear };
+import agentList from './agentList.vue';
+import subagentList from './subagentList.vue';
+export { release, clear, subagentList, agentList };

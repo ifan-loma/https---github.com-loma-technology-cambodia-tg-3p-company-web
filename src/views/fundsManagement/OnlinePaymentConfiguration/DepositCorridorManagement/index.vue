@@ -149,7 +149,7 @@
         },
         {
             title: t('存款类型'),
-            key: 'depositType',
+            key: 'depositName',
             align: 'center',
             width: 150,
         },

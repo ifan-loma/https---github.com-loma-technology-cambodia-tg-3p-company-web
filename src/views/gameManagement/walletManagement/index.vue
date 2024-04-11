@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { useList, useMerchantsList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { postqueryMerchantWalletPage } from '@/api';
     import { editModal } from './components';
 
@@ -30,8 +30,6 @@
         params,
         queryMethod: postqueryMerchantWalletPage,
     });
-
-    const { merchantList } = useMerchantsList();
 
     const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
         {
@@ -77,7 +75,15 @@
             width: 150,
             align: 'center',
             render(row) {
-                return row.walletStatus ? <NTag type="success">{t('启用')}</NTag> : <NTag type="error">{t('下架')}</NTag>;
+                return row.walletStatus ? (
+                    <NTag round type="success">
+                        {t('启用')}
+                    </NTag>
+                ) : (
+                    <NTag round type="error">
+                        {t('下架')}
+                    </NTag>
+                );
             },
         },
         {

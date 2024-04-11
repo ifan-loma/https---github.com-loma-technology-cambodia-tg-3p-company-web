@@ -1052,6 +1052,7 @@ declare namespace Request_API {
         payerId?: number;
         depositTypeId?: number | null;
         depositType?: string;
+        depositName?: string;
         currencyId?: number;
         currencyCode?: string;
         individualMin?: number;
