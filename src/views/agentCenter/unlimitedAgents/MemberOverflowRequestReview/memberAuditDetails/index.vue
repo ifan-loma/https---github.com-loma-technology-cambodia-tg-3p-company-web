@@ -245,3 +245,4 @@
         <audit v-model:show="auditShow" :id="propDatas.id" :auditStatus="propDatas.auditStatus" :title="propDatas.title" />
     </CommonPage>
 </template>
+../../withdrawalsManagement/components
