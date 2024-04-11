@@ -126,6 +126,16 @@ export default {
                                 title: '押金本金提现',
                             },
                         },
+                        {
+                            name: 'bankAuditDetails',
+                            path: 'bankAuditDetails',
+                            component: () => import('./unlimitedAgents/withdrawalsManagement/bankAuditDetails/index.vue'),
+                            meta: {
+                                title: '代理提现审核详情',
+                                isHiddenTab: true,
+                            },
+                            isHidden: true,
+                        },
                     ],
                 },
                 {

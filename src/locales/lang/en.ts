@@ -591,6 +591,14 @@ const enlang = {
     请输入佣金比例: 'Please enter the commission ratio',
     请输入保证金: 'Please enter the security deposit',
     保证金: 'Deposit',
+    换算后金额: 'Council amount',
+    '6位数字代码': '6-digit code',
+    代理提现审核详情: 'Agent withdrawal review details',
+    本次提款信息: 'A withdrawal information',
+    代理姓名: 'Proxy name',
+    绑定银行卡数量: 'Number of binding bank cards',
+    姓名: 'Name',
+    提现金额: 'Withdrawal Amount',
 };
 
 export { enlang };
