@@ -25,7 +25,7 @@
         try {
             await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            emit('getData');
+            gameVenueStore.getMerchantMappedGameVenues();
         } finally {
             setLoading(false);
         }

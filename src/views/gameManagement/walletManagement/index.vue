@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { useList, useMerchantsList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { postqueryMerchantWalletPage } from '@/api';
     import { editModal } from './components';
 
@@ -30,8 +30,6 @@
         params,
         queryMethod: postqueryMerchantWalletPage,
     });
-
-    const { merchantList } = useMerchantsList();
 
     const columns: DataTableColumns<Request_API.generalControlWalletResult> = [
         {
