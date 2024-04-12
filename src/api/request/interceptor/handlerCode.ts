@@ -45,14 +45,16 @@ const handleCode = {
                 return response;
             }
         },
-        onFailed: (error: AxiosError<responseType<null>>) => {
+        onFailed: async (error: AxiosError<responseType<null>>) => {
             const { message, config, response } = error;
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
                 userStore.logout();
             } else if (error.response?.status === 502) {
-                window.$message?.error(response?.data.message || message);
+                const responseData = response?.data;
+                const textData = await new Response(responseData as unknown as Blob).text();
+                window.$message?.error(JSON.parse(textData).message || message);
             } else {
                 !noNeedTip && window.$message?.error(response?.data.message || message);
             }
