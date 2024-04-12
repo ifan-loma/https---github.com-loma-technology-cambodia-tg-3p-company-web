@@ -52,7 +52,6 @@ const handleCode = {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
                 userStore.logout();
             } else if (error.response?.status === 502) {
-                console.log(error.response);
                 window.$message?.error(response?.data.message || message);
             } else {
                 !noNeedTip && window.$message?.error(response?.data.message || message);

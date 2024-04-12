@@ -63,7 +63,6 @@
             ...params.value,
             menuIds: ids.filter(item => item),
         };
-        console.log('reqParams', reqParams);
         setModalLoading(true);
         try {
             !isEdit.value
