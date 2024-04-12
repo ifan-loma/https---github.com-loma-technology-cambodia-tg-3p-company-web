@@ -123,7 +123,6 @@ export default function useList<T, k, U = any>({
     };
 
     const handleReset = async (event?: any, Params?: paramsType<T>) => {
-        console.log('Params'), Params;
         resetLoading.value = true;
         try {
             range.value = null;
@@ -150,7 +149,6 @@ export default function useList<T, k, U = any>({
         exportLoading.value = true;
         try {
             const { datas } = exportMethod && (await exportMethod({ params: params.value }));
-            console.log('datas', datas);
             handleExport(datas, getCurrentDateTimeString());
         } finally {
             exportLoading.value = false;

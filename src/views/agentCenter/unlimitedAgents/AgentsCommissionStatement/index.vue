@@ -139,6 +139,9 @@
             ? _postagentSubordinateCommissions(showNextDetails.value[showNextDetails.value.length - 1].agentId)
             : handleQuery();
     };
+    watchEffect(() => {
+        console.log('111111111', pagination);
+    });
 </script>
 
 <template>

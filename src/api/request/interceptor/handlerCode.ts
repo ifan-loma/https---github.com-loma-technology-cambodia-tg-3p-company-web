@@ -26,11 +26,7 @@ const handleCode = {
     response: {
         onFulfilled: (response: ResponseConfig) => {
             if (response.config.isExport) {
-                console.log(response);
-
                 const data = response.data;
-
-                console.log('data--------', data);
                 response.data = {};
                 response.data.datas = data;
                 return response;
@@ -55,6 +51,8 @@ const handleCode = {
             if (error.response?.status === 401) {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
                 userStore.logout();
+            } else if (error.response?.status === 502) {
+                window.$message?.error(response?.data.message || message);
             } else {
                 !noNeedTip && window.$message?.error(response?.data.message || message);
             }
