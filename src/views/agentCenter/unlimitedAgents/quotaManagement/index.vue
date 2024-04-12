@@ -100,9 +100,17 @@
             render(row) {
                 switch (row.state) {
                     case 0:
-                        return <NTag type="warning">{t('已欠款')}</NTag>;
+                        return (
+                            <NTag round type="warning">
+                                {t('已欠款')}
+                            </NTag>
+                        );
                     case 1:
-                        return <NTag type="success">{t('正常')}</NTag>;
+                        return (
+                            <NTag round type="success">
+                                {t('正常')}
+                            </NTag>
+                        );
                 }
             },
         },

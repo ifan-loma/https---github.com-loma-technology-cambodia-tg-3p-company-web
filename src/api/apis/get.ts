@@ -253,3 +253,11 @@ export const querySocialAccountList = makeRequest({
     url: MERCHANT_PREFIX + 'merchant/master/socialAccount/list',
     method: METHODS,
 });
+
+//
+export const queryAgentWithdrawalsDetails = (agentId: number) => {
+    return makeRequest({
+        url: MERCHANT_PREFIX + `merchant/master/socialAccount/list/${agentId}`,
+        method: METHODS,
+    });
+};

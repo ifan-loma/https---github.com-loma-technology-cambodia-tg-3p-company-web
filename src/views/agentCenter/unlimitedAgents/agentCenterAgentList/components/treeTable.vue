@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-08 18:31:12
  * @LastEditors: your name
- * @LastEditTime: 2024-04-09 14:23:42
+ * @LastEditTime: 2024-04-10 09:47:23
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\treeTable.vue
 -->
@@ -13,24 +13,13 @@
     import { TreeOption } from 'naive-ui';
 
     const treeData = ref<Request_API.queryAgentTreeDatasResParams[]>([]);
-    const defaultExpandedKeys = ref([]);
+
     const { copy } = useClipboard();
     const { t } = useI18n();
-
-    const props = defineProps<{
-        accountName: string;
-    }>();
 
     const name = ref('');
 
     const emit = defineEmits(['unpdate:accountName']);
-
-    watch(
-        () => props.accountName,
-        accountName => {
-            name.value = accountName;
-        },
-    );
 
     const expandedHandle = ({ option }: { option: TreeOption }) => {
         queryTrees({ option });
@@ -145,7 +134,9 @@
     const nodeProps = ({ option }: { option: TreeOption }) => {
         return {
             onClick: () => {
+                console.log(option);
                 expandedHandle({ option });
+                inputHandle(option.agentName);
             },
             onContextmenu(e: MouseEvent): void {
                 e.preventDefault();
@@ -169,7 +160,7 @@
     <div class="h-560">
         <n-space class="mb-25">
             <n-input-group>
-                <CustomInput v-model:value="name" :placeholder="$t('请输入代理账号')" @input="inputHandle" clearable>
+                <CustomInput v-model:value="name" :placeholder="$t('请输入代理账号')" clearable>
                     <template #prefix>
                         <TheIcon icon="ic:baseline-search" :size="24"></TheIcon>
                     </template>
@@ -190,7 +181,6 @@
             block-line
             :data="treeData"
             :render-switcher-icon="renderSwitcherIcon"
-            :default-expanded-keys="defaultExpandedKeys"
             :render-prefix="renderPrefix"
             :render-label="renderLabel"
             label-field="agentName"
@@ -198,6 +188,8 @@
             expand-on-click
             :node-props="nodeProps"
             :show-irrelevant-nodes="true"
-            show-line />
+            show-line
+            checkable
+            checkbox-placement="right" />
     </div>
 </template>

@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2024-03-02 16:15:00
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-10 18:43:40
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
+ */
 import { asyncRoutes, basicRoutes } from '@/router/routes';
 import { defineStore } from 'pinia';
 import type { RoutesType } from '~/types/router';
@@ -28,6 +36,7 @@ export const usePermissionStore = defineStore('permissionStore', {
         },
         generateRoutes(route: RoutesType) {
             this.accessRoutes = route;
+            console.log(route);
         },
 
         createAsyncRoutes() {

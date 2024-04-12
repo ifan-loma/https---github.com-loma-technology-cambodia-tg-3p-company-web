@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-06 10:32:52
  * @LastEditors: your name
- * @LastEditTime: 2024-04-09 16:30:38
+ * @LastEditTime: 2024-04-10 09:28:34
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\index.vue
 -->
@@ -41,13 +41,11 @@
         isExport: false, //是否导出
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, exportLoading, handleExporttable, dataList } = useList<
-        paramsType,
-        any
-    >({
-        params,
-        queryMethod: queryAgentGetAll,
-    });
+    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, exportLoading, handleExporttable, dataList, getData } =
+        useList<paramsType, any>({
+            params,
+            queryMethod: queryAgentGetAll,
+        });
 
     const AGENTLEVEL = reactive({
         1: t('总代'),
@@ -178,13 +176,15 @@
     });
 
     const adjustSuperiorsShow = ref(false);
-    const username = ref('123');
+    const parentAgentName = ref('');
+    const agentId = ref(undefined);
+
     /**
      * @description: 调整上级
      * @return {*}
      */
     const adjustSuperiorsHandle = (rowData: any): any => {
-        console.log(rowData);
+        parentAgentName.value = rowData.parentAgentName;
         adjustSuperiorsShow.value = true;
     };
 
@@ -255,7 +255,9 @@
     };
 
     const updateAccountName = (value: string) => {
+        console.log(value);
         params.value.accountName = value;
+        getData();
     };
 </script>
 
@@ -263,11 +265,12 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-layout has-sider>
             <n-layout-sider
-                collapse-mode="width"
+                collapse-mode="collapse-mode"
                 :collapsed-width="0"
-                :width="280"
+                :width="300"
                 show-trigger="arrow-circle"
                 content-style="padding-right: 15px;"
+                :native-scrollbar="false"
                 bordered>
                 <treeTable :accountName="params.accountName" @unpdate:accountName="updateAccountName" />
             </n-layout-sider>
@@ -347,7 +350,7 @@
             </n-layout-content>
         </n-layout>
 
-        <adjustSuperiors v-model:show="adjustSuperiorsShow" :username="username" />
+        <adjustSuperiors v-model:show="adjustSuperiorsShow" :parentAgentName="parentAgentName" :agentId="agentId" />
         <margin v-model:show="marginShow" />
         <commissionRate v-model:show="commissionRateShow" />
         <resetPassword v-model:show="resetPasswordShow" />

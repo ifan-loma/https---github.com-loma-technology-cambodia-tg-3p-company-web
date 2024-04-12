@@ -76,7 +76,15 @@
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.awardType == 1 ? <NTag type="info">{t('奖金')}</NTag> : <NTag type="success">{t('VIP流水')}</NTag>;
+                    return row.awardType == 1 ? (
+                        <NTag round type="info">
+                            {t('奖金')}
+                        </NTag>
+                    ) : (
+                        <NTag round type="success">
+                            {t('VIP流水')}
+                        </NTag>
+                    );
                 },
             },
             {

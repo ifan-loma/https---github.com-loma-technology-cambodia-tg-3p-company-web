@@ -1885,12 +1885,17 @@ declare namespace Request_API {
         createStartDate: string;
         createEndDate: string;
         accountType: number | string;
-        reviewStatus: number | string;
+        auditStatus: number | string;
         orderStatus: number | string;
         lockOrderStatus: number | string;
     }
 
     interface queryFindAllFinancialWithdrawalDisbursementRes {
+        createdBy: string;
+        updatedBy: string;
+        createdTime: string;
+        updatedTime: string;
+        id: number;
         orderId: string;
         merchantId: number;
         userAccount: string;
@@ -1918,6 +1923,9 @@ declare namespace Request_API {
         lockBy: string;
         submitReviewInformation: string;
         clientRemarks: string;
+        auditStatus: number;
+        orderStatus: number;
+        lockStatus: number;
     }
     interface memberBankCardCheckRes {}
 
@@ -2111,7 +2119,7 @@ declare namespace Request_API {
         memberAccount: string;
         orderNumber: string;
         channelOrderNumber: string;
-        rechargeChannels: string;
+        rechargeChannels: number;
         rechargeStatus: number;
         rechargeAmountMin: string;
         rechargeAmountMax: string;

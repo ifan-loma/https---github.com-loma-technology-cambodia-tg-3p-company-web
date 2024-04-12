@@ -113,19 +113,19 @@
         {
             title: t('账变时间'),
             key: 'changeDate',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
             title: t('审核时间'),
             key: 'auditDate',
-            width: 150,
+            width: 200,
             align: 'center',
         },
         {
             title: t('状态'),
             key: 'auditStatus',
-            width: 250,
+            width: 200,
             align: 'center',
             render(row) {
                 let tagType = 'default';
@@ -154,7 +154,11 @@
                         break;
                 }
 
-                return <NTag type={tagType}>{tagText}</NTag>;
+                return (
+                    <NTag round type={tagType}>
+                        {tagText}
+                    </NTag>
+                );
             },
         },
         {
