@@ -69,7 +69,11 @@
             align: 'center',
             width: 200,
             render(row) {
-                return <NSwitch value={Boolean(row.cashBackRatioStatus)} loading={row.loading} onUpdateValue={() => handleStatus(row)} />;
+                return (
+                    <NSwitch value={Boolean(row.cashBackRatioStatus)} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                    </NSwitch>
+                );
             },
         },
 

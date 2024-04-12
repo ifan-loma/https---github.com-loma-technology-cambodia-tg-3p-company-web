@@ -103,6 +103,7 @@
     const selectAllMenu = v => {
         params.value.menuIds = v ? treeIds.value : [];
         params.value.dataScope = v ? 'ALL' : 'CREATOR';
+        console.log(' params.value', params.value.menuIds);
     };
 
     const handleParams = () => {
