@@ -265,9 +265,9 @@
         rowData.loading = true;
         try {
             await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
+            rowData.status = !rowData.status;
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
         } finally {
-            rowData.status = !rowData.status;
             rowData.loading = false;
         }
     };
