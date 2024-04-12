@@ -82,11 +82,11 @@
             align: 'center',
             render(row) {
                 return row.target ? (
-                    <NTag round type="success">
+                    <NTag round type="info">
                         {t('名单内会员')}
                     </NTag>
                 ) : (
-                    <NTag round type="warning">
+                    <NTag round type="primary">
                         {t('全部会员')}
                     </NTag>
                 );
