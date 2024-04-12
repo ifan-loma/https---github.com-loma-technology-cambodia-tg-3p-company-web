@@ -26,8 +26,12 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            if (!params.value.passwordSwitch && !params.value.verificationCodeSwitch) {
+                window.$message?.error(t('温馨提示，密码和验证码只能关闭一个'), { duration: 1000 });
+            } else {
+                await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
+                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            }
             emit('getData');
         } finally {
             setLoading(false);
