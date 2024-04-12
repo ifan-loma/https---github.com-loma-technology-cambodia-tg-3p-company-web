@@ -63,6 +63,7 @@
             ...params.value,
             menuIds: ids,
         };
+        console.log('reqParams', reqParams);
         setModalLoading(true);
         try {
             !isEdit.value
@@ -103,6 +104,7 @@
     const selectAllMenu = v => {
         params.value.menuIds = v ? treeIds.value : [];
         params.value.dataScope = v ? 'ALL' : 'CREATOR';
+        console.log(' params.value', params.value.menuIds);
     };
 
     const handleParams = () => {
