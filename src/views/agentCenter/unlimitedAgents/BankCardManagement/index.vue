@@ -68,6 +68,7 @@
             title: t('银行名称'),
             key: 'bankName',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('银行卡号'),
