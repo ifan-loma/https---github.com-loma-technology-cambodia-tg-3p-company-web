@@ -140,7 +140,7 @@
         {
             title: t('状态'),
             key: 'status',
-            width: 200,
+            width: 150,
             align: 'center',
             render(rowData) {
                 let type, text;
@@ -183,6 +183,7 @@
             key: 'approvalTime',
             width: 200,
             align: 'center',
+            fixed: 'right',
         },
     ];
 </script>
