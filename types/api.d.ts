@@ -1030,7 +1030,7 @@ declare namespace Request_API {
         currencyId?: number | string;
         currencyCode?: string;
         vendorId?: number | string;
-        vendorName?: number | string;
+        vendorName?: string;
         channelName?: string;
         paymentTypeId?: number | string;
         paymentType?: string;

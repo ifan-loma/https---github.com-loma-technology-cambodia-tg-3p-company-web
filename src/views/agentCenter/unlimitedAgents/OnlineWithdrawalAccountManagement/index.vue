@@ -66,6 +66,7 @@
             title: t('代理账号'),
             key: 'userName',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('账号类型 '),
