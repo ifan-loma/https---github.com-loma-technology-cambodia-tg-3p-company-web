@@ -68,11 +68,14 @@
             title: t('银行名称'),
             key: 'bankName',
             align: 'center',
+            fixed: 'left',
+            width: 200,
         },
         {
             title: t('银行卡号'),
             key: 'cardNumber',
             align: 'center',
+            width: 200,
             render(rowData: any) {
                 return (
                     <div class="flex">
@@ -101,6 +104,7 @@
             },
             key: 'gamePlatform',
             align: 'center',
+            width: 200,
             render(rowData: any) {
                 return (
                     <NSpace vertical justify="center">
@@ -129,6 +133,7 @@
             },
             key: 'gamePlatform',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return (
                     <NSpace vertical justify="center">
@@ -146,26 +151,31 @@
             title: t('会员提款总金额'),
             key: 'totalAmountWithdrawn',
             align: 'center',
+            width: 150,
         },
         {
             title: t('银行卡新增时间'),
             key: 'createdTime	',
             align: 'center',
+            width: 200,
         },
         {
             title: t('最近操作人'),
             key: 'mostRecentOperator',
             align: 'center',
+            width: 150,
         },
         {
             title: t('最近操作时间'),
             key: 'lastWithdrawalTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('银行卡状态'),
             key: 'bankCardStatus',
             align: 'center',
+            width: 150,
             render(rowData: any) {
                 return (
                     <NSpace justify="center">
@@ -184,6 +194,7 @@
             fixed: 'right',
             key: 'operationBefore',
             align: 'center',
+            width: 100,
             render(row) {
                 return row.bindStatus ? (
                     <NSpace justify="center">

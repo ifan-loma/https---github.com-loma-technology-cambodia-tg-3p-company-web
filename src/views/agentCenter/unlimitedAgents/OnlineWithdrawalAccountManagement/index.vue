@@ -66,11 +66,14 @@
             title: t('代理账号'),
             key: 'userName',
             align: 'center',
+            fixed: 'left',
+            width: 150,
         },
         {
             title: t('账号类型 '),
             key: 'accountType',
             align: 'center',
+            width: 200,
             render(row: Request_API.OnlineWithdrawalAccountManagementRes) {
                 switch (row.accountType) {
                     case '1':
@@ -90,41 +93,49 @@
             title: t('别名'),
             key: 'bankAliasName',
             align: 'center',
+            width: 150,
         },
         {
-            title: t('虚拟币账号地'),
+            title: t('虚拟币账号地址'),
             key: 'huionePayId',
             align: 'center',
+            width: 300,
         },
         {
             title: t('协议'),
             key: 'protocol',
             align: 'center',
+            width: 150,
         },
         {
             title: t('账号新增时间'),
             key: 'createdTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('最近操作人'),
             key: 'updatedBy',
             align: 'center',
+            width: 150,
         },
         {
             title: t('最近操作时间'),
             key: 'updatedTime',
             align: 'center',
+            width: 200,
         },
         {
             title: t('账号状态'),
             key: 'status',
             align: 'center',
+            width: 150,
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} loading={row.loading} />
-                        <span style={{ color: row.status ? 'green' : '#ef2c2c' }}>{row.status ? t('启用中') : t('禁用中')}</span>
+                        <NSwitch value={!!row.status} loading={row.loading} onUpdateValue={async () => handleStatus(row)}>
+                            {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}
+                        </NSwitch>
                     </NSpace>
                 );
             },
@@ -134,6 +145,7 @@
             fixed: 'right',
             key: 'bindingStatus',
             align: 'center',
+            width: 100,
             render(row) {
                 return row.bindingStatus ? (
                     <NSpace justify="center">
