@@ -607,6 +607,11 @@ const enlang = {
     密码长度不能大于15: 'The password length cannot be greater than 15',
     提交审核信息: 'Submit review information',
     返回: 'Back',
+    '折算后金额(USD)': 'Amount after conversion (USD)',
+    '换算后金额(USDT)': 'Amount after conversion (USDT)',
+    绑定HUIONE账号数量: 'Binding the number of Huione accounts',
+    账号备注: 'Account Remark',
+    绑定虚拟币账号数量: 'Number of virtual currency accounts',
 };
 
 export { enlang };

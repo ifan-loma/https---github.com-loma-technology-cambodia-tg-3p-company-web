@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-04-04 09:03:18
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 17:54:54
+ * @LastEditTime: 2024-04-17 18:36:48
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\HuiOne\component\index.vue
 -->
@@ -216,9 +216,9 @@
                     <n-descriptions-item :label="$t('审核人')">{{ auditInfo.auditor ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核状态')" :span="1">
-                        <n-button text :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''" tag="span" class="cursor-text">
+                        <n-tag round :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
                             {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
-                        </n-button>
+                        </n-tag>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
                 </n-descriptions>
