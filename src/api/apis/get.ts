@@ -165,9 +165,9 @@ export const queryMemberGameWalletBalance = makeRequest({
     url: MEMBER_PREFIX + 'merchant/member/game/wallet/balance',
 });
 
-//查询商户下代理信息
+//查询商户下基层代理信息
 export const queryMerchantAgentList = makeRequest({
-    url: AGENT_PREFIX + 'agent/merchant/list',
+    url: MERCHANT_PREFIX + 'merchant/member/basic/agent/list',
 });
 
 //打码清零

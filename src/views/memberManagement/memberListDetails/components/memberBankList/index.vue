@@ -2,12 +2,12 @@
  * @Author: your name
  * @Date: 2024-03-29 17:10:54
  * @LastEditors: your name
- * @LastEditTime: 2024-03-29 18:49:10
+ * @LastEditTime: 2024-04-13 15:19:22
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\memberBankList\index.vue
 -->
 <script setup lang="ts">
-    import { queryMemberBankList } from '@/api';
+    import { querBankCardList } from '@/api';
     import { useList } from '@/hooks';
     import { useRoute } from 'vue-router';
 
@@ -15,15 +15,15 @@
     const { t } = useI18n();
 
     interface paramsType {
-        memberAccount: string;
+        memberId: number | string;
     }
-    const params = ref({
-        memberAccount: route.params.id.toString(),
+    const params = ref<paramsType>({
+        memberId: route.params.id.toString(),
     });
 
-    const { dataList, tableLoading, getData } = useList<paramsType, Request_API.memberBankRes[]>({
+    const { dataList, tableLoading } = useList<paramsType, any>({
         params,
-        queryMethod: queryMemberBankList,
+        queryMethod: querBankCardList,
     });
     const createColumns = () => {
         return [
@@ -38,10 +38,6 @@
         ];
     };
     const columns = createColumns();
-
-    onMounted(() => {
-        getData();
-    });
 </script>
 <template>
     <n-descriptions :title="$t('银行卡列表')">

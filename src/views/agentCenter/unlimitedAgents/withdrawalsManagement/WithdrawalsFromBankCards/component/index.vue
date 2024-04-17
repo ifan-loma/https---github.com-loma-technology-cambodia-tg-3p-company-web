@@ -2,16 +2,26 @@
  * @Author: your name
  * @Date: 2024-04-04 09:03:18
  * @LastEditors: your name
- * @LastEditTime: 2024-04-11 11:03:11
+ * @LastEditTime: 2024-04-15 09:59:42
  * @Description:
- * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\bankAuditDetails\index.vue
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\component\index.vue
 -->
 <script lang="tsx" setup>
     import { queryFindAllFinancialWithdrawalDisbursement } from '@/api';
-    import { audit } from '../components';
     const { t } = useI18n();
-    const router = useRouter();
     const route = useRoute();
+
+    const props = defineProps<{
+        detailsModelShow: boolean;
+        orderId: string;
+        auditStatus: string;
+    }>();
+
+    const emit = defineEmits(['closeDrawer']);
+
+    const show = computed(() => {
+        return props.detailsModelShow;
+    });
 
     const auditShow = ref(false);
     const propDatas = ref({
@@ -19,8 +29,9 @@
         title: '',
         auditStatus: '',
     });
+
     const authHandle = (type: string) => {
-        propDatas.value.orderId = route.query.orderId as string;
+        propDatas.value.orderId = orderId as string;
         propDatas.value.auditStatus = type;
         propDatas.value.title = OVERFLOWSTATUS[type];
         auditShow.value = true;
@@ -109,32 +120,36 @@
         };
     };
 
+    const closeDrawer = () => {
+        emit('closeDrawer');
+    };
+
     onMounted(() => {
         getDetails();
     });
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-descriptions>
+    <n-drawer v-model:show="show" :show-mask="false" :resizable="true" :trap-focus="false" :block-scroll="false" to="#drawerTarget" width="100%">
+        <n-drawer-content :header-style="{ width: '100%' }">
             <template #header>
                 <n-space justify="space-between" align="center">
                     <n-h3 class="font-bold m-0">{{ t('代理提现审核详情') }}</n-h3>
                     <n-space>
-                        <n-button type="default" @click="router.go(-1)">
+                        <n-button type="default" @click="closeDrawer">
                             <template #icon>
-                                <TheIcon icon="ant-design:arrow-left-outlined" />
+                                <TheIcon icon="ant-design:close-circle-outlined" />
                             </template>
                             {{ $t('取消') }}
                         </n-button>
-                        <n-space v-if="route.query.type === 'audit'">
+                        <n-space v-if="auditStatus === 'audit'">
                             <n-button type="success" @click="authHandle('2')">
                                 <template #icon>
                                     <TheIcon icon="ant-design:audit-outlined" />
                                 </template>
                                 {{ $t('审核通过') }}
                             </n-button>
-                            <n-button type="error" @click="authHandle('3')" v-if="route.query.type === 'audit'">
+                            <n-button type="error" @click="authHandle('3')" v-if="auditStatus === 'audit'">
                                 <template #icon>
                                     <TheIcon icon="ant-design:audit-outlined" />
                                 </template>
@@ -144,56 +159,63 @@
                     </n-space>
                 </n-space>
             </template>
-        </n-descriptions>
-        <n-descriptions :title="$t('代理账号信息')" bordered :column="6" label-align="center">
-            <n-descriptions-item :label="$t('代理账号')">
-                <span class="flex justify-center">{{ agentAccountinfo.userAccount ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('代理姓名')">
-                <span class="flex justify-center">{{ agentAccountinfo.userName ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('上级代理')">
-                <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('绑定银行卡数量')">
-                <span class="flex justify-center">{{ agentAccountinfo.lastLoginTime ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('备注')">
-                <span class="flex justify-center">{{ agentAccountinfo.registerEnd ?? '-' }}</span>
-            </n-descriptions-item>
-        </n-descriptions>
-        <n-divider />
-        <n-descriptions :title="$t('本次提款信息')" bordered :column="6" label-align="center">
-            <n-descriptions-item :label="$t('订单号')">
-                <span class="flex justify-center">{{ overflowMemberInfo.memberAccount ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('银行名称')">
-                <span class="flex justify-center">{{ overflowMemberInfo.vipLevel ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('姓名')">
-                <span class="flex justify-center">{{ overflowMemberInfo.registerTime ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('银行卡号')">
-                <span class="flex justify-center">{{ overflowMemberInfo.registerEnd ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('提现金额')">
-                <span class="flex justify-center">{{ overflowMemberInfo.lastLoginTime ?? '-' }}</span>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('申请时间')">
-                <span class="flex justify-center">{{ overflowMemberInfo.remarks ?? '-' }}</span>
-            </n-descriptions-item>
-        </n-descriptions>
-        <n-divider />
-        <n-descriptions :title="$t('审核信息')" label-placement="left">
-            <n-descriptions-item :label="$t('审核人')">{{ auditInfo.auditor ?? '-' }}</n-descriptions-item>
-            <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
-            <n-descriptions-item :label="$t('审核状态')" :span="1">
-                <n-tag :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
-                    {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
-                </n-tag>
-            </n-descriptions-item>
-            <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
-        </n-descriptions>
-        <audit v-model:show="auditShow" :id="propDatas.id" :auditStatus="propDatas.auditStatus" :title="propDatas.title" />
-    </CommonPage>
+
+            <n-descriptions :title="$t('代理账号信息')" bordered :column="6" label-align="center">
+                <n-descriptions-item :label="$t('代理账号')">
+                    <span class="flex justify-center">{{ agentAccountinfo.userAccount ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('代理姓名')">
+                    <span class="flex justify-center">{{ agentAccountinfo.userName ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('上级代理')">
+                    <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('绑定银行卡数量')">
+                    <span class="flex justify-center">{{ agentAccountinfo.lastLoginTime ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('备注')">
+                    <span class="flex justify-center">{{ agentAccountinfo.registerEnd ?? '-' }}</span>
+                </n-descriptions-item>
+            </n-descriptions>
+            <n-divider />
+            <n-descriptions :title="$t('本次提款信息')" bordered :column="6" label-align="center">
+                <n-descriptions-item :label="$t('订单号')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.memberAccount ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('银行名称')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.vipLevel ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('姓名')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.registerTime ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('银行卡号')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.registerEnd ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('提现金额')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.lastLoginTime ?? '-' }}</span>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('申请时间')">
+                    <span class="flex justify-center">{{ overflowMemberInfo.remarks ?? '-' }}</span>
+                </n-descriptions-item>
+            </n-descriptions>
+            <n-divider />
+            <n-descriptions :title="$t('审核信息')" label-placement="left">
+                <n-descriptions-item :label="$t('审核人')">{{ auditInfo.auditor ?? '-' }}</n-descriptions-item>
+                <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
+                <n-descriptions-item :label="$t('审核状态')" :span="1">
+                    <n-tag :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
+                        {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
+                    </n-tag>
+                </n-descriptions-item>
+                <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
+            </n-descriptions>
+        </n-drawer-content>
+
+        <!-- <audit v-model:show="prop.show" :id="propDatas.id" :auditStatus="propDatas.auditStatus" :title="propDatas.title" /> -->
+    </n-drawer>
 </template>
+<style scoped lang="scss">
+    :deep(.n-drawer-header__main) {
+        width: 100%;
+    }
+</style>
