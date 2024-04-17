@@ -119,7 +119,7 @@
                             {row.overflowStatus === 1 ? (
                                 <NCheckbox
                                     checked={!!row.isLocked}
-                                    disabled={row.lockedBy !== userStore.username}
+                                    disabled={row.lockStatus ? (row.lockBy === userStore.username ? false : true) : false}
                                     onUpdateChecked={() => handleLockedStatus(row)}
                                 />
                             ) : null}
