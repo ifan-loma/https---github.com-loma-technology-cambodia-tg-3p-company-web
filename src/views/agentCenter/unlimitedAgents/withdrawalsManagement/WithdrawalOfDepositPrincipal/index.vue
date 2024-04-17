@@ -199,7 +199,7 @@
                                     type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
                                     onClick={() =>
                                         router.push(
-                                            `../withdrawalsManagement/bankAuditDetails?type=${
+                                            `../withdrawalsManagement/auditDetails?type=${
                                                 row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details'
                                             }&orderId=${row.orderId}`,
                                         )
@@ -223,7 +223,7 @@
                                 <NButton
                                     text
                                     type="info"
-                                    onClick={() => router.push(`../withdrawalsManagement/bankAuditDetails?type=details&orderId=${row.orderId}`)}>
+                                    onClick={() => router.push(`../withdrawalsManagement/auditDetails?type=details&orderId=${row.orderId}`)}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,

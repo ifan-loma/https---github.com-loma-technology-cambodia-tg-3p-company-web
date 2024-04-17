@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-03-29 17:58:08
+ * @LastEditTime: 2024-04-13 16:24:14
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\baseInfo\index.vue
 -->
@@ -11,16 +11,24 @@
     import { useRoute } from 'vue-router';
 
     const route = useRoute();
+    const { t } = useI18n();
+    const resData = ref<Request_API.baseInfoTypeRes>({} as any);
 
-    const baseInfoData = ref<Request_API.baseInfoTypeRes>({} as any);
-
+    const STATUS = {
+        true: t('正常'),
+        false: t('锁定'),
+    };
+    const STATUSTYPE = {
+        true: 'success',
+        false: 'error',
+    };
     const getData = async () => {
         const { datas } = await queryBaseInfo({
             params: {
-                memberAccount: route.params.id,
+                memberId: route.params.id,
             },
         });
-        baseInfoData.value = datas;
+        resData.value = datas;
     };
 
     onMounted(() => {
@@ -29,18 +37,25 @@
 </script>
 
 <template>
-    <n-descriptions label-placement="left" :title="$t('基本信息')" bordered :column="3">
-        <n-descriptions-item :label="$t('注册时间')">{{ baseInfoData.registerTime ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('会员账号')">{{ baseInfoData.memberAccount ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('注册IP')">{{ baseInfoData.registeredIP ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('手机号')">{{ baseInfoData.phoneCode ?? '--' }}{{ baseInfoData.phoneNumber ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('邮箱')">{{ baseInfoData.email ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('注册域名')">{{ baseInfoData.registeredDomain ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('代理归属')">{{ baseInfoData.grassrootsAgent ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('VIP等级')">{{ baseInfoData.vipLevel ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('状态')">{{ baseInfoData.status ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('晋级进度')">{{ baseInfoData.validBetInfoProgress ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('保级进度')">{{ baseInfoData.relegationEffectiveTurnover ?? '--' }}</n-descriptions-item>
+    <div v-if="Object.keys(resData).length === 0" class="text-center mt-60">
+        <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
+    </div>
+    <n-descriptions v-else label-placement="left" :title="$t('基本信息')" bordered :column="3">
+        <n-descriptions-item :label="$t('注册时间')">{{ resData.registerTime ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('会员账号')">{{ resData.memberAccount ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('注册IP')">{{ resData.registeredIP ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('手机号')">{{ resData.phoneCode ?? '-' }}-{{ resData.phoneNumber ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('邮箱')">{{ resData.email ?? '--' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('注册域名')">{{ resData.registeredDomain ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('代理归属')">{{ resData.agentAttribution ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('VIP等级')">{{ resData.vipLevel ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('状态')">
+            <n-tag :type="STATUSTYPE[resData.status]" round>
+                {{ STATUS[resData.status] ?? '-' }}
+            </n-tag>
+        </n-descriptions-item>
+        <n-descriptions-item :label="$t('晋级进度')">{{ resData.promotionProgress ?? '-' }}</n-descriptions-item>
+        <n-descriptions-item :label="$t('保级进度')">{{ resData.relegationProgress ?? '-' }}</n-descriptions-item>
     </n-descriptions>
 </template>
 

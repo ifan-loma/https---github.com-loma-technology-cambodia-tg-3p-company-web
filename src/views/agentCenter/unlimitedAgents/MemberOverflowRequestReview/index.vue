@@ -3,22 +3,25 @@
     import { TheIcon } from '@/components/custom';
     import { useClipboard, useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { getToday } from '@/utils';
     import { DialogReactive, NButton, NCheckbox, NGradientText, NSpace, type DataTableColumns } from 'naive-ui';
+    import { DetailsModel } from './component';
 
     const { t } = useI18n();
     const { copy } = useClipboard();
     const userStore = useUserStore();
-    const router = useRouter();
 
-    const applyTime = ref([getToday().startDate, getToday().startDate]);
+    //const applyTime = ref([getToday().startDate, getToday().startDate]);
+    const applyTime = ref(null);
     const firstTrialCompletionTime: any = ref(null);
+    const agentId = ref(0);
+    const detailsModelShow = ref(false);
+    const auditStatus = ref('');
 
     const params = ref<Request_API.GetAllAgentOverflowListingParams>({
         pageNum: 1,
         pageSize: 20,
-        applicationTimeFrom: getToday().startDate, //申请开始时间
-        applicationTimeTo: getToday().endDate, //申请结束时间
+        applicationTimeFrom: '', //申请开始时间
+        applicationTimeTo: '', //申请结束时间
         firstTrialCompletionTimeFrom: '', //一审完成开始时间
         firstTrialCompletionTimeTo: '', //一审完成结束时间
         agentId: '', //代理账号
@@ -113,7 +116,13 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.overflowStatus === 1 ? <NCheckbox checked={!!row.isLocked} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.overflowStatus === 1 ? (
+                                <NCheckbox
+                                    checked={!!row.isLocked}
+                                    disabled={row.lockedBy !== userStore.username}
+                                    onUpdateChecked={() => handleLockedStatus(row)}
+                                />
+                            ) : null}
                         </NSpace>
                     );
                 },
@@ -130,17 +139,15 @@
                             {row.overflowStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.isLocked ? (row.lockedBy === userStore.username ? 'info' : 'default') : 'info'}
-                                    onClick={() =>
-                                        router.push(
-                                            `../unlimitedAgents/memberAuditDetails?type=${
-                                                row.isLocked ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details'
-                                            }&agentId=${row.id}`,
-                                        )
-                                    }>
+                                    type={row.isLocked ? (row.lockedBy === userStore.username ? 'primary' : 'default') : 'primary'}
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        agentId.value = row.agentId;
+                                        auditStatus.value = row.isLocked ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details';
+                                    }}>
                                     {{
                                         default: () =>
-                                            row.isLocked ? (row.lockedBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.isLocked ? (row.lockedBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
                                         icon: () =>
                                             row.isLocked ? (
                                                 row.lockedBy === userStore.username ? (
@@ -156,8 +163,12 @@
                             ) : (
                                 <NButton
                                     text
-                                    type="info"
-                                    onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&agentId=${row.agentId}`)}>
+                                    type="primary"
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        agentId.value = row.agentId;
+                                        auditStatus.value = 'details';
+                                    }}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
@@ -185,8 +196,8 @@
                 render(rowData: any) {
                     return (
                         <div class="flex">
-                            <div class="flex-1 f-c-c">{rowData.agentName}</div>
-                            <NButton quaternary circle type="info" onClick={() => copy(rowData.agentName)}>
+                            <div class="flex-1 f-c-c">{rowData.requestedAgent.agentAccName}</div>
+                            <NButton quaternary circle type="info" onClick={() => copy(rowData.requestedAgent.agentAccName)}>
                                 {{
                                     icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                                 }}
@@ -203,8 +214,8 @@
                 render(rowData: any) {
                     return (
                         <div class="flex">
-                            <div class="flex-1 f-c-c">{rowData.overflowAgentName}</div>
-                            <NButton quaternary circle type="info" onClick={() => copy(rowData.overflowAgentName)}>
+                            <div class="flex-1 f-c-c">{rowData.overflowAgent.agentAccName}</div>
+                            <NButton quaternary circle type="info" onClick={() => copy(rowData.overflowAgent.agentAccName)}>
                                 {{
                                     icon: () => <TheIcon icon="ant-design:copy-outlined" size={20}></TheIcon>,
                                 }}
@@ -212,14 +223,6 @@
                         </div>
                     );
                 },
-            },
-            {
-                title: t('申请时间'),
-                key: 'applicationTime',
-                align: 'center',
-                sortOrder: false,
-                sorter: 'default',
-                width: 180,
             },
             {
                 title: t('申请信息'),
@@ -253,6 +256,14 @@
                 width: 120,
             },
             {
+                title: t('申请时间'),
+                key: 'applicationTime',
+                align: 'center',
+                sortOrder: false,
+                sorter: 'default',
+                width: 180,
+            },
+            {
                 title: t('审核时间'),
                 key: 'firstTrialCompletionTime',
                 align: 'center',
@@ -266,7 +277,8 @@
     //重置搜索表单数据
     const resetFormData = () => {
         firstTrialCompletionTime.value = null;
-        applyTime.value = [getToday().startDate, getToday().endDate];
+        applyTime.value = null;
+        //applyTime.value = [getToday().startDate, getToday().endDate];
         handleReset();
     };
 
@@ -277,15 +289,15 @@
             value: '',
         },
         {
-            label: t('一审审核（待处理）'),
+            label: t('审核'), //review
             value: '0',
         },
         {
-            label: t('一审审核（处理中）'),
+            label: t('查看详情'), //check the details
             value: '1',
         },
         {
-            label: t('结单查看'),
+            label: t('他人锁单'), //locked by others
             value: '2',
         },
     ]);
@@ -335,11 +347,15 @@
         params.value.firstTrialCompletionTimeFrom = v !== null ? v[0] : '';
         params.value.firstTrialCompletionTimeTo = v !== null ? v[1] : '';
     };
+
+    const closeDrawer = () => {
+        detailsModelShow.value = false;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <n-space inline class="mb-10" id="drawerTarget2">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.agentId" :placeholder="$t('代理账号')" />
             </n-form-item>
@@ -349,11 +365,11 @@
             <n-form-item :label="$t('申请人')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.applicant" :placeholder="$t('申请人')" clearable />
             </n-form-item>
-            <n-form-item :label="$t('审核人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.firstInstancePeople" :placeholder="$t('审核人')" clearable />
-            </n-form-item>
             <n-form-item :label="$t('溢出账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.overFlowAccount" :placeholder="$t('溢出账号')" clearable />
+            </n-form-item>
+            <n-form-item :label="$t('审核人')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.firstInstancePeople" :placeholder="$t('审核人')" clearable />
             </n-form-item>
             <n-form-item :label="$t('审核操作')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.auditLevel" :options="REVIEWOPERATION" clearable class="min-w-180" />
@@ -361,7 +377,6 @@
             <n-form-item :label="$t('审核状态')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.overflowStatus" :options="REVIEWSTATUS" class="min-w-180" clearable />
             </n-form-item>
-
             <n-form-item :label="$t('锁单状态')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.isLocked" :options="LOCKSTATE" class="w-180" />
             </n-form-item>
@@ -402,5 +417,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <DetailsModel :detailsModelShow="detailsModelShow" :agentId="agentId" @closeDrawer="closeDrawer" :auditStatus="auditStatus" />
     </CommonPage>
 </template>

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-04-10 18:43:40
+ * @LastEditTime: 2024-04-12 19:49:15
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
  */
@@ -36,7 +36,6 @@ export const usePermissionStore = defineStore('permissionStore', {
         },
         generateRoutes(route: RoutesType) {
             this.accessRoutes = route;
-            console.log(route);
         },
 
         createAsyncRoutes() {

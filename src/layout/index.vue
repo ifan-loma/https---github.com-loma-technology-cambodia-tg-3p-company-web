@@ -1,8 +1,16 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-02 16:15:00
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-13 11:48:30
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\layout\index.vue
+-->
 <script setup lang="ts">
-    import SideBar from './sidebar/index.vue';
-    import AppHeader from './header/index.vue';
-    import AppTab from './tab/index.vue';
     import AppMain from './AppMain.vue';
+    import AppHeader from './header/index.vue';
+    import SideBar from './sidebar/index.vue';
+    import AppTab from './tab/index.vue';
 
     import { useThemeStore } from '@/store';
 
