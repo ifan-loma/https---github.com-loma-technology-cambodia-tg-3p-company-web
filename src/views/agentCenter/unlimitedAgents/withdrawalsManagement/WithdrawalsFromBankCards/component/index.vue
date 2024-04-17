@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-04-04 09:03:18
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 16:32:49
+ * @LastEditTime: 2024-04-17 17:55:18
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\component\index.vue
 -->
@@ -21,7 +21,7 @@
     const emit = defineEmits(['closeDrawer']);
 
     const show = computed(() => {
-        getDetails();
+        if (props.detailsModelShow) getDetails();
         return props.detailsModelShow;
     });
 
@@ -172,13 +172,13 @@
                         <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('绑定银行卡数量')">
-                        <span class="flex justify-center">{{ agentAccountinfo.lastLoginTime ?? '-' }}</span>
+                        <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('备注')">
-                        <span class="flex justify-center">{{ agentAccountinfo.registerEnd ?? '-' }}</span>
+                        <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
                     </n-descriptions-item>
                 </n-descriptions>
-                <n-divider />
+                <CustomDivider />
                 <n-descriptions :title="$t('本次提款信息')" bordered :column="6" label-align="center">
                     <n-descriptions-item :label="$t('订单号')">
                         <span class="flex justify-center">{{ overflowMemberInfo.memberAccount ?? '-' }}</span>
@@ -199,14 +199,14 @@
                         <span class="flex justify-center">{{ overflowMemberInfo.remarks ?? '-' }}</span>
                     </n-descriptions-item>
                 </n-descriptions>
-                <n-divider />
+                <CustomDivider />
                 <n-descriptions :title="$t('审核信息')" label-placement="left">
                     <n-descriptions-item :label="$t('审核人')">{{ auditInfo.auditor ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核状态')" :span="1">
-                        <n-tag :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
+                        <n-button text :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''" tag="span" class="cursor-text">
                             {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
-                        </n-tag>
+                        </n-button>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
                 </n-descriptions>
@@ -219,5 +219,8 @@
 <style scoped lang="scss">
     :deep(.n-drawer-header__main) {
         width: 100%;
+    }
+    :deep(.n-descriptions-table-header) {
+        width: 240px;
     }
 </style>

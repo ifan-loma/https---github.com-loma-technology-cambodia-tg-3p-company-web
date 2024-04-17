@@ -3,7 +3,7 @@
     import { TheIcon } from '@/components/custom';
     import { useClipboard, useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DialogReactive, NButton, NCheckbox, NGradientText, NSpace, type DataTableColumns } from 'naive-ui';
+    import { DialogReactive, NButton, NCheckbox, NSpace, type DataTableColumns } from 'naive-ui';
     import { DetailsModel } from './component';
 
     const { t } = useI18n();
@@ -241,9 +241,9 @@
                 render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NGradientText text type={OVERFLOWSTATUSTYPE[row.overflowStatus]}>
+                            <NButton text type={OVERFLOWSTATUSTYPE[row.overflowStatus]} tag="span" class="cursor-text">
                                 {OVERFLOWSTATUS[row.overflowStatus]}
-                            </NGradientText>
+                            </NButton>
                         </NSpace>
                     );
                 },

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-04-04 09:03:18
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 13:24:19
+ * @LastEditTime: 2024-04-17 17:53:22
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\MemberOverflowRequestReview\component\details\index.vue
 -->
@@ -253,9 +253,9 @@
                     <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核状态')" :span="1">
-                        <n-tag round :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
+                        <n-button text :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''" tag="span" class="cursor-text">
                             {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
-                        </n-tag>
+                        </n-button>
                     </n-descriptions-item>
                 </n-descriptions>
             </div>
@@ -268,5 +268,8 @@
 <style scoped lang="scss">
     :deep(.n-drawer-header__main) {
         width: 100%;
+    }
+    :deep(.n-descriptions-table-header) {
+        width: 240px;
     }
 </style>

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-04-04 09:03:18
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 15:05:04
+ * @LastEditTime: 2024-04-17 17:54:54
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\HuiOne\component\index.vue
 -->
@@ -24,7 +24,7 @@
     const loading = ref(false);
 
     const show = computed(() => {
-        getDetails();
+        if (props.detailsModelShow) getDetails();
         return props.detailsModelShow;
     });
 
@@ -167,7 +167,7 @@
                 <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
             </div>
             <div v-else>
-                <n-descriptions :title="$t('代理账号信息')" bordered :column="6" label-align="center">
+                <n-descriptions :title="$t('代理账号信息')" bordered :column="5" label-align="center">
                     <n-descriptions-item :label="$t('代理账号')">
                         <span class="flex justify-center">{{ agentAccountinfo.agentAccount ?? '-' }}</span>
                     </n-descriptions-item>
@@ -177,7 +177,7 @@
                     <n-descriptions-item :label="$t('上级代理')">
                         <span class="flex justify-center">{{ agentAccountinfo.superiorAgent ?? '-' }}</span>
                     </n-descriptions-item>
-                    <n-descriptions-item :label="$t('绑定HUIONE账号数量')">
+                    <n-descriptions-item :label="$t('绑定HUIONE账号数量')" colspan="3" :label-style="{ width: '10' }">
                         <span class="flex justify-center">{{ agentAccountinfo.bindHuioneNumber ?? '-' }}</span>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('账号备注')">
@@ -216,9 +216,9 @@
                     <n-descriptions-item :label="$t('审核人')">{{ auditInfo.auditor ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核时间')">{{ auditInfo.auditTime ?? '-' }}</n-descriptions-item>
                     <n-descriptions-item :label="$t('审核状态')" :span="1">
-                        <n-tag :bordered="false" size="small" :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''">
+                        <n-button text :type="auditInfo.auditStatus ? OVERFLOWSTATUSTYPE[auditInfo.auditStatus] : ''" tag="span" class="cursor-text">
                             {{ auditInfo.auditStatus ? OVERFLOWSTATUS[auditInfo.auditStatus] : '-' }}
-                        </n-tag>
+                        </n-button>
                     </n-descriptions-item>
                     <n-descriptions-item :label="$t('备注')">{{ auditInfo.remark ?? '-' }}</n-descriptions-item>
                 </n-descriptions>
@@ -232,5 +232,8 @@
 <style scoped lang="scss">
     :deep(.n-drawer-header__main) {
         width: 100%;
+    }
+    :deep(.n-descriptions-table-header) {
+        width: 240px;
     }
 </style>

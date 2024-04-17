@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 15:52:44
+ * @LastEditTime: 2024-04-17 17:58:00
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -11,7 +11,7 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NGradientText, NSpace } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NSpace } from 'naive-ui';
     import { DetailsModel } from './component';
 
     const { t } = useI18n();
@@ -333,9 +333,9 @@
                 render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NGradientText text type={COLORTYPE[row.auditStatus]}>
+                            <NButton text type={COLORTYPE[row.auditStatus]} tag="span" class="cursor-text">
                                 {REVIEWSTATUS[row.auditStatus]}
-                            </NGradientText>
+                            </NButton>
                         </NSpace>
                     );
                 },
@@ -348,9 +348,9 @@
                 render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NGradientText text type={COLORTYPE[row.orderStatus]}>
+                            <NButton text type={COLORTYPE[row.orderStatus]} tag="span" class="cursor-text">
                                 {ORDERSTATUS[row.orderStatus]}
-                            </NGradientText>
+                            </NButton>
                         </NSpace>
                     );
                 },
