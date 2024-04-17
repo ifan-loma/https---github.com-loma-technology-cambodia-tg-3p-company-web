@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import type { FormItemRule, FormRules } from 'naive-ui';
     import { addMember, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -100,11 +100,7 @@
     const getBasicAgent = async () => {
         setLoading(true);
         try {
-            const { datas } = await queryMerchantAgentList({
-                params: {
-                    type: 2,
-                },
-            });
+            const { datas } = await queryMerchantAgentList();
             basicAgentList.value = datas;
         } finally {
             setLoading(false);

@@ -1769,26 +1769,29 @@ declare namespace Request_API {
         pageSize: number;
     }
     interface baseInfoTypeRes {
-        value: any;
         memberId: number;
+        agentId: number;
         memberAccount: string;
         registerTime: string;
-        agentAccount: string;
-        status: Boolean;
+        status: string;
         registeredIP: string;
         registeredDomain: string;
-        grassrootsAgent: string;
-        registeredTerminal: string;
-        offlineDays: string;
-        name: string;
-        gender: number;
+        agentAttribution: string;
         phoneCode: number;
         phoneNumber: string;
-        birthday: string;
         email: string;
-        validBetInfoProgress: number;
-        relegationEffectiveTurnover: number;
+        promotionProgress: string;
+        relegationProgress: string;
         vipLevel: string;
+    }
+
+    interface fundingInfoTypeRes {
+        memberId: number;
+        centralBalance: number;
+        pendingCashbackAmount: number;
+        remainingTurnoverAmount: number;
+        withdrawAmount: number;
+        walletMap: string[];
     }
 
     interface memberBankRes {

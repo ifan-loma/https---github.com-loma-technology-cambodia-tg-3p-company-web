@@ -1,12 +1,19 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-04-04 09:04:01
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-16 11:49:52
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\components\audit\index.vue
+-->
 <script setup lang="ts">
-    import { updateAgentOverflowAction } from '@/api';
+    import { updateAgentWithdrawalAudit } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
 
     import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
-        title: string;
         id: string;
         auditStatus: string;
     }
@@ -30,7 +37,11 @@
         overflowStatus: 0,
         remark: '',
     };
-    const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
+
+    const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
+        title: '3123',
+    });
+
     const { formRef, submit } = useCustomForm();
     const { params } = useParams<Request_API.overflowActionUpdateGarams>(PARAMS, props);
 
@@ -43,7 +54,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            await updateAgentOverflowAction({ params: params.value });
+            await updateAgentWithdrawalAudit({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -59,7 +70,7 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="props.title" class="w-500" @submit="submit" :handleInit="handleInit">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" class="w-500" @submit="submit" :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
             <n-form-item :label="$t('备注')" path="remark">
                 <n-input v-model:value="params.remark" type="textarea" :maxlength="200" :placeholder="$t('请输入备注')"></n-input>

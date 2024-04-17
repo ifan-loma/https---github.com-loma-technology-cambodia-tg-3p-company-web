@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-11 12:07:32
+ * @LastEditTime: 2024-04-11 18:19:02
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\VirtualCoinWithdrawal\index.vue
 -->
@@ -199,7 +199,7 @@
                                     type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
                                     onClick={() =>
                                         router.push(
-                                            `../withdrawalsManagement/bankAuditDetails?type=${
+                                            `../withdrawalsManagement/auditDetails?type=${
                                                 row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details'
                                             }&orderId=${row.orderId}`,
                                         )
@@ -223,7 +223,7 @@
                                 <NButton
                                     text
                                     type="info"
-                                    onClick={() => router.push(`../withdrawalsManagement/bankAuditDetails?type=details&orderId=${row.orderId}`)}>
+                                    onClick={() => router.push(`../withdrawalsManagement/auditDetails?type=details&orderId=${row.orderId}`)}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,

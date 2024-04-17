@@ -535,9 +535,8 @@ const enlang = {
     出款失败: 'Withdrawal failed',
     已锁单: 'Order locked',
     未锁单: 'Unlocked order',
-    他人锁单: 'Order locked by others',
+    他人锁单: 'Locked by others',
     订单状态: 'Order Status',
-    一审审核: 'First instance review',
     HUIONE提现: 'HUIONE Withdrawal',
     您确定要锁定该订单吗: 'Are you sure you want to lock this order?',
     '锁定后，他人不能进行操作': 'After locking, others cannot operate it.',
@@ -599,6 +598,15 @@ const enlang = {
     绑定银行卡数量: 'Number of binding bank cards',
     姓名: 'Name',
     提现金额: 'Withdrawal Amount',
+    '登录失效, 请重新登': 'Log in to fail, please log in again',
+    已退出登录: 'Exit login',
+    KK商户后台: 'KK merchant background',
+    请输入商户代码: 'Please enter the merchant code',
+    商户代码应为6位数字: 'Merchant code should be 6 digits numbers',
+    密码长度不能小于5: 'The password length cannot be less than 5',
+    密码长度不能大于15: 'The password length cannot be greater than 15',
+    提交审核信息: 'Submit review information',
+    返回: 'Back',
 };
 
 export { enlang };

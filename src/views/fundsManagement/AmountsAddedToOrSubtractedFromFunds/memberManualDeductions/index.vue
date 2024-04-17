@@ -145,11 +145,11 @@
     <CommonPage>
         <n-spin :show="loading">
             <div class="flex justify-center">
-                <div class="w-600">
-                    <n-space class="border border-gray border-solid p-10 mt-32 bg-gray">
-                        <n-text>{{ $t('会员人工扣除额度') }}</n-text>
-                    </n-space>
-                    <div class="border border-t-none border-gray border-solid p-10">
+                <n-card class="w-600 shadow-xl rounded-10">
+                    <template #header>
+                        <n-text class="font-bold">{{ $t('会员人工扣除额度') }}</n-text>
+                    </template>
+                    <div class="flex-col items-center">
                         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                             <n-form-item :label="$t('会员账号')" path="account">
                                 <n-input v-model:value="params.account" :placeholder="$t('请输入')" />
@@ -203,7 +203,7 @@
                                 <Customupload v-model:src="params.attachment" :showPreview="true" @finish="validate" />
                             </n-form-item>
                         </CustomForm>
-                        <div class="text-center mt-32">
+                        <div class="text-center">
                             <n-space justify="center">
                                 <n-button type="success" @click="submit" :loading="loading">
                                     <template #icon>
@@ -220,7 +220,7 @@
                             </n-space>
                         </div>
                     </div>
-                </div>
+                </n-card>
             </div>
         </n-spin>
         <n-modal v-model:show="showModal" :mask-closable="false">
