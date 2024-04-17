@@ -104,11 +104,11 @@ export const putupdateGoogleVerificationCodeAgent = ({ params }) =>
             params.twoFaEnabled,
         method: METHODS,
     })();
-export const putupdateStatusAgent = ({ params }) =>
-    makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/updateStatus?userId=' + params.userId + '&status=' + params.status,
-        method: METHODS,
-    })();
+export const putupdateStatusAgent = makeRequest<null>({
+    url: MERCHANT_PREFIX + 'agentRelationships/updateStatus',
+    method: METHODS,
+});
+
 export const putresetGoogleAgent = (userId: number) =>
     makeRequest<null>({
         url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?userId=' + userId,

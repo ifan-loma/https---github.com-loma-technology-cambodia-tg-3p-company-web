@@ -82,11 +82,11 @@
             align: 'center',
             render(row) {
                 return row.target ? (
-                    <NTag round type="success">
+                    <NTag round type="info">
                         {t('名单内会员')}
                     </NTag>
                 ) : (
-                    <NTag round type="warning">
+                    <NTag round type="primary">
                         {t('全部会员')}
                     </NTag>
                 );
@@ -134,8 +134,9 @@
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
-                        }}
-                    />
+                        }}>
+                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                    </NSwitch>
                 );
             },
         },

@@ -131,7 +131,7 @@
             key: 'status',
             align: 'center',
             width: 150,
-            render(rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) {
+            render(rowData: { id: number; userId: number; status: boolean; loading: boolean; isDel: boolean }) {
                 return (
                     <NSpace justify="center">
                         <NSwitch
@@ -261,13 +261,14 @@
         }) as DialogReactive;
     };
 
-    const handleStatus = async (rowData: { userId: number; status: boolean; loading: boolean; isDel: boolean }) => {
+    const handleStatus = async (rowData: { id: number; userId: number; status: boolean; loading: boolean; isDel: boolean }) => {
         rowData.loading = true;
+        console.log('idd', rowData.id);
         try {
-            await putupdateStatusAgent({ params: { userId: rowData.userId, status: !rowData.status } });
+            await putupdateStatusAgent({ params: { userId: rowData.userId, agentId: rowData.id, status: !rowData.status } });
+            rowData.status = !rowData.status;
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
         } finally {
-            rowData.status = !rowData.status;
             rowData.loading = false;
         }
     };

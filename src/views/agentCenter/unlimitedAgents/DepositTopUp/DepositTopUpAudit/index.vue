@@ -29,7 +29,7 @@
         rechargeAmountMin: '',
         rechargeAmountMax: '',
         orderNumber: '',
-        rechargeChannels: '',
+        rechargeChannels: 1,
     });
 
     const {
@@ -58,6 +58,8 @@
                 title: t('序号'),
                 key: 'key',
                 align: 'center',
+                width: 80,
+                fixed: 'left',
                 render(_, index) {
                     return index + 1;
                 },
@@ -66,21 +68,27 @@
                 title: t('订单号 '),
                 key: 'orderNumber',
                 align: 'center',
+                fixed: 'left',
+                width: 150,
             },
             {
                 title: t('代理账号'),
                 key: 'agentAccount',
                 align: 'center',
+                width: 150,
+                fixed: 'left',
             },
             {
                 title: t('渠道订单号'),
                 key: 'channelOrderNumber',
                 align: 'center',
+                width: 150,
             },
             {
                 title: t('充值方式'),
                 key: 'rechargeMethods',
                 align: 'center',
+                width: 150,
                 render(rowData) {
                     return rechargeMethodsOptions.find(item => item.value == rowData.rechargeMethods)?.label;
                 },
@@ -89,6 +97,7 @@
                 title: t('充值渠道'),
                 key: 'rechargeChannels',
                 align: 'center',
+                width: 150,
                 render(rowData) {
                     return rechargeChannelsOptions.find(item => item.value == rowData.rechargeChannels)?.label;
                 },
@@ -97,21 +106,26 @@
                 title: t('充值金额'),
                 key: 'rechargeAmount',
                 align: 'center',
+                width: 150,
+                sorter: (row1, row2) => row1.rechargeAmount - row2.rechargeAmount,
             },
             {
                 title: t('申请时间'),
                 key: 'applyingDate',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('到账时间'),
                 key: 'accountingDate',
                 align: 'center',
+                width: 200,
             },
             {
                 title: t('充值状态'),
                 key: 'rechargeStatus',
                 align: 'center',
+                width: 150,
                 render(rowData) {
                     return rechargeStatusOptions.find(item => item.value == rowData.rechargeStatus)?.label;
                 },
@@ -120,6 +134,7 @@
                 title: t('来源终端'),
                 key: 'sourceTerminal',
                 align: 'center',
+                width: 150,
                 render(rowData) {
                     return sourceOptions.find(item => item.value == rowData.sourceTerminal)?.label;
                 },
@@ -128,16 +143,12 @@
                 title: t('操作'),
                 fixed: 'right',
                 key: 'id',
+                width: 100,
                 align: 'center',
                 render(rowData) {
                     return rowData.syncRequired ? (
                         <NSpace justify="center">
-                            <IconButton
-                                text={t('同步到账状态')}
-                                icon="ant-design:profile"
-                                type="warning"
-                                onClick={() => _update(rowData.id, rowData.syncRequired)}
-                            />
+                            <IconButton text={t('同步到账状态')} icon="ant-design:profile" type="warning" onClick={() => _update(rowData)} />
                         </NSpace>
                     ) : null;
                 },
@@ -145,15 +156,16 @@
         ];
     };
     const columns = createColumns();
+
     const rechargeChannelsOptions = [
         { value: 1, label: t('全部') },
-        { value: 2, label: t('网银充值-') },
-        { value: 3, label: t('银行卡充值-') },
+        { value: 2, label: t('网银充值') },
+        { value: 3, label: t('银行卡充值') },
         { value: 4, label: t('扫码充值') },
         { value: 5, label: t('点卡充值') },
         { value: 6, label: t('充值') },
-        { value: 1, label: t('全部') },
     ];
+
     const sourceOptions = [
         { value: 1, label: t('全部') },
         { value: 2, label: t('PC') },
@@ -162,9 +174,10 @@
         { value: 5, label: t('iOS') },
         { value: 6, label: t('iPAD') },
     ];
+
     const rechargeStatusOptions = [
         { value: 1, label: t('全部') },
-        { value: 2, label: t('充值失败-') },
+        { value: 2, label: t('充值失败') },
         { value: 3, label: t('待处理') },
         { value: 4, label: t('成功') },
         { value: 5, label: t('掉单') },
@@ -180,6 +193,7 @@
         { value: 5, label: t('银联') },
         { value: 6, label: t('网银') },
     ];
+
     const timeTypeOptions = [
         {
             label: '到账时间',
@@ -191,7 +205,7 @@
         },
     ];
 
-    const _update = async (id: number, syncRequired: boolean) => {
+    const _update = async (rowData: Request_API.GetDepositListRes) => {
         const dialog = window.$dialog?.success({
             title: t('提示'),
             content: t('同步到账状态') + '?',
@@ -200,7 +214,14 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await postsynchronizeAgentData({ params: { id: id, syncRequired: syncRequired } });
+                    await postsynchronizeAgentData({
+                        params: {
+                            id: rowData.id,
+                            syncRequired: rowData.syncRequired,
+                            orderNumber: rowData.orderNumber,
+                            channelOrderNumber: rowData.channelOrderNumber,
+                        },
+                    });
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     getData();
                 } finally {
@@ -241,12 +262,10 @@
                     v-model:value="rechargeAmount"
                     pair
                     separator="-"
+                    :placeholder="[$t('最小金额'), $t('最大金额')]"
                     class="!w-240"
                     @update:value="handleAgentWithdrawalReject"
                     :allow-input="onlyAllowNumber" />
-            </n-form-item>
-            <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.rechargeMethod" :options="rechargeMethodsOptions" class="w-160"></n-select>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.timeFrame" :options="timeTypeOptions" class="w-120"></n-select>
@@ -256,6 +275,9 @@
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
+            </n-form-item>
+            <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.rechargeMethod" :options="rechargeMethodsOptions" class="w-160"></n-select>
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

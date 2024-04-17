@@ -1030,7 +1030,7 @@ declare namespace Request_API {
         currencyId?: number | string;
         currencyCode?: string;
         vendorId?: number | string;
-        vendorName?: number | string;
+        vendorName?: string;
         channelName?: string;
         paymentTypeId?: number | string;
         paymentType?: string;
@@ -2122,7 +2122,7 @@ declare namespace Request_API {
         memberAccount: string;
         orderNumber: string;
         channelOrderNumber: string;
-        rechargeChannels: string;
+        rechargeChannels: number;
         rechargeStatus: number;
         rechargeAmountMin: string;
         rechargeAmountMax: string;

@@ -99,8 +99,9 @@
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
-                        }}
-                    />
+                        }}>
+                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                    </NSwitch>
                 );
             },
         },
