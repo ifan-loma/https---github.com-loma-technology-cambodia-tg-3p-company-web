@@ -10,7 +10,7 @@
     import { getDepositList, getexportDepositReport, postsynchronizeAgentData } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NSpace, type DialogReactive } from 'naive-ui';
+    import { DataTableColumns, NSpace, type DialogReactive, NTag } from 'naive-ui';
     import { onlyAllowNumber } from '@/utils/common';
 
     const { t } = useI18n();
@@ -90,16 +90,30 @@
                 align: 'center',
                 width: 150,
                 render(rowData) {
-                    return rechargeMethodsOptions.find(item => item.value == rowData.rechargeMethods)?.label;
+                    const tag = rechargeMethodsOptions.find(item => item.value == rowData.rechargeMethods);
+                    return tag?.value == 1 ? (
+                        '-'
+                    ) : (
+                        <NTag round type={TYPE[tag?.value as number]}>
+                            {tag?.label}
+                        </NTag>
+                    );
                 },
             },
             {
                 title: t('充值渠道'),
                 key: 'rechargeChannels',
                 align: 'center',
-                width: 150,
+                width: 200,
                 render(rowData) {
-                    return rechargeChannelsOptions.find(item => item.value == rowData.rechargeChannels)?.label;
+                    const tag = rechargeChannelsOptions.find(item => item.value == rowData.rechargeChannels);
+                    return tag?.value == 1 ? (
+                        '-'
+                    ) : (
+                        <NTag round type={TYPE[tag?.value as number]}>
+                            {tag?.label}
+                        </NTag>
+                    );
                 },
             },
             {
@@ -127,7 +141,14 @@
                 align: 'center',
                 width: 150,
                 render(rowData) {
-                    return rechargeStatusOptions.find(item => item.value == rowData.rechargeStatus)?.label;
+                    const tag = rechargeStatusOptions.find(item => item.value == rowData.rechargeStatus);
+                    return tag?.value == 1 ? (
+                        '-'
+                    ) : (
+                        <NTag round type={TYPE[tag?.value as number]}>
+                            {tag?.label}
+                        </NTag>
+                    );
                 },
             },
             {
@@ -136,7 +157,14 @@
                 align: 'center',
                 width: 150,
                 render(rowData) {
-                    return sourceOptions.find(item => item.value == rowData.sourceTerminal)?.label;
+                    const tag = sourceOptions.find(item => item.value == rowData.sourceTerminal);
+                    return tag?.value == 1 ? (
+                        '-'
+                    ) : (
+                        <NSpace justify="center">
+                            <IconButton text={t('同步到账状态')} icon={tag?.icon as string} type="success" />
+                        </NSpace>
+                    );
                 },
             },
             {
@@ -157,6 +185,16 @@
     };
     const columns = createColumns();
 
+    const TYPE = {
+        2: 'success',
+        3: 'info',
+        5: 'warning',
+        4: 'primary',
+        6: 'default',
+        7: 'info',
+        8: 'success',
+    };
+
     const rechargeChannelsOptions = [
         { value: 1, label: t('全部') },
         { value: 2, label: t('网银充值') },
@@ -168,11 +206,10 @@
 
     const sourceOptions = [
         { value: 1, label: t('全部') },
-        { value: 2, label: t('PC') },
-        { value: 3, label: t('H5') },
-        { value: 4, label: t('Android') },
-        { value: 5, label: t('iOS') },
-        { value: 6, label: t('iPAD') },
+        { value: 2, label: t('PC'), icon: 'ant-design:desktop-outlined' },
+        { value: 3, label: t('H5'), icon: 'ant-design:mobile-outlined' },
+        { value: 4, label: t('Android'), icon: 'ant-design:android-outlined' },
+        { value: 5, label: t('iOS'), icon: 'ant-design:apple-outlined' },
     ];
 
     const rechargeStatusOptions = [
