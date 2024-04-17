@@ -180,11 +180,8 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!rowData.bankCardStatus} onUpdateValue={() => handleStatus(rowData)} loading={rowData.loading}>
-                            {/* {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }} */}
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
-                        <span style={{ color: rowData.bankCardStatus ? 'green' : '#ef2c2c' }}>
-                            {rowData.bankCardStatus ? t('启用中') : t('禁用中')}
-                        </span>
                     </NSpace>
                 );
             },
