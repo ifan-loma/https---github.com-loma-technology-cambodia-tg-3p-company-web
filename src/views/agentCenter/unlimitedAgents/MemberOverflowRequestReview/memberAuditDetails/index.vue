@@ -149,13 +149,13 @@
                             {{ $t('取消') }}
                         </n-button>
                         <n-space v-if="route.query.type === 'audit'">
-                            <n-button type="success" @click="authHandle('2')">
+                            <n-button type="success" @click="authHandle('2')" v-auth="'pass'">
                                 <template #icon>
                                     <TheIcon icon="ant-design:audit-outlined" />
                                 </template>
                                 {{ $t('审核通过') }}
                             </n-button>
-                            <n-button type="error" @click="authHandle('3')" v-if="route.query.type === 'audit'">
+                            <n-button type="error" @click="authHandle('3')" v-if="route.query.type === 'audit'" v-auth="'reject'">
                                 <template #icon>
                                     <TheIcon icon="ant-design:audit-outlined" />
                                 </template>

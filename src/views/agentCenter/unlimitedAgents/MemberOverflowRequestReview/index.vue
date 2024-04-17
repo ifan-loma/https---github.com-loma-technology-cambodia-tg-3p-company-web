@@ -5,6 +5,9 @@
     import { useUserStore } from '@/store';
     import { getToday } from '@/utils';
     import { DialogReactive, NButton, NCheckbox, NGradientText, NSpace, type DataTableColumns } from 'naive-ui';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
     const { copy } = useClipboard();
@@ -40,6 +43,10 @@
     });
 
     const handleLockedStatus = (row: Request_API.GetAllAgentOverflowListingRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row.isLocked.toString() === '0') {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -137,7 +144,8 @@
                                                 row.isLocked ? (row.lockedBy === userStore.username ? 'audit' : 'details') : 'details'
                                             }&agentId=${row.id}`,
                                         )
-                                    }>
+                                    }
+                                    v-auth={'audit'}>
                                     {{
                                         default: () =>
                                             row.isLocked ? (row.lockedBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
@@ -160,7 +168,7 @@
                                     onClick={() => router.push(`../unlimitedAgents/memberAuditDetails?type=details&agentId=${row.agentId}`)}>
                                     {{
                                         default: () => t('查看详情'),
-                                        icon: () => <TheIcon icon="ant-design:container-outlined" />,
+                                        icon: () => <TheIcon icon="ant-design:container-outlined" v-auth={'detail'} />,
                                     }}
                                 </NButton>
                             )}
@@ -388,13 +396,13 @@
                     clearable
                     @update:formatted-value="handleupdateFirstTrialCompletionTime" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="resetFormData" type="warning" :loading="resetLoading">
+            <n-button @click="resetFormData" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

@@ -189,9 +189,16 @@
                                 icon="ant-design:folder-view-outlined"
                                 type="warning"
                                 onClick={() => handleShowDetails(row)}
+                                auth="detail"
                             />
                         ) : (
-                            <IconButton text={t('审核')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                            <IconButton
+                                text={t('审核')}
+                                icon="ant-design:edit-outlined"
+                                type="primary"
+                                onClick={() => handleShowModal(row)}
+                                auth="audit"
+                            />
                         )}
                     </NSpace>
                 );

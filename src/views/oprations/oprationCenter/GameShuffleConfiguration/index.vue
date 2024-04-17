@@ -5,6 +5,9 @@
     import { getGameList, postupdateGameCashback } from '@/api';
     import { useList } from '@/hooks';
     import { useGameVenueStore } from '@/store';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const gameVenueStore = useGameVenueStore();
     const { t } = useI18n();
@@ -34,6 +37,10 @@
         queryMethod: getGameList,
     });
     const handleStatus = async (rowData: Request_API.Game) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loading = true;
         try {
             await postupdateGameCashback('status')({ params: { id: rowData.id, cashBackRatioStatus: Number(!rowData.cashBackRatioStatus) } });
@@ -86,7 +93,13 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => handleShowModal(row)}
+                            auth="edit"
+                        />
                     </NSpace>
                 );
             },
@@ -106,13 +119,13 @@
                         value-field="id"
                         label-field="gameVenueNameCn" />
                 </n-form-item>
-                <n-button type="success" @click="handleQuery" :loading="searchLoading">
+                <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
                     </template>
                     {{ $t('查询') }}
                 </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>

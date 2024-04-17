@@ -226,19 +226,19 @@
                 </template>
                 {{ $t('昨日') }}
             </n-button>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('场馆.xlsx')">
+            <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

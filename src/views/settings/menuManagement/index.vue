@@ -161,7 +161,7 @@
                             text={t('添加下级')}
                             icon="ant-design:plus-circle-outlined"
                             type="info"
-                            auth="add"
+                            auth="addChild"
                             class={row.menuType === 'B' ? '!opacity-0' : ''}
                             disabled={row.menuType === 'B'}
                             onClick={() => {

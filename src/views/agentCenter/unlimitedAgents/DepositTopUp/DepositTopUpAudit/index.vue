@@ -148,7 +148,13 @@
                 render(rowData) {
                     return rowData.syncRequired ? (
                         <NSpace justify="center">
-                            <IconButton text={t('同步到账状态')} icon="ant-design:profile" type="warning" onClick={() => _update(rowData)} />
+                            <IconButton
+                                text={t('同步到账状态')}
+                                icon="ant-design:profile"
+                                type="warning"
+                                onClick={() => _update(rowData)}
+                                auth="syncAccount"
+                            />
                         </NSpace>
                     ) : null;
                 },
@@ -279,19 +285,19 @@
             <n-form-item :label="$t('充值方式')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.rechargeMethod" :options="rechargeMethodsOptions" class="w-160"></n-select>
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="Export">
+            <n-button type="default" :loading="exportLoading" @click="Export" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" />
                 </template>
