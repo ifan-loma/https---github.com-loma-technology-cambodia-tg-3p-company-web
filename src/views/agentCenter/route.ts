@@ -96,7 +96,6 @@ export default {
                             name: 'WithdrawalsFromBankCards',
                             path: 'WithdrawalsFromBankCards',
                             component: () => import('./unlimitedAgents/withdrawalsManagement/WithdrawalsFromBankCards/index.vue'),
-
                             meta: {
                                 title: '银行卡提现',
                             },
@@ -125,16 +124,6 @@ export default {
                             meta: {
                                 title: '押金本金提现',
                             },
-                        },
-                        {
-                            name: 'bankAuditDetails',
-                            path: 'bankAuditDetails',
-                            component: () => import('./unlimitedAgents/withdrawalsManagement/bankAuditDetails/index.vue'),
-                            meta: {
-                                title: '代理提现审核详情',
-                                isHiddenTab: true,
-                            },
-                            isHidden: true,
                         },
                     ],
                 },
@@ -203,16 +192,6 @@ export default {
                         title: '会员溢出申请审核',
                     },
                     component: () => import('./unlimitedAgents/MemberOverflowRequestReview/index.vue'),
-                },
-                {
-                    name: 'memberAuditDetails',
-                    path: 'memberAuditDetails',
-                    meta: {
-                        title: '会员溢出审核详情',
-                        isHiddenTab: true,
-                    },
-                    isHidden: true,
-                    component: () => import('./unlimitedAgents/MemberOverflowRequestReview/memberAuditDetails/index.vue'),
                 },
             ],
         },

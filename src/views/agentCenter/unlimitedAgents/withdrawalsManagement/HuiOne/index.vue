@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-11 13:58:27
+ * @LastEditTime: 2024-04-17 15:48:28
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\HuiOne\index.vue
 -->
@@ -12,10 +12,11 @@
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
     import { DataTableColumns, DialogReactive, NButton, NCheckbox, NGradientText, NSpace } from 'naive-ui';
-
+    import { DetailsModel } from './component';
     const { t } = useI18n();
-    const router = useRouter();
     const userStore = useUserStore();
+    const detailsModelShow = ref(false);
+    const auditStatus = ref('');
 
     const params = ref<Request_API.queryFindAllFinancialWithdrawalDisbursementParams>({
         pageNum: 1,
@@ -168,6 +169,8 @@
         }
     };
 
+    const id = ref(0);
+
     const createColumns = (): DataTableColumns<any> => {
         return [
             {
@@ -179,7 +182,13 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.auditStatus === 1 ? <NCheckbox checked={!!row.lockStatus} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.auditStatus === 1 ? (
+                                <NCheckbox
+                                    checked={!!row.lockStatus}
+                                    disabled={row.lockStatus ? (row.lockBy === userStore.username ? false : true) : false}
+                                    onUpdateChecked={() => handleLockedStatus(row)}
+                                />
+                            ) : null}
                         </NSpace>
                     );
                 },
@@ -196,17 +205,15 @@
                             {row.lockStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
-                                    onClick={() =>
-                                        router.push(
-                                            `../withdrawalsManagement/bankAuditDetails?type=${
-                                                row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details'
-                                            }&orderId=${row.orderId}`,
-                                        )
-                                    }>
+                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'primary' : 'default') : 'primary'}
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        id.value = row.id;
+                                        auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
+                                    }}>
                                     {{
                                         default: () =>
-                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
                                         icon: () =>
                                             row.lockStatus ? (
                                                 row.lockBy === userStore.username ? (
@@ -222,8 +229,12 @@
                             ) : (
                                 <NButton
                                     text
-                                    type="info"
-                                    onClick={() => router.push(`../withdrawalsManagement/bankAuditDetails?type=details&orderId=${row.orderId}`)}>
+                                    type="primary"
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        id.value = row.id;
+                                        auditStatus.value = 'details';
+                                    }}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
@@ -277,8 +288,8 @@
                 },
             },
             {
-                title: t('别名'),
-                key: 'nickname',
+                title: t('银行名称'),
+                key: 'bankName',
                 align: 'center',
                 width: 120,
                 resizable: true,
@@ -287,26 +298,24 @@
                 },
             },
             {
-                title: 'HUIONE ID',
-                key: 'huionePayId',
+                title: t('名字'),
+                key: 'userName',
                 align: 'center',
                 width: 120,
             },
             {
+                title: t('卡号'),
+                key: 'bankCardNumber',
+                width: 170,
+                align: 'center',
+                resizable: true,
+                ellipsis: {
+                    tooltip: true,
+                },
+            },
+            {
                 title: t('提款金额'),
                 key: 'withdrawalAmount',
-                align: 'center',
-                width: 170,
-            },
-            {
-                title: t('汇率'),
-                key: 'exchangeRate',
-                align: 'center',
-                width: 170,
-            },
-            {
-                title: t('换算后金额'),
-                key: 'actualWithdrawalAmount',
                 align: 'center',
                 width: 170,
             },
@@ -359,11 +368,15 @@
         ];
     };
     const columns = createColumns();
+
+    const closeDrawer = () => {
+        detailsModelShow.value = false;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <n-space inline class="mb-10" id="drawerTarget">
             <n-form-item :label="$t('账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.userAccount" :placeholder="$t('请输入账号')" />
             </n-form-item>
@@ -400,12 +413,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <!-- <n-space class="mb-10" align="center">
-            <span class="text-red-600">{{ $t('数据更新时间') }}：2019-01-01 12:00:59</span>
-            <n-select v-model:value="refreshTime" :options="TIMEOPTIONS" class="w-80" size="small" />
-        </n-space> -->
         <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :auditStatus="auditStatus" :id="id" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

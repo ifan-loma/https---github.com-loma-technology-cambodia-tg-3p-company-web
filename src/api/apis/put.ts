@@ -6,7 +6,6 @@
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\put.ts
  */
-import { c } from 'naive-ui';
 import makeRequest from '../request';
 
 const METHODS = 'put';

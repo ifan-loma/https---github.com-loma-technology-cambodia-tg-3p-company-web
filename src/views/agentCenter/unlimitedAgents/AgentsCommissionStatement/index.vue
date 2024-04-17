@@ -184,14 +184,13 @@
         <template v-if="showNextDetails.length">
             <n-space inline class="my-10">
                 <n-breadcrumb separator=">">
-                    <n-breadcrumb-item @click="handleHome">{{ t('Home') }}</n-breadcrumb-item>
+                    <n-breadcrumb-item @click="handleHome">{{ t('返回') }}</n-breadcrumb-item>
                     <n-breadcrumb-item v-for="(item, index) in showNextDetails" :key="index" @click="handlePrevious(index)">
                         {{ item.agentAccount }}
                     </n-breadcrumb-item>
                 </n-breadcrumb>
             </n-space>
         </template>
-
         <subagentList
             v-if="showNextDetails.length"
             ref="subagentListRef"
@@ -202,7 +201,6 @@
             :rowKey="rowKey"
             :checkedrowkeys="checkedrowkeys"
             @handleCheck="handleCheck" />
-
         <agentList
             v-else
             ref="agentListRef"
@@ -216,7 +214,6 @@
             @handleReleaseOperation="handleReleaseOperation"
             @handleClearOperation="handleClearOperation"
             @handleCheck="handleCheck" />
-
         <release v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
         <clear v-model:show="showClearModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>

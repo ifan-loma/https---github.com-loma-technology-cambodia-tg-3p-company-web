@@ -2,12 +2,12 @@
  * @Author: your name
  * @Date: 2024-03-29 17:10:54
  * @LastEditors: your name
- * @LastEditTime: 2024-03-29 18:50:34
+ * @LastEditTime: 2024-04-13 15:23:31
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
 -->
 <script setup lang="ts">
-    import { queryMemberBankList } from '@/api';
+    import { queryVirtualCoinList } from '@/api';
     import { useList } from '@/hooks';
     import { useRoute } from 'vue-router';
 
@@ -15,15 +15,15 @@
     const { t } = useI18n();
 
     interface paramsType {
-        memberAccount: string;
+        memberId: string;
     }
     const params = ref({
-        memberAccount: route.params.id.toString(),
+        memberId: route.params.id.toString(),
     });
 
-    const { dataList, tableLoading, getData } = useList<paramsType, Request_API.memberBankRes[]>({
+    const { dataList, tableLoading } = useList<paramsType, any>({
         params,
-        queryMethod: queryMemberBankList,
+        queryMethod: queryVirtualCoinList,
     });
     const createColumns = () => {
         return [
@@ -37,10 +37,6 @@
         ];
     };
     const columns = createColumns();
-
-    onMounted(() => {
-        getData();
-    });
 </script>
 <template>
     <n-descriptions :title="$t('虚拟币地址列表')">
