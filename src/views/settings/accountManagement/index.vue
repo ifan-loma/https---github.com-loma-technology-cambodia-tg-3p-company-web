@@ -297,14 +297,12 @@
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button type="info" @click="handleShowModal()">
+                <n-button class="mr-50" type="info" @click="handleShowModal()">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('新增用户') }}
                 </n-button>
-            </n-space>
-            <n-space>
                 <n-button @click="handleGoogleAuth('open')" type="primary">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
