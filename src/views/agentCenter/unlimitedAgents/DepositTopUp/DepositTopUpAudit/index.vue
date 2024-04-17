@@ -91,7 +91,8 @@
                 width: 150,
                 render(rowData) {
                     const tag = rechargeMethodsOptions.find(item => item.value == rowData.rechargeMethods);
-                    return tag?.value == 1 ? (
+                    console.log('tag', tag);
+                    return tag?.value == 1 || tag?.value == undefined ? (
                         '-'
                     ) : (
                         <NTag round type={TYPE[tag?.value as number]}>
@@ -107,7 +108,7 @@
                 width: 200,
                 render(rowData) {
                     const tag = rechargeChannelsOptions.find(item => item.value == rowData.rechargeChannels);
-                    return tag?.value == 1 ? (
+                    return tag?.value == 1 || tag?.value == undefined ? (
                         '-'
                     ) : (
                         <NTag round type={TYPE[tag?.value as number]}>
@@ -142,7 +143,7 @@
                 width: 150,
                 render(rowData) {
                     const tag = rechargeStatusOptions.find(item => item.value == rowData.rechargeStatus);
-                    return tag?.value == 1 ? (
+                    return tag?.value == 1 || tag?.value == undefined ? (
                         '-'
                     ) : (
                         <NTag round type={TYPE[tag?.value as number]}>
@@ -158,7 +159,7 @@
                 width: 150,
                 render(rowData) {
                     const tag = sourceOptions.find(item => item.value == rowData.sourceTerminal);
-                    return tag?.value == 1 ? (
+                    return tag?.value == 1 || tag?.value == undefined ? (
                         '-'
                     ) : (
                         <NSpace justify="center">
