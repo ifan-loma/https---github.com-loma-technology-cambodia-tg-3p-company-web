@@ -19,17 +19,17 @@
         pageNum: 1,
         pageSize: 20,
         timeFrame: 1,
-        rechargeMethod: 1,
-        rechargeStatus: 1,
+        rechargeMethod: '',
+        rechargeStatus: '',
         memberAccount: '',
         channelOrderNumber: '',
         fromDate: '',
         toDate: '',
-        source: 1,
+        source: '',
         rechargeAmountMin: '',
         rechargeAmountMax: '',
         orderNumber: '',
-        rechargeChannels: 1,
+        rechargeChannels: '',
     });
 
     const {
@@ -196,7 +196,7 @@
     };
 
     const rechargeChannelsOptions = [
-        { value: 1, label: t('全部') },
+        { value: '', label: t('全部') },
         { value: 2, label: t('网银充值') },
         { value: 3, label: t('银行卡充值') },
         { value: 4, label: t('扫码充值') },
@@ -205,7 +205,7 @@
     ];
 
     const sourceOptions = [
-        { value: 1, label: t('全部') },
+        { value: '', label: t('全部') },
         { value: 2, label: t('PC'), icon: 'ant-design:desktop-outlined' },
         { value: 3, label: t('H5'), icon: 'ant-design:mobile-outlined' },
         { value: 4, label: t('Android'), icon: 'ant-design:android-outlined' },
@@ -213,7 +213,7 @@
     ];
 
     const rechargeStatusOptions = [
-        { value: 1, label: t('全部') },
+        { value: '', label: t('全部') },
         { value: 2, label: t('充值失败') },
         { value: 3, label: t('待处理') },
         { value: 4, label: t('成功') },
@@ -223,7 +223,7 @@
         { value: 8, label: t('已付款') },
     ];
     const rechargeMethodsOptions = [
-        { value: 1, label: t('全部') },
+        { value: '', label: t('全部') },
         { value: 2, label: t('微信') },
         { value: 3, label: t('支付宝') },
         { value: 4, label: t('QQ-QQ') },

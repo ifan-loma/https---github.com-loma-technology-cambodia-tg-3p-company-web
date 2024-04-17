@@ -2122,17 +2122,17 @@ declare namespace Request_API {
         memberAccount: string;
         orderNumber: string;
         channelOrderNumber: string;
-        rechargeChannels: number;
-        rechargeStatus: number;
+        rechargeChannels: number | string;
+        rechargeStatus: number | string;
         rechargeAmountMin: string;
         rechargeAmountMax: string;
-        rechargeMethod: number;
+        rechargeMethod: number | string;
         fromDate: string;
         toDate: string;
         pageNum: number;
         pageSize: number;
         timeFrame: number;
-        source: number;
+        source: number | string;
     }
 
     interface queryListAgencyPageResult {
