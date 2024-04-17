@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-15 11:29:04
+ * @LastEditTime: 2024-04-17 15:48:28
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\HuiOne\index.vue
 -->
@@ -169,6 +169,8 @@
         }
     };
 
+    const id = ref(0);
+
     const createColumns = (): DataTableColumns<any> => {
         return [
             {
@@ -180,7 +182,13 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.auditStatus === 1 ? <NCheckbox checked={!!row.lockStatus} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.auditStatus === 1 ? (
+                                <NCheckbox
+                                    checked={!!row.lockStatus}
+                                    disabled={row.lockStatus ? (row.lockBy === userStore.username ? false : true) : false}
+                                    onUpdateChecked={() => handleLockedStatus(row)}
+                                />
+                            ) : null}
                         </NSpace>
                     );
                 },
@@ -197,14 +205,15 @@
                             {row.lockStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
+                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'primary' : 'default') : 'primary'}
                                     onClick={() => {
                                         detailsModelShow.value = true;
+                                        id.value = row.id;
                                         auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
                                     }}>
                                     {{
                                         default: () =>
-                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
                                         icon: () =>
                                             row.lockStatus ? (
                                                 row.lockBy === userStore.username ? (
@@ -220,9 +229,10 @@
                             ) : (
                                 <NButton
                                     text
-                                    type="info"
+                                    type="primary"
                                     onClick={() => {
                                         detailsModelShow.value = true;
+                                        id.value = row.id;
                                         auditStatus.value = 'details';
                                     }}>
                                     {{
@@ -404,6 +414,6 @@
             </n-button>
         </n-space>
         <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :auditStatus="auditStatus" />
+        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :auditStatus="auditStatus" :id="id" />
     </CommonPage>
 </template>
