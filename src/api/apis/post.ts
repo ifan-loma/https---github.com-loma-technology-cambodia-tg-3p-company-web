@@ -404,7 +404,7 @@ export const queryMemberThirdAccountList = makeRequest<any>({
 
 //会员列表查询
 export const queryMemberList = makeRequest({
-    url: MEMBER_PREFIX + 'merchant/member/list',
+    url: MERCHANT_PREFIX + 'merchant/member/list',
     method: METHODS,
 });
 //修改会员状态
@@ -485,6 +485,29 @@ export const queryBaseInfo = makeRequest({
     method: METHODS,
 });
 
+//会员详情-资金信息
+export const queryFundingInfo = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/fundingInformation',
+    method: METHODS,
+});
+//会员详情-推广数据
+export const querPromotionInfo = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/promotionalData',
+    method: METHODS,
+});
+
+//会员详情-银行卡列表
+export const querBankCardList = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/bankCardList',
+    method: METHODS,
+});
+
+//会员详情-虚拟币地址列表
+export const queryVirtualCoinList = makeRequest({
+    url: MERCHANT_PREFIX + 'membershipDetails/virtualCoinList',
+    method: METHODS,
+});
+
 //会员详情-会员银行卡列表
 export const queryMemberBankList = makeRequest({
     url: MERCHANT_PREFIX + 'membershipDetails/bankCardInformation',
@@ -512,9 +535,15 @@ export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({
     method: METHODS,
 });
 
-//代理提现管理锁单
+//代理提现管理-》解/锁单
 export const updateAgentWithdrawalLock = makeRequest({
     url: MERCHANT_PREFIX + 'financiaOffline/lockOrUnlockWithdrawalOrders',
+    method: METHODS,
+});
+
+//代理提现管理-审核
+export const updateAgentWithdrawalAudit = makeRequest({
+    url: MERCHANT_PREFIX + 'financiaOffline/approveOrRejectWithdrawalOrders',
     method: METHODS,
 });
 

@@ -1,14 +1,20 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-04-04 09:04:01
+ * @LastEditors: your name
+ * @LastEditTime: 2024-04-17 14:58:57
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\MemberOverflowRequestReview\component\audit\index.vue
+-->
 <script setup lang="ts">
     import { updateAgentOverflowAction } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-
     import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
-        title: string;
-        id: string;
-        auditStatus: string;
+        agentId: number;
+        auditType: number;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -17,8 +23,8 @@
 
     const props = withDefaults(defineProps<Props>(), {
         show: true,
-        id: '',
-        auditStatus: '',
+        agentId: 0,
+        auditType: 0,
     });
 
     const emit = defineEmits<Emits>();
@@ -30,7 +36,9 @@
         overflowStatus: 0,
         remark: '',
     };
+
     const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
+
     const { formRef, submit } = useCustomForm();
     const { params } = useParams<Request_API.overflowActionUpdateGarams>(PARAMS, props);
 
@@ -53,16 +61,24 @@
     };
 
     const handleInit = () => {
-        params.value.id = Number(props.id);
-        params.value.overflowStatus = Number(props.auditStatus);
+        params.value.remark = '';
+        params.value.id = props.agentId;
+        params.value.overflowStatus = props.auditType;
     };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="props.title" class="w-500" @submit="submit" :handleInit="handleInit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="postData">
-            <n-form-item :label="$t('备注')" path="remark">
-                <n-input v-model:value="params.remark" type="textarea" :maxlength="200" :placeholder="$t('请输入备注')"></n-input>
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="$t('提交确认')" class="w-500" @submit="submit" :handleInit="handleInit">
+        <CustomForm
+            ref="formRef"
+            :model="params"
+            :rules="rules"
+            require-mark-placement="left"
+            label-align="left"
+            label-placement="top"
+            @handle="postData">
+            <n-form-item :label="$t('提交审核信息')" path="remark">
+                <n-input v-model:value="params.remark" type="textarea" :maxlength="50" show-count :placeholder="$t('请输入备注')"></n-input>
             </n-form-item>
         </CustomForm>
     </CustomModal>

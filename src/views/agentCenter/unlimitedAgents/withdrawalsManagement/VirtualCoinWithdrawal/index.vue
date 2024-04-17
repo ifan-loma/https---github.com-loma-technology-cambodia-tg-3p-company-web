@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-11 12:07:32
+ * @LastEditTime: 2024-04-17 16:15:47
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\VirtualCoinWithdrawal\index.vue
 -->
@@ -12,13 +12,16 @@
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
     import { DataTableColumns, DialogReactive, NButton, NCheckbox, NGradientText, NSpace } from 'naive-ui';
+    import { DetailsModel } from './component';
     import usePermission from '@/hooks/usePermission';
 
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
-    const router = useRouter();
     const userStore = useUserStore();
+    const detailsModelShow = ref(false);
+    const id = ref(0);
+    const auditStatus = ref('');
 
     const params = ref<Request_API.queryFindAllFinancialWithdrawalDisbursementParams>({
         pageNum: 1,
@@ -186,7 +189,13 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.auditStatus === 1 ? <NCheckbox checked={!!row.lockStatus} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.auditStatus === 1 ? (
+                                <NCheckbox
+                                    checked={!!row.lockStatus}
+                                    disabled={row.lockStatus ? (row.lockBy === userStore.username ? false : true) : false}
+                                    onUpdateChecked={() => handleLockedStatus(row)}
+                                />
+                            ) : null}
                         </NSpace>
                     );
                 },
@@ -203,18 +212,16 @@
                             {row.lockStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
-                                    onClick={() =>
-                                        router.push(
-                                            `../withdrawalsManagement/bankAuditDetails?type=${
-                                                row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details'
-                                            }&orderId=${row.orderId}`,
-                                        )
-                                    }
+                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'primary' : 'default') : 'primary'}
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
+                                        id.value = row.id;
+                                    }}
                                     v-auth={'audit'}>
                                     {{
                                         default: () =>
-                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
                                         icon: () =>
                                             row.lockStatus ? (
                                                 row.lockBy === userStore.username ? (
@@ -230,8 +237,12 @@
                             ) : (
                                 <NButton
                                     text
-                                    type="info"
-                                    onClick={() => router.push(`../withdrawalsManagement/bankAuditDetails?type=details&orderId=${row.orderId}`)}
+                                    type="primary"
+                                    onClick={() => {
+                                        detailsModelShow.value = true;
+                                        auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
+                                        id.value = row.id;
+                                    }}
                                     v-auth={'detail'}>
                                     {{
                                         default: () => t('查看详情'),
@@ -368,11 +379,14 @@
         ];
     };
     const columns = createColumns();
+    const closeDrawer = () => {
+        detailsModelShow.value = false;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <n-space inline class="mb-10" id="drawerTarget">
             <n-form-item :label="$t('账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.userAccount" :placeholder="$t('请输入账号')" />
             </n-form-item>
@@ -414,6 +428,7 @@
             <n-select v-model:value="refreshTime" :options="TIMEOPTIONS" class="w-80" size="small" />
         </n-space> -->
         <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :id="id" :auditStatus="auditStatus" />
     </CommonPage>
 </template>
 

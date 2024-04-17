@@ -2,12 +2,12 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-03-29 18:02:09
+ * @LastEditTime: 2024-04-13 15:10:36
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\promotionData\index.vue
 -->
 <script lang="ts" setup>
-    import { queryBaseInfo } from '@/api';
+    import { querPromotionInfo } from '@/api';
     import { useRoute } from 'vue-router';
 
     const route = useRoute();
@@ -15,9 +15,9 @@
     const baseInfoData = ref<Request_API.baseInfoTypeRes>({} as any);
 
     const getData = async () => {
-        const { datas } = await queryBaseInfo({
+        const { datas } = await querPromotionInfo({
             params: {
-                memberAccount: route.params.id,
+                memberId: route.params.id,
             },
         });
         baseInfoData.value = datas;
