@@ -20,8 +20,8 @@
 
     const statusList = [
         { value: '', label: t('全部') },
-        { value: '1', label: t('启用中') },
-        { value: '0', label: t('禁用中') },
+        { value: '1', label: t('启用') },
+        { value: '0', label: t('禁用') },
     ];
 
     const protocolList = [
@@ -138,7 +138,7 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!row.status} loading={row.loading} onUpdateValue={async () => handleStatus(row)}>
-                            {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
                 );

@@ -300,7 +300,7 @@
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+                <n-button class="mr-50" type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
