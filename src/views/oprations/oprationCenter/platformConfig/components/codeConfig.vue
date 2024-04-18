@@ -71,7 +71,7 @@
                     <n-input-number v-model:value="params.turnoverMagnificationValue" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="submit" :loading="loading">
+                    <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">
                         <template #icon>
                             <TheIcon icon="ant-design:check-circle-outlined" />
                         </template>

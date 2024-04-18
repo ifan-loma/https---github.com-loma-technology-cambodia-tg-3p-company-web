@@ -60,7 +60,7 @@
                     <n-switch v-model:value="params.agentGenerationSwitch" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="postData" :loading="loading">
+                    <n-button type="success" @click="postData" :loading="loading" v-auth="'allSwitch'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

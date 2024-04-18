@@ -147,24 +147,28 @@
                                 icon="ant-design:cluster-outlined"
                                 type="info"
                                 onClick={() => adjustSuperiorsHandle(rowData)}
+                                auth="adjustSuperiors"
                             />
                             <IconButton
                                 text={t('调整保证金')}
                                 icon="ant-design:verified-outlined"
                                 type="info"
                                 onClick={() => adjustMargin(rowData)}
+                                auth="adjustMargin"
                             />
                             <IconButton
                                 text={t('调整佣金比例')}
                                 icon="ant-design:dollar-outlined"
                                 type="info"
                                 onClick={() => adjustCommissionRatio(rowData)}
+                                auth="commissionRatio"
                             />
                             <IconButton
                                 text={t('重置密码')}
                                 icon="ant-design:key-outlined"
                                 type="info"
                                 onClick={() => resetPasswordHandle(rowData)}
+                                auth="resetPassword"
                             />
                         </NSpace>
                     );
@@ -305,19 +309,19 @@
                                 clearable
                                 @update:formatted-value="updateCreateTime" />
                         </n-form-item>
-                        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                        <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                             <template #icon>
                                 <TheIcon icon="ant-design:search-outlined" :size="16" />
                             </template>
                             {{ $t('查询') }}
                         </n-button>
-                        <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+                        <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                             <template #icon>
                                 <TheIcon icon="ant-design:reload-outlined" :size="16" />
                             </template>
                             {{ $t('重置') }}
                         </n-button>
-                        <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))">
+                        <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('线上提款账号.xlsx'))" v-auth="'export'">
                             <template #icon>
                                 <TheIcon icon="ant-design:export-outlined" />
                             </template>
@@ -325,13 +329,13 @@
                         </n-button>
                     </n-space>
                     <n-space class="mb-10" inline>
-                        <n-button type="info" @click="addAgentHandle">
+                        <n-button type="info" @click="addAgentHandle" v-auth="'add'">
                             <template #icon>
                                 <TheIcon icon="ant-design:plus-outlined" />
                             </template>
                             {{ $t('新增总代') }}
                         </n-button>
-                        <n-button type="info" @click="commissionRateCapHandle">
+                        <n-button type="info" @click="commissionRateCapHandle" v-auth="'commissionRateCap'">
                             <template #icon>
                                 <TheIcon icon="ant-design:setting-outlined" />
                             </template>

@@ -3,6 +3,9 @@
     import { TheIcon } from '@/components/custom/index';
     import { payerList, updatePayerStatus } from '@/api';
     import { useList, usePayerSelectList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -35,11 +38,14 @@
     });
 
     const handleStatus = (row: Request_API.Payer, type: keyof Request_API.PayerSearchParams) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('status', row[type]);
+        if (type.toString() === 'withdrawalStatus' && !hasPermission('withdrawalStatus')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
+        if (type.toString() === 'depositStatus' && !hasPermission('depositStatus')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row[type]) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

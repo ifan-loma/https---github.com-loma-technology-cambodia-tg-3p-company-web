@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-04-04 09:04:01
  * @LastEditors: your name
- * @LastEditTime: 2024-04-17 13:22:07
+ * @LastEditTime: 2024-04-17 14:58:57
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\MemberOverflowRequestReview\component\audit\index.vue
 -->
@@ -60,11 +60,6 @@
         }
     };
 
-    const OVERFLOWSTATUS = reactive({
-        '2': t('审核通过'),
-        '3': t('审核拒绝'),
-    });
-
     const handleInit = () => {
         params.value.remark = '';
         params.value.id = props.agentId;
@@ -73,13 +68,7 @@
 </script>
 
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        :loading="modalLoading"
-        :title="OVERFLOWSTATUS[props.auditType]"
-        class="w-500"
-        @submit="submit"
-        :handleInit="handleInit">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="$t('提交确认')" class="w-500" @submit="submit" :handleInit="handleInit">
         <CustomForm
             ref="formRef"
             :model="params"
@@ -89,7 +78,7 @@
             label-placement="top"
             @handle="postData">
             <n-form-item :label="$t('提交审核信息')" path="remark">
-                <n-input v-model:value="params.remark" type="textarea" :maxlength="200" show-count :placeholder="$t('请输入备注')"></n-input>
+                <n-input v-model:value="params.remark" type="textarea" :maxlength="50" show-count :placeholder="$t('请输入备注')"></n-input>
             </n-form-item>
         </CustomForm>
     </CustomModal>

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-15 09:59:20
+ * @LastEditTime: 2024-04-17 18:35:21
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\withdrawalsManagement\WithdrawalsFromBankCards\index.vue
 -->
@@ -11,14 +11,17 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NGradientText, NSpace } from 'naive-ui';
+    import { DataTableColumns, DialogReactive, NButton, NCheckbox, NSpace, NTag } from 'naive-ui';
     import { DetailsModel } from './component';
+    import usePermission from '@/hooks/usePermission';
 
     const { t } = useI18n();
     const userStore = useUserStore();
     const detailsModelShow = ref(false);
-    const orderId = ref('');
+    const id = ref(0);
     const auditStatus = ref('');
+
+    const { hasPermission } = usePermission();
 
     const params = ref<Request_API.queryFindAllFinancialWithdrawalDisbursementParams>({
         pageNum: 1,
@@ -120,6 +123,10 @@
 
     //锁单
     const handleLockedStatus = (row: Request_API.queryFindAllFinancialWithdrawalDisbursementRes) => {
+        if (!hasPermission('lock')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row.lockStatus.toString() === '0') {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -182,7 +189,13 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            {row.auditStatus === 1 ? <NCheckbox checked={!!row.lockStatus} onUpdateChecked={() => handleLockedStatus(row)} /> : null}
+                            {row.auditStatus === 1 ? (
+                                <NCheckbox
+                                    disabled={row.lockStatus ? (row.lockBy === userStore.username ? false : true) : false}
+                                    checked={!!row.lockStatus}
+                                    onUpdateChecked={() => handleLockedStatus(row)}
+                                />
+                            ) : null}
                         </NSpace>
                     );
                 },
@@ -199,15 +212,16 @@
                             {row.lockStatus === 1 ? (
                                 <NButton
                                     text
-                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'info' : 'default') : 'info'}
+                                    type={row.lockStatus ? (row.lockBy === userStore.username ? 'primary' : 'default') : 'primary'}
                                     onClick={() => {
                                         detailsModelShow.value = true;
                                         auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
-                                        orderId.value = row.orderId;
-                                    }}>
+                                        id.value = row.id;
+                                    }}
+                                    v-auth={'audit'}>
                                     {{
                                         default: () =>
-                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人已锁单')) : t('查看详情'),
+                                            row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
                                         icon: () =>
                                             row.lockStatus ? (
                                                 row.lockBy === userStore.username ? (
@@ -223,12 +237,13 @@
                             ) : (
                                 <NButton
                                     text
-                                    type="info"
+                                    type="primary"
                                     onClick={() => {
                                         detailsModelShow.value = true;
                                         auditStatus.value = 'details';
-                                        orderId.value = row.orderId;
-                                    }}>
+                                        id.value = row.id;
+                                    }}
+                                    v-auth={'detail'}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
@@ -327,9 +342,9 @@
                 render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NGradientText text type={COLORTYPE[row.auditStatus]}>
+                            <NTag round type={COLORTYPE[row.auditStatus]}>
                                 {REVIEWSTATUS[row.auditStatus]}
-                            </NGradientText>
+                            </NTag>
                         </NSpace>
                     );
                 },
@@ -342,9 +357,9 @@
                 render(row: any) {
                     return (
                         <NSpace vertical justify="center">
-                            <NGradientText text type={COLORTYPE[row.orderStatus]}>
+                            <NTag round type={COLORTYPE[row.orderStatus]}>
                                 {ORDERSTATUS[row.orderStatus]}
-                            </NGradientText>
+                            </NTag>
                         </NSpace>
                     );
                 },
@@ -394,13 +409,13 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
@@ -412,6 +427,6 @@
             <n-select v-model:value="refreshTime" :options="TIMEOPTIONS" class="w-80" size="small" />
         </n-space> -->
         <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :orderId="orderId" :auditStatus="auditStatus" />
+        <DetailsModel :detailsModelShow="detailsModelShow" @closeDrawer="closeDrawer" :id="id" :auditStatus="auditStatus" />
     </CommonPage>
 </template>

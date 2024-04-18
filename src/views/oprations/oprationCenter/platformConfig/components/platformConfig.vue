@@ -98,7 +98,7 @@
                     <n-input v-model:value="params.apkAddressAndroid" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="submit" :loading="loading">
+                    <n-button type="success" @click="submit" :loading="loading" v-auth="'platformConfig'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

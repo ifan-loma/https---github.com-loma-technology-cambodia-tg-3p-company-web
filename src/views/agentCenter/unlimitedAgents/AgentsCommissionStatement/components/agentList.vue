@@ -194,12 +194,13 @@
                 return (
                     <NSpace justify="center">
                         {rowData.operation.map((item, index) => {
-                            let icon, text, type, fn;
+                            let icon, text, type, fn, auth;
                             switch (item) {
                                 case 1: {
                                     icon = 'ant-design:minus-circle-outlined';
                                     text = '已扣回';
                                     type = 'error';
+                                    auth = 'decrease';
                                     fn = () => emit('handleOperation', rowData.id, 1, '确认扣回佣金？');
                                     break;
                                 }
@@ -207,6 +208,7 @@
                                     icon = 'ant-design:close-circle-outlined';
                                     text = '已取消';
                                     type = 'warning';
+                                    auth = 'cancel';
                                     fn = () => emit('handleOperation', rowData.id, 2, '确认取消佣金发放?');
                                     break;
                                 }
@@ -214,6 +216,7 @@
                                     icon = 'ant-design:carry-out-outlined';
                                     text = '已发放';
                                     type = 'info';
+                                    auth = 'release';
                                     fn = () => emit('handleReleaseOperation', rowData, 3);
                                     break;
                                 }
@@ -221,11 +224,12 @@
                                     icon = 'ant-design:clear-outlined';
                                     text = '已欠款清零';
                                     type = 'success';
+                                    auth = 'clear';
                                     fn = () => emit('handleClearOperation', rowData, 4);
                                     break;
                                 }
                             }
-                            return <IconButton key={index} text={t(text)} icon={icon} type={type} onClick={fn} />;
+                            return <IconButton key={index} text={t(text)} icon={icon} type={type} auth={auth} onClick={fn} />;
                         })}
                     </NSpace>
                 );

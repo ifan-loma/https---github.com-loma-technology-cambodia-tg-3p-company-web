@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-04-02 15:21:17
+ * @LastEditTime: 2024-04-17 18:39:14
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\index.vue
 -->
@@ -10,7 +10,7 @@
     import { memberCheckSelectMemberCheckPage } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -42,9 +42,13 @@
                 width: 100,
                 render(row: any) {
                     return row.firstUsed === 1 ? (
-                        <span style={{ color: '#007200' }}>{t('是')}</span>
+                        <NTag type="primary" round>
+                            {t('是')}
+                        </NTag>
                     ) : (
-                        <span style={{ color: 'red' }}>{t('否')}</span>
+                        <NTag type="error" round>
+                            {t('否')}
+                        </NTag>
                     );
                 },
             },

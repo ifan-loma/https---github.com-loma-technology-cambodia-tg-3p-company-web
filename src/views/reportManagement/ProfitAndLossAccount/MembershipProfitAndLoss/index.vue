@@ -147,19 +147,19 @@
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
+                    <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
                         {{ $t('查询') }}
                     </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleReset">
+                    <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')">
+                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>

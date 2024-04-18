@@ -153,11 +153,10 @@
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
-                            <NSwitch v-model:value={rowData.status} />
-                            <NButton type={rowData.status ? 'success' : 'error'} text>
-                                {rowData.status ? t('启用中') : t('禁用中')}
-                            </NButton>
-                        </NSpace>
+                            <NSwitch v-model:value={rowData.status} >
+                            {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}
+                        </NSwitch>
+                                                </NSpace>
                     );
                 },
             },
