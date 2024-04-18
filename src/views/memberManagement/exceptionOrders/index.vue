@@ -144,7 +144,11 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <NTag type={STATUSCOLOR[row.auditStatus]}>{getAuditStatus(row.auditStatus)}</NTag>;
+                return (
+                    <NTag round type={STATUSCOLOR[row.auditStatus]}>
+                        {getAuditStatus(row.auditStatus)}
+                    </NTag>
+                );
             },
         },
         {
