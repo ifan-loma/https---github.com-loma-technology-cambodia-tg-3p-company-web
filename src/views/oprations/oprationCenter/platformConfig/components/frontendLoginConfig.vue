@@ -90,7 +90,7 @@
                     </n-card> -->
                     </div>
                     <n-space justify="center">
-                        <n-button type="success" @click="postData" :loading="loading">
+                        <n-button type="success" @click="postData" :loading="loading" v-auth="'frontendLoginConfig'">
                             <template #icon>
                                 <TheIcon icon="ant-design:save-outlined" />
                             </template>

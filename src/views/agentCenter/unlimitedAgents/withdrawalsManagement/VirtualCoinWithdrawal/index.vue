@@ -13,6 +13,9 @@
     import { useUserStore } from '@/store';
     import { DataTableColumns, DialogReactive, NButton, NCheckbox, NSpace, NTag } from 'naive-ui';
     import { DetailsModel } from './component';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
     const userStore = useUserStore();
@@ -120,6 +123,10 @@
 
     //锁单
     const handleLockedStatus = (row: Request_API.queryFindAllFinancialWithdrawalDisbursementRes) => {
+        if (!hasPermission('lock')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row.lockStatus.toString() === '0') {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -210,7 +217,8 @@
                                         detailsModelShow.value = true;
                                         auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
                                         id.value = row.id;
-                                    }}>
+                                    }}
+                                    v-auth={'audit'}>
                                     {{
                                         default: () =>
                                             row.lockStatus ? (row.lockBy === userStore.username ? t('审核') : t('他人锁单')) : t('查看详情'),
@@ -234,7 +242,8 @@
                                         detailsModelShow.value = true;
                                         auditStatus.value = row.lockStatus ? (row.lockBy === userStore.username ? 'audit' : 'details') : 'details';
                                         id.value = row.id;
-                                    }}>
+                                    }}
+                                    v-auth={'detail'}>
                                     {{
                                         default: () => t('查看详情'),
                                         icon: () => <TheIcon icon="ant-design:container-outlined" />,
@@ -401,13 +410,13 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

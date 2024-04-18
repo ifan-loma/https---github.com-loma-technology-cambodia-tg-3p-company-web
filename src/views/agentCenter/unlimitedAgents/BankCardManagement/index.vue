@@ -13,7 +13,9 @@
     import { DataTableColumns, NButton, NSpace, NSwitch } from 'naive-ui';
     import { unbind } from './components';
     import { onlyAllowNumber } from '@/utils/common';
+    import usePermission from '@/hooks/usePermission';
 
+    const { hasPermission } = usePermission();
     const { t } = useI18n();
     const { copy } = useClipboard();
     const agentWithdrawalReject = ref('');
@@ -53,6 +55,10 @@
     });
 
     const handleStatus = async (rowData: Request_API.GetBankCardManagementRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loading = true;
         try {
             await putupdateByCardStatus({ params: { id: Number(rowData.id), bankCardStatus: Number(!rowData.bankCardStatus) } });
@@ -205,6 +211,7 @@
                             onClick={() => {
                                 handleShowModal(row);
                             }}
+                            auth={'unbind'}
                         />
                     </NSpace>
                 ) : null;
@@ -282,13 +289,13 @@
                     @update:value="handleNumberAgentWithdrawal"
                     :allow-input="onlyAllowNumber" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

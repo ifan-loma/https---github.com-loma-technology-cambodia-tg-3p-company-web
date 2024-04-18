@@ -11,10 +11,12 @@
     import { useList, usePhoneList } from '@/hooks';
     import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
     import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import usePermission from '@/hooks/usePermission';
 
     const { t } = useI18n();
     const router = useRouter();
     const { phoneList } = usePhoneList();
+    const { hasPermission } = usePermission();
 
     const ACCOUNTSTATUS = [
         { value: '', label: t('全部') },
@@ -151,7 +153,12 @@
             width: 150,
             render(row: any) {
                 return (
-                    <NButton text type="success" loading={activeMemberId.value === row.memberId.toString()} onClick={() => queryGameBalance(row)}>
+                    <NButton
+                        text
+                        type="success"
+                        loading={activeMemberId.value === row.memberId.toString()}
+                        onClick={() => queryGameBalance(row)}
+                        v-auth={'search'}>
                         {{ default: () => t('查询'), icon: () => <TheIcon icon="ant-design:search-outlined" /> }}
                     </NButton>
                 );
@@ -187,8 +194,14 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => editMemberHandle(row)} />
-                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(row)} />
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => editMemberHandle(row)}
+                            auth="edit"
+                        />
+                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(row)} auth="detail" />
                     </NSpace>
                 );
             },
@@ -232,6 +245,10 @@
 
     //修改会员状态
     const handleStatus = (row: Request_API.memberListRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限变更状态。'), duration: 1000 });
+            return;
+        }
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -417,47 +434,47 @@
                 </n-form-item>
             </n-space>
             <n-space>
-                <n-button @click="handleDialog('clearTurnover')" type="info">
+                <n-button @click="handleDialog('clearTurnover')" type="info" v-auth="'clearTurnover'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('打码清零') }}
                 </n-button>
-                <n-button @click="handleDialog('resetLoginPassword')" type="info">
+                <n-button @click="handleDialog('resetLoginPassword')" type="info" v-auth="'resetLoginPassword'">
                     <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
                     {{ $t('重置登录密码') }}
                 </n-button>
-                <n-button @click="handleDialog('resetWithdrawalPassword')" type="info">
+                <n-button @click="handleDialog('resetWithdrawalPassword')" type="info" v-auth="'resetWithdrawalPassword'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('重置提现密码') }}
                 </n-button>
-                <n-button @click="handleDialog('unbindBankCard')" type="info">
+                <n-button @click="handleDialog('unbindBankCard')" type="info" v-auth="'unbindBankCard'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('解绑银行卡认证') }}
                 </n-button>
-                <n-button @click="addMember" type="info">
+                <n-button @click="addMember" type="info" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('新增用户') }}
                 </n-button>
-                <n-button @click="transferMemberhandle" type="info">
+                <n-button @click="transferMemberhandle" type="info" v-auth="'transferMember'">
                     <template #icon>
                         <TheIcon icon="ant-design:arrows-alt-outlined" />
                     </template>
                     {{ $t('转移会员') }}
                 </n-button>
-                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
+                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
                     {{ $t('查询') }}
                 </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>

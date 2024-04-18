@@ -76,7 +76,7 @@
                     <n-input-number v-model:value="params.agentRebateLevel3" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="submit" :loading="loading">
+                    <n-button type="success" @click="submit" :loading="loading" v-auth="'promotionConfig'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

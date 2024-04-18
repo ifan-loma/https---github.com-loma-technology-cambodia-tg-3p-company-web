@@ -21,6 +21,9 @@
     const { currencySelectList } = useCurrencySelectList();
     // const { paymentTypeSelectList } = usePaymentTypeSelectList();
     const { depositTypeSelectList } = useDepositTypeSelectList();
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
@@ -87,10 +90,10 @@
     });
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         console.log('status', row.status);
         if (row.status) {
             const dialog = window.$dialog?.error({

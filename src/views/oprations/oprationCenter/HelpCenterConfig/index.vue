@@ -4,6 +4,9 @@
     import { addEditModal } from './components';
     import { getfindCustomerService, postupdateStatusCustomerservice, postDeleteCustomerservice } from '@/api';
     import { useList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -55,6 +58,10 @@
         ],
     });
     const handleStatus = async (rowData: Request_API.customerServiceRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loading = true;
         try {
             await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.status) } });
@@ -143,7 +150,13 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(row)} />
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => handleShowModal(row)}
+                            auth="edit"
+                        />
                         <IconButton
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
@@ -176,19 +189,19 @@
                     <CustomInput class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
                 </n-form-item>
 
-                <n-button type="success" @click="handleQuery" :loading="searchLoading">
+                <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
                     </template>
                     {{ $t('查询') }}
                 </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button type="info" @click="handleShowModal()">
+                <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
