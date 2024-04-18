@@ -221,7 +221,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="primary" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
