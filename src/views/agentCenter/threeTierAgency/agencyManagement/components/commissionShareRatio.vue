@@ -66,7 +66,7 @@
                         trigger: ['input', 'blur'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.rebateRatio" :precision="2" :max="99" :showButton="false">
+                    <n-input-number v-model:value="item.rebateRatio" :precision="2" :min="0" :max="99" :showButton="false">
                         <template #suffix>%</template>
                     </n-input-number>
                 </n-form-item>
