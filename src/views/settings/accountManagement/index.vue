@@ -190,12 +190,14 @@
                                         icon="ant-design:edit-outlined"
                                         type="primary"
                                         onClick={() => handleShowModal(row)}
+                                        auth="edit"
                                     />
                                     <IconButton
                                         text={t('修改登录密码')}
                                         icon="ant-design:setting-filled"
                                         type="error"
                                         onClick={() => handleResetPassword(row)}
+                                        auth="resetPassword"
                                     />
                                 </>
                             )}
@@ -204,6 +206,7 @@
                                 icon="ant-design:google-outlined"
                                 type="warning"
                                 onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.status) } })}
+                                auth="resetGooglePassword"
                             />
                         </NSpace>
                     );
@@ -285,37 +288,39 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
-                <n-button type="success" @click="handleQuery" :loading="searchLoading">
+                <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
                     </template>
                     {{ $t('查询') }}
                 </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading">
+                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button class="mr-50" type="info" @click="handleShowModal()">
+                <n-button class="mr-50" type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('新增用户') }}
                 </n-button>
-                <n-button @click="handleGoogleAuth('open')" type="primary">
+            </n-space>
+            <n-space>
+                <n-button @click="handleGoogleAuth('open')" type="primary" v-auth="'openGoogleAuth'">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
                     {{ $t('开启谷歌验证码') }}
                 </n-button>
-                <n-button @click="handleGoogleAuth('close')" type="error">
+                <n-button @click="handleGoogleAuth('close')" type="error" v-auth="'closeGoogleAuth'">
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
                     {{ $t('关闭谷歌验证码') }}
                 </n-button>
-                <n-button @click="handleGoogleAuth('reset')" type="warning">
+                <n-button @click="handleGoogleAuth('reset')" type="warning" v-auth="'bulkSetGoogleAuth'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>

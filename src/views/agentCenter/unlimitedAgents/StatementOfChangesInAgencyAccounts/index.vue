@@ -165,19 +165,19 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="Export">
+            <n-button type="default" :loading="exportLoading" @click="Export" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" />
                 </template>

@@ -4,6 +4,9 @@
     import { useList } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
     import { useActivityStore } from '@/store';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const activityStore = useActivityStore();
     const router = useRouter();
@@ -34,6 +37,11 @@
     });
 
     const handleStatus = async (rowData: Request_API.activityListResult) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
+
         rowData.loading = true;
         try {
             await postupdateActivityStatus({ params: { activeId: rowData.activeId, status: Number(!rowData.status) } });

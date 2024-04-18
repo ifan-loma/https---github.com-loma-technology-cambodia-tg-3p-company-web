@@ -219,43 +219,53 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
+            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('今日') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
+            <n-button
+                type="info"
+                :secondary="dataType !== 'yesterday'"
+                @click="getDataList('yesterday')"
+                :loading="yesterdayLoading"
+                v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('昨日') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
+            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('本月') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
+            <n-button
+                type="info"
+                :secondary="dataType !== 'lastMonth'"
+                @click="getDataList('lastMonth')"
+                :loading="lastMonthLoading"
+                v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('上月') }}
             </n-button>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('场馆.xlsx')">
+            <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

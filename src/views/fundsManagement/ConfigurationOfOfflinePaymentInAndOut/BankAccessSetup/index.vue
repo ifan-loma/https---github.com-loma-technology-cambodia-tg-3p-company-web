@@ -4,6 +4,9 @@
     import { addEditModal } from './components';
     import { getBankChannelSettings, deleteBankChannelSettings, updateBankChannelSetting } from '@/api';
     import { useList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -51,11 +54,10 @@
     });
 
     const handleStatus = (row: Request_API.Bank) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('status', row.status);
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

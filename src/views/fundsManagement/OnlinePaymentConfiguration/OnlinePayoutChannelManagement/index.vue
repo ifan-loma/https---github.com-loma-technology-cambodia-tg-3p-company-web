@@ -4,6 +4,9 @@
     import { addEditModal } from './components';
     import { payoutChannelList, updatePayoutChannel } from '@/api';
     import { useList, useCurrencySelectList, usePayerSelectList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -45,10 +48,10 @@
     });
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (row.channelStatus) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

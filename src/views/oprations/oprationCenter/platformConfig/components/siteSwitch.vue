@@ -57,7 +57,7 @@
                     <n-switch v-model:value="params.applicationMaintenanceSwitch" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="postData" :loading="loading">
+                    <n-button type="success" @click="postData" :loading="loading" v-auth="'siteSwitch'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

@@ -144,7 +144,11 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <NTag type={STATUSCOLOR[row.auditStatus]}>{getAuditStatus(row.auditStatus)}</NTag>;
+                return (
+                    <NTag round type={STATUSCOLOR[row.auditStatus]}>
+                        {getAuditStatus(row.auditStatus)}
+                    </NTag>
+                );
             },
         },
         {
@@ -170,9 +174,21 @@
                 return (
                     <NSpace justify="center">
                         {row.auditStatus === 1 || row.auditStatus === 4 ? (
-                            <IconButton text={t('审核')} icon="ant-design:verified-outlined" type="info" onClick={() => handleShowModal(row)} />
+                            <IconButton
+                                text={t('审核')}
+                                icon="ant-design:verified-outlined"
+                                type="info"
+                                onClick={() => handleShowModal(row)}
+                                auth="audit"
+                            />
                         ) : (
-                            <IconButton text={t('查看')} icon="ant-design:file-text-twotone" type="success" onClick={() => handleShowDetails(row)} />
+                            <IconButton
+                                text={t('查看')}
+                                icon="ant-design:file-text-twotone"
+                                type="success"
+                                onClick={() => handleShowDetails(row)}
+                                auth="detail"
+                            />
                         )}
                     </NSpace>
                 );

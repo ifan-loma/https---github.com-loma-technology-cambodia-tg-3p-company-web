@@ -165,7 +165,7 @@
                         <TheIcon icon="ic:baseline-search" :size="24"></TheIcon>
                     </template>
                 </CustomInput>
-                <n-button type="success" @click="searchTree">{{ $t('查询') }}</n-button>
+                <n-button type="success" @click="searchTree" v-auth="'query2'">{{ $t('查询') }}</n-button>
             </n-input-group>
         </n-space>
         <n-space>
