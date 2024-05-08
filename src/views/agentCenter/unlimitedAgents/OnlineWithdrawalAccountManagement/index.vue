@@ -199,12 +199,15 @@
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.agentName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
+        </n-space>
+        <n-space inline class="mb-10">
             <n-form-item :label="$t('账号类型')" label-placement="left" :show-feedback="false">
                 <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.accountType" :options="accountTypeList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('账号状态')" label-placement="left" :show-feedback="false">
                 <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.status" :options="statusList" class="w-160" />
             </n-form-item>
+
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
