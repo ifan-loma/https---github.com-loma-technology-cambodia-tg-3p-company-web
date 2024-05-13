@@ -90,7 +90,7 @@
 </script>
 
 <template>
-    <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-20">
+    <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
         <n-form-item path="username">
             <CustomInput
                 v-model:value="loginInfo.username"
@@ -133,7 +133,7 @@
                 </template>
             </CustomInput>
         </n-form-item>
-        <n-button class="w-full h-44 text-16" type="primary" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
+        <n-button class="w-full h-44 text-16" type="info" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
     </n-form>
 </template>
 
