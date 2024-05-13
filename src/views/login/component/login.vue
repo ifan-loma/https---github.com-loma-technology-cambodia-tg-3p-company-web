@@ -90,7 +90,7 @@
 </script>
 
 <template>
-    <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-20">
+    <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
         <n-form-item path="username">
             <CustomInput
                 v-model:value="loginInfo.username"
