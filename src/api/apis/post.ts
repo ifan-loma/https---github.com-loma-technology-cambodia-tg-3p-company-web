@@ -3,12 +3,11 @@ import makeRequest from '../request';
 const METHODS = 'post';
 
 const UAA_PREFIX = '/api-uaa/';
-const COMPANY_PREFIX = '/api-company-backend/';
+const COMPANY_PREFIX = 'merchant-backend-center/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
-const AGENT_PREFIX = 'agent-backend-center/';
-const USER_PREFIX = '/api-user/';
-const GAME_PREFIX = '/game-api-center/';
-const MEMBER_PREFIX = 'member-backend/';
+const AGENT_PREFIX = 'merchant-backend-center/';
+const USER_PREFIX = 'merchant-backend-center/';
+const MEMBER_PREFIX = 'merchant-backend-center/';
 
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
     url: UAA_PREFIX + 'oauth/validate/prelogin',

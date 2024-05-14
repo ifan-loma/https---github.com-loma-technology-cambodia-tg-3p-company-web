@@ -2,10 +2,10 @@ import makeRequest from '../request';
 
 const METHODS = 'get';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
-const USER_PREFIX = '/api-user/';
-const PREFIX = '/api-company-backend/';
-const MEMBER_PREFIX = 'member-backend/';
-const AGENT_PREFIX = 'agent-backend-center/';
+const USER_PREFIX = 'merchant-backend-center/';
+const PREFIX = 'merchant-backend-center/';
+const MEMBER_PREFIX = 'merchant-backend-center/';
+const AGENT_PREFIX = 'merchant-backend-center/';
 
 export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>, Partial<Request_API.menuParams>>({
     url: USER_PREFIX + 'menus/findAll',

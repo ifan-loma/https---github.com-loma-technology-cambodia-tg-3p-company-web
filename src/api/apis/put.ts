@@ -10,9 +10,9 @@ import makeRequest from '../request';
 
 const METHODS = 'put';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
-const AGENT_PREFIX = 'agent-backend-center/';
-const BACKEND_PREFIX = '/api-company-backend/';
-const USER_PREFIX = '/api-user/';
+const AGENT_PREFIX = 'merchant-backend-center/';
+const BACKEND_PREFIX = 'merchant-backend-center/';
+const USER_PREFIX = 'merchant-backend-center/';
 // const UAA_PREFIX = '/api-uaa/uaa/';
 
 export const putupdateIP = makeRequest<null, Request_API.saveIPParams>({

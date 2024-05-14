@@ -1,7 +1,7 @@
 import makeRequest from '@/api/request';
 
 const METHODS = 'delete';
-const USER_PREFIX = '/api-user/';
+const USER_PREFIX = 'merchant-backend-center/';
 const MERCHANT_PREFIX = 'merchant-backend-center/';
 
 export const deleteRoleById = (id: number) =>
