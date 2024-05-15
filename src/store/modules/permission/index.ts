@@ -45,7 +45,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                     const item = list.filter(e => e.authorizationId === cur.name)[0];
 
                     if (item) {
-                        if (item.status) {
+                        if (item.enabled) {
                             if (item.iconurl) cur.meta.icon = `ant-design:${item.iconurl}`;
                             if (item.sort) cur.meta.order = item.sort;
                             if (cur.keepAlive) keepAliveStore.setkeepAlive(cur.name);

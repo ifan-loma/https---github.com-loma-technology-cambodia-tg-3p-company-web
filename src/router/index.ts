@@ -35,7 +35,7 @@ export async function addDynamicRoutes() {
             permissionStore.getUserMenus(),
             langStore.getLanguageList(),
             activityStore.getMerchantMappedActivities(),
-            gameVenueStore.getMerchantMappedGameVenues(),
+            // gameVenueStore.getMerchantMappedGameVenues(),
         ]);
         permissionStore.createAsyncRoutes();
         permissionStore.menus.forEach((route: RouteType) => {
