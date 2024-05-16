@@ -112,7 +112,7 @@
                 <n-checkbox-group v-model:value="params.languages" name="languages">
                     <n-space>
                         <n-checkbox v-for="(option, index) in langStore.getlanguageLabel" :key="index" :value="option.id">
-                            {{ option.languageCode }}
+                            {{ option.langCode }}
                         </n-checkbox>
                     </n-space>
                 </n-checkbox-group>

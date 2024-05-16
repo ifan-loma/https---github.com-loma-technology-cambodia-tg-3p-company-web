@@ -2165,4 +2165,9 @@ declare namespace Request_API {
         baseId: number;
         receiveTransferId: number;
     }
+
+    interface activityActiveListsRes {
+        activityName: string;
+        activityId: number;
+    }
 }

@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
     import { wheelofFortune, competition, firstDeposit, recharge, turnover, freeRegister } from './components';
 
-    import { useActivityStore } from '@/store';
+    import { useAcitvityList } from '@/hooks';
 
-    const activityStore = useActivityStore();
-
+    const { acitvitiesList } = useAcitvityList();
     const activeComponet = ref(1);
 
     const COMPONENTS = ref({
@@ -25,14 +24,10 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-tabs type="line" animated :on-update:value="change">
-                <n-tab-pane
-                    v-for="(tab, index) in activityStore.getactivityActiveList"
-                    :key="index"
-                    :name="tab.activityId"
-                    :tab="tab.activityName"></n-tab-pane>
+                <n-tab-pane v-for="(tab, index) in acitvitiesList" :key="index" :name="tab.activityId" :tab="tab.activityName"></n-tab-pane>
             </n-tabs>
         </n-space>
-        <template v-if="activityStore.getactivityActiveList.length">
+        <template v-if="acitvitiesList.length">
             <component :is="COMPONENTS[activeComponet]"></component>
         </template>
     </CommonPage>
