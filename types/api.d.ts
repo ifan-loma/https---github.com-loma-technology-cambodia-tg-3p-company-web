@@ -304,9 +304,18 @@ declare namespace Request_API {
     }
 
     interface languageListVos {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        isEnabled: null;
         langId: number;
+        languageCode: string;
+        languageIcon: null;
         languageName: string;
-        langCode: string;
+        merchantId: number;
+        remarks: null;
+        updatedBy: string;
+        updatedTime: string;
     }
     interface sysLanguageListRes extends ModelInterface {
         languageListVos: languageListVos[];
