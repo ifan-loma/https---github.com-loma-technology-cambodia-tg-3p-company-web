@@ -181,7 +181,7 @@
 
     const adjustSuperiorsShow = ref(false);
     const parentAgentName = ref('');
-    const agentId = ref(undefined);
+    const agentId = ref(0);
 
     /**
      * @description: 调整上级

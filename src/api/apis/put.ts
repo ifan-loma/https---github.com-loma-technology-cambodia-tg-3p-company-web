@@ -39,33 +39,6 @@ export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantSta
     method: METHODS,
 });
 
-export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
-    url: BACKEND_PREFIX + 'company/merchant/updateMerchant',
-    method: METHODS,
-});
-export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
-    url: MERCHANT_PREFIX + 'gameVenue/update',
-    method: METHODS,
-});
-
-export const gameUpdate = makeRequest<null, Request_API.Game>({
-    url: MERCHANT_PREFIX + 'game/update',
-    method: METHODS,
-});
-
-export const updateBankChannelSetting = ({ params }) =>
-    makeRequest<Request_API.Bank>({
-        url: MERCHANT_PREFIX + 'bankChannelSettings/updateBankChannelSettings/' + params.id,
-        method: METHODS,
-        params,
-    })();
-
-export const updateBankChannelManagement = ({ params }) =>
-    makeRequest<Request_API.Bank>({
-        url: MERCHANT_PREFIX + 'bankCardManagement/updateBankCardManagement/' + params.id,
-        method: METHODS,
-        params,
-    })();
 export const updateMerchantAnnouncementConfig = ({ params }) =>
     makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
         url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/updateMerchantAnnouncementConfig/' + params.id,
@@ -78,64 +51,3 @@ export const updateMerchantAnnouncementConfigStatus = ({ params }) =>
         url: MERCHANT_PREFIX + 'merchantAnnouncementConfig/loadingAndUnloadingInterface/' + params.id + '?status=' + params.status,
         method: METHODS,
     })();
-
-export const vipManagementConfigPut = makeRequest<Request_API.configurations[]>({
-    url: MERCHANT_PREFIX + 'merchant/vip/management/configuration',
-    method: METHODS,
-});
-export const putupdateAgentAuditLog = makeRequest<null, Request_API.UpdateAgentAuditLogParams>({
-    url: AGENT_PREFIX + 'agent/overflow/audit/updateAgentAuditLog',
-    method: METHODS,
-});
-
-export const putresetPasswordAgent = (userId: number) =>
-    makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/updateAgentPassword?userId=' + userId,
-
-        method: METHODS,
-    })();
-export const putupdateGoogleVerificationCodeAgent = ({ params }) =>
-    makeRequest<null>({
-        url:
-            MERCHANT_PREFIX +
-            'agentRelationships/updateGoogleVerificationCode?userId=' +
-            params.userId +
-            '&googleVerificationCodeStatus=' +
-            params.twoFaEnabled,
-        method: METHODS,
-    })();
-export const putupdateStatusAgent = makeRequest<null>({
-    url: MERCHANT_PREFIX + 'agentRelationships/updateStatus',
-    method: METHODS,
-});
-
-export const putresetGoogleAgent = (userId: number) =>
-    makeRequest<null>({
-        url: MERCHANT_PREFIX + 'agentRelationships/resetGoogle?userId=' + userId,
-        method: METHODS,
-    })();
-export const putupdateQuotaManagementPage = makeRequest<null, Partial<Request_API.GetAllQuotaRes>>({
-    url: AGENT_PREFIX + 'agent/quota/updateDepositRatioAndAmount',
-    method: METHODS,
-});
-export const putbatchReleaseCommission = makeRequest({
-    url: AGENT_PREFIX + 'agent/commission/batchRelease',
-    method: METHODS,
-});
-export const putcommissionOperation = makeRequest<null, Partial<Request_API.commissionOperationParams>>({
-    url: AGENT_PREFIX + 'agent/commission/operation',
-    method: METHODS,
-});
-export const putupdateByRemarks = makeRequest<null, Request_API.UpdateByBindingStatusParams>({
-    url: MERCHANT_PREFIX + 'bankCardManagement/updateByRemarks',
-    method: METHODS,
-});
-export const putupdateByCardStatus = makeRequest<null, Request_API.UpdateByBindingStatusParams>({
-    url: MERCHANT_PREFIX + 'bankCardManagement/updateByCardStatus',
-    method: METHODS,
-});
-
-export const putmobileAgentMerchant = makeRequest<null, Request_API.mobileAgentMerchantParams>({
-    url: MERCHANT_PREFIX + 'agentRelationships/mobileAgentMerchant',
-    method: METHODS,
-});

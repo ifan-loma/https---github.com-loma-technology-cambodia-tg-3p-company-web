@@ -28,24 +28,8 @@ export const deleteEventActivity = (id: number) =>
         method: METHODS,
     })();
 
-export const deleteBankChannelSettings = (id: number) =>
-    makeRequest<{}>({
-        url: MERCHANT_PREFIX + `bankChannelSettings/deleteBankChannelSettings/${id}`,
-        method: METHODS,
-    })();
-
-export const deleteBankCardManagement = (id: number) =>
-    makeRequest<{}>({
-        url: MERCHANT_PREFIX + `bankCardManagement/deleteBankCardManagement/${id}`,
-        method: METHODS,
-    })();
 export const deleteMerchantAnnouncementConfig = (id: number) =>
     makeRequest<{}>({
         url: MERCHANT_PREFIX + `merchantAnnouncementConfig/deleteMerchantAnnouncementConfig/${id}`,
-        method: METHODS,
-    })();
-export const deleteAgent = ({ params }) =>
-    makeRequest<{}>({
-        url: MERCHANT_PREFIX + `agentRelationships/delete?userId=${params.userId}&id=${params.id}`,
         method: METHODS,
     })();
