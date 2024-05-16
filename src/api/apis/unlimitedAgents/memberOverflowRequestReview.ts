@@ -12,3 +12,9 @@ export const updateAgentOverflowLocked = makeRequest({
     url: PREFIX + 'agent/overflow/locked/update',
     method: 'post',
 });
+
+//会员溢出审核
+export const updateAgentOverflowAction = makeRequest({
+    url: PREFIX + 'agent/overflow/action/update',
+    method: 'post',
+});

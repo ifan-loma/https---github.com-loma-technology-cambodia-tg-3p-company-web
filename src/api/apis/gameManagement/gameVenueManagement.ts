@@ -12,3 +12,8 @@ export const gameVenueUpdate = makeRequest<null, Request_API.GameVenue>({
     url: PREFIX + 'gameVenue/update',
     method: 'put',
 });
+
+export const postquerygameVenuDropDown = makeRequest<any, any>({
+    url: PREFIX + 'gameVenue/queryGameVenueList',
+    method: 'post',
+});

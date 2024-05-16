@@ -119,3 +119,8 @@ export const queryMemberBankList = makeRequest({
     url: PREFIX + 'membershipDetails/bankCardInformation',
     method: 'post',
 });
+
+export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
+    url: PREFIX + 'master/withdrawals/list',
+    method: 'get',
+});

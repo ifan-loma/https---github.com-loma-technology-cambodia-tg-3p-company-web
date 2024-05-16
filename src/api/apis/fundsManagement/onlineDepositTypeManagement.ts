@@ -16,3 +16,8 @@ export const saveOrUpdateDepositType = makeRequest<null, Request_API.PaymentType
     url: PREFIX + 'onlineDepositTypeManager/edit',
     method: 'post',
 });
+
+export const getDepositTabSelectlList = makeRequest<Request_API.DepositTab[]>({
+    url: PREFIX + 'depositTabConfig/selectList',
+    method: 'post',
+});

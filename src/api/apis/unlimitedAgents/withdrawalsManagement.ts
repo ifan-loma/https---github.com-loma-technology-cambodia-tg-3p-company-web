@@ -13,3 +13,9 @@ export const updateAgentWithdrawalLock = makeRequest({
     url: PREFIX + 'financiaOffline/lockOrUnlockWithdrawalOrders',
     method: 'post',
 });
+
+//代理提现管理-审核
+export const updateAgentWithdrawalAudit = makeRequest({
+    url: PREFIX + 'financiaOffline/approveOrRejectWithdrawalOrders',
+    method: 'post',
+});

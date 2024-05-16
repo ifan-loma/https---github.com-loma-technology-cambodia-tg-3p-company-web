@@ -19,3 +19,13 @@ export const updateBankChannelManagement = ({ params }) =>
         method: 'put',
         params,
     })();
+
+export const getValidBankChannelSettings = makeRequest<Request_API.Bank[]>({
+    url: PREFIX + 'bankChannelSettings/getValidBankChannelSettings',
+    method: 'get',
+});
+
+export const createBankCardManagement = makeRequest<null, Request_API.Bank>({
+    url: PREFIX + 'bankCardManagement/createBankCardManagement',
+    method: 'post',
+});

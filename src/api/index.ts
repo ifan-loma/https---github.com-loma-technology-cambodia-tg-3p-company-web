@@ -5,8 +5,8 @@ export * from './apis/unlimitedAgents';
 export * from './apis/fundsManagement';
 export * from './apis/gameManagement';
 export * from './apis/oprations';
-
-export * from './apis/get';
-export * from './apis/post';
-export * from './apis/put';
-export * from './apis/delete';
+export * from './apis/riskControlManagement';
+export * from './apis/reportManagement';
+export * from './apis/settings';
+export * from './apis/settings';
+export * from './apis/user';

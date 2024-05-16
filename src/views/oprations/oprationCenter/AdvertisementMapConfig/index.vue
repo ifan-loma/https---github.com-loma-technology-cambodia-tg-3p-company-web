@@ -7,8 +7,8 @@
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList, useCarouselList, useRedirectList } from '@/hooks';
-    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd } from '@/api';
+    import { useList, useRedirectList } from '@/hooks';
+    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd, getCarouselArea } from '@/api';
     import usePermission from '@/hooks/usePermission';
 
     const { hasPermission } = usePermission();
@@ -31,7 +31,6 @@
     const initParams = {
         page: 1,
         limit: 20,
-
         carouselName: '',
         updatedBy: '',
         createdBy: '',
@@ -54,7 +53,8 @@
         status: '',
         carouselAreaId: '',
     });
-    const { crouselList } = useCarouselList();
+    const crouselList = ref<Request_API.carouselAreaRes[]>([]);
+
     const { redirectList } = useRedirectList();
 
     const redirectListOptions = computed(() => {
@@ -274,10 +274,17 @@
         },
     ];
 
+    const _getCarouselArea = async () => {
+        const { datas } = await getCarouselArea();
+        crouselList.value = datas ? datas.data : [];
+    };
+
     const change = (val: number) => {
         params.value = { ...initParams, carouselCategory: val };
         getData();
     };
+
+    _getCarouselArea();
 </script>
 
 <template>

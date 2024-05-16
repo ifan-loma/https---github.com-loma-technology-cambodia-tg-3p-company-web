@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { useCustomForm, useLoading } from '@/hooks';
-    // import { postSaveLoginIp, putupdateIP } from '@/api';
     import { Modal } from './index';
 
     interface Props {
