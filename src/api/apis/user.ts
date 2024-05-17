@@ -1,5 +1,7 @@
 import makeRequest from '../request';
+
 const PREFIX = '/merchant-backend-center/';
+const UAA_PREFIX = '/api-uaa/';
 
 export const putchangePassword = makeRequest<null, Request_API.changePasswordParams>({
     url: PREFIX + 'changePassword',
@@ -23,12 +25,12 @@ export const queryPhoneList = makeRequest({
 });
 
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
-    url: PREFIX + 'oauth/validate/prelogin',
+    url: UAA_PREFIX + 'oauth/validate/prelogin',
     method: 'post',
 });
 
 export const post2FALogin = makeRequest<any, Request_API.loginParams>({
-    url: PREFIX + 'oauth/validate/2FAValidate',
+    url: UAA_PREFIX + 'oauth/validate/2FAValidate',
     method: 'post',
 });
 
