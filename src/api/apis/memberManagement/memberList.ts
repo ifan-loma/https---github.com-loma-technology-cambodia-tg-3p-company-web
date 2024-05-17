@@ -35,7 +35,7 @@ export const queryMemberGameWallet = makeRequest({
 //会员列表查询
 export const queryMemberList = makeRequest({
     url: PREFIX + 'merchant/member/list',
-    method: 'get',
+    method: 'post',
 });
 
 //修改会员状态
