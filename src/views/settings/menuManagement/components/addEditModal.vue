@@ -24,7 +24,7 @@
         authorizationId: '',
         menuType: 'C',
         visible: true,
-        status: true,
+        enabled: true,
         iconurl: '',
         id: 0,
         platformType: 2,
@@ -145,8 +145,8 @@
             <n-form-item :label="$t('菜单图标')" path="iconurl" v-show="params.menuType !== 'B'">
                 <IconPicker v-model:value="params.iconurl" />
             </n-form-item>
-            <n-form-item :label="$t('菜单状态')" path="status">
-                <n-radio-group v-model:value="params.status" name="status">
+            <n-form-item :label="$t('菜单状态')" path="enabled">
+                <n-radio-group v-model:value="params.enabled" name="enabled">
                     <n-space>
                         <n-radio :value="true">{{ $t('正常') }}</n-radio>
                         <n-radio :value="false">{{ $t('停用') }}</n-radio>

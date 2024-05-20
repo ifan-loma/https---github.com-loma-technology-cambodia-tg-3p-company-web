@@ -93,7 +93,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        status: boolean;
+        enabled: boolean;
         iconurl: string;
         subMenus: menuResult;
         roleId: number;
@@ -121,7 +121,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        status: boolean;
+        enabled: boolean;
         iconurl: string;
         id?: number | null;
     }
