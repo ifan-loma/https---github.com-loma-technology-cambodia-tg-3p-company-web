@@ -3,7 +3,7 @@ import makeRequest from '../../request';
 const PREFIX = '/merchant-backend-center/';
 
 export const getfindRolesForMerchantId = makeRequest({
-    url: PREFIX + 'findRolesForMerchantId',
+    url: PREFIX + 'roles',
     method: 'get',
 });
 

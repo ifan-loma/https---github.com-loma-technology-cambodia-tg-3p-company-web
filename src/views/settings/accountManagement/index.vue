@@ -275,7 +275,7 @@
                     <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('角色')">
-                    <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="name" value-field="id" />
+                    <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="id" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('用户账号')">
                     <CustomInput class="!w-150" type="text" v-model:value="params.userName" />
