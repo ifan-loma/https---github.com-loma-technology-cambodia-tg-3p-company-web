@@ -276,7 +276,8 @@
 
     const _getCarouselArea = async () => {
         const { datas } = await getCarouselArea();
-        crouselList.value = datas ? datas.data : [];
+        console.log(datas);
+        crouselList.value = datas ? datas : [];
     };
 
     const change = (val: number) => {

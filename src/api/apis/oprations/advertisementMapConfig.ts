@@ -32,12 +32,12 @@ export const postquerygameCategoryDropDown = makeRequest<any, any>({
     method: 'post',
 });
 
-export const getRedirectListing = makeRequest<Request_API.pageType<Request_API.redirectListRes[]>>({
+export const getRedirectListing = makeRequest<Request_API.redirectListRes[]>({
     url: PREFIX + 'advertisement/redirect/listing',
     method: 'get',
 });
 
-export const getCarouselArea = makeRequest<Request_API.pageType<Request_API.carouselAreaRes[]>>({
+export const getCarouselArea = makeRequest<Request_API.carouselAreaRes[]>({
     url: PREFIX + 'advertisement/area/listing',
     method: 'get',
 });
