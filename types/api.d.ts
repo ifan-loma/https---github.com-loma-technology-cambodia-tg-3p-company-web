@@ -1857,7 +1857,6 @@ declare namespace Request_API {
     interface memberCheckParams {
         pageNum: number;
         pageSize: number;
-        checkType: number; //反查类型(1-ip 2-bankCard)
         checkValue: string; //反查值
     }
     interface memberCheckResult {
