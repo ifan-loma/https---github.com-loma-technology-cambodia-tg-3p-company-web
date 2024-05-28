@@ -18,17 +18,17 @@
     });
 
     const createIpColumns: DataTableColumns<Request_API.memberIpCheckRes> = [
-        { title: t('会员账号'), key: 'memberAccount', align: 'center', width: 150, fixed: 'left' },
+        { title: t('会员账号'), key: 'userName', align: 'center', width: 150, fixed: 'left' },
         { title: t('使用行为'), key: 'usedType', align: 'center', width: 150 },
-        { title: t('来源'), key: 'dataSource', align: 'center', width: 150 },
+        { title: t('来源'), key: 'deviceNumber', align: 'center', width: 150 },
         { title: t('会员注册时间'), key: 'registerTime', align: 'center', width: 200 },
         {
             title: t('是否首次使用'),
-            key: 'firstUsed',
+            key: 'firstByIp',
             align: 'center',
             width: 150,
             render(row: any) {
-                return row.firstUsed === 1 ? (
+                return row.firstByIp === 1 ? (
                     <NTag type="primary" round>
                         {t('是')}
                     </NTag>
@@ -39,8 +39,8 @@
                 );
             },
         },
-        { title: t('IP地址'), key: 'ip', align: 'center', width: 200 },
-        { title: t('地址'), key: 'ipAddress', align: 'center', width: 200, fixed: 'right' },
+        { title: t('IP地址'), key: 'ipAddress', align: 'center', width: 200 },
+        { title: t('地址'), key: 'ipLocation', align: 'center', width: 200, fixed: 'right' },
     ];
 
     defineExpose({

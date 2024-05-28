@@ -19,17 +19,17 @@
 
     const createIpColumns: DataTableColumns<Request_API.memberIpCheckRes> = [
         { title: t('会员账号'), key: 'memberAccount', align: 'center', width: 150, fixed: 'left' },
-        { title: t('持卡人姓名'), key: 'cardHolderName', align: 'center', width: 150 },
-        { title: t('银行卡号'), key: 'bankCardNo', align: 'center', width: 200 },
-        { title: t('银行名称'), key: 'bankName', align: 'center', width: 150 },
+        { title: t('持卡人姓名'), key: 'cardholderName', align: 'center', width: 150 },
+        { title: t('银行卡号'), key: 'cardNumber', align: 'center', width: 200 },
+        { title: t('银行名称'), key: 'banks', align: 'center', width: 150 },
         {
             title: t('默认卡片'),
-            key: 'defaultCardType',
+            key: 'defaultOption',
             align: 'center',
             width: 100,
             fixed: 'right',
             render(row: any) {
-                return row.defaultCardType === 1 ? t('是') : t('否');
+                return row.defaultOption === 1 ? t('是') : t('否');
             },
         },
     ];
