@@ -93,7 +93,7 @@
             <n-button class="w-48%" @click="handleBack">
                 {{ $t('返回登录') }}
             </n-button>
-            <n-button class="w-48%" :loading="loading" type="primary" @click="handleLogin">
+            <n-button class="w-48%" :loading="loading" type="info" @click="handleLogin">
                 {{ $t('登录') }}
             </n-button>
         </div>

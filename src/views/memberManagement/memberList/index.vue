@@ -1,4 +1,9 @@
 <script lang="tsx" setup>
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList, usePhoneList } from '@/hooks';
+    import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
+    import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import usePermission from '@/hooks/usePermission';
     import {
         memberClearTurnover,
         memberResetLoginPassword,
@@ -7,11 +12,6 @@
         queryMemberList,
         updateMemberStatus,
     } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList, usePhoneList } from '@/hooks';
-    import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
-    import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
-    import usePermission from '@/hooks/usePermission';
 
     const { t } = useI18n();
     const router = useRouter();

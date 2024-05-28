@@ -67,7 +67,7 @@
         initParams();
         params.value.detailsList = langStore.getlanguageLabel.map(item => {
             return {
-                languageCode: item.langCode,
+                languageCode: item.languageCode,
                 messageTitle: '',
                 messageContent: '',
             };
@@ -77,17 +77,18 @@
         generateParams();
         if (params.value.detailsList) {
             params.value.detailsList = langStore.getlanguageLabel.map(item => {
-                const curItemDetail = params.value.detailsList && params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.langCode);
+                const curItemDetail =
+                    params.value.detailsList && params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.languageCode);
 
                 if (curItemDetail) {
                     return {
-                        languageCode: item.langCode,
+                        languageCode: item.languageCode,
                         messageTitle: curItemDetail.messageTitle,
                         messageContent: curItemDetail.messageContent,
                     };
                 } else {
                     return {
-                        languageCode: item.langCode,
+                        languageCode: item.languageCode,
                         messageTitle: '',
                         messageContent: '',
                     };

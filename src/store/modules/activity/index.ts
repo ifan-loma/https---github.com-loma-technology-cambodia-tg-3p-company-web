@@ -2,12 +2,9 @@ import { defineStore } from 'pinia';
 import { postactivityActiveList } from '@/api';
 
 export const useActivityStore = defineStore('activityStore', {
-    persist: {
-        paths: ['activity'],
-    },
     state() {
         return {
-            activeActivities: [] as any[],
+            activeActivities: [] as Request_API.activityActiveListsRes[],
         };
     },
     getters: {
@@ -16,8 +13,7 @@ export const useActivityStore = defineStore('activityStore', {
     actions: {
         async getMerchantMappedActivities() {
             const { datas } = await postactivityActiveList();
-
-            this.activeActivities = datas.activityList || [];
+            this.activeActivities = datas || [];
         },
     },
 });

@@ -25,13 +25,12 @@
     };
 </script>
 <template>
-    <div class="right-100 absolute">
+    <div class="right-40 absolute overflow-hidden">
         <n-dropdown :options="options" trigger="hover" :value="language" :on-select="handleSelect">
-            <n-button>
+            <n-button tertiary circle type="info">
                 <template #icon>
-                    <TheIcon class="cursor-pointer" icon="ant-design:translation-outlined" :size="22" />
+                    <TheIcon class="cursor-pointer rounded-50 overflow-hidden" icon="ant-design:translation-outlined" :size="22" />
                 </template>
-                {{ options.filter(item => item.key === language)[0].label }}
             </n-button>
         </n-dropdown>
     </div>

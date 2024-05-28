@@ -31,7 +31,7 @@
         removedTime: '',
         isRedirect: 1,
         redirectTypeId: 1,
-        redirectUrl: null,
+        redirectBaseUrl: null,
         carouselImagePath: '',
         status: 1,
         carouselCategory: 1,
@@ -78,7 +78,7 @@
                     message: t('请输入'),
                 },
             ],
-            redirectUrl: [
+            redirectBaseUrl: [
                 {
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
@@ -131,8 +131,8 @@
     };
 
     const handleRedirectType = async (val: number) => {
-        params.value.redirectUrl = null;
-        if (val === 1) {
+        params.value.redirectBaseUrl = null;
+        if (val === 101) {
             setLoading(true);
             try {
                 const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
@@ -144,7 +144,7 @@
             } finally {
                 setLoading(false);
             }
-        } else if (val === 4) {
+        } else if (val === 102) {
             setLoading(true);
             try {
                 const { datas } = await postqueryactivitiesList({ params: {} });
@@ -236,16 +236,16 @@
                         @update:value="handleRedirectType" />
                 </n-form-item>
                 <n-form-item
-                    :label="params.redirectTypeId === 1 ? $t('游戏') : params.redirectTypeId === 4 ? $t('活动') : $t('URL链接')"
+                    :label="params.redirectTypeId === 101 ? $t('游戏') : params.redirectTypeId === 102 ? $t('活动') : $t('URL链接')"
                     path="redirectUrl">
                     <n-select
                         v-if="[1, 4].includes(params.redirectTypeId)"
-                        v-model:value="params.redirectUrl"
+                        v-model:value="params.redirectBaseUrl"
                         :options="optionList"
                         :loading="loading"
                         :label-field="params.redirectTypeId === 1 ? 'categoryNameCn' : 'activeName'"
-                        value-field="redirectUrl" />
-                    <CustomInput v-else v-model:value="params.redirectUrl" />
+                        value-field="redirectBaseUrl" />
+                    <CustomInput v-else v-model:value="params.redirectBaseUrl" />
                 </n-form-item>
             </div>
             <n-grid :cols="24" :x-gap="12">
