@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia';
 import { postfindSysLanguageList } from '@/api';
+import { defineStore } from 'pinia';
 
 export const useLangStore = defineStore('langStore', {
     persist: {

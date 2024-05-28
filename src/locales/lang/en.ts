@@ -612,6 +612,8 @@ const enlang = {
     绑定HUIONE账号数量: 'Binding the number of Huione accounts',
     账号备注: 'Account Remark',
     绑定虚拟币账号数量: 'Number of virtual currency accounts',
+    当前默认上限比例: 'Current default cap rate',
+    修改比例: 'Modification ratio',
 };
 
 export { enlang };
