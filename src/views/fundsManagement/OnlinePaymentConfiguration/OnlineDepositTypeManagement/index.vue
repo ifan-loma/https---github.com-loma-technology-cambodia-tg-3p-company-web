@@ -4,7 +4,9 @@
     import { addEditModal } from './components';
     import { onlineDepositTypeList, changeStatusOfOnlineDepositType } from '@/api';
     import { useList, useCurrencySelectList, useDepositTypeSelectList, useDepositTabSelectList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
 
+    const { hasPermission } = usePermission();
     const { t } = useI18n();
     const { currencySelectList } = useCurrencySelectList();
     const { depositTypeSelectList, _useDepositTypeSelectList } = useDepositTypeSelectList();
@@ -52,10 +54,10 @@
     };
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         console.log('status', row.status);
         if (row.status) {
             const dialog = window.$dialog?.error({
@@ -219,7 +221,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="primary" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

@@ -93,7 +93,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        status: boolean;
+        enabled: boolean;
         iconurl: string;
         subMenus: menuResult;
         roleId: number;
@@ -121,7 +121,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        status: boolean;
+        enabled: boolean;
         iconurl: string;
         id?: number | null;
     }
@@ -304,9 +304,18 @@ declare namespace Request_API {
     }
 
     interface languageListVos {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        isEnabled: null;
         langId: number;
+        languageCode: string;
+        languageIcon: null;
         languageName: string;
-        langCode: string;
+        merchantId: number;
+        remarks: null;
+        updatedBy: string;
+        updatedTime: string;
     }
     interface sysLanguageListRes extends ModelInterface {
         languageListVos: languageListVos[];
@@ -1848,7 +1857,6 @@ declare namespace Request_API {
     interface memberCheckParams {
         pageNum: number;
         pageSize: number;
-        checkType: number; //反查类型(1-ip 2-bankCard)
         checkValue: string; //反查值
     }
     interface memberCheckResult {
@@ -2122,17 +2130,17 @@ declare namespace Request_API {
         memberAccount: string;
         orderNumber: string;
         channelOrderNumber: string;
-        rechargeChannels: number;
-        rechargeStatus: number;
+        rechargeChannels: number | string;
+        rechargeStatus: number | string;
         rechargeAmountMin: string;
         rechargeAmountMax: string;
-        rechargeMethod: number;
+        rechargeMethod: number | string;
         fromDate: string;
         toDate: string;
         pageNum: number;
         pageSize: number;
         timeFrame: number;
-        source: number;
+        source: number | string;
     }
 
     interface queryListAgencyPageResult {
@@ -2164,5 +2172,10 @@ declare namespace Request_API {
     interface mobileAgentMerchantParams {
         baseId: number;
         receiveTransferId: number;
+    }
+
+    interface activityActiveListsRes {
+        activityName: string;
+        activityId: number;
     }
 }

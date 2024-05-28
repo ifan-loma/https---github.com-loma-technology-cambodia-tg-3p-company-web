@@ -19,6 +19,7 @@
         endDate: getToday().endDate,
         pageNum: 1,
         pageSize: 20,
+        agentId: null,
     });
     const dataType = ref('today');
     const showClearModel = ref(false);

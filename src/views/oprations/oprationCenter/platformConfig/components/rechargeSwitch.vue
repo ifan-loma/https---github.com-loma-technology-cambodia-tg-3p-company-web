@@ -54,7 +54,7 @@
                     <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t(' 站点名称')" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="postData" :loading="loading">
+                    <n-button type="success" @click="postData" :loading="loading" v-auth="'rechargeSwitch'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

@@ -10,7 +10,7 @@
     import { useList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
 
-    const { t, locale } = useI18n();
+    const { t } = useI18n();
 
     const router = useRouter();
 
@@ -144,7 +144,7 @@
                     <NSpace justify="center">
                         <IconButton
                             text={t('查看')}
-                            auth="details"
+                            auth="detail"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
                             onClick={() =>

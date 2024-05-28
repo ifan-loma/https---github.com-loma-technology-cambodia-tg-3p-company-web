@@ -13,6 +13,10 @@
         putupdateStatusAgent,
     } from '@/api';
 
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
+
     const { t } = useI18n();
 
     const params = ref<Request_API.FindMerchanAgenttListParams>({
@@ -180,6 +184,7 @@
                                 icon="ant-design:swap-outlined"
                                 type="info"
                                 onClick={() => transferubordinateHandle(rowData, 4)}
+                                auth="transferubordinate"
                             />
                         ) : null}
                         {rowData.agentType == 5 ? (
@@ -189,6 +194,7 @@
                                 icon="ant-design:dollar-circle-outlined"
                                 type="success"
                                 onClick={() => setCommissionShareRatioHandle(rowData)}
+                                auth="commissionShareRatio"
                             />
                         ) : null}
 
@@ -198,6 +204,7 @@
                             icon="ant-design:merge-outlined"
                             type="info"
                             onClick={() => transferubordinateHandle(rowData, 0)}
+                            auth="transferubordinate"
                         />
                         <IconButton
                             disabled={rowData.isDel}
@@ -205,6 +212,7 @@
                             icon="ant-design:delete-outlined"
                             type="error"
                             onClick={() => deletehandle(rowData)}
+                            auth="delete"
                         />
                         <IconButton
                             disabled={rowData.isDel}
@@ -212,6 +220,7 @@
                             icon="ant-design:profile"
                             type="warning"
                             onClick={() => handleShowDetails(rowData)}
+                            auth="detail"
                         />
                     </NSpace>
                 );
@@ -262,6 +271,10 @@
     };
 
     const handleStatus = async (rowData: { id: number; userId: number; status: boolean; loading: boolean; isDel: boolean }) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loading = true;
         console.log('idd', rowData.id);
         try {
@@ -274,6 +287,10 @@
     };
 
     const handleGoogleStatus = async (rowData: { userId: number; twoFaEnabled: boolean; loadingGoogle: boolean; isDel: boolean }) => {
+        if (!hasPermission('googleCodeSwitch')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loadingGoogle = true;
         try {
             await putupdateGoogleVerificationCodeAgent({
@@ -383,31 +400,31 @@
             </n-form-item>
         </n-space>
         <n-space inline class="mb-10" justify="start">
-            <n-button type="info" @click="resetPasswordHandle">
+            <n-button type="info" @click="resetPasswordHandle" v-auth="'resetPassword'">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 {{ $t('重置密码') }}
             </n-button>
-            <n-button type="info" @click="resetGoogleCodeHandle">
+            <n-button type="info" @click="resetGoogleCodeHandle" v-auth="'resetGoogleCode'">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" :size="16" />
                 </template>
                 {{ $t('重置谷歌验证码') }}
             </n-button>
-            <n-button type="info" @click="createAgentHandle">
+            <n-button type="info" @click="createAgentHandle" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-outlined" :size="16" />
                 </template>
                 {{ $t('创建代理') }}
             </n-button>
-            <n-button type="primary" :loading="searchLoading" @click="handleQuery">
+            <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button type="warning" :loading="resetLoading" @click="handleReset">
+            <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

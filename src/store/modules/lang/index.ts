@@ -18,7 +18,7 @@ export const useLangStore = defineStore('langStore', {
     actions: {
         async getLanguageList() {
             const { datas } = await postfindSysLanguageList({});
-            this.languageLabelList = datas.languageListVos || [];
+            this.languageLabelList = datas || [];
         },
 
         setLanguage(language: string) {

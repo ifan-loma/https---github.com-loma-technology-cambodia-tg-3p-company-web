@@ -8,9 +8,10 @@
         registrationActivityTemplate,
     } from './components';
 
-    import { useActivityStore } from '@/store';
+    import { useAcitvityList } from '@/hooks';
 
-    const activityStore = useActivityStore();
+    const { acitvitiesList } = useAcitvityList();
+
     const router = useRoute();
     const activityType = ref(Number(router.query.activityType) || '');
 
@@ -65,9 +66,7 @@
     // ]);
 
     const computedTabs = computed(() =>
-        activityType.value
-            ? activityStore.getactivityActiveList.filter(tab => tab.activityId === Number(activityType.value))
-            : activityStore.getactivityActiveList,
+        activityType.value ? acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value)) : acitvitiesList.value,
     );
 </script>
 <template>

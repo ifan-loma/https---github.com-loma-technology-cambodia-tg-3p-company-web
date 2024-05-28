@@ -5,7 +5,7 @@ export default function useRedirectList() {
 
     const _getRedirectListing = async () => {
         const { datas } = await getRedirectListing();
-        redirectList.value = datas ? datas.data : [];
+        redirectList.value = datas ? datas : [];
     };
 
     _getRedirectListing();

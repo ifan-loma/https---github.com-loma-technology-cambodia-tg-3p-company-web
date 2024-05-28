@@ -1,11 +1,13 @@
 <script lang="tsx" setup>
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, useAcitvityList } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
-    import { useActivityStore } from '@/store';
 
-    const activityStore = useActivityStore();
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
+    const { acitvitiesList } = useAcitvityList();
     const router = useRouter();
 
     const { t } = useI18n();
@@ -30,10 +32,15 @@
     });
 
     const activityActiveListOption = computed(() => {
-        return [{ activityName: t('全部'), activityId: '' }, ...activityStore.getactivityActiveList];
+        return [{ activityName: t('全部'), activityId: '' }, ...acitvitiesList.value];
     });
 
     const handleStatus = async (rowData: Request_API.activityListResult) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
+
         rowData.loading = true;
         try {
             await postupdateActivityStatus({ params: { activeId: rowData.activeId, status: Number(!rowData.status) } });
@@ -66,7 +73,7 @@
             width: 200,
             align: 'center',
             render(row) {
-                return activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName ?? '-';
+                return acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName ?? '-';
             },
         },
         {
@@ -163,7 +170,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            disabled={!activityStore.getactivityActiveList.find(item => item.activityId === row.activeType)?.activityName}
+                            disabled={!acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName}
                             text={t('编辑')}
                             icon="ant-design:edit-outlined"
                             type="primary"

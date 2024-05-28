@@ -5,6 +5,9 @@
     import { useList } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
     import { useLangStore } from '@/store';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
     const langStore = useLangStore();
@@ -53,6 +56,10 @@
     });
 
     const _updateMerchantAnnouncementConfigStatus = async (id: number, status: boolean) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         if (status) {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
@@ -94,14 +101,14 @@
         const dynamicColumns = langStore.getlanguageLabel?.map(item => {
             return {
                 title: t(item.languageName) + ' ' + t('标题'),
-                key: item.langCode,
+                key: item.languageCode,
                 align: 'center',
                 width: 150,
                 ellipsis: {
                     tooltip: true,
                 },
                 render(row: any) {
-                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.langCode);
+                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
                     return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
                 },
             };
@@ -163,7 +170,7 @@
                         <NSpace justify="center">
                             <IconButton
                                 text={t('查看')}
-                                auth="details"
+                                auth="detail"
                                 icon="ant-design:folder-view-outlined"
                                 type="warning"
                                 onClick={() => {
@@ -187,7 +194,6 @@
                                     icon="ant-design:close-circle-filled"
                                     type="error"
                                     onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, false)}
-                                    auth="delete"
                                 />
                             ) : (
                                 <IconButton
@@ -195,7 +201,6 @@
                                     icon="ant-design:check-circle-filled"
                                     type="success"
                                     onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, true)}
-                                    auth="delete"
                                 />
                             )}
                             <IconButton

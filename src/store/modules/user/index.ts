@@ -15,7 +15,7 @@ export const useUserStore = defineStore('userStore', {
     state() {
         return {
             JWT: getToken(),
-            upLoadUrl: `${window.BASE_URL}/api-file/files/files-anon`,
+            upLoadUrl: `${window.BASE_URL}/merchant-backend-center/files/files-anon`,
             upLoadImgUrl: `${window.BASE_URL}/api-file/files/uploadImage`,
             templateupLoadUrl: `${window.BASE_URL}/merchant-backend-center/merchant/active/upload/file`,
             region: '',

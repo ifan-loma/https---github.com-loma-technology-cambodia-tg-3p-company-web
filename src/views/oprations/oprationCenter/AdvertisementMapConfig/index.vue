@@ -7,8 +7,11 @@
     import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList, useCarouselList, useRedirectList } from '@/hooks';
-    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd } from '@/api';
+    import { useList, useRedirectList } from '@/hooks';
+    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd, getCarouselArea } from '@/api';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -28,7 +31,6 @@
     const initParams = {
         page: 1,
         limit: 20,
-
         carouselName: '',
         updatedBy: '',
         createdBy: '',
@@ -51,7 +53,8 @@
         status: '',
         carouselAreaId: '',
     });
-    const { crouselList } = useCarouselList();
+    const crouselList = ref<Request_API.carouselAreaRes[]>([]);
+
     const { redirectList } = useRedirectList();
 
     const redirectListOptions = computed(() => {
@@ -107,6 +110,10 @@
         ],
     });
     const handleStatus = async (rowData: Request_API.advertisementRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
         rowData.loading = true;
         try {
             await postupdateStatusAd({ params: { id: rowData.id, status: Number(!rowData.status) } });
@@ -259,6 +266,7 @@
                             icon="ant-design:delete-outlined"
                             type="error"
                             onClick={() => handleMap.delete({ params: { id: row.id } })}
+                            auth="delete"
                         />
                     </NSpace>
                 );
@@ -266,10 +274,18 @@
         },
     ];
 
+    const _getCarouselArea = async () => {
+        const { datas } = await getCarouselArea();
+        console.log(datas);
+        crouselList.value = datas ? datas : [];
+    };
+
     const change = (val: number) => {
         params.value = { ...initParams, carouselCategory: val };
         getData();
     };
+
+    _getCarouselArea();
 </script>
 
 <template>
@@ -328,7 +344,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()">
+            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>

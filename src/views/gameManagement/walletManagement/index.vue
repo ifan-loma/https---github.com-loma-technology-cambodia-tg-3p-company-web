@@ -148,7 +148,7 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <editModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
+        <editModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 

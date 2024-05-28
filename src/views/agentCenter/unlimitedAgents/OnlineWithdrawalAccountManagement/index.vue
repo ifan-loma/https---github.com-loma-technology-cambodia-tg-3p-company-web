@@ -12,12 +12,16 @@
     import { useList } from '@/hooks';
     import { DataTableColumns, NSpace, NSwitch, NButton } from 'naive-ui';
     import { unbind } from './components';
+    import usePermission from '@/hooks/usePermission';
+
+    const { hasPermission } = usePermission();
+
     const { t } = useI18n();
 
     const statusList = [
         { value: '', label: t('全部') },
-        { value: '1', label: t('启用中') },
-        { value: '0', label: t('禁用中') },
+        { value: '1', label: t('启用') },
+        { value: '0', label: t('禁用') },
     ];
 
     const protocolList = [
@@ -134,7 +138,7 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!row.status} loading={row.loading} onUpdateValue={async () => handleStatus(row)}>
-                            {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}
+                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
                 );
@@ -156,6 +160,7 @@
                             onClick={() => {
                                 handleShowModal(row);
                             }}
+                            auth={'unbind'}
                         />
                     </NSpace>
                 ) : null;
@@ -163,6 +168,11 @@
         },
     ];
     const handleStatus = async (rowData: Request_API.OnlineWithdrawalAccountManagementRes) => {
+        if (!hasPermission('status')) {
+            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            return;
+        }
+
         rowData.loading = true;
         try {
             await postupdateFinanciaOfflineDisbursement({ params: { id: Number(rowData.id), status: Number(!rowData.status) } });
@@ -189,19 +199,22 @@
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.agentName" :placeholder="$t('请输入代理账号')" />
             </n-form-item>
+        </n-space>
+        <n-space inline class="mb-10">
             <n-form-item :label="$t('账号类型')" label-placement="left" :show-feedback="false">
                 <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.accountType" :options="accountTypeList" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('账号状态')" label-placement="left" :show-feedback="false">
                 <n-select :placeholder="$t('请选择账号类型')" v-model:value="params.status" :options="statusList" class="w-160" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

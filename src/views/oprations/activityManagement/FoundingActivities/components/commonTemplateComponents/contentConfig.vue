@@ -19,10 +19,10 @@
     const generateParamsArray = () => {
         if (props.curItemdetail.activeDetails) {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
-                const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.langCode);
+                const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
-                    language: item.langCode,
+                    language: item.languageCode,
                     name: item.languageName,
                     detail: detailsValue,
                 };
@@ -30,7 +30,7 @@
         } else {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
                 return {
-                    language: item.langCode,
+                    language: item.languageCode,
                     name: item.languageName,
                     detail: '',
                 };
@@ -48,6 +48,8 @@
     };
 
     generateParamsArray();
+
+    console.log(langStore);
 
     watch(() => params.value, updateParentData, { deep: true });
 

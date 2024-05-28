@@ -134,7 +134,6 @@ export default function useList<T, k, U = any>({
         } finally {
             resetLoading.value = false;
         }
-        console.log('params', params);
     };
 
     const handleExporttable = async (fileName: string) => {

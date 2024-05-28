@@ -160,7 +160,13 @@
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
-                            <IconButton text={t('每日结算明细')} icon="ant-design:profile" type="warning" onClick={() => viewDetails(rowData)} />
+                            <IconButton
+                                text={t('每日结算明细')}
+                                icon="ant-design:profile"
+                                type="warning"
+                                onClick={() => viewDetails(rowData)}
+                                auth="detail"
+                            />
                         </NSpace>
                     );
                 },
@@ -314,49 +320,59 @@
             </n-form-item>
         </n-space>
         <n-space inline class="mb-10">
-            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
+            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('今日') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
+            <n-button
+                type="info"
+                :secondary="dataType !== 'yesterday'"
+                @click="getDataList('yesterday')"
+                :loading="yesterdayLoading"
+                v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('昨日') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
+            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('本周') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
+            <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('上周') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
+            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('本月') }}
             </n-button>
-            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
+            <n-button
+                type="info"
+                :secondary="dataType !== 'lastMonth'"
+                @click="getDataList('lastMonth')"
+                :loading="lastMonthLoading"
+                v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('上月') }}
             </n-button>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>

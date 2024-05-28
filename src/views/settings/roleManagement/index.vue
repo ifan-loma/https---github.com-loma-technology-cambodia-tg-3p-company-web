@@ -65,8 +65,20 @@
             render(rowData) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="primary" onClick={() => handleShowModal(rowData)} />
-                        <IconButton text={t('删除')} icon="ant-design:delete-outlined" type="error" onClick={() => handleMap.delete(rowData.id)} />
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            onClick={() => handleShowModal(rowData)}
+                            auth="edit"
+                        />
+                        <IconButton
+                            text={t('删除')}
+                            icon="ant-design:delete-outlined"
+                            type="error"
+                            onClick={() => handleMap.delete(rowData.id)}
+                            auth="delete"
+                        />
                     </NSpace>
                 );
             },

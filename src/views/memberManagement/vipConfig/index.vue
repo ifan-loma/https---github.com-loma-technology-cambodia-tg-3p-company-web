@@ -10,11 +10,15 @@
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
     import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
 
+    import usePermission from '@/hooks/usePermission';
+
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
     const loading = ref(false); //表格LOADING
     const btnLoading = ref(false); //保存配置LOADING
     const switchLoading = ref(false); //控制语言总开关保存配置LOADING
+
+    const { hasPermission } = usePermission();
 
     const rules = {
         dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入每日奖励打码倍率') }],
@@ -195,6 +199,10 @@
 
     const columns = createColumns({
         handleUpdateValue: async (rowData: Request_API.configurations) => {
+            if (!hasPermission('displaySwitch')) {
+                window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+                return;
+            }
             rowData.loading = true;
             try {
                 await vipManagementConfigPut({ params: rowData });
@@ -335,7 +343,7 @@
                 <CustomEditor v-model:value="item.content" />
             </n-form-item>
             <n-form-item>
-                <n-button type="info" @click="saveConfig" :loading="btnLoading">
+                <n-button type="info" @click="saveConfig" :loading="btnLoading" v-auth="'save'">
                     <template #icon>
                         <TheIcon icon="ant-design:save-outlined" :size="16" />
                     </template>

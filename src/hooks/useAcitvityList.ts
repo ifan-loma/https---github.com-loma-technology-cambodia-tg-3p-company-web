@@ -1,14 +1,13 @@
-import { geteventAcitivity } from '@/api';
+import { useActivityStore } from '@/store';
 
 export default function useAcitvityList() {
-    const acitvitiesList = ref<any[]>([]);
+    const activeListStore = useActivityStore();
 
-    const _geteventAcitivity = async () => {
-        const { datas } = await geteventAcitivity({ params: {} });
-        acitvitiesList.value = datas.data || [];
-    };
+    const acitvitiesList = computed(() => activeListStore.getactivityActiveList);
 
-    _geteventAcitivity();
+    if (!acitvitiesList.value.length) {
+        activeListStore.getMerchantMappedActivities();
+    }
 
     return {
         acitvitiesList,
