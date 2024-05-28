@@ -1,68 +1,33 @@
-<script lang="tsx">
-    export default {
-        name: 'adConfig',
-    };
-</script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addEditModal } from './components';
+    import { getCarouselAreaList, postDeleteAd, postqueryfindAllAds, postupdateStatusAd } from '@/api';
+    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
     import { useList, useRedirectList } from '@/hooks';
-    import { postqueryfindAllAds, postDeleteAd, postupdateStatusAd, getCarouselArea } from '@/api';
     import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
-    interface Params {
-        page: number;
-        limit: number;
-        carouselCategory: number;
-        carouselName: string;
-        updatedBy: string;
-        createdBy: string;
-        timeLimitType: string | number;
-        isRedirect: string | number;
-        redirectTypeId: string | number;
-        status: string | number;
-        carouselAreaId: string | number;
-    }
-    const initParams = {
-        page: 1,
-        limit: 20,
-        carouselName: '',
-        updatedBy: '',
-        createdBy: '',
-        timeLimitType: '',
-        isRedirect: '',
-        redirectTypeId: '',
-        status: '',
-        carouselAreaId: '',
-    };
-    const params = ref({
+    const params = ref<Request_API.advertisementParams>({
         pageNum: 1,
         pageSize: 20,
-        carouselCategory: 1,
+        merchantId: '',
+        carouselCategory: 1, //1-APP,2-H5,3-PC (category defined for frontend panel)
+        carouselAreaId: '',
         carouselName: '',
-        updatedBy: '',
-        createdBy: '',
-        timeLimitType: '',
-        isRedirect: '',
+        timeLimitType: '', //1-Limited Time, 2-Permanent Time
+        isRedirect: '', //1-redirect to URL,0-not redirect
         redirectTypeId: '',
         status: '',
-        carouselAreaId: '',
+        createdBy: '',
+        updatedBy: '',
     });
     const crouselList = ref<Request_API.carouselAreaRes[]>([]);
 
     const { redirectList } = useRedirectList();
 
-    const redirectListOptions = computed(() => {
-        return [{ redirectTypeName: t('全部'), id: '' }, ...redirectList.value];
-    });
-    const crouselListOptions = computed(() => {
-        return [{ areaName: t('全部'), id: '' }, ...crouselList.value];
-    });
     const tabs = [
         { name: 'APP端', label: t('APP端'), id: 1 },
         { name: 'H5端', label: t('H5端'), id: 2 },
@@ -97,7 +62,7 @@
         handleReset,
         getData,
         handleMap,
-    } = useList<Params, Request_API.advertisementRes>({
+    } = useList<Request_API.advertisementParams, Request_API.advertisementRes>({
         params,
         queryMethod: postqueryfindAllAds,
         handleOptions: [
@@ -116,9 +81,8 @@
         }
         rowData.loading = true;
         try {
-            await postupdateStatusAd({ params: { id: rowData.id, status: Number(!rowData.status) } });
+            await postupdateStatusAd({ params: { id: rowData.id, status: !rowData.status } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.status = !rowData.status;
         } finally {
             rowData.loading = false;
         }
@@ -127,7 +91,7 @@
         {
             title: t('轮播图区域'),
             key: 'carouselAreaId',
-            width: 150,
+            width: 120,
             align: 'center',
             fixed: 'left',
             render(row) {
@@ -138,13 +102,13 @@
         {
             title: t('轮播图名称'),
             key: 'carouselName',
-            width: 150,
+            width: 120,
             align: 'center',
         },
         {
             title: t('轮播图时效'),
             key: 'timeLimitType',
-            width: 150,
+            width: 120,
             align: 'center',
             render(row) {
                 return row.timeLimitType === 1 ? (
@@ -161,14 +125,14 @@
         {
             title: t('轮播图上架时间'),
             key: 'addedTime',
-            width: 200,
+            width: 170,
             align: 'center',
             sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),
         },
         {
             title: t('轮播图下架时间'),
             key: 'removedTime',
-            width: 200,
+            width: 170,
             align: 'center',
             sorter: (a, b) => (a.removedTime < b.removedTime ? -1 : 1),
         },
@@ -192,7 +156,7 @@
         {
             title: t('跳转目标'),
             key: 'redirectUrl',
-            width: 200,
+            width: 120,
             align: 'center',
             ellipsis: {
                 tooltip: true,
@@ -201,7 +165,7 @@
         {
             title: t('状态'),
             key: 'status',
-            width: 150,
+            width: 120,
             align: 'center',
             render(row) {
                 return (
@@ -222,32 +186,32 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.carouselImagePath}></CustomImage>;
+                return <CustomImage src={row.carouselImagePath} width="40" height="40"></CustomImage>;
             },
         },
         {
             title: t('创建人'),
             key: 'createdBy',
-            width: 150,
+            width: 120,
             align: 'center',
         },
         {
             title: t('创建时间'),
             key: 'createdTime',
-            width: 200,
+            width: 170,
             align: 'center',
             sorter: (a, b) => (a.createdTime > b.createdTime ? 1 : -1),
         },
         {
             title: t('最近操作人'),
             key: 'updatedBy',
-            width: 150,
+            width: 120,
             align: 'center',
         },
         {
             title: t('最近操作时间'),
             key: 'updatedTime',
-            width: 200,
+            width: 170,
             align: 'center',
             sorter: (a, b) => (a.updatedTime < b.updatedTime ? -1 : 1),
         },
@@ -255,7 +219,7 @@
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 100,
+            width: 120,
             fixed: 'right',
             render(row) {
                 return (
@@ -274,18 +238,26 @@
         },
     ];
 
+    const redirectListOptions = computed(() => {
+        return [{ redirectTypeName: t('全部'), id: '' }, ...redirectList.value];
+    });
+
+    const crouselListOptions = computed(() => {
+        return [{ areaName: t('全部'), id: '' }, ...crouselList.value];
+    });
+
     const _getCarouselArea = async () => {
-        const { datas } = await getCarouselArea();
-        console.log(datas);
+        const { datas } = await getCarouselAreaList();
         crouselList.value = datas ? datas : [];
     };
 
     const change = (val: number) => {
-        params.value = { ...initParams, carouselCategory: val };
+        params.value.carouselCategory = val;
         getData();
     };
-
-    _getCarouselArea();
+    onMounted(() => {
+        _getCarouselArea();
+    });
 </script>
 
 <template>

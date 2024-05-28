@@ -1,19 +1,34 @@
+/*
+ * @Author: your name
+ * @Date: 2024-05-28 10:18:58
+ * @LastEditors: your name
+ * @LastEditTime: 2024-05-28 14:52:37
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\oprations\advertisementMapConfig.ts
+ */
 import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
-export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+//获取轮播图区域列表
+export const getCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({
+    url: PREFIX + '/advertisement/area/listing',
+    method: 'get',
+});
+//广告图配置列表查询
+export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.advertisementParams>({
     url: PREFIX + 'advertisement/findAll',
+    method: 'post',
+});
+
+//修改广告图状态
+export const postupdateStatusAd = makeRequest<any>({
+    url: PREFIX + 'advertisement/update/status',
     method: 'post',
 });
 
 export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
     url: PREFIX + 'advertisement/action/delete',
-    method: 'post',
-});
-
-export const postupdateStatusAd = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'advertisement/action/status',
     method: 'post',
 });
 
@@ -34,10 +49,5 @@ export const postquerygameCategoryDropDown = makeRequest<any, any>({
 
 export const getRedirectListing = makeRequest<Request_API.redirectListRes[]>({
     url: PREFIX + 'advertisement/redirect/listing',
-    method: 'get',
-});
-
-export const getCarouselArea = makeRequest<Request_API.carouselAreaRes[]>({
-    url: PREFIX + 'advertisement/area/listing',
     method: 'get',
 });

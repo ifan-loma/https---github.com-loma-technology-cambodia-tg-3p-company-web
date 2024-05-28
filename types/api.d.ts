@@ -50,12 +50,19 @@ declare namespace Request_API {
         confirmPassword?: string;
     }
 
-    interface roleResultParams {
-        limit: number;
-        page: number;
-        name?: string | null;
-        searchKey?: string;
-        type?: number;
+    interface advertisementParams {
+        pageNum: number;
+        pageSize: number;
+        merchantId: number | string;
+        carouselCategory: number;
+        carouselAreaId: number | string;
+        carouselName: string;
+        timeLimitType: number | string;
+        isRedirect: string;
+        redirectTypeId: number | string;
+        status: string;
+        createdBy: string;
+        updatedBy: string;
     }
 
     interface roleResult {
