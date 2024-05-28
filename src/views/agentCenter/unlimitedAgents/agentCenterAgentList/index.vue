@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-06 10:32:52
  * @LastEditors: your name
- * @LastEditTime: 2024-04-10 09:28:34
+ * @LastEditTime: 2024-04-18 10:11:46
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\index.vue
 -->
@@ -116,12 +116,6 @@
                 minWidth: 120,
             },
             {
-                title: t('注册时间'),
-                key: 'registeredTime',
-                align: 'center',
-                width: 200,
-            },
-            {
                 title: t('创建人'),
                 key: 'createdBy',
                 align: 'center',
@@ -132,6 +126,12 @@
                 key: 'createTime',
                 align: 'center',
                 width: 170,
+            },
+            {
+                title: t('注册时间'),
+                key: 'registeredTime',
+                align: 'center',
+                width: 200,
             },
             {
                 title: t('操作'),

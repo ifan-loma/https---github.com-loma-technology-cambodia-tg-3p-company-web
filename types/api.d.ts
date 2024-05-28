@@ -50,12 +50,19 @@ declare namespace Request_API {
         confirmPassword?: string;
     }
 
-    interface roleResultParams {
-        limit: number;
-        page: number;
-        name?: string | null;
-        searchKey?: string;
-        type?: number;
+    interface advertisementParams {
+        pageNum: number;
+        pageSize: number;
+        merchantId: number | string;
+        carouselCategory: number;
+        carouselAreaId: number | string;
+        carouselName: string;
+        timeLimitType: number | string;
+        isRedirect: string;
+        redirectTypeId: number | string;
+        status: string;
+        createdBy: string;
+        updatedBy: string;
     }
 
     interface roleResult {
@@ -1528,21 +1535,23 @@ declare namespace Request_API {
     }
 
     interface configurations {
+        dailyRewards: number;
+        dailyRewardsVisibility: number;
+        depositsPromotion: number;
+        depositsPromotionVisibility: number;
+        flowRelegation: number;
+        flowRelegationVisibility: number;
         id: number;
-        merchantId: number;
-        name: string;
-        vipOne: number;
-        vipTwo: number;
-        vipThree: number;
-        vipFour: number;
-        vipFive: number;
-        vipSix: number;
-        vipSeven: number;
-        vipEight: number;
-        vipNine: number;
-        vipTen: number;
-        displaySwitch: number;
-        loading?: boolean;
+        promotionRewards: number;
+        promotionRewardsVisibility: number;
+        turnoverPromotion: number;
+        turnoverPromotionVisibility: number;
+        vipLevelName: string;
+        loading1: boolean;
+        loading2: boolean;
+        loading3: boolean;
+        loading4: boolean;
+        loading5: boolean;
     }
 
     interface getVipManageconfigRes {

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 11:03:35
  * @LastEditors: your name
- * @LastEditTime: 2024-03-09 14:48:47
+ * @LastEditTime: 2024-04-18 11:39:36
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\commissionRateCap.vue
 -->
@@ -24,7 +24,7 @@
     const { t } = useI18n();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('佣金比例上限')],
+        title: [t('默认佣金比例上限设置')],
     });
 
     const PARAMS = {
@@ -76,12 +76,15 @@
         :on-after-leave="close"
         @submit="submit"
         class="w-500">
-        <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="createAgent">
-            <n-form-item :label="$t('当前默认上限比例')">
-                <span>{{ params.defaultUpperLimit }}</span>
+        <CustomForm ref="formRef" :model="params" :rules="rules" label-placement="top" label-align="left" @handle="createAgent">
+            <n-form-item :label="$t('当前默认上限比例') + ':'">
+                <n-button text type="primary" class="font-bold text-20">{{ params.defaultUpperLimit }}</n-button>
             </n-form-item>
-            <n-form-item :label="$t('修改比例')">
-                <n-input-number v-model:value="params.rate" :placeholder="$t('请输入比例值')" />
+            <n-form-item :label="$t('修改比例') + ':'">
+                <n-input-number v-model:value="params.rate" :min="10" :max="100" :placeholder="$t('请输入比例值')" :show-button="false">
+                    <template #suffix>%</template>
+                </n-input-number>
+                <n-button text type="error" class="ml-8 text-13">*佣金比例范围是1%-99%</n-button>
             </n-form-item>
         </CustomForm>
     </CustomModal>

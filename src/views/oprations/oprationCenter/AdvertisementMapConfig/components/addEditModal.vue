@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal, useLoading } from '@/hooks';
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
+    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { type FormRules } from 'naive-ui';
     // import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
 
     interface Props {
@@ -16,7 +16,7 @@
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
-    const range = ref<any>();
+    const range = ref<any[] | null>(null);
     const range_addedTime = ref(null);
 
     const props = defineProps<Props>();
@@ -40,7 +40,7 @@
     const { t } = useI18n();
     const { loading, setLoading } = useLoading();
 
-    const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
+    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增'), t('编辑')],
     });
     const { formRef, submit, validate } = useCustomForm();
@@ -50,6 +50,7 @@
         { label: t('跳转'), value: 1 },
         { label: t('不跳转'), value: 0 },
     ];
+
     const timeTypeList = [
         { label: t('限时'), value: 1 },
         { label: t('永久'), value: 2 },
@@ -117,13 +118,14 @@
 
     const handleInitParams = () => {
         initParams();
-        range.value = {};
+        range.value = null;
         params.value.carouselCategory = props.carouselCategory;
         handleRedirectType(1);
     };
     const _generateParams = async () => {
         await handleRedirectType(params.value.redirectTypeId);
         generateParams();
+
         params.value.isRedirect = Number(props.curItemdetail.status);
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
@@ -137,10 +139,11 @@
             try {
                 const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
                 optionList.value = datas ? datas : [];
-                const url = props.redirectList.find((item: { id: number }) => item.id === 1).redirectBaseUrl;
-                optionList.value.forEach((item: any) => {
-                    item.redirectUrl = url + item.id;
-                });
+                console.log(props.redirectList);
+                // const url = props.redirectList.find((item: { id: number }) => item.id === 1)?.redirectBaseUrl ?? '';
+                // optionList.value.forEach((item: any) => {
+                //     item.redirectUrl = url + item.id;
+                // });
             } finally {
                 setLoading(false);
             }
