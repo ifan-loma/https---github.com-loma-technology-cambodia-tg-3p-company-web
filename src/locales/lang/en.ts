@@ -637,6 +637,8 @@ const enlang = {
     游戏: 'Game',
     图片上传: 'upload picture',
     '请上传大小不超过1MB格式为png/jpg/jpeg的图片': 'Please upload images in png/jpg/jpeg format no more than 1MB in size',
+    URL链接: 'URL link',
+    确定要删除数据吗: 'Are you sure you want to delete the data?',
 };
 
 export { enlang };

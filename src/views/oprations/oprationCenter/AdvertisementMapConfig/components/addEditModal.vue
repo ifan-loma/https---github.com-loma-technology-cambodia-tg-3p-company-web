@@ -29,7 +29,7 @@
         timeLimitType: 1,
         addedTime: '',
         removedTime: '',
-        isRedirect: 1,
+        isRedirect: true,
         redirectTypeId: 1,
         redirectBaseUrl: null,
         carouselImagePath: '',
@@ -47,8 +47,8 @@
     const { params, generateParams, initParams } = useParams<Request_API.saveUpdateadvertisementParans>(initialParams, props);
 
     const jumpTargetList = [
-        { label: t('跳转'), value: 1 },
-        { label: t('不跳转'), value: 0 },
+        { label: t('跳转'), value: true },
+        { label: t('不跳转'), value: false },
     ];
 
     const timeTypeList = [
@@ -126,7 +126,7 @@
         await handleRedirectType(params.value.redirectTypeId);
         generateParams();
 
-        params.value.isRedirect = Number(props.curItemdetail.status);
+        params.value.isRedirect = props.curItemdetail.isRedirect;
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
@@ -139,7 +139,6 @@
             try {
                 const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
                 optionList.value = datas ? datas : [];
-                console.log(props.redirectList);
                 // const url = props.redirectList.find((item: { id: number }) => item.id === 1)?.redirectBaseUrl ?? '';
                 // optionList.value.forEach((item: any) => {
                 //     item.redirectUrl = url + item.id;

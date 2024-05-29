@@ -638,6 +638,8 @@ const zhlang = {
     游戏: '游戏',
     图片上传: '图片上传',
     '请上传大小不超过1MB格式为png/jpg/jpeg的图片': '请上传大小不超过1MB格式为png/jpg/jpeg的图片',
+    URL链接: 'URL链接',
+    确定要删除数据吗: '确定要删除数据吗',
 };
 
 export { zhlang };

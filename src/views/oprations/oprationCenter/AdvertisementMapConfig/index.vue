@@ -33,20 +33,23 @@
         { name: 'H5端', label: t('H5端'), id: 2 },
         { name: 'PC端', label: t('PC端'), id: 3 },
     ];
+
     const jumpTargetList = [
         { label: t('全部'), value: '' },
         { label: t('跳转'), value: 1 },
         { label: t('不跳转'), value: 0 },
     ];
+
     const timeTypeList = [
         { label: t('全部'), value: '' },
         { label: t('限时'), value: 1 },
         { label: t('永久'), value: 2 },
     ];
+
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { label: t('全部'), value: '' },
+        { label: t('启用'), value: 1 },
+        { label: t('禁用'), value: 0 },
     ];
 
     const {
@@ -69,8 +72,8 @@
             {
                 event: 'delete',
                 asyncFunction: postDeleteAd,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
+                text: t('确定要删除数据吗'),
+                successText: t('操作成功'),
             },
         ],
     });
@@ -81,8 +84,9 @@
         }
         rowData.loading = true;
         try {
-            await postupdateStatusAd({ params: { id: rowData.id, status: !rowData.status } });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            const res = await postupdateStatusAd({ params: { id: rowData.id, status: !rowData.status } });
+            window.$notification?.success({ title: t(res.message), duration: 1000 });
+            rowData.status = !rowData.status;
         } finally {
             rowData.loading = false;
         }
@@ -229,7 +233,7 @@
                             text={t('删除')}
                             icon="ant-design:delete-outlined"
                             type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
+                            onClick={() => handleMap.delete(row.id)}
                             auth="delete"
                         />
                     </NSpace>
