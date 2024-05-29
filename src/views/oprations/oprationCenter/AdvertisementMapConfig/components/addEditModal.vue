@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal, useLoading } from '@/hooks';
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
+    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { type FormRules } from 'naive-ui';
     // import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
 
     interface Props {
@@ -16,7 +16,7 @@
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
-    const range = ref<any>();
+    const range = ref<any[] | null>(null);
     const range_addedTime = ref(null);
 
     const props = defineProps<Props>();
@@ -29,9 +29,9 @@
         timeLimitType: 1,
         addedTime: '',
         removedTime: '',
-        isRedirect: 1,
+        isRedirect: true,
         redirectTypeId: 1,
-        redirectUrl: null,
+        redirectBaseUrl: null,
         carouselImagePath: '',
         status: 1,
         carouselCategory: 1,
@@ -40,16 +40,17 @@
     const { t } = useI18n();
     const { loading, setLoading } = useLoading();
 
-    const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
+    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增'), t('编辑')],
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.saveUpdateadvertisementParans>(initialParams, props);
 
     const jumpTargetList = [
-        { label: t('跳转'), value: 1 },
-        { label: t('不跳转'), value: 0 },
+        { label: t('跳转'), value: true },
+        { label: t('不跳转'), value: false },
     ];
+
     const timeTypeList = [
         { label: t('限时'), value: 1 },
         { label: t('永久'), value: 2 },
@@ -78,7 +79,7 @@
                     message: t('请输入'),
                 },
             ],
-            redirectUrl: [
+            redirectBaseUrl: [
                 {
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
@@ -117,34 +118,35 @@
 
     const handleInitParams = () => {
         initParams();
-        range.value = {};
+        range.value = null;
         params.value.carouselCategory = props.carouselCategory;
         handleRedirectType(1);
     };
     const _generateParams = async () => {
         await handleRedirectType(params.value.redirectTypeId);
         generateParams();
-        params.value.isRedirect = Number(props.curItemdetail.status);
+
+        params.value.isRedirect = props.curItemdetail.isRedirect;
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
     };
 
     const handleRedirectType = async (val: number) => {
-        params.value.redirectUrl = null;
-        if (val === 1) {
+        params.value.redirectBaseUrl = null;
+        if (val === 101) {
             setLoading(true);
             try {
                 const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
                 optionList.value = datas ? datas : [];
-                const url = props.redirectList.find((item: { id: number }) => item.id === 1).redirectBaseUrl;
-                optionList.value.forEach((item: any) => {
-                    item.redirectUrl = url + item.id;
-                });
+                // const url = props.redirectList.find((item: { id: number }) => item.id === 1)?.redirectBaseUrl ?? '';
+                // optionList.value.forEach((item: any) => {
+                //     item.redirectUrl = url + item.id;
+                // });
             } finally {
                 setLoading(false);
             }
-        } else if (val === 4) {
+        } else if (val === 102) {
             setLoading(true);
             try {
                 const { datas } = await postqueryactivitiesList({ params: {} });
@@ -236,16 +238,16 @@
                         @update:value="handleRedirectType" />
                 </n-form-item>
                 <n-form-item
-                    :label="params.redirectTypeId === 1 ? $t('游戏') : params.redirectTypeId === 4 ? $t('活动') : $t('URL链接')"
+                    :label="params.redirectTypeId === 101 ? $t('游戏') : params.redirectTypeId === 102 ? $t('活动') : $t('URL链接')"
                     path="redirectUrl">
                     <n-select
                         v-if="[1, 4].includes(params.redirectTypeId)"
-                        v-model:value="params.redirectUrl"
+                        v-model:value="params.redirectBaseUrl"
                         :options="optionList"
                         :loading="loading"
                         :label-field="params.redirectTypeId === 1 ? 'categoryNameCn' : 'activeName'"
-                        value-field="redirectUrl" />
-                    <CustomInput v-else v-model:value="params.redirectUrl" />
+                        value-field="redirectBaseUrl" />
+                    <CustomInput v-else v-model:value="params.redirectBaseUrl" />
                 </n-form-item>
             </div>
             <n-grid :cols="24" :x-gap="12">
