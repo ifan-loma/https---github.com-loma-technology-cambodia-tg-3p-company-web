@@ -70,7 +70,7 @@ declare namespace Request_API {
         createBy: string;
         createTime: string;
         id: number;
-        name: string;
+        roleName: string;
         remarks: string;
         updatedBy: string;
         updateTime: string;
@@ -80,10 +80,16 @@ declare namespace Request_API {
         dataScope: string;
     }
 
+    interface roleResultParams {
+        name: string | null;
+        pageNum?: number;
+        pageSize?: number;
+    }
+
     interface saveRoleParams {
         menuIds: number[];
         dataScope: string;
-        name: string;
+        roleName: string;
         remarks: string;
     }
 

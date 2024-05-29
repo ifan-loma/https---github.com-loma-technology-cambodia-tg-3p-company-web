@@ -10,8 +10,8 @@
 
     const params = ref<Partial<Request_API.roleResultParams>>({
         name: null,
-        limit: 20,
-        page: 1,
+        pageNum: 1,
+        pageSize: 20,
     });
 
     const menus = ref<Request_API.menuResult[]>([]);
@@ -19,7 +19,7 @@
     const columns: DataTableColumns<Request_API.roleResult> = [
         {
             title: t('角色名称'),
-            key: 'name',
+            key: 'roleName',
             align: 'center',
             width: 150,
             fixed: 'left',
