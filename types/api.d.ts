@@ -58,9 +58,9 @@ declare namespace Request_API {
         carouselAreaId: number | string;
         carouselName: string;
         timeLimitType: number | string;
-        isRedirect: string;
+        isRedirect: number | string;
         redirectTypeId: number | string;
-        status: string;
+        status: boolean | string;
         createdBy: string;
         updatedBy: string;
     }
@@ -1389,7 +1389,7 @@ declare namespace Request_API {
         timeLimitType: number;
         addedTime: string;
         removedTime: string;
-        isRedirect: number;
+        isRedirect: boolean;
         redirectTypeId: number;
         redirectUrl: string | null;
         carouselImagePath: string;

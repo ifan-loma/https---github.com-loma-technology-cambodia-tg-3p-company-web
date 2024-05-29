@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-05-28 14:52:37
+ * @LastEditTime: 2024-05-29 15:16:04
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\oprations\advertisementMapConfig.ts
  */
@@ -15,22 +15,25 @@ export const getCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({
     url: PREFIX + '/advertisement/area/listing',
     method: 'get',
 });
-//广告图配置列表查询
+//广轮播图配置列表查询
 export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.advertisementParams>({
     url: PREFIX + 'advertisement/findAll',
     method: 'post',
 });
 
-//修改广告图状态
+//修改轮播图状态
 export const postupdateStatusAd = makeRequest<any>({
     url: PREFIX + 'advertisement/update/status',
     method: 'post',
 });
 
-export const postDeleteAd = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'advertisement/action/delete',
-    method: 'post',
-});
+//删除轮播图
+export const postDeleteAd = (id: number) => {
+    makeRequest<any>({
+        url: PREFIX + `advertisement/del/${id}`,
+        method: 'post',
+    })();
+};
 
 export const postSaveUpdateAd = makeRequest<null, any>({
     url: PREFIX + 'advertisement/saveOrUpdate',
