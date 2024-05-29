@@ -4,7 +4,7 @@ const PREFIX = '/merchant-backend-center/';
 
 export const getBankCardManagement = makeRequest<Request_API.pageType<Request_API.Bank>>({
     url: PREFIX + 'bankCardManagement/getBankCardManagementByCriteria',
-    method: 'get',
+    method: 'post',
 });
 
 export const deleteBankCardManagement = (id: number) =>
