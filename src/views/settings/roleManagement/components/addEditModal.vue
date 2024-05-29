@@ -58,7 +58,7 @@
     };
 
     const handleConfirm = async () => {
-        const ids = Array.from(getCheckedDataIds()) as number[];
+        const ids = Array.from(getCheckedDataIds()).filter(item => item) as number[];
         const reqParams = {
             ...params.value,
             menuIds: ids.filter(item => item),

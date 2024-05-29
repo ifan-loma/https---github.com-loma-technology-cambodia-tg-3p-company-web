@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { useLoading, useCustomForm, useParams } from '@/hooks';
-    import type { FormRules, FormItemRule, DialogReactive } from 'naive-ui';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { DialogReactive, FormItemRule, FormRules } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -29,7 +29,7 @@
         },
         {
             value: 1,
-            label: t('会员反水'),
+            label: t('会员返水'),
         },
         {
             value: 2,
@@ -131,6 +131,7 @@
         }) as DialogReactive;
         console.log(params);
     };
+
     const handleInitParams = () => {
         initParams();
         restoreValidation();

@@ -2,15 +2,15 @@
  * @Author: your name
  * @Date: 2024-03-09 11:03:35
  * @LastEditors: your name
- * @LastEditTime: 2024-04-10 11:37:45
+ * @LastEditTime: 2024-04-18 10:12:45
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\agentCenter\unlimitedAgents\agentCenterAgentList\components\addAgent.vue
 -->
 <script setup lang="ts">
     import { addAgent, querySocialAccountList } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
     import { divisionOperation } from '@pureadmin/utils';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;

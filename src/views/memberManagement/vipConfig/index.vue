@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 16:28:09
  * @LastEditors: your name
- * @LastEditTime: 2024-03-27 14:17:28
+ * @LastEditTime: 2024-05-28 11:38:54
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
 -->
@@ -35,159 +35,159 @@
 
     const languageList = ref<Request_API.languageListType[]>([]);
 
-    const createColumns = ({ handleUpdateValue }: { handleUpdateValue: (rowData: Request_API.configurations) => void }) => {
+    const createColumns = ({
+        handleUpdateValue,
+    }: {
+        handleUpdateValue: (rowData: Request_API.configurations, key: string, index: number) => void;
+    }) => {
         return [
             {
-                key: 'name',
+                key: 'vipLevelName',
                 title: t('VIP等级'),
                 align: 'center',
-                width: 160,
+                width: 80,
                 fixed: 'left',
-                render(rowData: Request_API.configurations) {
-                    switch (rowData.name) {
-                        case 'turnover_promotion':
-                            return (
-                                <span>
-                                    <span class="text-red-700">*</span>
-                                    <span>{{ default: () => t('晋级有效流水') }}</span>
-                                </span>
-                            );
-                        case 'deposits_promotion':
-                            return (
-                                <span>
-                                    <span class="text-red-700">*</span>
-                                    <span>{{ default: () => t('晋级累计存款') }}</span>
-                                </span>
-                            );
-                        case 'flow_relegation':
-                            return (
-                                <span>
-                                    <span class="text-red-700">*</span>
-                                    <span>{{ default: () => t('保级有效流水') }}</span>
-                                </span>
-                            );
-                        case 'daily_rewards':
-                            return (
-                                <span>
-                                    <span class="text-red-700">*</span>
-                                    <span>{{ default: () => t('每日奖励') }}</span>
-                                </span>
-                            );
-                        case 'promotion_rewards':
-                            return (
-                                <span>
-                                    <span class="text-red-700">*</span>
-                                    <span>{{ default: () => t('晋级奖励') }}</span>
-                                </span>
-                            );
-                    }
-                },
             },
             {
-                key: 'vipOne',
-                title: 'VIP1',
+                key: 'turnoverPromotion',
+                title: t('晋级有效流水'),
                 align: 'center',
-                width: 160,
+                width: 120,
                 render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipOne} class="!w-120" />;
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.turnoverPromotion} />;
                 },
             },
             {
-                key: 'vipTwo',
-                title: 'VIP2',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipTwo} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipThree',
-                title: 'VIP3',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipThree} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipFour',
-                title: 'VIP4',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipFour} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipFive',
-                title: 'VIP5',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipFive} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipSix',
-                title: 'VIP6',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipSix} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipSeven',
-                title: 'VIP7',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipSeven} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipEight',
-                title: 'VIP8',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipEight} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipNine',
-                title: 'VIP9',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipNine} class="!w-120" />;
-                },
-            },
-            {
-                key: 'vipTen',
-                title: 'VIP10',
-                align: 'center',
-                width: 160,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.vipTen} class="!w-120" />;
-                },
-            },
-            {
-                key: 'index',
+                key: 'turnoverPromotionVisibility',
                 title: t('显示开关'),
                 align: 'center',
-                width: 160,
-                fixed: 'right',
+                width: 100,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
                             <NSwitch
                                 checked-value={1}
                                 unchecked-value={0}
-                                value={rowData.displaySwitch}
-                                loading={rowData.loading}
-                                onUpdateValue={() => handleUpdateValue(rowData)}>
+                                value={rowData.turnoverPromotionVisibility}
+                                loading={rowData.loading1}
+                                onUpdateValue={() => handleUpdateValue(rowData, 'turnoverPromotionVisibility', 1)}>
+                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            </NSwitch>
+                        </NSpace>
+                    );
+                },
+            },
+            {
+                key: 'depositsPromotion',
+                title: t('晋级累计存款'),
+                align: 'center',
+                width: 120,
+                render(row: any) {
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.depositsPromotion} />;
+                },
+            },
+            {
+                key: 'depositsPromotionVisibility',
+                title: t('显示开关'),
+                align: 'center',
+                width: 100,
+                render(rowData: any) {
+                    return (
+                        <NSpace justify="center">
+                            <NSwitch
+                                checked-value={1}
+                                unchecked-value={0}
+                                value={rowData.depositsPromotionVisibility}
+                                loading={rowData.loading2}
+                                onUpdateValue={() => handleUpdateValue(rowData, 'depositsPromotionVisibility', 2)}>
+                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            </NSwitch>
+                        </NSpace>
+                    );
+                },
+            },
+            {
+                key: 'flowRelegation',
+                title: t('保级有效流水'),
+                align: 'center',
+                width: 120,
+                render(row: any) {
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.flowRelegation} />;
+                },
+            },
+            {
+                key: 'flowRelegationVisibility',
+                title: t('显示开关'),
+                align: 'center',
+                width: 100,
+                render(rowData: any) {
+                    return (
+                        <NSpace justify="center">
+                            <NSwitch
+                                checked-value={1}
+                                unchecked-value={0}
+                                value={rowData.flowRelegationVisibility}
+                                loading={rowData.loading3}
+                                onUpdateValue={() => handleUpdateValue(rowData, 'flowRelegationVisibility', 3)}>
+                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            </NSwitch>
+                        </NSpace>
+                    );
+                },
+            },
+
+            {
+                key: 'dailyRewards',
+                title: t('每日奖励'),
+                align: 'center',
+                width: 120,
+                render(row: any) {
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.dailyRewards} />;
+                },
+            },
+            {
+                key: 'dailyRewardsVisibility',
+                title: t('显示开关'),
+                align: 'center',
+                width: 100,
+                render(rowData: any) {
+                    return (
+                        <NSpace justify="center">
+                            <NSwitch
+                                checked-value={1}
+                                unchecked-value={0}
+                                value={rowData.dailyRewardsVisibility}
+                                loading={rowData.loading4}
+                                onUpdateValue={() => handleUpdateValue(rowData, 'dailyRewardsVisibility', 4)}>
+                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            </NSwitch>
+                        </NSpace>
+                    );
+                },
+            },
+            {
+                key: 'promotionRewards',
+                title: t('晋级奖励'),
+                align: 'center',
+                width: 120,
+                render(row: any) {
+                    return <NInputNumber show-button={false} min={0} v-model:value={row.promotionRewards} />;
+                },
+            },
+            {
+                key: 'promotionRewardsVisibility',
+                title: t('显示开关'),
+                align: 'center',
+                width: 100,
+                render(rowData: any) {
+                    return (
+                        <NSpace justify="center">
+                            <NSwitch
+                                checked-value={1}
+                                unchecked-value={0}
+                                value={rowData.promotionRewardsVisibility}
+                                loading={rowData.loading5}
+                                onUpdateValue={() => handleUpdateValue(rowData, 'promotionRewardsVisibility', 5)}>
                                 {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
                             </NSwitch>
                         </NSpace>
@@ -198,18 +198,18 @@
     };
 
     const columns = createColumns({
-        handleUpdateValue: async (rowData: Request_API.configurations) => {
+        handleUpdateValue: async (rowData: Request_API.configurations, key: string, index: number) => {
             if (!hasPermission('displaySwitch')) {
                 window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
                 return;
             }
-            rowData.loading = true;
+            rowData[`loading${index}`] = true;
             try {
+                rowData[key] = rowData[key] === 1 ? 0 : 1;
                 await vipManagementConfigPut({ params: rowData });
                 window.$notification?.success({ title: t('操作成功'), duration: 1500 });
-                rowData.displaySwitch = rowData.displaySwitch === 1 ? 0 : 1;
             } finally {
-                rowData.loading = false;
+                rowData[`loading${index}`] = false;
             }
         },
     });
@@ -274,9 +274,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-data-table
-            :min-height="296"
-            :max-height="296"
-            :scroll-x="1920"
+            :min-height="600"
+            :max-height="600"
             :single-line="false"
             :row-key="(rowData:any) => rowData.id"
             :columns="columns"
