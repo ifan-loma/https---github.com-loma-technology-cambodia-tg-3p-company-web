@@ -26,7 +26,7 @@
         remark: '',
         roleId: null,
         id: null,
-        status: 1,
+        isEnabled: true,
     };
 
     const { t } = useI18n();
@@ -39,11 +39,11 @@
     const accountStatus = [
         {
             label: t('启用'),
-            value: 1,
+            value: true,
         },
         {
             label: t('停用'),
-            value: 0,
+            value: false,
         },
     ];
 
@@ -94,7 +94,7 @@
 
     const handleParams = () => {
         generateParams();
-        params.value.status = Number(props.curItemdetail.status);
+        params.value.isEnabled = props.curItemdetail.isEnabled as boolean;
         params.value.roleId = Number(props.curItemdetail.roleId);
     };
 
@@ -124,8 +124,8 @@
             <n-form-item :label="$t('角色')" path="roleId">
                 <n-select v-model:value="params.roleId" :options="roleListData" label-field="name" value-field="id" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" path="status">
-                <n-radio-group v-model:value="params.status">
+            <n-form-item :label="$t('状态')" path="isEnabled">
+                <n-radio-group v-model:value="params.isEnabled">
                     <n-space>
                         <n-radio v-for="(option, index) in accountStatus" :key="index" :value="option.value">
                             {{ option.label }}

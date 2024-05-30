@@ -155,7 +155,7 @@ declare namespace Request_API {
         remark: string;
         roleId: null | number;
         id?: null | number;
-        status: number;
+        isEnabled: boolean;
     }
 
     export interface Role {
@@ -182,16 +182,6 @@ declare namespace Request_API {
         userName: string;
         creationTimeFrom: string;
         creationTimeTo: string;
-    }
-
-    interface saveUserParams {
-        userName: string;
-        password: string;
-        confirmPassword?: string;
-        remark: string;
-        roleId: null | number;
-        id?: null | number;
-        status: number;
     }
 
     interface MerchantAdminListParams {
@@ -266,7 +256,7 @@ declare namespace Request_API {
         userName: null | string;
         password: string;
         mobile: string;
-        status: boolean;
+        isEnabled: boolean;
         type: string;
         openId: null | string;
         remark: null | string;
