@@ -129,11 +129,11 @@
 
             {
                 title: t('状态'),
-                key: 'status',
+                key: 'isEnabled',
                 align: 'center',
                 width: 100,
                 render(row) {
-                    return row.status ? (
+                    return row.isEnabled ? (
                         <NTag round type="success">
                             {t('开启')}
                         </NTag>
@@ -205,7 +205,7 @@
                                 text={t('重置谷歌验证码')}
                                 icon="ant-design:google-outlined"
                                 type="warning"
-                                onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.status) } })}
+                                onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.isEnabled) } })}
                                 auth="resetGooglePassword"
                             />
                         </NSpace>
