@@ -1,5 +1,4 @@
 import makeRequest from '../../request';
-
 const PREFIX = '/merchant-backend-center/';
 
 export const getBankCardManagement = makeRequest<Request_API.pageType<Request_API.Bank>>({
@@ -10,13 +9,13 @@ export const getBankCardManagement = makeRequest<Request_API.pageType<Request_AP
 export const deleteBankCardManagement = (id: number) =>
     makeRequest<{}>({
         url: PREFIX + `bankCardManagement/deleteBankCardManagement/${id}`,
-        method: 'delete',
+        method: 'post',
     })();
 
 export const updateBankChannelManagement = ({ params }) =>
     makeRequest<Request_API.Bank>({
         url: PREFIX + 'bankCardManagement/updateBankCardManagement/' + params.id,
-        method: 'put',
+        method: 'post',
         params,
     })();
 
