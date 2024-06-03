@@ -1007,20 +1007,29 @@ declare namespace Request_API {
     }
 
     interface PayerSearchParams extends CommonSearchParams {
-        payerId?: number | string;
-        depositStatus?: number | string | boolean;
-        withdrawalStatus?: number | string | boolean;
-        merchantCode?: string;
+        pageNum: number;
+        pageSize: number;
+        providerId: number | string;
+        payerCode: string;
+        depositStatus: number | string;
+        withdrawalStatus: number | string;
     }
 
-    interface Payer extends ModelInterface {
-        payerName?: string;
-        merchantCode?: string;
-        depositStatus?: number;
-        withdrawalStatus?: number;
-        lastOperationTime?: string;
-        lastOperation?: string;
-        payerCode?: string;
+    interface Payer {
+        id: number;
+        merchantId: number;
+        payerCode: string;
+        payerName: string;
+        paymentType: number;
+        orderSort: number;
+        isEnabled: true;
+        depositStatus: true;
+        withdrawalStatus: true;
+        remark: string;
+        createdTime: string;
+        updatedTime: string;
+        createdBy: string;
+        updatedBy: string;
     }
 
     interface DepositTabSearchParams extends CommonSearchParams {

@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon } from '@/components/custom/index';
     import { payerList, updatePayerStatus } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, usePayerSelectList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
 
     const { hasPermission } = usePermission();
 
@@ -12,12 +12,10 @@
     const params = ref<Request_API.PayerSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        payerId: '',
-        depositStatus: '',
-        withdrawalStatus: '',
-        merchantCode: '',
-        startTime: '',
-        endTime: '',
+        providerId: '', //支付商Id
+        payerCode: '', //商户号
+        depositStatus: '', //存款状态
+        withdrawalStatus: '', //提款状态
     });
 
     const STATUS = [
@@ -34,59 +32,36 @@
     >({
         params,
         queryMethod: payerList,
-        rangeOptions: ['startTime', 'endTime'],
     });
 
-    const handleStatus = (row: Request_API.Payer, type: keyof Request_API.PayerSearchParams) => {
-        if (type.toString() === 'withdrawalStatus' && !hasPermission('withdrawalStatus')) {
+    const handleStatus = (row: any, type: string) => {
+        if (type === 'withdrawalStatus' && !hasPermission('withdrawalStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (type.toString() === 'depositStatus' && !hasPermission('depositStatus')) {
+        if (type === 'depositStatus' && !hasPermission('depositStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (row[type]) {
-            const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('您确定要禁用吗'),
-                positiveText: t('确定'),
-                negativeText: t('取消'),
-                onPositiveClick: async () => {
-                    dialog.loading = true;
+
+        const dialog = window.$dialog?.success({
+            title: t('提示'),
+            content: t('您确定要启用吗') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
                     const params = { id: row.id };
                     params[type] = Boolean(!row[type]);
-                    try {
-                        await updatePayerStatus({ params });
-                        getData();
-                        // row[type] = Boolean(!row[type]);
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                    } finally {
-                        dialog.loading = false;
-                    }
-                },
-            }) as DialogReactive;
-        } else {
-            const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('您确定要启用吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
-                onPositiveClick: async () => {
-                    dialog.loading = true;
-                    try {
-                        const params = { id: row.id };
-                        params[type] = Boolean(!row[type]);
-                        await updatePayerStatus({ params });
-                        // row[type] = Boolean(!row[type]);
-                        getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                    } finally {
-                        dialog.loading = false;
-                    }
-                },
-            }) as DialogReactive;
-        }
+                    await updatePayerStatus({ params });
+                    getData();
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
     };
 
     const columns: DataTableColumns<Request_API.Payer> = [
@@ -99,7 +74,7 @@
         },
         {
             title: t('商户号'),
-            key: 'merchantCode',
+            key: 'payerCode',
             width: 150,
             align: 'center',
         },
@@ -136,13 +111,13 @@
 
         {
             title: t('最后操作人'),
-            key: 'lastOperation',
+            key: 'updatedBy',
             align: 'center',
             width: 150,
         },
         {
             title: t('最后更新时间'),
-            key: 'lastOperationTime',
+            key: 'updatedTime',
             align: 'center',
             width: 200,
         },
@@ -167,16 +142,8 @@
                 <n-select class="w-150" v-model:value="params.withdrawalStatus" :options="STATUS" />
             </n-form-item>
             <n-form-item :label="$t('商户号')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.merchantCode" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.payerCode" :placeholder="$t('请输入')" />
             </n-form-item>
-            <!-- <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
-            </n-form-item> -->
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -193,5 +160,3 @@
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
