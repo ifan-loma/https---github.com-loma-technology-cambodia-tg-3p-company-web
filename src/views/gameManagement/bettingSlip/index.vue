@@ -1,8 +1,7 @@
 <script lang="tsx" setup>
     import { postqueryBettingRecords, postqueryGameListBasedonVenue } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { useGameVenueStore } from '@/store';
+    import { useList, useGameVenue } from '@/hooks';
     import { DataTableCreateSummary, NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     interface totalKey {
@@ -23,7 +22,8 @@
         { value: 2, label: t('结算时间查询') },
     ];
 
-    const gameVenueStore = useGameVenueStore();
+    const { gameVenueList } = useGameVenue();
+
     const params = ref({
         pageNum: 1,
         pageSize: 20,
@@ -247,7 +247,7 @@
                     type="text"
                     v-model:value="params.venueId"
                     :placeholder="$t('请选择')"
-                    :options="gameVenueStore.gameVenueList"
+                    :options="gameVenueList"
                     label-field="gameVenueNameCn"
                     value-field="id"
                     @update:value="getGameList" />
