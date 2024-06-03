@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLoading } from '@/hooks';
+    import { useCustomForm, useLoading, useGameVenue } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
-    import { useGameVenueStore } from '@/store';
-    const gameVenueStore = useGameVenueStore();
+    const { gameVenueList, getMerchantMappedGameVenues } = useGameVenue();
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
@@ -25,14 +24,14 @@
         try {
             await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            gameVenueStore.getMerchantMappedGameVenues();
+            getMerchantMappedGameVenues();
         } finally {
             setLoading(false);
         }
     };
 
     const generateParams = () => {
-        params.value.gameVenueRebate = gameVenueStore.gameVenueList.map(item => {
+        params.value.gameVenueRebate = gameVenueList.value.map(item => {
             return {
                 gameVenueId: item.id as number,
                 gameRebate: item.gameRebate ?? 0,
@@ -55,7 +54,7 @@
                     <n-form-item
                         v-for="(item, index) in params.gameVenueRebate"
                         :key="item"
-                        :label="gameVenueStore.gameVenueList[index].gameVenueNameCn"
+                        :label="gameVenueList[index].gameVenueNameCn"
                         :required="true"
                         :path="`gameVenueRebate[${index}].gameRebate`"
                         :rule="{

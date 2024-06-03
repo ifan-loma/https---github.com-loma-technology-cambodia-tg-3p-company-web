@@ -1,9 +1,8 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import type { FormRules } from 'naive-ui';
     import { putupdateMerchant } from '@/api';
     import { noSideSpace } from '@/utils/common';
-    import { useCustomForm, useCustomModal, useWithdrawalList } from '@/hooks';
-    import { useGameVenueStore } from '@/store';
+    import { useCustomForm, useCustomModal, useWithdrawalList, useGameVenue } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { useLangStore } from '@/store';
     import { agentModeOptions } from '@/constant';
@@ -21,7 +20,7 @@
     }
 
     const langStore = useLangStore();
-    const gameVenueStore = useGameVenueStore();
+    const { gameVenueList } = useGameVenue();
     const params = ref<Request_API.saveMerchantParams>({
         id: 0,
         merchantCode: '',
@@ -145,7 +144,7 @@
                     <n-scrollbar class="h-111">
                         <n-space>
                             <n-checkbox-group v-model:value="params.gameVenues">
-                                <n-checkbox v-for="(option, index) in gameVenueStore.gameVenueList" :key="index" :value="(option.id as number)">
+                                <n-checkbox v-for="(option, index) in gameVenueList" :key="index" :value="(option.id as number)">
                                     {{ locale === 'zh' ? option.gameVenueNameCn : option.gameVenueNameEn }}
                                 </n-checkbox>
                             </n-checkbox-group>

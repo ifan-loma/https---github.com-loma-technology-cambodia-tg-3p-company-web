@@ -35,6 +35,7 @@ import useShowModal from './useShowModal';
 import useValidBankChannelSettings from './useValidBankChannelSettings';
 import useWithdrawalList from './useWithdrawalList';
 import usekeepAlive from './usekeepAlive';
+import useGameVenue from './useGameVenue';
 
 export {
     useAcitvityList,
@@ -65,4 +66,5 @@ export {
     useValidBankChannelSettings,
     useWithdrawalList,
     usekeepAlive,
+    useGameVenue,
 };
