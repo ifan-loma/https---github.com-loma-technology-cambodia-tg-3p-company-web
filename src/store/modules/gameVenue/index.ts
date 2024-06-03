@@ -11,7 +11,7 @@ export const useGameVenueStore = defineStore('gameVenue', {
         };
     },
     getters: {
-        getactivityActiveList: state => state.gameVenueList,
+        gameVenueList: state => state.gameVenueList,
     },
     actions: {
         async getMerchantMappedGameVenues() {

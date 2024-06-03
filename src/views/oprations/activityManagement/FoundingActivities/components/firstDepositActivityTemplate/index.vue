@@ -2,9 +2,8 @@
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
     import { saveTemplate, getactiveDetail } from '@/api';
     import { cloneDeep } from 'lodash-es';
-    import { useLoading } from '@/hooks';
-    import { useGameVenueStore } from '@/store';
-    const gameVenueStore = useGameVenueStore();
+    import { useLoading, useGameVenue } from '@/hooks';
+    const { gameVenueList } = useGameVenue();
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
     const router = useRouter();
@@ -123,7 +122,7 @@
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
-                    :gameVenueList="gameVenueStore.gameVenueList"></component>
+                    :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>

@@ -2,8 +2,7 @@
     import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
     import { addModal } from './components';
-    import { useList, useGameCategoryList } from '@/hooks';
-    import { useGameVenueStore } from '@/store';
+    import { useList, useGameCategoryList, useGameVenue } from '@/hooks';
     import { getGameList } from '@/api';
 
     interface Params {
@@ -58,10 +57,10 @@
 
     const { allGameCategoryList } = useGameCategoryList();
 
-    const gameVenueStore = useGameVenueStore();
+    const { gameVenueList } = useGameVenue();
 
     const gameVenueListOptions = computed(() => {
-        return [{ gameVenueNameCn: t('全部'), id: '' }, ...gameVenueStore.gameVenueList];
+        return [{ gameVenueNameCn: t('全部'), id: '' }, ...gameVenueList.value];
     });
 
     const allGameCategoryListOptions = computed(() => {
