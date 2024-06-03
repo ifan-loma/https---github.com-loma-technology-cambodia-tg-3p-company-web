@@ -4,7 +4,7 @@ const PREFIX = '/merchant-backend-center/';
 const UAA_PREFIX = '/api-uaa/';
 
 export const putchangePassword = makeRequest<null, Request_API.changePasswordParams>({
-    url: PREFIX + 'changePassword',
+    url: PREFIX + 'users/changePassword',
     method: 'put',
 });
 

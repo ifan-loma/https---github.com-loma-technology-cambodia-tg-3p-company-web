@@ -121,7 +121,7 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('活动api')" :required="true" path="activeVenues">
+                <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
                     <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueNameCn" value-field="id" />
                 </n-form-item-gi>
             </n-grid>

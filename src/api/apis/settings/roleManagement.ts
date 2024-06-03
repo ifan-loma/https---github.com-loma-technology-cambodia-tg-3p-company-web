@@ -14,11 +14,11 @@ export const deleteRoleById = (id: number) =>
     })();
 
 export const postsaveRole = makeRequest<null, Partial<Request_API.saveRoleParams>>({
-    url: PREFIX + 'roles/save',
+    url: PREFIX + 'roles/saveOrUpdate',
     method: 'post',
 });
 
 export const postupdateRole = makeRequest<null, Partial<Request_API.saveRoleParams>>({
-    url: PREFIX + 'roles/update',
+    url: PREFIX + 'roles/saveOrUpdate',
     method: 'post',
 });

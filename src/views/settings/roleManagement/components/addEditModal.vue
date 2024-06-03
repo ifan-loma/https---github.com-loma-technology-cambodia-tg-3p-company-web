@@ -20,7 +20,7 @@
 
     const PARAMS = {
         id: null,
-        name: '',
+        roleName: '',
         menuIds: [],
         dataScope: 'CREATOR',
         remarks: '',
@@ -39,7 +39,7 @@
     const treeParentIds = computed(() => sortedUniq(getTreeIds(props.menus, 'subMenus', 'parentId').filter(item => item)));
 
     const rules: FormRules = {
-        name: {
+        roleName: {
             required: true,
             trigger: ['blur', 'change'],
             message: t('请输入角色名称'),
@@ -58,7 +58,7 @@
     };
 
     const handleConfirm = async () => {
-        const ids = Array.from(getCheckedDataIds()) as number[];
+        const ids = Array.from(getCheckedDataIds()).filter(item => item) as number[];
         const reqParams = {
             ...params.value,
             menuIds: ids.filter(item => item),
@@ -124,8 +124,8 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :rules="rules" :model="params" @handle="handleConfirm">
-            <n-form-item path="name" :label="$t('角色名称')">
-                <CustomInput v-model:value="params.name" :placeholder="$t('请输入角色名称')" />
+            <n-form-item path="roleName" :label="$t('角色名称')">
+                <CustomInput v-model:value="params.roleName" :placeholder="$t('请输入角色名称')" />
             </n-form-item>
             <n-form-item :label="$t('角色描述')" path="remarks">
                 <CustomInput

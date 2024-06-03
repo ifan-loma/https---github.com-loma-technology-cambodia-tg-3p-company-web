@@ -4,7 +4,7 @@ const PREFIX = '/merchant-backend-center/';
 
 export const getBankChannelSettings = makeRequest<Request_API.pageType<Request_API.Bank>>({
     url: PREFIX + 'bankChannelSettings/getBankChannelSettingsByCriteria',
-    method: 'get',
+    method: 'post',
 });
 
 export const deleteBankChannelSettings = (id: number) =>
