@@ -3,11 +3,11 @@ import { useGameVenueStore } from '@/store';
 export default function useGameVenue() {
     const gameVenueStore = useGameVenueStore();
 
-    const gameVenueList = computed(() => gameVenueStore.gameVenueList || []);
+    const gameVenueList = computed(() => gameVenueStore.getGameVenueList || []);
 
     const getMerchantMappedGameVenues = gameVenueStore.getMerchantMappedGameVenues;
 
-    if (gameVenueStore.getMerchantMappedGameVenues.length === 0) {
+    if (gameVenueStore.getGameVenueList.length === 0) {
         gameVenueStore.getMerchantMappedGameVenues();
     }
 
