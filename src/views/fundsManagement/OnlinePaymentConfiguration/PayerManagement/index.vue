@@ -69,7 +69,7 @@
                     };
                     await updatePayerStatus({ params });
                     getData();
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('状态已变更'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                 }
