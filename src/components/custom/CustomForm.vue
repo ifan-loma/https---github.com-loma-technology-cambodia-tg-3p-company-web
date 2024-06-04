@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-03-28 15:01:52
+ * @LastEditTime: 2024-06-04 16:41:13
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomForm.vue
 -->
@@ -19,6 +19,7 @@
 
     const submit = () => {
         formRef.value?.validate(errors => {
+            console.log(1);
             if (!errors) {
                 emit('handle');
             } else {

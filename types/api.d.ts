@@ -1040,61 +1040,36 @@ declare namespace Request_API {
         lastOperationTime?: string;
         lastOperation?: string;
     }
-
-    interface PaymentTypeSearchParams extends CommonSearchParams {
+    interface withdrawChannelParams {
         pageNum: number;
         pageSize: number;
         isEnabled: string;
-        channelCode: string;
-        channelName: string;
         currencyId: string;
         payerName: string;
-        bizTypeCode: string;
     }
 
-    interface PaymentType extends ModelInterface {
-        displayName?: string;
-        paymentTypeId?: string;
-        paymentType?: number;
-        paymentCompany?: string | null;
-        paymentCompanyId?: number | null;
-        paymentChannelId?: number | string | null;
-        channelName?: string;
-        paymentChannel?: string;
-        vendorId?: number;
-        paymentVendorsId?: number;
-        paymentVendorId?: number;
-        payerId?: number;
-        depositTypeId?: number | null;
-        depositType?: string;
-        depositName?: string;
-        currencyId?: number;
-        currencyCode?: string;
-        individualMin?: number;
-        individualMax?: number;
-        fixedAmount?: number;
-        dailyLimit?: number;
-        singleLimit?: number;
-        singleLimitMinAmount?: number;
-        singleLimitMaxAmount?: number;
-        weighting?: number;
-        publicKey?: string;
-        privateKey?: string;
-        requestUrl?: string;
-        fallbackUrl?: string;
-        resultUrl?: string;
-        remarks?: string;
-        remark?: string;
-        status?: number | string | boolean;
-        channelStatus?: number | string | boolean;
-        sort?: number | null;
-        order?: number;
-        superscript?: string;
-        depositPageSignature?: string;
-        depositTabConfigId?: number | null;
-        depositTabId?: number;
-        lastOperationTime?: string;
-        lastOperation?: string;
+    interface depositChannelParams {
+        pageNum: number;
+        pageSize: number;
+        isEnabled: string; //是否启用 1是 0否
+        channelCode: string; //通道编码
+        channelName: string; //通道名称
+        currencyId: string; //支持币种
+        payerName: string; //支付厂商
+        bizTypeCode: string; //支付类型(支付商所支持的业务类型)
+    }
+
+    interface PaymentType {
+        id?: undefined | number;
+        currencyId: number | undefined; //币种id
+        providerId: number | undefined; //支付商id
+        bizTypeCode?: number | undefined; //存款类型-支付商所支持的业务类型(如银行卡/虚拟币/微信/支付宝等)
+        channelName: string; //通道名称
+        orderSort: number | undefined; //排序值
+        isEnabled: number; // 通道状态 -是否启用 1是 0否
+        singleMinAmount: number; //单笔限额 - 下限
+        singleMaxAmount: number; //单笔限额 -上限
+        remark: string; //备注
     }
 
     interface saveTemplateParams {
