@@ -20,8 +20,8 @@
 
     const STATUS = [
         { value: '', label: t('全部') },
-        { value: false, label: t('禁用') },
-        { value: true, label: t('启用') },
+        { value: 0, label: t('禁用') },
+        { value: 1, label: t('启用') },
     ];
 
     const { payerSelectList } = usePayerSelectList();
@@ -35,23 +35,26 @@
     });
 
     const handleStatus = (row: any, paymentType: number) => {
-        if (paymentType === 1 && !hasPermission('withdrawalStatus')) {
+        if (paymentType === 2 && !hasPermission('withdrawalStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (paymentType === 2 && !hasPermission('depositStatus')) {
+        if (paymentType === 1 && !hasPermission('depositStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
 
         let content = '';
         let type = '';
-        if (paymentType === 1) {
-            content = !row.withdrawalStatus ? t('您确定要启用吗') : t('您确定要禁用吗');
-            type = !row.withdrawalStatus ? 'success' : 'warning';
+        let isEnabled = false;
+        if (paymentType === 2) {
+            content = row.withdrawalStatus ? t('您确定要禁用吗') : t('您确定要启用吗');
+            type = row.withdrawalStatus ? 'warning' : 'success';
+            isEnabled = row.withdrawalStatus ? false : true;
         } else {
-            content = !row.depositStatus ? t('您确定要启用吗') : t('您确定要禁用吗');
-            type = !row.depositStatus ? 'success' : 'warning';
+            content = row.depositStatus ? t('您确定要禁用吗') : t('您确定要启用吗');
+            type = row.depositStatus ? 'warning' : 'success';
+            isEnabled = row.depositStatus ? false : true;
         }
 
         const dialog = window.$dialog?.[type]({
@@ -64,7 +67,7 @@
                 try {
                     const params = {
                         id: row.id,
-                        isEnabled: paymentType === 1 ? !row.withdrawalStatus : !row.depositStatus,
+                        isEnabled: isEnabled,
                         paymentType: paymentType,
                     };
                     await updatePayerStatus({ params });

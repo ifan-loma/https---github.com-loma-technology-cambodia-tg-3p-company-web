@@ -986,7 +986,7 @@ declare namespace Request_API {
         bankId?: number | string;
         bankIcon?: string;
         bankRemarks?: string;
-        status?: number | boolean;
+        isEnabled?: number | boolean;
         cardholdersName?: string;
         bankCardnumber?: string;
         sort?: number;
@@ -1007,8 +1007,8 @@ declare namespace Request_API {
         pageSize: number;
         providerId: number | string;
         payerCode: string;
-        depositStatus: number | string;
-        withdrawalStatus: number | string;
+        depositStatus: boolean | string;
+        withdrawalStatus: boolean | string;
     }
 
     interface Payer {
@@ -1042,20 +1042,14 @@ declare namespace Request_API {
     }
 
     interface PaymentTypeSearchParams extends CommonSearchParams {
-        status?: number | string;
-        channelStatus?: number | string | boolean;
-        paymentMethodId?: number | string;
-        paymentChannelId?: number | string;
-        depositChannelId?: number | string;
-        paymentCompany?: string;
-        currencyId?: number | string;
-        currencyCode?: string;
-        vendorId?: number | string;
-        vendorName?: string;
-        channelName?: string;
-        paymentTypeId?: number | string;
-        paymentType?: string;
-        depositTypeId?: number | string;
+        pageNum: number;
+        pageSize: number;
+        isEnabled: string;
+        channelCode: string;
+        channelName: string;
+        currencyId: string;
+        payerName: string;
+        bizTypeCode: string;
     }
 
     interface PaymentType extends ModelInterface {
@@ -1616,7 +1610,7 @@ declare namespace Request_API {
         activeType: number | string;
         mainTitle: string;
         status: number | string;
-        lastOperation: '';
+        lastOperation: string;
         periodType: number | string;
     }
 

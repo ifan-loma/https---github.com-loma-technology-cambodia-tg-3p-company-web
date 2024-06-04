@@ -65,7 +65,7 @@ export default {
                     path: 'OnlineDepositTypeManagement',
                     component: () => import('./OnlinePaymentConfiguration/OnlineDepositTypeManagement/index.vue'),
                     meta: {
-                        title: '线上存款类型管理',
+                        title: '存款类型管理',
                     },
                 },
                 {
@@ -74,6 +74,7 @@ export default {
                     component: () => import('./OnlinePaymentConfiguration/DepositCorridorManagement/index.vue'),
                     meta: {
                         title: '存款通道管理',
+                        keepAlive: true,
                     },
                 },
                 {
@@ -81,7 +82,7 @@ export default {
                     path: 'OnlinePayoutChannelManagement',
                     component: () => import('./OnlinePaymentConfiguration/OnlinePayoutChannelManagement/index.vue'),
                     meta: {
-                        title: '线上出款通道管理',
+                        title: '出款通道管理',
                     },
                 },
             ],

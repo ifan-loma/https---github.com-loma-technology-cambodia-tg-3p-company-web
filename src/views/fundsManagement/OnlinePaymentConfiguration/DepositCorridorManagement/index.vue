@@ -1,76 +1,39 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { depositChannelList, editDepositChannelStatus } from '@/api';
-    import {
-        useList,
-        usePaymentChannelSelectList,
-        usePayerSelectList,
-        useCurrencySelectList,
-        // usePaymentTypeSelectList,
-        useDepositTypeSelectList,
-        useDepositChannelSelectList,
-    } from '@/hooks';
+    import { depositChannelList, editDepositChannelStatus, merChantOnlineChannelValidChannel, payerTypeList } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useCurrencySelectList, useList } from '@/hooks';
+    import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const { paymentChannelSelectList } = usePaymentChannelSelectList();
-    const { depositChannelSelectList } = useDepositChannelSelectList();
-    const { payerSelectList } = usePayerSelectList();
     const { currencySelectList } = useCurrencySelectList();
-    // const { paymentTypeSelectList } = usePaymentTypeSelectList();
-    const { depositTypeSelectList } = useDepositTypeSelectList();
-    import usePermission from '@/hooks/usePermission';
 
     const { hasPermission } = usePermission();
 
     const params = ref<Request_API.PaymentTypeSearchParams>({
         pageNum: 1,
         pageSize: 20,
-        status: '',
-        paymentType: '',
-        paymentChannelId: '',
-        depositChannelId: '',
-        currencyId: '',
-        channelName: '',
-        vendorName: '',
+        isEnabled: '', //是否启用 1是 0否
+        channelCode: '', //通道编码
+        channelName: '', //通道名称
+        currencyId: '', //支持币种
+        payerName: '', //支付厂商
+        bizTypeCode: '', //支付类型(支付商所支持的业务类型)
     });
 
-    const STATUS = [
+    const ISENABLED = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
         { value: 0, label: t('禁用') },
     ];
 
-    const DEPOSIT_CHANNEL = ref<Request_API.PaymentType[]>([]);
-
-    watch(
-        () => depositChannelSelectList.value,
-        val => {
-            if (val.length > 0) {
-                DEPOSIT_CHANNEL.value = val;
-            }
-        },
-        { immediate: true },
-    );
-
-    // watch(
-    //     () => params.value.paymentType,
-    //     paymentType => {
-    //         if (!Number.isInteger(paymentType)) {
-    //             console.log('change paymentType', paymentType, depositChannelSelectList.value);
-    //             DEPOSIT_CHANNEL.value = depositChannelSelectList.value;
-    //         } else {
-    //             DEPOSIT_CHANNEL.value = depositChannelSelectList.value.filter(item => item.paymentType === paymentType);
-    //         }
-    //         params.value.paymentChannelId = '';
-    //     },
-    //     { immediate: true },
-    // );
+    //存款通道下拉列表
+    const paysChannelList = ref([]);
+    //支付类型下拉列表
+    const bizTypeList = ref([]);
 
     const {
-        // range,
         showModel,
         dataList,
         tableLoading,
@@ -81,7 +44,6 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        // handleupdateRange,
         getData,
     } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
         params,
@@ -94,7 +56,6 @@
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        console.log('status', row.status);
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -252,21 +213,49 @@
             },
         },
     ];
+
+    //查询支付通道下拉列表
+    const queryChannel = async () => {
+        const { datas } = await merChantOnlineChannelValidChannel({
+            params: {
+                channelType: 1,
+            },
+        });
+        paysChannelList.value = datas;
+    };
+
+    //查询支付类型下拉列表
+    const queryBizType = async () => {
+        const { datas } = await payerTypeList({
+            params: {
+                bizType: 1, //bizType=1表示存款 2表示出款
+            },
+        });
+        bizTypeList.value = datas;
+    };
+
+    onMounted(() => {
+        queryChannel();
+        queryBizType();
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
+                <n-select class="w-150" v-model:value="params.isEnabled" :options="ISENABLED" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.paymentChannelId"
-                    :options="[{ id: '', channelName: t('全部') }, ...DEPOSIT_CHANNEL]"
+                    v-model:value="params.channelCode"
+                    :options="[{ channelCode: '', channelName: $t('全部') }, ...paysChannelList]"
                     label-field="channelName"
-                    value-field="id" />
+                    value-field="channelCode" />
+            </n-form-item>
+            <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
                 <n-select
@@ -277,16 +266,13 @@
                     value-field="id" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <CustomInput v-model:value="params.vendorName" :placeholder="$t('请输入')" />
-            </n-form-item>
-            <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.paymentType"
-                    :options="[{ id: '', displayName: t('全部') }, ...depositTypeSelectList]"
+                    v-model:value="params.bizTypeCode"
+                    :options="[{ id: '', displayName: t('全部') }, ...bizTypeList]"
                     label-field="displayName"
                     value-field="id" />
             </n-form-item>
@@ -312,14 +298,14 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <addEditModal
+        <!-- <addEditModal
             v-model:show="showModel"
             @getData="getData"
             :curItemdetail="curItemdetail"
             :paymentChannelSelectList="paymentChannelSelectList"
             :payerSelectList="payerSelectList"
             :currencySelectList="currencySelectList"
-            :depositTypeSelectList="depositTypeSelectList" />
+            :depositTypeSelectList="depositTypeSelectList" /> -->
     </CommonPage>
 </template>
 
