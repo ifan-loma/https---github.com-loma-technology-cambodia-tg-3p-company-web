@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-01 17:47:16
+ * @LastEditTime: 2024-06-04 10:28:41
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\payerManagement.ts
  */
@@ -16,6 +16,6 @@ export const payerList = makeRequest<Request_API.Payer, Request_API.PayerSearchP
 });
 
 export const updatePayerStatus = makeRequest<null, any>({
-    url: PREFIX + 'payerManager/edit',
+    url: PREFIX + 'merchant/online/paymentType/update',
     method: 'post',
 });

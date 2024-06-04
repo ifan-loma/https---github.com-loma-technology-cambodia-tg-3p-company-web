@@ -34,26 +34,39 @@
         queryMethod: payerList,
     });
 
-    const handleStatus = (row: any, type: string) => {
-        if (type === 'withdrawalStatus' && !hasPermission('withdrawalStatus')) {
+    const handleStatus = (row: any, paymentType: number) => {
+        if (paymentType === 1 && !hasPermission('withdrawalStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (type === 'depositStatus' && !hasPermission('depositStatus')) {
+        if (paymentType === 2 && !hasPermission('depositStatus')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
 
-        const dialog = window.$dialog?.success({
+        let content = '';
+        let type = '';
+        if (paymentType === 1) {
+            content = !row.withdrawalStatus ? t('您确定要启用吗') : t('您确定要禁用吗');
+            type = !row.withdrawalStatus ? 'success' : 'warning';
+        } else {
+            content = !row.depositStatus ? t('您确定要启用吗') : t('您确定要禁用吗');
+            type = !row.depositStatus ? 'success' : 'warning';
+        }
+
+        const dialog = window.$dialog?.[type]({
             title: t('提示'),
-            content: t('您确定要启用吗') + '?',
+            content: content,
             positiveText: t('确定'),
             negativeText: t('取消'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    const params = { id: row.id };
-                    params[type] = Boolean(!row[type]);
+                    const params = {
+                        id: row.id,
+                        isEnabled: paymentType === 1 ? !row.withdrawalStatus : !row.depositStatus,
+                        paymentType: paymentType,
+                    };
                     await updatePayerStatus({ params });
                     getData();
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -86,7 +99,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 'depositStatus')}>
+                        <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 1)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
@@ -101,7 +114,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 'withdrawalStatus')}>
+                        <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 2)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
@@ -130,7 +143,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付商')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.payerId"
+                    v-model:value="params.providerId"
                     :options="[{ id: '', payerName: $t('全部') }, ...payerSelectList]"
                     label-field="payerName"
                     value-field="id" />
