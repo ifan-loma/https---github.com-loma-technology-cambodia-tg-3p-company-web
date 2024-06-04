@@ -986,7 +986,7 @@ declare namespace Request_API {
         bankId?: number | string;
         bankIcon?: string;
         bankRemarks?: string;
-        status?: number | boolean;
+        isEnabled?: number | boolean;
         cardholdersName?: string;
         bankCardnumber?: string;
         sort?: number;
@@ -1007,8 +1007,8 @@ declare namespace Request_API {
         pageSize: number;
         providerId: number | string;
         payerCode: string;
-        depositStatus: number | string;
-        withdrawalStatus: number | string;
+        depositStatus: boolean | string;
+        withdrawalStatus: boolean | string;
     }
 
     interface Payer {

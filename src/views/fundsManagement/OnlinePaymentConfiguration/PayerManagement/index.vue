@@ -20,8 +20,8 @@
 
     const STATUS = [
         { value: '', label: t('全部') },
-        { value: false, label: t('禁用') },
-        { value: true, label: t('启用') },
+        { value: 0, label: t('禁用') },
+        { value: 1, label: t('启用') },
     ];
 
     const { payerSelectList } = usePayerSelectList();

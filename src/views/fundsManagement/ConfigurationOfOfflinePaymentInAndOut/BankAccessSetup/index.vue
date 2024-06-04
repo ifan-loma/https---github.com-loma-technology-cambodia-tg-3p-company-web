@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { getBankChannelSettings, deleteBankChannelSettings, updateBankChannelSetting } from '@/api';
+    import { deleteBankChannelSettings, getBankChannelSettings, updateBankChannelSetting } from '@/api';
+    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
@@ -54,11 +54,11 @@
     });
 
     const handleStatus = (row: Request_API.Bank) => {
-        if (!hasPermission('status')) {
+        if (!hasPermission('isEnabled')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (row.status) {
+        if (row.isEnabled) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('禁用后，该银行不可使用(维护状态)'),
@@ -67,7 +67,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateBankChannelSetting({ params: { ...row, isEnabled: Boolean(!row.isEnabled) } });
                         // row.status = Boolean(!row.status);
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -86,7 +86,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateBankChannelSetting({ params: { ...row, status: Boolean(!row.status) } });
+                        await updateBankChannelSetting({ params: { ...row, isEnabled: Boolean(!row.isEnabled) } });
                         // row.status = Boolean(!row.status);
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -118,13 +118,13 @@
         },
         {
             title: t('上架状态'),
-            key: 'status',
+            key: 'isEnabled',
             align: 'center',
             width: 100,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)}>
+                        <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>

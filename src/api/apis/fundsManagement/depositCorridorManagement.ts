@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-04 12:31:34
+ * @LastEditTime: 2024-06-04 14:55:36
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
  */
@@ -60,7 +60,7 @@ export const getPaymentTypeSelectlList = makeRequest<Request_API.Payer[]>({
 
 export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>({
     url: PREFIX + 'currency/currencySelectList',
-    method: 'post',
+    method: 'get',
 });
 
 export const getDepositTypeSelectlList = makeRequest<Request_API.PaymentType[]>({
