@@ -1,9 +1,30 @@
+/*
+ * @Author: your name
+ * @Date: 2024-05-28 10:18:58
+ * @LastEditors: your name
+ * @LastEditTime: 2024-06-04 12:31:34
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
+ */
 import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
+//支付通道-存款通道列表-分页
 export const depositChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
-    url: PREFIX + 'depositChannelManager/list',
+    url: PREFIX + 'merchant/online/channel/deposit/page',
+    method: 'post',
+});
+
+//支付通道-商户所有存取款通道列表
+export const merChantOnlineChannelValidChannel = makeRequest<any, any>({
+    url: PREFIX + 'merchant/online/channel/validChannel',
+    method: 'post',
+});
+
+//支付通道-商户所有存取款通道列表
+export const payerTypeList = makeRequest<any, any>({
+    url: PREFIX + 'payerManager/provider/businessType/selectList',
     method: 'post',
 });
 
@@ -23,7 +44,7 @@ export const getPaymentChannelSelectList = makeRequest<Request_API.PaymentType[]
 });
 
 export const getDepositChannelSelectList = makeRequest<Request_API.PaymentType[]>({
-    url: PREFIX + 'depositChannelManager/selectList',
+    url: PREFIX + 'merchant/online/channel/validChannel',
     method: 'post',
 });
 
