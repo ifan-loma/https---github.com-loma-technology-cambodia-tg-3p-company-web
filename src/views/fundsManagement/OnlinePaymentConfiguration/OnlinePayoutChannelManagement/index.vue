@@ -1,21 +1,21 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { payoutChannelList, updatePayoutChannel } from '@/api';
-    import { useList, useCurrencySelectList, usePayerSelectList } from '@/hooks';
+    import { editDepositChannelStatus, payoutChannelList } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useCurrencySelectList, useList, usePayerSelectList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.PaymentTypeSearchParams>({
+    const params = ref<Request_API.withdrawChannelParams>({
         pageNum: 1,
         pageSize: 20,
-        channelStatus: '',
-        currencyCode: '',
-        paymentCompany: '',
+        isEnabled: '', //状态
+        currencyId: '', //货币类型
+        payerName: '', //支付厂商
     });
 
     const { currencySelectList } = useCurrencySelectList();
@@ -28,7 +28,6 @@
     ];
 
     const {
-        // range,
         showModel,
         dataList,
         tableLoading,
@@ -39,20 +38,19 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        // handleupdateRange,
         getData,
-    } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
+    } = useList<Request_API.withdrawChannelParams, any>({
         params,
         queryMethod: payoutChannelList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        if (!hasPermission('status')) {
+        if (!hasPermission('isEnabled')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (row.channelStatus) {
+        if (row.isEnabled) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('您确定要禁用吗') + '?',
@@ -61,13 +59,11 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        // row.channelStatus = Boolean(!row.channelStatus);
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -80,13 +76,11 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updatePayoutChannel({ params: { ...row, channelStatus: Boolean(!row.channelStatus) ? 1 : 0 } });
-                        // row.channelStatus = Boolean(!row.channelStatus);
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -96,14 +90,13 @@
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
             title: t('支付厂商'),
-            key: 'paymentCompany',
+            key: 'payerName',
             width: 150,
             align: 'center',
-            fixed: 'left',
         },
         {
             title: t('货币类型'),
-            key: 'currencyCode',
+            key: 'currencyName',
             width: 150,
             align: 'center',
         },
@@ -119,7 +112,7 @@
             width: 250,
             align: 'center',
             render(row) {
-                return row.singleLimitMinAmount + ' - ' + row.singleLimitMaxAmount;
+                return row.singleMinAmount + ' - ' + row.singleMaxAmount;
             },
         },
         {
@@ -130,13 +123,13 @@
         },
         {
             title: t('状态'),
-            key: 'channelStatus',
+            key: 'isEnabled',
             align: 'center',
             width: 150,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.channelStatus} onUpdateValue={() => handleStatus(row)}>
+                        <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
@@ -148,9 +141,6 @@
             key: 'createdBy',
             align: 'center',
             width: 200,
-            render(row) {
-                return row.createdBy ?? '-';
-            },
         },
         {
             title: t('创建时间'),
@@ -163,9 +153,6 @@
             key: 'updatedBy',
             align: 'center',
             width: 200,
-            render(row) {
-                return row.updatedBy ?? '-';
-            },
         },
 
         {
@@ -201,18 +188,18 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-150" v-model:value="params.channelStatus" :options="STATUS" />
+                <n-select class="w-150" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('货币类型')">
                 <n-select
                     class="w-150"
-                    v-model:value="params.currencyCode"
-                    :options="[{ currencyCode: '', currencyName: t('全部') }, ...currencySelectList]"
+                    v-model:value="params.currencyId"
+                    :options="[{ currencyId: '', currencyName: t('全部') }, ...currencySelectList]"
                     label-field="currencyName"
-                    value-field="currencyCode" />
+                    value-field="currencyId" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <CustomInput v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
+                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>

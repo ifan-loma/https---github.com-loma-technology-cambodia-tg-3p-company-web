@@ -1,17 +1,19 @@
 <script lang="tsx" setup>
     import { depositChannelList, editDepositChannelStatus, merChantOnlineChannelValidChannel, payerTypeList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useList } from '@/hooks';
+    import { useCurrencySelectList, useList, usePayerSelectList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
     const { currencySelectList } = useCurrencySelectList();
+    const { payerSelectList } = usePayerSelectList();
 
     const { hasPermission } = usePermission();
 
-    const params = ref<Request_API.PaymentTypeSearchParams>({
+    const params = ref<Request_API.depositChannelParams>({
         pageNum: 1,
         pageSize: 20,
         isEnabled: '', //是否启用 1是 0否
@@ -30,6 +32,7 @@
 
     //存款通道下拉列表
     const paysChannelList = ref([]);
+
     //支付类型下拉列表
     const bizTypeList = ref([]);
 
@@ -45,18 +48,18 @@
         handleReset,
         handleShowModal,
         getData,
-    } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
+    } = useList<Request_API.depositChannelParams, Request_API.PaymentType>({
         params,
         queryMethod: depositChannelList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        if (!hasPermission('status')) {
+        if (!hasPermission('isEnabled')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
-        if (row.status) {
+        if (row.isEnabled) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('您确定要禁用吗') + '?',
@@ -65,13 +68,11 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await editDepositChannelStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        // row.status = Boolean(!row.status);
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -84,13 +85,11 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await editDepositChannelStatus({ params: { id: row.id, status: Boolean(!row.status) } });
-                        // row.status = Boolean(!row.status);
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -99,21 +98,27 @@
 
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
+            title: t('排序'),
+            key: 'orderSort',
+            width: 80,
+            align: 'center',
+        },
+        {
             title: t('货币类型'),
-            key: 'currency',
-            width: 200,
+            key: 'currencyName',
+            width: 140,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('支付厂商'),
-            key: 'paymentVendor',
-            width: 200,
+            key: 'payerName',
+            width: 160,
             align: 'center',
         },
         {
             title: t('存款类型'),
-            key: 'depositName',
+            key: 'bizName',
             align: 'center',
             width: 150,
         },
@@ -123,27 +128,19 @@
             width: 200,
             align: 'center',
         },
-
-        {
-            title: t('排序'),
-            key: 'sort',
-            width: 100,
-            align: 'center',
-        },
-
         {
             title: t('单笔限额'),
             key: 'individualLimit',
-            width: 200,
+            width: 160,
             align: 'center',
             render(row) {
-                return row.individualMin + ' - ' + row.individualMax;
+                return row.singleMinAmount + ' - ' + row.singleMaxAmount;
             },
         },
         {
             title: t('备注信息'),
-            key: 'remarks',
-            width: 300,
+            key: 'remark',
+            width: 160,
             align: 'center',
             ellipsis: {
                 tooltip: true,
@@ -151,13 +148,13 @@
         },
         {
             title: t('状态'),
-            key: 'status',
+            key: 'isEnabled',
             align: 'center',
-            width: 150,
+            width: 140,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)}>
+                        <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
@@ -168,29 +165,26 @@
             title: t('创建人'),
             key: 'createdBy',
             align: 'center',
-            width: 200,
-            render(row) {
-                return row.createdBy ?? '-';
-            },
+            width: 140,
         },
         {
             title: t('创建时间'),
             key: 'createdTime',
             align: 'center',
-            width: 200,
+            width: 170,
         },
         {
             title: t('最后操作人'),
-            key: 'lastOperation',
+            key: 'updatedBy',
             align: 'center',
-            width: 200,
+            width: 140,
         },
 
         {
             title: t('最后更新时间'),
-            key: 'lastOperationTime',
+            key: 'updatedTime',
             align: 'center',
-            width: 200,
+            width: 170,
         },
         {
             title: t('操作'),
@@ -226,11 +220,7 @@
 
     //查询支付类型下拉列表
     const queryBizType = async () => {
-        const { datas } = await payerTypeList({
-            params: {
-                bizType: 1, //bizType=1表示存款 2表示出款
-            },
-        });
+        const { datas } = await payerTypeList(1);
         bizTypeList.value = datas;
     };
 
@@ -272,9 +262,9 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.bizTypeCode"
-                    :options="[{ id: '', displayName: t('全部') }, ...bizTypeList]"
-                    label-field="displayName"
-                    value-field="id" />
+                    :options="[{ bizCode: '', bizName: t('全部') }, ...bizTypeList]"
+                    label-field="bizName"
+                    value-field="bizCode" />
             </n-form-item>
         </n-space>
         <n-space inline class="mb-10">
@@ -298,14 +288,14 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <!-- <addEditModal
+        <addEditModal
             v-model:show="showModel"
             @getData="getData"
             :curItemdetail="curItemdetail"
-            :paymentChannelSelectList="paymentChannelSelectList"
+            :paymentChannelSelectList="paysChannelList"
             :payerSelectList="payerSelectList"
             :currencySelectList="currencySelectList"
-            :depositTypeSelectList="depositTypeSelectList" /> -->
+            :depositTypeSelectList="bizTypeList" />
     </CommonPage>
 </template>
 
