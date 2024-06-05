@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-04 14:55:36
+ * @LastEditTime: 2024-06-04 17:35:00
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
  */
@@ -22,19 +22,21 @@ export const merChantOnlineChannelValidChannel = makeRequest<any, any>({
     method: 'post',
 });
 
-//支付通道-商户所有存取款通道列表
-export const payerTypeList = makeRequest<any, any>({
-    url: PREFIX + 'payerManager/provider/businessType/selectList',
-    method: 'post',
-});
+//获取支付商业务类型下拉列表
+export const payerTypeList = (bizType: number) =>
+    makeRequest<any>({
+        url: PREFIX + `payerManager/provider/businessType/selectList/${bizType}`,
+        method: 'get',
+    })();
 
-export const editDepositChannelStatus = makeRequest<null, Request_API.PaymentType>({
-    url: PREFIX + 'depositChannelManager/editStatus',
-    method: 'post',
-});
-
+//支付通道-存款通道-修改-保存
 export const saveOrUpdateDepositChannel = makeRequest<null, Request_API.PaymentType>({
-    url: PREFIX + 'depositChannelManager/edit',
+    url: PREFIX + 'merchant/online/channel/deposit/sava',
+    method: 'post',
+});
+
+export const editDepositChannelStatus = makeRequest<null, any>({
+    url: PREFIX + 'merchant/online/channel/saveOrUpdate',
     method: 'post',
 });
 
@@ -59,7 +61,7 @@ export const getPaymentTypeSelectlList = makeRequest<Request_API.Payer[]>({
 });
 
 export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>({
-    url: PREFIX + 'currency/currencySelectList',
+    url: PREFIX + 'currency/getCurrencyBoxList',
     method: 'get',
 });
 

@@ -2,13 +2,15 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
-export const payoutChannelList = makeRequest<Request_API.PaymentType, Request_API.PaymentTypeSearchParams>({
-    url: PREFIX + 'payout/channel/list',
+//支付通道-取款通道列表-分页
+export const payoutChannelList = makeRequest<Request_API.withdrawChannelParams, any>({
+    url: PREFIX + 'merchant/online/channel/withdraw/page',
     method: 'post',
 });
 
-export const updatePayoutChannel = makeRequest<null, Request_API.PaymentType>({
-    url: PREFIX + 'payout/channel/update',
+//支付通道-出款通道-保存-修改
+export const channelWithdrawSave = makeRequest<null, any>({
+    url: PREFIX + 'merchant/online/channel/withdraw/save',
     method: 'post',
 });
 
