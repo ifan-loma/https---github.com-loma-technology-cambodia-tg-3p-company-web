@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { depositChannelList, editDepositChannelStatus, merChantOnlineChannelValidChannel, payerTypeList } from '@/api';
+    import { depositChannelList, editDepositChannelStatus, payerTypeList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useCurrencySelectList, useList, usePayerSelectList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
@@ -29,9 +29,6 @@
         { value: 1, label: t('启用') },
         { value: 0, label: t('禁用') },
     ];
-
-    //存款通道下拉列表
-    const paysChannelList = ref([]);
 
     //支付类型下拉列表
     const bizTypeList = ref([]);
@@ -68,7 +65,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -85,7 +82,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled === 1 ? 0 : 1 } });
+                        await editDepositChannelStatus({ params: { id: row.id, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
@@ -208,16 +205,6 @@
         },
     ];
 
-    //查询支付通道下拉列表
-    const queryChannel = async () => {
-        const { datas } = await merChantOnlineChannelValidChannel({
-            params: {
-                channelType: 1,
-            },
-        });
-        paysChannelList.value = datas;
-    };
-
     //查询支付类型下拉列表
     const queryBizType = async () => {
         const { datas } = await payerTypeList(1);
@@ -225,7 +212,6 @@
     };
 
     onMounted(() => {
-        queryChannel();
         queryBizType();
     });
 </script>
@@ -234,15 +220,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-150" v-model:value="params.isEnabled" :options="ISENABLED" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付通道')">
-                <n-select
-                    class="w-150"
-                    v-model:value="params.channelCode"
-                    :options="[{ channelCode: '', channelName: $t('全部') }, ...paysChannelList]"
-                    label-field="channelName"
-                    value-field="channelCode" />
+                <n-select class="w-140" v-model:value="params.isEnabled" :options="ISENABLED" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
@@ -292,7 +270,6 @@
             v-model:show="showModel"
             @getData="getData"
             :curItemdetail="curItemdetail"
-            :paymentChannelSelectList="paysChannelList"
             :payerSelectList="payerSelectList"
             :currencySelectList="currencySelectList"
             :depositTypeSelectList="bizTypeList" />

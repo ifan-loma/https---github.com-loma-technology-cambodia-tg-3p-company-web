@@ -6,7 +6,6 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.PaymentType>;
-        paymentChannelSelectList: Partial<Request_API.PaymentType>[];
         payerSelectList: Partial<Request_API.Payer>[];
         currencySelectList: Partial<Request_API.allCurrenciesRes>[];
         depositTypeSelectList: Partial<Request_API.PaymentType>[];

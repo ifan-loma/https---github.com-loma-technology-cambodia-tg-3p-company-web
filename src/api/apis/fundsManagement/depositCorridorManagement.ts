@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-04 17:35:00
+ * @LastEditTime: 2024-06-05 10:51:44
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
  */
