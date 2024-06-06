@@ -682,6 +682,8 @@ const enlang = {
     新增线上出款通道: 'Newly added online models',
     编辑线上出款通道: 'Edit online export channels',
     状态已变更: 'The state has changed',
+    新增存款通道: 'Add deposit channel',
+    编辑存款通道: 'Edit deposit channel',
 };
 
 export { enlang };
