@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import { editDepositChannelStatus, payoutChannelList } from '@/api';
+    import { editDepositChannelStatus, getSelectByCurrencyId, payoutChannelList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useList, usePayerSelectList } from '@/hooks';
+    import { useCurrencySelectList, useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
@@ -19,7 +19,6 @@
     });
 
     const { currencySelectList } = useCurrencySelectList();
-    const { payerSelectList } = usePayerSelectList();
 
     const STATUS = [
         { value: '', label: t('全部') },
@@ -89,6 +88,12 @@
 
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
+            title: t('排序'),
+            key: 'orderSort',
+            width: 80,
+            align: 'center',
+        },
+        {
             title: t('支付厂商'),
             key: 'payerName',
             width: 150,
@@ -109,7 +114,7 @@
         {
             title: t('单笔限额'),
             key: 'individualLimit',
-            width: 250,
+            width: 160,
             align: 'center',
             render(row) {
                 return row.singleMinAmount + ' - ' + row.singleMaxAmount;
@@ -118,8 +123,11 @@
         {
             title: t('备注信息'),
             key: 'remark',
-            width: 300,
+            width: 160,
             align: 'center',
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('状态'),
@@ -140,26 +148,26 @@
             title: t('创建人'),
             key: 'createdBy',
             align: 'center',
-            width: 200,
+            width: 140,
         },
         {
             title: t('创建时间'),
             key: 'createdTime',
             align: 'center',
-            width: 200,
+            width: 170,
         },
         {
             title: t('最后操作人'),
             key: 'updatedBy',
             align: 'center',
-            width: 200,
+            width: 140,
         },
 
         {
             title: t('最后更新时间'),
             key: 'updatedTime',
             align: 'center',
-            width: 200,
+            width: 170,
         },
         {
             title: t('操作'),
@@ -167,14 +175,15 @@
             align: 'center',
             width: 80,
             fixed: 'right',
-            render(row) {
+            render(row: any) {
                 return (
                     <NSpace justify="center">
                         <IconButton
                             text={t('编辑')}
                             icon="ant-design:edit-outlined"
+                            loading={row.loading}
                             type="primary"
-                            onClick={() => handleShowModal(row)}
+                            onClick={() => edit(row)}
                             auth="edit"
                         />
                     </NSpace>
@@ -182,13 +191,35 @@
             },
         },
     ];
+
+    const payerSelectList = ref([]);
+    const currencyUpdate = async (value: number) => {
+        const { datas } = await getSelectByCurrencyId({
+            params: {
+                currencyId: value,
+            },
+        });
+        payerSelectList.value = datas;
+    };
+
+    const edit = async (row: any) => {
+        row.loading = true;
+        payerSelectList.value = [];
+        await currencyUpdate(row.currencyId);
+        row.loading = false;
+        handleShowModal(row);
+    };
+    const add = () => {
+        payerSelectList.value = [];
+        handleShowModal();
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-150" v-model:value="params.isEnabled" :options="STATUS" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
+                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('货币类型')">
                 <n-select
@@ -198,8 +229,8 @@
                     label-field="currencyName"
                     value-field="currencyId" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-select class="w-150" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
@@ -213,7 +244,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="info" @click="add" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
@@ -226,7 +257,8 @@
             @getData="getData"
             :curItemdetail="curItemdetail"
             :payerSelectList="payerSelectList"
-            :currencySelectList="currencySelectList" />
+            :currencySelectList="currencySelectList"
+            @currencyUpdate="currencyUpdate" />
     </CommonPage>
 </template>
 

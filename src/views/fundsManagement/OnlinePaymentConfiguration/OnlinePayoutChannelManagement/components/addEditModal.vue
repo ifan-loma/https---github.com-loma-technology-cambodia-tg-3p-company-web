@@ -6,12 +6,13 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.PaymentType>;
-        payerSelectList: Partial<Request_API.Payer>[];
+        payerSelectList: any[];
         currencySelectList: Partial<Request_API.allCurrenciesRes>[];
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
+        (e: 'currencyUpdate', val: number): void;
     }
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -86,7 +87,7 @@
         ],
         isEnabled: [
             {
-                type: 'number',
+                type: 'boolean',
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('通道状态不能为空'),
@@ -120,6 +121,12 @@
     const handleInit = () => {
         props.curItemdetail.id ? generateParams() : handleInitParams();
     };
+
+    const currencyUpdate = async (value: number) => {
+        params.value.currencyId = value;
+        params.value.providerId = null;
+        emit('currencyUpdate', value);
+    };
 </script>
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
@@ -129,8 +136,9 @@
                     v-model:value="params.currencyId"
                     :options="currencySelectList"
                     label-field="currencyName"
-                    value-field="id"
-                    :placeholder="$t('请选择货币类型')" />
+                    value-field="currencyId"
+                    :placeholder="$t('请选择货币类型')"
+                    :on-update:value="currencyUpdate" />
             </n-form-item>
 
             <n-form-item :label="$t('支付商')" path="providerId">
@@ -150,8 +158,8 @@
             <n-form-item :label="$t('通道状态')" :required="true" path="isEnabled">
                 <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true">
                     <n-space>
-                        <n-radio :value="1">{{ $t('开启') }}</n-radio>
-                        <n-radio :value="0">{{ $t('关闭') }}</n-radio>
+                        <n-radio :value="true">{{ $t('开启') }}</n-radio>
+                        <n-radio :value="false">{{ $t('关闭') }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
