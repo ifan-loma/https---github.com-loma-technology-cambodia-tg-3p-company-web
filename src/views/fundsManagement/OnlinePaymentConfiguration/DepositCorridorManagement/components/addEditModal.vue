@@ -137,11 +137,14 @@
 
     const currencyUpdate = async (value: number) => {
         params.value.currencyId = value;
+        params.value.providerId = null;
+        params.value.bizTypeCode = null;
         emit('currencyUpdate', value);
     };
 
     const payerUpdate = async (value: number) => {
         params.value.providerId = value;
+        params.value.bizTypeCode = null;
         emit('payerUpdate', value);
     };
 </script>
@@ -150,7 +153,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" require-mark-placement="left">
             <n-form-item :label="$t('货币类型')" path="currencyId">
                 <n-select
-                    :default-value="params.currencyId"
+                    v-model:value="params.currencyId"
                     :options="currencySelectList"
                     label-field="currencyName"
                     value-field="currencyId"
@@ -160,7 +163,7 @@
 
             <n-form-item :label="$t('支付商')" path="providerId">
                 <n-select
-                    :default-value="params.providerId"
+                    v-model:value="params.providerId"
                     :options="payerSelectList"
                     label-field="payerName"
                     value-field="id"
