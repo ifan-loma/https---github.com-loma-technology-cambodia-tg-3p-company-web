@@ -1,12 +1,19 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-16 17:23:42
+ * @LastEditors: your name
+ * @LastEditTime: 2024-06-06 14:37:01
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\fundsManagement\OnlinePaymentConfiguration\OnlineDepositTypeManagement\components\addEditModal.vue
+-->
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { saveOrUpdateDepositType } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.PaymentType>;
-
+        curItemdetail: Partial<Request_API.depositEditParams>;
         currencySelectList: Partial<Request_API.allCurrenciesRes>[];
         depositTabSelectList: Partial<Request_API.DepositTab>[];
     }
@@ -17,15 +24,19 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: Request_API.PaymentType = {
-        id: null,
+    const initialParams = {
+        id: undefined,
         depositType: '',
-        depositTabConfigId: null,
-        currencyId: undefined,
         displayName: '',
-        sort: null,
-        status: true,
         superscript: '',
+        sort: undefined,
+        depositTabConfigId: undefined,
+        currencyId: undefined,
+        currency: '',
+        isEnabled: 1,
+        merchantId: undefined,
+        currentSysUserId: undefined,
+        currentSysUserName: '',
     };
 
     const { t } = useI18n();
@@ -36,7 +47,7 @@
 
     const { formRef, submit, validate } = useCustomForm();
 
-    const { params, generateParams, initParams } = useParams<Request_API.PaymentType>(initialParams, props);
+    const { params, generateParams, initParams } = useParams<Request_API.depositEditParams>(initialParams, props);
 
     const rules: FormRules = {
         depositType: [
@@ -82,7 +93,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            isEdit.value ? await saveOrUpdateDepositType({ params: params.value }) : await saveOrUpdateDepositType({ params: params.value });
+            await saveOrUpdateDepositType({ params: params.value });
             window.$notification?.success({ title: isEdit.value ? t('编辑存款类型') : t('新增存款类型'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -117,8 +128,8 @@
             <n-form-item :label="$t('排序')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入排序')" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" :required="true" path="status">
-                <n-radio-group v-model:value="params.status" name="status">
+            <n-form-item :label="$t('状态')" :required="true" path="isEnabled">
+                <n-radio-group v-model:value="params.isEnabled" name="isEnabled">
                     <n-space>
                         <n-radio :value="true">{{ $t('开启') }}</n-radio>
                         <n-radio :value="false">{{ $t('关闭') }}</n-radio>

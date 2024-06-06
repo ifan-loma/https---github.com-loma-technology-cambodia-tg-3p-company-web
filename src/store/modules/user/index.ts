@@ -1,10 +1,10 @@
-import { defineStore } from 'pinia';
-import { toLogin, setToken, getToken, removeToken } from '@/utils';
 import { usePermissionStore, useTabStore } from '@/store';
+import { getToken, removeToken, setToken, toLogin } from '@/utils';
+import { defineStore } from 'pinia';
 
 import { resetRouter } from '@/router';
 
-import { postpreLogin, post2FALogin, getlogOut } from '@/api';
+import { getlogOut, post2FALogin, postpreLogin } from '@/api';
 
 const TOKEN_TYPE = 'Bearer';
 
@@ -16,7 +16,7 @@ export const useUserStore = defineStore('userStore', {
         return {
             JWT: getToken(),
             upLoadUrl: `${window.BASE_URL}/merchant-backend-center/files/files-anon`,
-            upLoadImgUrl: `${window.BASE_URL}/api-file/files/uploadImage`,
+            upLoadImgUrl: `${window.BASE_URL}/merchant-backend-center/files/uploadImage`,
             templateupLoadUrl: `${window.BASE_URL}/merchant-backend-center/merchant/active/upload/file`,
             region: '',
             first_time: false,
