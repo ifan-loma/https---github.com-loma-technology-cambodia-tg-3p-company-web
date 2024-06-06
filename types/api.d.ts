@@ -2161,4 +2161,27 @@ declare namespace Request_API {
         activityName: string;
         activityId: number;
     }
+
+    interface depositEditParams {
+        id?: number;
+        depositType: string;
+        displayName: string;
+        superscript: string;
+        sort: number | undefined;
+        depositTabConfigId: number | undefined;
+        currencyId: number | undefined;
+        currency: string;
+        isEnabled: number;
+        merchantId: number | undefined;
+        currentSysUserId: number | undefined;
+        currentSysUserName: string;
+    }
+
+    interface depositTypeQueryParams {
+        pageNum: number;
+        pageSize: number;
+        depositTypeId: number | string;
+        currencyId: number | string;
+        isEnabled: string;
+    }
 }
