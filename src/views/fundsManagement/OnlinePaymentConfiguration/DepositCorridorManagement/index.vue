@@ -259,8 +259,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-140" v-model:value="params.isEnabled" :options="ISENABLED" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
+                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
             </n-form-item>
             <n-form-item :label="$t('通道名称')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.channelName" :placeholder="$t('请输入')" />
@@ -273,9 +273,6 @@
                     label-field="currencyName"
                     value-field="id" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <CustomInput v-model:value="params.payerName" :placeholder="$t('请输入')" />
-            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付类型')">
                 <n-select
                     class="w-150"
@@ -283,6 +280,9 @@
                     :options="[{ bizCode: '', bizName: t('全部') }, ...bizTypeList]"
                     label-field="bizName"
                     value-field="bizCode" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-select class="w-140" v-model:value="params.isEnabled" :options="ISENABLED" />
             </n-form-item>
         </n-space>
         <n-space inline class="mb-10">
