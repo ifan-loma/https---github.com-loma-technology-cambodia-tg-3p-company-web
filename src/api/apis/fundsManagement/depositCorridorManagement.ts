@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-06 10:44:55
+ * @LastEditTime: 2024-06-06 11:40:19
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
  */
@@ -28,6 +28,18 @@ export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>
     method: 'get',
 });
 
+//商户-根据币种id查可选支付商下拉列表
+export const getSelectByCurrencyId = makeRequest<any>({
+    url: PREFIX + 'merchant/online/selectByCurrencyId',
+    method: 'post',
+});
+
+//range-支付通道 - 根据商户支付商id获取业务类型下拉
+export const getSelectByProviderId = makeRequest<any>({
+    url: PREFIX + 'paymentProvider/selectByProviderId',
+    method: 'post',
+});
+
 //获取支付商业务类型下拉列表
 export const payerTypeList = (bizType: number) =>
     makeRequest<any>({
@@ -37,7 +49,7 @@ export const payerTypeList = (bizType: number) =>
 
 //支付通道-存款通道-修改-保存
 export const saveOrUpdateDepositChannel = makeRequest<null, Request_API.PaymentType>({
-    url: PREFIX + 'merchant/online/channel/deposit/sava',
+    url: PREFIX + 'merchant/online/channel/deposit/save',
     method: 'post',
 });
 

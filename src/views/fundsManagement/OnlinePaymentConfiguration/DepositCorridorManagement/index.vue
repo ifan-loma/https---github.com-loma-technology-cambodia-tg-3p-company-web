@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import { depositChannelList, editDepositChannelStatus, payerTypeList } from '@/api';
+    import { depositChannelList, editDepositChannelStatus, getSelectByCurrencyId, getSelectByProviderId, payerTypeList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useList, usePayerSelectList } from '@/hooks';
+    import { useCurrencySelectList, useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
@@ -9,7 +9,6 @@
     const { t } = useI18n();
 
     const { currencySelectList } = useCurrencySelectList();
-    const { payerSelectList } = usePayerSelectList();
 
     const { hasPermission } = usePermission();
 
@@ -189,14 +188,17 @@
             align: 'center',
             width: 80,
             fixed: 'right',
-            render(row) {
+            render(row: any) {
                 return (
                     <NSpace justify="center">
                         <IconButton
                             text={t('编辑')}
                             icon="ant-design:edit-outlined"
+                            loading={row.loading}
                             type="primary"
-                            onClick={() => handleShowModal(row)}
+                            onClick={() => {
+                                edit(row);
+                            }}
                             auth="edit"
                         />
                     </NSpace>
@@ -209,6 +211,44 @@
     const queryBizType = async () => {
         const { datas } = await payerTypeList(1);
         bizTypeList.value = datas;
+    };
+
+    const payerSelectList = ref([]);
+    const depositTypeSelectList = ref([]);
+
+    const currencyUpdate = async (value: number) => {
+        const { datas } = await getSelectByCurrencyId({
+            params: {
+                currencyId: value,
+            },
+        });
+        payerSelectList.value = datas;
+    };
+
+    const payerUpdate = async (value: number) => {
+        const { datas } = await getSelectByProviderId({
+            params: {
+                bizType: 1,
+                id: value,
+            },
+        });
+        depositTypeSelectList.value = datas;
+    };
+
+    const edit = async (row: any) => {
+        row.loading = true;
+        payerSelectList.value = [];
+        depositTypeSelectList.value = [];
+        await currencyUpdate(row.currencyId);
+        await payerUpdate(row.providerId);
+        row.loading = false;
+        handleShowModal(row);
+    };
+
+    const add = () => {
+        payerSelectList.value = [];
+        depositTypeSelectList.value = [];
+        handleShowModal();
     };
 
     onMounted(() => {
@@ -258,7 +298,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="info" @click="add" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
@@ -270,9 +310,11 @@
             v-model:show="showModel"
             @getData="getData"
             :curItemdetail="curItemdetail"
-            :payerSelectList="payerSelectList"
             :currencySelectList="currencySelectList"
-            :depositTypeSelectList="bizTypeList" />
+            :payerSelectList="payerSelectList"
+            :depositTypeSelectList="depositTypeSelectList"
+            @currencyUpdate="currencyUpdate"
+            @payerUpdate="payerUpdate" />
     </CommonPage>
 </template>
 
