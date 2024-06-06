@@ -78,10 +78,6 @@
         ],
     });
     const handleStatus = async (rowData: Request_API.advertisementRes) => {
-        if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
-            return;
-        }
         rowData.loading = true;
         try {
             const res = await postupdateStatusAd({ params: { id: rowData.id, status: !rowData.status } });
