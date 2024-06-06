@@ -5,11 +5,9 @@
     import { useList } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
     import { useLangStore } from '@/store';
-    import usePermission from '@/hooks/usePermission';
-
-    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
+    const langStore = useLangStore();
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
         isEnabled: '',
@@ -54,11 +52,7 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: boolean) => {
-        if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
-            return;
-        }
+    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: number) => {
         if (status) {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
@@ -114,6 +108,15 @@
         // });
         const actions = [
             {
+                title: t('语种'),
+                key: 'title',
+                align: 'center',
+                width: 100,
+                render(row) {
+                    return langStore.languageLabelList.find(item => item.languageCode === row.languageCode)?.languageName;
+                },
+            },
+            {
                 title: t('标题'),
                 key: 'title',
                 align: 'center',
@@ -124,6 +127,9 @@
                 key: 'content',
                 align: 'center',
                 width: 200,
+                ellipsis: {
+                    tooltip: true,
+                },
             },
             {
                 title: t('状态'),
@@ -199,19 +205,19 @@
                                 }}
                                 auth="edit"
                             />
-                            {row.status ? (
+                            {row.isEnabled ? (
                                 <IconButton
                                     text={t('下架')}
                                     icon="ant-design:close-circle-filled"
                                     type="error"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, false)}
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 0)}
                                 />
                             ) : (
                                 <IconButton
                                     text={t('上架')}
                                     icon="ant-design:check-circle-filled"
                                     type="success"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, true)}
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 1)}
                                 />
                             )}
                             <IconButton

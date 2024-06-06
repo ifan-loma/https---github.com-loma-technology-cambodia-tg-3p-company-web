@@ -13,20 +13,17 @@ export const deleteMerchantAnnouncementConfig = (id: number) =>
         method: 'delete',
     })();
 
-export const updateMerchantAnnouncementConfigStatus = ({ params }) =>
-    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
-        url: PREFIX + 'merchantAnnouncementConfig/loadingAndUnloadingInterface/' + params.id + '?status=' + params.status,
-        method: 'put',
-    })();
+export const updateMerchantAnnouncementConfigStatus = makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
+    url: PREFIX + 'merchantAnnouncementConfig/updateStatus',
+    method: 'post',
+});
 
 export const createMerchantAnnouncementConfig = makeRequest<null, Partial<Request_API.merchantAnnouncementConfigSaveParams>>({
     url: PREFIX + 'merchantAnnouncementConfig/createMerchantAnnouncementConfig',
     method: 'post',
 });
 
-export const updateMerchantAnnouncementConfig = ({ params }) =>
-    makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
-        url: PREFIX + 'merchantAnnouncementConfig/updateMerchantAnnouncementConfig/' + params.id,
-        method: 'put',
-        params,
-    })();
+export const updateMerchantAnnouncementConfig = makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
+    url: PREFIX + 'merchantAnnouncementConfig/updateMerchantAnnouncementConfig',
+    method: 'post',
+});

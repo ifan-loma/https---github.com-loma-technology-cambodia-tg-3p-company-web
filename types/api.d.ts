@@ -1549,16 +1549,22 @@ declare namespace Request_API {
     }
 
     interface merchantAnnouncementConfigRes extends ModelInterface {
-        detailsList?: DetailsItem[];
-        recipientType: number;
-        sort: number;
-        status: boolean;
+        content: string;
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        isEnabled: number;
+        languageCode: string;
+        merchantId: number;
+        title: string;
+        updatedBy: string;
+        updatedTime: string;
     }
     interface DetailsItem {
         id?: number;
         languageCode: string;
-        messageTitle: string;
-        messageContent: string;
+        title: string;
+        content: string;
     }
 
     interface languageListType {
