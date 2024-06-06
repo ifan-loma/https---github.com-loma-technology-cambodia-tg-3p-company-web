@@ -114,12 +114,24 @@
         // });
         const actions = [
             {
+                title: t('标题'),
+                key: 'title',
+                align: 'center',
+                width: 200,
+            },
+            {
+                title: t('内容'),
+                key: 'content',
+                align: 'center',
+                width: 200,
+            },
+            {
                 title: t('状态'),
                 key: 'status',
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.status ? (
+                    return row.isEnabled ? (
                         <NTag round type="success">
                             {t('上架')}
                         </NTag>
