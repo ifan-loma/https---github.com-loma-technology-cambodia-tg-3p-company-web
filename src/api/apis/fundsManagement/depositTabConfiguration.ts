@@ -2,12 +2,12 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
-export const depositTabList = makeRequest<Request_API.DepositTab, Request_API.DepositTabSearchParams>({
+export const depositTabList = makeRequest<any, Request_API.DepositTabSearchParams>({
     url: PREFIX + 'depositTabConfig/list',
     method: 'post',
 });
 
-export const updateDepositTabStatus = makeRequest<null, Request_API.DepositTab>({
+export const updateDepositTabStatus = makeRequest<any, any>({
     url: PREFIX + 'depositTabConfig/editStatus',
     method: 'post',
 });

@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-16 17:23:42
  * @LastEditors: your name
- * @LastEditTime: 2024-06-06 14:37:01
+ * @LastEditTime: 2024-06-06 17:22:59
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\fundsManagement\OnlinePaymentConfiguration\OnlineDepositTypeManagement\components\addEditModal.vue
 -->
@@ -113,14 +113,14 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('存款类型')" path="depositType">
-                <CustomInput v-model:value="params.depositType" :placeholder="$t('请输入存款类型')" />
+            <n-form-item :label="$t('存款类型')">
+                <span>{{ params.depositType ?? '-' }}</span>
+            </n-form-item>
+            <n-form-item :label="$t('货币类型')">
+                <span>{{ params.currency ?? '-' }}</span>
             </n-form-item>
             <n-form-item :label="$t('存款页签')" path="depositTabConfigId">
                 <n-select v-model:value="params.depositTabConfigId" :options="depositTabSelectList" label-field="pageSignature" value-field="id" />
-            </n-form-item>
-            <n-form-item :label="$t('货币类型')" path="currencyId">
-                <n-select v-model:value="params.currencyId" :options="currencySelectList" label-field="currencyName" value-field="id" />
             </n-form-item>
             <n-form-item :label="$t('显示名称')" path="displayName">
                 <CustomInput v-model:value="params.displayName" :placeholder="$t('请输入显示名称')" />
