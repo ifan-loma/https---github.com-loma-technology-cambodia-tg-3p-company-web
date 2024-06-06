@@ -1,7 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-16 17:23:42
+ * @LastEditors: your name
+ * @LastEditTime: 2024-06-06 17:43:35
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\fundsManagement\OnlinePaymentConfiguration\DepositTabConfiguration\components\addEditModal.vue
+-->
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { updateDepositTab } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -19,7 +27,7 @@
         pageSignature: '',
         pictures: '',
         status: 0,
-        // sort: undefined,
+        sort: undefined,
     };
 
     const { t } = useI18n();

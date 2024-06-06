@@ -686,6 +686,12 @@ const enlang = {
     编辑存款通道: 'Edit deposit channel',
     新增出款通道: 'Added money channel',
     编辑出款通道: 'Edit Channel Channel',
+    暂无图片: 'No picture',
+    请输入存款类型: 'Please enter the deposit type',
+    请输入显示名称: 'Please enter the display name',
+    请输入排序: 'Please enter sorting',
+    '请上传大小不超过500KB, w150*h150, 格式为webp/jpg/jpeg的图片':
+        'Please upload a picture of not more than 500kb, W150*H150, and pictures format with webp/jpg/jpeg',
 };
 
 export { enlang };
