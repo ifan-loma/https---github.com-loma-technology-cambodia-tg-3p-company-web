@@ -6,15 +6,16 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.PaymentType>;
-        paymentChannelSelectList: Partial<Request_API.PaymentType>[];
-        payerSelectList: Partial<Request_API.Payer>[];
         currencySelectList: Partial<Request_API.allCurrenciesRes>[];
-        depositTypeSelectList: Partial<Request_API.PaymentType>[];
+        payerSelectList: any[];
+        depositTypeSelectList: any[];
     }
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
+        (e: 'currencyUpdate', val: number): void;
+        (e: 'payerUpdate', val: number): void;
     }
 
     const props = defineProps<Props>();
@@ -130,8 +131,21 @@
         initParams();
     };
 
-    const handleInit = () => {
+    const handleInit = async () => {
         props.curItemdetail.id ? generateParams() : handleInitParams();
+    };
+
+    const currencyUpdate = async (value: number) => {
+        params.value.currencyId = value;
+        params.value.providerId = null;
+        params.value.bizTypeCode = null;
+        emit('currencyUpdate', value);
+    };
+
+    const payerUpdate = async (value: number) => {
+        params.value.providerId = value;
+        params.value.bizTypeCode = null;
+        emit('payerUpdate', value);
     };
 </script>
 <template>
@@ -142,8 +156,9 @@
                     v-model:value="params.currencyId"
                     :options="currencySelectList"
                     label-field="currencyName"
-                    value-field="id"
-                    :placeholder="$t('请选择货币类型')" />
+                    value-field="currencyId"
+                    :placeholder="$t('请选择货币类型')"
+                    :on-update:value="currencyUpdate" />
             </n-form-item>
 
             <n-form-item :label="$t('支付商')" path="providerId">
@@ -152,7 +167,8 @@
                     :options="payerSelectList"
                     label-field="payerName"
                     value-field="id"
-                    :placeholder="$t('请选择支付商')" />
+                    :placeholder="$t('请选择支付商')"
+                    :on-update:value="payerUpdate" />
             </n-form-item>
             <n-form-item :label="$t('存款类型')" path="bizTypeCode">
                 <n-select

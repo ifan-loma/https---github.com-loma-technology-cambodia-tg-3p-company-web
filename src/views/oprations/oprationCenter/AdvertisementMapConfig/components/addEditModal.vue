@@ -22,6 +22,7 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const optionList = ref([]);
+
     const initialParams: Request_API.saveUpdateadvertisementParans = {
         id: null,
         carouselName: '',
@@ -30,7 +31,7 @@
         addedTime: '',
         removedTime: '',
         isRedirect: true,
-        redirectTypeId: 1,
+        redirectTypeId: 101,
         redirectBaseUrl: null,
         carouselImagePath: '',
         status: 1,
@@ -151,7 +152,7 @@
             try {
                 const { datas } = await postqueryactivitiesList({ params: {} });
                 optionList.value = datas ? datas.data : [];
-                const url = props.redirectList.find((item: { id: number }) => item.id === 4).redirectBaseUrl;
+                const url = props.redirectList.find((item: { id: number }) => item.id === 102).redirectBaseUrl;
                 optionList.value.forEach((item: any) => {
                     item.redirectUrl = url + item.activeId;
                 });
@@ -241,12 +242,12 @@
                     :label="params.redirectTypeId === 101 ? $t('游戏') : params.redirectTypeId === 102 ? $t('活动') : $t('URL链接')"
                     path="redirectUrl">
                     <n-select
-                        v-if="[1, 4].includes(params.redirectTypeId)"
+                        v-if="[101, 102].includes(params.redirectTypeId)"
                         v-model:value="params.redirectBaseUrl"
                         :options="optionList"
                         :loading="loading"
-                        :label-field="params.redirectTypeId === 1 ? 'categoryNameCn' : 'activeName'"
-                        value-field="redirectBaseUrl" />
+                        :label-field="params.redirectTypeId === 101 ? 'categoryNameCn' : 'activeName'"
+                        value-field="id" />
                     <CustomInput v-else v-model:value="params.redirectBaseUrl" />
                 </n-form-item>
             </div>

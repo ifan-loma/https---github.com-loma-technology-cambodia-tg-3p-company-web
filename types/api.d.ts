@@ -1062,8 +1062,8 @@ declare namespace Request_API {
     interface PaymentType {
         id?: undefined | number;
         currencyId: number | undefined; //币种id
-        providerId: number | undefined; //支付商id
-        bizTypeCode?: number | undefined; //存款类型-支付商所支持的业务类型(如银行卡/虚拟币/微信/支付宝等)
+        providerId: number | undefined | null; //支付商id
+        bizTypeCode?: number | undefined | null; //存款类型-支付商所支持的业务类型(如银行卡/虚拟币/微信/支付宝等)
         channelName: string; //通道名称
         orderSort: number | undefined; //排序值
         isEnabled: number; // 通道状态 -是否启用 1是 0否
