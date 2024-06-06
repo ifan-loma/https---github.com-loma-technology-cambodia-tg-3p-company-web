@@ -21,7 +21,7 @@
     const Params: Partial<Request_API.merchantAnnouncementConfigSaveParams> = {
         recipientType: 0,
         detailsList: [] as Request_API.DetailsItem[],
-        status: true,
+        isEnabled: 1,
         sort: 1,
         id: null,
     };
@@ -149,12 +149,12 @@
                 <span class="ml-20">{{ $t('(数值越大越靠前)') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status" :disabled="detailMode">
+                <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled" :disabled="detailMode">
                     <n-space>
-                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('上架') }}
                         </n-radio>
-                        <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.status">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>

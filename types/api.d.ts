@@ -1538,13 +1538,13 @@ declare namespace Request_API {
     }
     interface merchantAnnouncementConfigParams extends CommonSearchParams {
         title: string;
-        status: string;
+        isEnabled: string;
     }
     interface merchantAnnouncementConfigSaveParams {
         detailsList: DetailsItem[];
         recipientType: number;
         sort: number;
-        status: boolean;
+        isEnabled: number;
         id?: number | null;
     }
 

@@ -10,10 +10,9 @@
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
-    const langStore = useLangStore();
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
-        status: '',
+        isEnabled: '',
         startTime: '',
         endTime: '',
         pageNum: 1,
@@ -24,7 +23,7 @@
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: 2, label: t('禁用') },
     ];
     const {
         range,
@@ -98,21 +97,21 @@
     };
 
     const columns = computed(() => {
-        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
-            return {
-                title: t(item.languageName) + ' ' + t('标题'),
-                key: item.languageCode,
-                align: 'center',
-                width: 150,
-                ellipsis: {
-                    tooltip: true,
-                },
-                render(row: any) {
-                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
-                    return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
-                },
-            };
-        });
+        // const dynamicColumns = langStore.languageLabelList?.map(item => {
+        //     return {
+        //         title: t(item.languageName) + ' ' + t('标题'),
+        //         key: item.languageCode,
+        //         align: 'center',
+        //         width: 150,
+        //         ellipsis: {
+        //             tooltip: true,
+        //         },
+        //         render(row: any) {
+        //             const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
+        //             return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
+        //         },
+        //     };
+        // });
         const actions = [
             {
                 title: t('状态'),
@@ -215,7 +214,7 @@
                 },
             },
         ];
-        return [...dynamicColumns, ...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
+        return [...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
     });
 </script>
 
@@ -235,7 +234,7 @@
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-180" v-model:value="params.status" :options="STATUS" />
+                <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
 
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
