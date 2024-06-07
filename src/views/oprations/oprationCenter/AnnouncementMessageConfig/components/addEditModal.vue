@@ -21,7 +21,7 @@
     const Params: Partial<Request_API.merchantAnnouncementConfigSaveParams> = {
         recipientType: 0,
         detailsList: [] as Request_API.DetailsItem[],
-        status: true,
+        isEnabled: 1,
         sort: 1,
         id: null,
     };
@@ -68,33 +68,21 @@
         params.value.detailsList = langStore.getlanguageLabel.map(item => {
             return {
                 languageCode: item.languageCode,
-                messageTitle: '',
-                messageContent: '',
+                title: '',
+                content: '',
             };
         });
     };
     const _generateParams = () => {
         generateParams();
-        if (params.value.detailsList) {
-            params.value.detailsList = langStore.getlanguageLabel.map(item => {
-                const curItemDetail =
-                    params.value.detailsList && params.value.detailsList.find(cuurItem => cuurItem.languageCode === item.languageCode);
-
-                if (curItemDetail) {
-                    return {
-                        languageCode: item.languageCode,
-                        messageTitle: curItemDetail.messageTitle,
-                        messageContent: curItemDetail.messageContent,
-                    };
-                } else {
-                    return {
-                        languageCode: item.languageCode,
-                        messageTitle: '',
-                        messageContent: '',
-                    };
-                }
-            });
-        }
+        params.value.detailsList = [
+            {
+                id: props.curItemdetail.id as number,
+                languageCode: props.curItemdetail.languageCode as string,
+                title: props.curItemdetail.title as string,
+                content: props.curItemdetail.content as string,
+            },
+        ];
     };
 
     const handleInit = () => {
@@ -121,24 +109,24 @@
                 <n-form-item
                     :label="item.languageCode + ' ' + $t('标题')"
                     :required="true"
-                    :path="`detailsList[${index}].messageTitle`"
+                    :path="`detailsList[${index}].title`"
                     :rule="{
                         required: true,
                         message: `${$t('请输入标题')}`,
                         trigger: ['input', 'blur'],
                         type: 'string',
                     }">
-                    <CustomInput v-model:value="item.messageTitle" :placeholder="$t('请输入标题')" :disabled="detailMode" />
+                    <CustomInput v-model:value="item.title" :placeholder="$t('请输入标题')" :disabled="detailMode" />
                 </n-form-item>
                 <n-form-item
                     :label="item.languageCode + ' ' + $t('内容')"
                     :required="true"
-                    :path="`detailsList[${index}].messageContent`"
+                    :path="`detailsList[${index}].content`"
                     :rule="{
                         required: true,
                         message: `${$t('请输入内容')}`,
                     }">
-                    <CustomEditor v-model:value="item.messageContent" :height="200" :disabled="detailMode" @blur="validate" @change="validate" />
+                    <CustomEditor v-model:value="item.content" :height="200" :disabled="detailMode" @blur="validate" @change="validate" />
                 </n-form-item>
             </template>
             <n-form-item :label="$t('发送对象类型')" path="recipientType">
@@ -149,12 +137,12 @@
                 <span class="ml-20">{{ $t('(数值越大越靠前)') }}</span>
             </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.status" name="status" :required="true" path="status" :disabled="detailMode">
+                <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled" :disabled="detailMode">
                     <n-space>
-                        <n-radio :value="true" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                        <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.isEnabled">
                             {{ $t('上架') }}
                         </n-radio>
-                        <n-radio :value="false" :checked="props.curItemdetail.id && props.curItemdetail.status">
+                        <n-radio :value="0" :checked="props.curItemdetail.id && props.curItemdetail.isEnabled">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>

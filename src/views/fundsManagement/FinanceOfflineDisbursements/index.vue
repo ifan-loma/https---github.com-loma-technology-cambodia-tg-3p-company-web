@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
     import { findAllFinanciaOfflineDisbursement } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
@@ -23,8 +23,8 @@
     const FILTER_TYPE = [
         { value: 1, label: t('银行现金') },
         { value: 2, label: t('虚拟货币') },
-        { value: 3, label: t('huione') },
-        { value: 4, label: t('deposit') },
+        { value: 3, label: 'huione' },
+        { value: 4, label: 'deposit' },
     ];
 
     // const FILTER_TIME_TYPE = [
