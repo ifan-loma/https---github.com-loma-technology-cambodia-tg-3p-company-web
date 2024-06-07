@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     // import { findSysPlatformConfig, postSaveSysPlatformConfig } from '@/api';
 
-    import { useLoading, useCustomForm, useParams } from '@/hooks';
-    import type { FormRules, FormItemRule } from 'naive-ui';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -31,7 +31,7 @@
         },
         {
             value: 1,
-            label: t('会员反水'),
+            label: t('会员返水'),
         },
         {
             value: 2,
