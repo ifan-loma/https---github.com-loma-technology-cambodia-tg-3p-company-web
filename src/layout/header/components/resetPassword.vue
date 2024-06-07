@@ -28,10 +28,10 @@
 
     const validatePasswordSame = (rule: FormItemRule, value: string) => value === params.value.newPassword;
 
-    const rules = computed<FormRules>(() => {
+    const rules = computed<any>(() => {
         return {
             oldPassword: [
-                { required: true, message: t('请输入新密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('请输入旧密码'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('旧密码必须包含 5 至 15 个字母和数字的组合'),
@@ -46,8 +46,8 @@
                     trigger: 'blur',
                 },
                 {
-                    validator: (rule: FormItemRule, value: string) => value !== params.value.oldPassword,
-                    message: t('new password cant be same as old password'),
+                    validator: (rule: FormItemRule, value: string) => value && value !== params.value.oldPassword,
+                    message: t('新密码与旧密码不能相同'),
                     trigger: 'input',
                 },
             ],

@@ -5,15 +5,12 @@
     import { useList } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
     import { useLangStore } from '@/store';
-    import usePermission from '@/hooks/usePermission';
-
-    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
     const langStore = useLangStore();
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
-        status: '',
+        isEnabled: '',
         startTime: '',
         endTime: '',
         pageNum: 1,
@@ -24,7 +21,7 @@
     const STATUS = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: 2, label: t('禁用') },
     ];
     const {
         range,
@@ -55,11 +52,7 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: boolean) => {
-        if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
-            return;
-        }
+    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: number) => {
         if (status) {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
@@ -98,29 +91,53 @@
     };
 
     const columns = computed(() => {
-        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
-            return {
-                title: t(item.languageName) + ' ' + t('标题'),
-                key: item.languageCode,
+        // const dynamicColumns = langStore.languageLabelList?.map(item => {
+        //     return {
+        //         title: t(item.languageName) + ' ' + t('标题'),
+        //         key: item.languageCode,
+        //         align: 'center',
+        //         width: 150,
+        //         ellipsis: {
+        //             tooltip: true,
+        //         },
+        //         render(row: any) {
+        //             const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
+        //             return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
+        //         },
+        //     };
+        // });
+        const actions = [
+            {
+                title: t('语种'),
+                key: 'title',
                 align: 'center',
-                width: 150,
+                width: 100,
+                render(row) {
+                    return langStore.languageLabelList.find(item => item.languageCode === row.languageCode)?.languageName;
+                },
+            },
+            {
+                title: t('标题'),
+                key: 'title',
+                align: 'center',
+                width: 200,
+            },
+            {
+                title: t('内容'),
+                key: 'content',
+                align: 'center',
+                width: 200,
                 ellipsis: {
                     tooltip: true,
                 },
-                render(row: any) {
-                    const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
-                    return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
-                },
-            };
-        });
-        const actions = [
+            },
             {
                 title: t('状态'),
                 key: 'status',
                 width: 150,
                 align: 'center',
                 render(row) {
-                    return row.status ? (
+                    return row.isEnabled ? (
                         <NTag round type="success">
                             {t('上架')}
                         </NTag>
@@ -188,19 +205,19 @@
                                 }}
                                 auth="edit"
                             />
-                            {row.status ? (
+                            {row.isEnabled ? (
                                 <IconButton
                                     text={t('下架')}
                                     icon="ant-design:close-circle-filled"
                                     type="error"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, false)}
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 0)}
                                 />
                             ) : (
                                 <IconButton
                                     text={t('上架')}
                                     icon="ant-design:check-circle-filled"
                                     type="success"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, true)}
+                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 1)}
                                 />
                             )}
                             <IconButton
@@ -215,7 +232,7 @@
                 },
             },
         ];
-        return [...dynamicColumns, ...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
+        return [...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
     });
 </script>
 
@@ -235,7 +252,7 @@
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                <n-select class="w-180" v-model:value="params.status" :options="STATUS" />
+                <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
 
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
