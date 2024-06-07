@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2024-03-18 15:52:17
+ * @LastEditors: your name
+ * @LastEditTime: 2024-06-07 10:05:49
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\hooks\useValidBankChannelSettings.ts
+ */
 import { getValidBankChannelSettings } from '@/api';
 
 export default function useValidBankChannelSettings() {
@@ -6,7 +14,6 @@ export default function useValidBankChannelSettings() {
     const _getValidBankChannelSettings = async () => {
         const { datas } = await getValidBankChannelSettings({ params: {} });
         validBankChannelSettings.value = datas ? datas : [];
-        console.log(validBankChannelSettings);
     };
 
     _getValidBankChannelSettings();
