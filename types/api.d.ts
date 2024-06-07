@@ -986,7 +986,7 @@ declare namespace Request_API {
         bankId?: number | string;
         bankIcon?: string;
         bankRemarks?: string;
-        isEnabled?: number | boolean;
+        isEnabled: number | boolean;
         cardholdersName?: string;
         bankCardnumber?: string;
         sort?: number;

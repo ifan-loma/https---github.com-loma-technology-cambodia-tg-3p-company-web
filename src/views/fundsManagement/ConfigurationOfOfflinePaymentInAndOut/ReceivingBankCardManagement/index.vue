@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { getBankCardManagement, deleteBankCardManagement, updateBankChannelManagement } from '@/api';
+    import { deleteBankCardManagement, getBankCardManagement, updateBankChannelManagement } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, useValidBankChannelSettings } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
+    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
@@ -16,36 +16,13 @@
         bankName: '',
         bankCardnumber: '',
         cardholdersName: '',
-        // purpose: '',
         startTime: '',
         endTime: '',
     });
 
-    // const STATUS = [
-    //     { value: 1, label: t('正常') },
-    //     { value: 2, label: t('只收不付') },
-    //     { value: 3, label: t('只付不收') },
-    //     { value: 4, label: t('冻结') },
-    //     { value: 5, label: t('暂停收款') },
-    // ];
-
-    // const PURPOSE = [
-    //     { value: '', label: t('全部') },
-    //     { value: 0, label: t('收款') },
-    //     { value: 1, label: t('出款') },
-    // ];
-
-    // const COLLECTION_STATUS = [
-    //     { value: 0, label: t('正常') },
-    //     { value: 1, label: t('只收不付') },
-    //     { value: 2, label: t('冻结') },
-    //     { value: 3, label: t('暂停收款') },
-    // ];
-
     const { validBankChannelSettings } = useValidBankChannelSettings();
 
     const {
-        // range,
         showModel,
         dataList,
         tableLoading,
@@ -57,7 +34,6 @@
         handleQuery,
         handleReset,
         handleShowModal,
-        // handleupdateRange,
         getData,
     } = useList<Request_API.BankSearchParams, Request_API.Bank>({
         params,
@@ -74,13 +50,12 @@
     });
 
     const handleStatus = (row: Request_API.Bank) => {
-        if (!hasPermission('status')) {
+        if (!hasPermission('isEnabled')) {
             window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
             return;
         }
 
-        console.log('status', row.status);
-        if (row.status) {
+        if (row.isEnabled) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
                 content: t('禁用后，该银行卡不可使用(维护状态)'),
@@ -89,8 +64,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        await updateBankChannelManagement({ params: { ...row, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                         getData();
                     } finally {
@@ -107,8 +81,7 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        await updateBankChannelManagement({ params: { ...row, status: Boolean(!row.status) } });
-                        row.status = Boolean(!row.status);
+                        await updateBankChannelManagement({ params: { ...row, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                         getData();
                     } finally {
@@ -149,13 +122,13 @@
         },
         {
             title: t('上架状态'),
-            key: 'status',
+            key: 'isEnabled',
             align: 'center',
             width: 100,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)}>
+                        <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
                             {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                         </NSwitch>
                     </NSpace>
@@ -236,21 +209,6 @@
                     : '-';
             },
         },
-        // {
-        //     title: t('收款状态'),
-        //     key: 'status',
-        //     align: 'center',
-        //     width: 100,
-        //     render(row) {
-        //         if (row.status) {
-        //             const status = STATUS.filter(status => status.value === row.status);
-        //             if (status.length > 0) {
-        //                 return status[0].label;
-        //             }
-        //         }
-        //         return '-';
-        //     },
-        // },
         {
             title: t('最后操作人'),
             key: 'updatedBy',
@@ -318,17 +276,6 @@
             <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
             </n-form-item>
-            <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('用途')">
-                <n-select class="w-150" v-model:value="params.purpose" :options="PURPOSE" />
-            </n-form-item> -->
-            <!-- <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
-            </n-form-item> -->
         </n-space>
         <n-space inline class="mb-10">
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
