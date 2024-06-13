@@ -82,13 +82,14 @@
     const getData = async () => {
         if (id.value) {
             const { datas } = await getactiveDetail(id.value as string);
+            console.log(datas);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
                     tabData.value[tabKey].rechargeAndRegisterRule = cloneDeep(datas['rechargeAndRegisterRule']);
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
-                    if (datas.hasOwn(subKey)) {
+                    if (datas.hasOwnProperty(subKey)) {
                         tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);
                     } else {
                         tabData.value[tabKey][subKey] = '';

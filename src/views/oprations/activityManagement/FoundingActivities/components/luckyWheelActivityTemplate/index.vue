@@ -89,7 +89,7 @@
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
-                    if (datas.hasOwn(subKey)) {
+                    if (datas.hasOwnProperty(subKey)) {
                         tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);
                     } else {
                         tabData.value[tabKey][subKey] = '';

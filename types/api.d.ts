@@ -886,7 +886,7 @@ declare namespace Request_API {
         gameCategoryId?: number | null;
         gameCategoryCn?: string;
         gameCategoryEn?: string;
-        status?: number;
+        isEnabled?: number;
         merchantStatus?: number;
         gameImgApp?: string;
         gameImgPc?: string;

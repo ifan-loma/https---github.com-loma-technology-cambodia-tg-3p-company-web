@@ -89,17 +89,17 @@
             params.value[key] = props.curItemdetail[key];
         }
         if (params.value.periodType) {
-            showTime.value = params.value.showDatetimeStart !== '' ? params.value.showDatetimeStart : null;
-            activityTime.value = params.value.activityTimeStart !== '' ? params.value.activityTimeStart : null;
+            showTime.value = params.value.showDatetimeStart ? params.value.showDatetimeStart : null;
+            activityTime.value = params.value.activityTimeStart ? params.value.activityTimeStart : null;
             rangeShowtime.value = null;
             rangeActivityTime.value = null;
         } else {
             rangeShowtime.value =
-                params.value.showDatetimeStart !== '' && params.value.showDatetimeEnd !== ''
+                params.value.showDatetimeStart && params.value.showDatetimeEnd
                     ? [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]]
                     : null;
             rangeActivityTime.value =
-                params.value.activityTimeStart !== '' && params.value.activityTimeEnd !== ''
+                params.value.activityTimeStart && params.value.activityTimeEnd
                     ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
                     : null;
         }

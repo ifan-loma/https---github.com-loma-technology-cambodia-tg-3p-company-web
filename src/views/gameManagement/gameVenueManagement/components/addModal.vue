@@ -26,7 +26,7 @@
         walletId: undefined,
         walletName: undefined,
         sort: undefined,
-        status: 0,
+        isEnabled: 0,
         merchantStatus: 0,
         gameImgPc: '',
         gameImgApp: '',
@@ -140,21 +140,21 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('总控状态')">
-                    <NTag round type="success" v-if="params.status === 0">{{ t('启用') }}</NTag>
-                    <NTag round type="warning" v-else-if="params.status === 1">{{ t('维护中') }}</NTag>
+                    <NTag round type="success" v-if="params.isEnabled === 0">{{ t('启用') }}</NTag>
+                    <NTag round type="warning" v-else-if="params.isEnabled === 1">{{ t('维护中') }}</NTag>
                     <NTag round type="error" v-else>{{ t('下架') }}</NTag>
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.merchantStatus" name="merchantStatus" :required="true" path="merchantStatus">
                     <n-space>
-                        <n-radio :value="0" :disabled="params.status !== 0">
+                        <n-radio :value="0" :disabled="params.isEnabled !== 0">
                             {{ $t('启用') }}
                         </n-radio>
-                        <n-radio :value="1" :disabled="params.status !== 0">
+                        <n-radio :value="1" :disabled="params.isEnabled !== 0">
                             {{ $t('维护') }}
                         </n-radio>
-                        <n-radio :value="2" :disabled="params.status !== 0">
+                        <n-radio :value="2" :disabled="params.isEnabled !== 0">
                             {{ $t('下架') }}
                         </n-radio>
                     </n-space>
