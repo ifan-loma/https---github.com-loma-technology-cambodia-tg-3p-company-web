@@ -11,12 +11,14 @@
     interface Emits {
         (e: 'getData'): void;
     }
+
     const PARAMS = {
         accountLoginActive: false,
-        accountLoginType: 1,
+        accountLoginType: [],
         mobileLoginActive: false,
-        mobileLoginType: 1,
+        mobileLoginType: [],
     };
+
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -26,7 +28,13 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: params.value });
+            const p = {
+                accountLoginActive: params.value.accountLoginActive,
+                mobileLoginActive: params.value.mobileLoginActive,
+                accountLoginType: params.value.accountLoginType.join(','),
+                mobileLoginType: params.value.mobileLoginType.join(','),
+            };
+            await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: p });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -39,6 +47,8 @@
         n => {
             if (n) {
                 generateParams();
+                params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
+                params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
             }
         },
     );
@@ -58,23 +68,31 @@
                             <n-form-item :label="$t('账号登录')">
                                 <n-switch :disabled="!params.mobileLoginActive" v-model:value="params.accountLoginActive" />
                             </n-form-item>
-                            <n-radio-group v-model:value="params.accountLoginType">
+                            <n-checkbox-group v-model:value="params.accountLoginType">
                                 <n-space>
-                                    <n-radio :value="0" :disabled="!params.accountLoginActive">{{ $t('密码') }}</n-radio>
-                                    <n-radio :value="1" :disabled="!params.accountLoginActive">{{ $t('验证码') }}</n-radio>
+                                    <n-checkbox value="0" disabled>
+                                        {{ $t('密码') }}
+                                    </n-checkbox>
+                                    <n-checkbox value="1" :disabled="!params.accountLoginActive || !params.accountLoginType.includes('0')">
+                                        {{ $t('验证码') }}
+                                    </n-checkbox>
                                 </n-space>
-                            </n-radio-group>
+                            </n-checkbox-group>
                         </n-card>
                         <n-card class="w-1/3 mr-10">
                             <n-form-item :label="$t('手机号登录')" :required="true">
                                 <n-switch :disabled="!params.accountLoginActive" v-model:value="params.mobileLoginActive" />
                             </n-form-item>
-                            <n-radio-group v-model:value="params.mobileLoginType">
+                            <n-checkbox-group v-model:value="params.mobileLoginType">
                                 <n-space>
-                                    <n-radio :value="0" :disabled="!params.mobileLoginActive">{{ $t('密码') }}</n-radio>
-                                    <n-radio :value="1" :disabled="!params.mobileLoginActive">{{ $t('验证码') }}</n-radio>
+                                    <n-checkbox value="0" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('1')">
+                                        {{ $t('密码') }}
+                                    </n-checkbox>
+                                    <n-checkbox value="1" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('0')">
+                                        {{ $t('验证码') }}
+                                    </n-checkbox>
                                 </n-space>
-                            </n-radio-group>
+                            </n-checkbox-group>
                         </n-card>
                         <!-- <n-card class="w-1/3 mr-10">
                         <n-form-item :label="$t('社交账号登录')" :required="true" path="ip">

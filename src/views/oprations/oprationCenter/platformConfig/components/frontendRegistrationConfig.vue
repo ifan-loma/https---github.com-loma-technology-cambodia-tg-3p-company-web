@@ -26,12 +26,8 @@
     const postData = async () => {
         setLoading(true);
         try {
-            if (!params.value.passwordSwitch && !params.value.verificationCodeSwitch) {
-                window.$message?.error(t('温馨提示，密码和验证码只能关闭一个'), { duration: 1000 });
-            } else {
-                await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
-                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            }
+            await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -61,10 +57,10 @@
                     <n-switch v-model:value="params.accountSwitch" />
                 </n-form-item>
                 <n-form-item :label="$t('密码开关')">
-                    <n-switch v-model:value="params.passwordSwitch" />
+                    <n-switch v-model:value="params.passwordSwitch" :disabled="!params.verificationCodeSwitch" />
                 </n-form-item>
                 <n-form-item :label="$t('验证码开关')">
-                    <n-switch v-model:value="params.verificationCodeSwitch" />
+                    <n-switch v-model:value="params.verificationCodeSwitch" :disabled="!params.passwordSwitch" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'frontendRegistrationConfig'">
