@@ -72,7 +72,7 @@
             title: t('创建时间'),
             key: 'createdTime',
             align: 'center',
-            width: 150,
+            width: 200,
         },
         {
             title: t('IP'),

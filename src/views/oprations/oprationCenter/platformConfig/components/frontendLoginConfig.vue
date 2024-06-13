@@ -56,7 +56,7 @@
                     <div class="flex justify-between mb-10">
                         <n-card class="w-1/3 mr-10">
                             <n-form-item :label="$t('账号登录')">
-                                <n-switch v-model:value="params.accountLoginActive" />
+                                <n-switch :disabled="!params.mobileLoginActive" v-model:value="params.accountLoginActive" />
                             </n-form-item>
                             <n-radio-group v-model:value="params.accountLoginType">
                                 <n-space>
@@ -67,7 +67,7 @@
                         </n-card>
                         <n-card class="w-1/3 mr-10">
                             <n-form-item :label="$t('手机号登录')" :required="true">
-                                <n-switch v-model:value="params.mobileLoginActive" />
+                                <n-switch :disabled="!params.accountLoginActive" v-model:value="params.mobileLoginActive" />
                             </n-form-item>
                             <n-radio-group v-model:value="params.mobileLoginType">
                                 <n-space>
