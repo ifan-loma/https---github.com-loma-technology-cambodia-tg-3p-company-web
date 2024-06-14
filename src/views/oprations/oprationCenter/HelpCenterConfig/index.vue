@@ -77,6 +77,7 @@
             key: 'serviceName',
             width: 150,
             align: 'center',
+            fixed: 'left',
         },
 
         {
