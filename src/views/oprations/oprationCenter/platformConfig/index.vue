@@ -16,6 +16,7 @@
         siteSwitch,
         subordinates,
         venueConfig,
+        ipWhitelistSwitch,
     } from './components';
 
     // import { useLoading } from '@/hooks';
@@ -33,6 +34,7 @@
         { name: 'memberCard', label: t('会员银行卡配置'), content: memberBankCard, id: 'memberBankCard' },
         { name: 'codeConfig', label: t('平台打码配置'), content: codeConfig, id: 'codeConfig' },
         { name: 'promotionConfig', label: t('玩家推广返佣配置'), content: promotionConfig, id: 'promotionConfig' },
+        { name: 'ipWhitelistSwitch', label: t('IP白名单开关'), content: ipWhitelistSwitch, id: 'ipWhitelistSwitch' },
         { name: 'registrationSwitch', label: t('平台注册开关'), content: registrationSwitch, id: 'registrationSwitch' },
         { name: 'risk', label: t('平台风险配置'), content: risk, id: 'risk' },
         { name: 'subordinates', label: t('人人代直属下级最大个数'), content: subordinates, id: 'subordinates' },
