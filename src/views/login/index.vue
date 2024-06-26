@@ -1,14 +1,14 @@
 <!--
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
- * @LastEditors: your name
- * @LastEditTime: 2024-03-26 16:21:28
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-06-26 15:57:27
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\login\index.vue
 -->
 
 <script setup lang="ts">
-    import { ToggleLang, qrcode, login, changePassword, swiperBg } from './component';
+    import { ToggleTheme, ToggleLang, qrcode, login, changePassword, swiperBg } from './component';
 
     const activeComponent = ref(0);
 
@@ -19,6 +19,9 @@
     <AppPage class="bg-cover">
         <swiperBg />
         <ToggleLang class="z-1" />
+        <div class="absolute right-90 top-16 overflow-hidden z-1">
+            <ToggleTheme />
+        </div>
         <div class="m-auto p-15 f-c-c min-w-345 rounded-10 card-shadow bg-white bg-opacity-60 h-500 z-1">
             <div class="w-444 hidden md:block px-20">
                 <img class="w-100%" src="@/assets/images/login_banner.svg" alt="login_banner" />
