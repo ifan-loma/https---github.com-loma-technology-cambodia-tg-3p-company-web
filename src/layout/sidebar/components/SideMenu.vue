@@ -1,6 +1,7 @@
 <script setup lang="ts">
-    import type { MenuInst, MenuOption } from 'naive-ui';
+    import type { MenuInst, MenuOption, GlobalThemeOverrides } from 'naive-ui';
     import type { Meta, RouteType } from '~/types/router';
+    import { darkTheme } from 'naive-ui';
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
     import { isUrl, renderCustomIcon, renderIcon } from '@/utils';
 
@@ -11,6 +12,17 @@
     const themeStore = useThemeStore();
     const appStore = useAppStore();
 
+    const themeOverrides: GlobalThemeOverrides = {
+        common: {
+            primaryColor: '#fff',
+        },
+    };
+
+    const whitethemeOverrides: GlobalThemeOverrides = {
+        common: {
+            primaryColor: '#0960bd',
+        },
+    };
     const menu = ref<MenuInst>();
     watch(currentRoute, async () => {
         await nextTick();
@@ -94,16 +106,21 @@
 </script>
 
 <template>
-    <n-menu
-        ref="menu"
-        class="side-menu"
-        accordion
-        :indent="18"
-        :collapsed-icon-size="22"
-        :collapsed-width="64"
-        :options="(menuOptions as [])"
-        :value="((currentRoute.meta && currentRoute.meta.activeMenu) || currentRoute.name) as any"
-        @update:value="handleMenuSelect" />
+    <n-config-provider
+        :theme-overrides="themeStore.menuBgColor !== '#ffffff' ? themeOverrides : whitethemeOverrides"
+        :theme="themeStore.darkMode ? darkTheme : themeStore.menuBgColor !== '#ffffff' ? darkTheme : null">
+        <n-menu
+            ref="menu"
+            class="side-menu"
+            :class="{ menuBgColor: themeStore.menuBgColor !== '#ffffff' }"
+            accordion
+            :indent="18"
+            :collapsed-icon-size="22"
+            :collapsed-width="64"
+            :options="(menuOptions as any)"
+            :value="(currentRoute.meta && currentRoute.meta.activeMenu) || currentRoute.name"
+            @update:value="handleMenuSelect" />
+    </n-config-provider>
 </template>
 
 <style lang="scss">
@@ -116,7 +133,36 @@
             &.n-menu-item-content--selected,
             &:hover {
                 &::before {
-                    border-left: 4px solid var(--primary-color);
+                    border-left: 4px solid #0960bd;
+                }
+            }
+        }
+    }
+
+    .menuBgColor {
+        .n-menu-item-content {
+            &::before {
+                left: 5px;
+                right: 5px;
+            }
+
+            .n-menu-item-content__icon,
+            .n-menu-item-content-header {
+                color: #ffffffb3;
+            }
+
+            .n-menu-item-content-header {
+                transition: none !important;
+            }
+            &.n-menu-item-content--selected {
+                &::before {
+                    transition: none !important;
+                    background-color: #0960bd !important;
+                }
+            }
+            &:hover {
+                &::before {
+                    border-left: none !important;
                 }
             }
         }
