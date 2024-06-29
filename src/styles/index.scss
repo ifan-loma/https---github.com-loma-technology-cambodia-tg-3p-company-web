@@ -131,3 +131,8 @@ body {
 .fade-leave-to {
     opacity: 0;
 }
+.dark {
+    .n-data-table-td--last-row {
+        border-bottom: 1px solid #2d2d30 !important;
+    }
+}

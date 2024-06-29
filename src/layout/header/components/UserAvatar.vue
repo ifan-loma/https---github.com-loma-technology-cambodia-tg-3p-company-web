@@ -1,3 +1,11 @@
+<!--
+ * @Description: 
+ * @Author: Disha
+ * @Date: 2024-02-26 10:15:10
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-06-26 15:34:40
+ * @FilePath: \kk-merchant-web-vue\src\layout\header\components\UserAvatar.vue
+-->
 <script setup lang="ts">
     import { useUserStore } from '@/store';
 
@@ -42,8 +50,8 @@
 
 <template>
     <n-dropdown :options="options" @select="handleSelect">
-        <div flex items-center cursor-pointer>
-            <SvgIcon name="avatar" size="42" class="mr-10 ml-10"></SvgIcon>
+        <div flex items-center cursor-pointer class="ml-10">
+            <SvgIcon name="avatar" size="30" class="mr-10 ml-10"></SvgIcon>
             <span hidden sm:block>{{ userStore.getUserName }}</span>
         </div>
     </n-dropdown>

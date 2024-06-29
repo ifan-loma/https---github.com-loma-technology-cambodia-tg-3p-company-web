@@ -90,51 +90,53 @@
 </script>
 
 <template>
-    <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
-        <n-form-item path="username">
-            <CustomInput
-                v-model:value="loginInfo.username"
-                autofocus
-                class="text-16 items-center h-45 pl-5"
-                :placeholder="$t('请输入账号')"
-                :minlength="5"
-                :maxlength="15"
-                @keydown.enter="handleLogin">
-                <template #prefix>
-                    <TheIcon icon="ant-design:user-outlined" :size="18" />
-                </template>
-            </CustomInput>
-        </n-form-item>
-        <n-form-item path="password">
-            <CustomInput
-                v-model:value="loginInfo.password"
-                class="text-16 items-center h-45 pl-5"
-                type="password"
-                show-password-on="click"
-                :placeholder="$t('请输入密码')"
-                :minlength="5"
-                :maxlength="15"
-                @keydown.enter="handleLogin">
-                <template #prefix>
-                    <TheIcon icon="ant-design:lock-outlined" :size="18" />
-                </template>
-            </CustomInput>
-        </n-form-item>
-        <n-form-item path="merchant_code">
-            <CustomInput
-                v-model:value="loginInfo.merchant_code"
-                autofocus
-                class="text-16 items-center h-45 pl-5"
-                :placeholder="$t('6位数字代码')"
-                :maxlength="6"
-                @keydown.enter="handleLogin">
-                <template #prefix>
-                    <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
-                </template>
-            </CustomInput>
-        </n-form-item>
-        <n-button class="w-full h-44 text-16" type="info" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
-    </n-form>
+    <n-config-provider :theme="null">
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
+            <n-form-item path="username">
+                <CustomInput
+                    v-model:value="loginInfo.username"
+                    autofocus
+                    class="text-16 items-center h-45 pl-5"
+                    :placeholder="$t('请输入账号')"
+                    :minlength="5"
+                    :maxlength="15"
+                    @keydown.enter="handleLogin">
+                    <template #prefix>
+                        <TheIcon icon="ant-design:user-outlined" :size="18" />
+                    </template>
+                </CustomInput>
+            </n-form-item>
+            <n-form-item path="password">
+                <CustomInput
+                    v-model:value="loginInfo.password"
+                    class="text-16 items-center h-45 pl-5"
+                    type="password"
+                    show-password-on="click"
+                    :placeholder="$t('请输入密码')"
+                    :minlength="5"
+                    :maxlength="15"
+                    @keydown.enter="handleLogin">
+                    <template #prefix>
+                        <TheIcon icon="ant-design:lock-outlined" :size="18" />
+                    </template>
+                </CustomInput>
+            </n-form-item>
+            <n-form-item path="merchant_code">
+                <CustomInput
+                    v-model:value="loginInfo.merchant_code"
+                    autofocus
+                    class="text-16 items-center h-45 pl-5"
+                    :placeholder="$t('6位数字代码')"
+                    :maxlength="6"
+                    @keydown.enter="handleLogin">
+                    <template #prefix>
+                        <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
+                    </template>
+                </CustomInput>
+            </n-form-item>
+            <n-button class="w-full h-44 text-16" type="info" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
+        </n-form>
+    </n-config-provider>
 </template>
 
 <style lang="scss" scoped></style>
