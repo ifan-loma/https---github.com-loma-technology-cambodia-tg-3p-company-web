@@ -84,7 +84,7 @@
             <n-form-item path="googleCode">
                 <CustomInput
                     v-model:value="params.googleCode"
-                    class="rounded-8"
+                    class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('请输入6位谷歌验证码')"
                     :maxlength="6"
                     @keydown.enter="handleLogin">
@@ -94,10 +94,10 @@
                 </CustomInput>
             </n-form-item>
             <div class="flex justify-between">
-                <n-button class="w-48% rounded-8" @click="handleBack">
+                <n-button class="w-48% rounded-8 text-16 h-44 f-c-c" @click="handleBack">
                     {{ $t('返回登录') }}
                 </n-button>
-                <n-button class="w-48% rounded-8" :loading="loading" type="info" @click="handleLogin">
+                <n-button class="w-48% rounded-8 text-16 h-44 f-c-c dark:text-#fff" :loading="loading" type="info" @click="handleLogin">
                     {{ $t('登录') }}
                 </n-button>
             </div>

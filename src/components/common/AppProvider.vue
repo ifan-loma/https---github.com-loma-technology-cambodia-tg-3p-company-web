@@ -71,7 +71,12 @@
 </script>
 
 <template>
-    <n-config-provider wh-full :locale="localeMode" :date-locale="dateTimelocaleMode">
+    <n-config-provider
+        wh-full
+        :theme-overrides="themeStore.naiveThemeOverrides"
+        :theme="themeStore.naiveTheme"
+        :locale="localeMode"
+        :date-locale="dateTimelocaleMode">
         <slot />
     </n-config-provider>
 </template>
