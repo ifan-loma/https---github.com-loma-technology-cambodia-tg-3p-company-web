@@ -2,7 +2,7 @@
     "isMobile": false,
     "darkMode": false,
     "sider": {
-        "width": 250,
+        "width": 220,
         "collapsedWidth": 64,
         "collapsed": false
     },
@@ -13,7 +13,7 @@
     },
     "header": {
         "visible": true,
-        "height": 56
+        "height": 48
     },
     "primaryColor": "#18a058",
     "otherColor": {

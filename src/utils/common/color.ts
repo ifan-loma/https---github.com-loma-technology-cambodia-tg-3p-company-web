@@ -1,11 +1,4 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-06-25 11:40:58
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-25 11:40:59
- * @FilePath: \kk-company-web-vue\src\utils\common\color.ts
- */
+
 import { colord, extend } from 'colord';
 import mixPlugin from 'colord/plugins/mix';
 import type { HsvColor } from 'colord';

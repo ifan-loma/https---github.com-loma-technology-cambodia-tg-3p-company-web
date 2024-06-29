@@ -1,14 +1,9 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-01-11 09:02:34
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 13:00:01
- * @FilePath: \kk-company-web-vue\src\views\login\index.vue
--->
+
 <script setup lang="ts">
+
     import { useThemeStore } from '~/src/store';
     import { ToggleTheme, ToggleLang, qrcode, login, changePassword } from './component';
+
 
     const activeComponent = ref(0);
 
@@ -30,6 +25,15 @@
             <div v-show="showComponent" class="flex items-center absolute right-16 top-16 gap-12">
                 <ToggleTheme class="z-1 -enter-x" />
                 <ToggleLang class="z-1 -enter-x" />
+    <AppPage class="bg-cover">
+        <swiperBg />
+        <ToggleLang class="z-1" />
+        <div class="absolute right-90 top-16 overflow-hidden z-1">
+            <ToggleTheme />
+        </div>
+        <div class="m-auto p-15 f-c-c min-w-345 rounded-10 card-shadow bg-white bg-opacity-60 h-500 z-1">
+            <div class="w-444 hidden md:block px-20">
+                <img class="w-100%" src="@/assets/images/login_banner.svg" alt="login_banner" />
             </div>
         </Transition>
         <Transition name="slide-right" mode="out-in">

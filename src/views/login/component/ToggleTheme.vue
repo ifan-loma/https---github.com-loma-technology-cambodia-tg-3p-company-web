@@ -1,11 +1,4 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-06-25 12:04:38
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-25 14:47:30
- * @FilePath: \kk-company-web-vue\src\views\login\component\ToggleTheme.vue
--->
+
 
 <script lang="ts" setup>
     import { useThemeStore } from '@/store';

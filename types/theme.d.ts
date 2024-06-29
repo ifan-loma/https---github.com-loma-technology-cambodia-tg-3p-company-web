@@ -1,3 +1,11 @@
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-02-26 10:15:10
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-06-26 15:39:29
+ * @FilePath: \kk-merchant-web-vue\types\theme.d.ts
+ */
 /** 侧边栏 */
 interface Sider {
     width: number;
@@ -22,7 +30,6 @@ interface Tab {
     /** 头部高度 */
     height: number;
 }
-
 interface OtherColor {
     /** 信息 */
     info: string;
@@ -33,7 +40,6 @@ interface OtherColor {
     /** 错误 */
     error: string;
 }
-
 declare namespace Theme {
     interface Setting {
         isMobile: boolean;

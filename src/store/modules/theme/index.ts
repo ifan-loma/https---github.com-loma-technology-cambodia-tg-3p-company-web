@@ -1,11 +1,4 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-01-11 09:02:34
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-25 14:27:31
- * @FilePath: \kk-merchant-web-vue\src\store\modules\theme\index.ts
- */
+
 import type { GlobalThemeOverrides } from 'naive-ui';
 import { darkTheme } from 'naive-ui';
 import type { BuiltInGlobalTheme } from 'naive-ui/es/themes/interface';

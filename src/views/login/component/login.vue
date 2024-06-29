@@ -100,6 +100,13 @@
                     v-model:value="loginInfo.username"
                     autofocus
                     class="text-16 h-44 f-c-c rounded-8"
+    <n-config-provider :theme="null">
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
+            <n-form-item path="username">
+                <CustomInput
+                    v-model:value="loginInfo.username"
+                    autofocus
+                    class="text-16 items-center h-45 pl-5"
                     :placeholder="$t('请输入账号')"
                     :minlength="5"
                     :maxlength="15"
@@ -113,6 +120,12 @@
                 <n-input
                     v-model:value="loginInfo.password"
                     class="text-16 h-44 f-c-c rounded-8"
+                </CustomInput>
+            </n-form-item>
+            <n-form-item path="password">
+                <CustomInput
+                    v-model:value="loginInfo.password"
+                    class="text-16 items-center h-45 pl-5"
                     type="password"
                     show-password-on="click"
                     :placeholder="$t('请输入密码')"
@@ -129,6 +142,13 @@
                     v-model:value="loginInfo.merchant_code"
                     autofocus
                     class="text-16 h-44 f-c-c rounded-8"
+                </CustomInput>
+            </n-form-item>
+            <n-form-item path="merchant_code">
+                <CustomInput
+                    v-model:value="loginInfo.merchant_code"
+                    autofocus
+                    class="text-16 items-center h-45 pl-5"
                     :placeholder="$t('6位数字代码')"
                     :maxlength="6"
                     @keydown.enter="handleLogin">
@@ -142,6 +162,11 @@
             </n-button>
         </n-form>
     </div>
+                </CustomInput>
+            </n-form-item>
+            <n-button class="w-full h-44 text-16" type="info" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
+        </n-form>
+    </n-config-provider>
 </template>
 
 <style lang="scss" scoped></style>

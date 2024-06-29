@@ -1,11 +1,3 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-06-21 12:23:33
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-25 11:40:18
- * @FilePath: \kk-company-web-vue\src\store\modules\theme\helpers.ts
- */
 import themeSetting from '~/settings/theme.json';
 import type { GlobalThemeOverrides } from 'naive-ui';
 import { addColorAlpha, getColorPalette } from '@/utils';
