@@ -23,6 +23,17 @@ interface Tab {
     height: number;
 }
 
+interface OtherColor {
+    /** 信息 */
+    info: string;
+    /** 成功 */
+    success: string;
+    /** 警告 */
+    warning: string;
+    /** 错误 */
+    error: string;
+}
+
 declare namespace Theme {
     interface Setting {
         isMobile: boolean;
@@ -30,5 +41,9 @@ declare namespace Theme {
         sider: Sider;
         header: Header;
         tab: Tab;
+        settingSlider: Sider;
+        primaryColor: string;
+        otherColor: OtherColor;
+        menuBgColor: string;
     }
 }
