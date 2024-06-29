@@ -1,11 +1,3 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-06-26 15:45:26
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 15:49:35
- * @FilePath: \kk-merchant-web-vue\src\utils\common\color.ts
- */
 
 import { colord, extend } from 'colord';
 import mixPlugin from 'colord/plugins/mix';

@@ -1,12 +1,3 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-02-26 10:15:10
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 15:46:07
- * @FilePath: \kk-merchant-web-vue\src\store\modules\theme\helpers.ts
- */
-
 import themeSetting from '~/settings/theme.json';
 import type { GlobalThemeOverrides } from 'naive-ui';
 import { addColorAlpha, getColorPalette } from '@/utils';
