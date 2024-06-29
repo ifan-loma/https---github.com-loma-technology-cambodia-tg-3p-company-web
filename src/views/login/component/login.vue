@@ -99,7 +99,7 @@
                 <n-input
                     v-model:value="loginInfo.username"
                     autofocus
-                    class="h-44 f-c-c rounded-8"
+                    class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('请输入账号')"
                     :minlength="5"
                     :maxlength="15"
@@ -112,7 +112,7 @@
             <n-form-item path="password">
                 <n-input
                     v-model:value="loginInfo.password"
-                    class="h-44 f-c-c rounded-8"
+                    class="text-16 h-44 f-c-c rounded-8"
                     type="password"
                     show-password-on="click"
                     :placeholder="$t('请输入密码')"
@@ -128,7 +128,7 @@
                 <n-input
                     v-model:value="loginInfo.merchant_code"
                     autofocus
-                    class="h-44 f-c-c rounded-8"
+                    class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('6位数字代码')"
                     :maxlength="6"
                     @keydown.enter="handleLogin">
