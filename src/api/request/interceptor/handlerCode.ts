@@ -1,3 +1,11 @@
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-02-26 10:15:10
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-06-28 09:27:20
+ * @FilePath: \kk-merchant-web-vue\src\api\request\interceptor\handlerCode.ts
+ */
 import type { AxiosError, AxiosResponse } from 'axios';
 import type { RequestConfig } from '~/types/axios';
 import type { responseType } from '../index';
@@ -50,7 +58,7 @@ const handleCode = {
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
-                userStore.logout();
+                // userStore.logout();
             } else if (error.response?.status === 502) {
                 const responseData = response?.data;
                 const textData = await new Response(responseData as unknown as Blob).text();
