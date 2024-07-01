@@ -3,12 +3,12 @@
  * @Author: Disha
  * @Date: 2024-06-26 15:49:10
  * @LastEditors: Disha
- * @LastEditTime: 2024-07-01 11:10:14
+ * @LastEditTime: 2024-07-01 11:13:29
  * @FilePath: \kk-merchant-web-vue\src\views\login\component\ToggleTheme.vue
 -->
-
 <script lang="ts" setup>
     import { useThemeStore } from '@/store';
+    import SvgIcon from '@/components/custom/SvgIcon.vue';
     const theme = useThemeStore();
 </script>
 

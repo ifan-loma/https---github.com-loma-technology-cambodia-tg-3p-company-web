@@ -90,13 +90,16 @@
 </script>
 
 <template>
-    <n-config-provider :theme="null">
-        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="mt-10">
+    <div>
+        <h2 class="mb-12 text-20 font-bold text-center xl:text-28 enter-x dark:text-#fff">
+            {{ $t('登录') }}
+        </h2>
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="px-16 enter-x w-full">
             <n-form-item path="username">
-                <CustomInput
+                <n-input
                     v-model:value="loginInfo.username"
                     autofocus
-                    class="text-16 items-center h-45 pl-5"
+                    class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('请输入账号')"
                     :minlength="5"
                     :maxlength="15"
@@ -104,12 +107,12 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:user-outlined" :size="18" />
                     </template>
-                </CustomInput>
+                </n-input>
             </n-form-item>
             <n-form-item path="password">
-                <CustomInput
+                <n-input
                     v-model:value="loginInfo.password"
-                    class="text-16 items-center h-45 pl-5"
+                    class="text-16 h-44 f-c-c rounded-8"
                     type="password"
                     show-password-on="click"
                     :placeholder="$t('请输入密码')"
@@ -119,24 +122,26 @@
                     <template #prefix>
                         <TheIcon icon="ant-design:lock-outlined" :size="18" />
                     </template>
-                </CustomInput>
+                </n-input>
             </n-form-item>
             <n-form-item path="merchant_code">
-                <CustomInput
+                <n-input
                     v-model:value="loginInfo.merchant_code"
                     autofocus
-                    class="text-16 items-center h-45 pl-5"
+                    class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('6位数字代码')"
                     :maxlength="6"
                     @keydown.enter="handleLogin">
                     <template #prefix>
                         <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
                     </template>
-                </CustomInput>
+                </n-input>
             </n-form-item>
-            <n-button class="w-full h-44 text-16" type="info" :loading="loading" @click="handleLogin">{{ $t('登录') }}</n-button>
+            <n-button class="w-full h-44 text-16 rounded-8 dark:text-#fff" type="info" :loading="loading" @click="handleLogin">
+                {{ $t('登录') }}
+            </n-button>
         </n-form>
-    </n-config-provider>
+    </div>
 </template>
 
 <style lang="scss" scoped></style>
