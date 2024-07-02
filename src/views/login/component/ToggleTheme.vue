@@ -1,5 +1,11 @@
-
-
+<!--
+ * @Description: 
+ * @Author: Disha
+ * @Date: 2024-06-26 15:49:10
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-01 11:13:29
+ * @FilePath: \kk-merchant-web-vue\src\views\login\component\ToggleTheme.vue
+-->
 <script lang="ts" setup>
     import { useThemeStore } from '@/store';
     import SvgIcon from '@/components/custom/SvgIcon.vue';
@@ -7,7 +13,7 @@
 </script>
 
 <template>
-    <div :class="theme.darkMode ? 'toogle-theme-dark' : ''" class="toogle-theme" @click="theme.toggleDarkMode()">
+    <div :class="theme.darkMode ? 'toogle-theme-dark' : ''" class="toogle-theme m-auto" @click="theme.toggleDarkMode()">
         <div :class="`toogle-theme-inner`"></div>
         <SvgIcon size="14" name="sun" />
         <SvgIcon size="14" name="moon" />
