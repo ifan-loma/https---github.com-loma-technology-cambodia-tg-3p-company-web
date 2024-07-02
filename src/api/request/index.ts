@@ -9,14 +9,12 @@
 import type { AxiosError, AxiosResponse } from 'axios';
 import type { RequestConfig } from '~/types/axios';
 
-import { isDevelopment } from '@/utils';
-
 import axios from 'axios';
 
 import { setupIterceptor } from './interceptor';
 
 const instance = axios.create({
-    baseURL: isDevelopment() ? 'https://gateway-dev.kkr88819.com' : window.BASE_URL,
+    baseURL: window.BASE_URL,
     timeout: 30000,
     headers: {
         'Cache-Control': 'no-cache',
