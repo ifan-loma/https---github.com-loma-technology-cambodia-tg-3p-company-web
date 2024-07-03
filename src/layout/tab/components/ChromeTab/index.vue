@@ -6,7 +6,7 @@
         @mouseleave="setFalse">
         <div class="admin-tab__chrome-tab__bg">
             <svg-radius-bg
-                :dark-mode="darkMode"
+                :dark-mode="theme.darkMode"
                 :is-active="isActive"
                 :is-hover="isHover"
                 :primary-color="primaryColor"
@@ -25,7 +25,7 @@
             class="admin-tab__chrome-tab__divider"
             :class="{
                 'admin-tab__chrome-tab__divider--hide': isHover || isActive,
-                'admin-tab__chrome-tab__divider--dark': darkMode,
+                'admin-tab__chrome-tab__divider--dark': theme.darkMode,
             }"></div>
     </div>
 </template>
@@ -34,6 +34,7 @@
     import { CssRender } from 'css-render';
     import { IconClose, SvgRadiusBg } from './components';
     import { useBoolean } from '@/hooks';
+    import { useThemeStore } from '@/store';
 
     defineOptions({ name: 'ChromeTab' });
 
@@ -77,6 +78,8 @@
         /** 点击关闭图标 */
         (e: 'close'): void;
     }
+
+    const theme = useThemeStore();
 
     const emit = defineEmits<Emits>();
 

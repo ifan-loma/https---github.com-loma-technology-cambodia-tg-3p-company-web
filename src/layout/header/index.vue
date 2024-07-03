@@ -1,8 +1,8 @@
 <!--
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
- * @LastEditors: your name
- * @LastEditTime: 2024-03-26 16:09:03
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-03 09:57:36
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\layout\header\index.vue
 -->
@@ -12,6 +12,7 @@
     import ToggleLang from './components/ToggleLang.vue';
     import FullScreen from './components/FullScreen.vue';
     import UserAvatar from './components/UserAvatar.vue';
+    import Settings from './components/Settings.vue';
 </script>
 
 <template>
@@ -22,6 +23,7 @@
     <div class="ml-auto flex items-center">
         <ToggleLang />
         <FullScreen />
+        <Settings />
         <UserAvatar />
     </div>
 </template>
