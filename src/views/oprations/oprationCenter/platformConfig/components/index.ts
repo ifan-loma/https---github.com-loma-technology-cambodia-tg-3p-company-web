@@ -13,6 +13,7 @@ import risk from './risk.vue';
 import siteSwitch from './siteSwitch.vue';
 import subordinates from './subordinates.vue';
 import venueConfig from './venueConfig.vue';
+import ipWhitelistSwitch from './ipWhitelistSwitch.vue';
 
 export {
     platformConfig,
@@ -30,4 +31,5 @@ export {
     siteSwitch,
     subordinates,
     venueConfig,
+    ipWhitelistSwitch,
 };

@@ -118,6 +118,10 @@ body {
     padding: 8px !important;
 }
 
+.n-data-table-td {
+    padding: 5px !important;
+}
+
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.3s ease;
@@ -126,4 +130,9 @@ body {
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
+}
+.dark {
+    .n-data-table-td--last-row {
+        border-bottom: 1px solid #2d2d30 !important;
+    }
 }

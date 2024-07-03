@@ -25,7 +25,7 @@
     };
 </script>
 <template>
-    <div class="right-40 absolute overflow-hidden">
+    <div class="overflow-hidden">
         <n-dropdown :options="options" trigger="hover" :value="language" :on-select="handleSelect">
             <n-button tertiary circle type="info">
                 <template #icon>

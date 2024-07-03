@@ -1415,9 +1415,9 @@ declare namespace Request_API {
         passwordSwitch: boolean;
         verificationCodeSwitch: boolean;
         accountLoginActive: boolean;
-        accountLoginType: number;
+        accountLoginType: string;
         mobileLoginActive: boolean;
-        mobileLoginType: number;
+        mobileLoginType: string;
         socialAccountLoginActive: boolean;
         socialAccountMasterIds: number;
         googleAuthenticationSwitch: boolean;
