@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 15:33:32
+ * @LastEditTime: 2024-07-03 10:04:32
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\layout\index.vue
 -->
@@ -41,7 +41,16 @@
             <SideBar />
         </n-drawer>
         <article flex-1 flex-col overflow-hidden>
-            <header class="global-header" bg-white px-15 border-b bc-eee flex items-center :style="`height: ${themeStore.header.height}px`">
+            <header
+                class="global-header"
+                bg-white
+                px-15
+                border-b
+                bc-eee
+                flex
+                items-center
+                dark="bg-dark border-0"
+                :style="`height: ${themeStore.header.height}px`">
                 <AppHeader />
             </header>
             <section class="mt-5" border-b bc-eee hidden sm:block dark:border-0>

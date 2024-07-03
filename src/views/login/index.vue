@@ -20,8 +20,8 @@
     <div class="relative w-full h-full px-16 bg-#fff login-container dark:bg-#293146" :class="theme.darkMode ? 'login-container-dark' : ''">
         <Transition name="slide-left" mode="out-in">
             <div v-show="showComponent" class="flex items-center absolute right-16 top-16 gap-12">
-                <ToggleTheme class="z-1" />
-                <ToggleLang class="z-1" />
+                <ToggleTheme class="z-1 -enter-x" />
+                <ToggleLang class="z-1 -enter-x" />
             </div>
         </Transition>
         <div class="container relative h-full py-8 mx-auto sm:px-40">
