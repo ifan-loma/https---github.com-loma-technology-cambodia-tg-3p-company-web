@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 15:35:50
+ * @LastEditTime: 2024-07-03 09:46:20
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\layout\header\components\ToggleLang.vue
 -->
@@ -41,6 +41,6 @@
 </script>
 <template>
     <n-dropdown :options="options" trigger="hover" :value="language" :on-select="handleSelect">
-        <TheIcon class="cursor-pointer" icon="ant-design:translation-outlined" :size="220" />
+        <TheIcon class="cursor-pointer" icon="ant-design:translation-outlined" :size="20" />
     </n-dropdown>
 </template>
