@@ -58,7 +58,7 @@ const handleCode = {
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
                 window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
-                // userStore.logout();
+                userStore.logout();
             } else if (error.response?.status === 502) {
                 const responseData = response?.data;
                 const textData = await new Response(responseData as unknown as Blob).text();
