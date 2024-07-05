@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const getfindCustomerService = makeRequest<Request_API.customerServiceRes[], Request_API.customerServiceParams>({
     url: PREFIX + 'customer/service/findAll',

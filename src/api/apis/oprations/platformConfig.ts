@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[]>({
     url: PREFIX + 'application/setting',

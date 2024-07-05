@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
     url: PREFIX + 'game/queryMerchantListPage',

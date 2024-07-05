@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const postgetAllAgentOverflowAuditListing = makeRequest<
     Request_API.GetAllAgentOverflowAuditListingRes,

@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const postgetBankCardManagement = makeRequest<Request_API.GetBankCardManagementRes, Request_API.GetBankCardManagementParams>({
     url: PREFIX + 'bankCardManagement/getBankCardManagement',

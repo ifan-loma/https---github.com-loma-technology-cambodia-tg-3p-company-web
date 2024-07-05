@@ -1,6 +1,14 @@
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-06-10 09:57:52
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-05 17:13:13
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\unlimitedAgents\withdrawalsManagement.ts
+ */
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 //分页查询代理提现记录
 export const queryFindAllFinancialWithdrawalDisbursement = makeRequest({

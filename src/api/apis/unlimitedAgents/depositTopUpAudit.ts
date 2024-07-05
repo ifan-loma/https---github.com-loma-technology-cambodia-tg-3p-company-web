@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 export const getDepositList = makeRequest<Request_API.GetDepositListParams, Request_API.GetDepositListRes>({
     url: PREFIX + 'agent/deposit/audit/enquiry',

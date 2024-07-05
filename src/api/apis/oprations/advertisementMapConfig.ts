@@ -8,7 +8,7 @@
  */
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/merchant-backend-center/merchant/';
 
 //获取轮播图区域列表
 export const getCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({
@@ -41,7 +41,7 @@ export const postSaveUpdateAd = makeRequest<null, any>({
 });
 
 export const postqueryactivitiesList = makeRequest<any, any>({
-    url: PREFIX + 'merchant/active/list',
+    url: PREFIX + 'active/list',
     method: 'post',
 });
 
