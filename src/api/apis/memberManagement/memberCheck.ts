@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 export const memberCheckByIp = makeRequest<any, Request_API.memberCheckParams>({
     url: PREFIX + 'memberCheck/memberCheckByIp',

@@ -1,5 +1,5 @@
 import makeRequest from '../../request';
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 export const getBankCardManagement = makeRequest<Request_API.pageType<Request_API.Bank>>({
     url: PREFIX + 'bankCardManagement/getBankCardManagementByCriteria',

@@ -1,14 +1,6 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-06-10 09:57:51
- * @LastEditors: Disha
- * @LastEditTime: 2024-07-05 16:58:49
- * @FilePath: \kk-merchant-web-vue\src\api\apis\settings\accountManagement.ts
- */
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 export const getfindRolesForMerchantId = makeRequest({
     url: PREFIX + 'roles',
@@ -16,7 +8,7 @@ export const getfindRolesForMerchantId = makeRequest({
 });
 
 export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
-    url: PREFIX + 'users/findMerchantUsers',
+    url: PREFIX + 'merchant/users/findMerchantUsers',
     method: 'get',
 });
 
@@ -45,7 +37,7 @@ export const postTurnonoff2FA = makeRequest<null, Request_API.towFAStatusParams>
 });
 
 export const postsaveUpdateUser = makeRequest<null, any>({
-    url: PREFIX + 'users/saveOrUpdate',
+    url: PREFIX + 'merchant/users/saveOrUpdate',
     method: 'post',
 });
 

@@ -8,10 +8,10 @@
  */
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant';
+const PREFIX = '/merchant-backend-center/';
 
 export const getVipManageconfig = makeRequest<Request_API.getVipManageconfigRes>({
-    url: PREFIX + '/vip/management/configuration',
+    url: PREFIX + 'merchant/vip/management/configuration',
     method: 'get',
 });
 
@@ -19,7 +19,7 @@ export const getVipManageconfig = makeRequest<Request_API.getVipManageconfigRes>
  * VIP更新多项配置数据
  */
 export const updateVipManagementConfig = makeRequest<Request_API.vipManagementConfigPutRes>({
-    url: PREFIX + '/vip/management/configuration',
+    url: PREFIX + 'merchant/vip/management/configuration',
     method: 'post',
 });
 
@@ -27,6 +27,6 @@ export const updateVipManagementConfig = makeRequest<Request_API.vipManagementCo
  * VIP更新单项配置数据
  */
 export const vipManagementConfigPut = makeRequest<Request_API.configurations[]>({
-    url: PREFIX + '/vip/management/configuration',
+    url: PREFIX + 'merchant/vip/management/configuration',
     method: 'put',
 });

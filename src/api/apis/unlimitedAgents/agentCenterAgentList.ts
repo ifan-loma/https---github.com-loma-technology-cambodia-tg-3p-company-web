@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 //代理中心-》无限代理-》获取代理列表
 export const queryAgentGetAll = makeRequest({
@@ -10,13 +10,13 @@ export const queryAgentGetAll = makeRequest({
 
 //新增代理
 export const addAgent = makeRequest({
-    url: PREFIX + '/agent/saveOrUpdate',
+    url: PREFIX + 'agent/saveOrUpdate',
     method: 'post',
 });
 
 //获取社交类型列表
 export const querySocialAccountList = makeRequest({
-    url: PREFIX + 'master/socialAccount/list',
+    url: PREFIX + 'merchant/master/socialAccount/list',
     method: 'get',
 });
 

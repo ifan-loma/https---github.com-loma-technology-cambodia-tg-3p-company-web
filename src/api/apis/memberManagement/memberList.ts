@@ -1,11 +1,11 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant';
+const PREFIX = '/merchant-backend-center/';
 
 //打码清零
 export const memberClearTurnover = (memberId: number) => {
     return makeRequest<any>({
-        url: PREFIX + `/member/clear/turnover/${memberId}`,
+        url: PREFIX + `merchant/member/clear/turnover/${memberId}`,
         method: 'get',
     })();
 };
@@ -13,7 +13,7 @@ export const memberClearTurnover = (memberId: number) => {
 //重置登录密码
 export const memberResetLoginPassword = (memberId: number) => {
     return makeRequest<any>({
-        url: PREFIX + `/member/reset/login/password/${memberId}`,
+        url: PREFIX + `merchant/member/reset/login/password/${memberId}`,
         method: 'get',
     })();
 };
@@ -21,62 +21,62 @@ export const memberResetLoginPassword = (memberId: number) => {
 //解绑银行卡实名认证
 export const memberUnbundleRealName = (memberId: number) => {
     return makeRequest<any>({
-        url: PREFIX + `/member/unbundle/real/name/${memberId}`,
+        url: PREFIX + `merchant/member/unbundle/real/name/${memberId}`,
         method: 'get',
     })();
 };
 
 //游戏钱包
 export const queryMemberGameWallet = makeRequest({
-    url: PREFIX + '/member/game/wallet',
+    url: PREFIX + 'merchant/member/game/wallet',
     method: 'get',
 });
 
 //会员列表查询
 export const queryMemberList = makeRequest({
-    url: PREFIX + '/member/list',
+    url: PREFIX + 'merchant/member/list',
     method: 'post',
 });
 
 //修改会员状态
 export const updateMemberStatus = makeRequest({
-    url: PREFIX + '/member/modify/status',
+    url: PREFIX + 'merchant/member/modify/status',
     method: 'post',
 });
 
 //新增会员
 export const addMember = makeRequest({
-    url: PREFIX + '/member/add',
+    url: PREFIX + 'merchant/member/add',
     method: 'post',
 });
 
 //查询商户下基层代理信息
 export const queryMerchantAgentList = makeRequest({
-    url: PREFIX + '/member/basic/agent/list',
+    url: PREFIX + 'merchant/member/basic/agent/list',
     method: 'get',
 });
 
 //编辑会员
 export const updateMember = makeRequest({
-    url: PREFIX + '/member/edit',
+    url: PREFIX + 'merchant/member/edit',
     method: 'post',
 });
 
 //游戏余额
 export const queryMemberGameWalletBalance = makeRequest({
-    url: PREFIX + '/member/game/wallet/balance',
+    url: PREFIX + 'merchant/member/game/wallet/balance',
     method: 'get',
 });
 
 //重置提现密码
 export const resetMemberWithdrawPasswrod = makeRequest({
-    url: PREFIX + '/member/reset/withdraw/password',
+    url: PREFIX + 'merchant/member/reset/withdraw/password',
     method: 'post',
 });
 
 //会员转移
 export const memberTransfer = makeRequest({
-    url: PREFIX + '/member/transfer',
+    url: PREFIX + 'merchant/member/transfer',
     method: 'post',
 });
 

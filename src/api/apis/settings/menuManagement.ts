@@ -1,10 +1,18 @@
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-06-10 09:57:51
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-09 12:37:40
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\settings\menuManagement.ts
+ */
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>, Partial<Request_API.menuParams>>({
-    url: PREFIX + 'menus/findAll',
-    method: 'get',
+    url: PREFIX + 'menus/findAllMenu',
+    method: 'post',
 });
 
 export const deleteMenu = (id: number) =>

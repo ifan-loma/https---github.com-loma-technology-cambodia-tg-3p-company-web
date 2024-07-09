@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant/';
+const PREFIX = '/merchant-backend-center/';
 
 export const depositTabList = makeRequest<any, Request_API.DepositTabSearchParams>({
     url: PREFIX + 'depositTabConfig/list',

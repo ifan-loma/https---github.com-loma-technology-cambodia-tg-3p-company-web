@@ -1,16 +1,16 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/merchant';
+const PREFIX = '/merchant-backend-center/';
 
 //支付通道-取款通道列表-分页
 export const payoutChannelList = makeRequest<Request_API.withdrawChannelParams, any>({
-    url: PREFIX + '/online/channel/withdraw/page',
+    url: PREFIX + 'merchant/online/channel/withdraw/page',
     method: 'post',
 });
 
 //支付通道-出款通道-保存-修改
 export const channelWithdrawSave = makeRequest<null, any>({
-    url: PREFIX + '/online/channel/withdraw/save',
+    url: PREFIX + 'merchant/online/channel/withdraw/save',
     method: 'post',
 });
 
