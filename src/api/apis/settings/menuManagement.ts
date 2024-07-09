@@ -12,7 +12,7 @@ const PREFIX = '/merchant-backend-center/';
 
 export const getMenus = makeRequest<Request_API.pageType<Request_API.menuResult[]>, Partial<Request_API.menuParams>>({
     url: PREFIX + 'menus/findAllMenu',
-    method: 'post',
+   method: 'post',
 });
 
 export const deleteMenu = (id: number) =>
