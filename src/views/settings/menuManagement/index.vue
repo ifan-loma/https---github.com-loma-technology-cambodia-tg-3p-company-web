@@ -41,7 +41,7 @@
     const params = ref({
         name: '',
         type: '',
-        enabled: '',
+        isEnabled: '',
         platformType: 2,
     });
 
@@ -104,11 +104,11 @@
         },
         {
             title: t('状态'),
-            key: 'enabled',
+            key: 'isEnabled',
             width: 100,
             align: 'center',
             render(row) {
-                return row.enabled ? (
+                return row.isEnabled ? (
                     <NTag round type="success">
                         {t('正常')}
                     </NTag>
@@ -229,7 +229,7 @@
                 <n-select class="w-180" v-model:value="params.type" :options="TYPE_OPTIONS" />
             </n-form-item> -->
             <n-form-item :label="$t('菜单状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.enabled" :options="STATUS_OPTIONS" />
+                <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS_OPTIONS" />
             </n-form-item>
             <n-button @click="handleQuery" type="primary" :loading="searchLoading" v-auth="'query'">
                 <template #icon>

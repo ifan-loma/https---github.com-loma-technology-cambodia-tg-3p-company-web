@@ -1,8 +1,8 @@
 /*
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
- * @LastEditors: your name
- * @LastEditTime: 2024-04-12 19:49:15
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-10 17:32:49
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
  */
@@ -45,7 +45,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                     const item = list.filter(e => e.authorizationId === cur.name)[0];
 
                     if (item) {
-                        if (item.enabled) {
+                        if (item.isEnabled) {
                             if (item.iconurl) cur.meta.icon = `ant-design:${item.iconurl}`;
                             if (item.sort) cur.meta.order = item.sort;
                             if (cur.keepAlive) keepAliveStore.setkeepAlive(cur.name);
