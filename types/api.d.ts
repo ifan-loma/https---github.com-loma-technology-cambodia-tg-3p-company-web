@@ -106,7 +106,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        enabled: boolean;
+        isEnabled: boolean;
         iconurl: string;
         subMenus: menuResult;
         roleId: number;
@@ -116,7 +116,7 @@ declare namespace Request_API {
     interface menuParams {
         name: string;
         type: string | number;
-        status: string | number;
+        isEnabled: string | number;
         platformType: number;
     }
 
@@ -134,7 +134,7 @@ declare namespace Request_API {
         authorizationId: string;
         menuType: string;
         visible: boolean;
-        enabled: boolean;
+        isEnabled: boolean;
         iconurl: string;
         id?: number | null;
     }

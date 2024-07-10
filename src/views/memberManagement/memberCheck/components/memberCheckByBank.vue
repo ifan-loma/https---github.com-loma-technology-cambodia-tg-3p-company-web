@@ -1,3 +1,11 @@
+<!--
+ * @Description: 
+ * @Author: Disha
+ * @Date: 2024-06-10 09:57:52
+ * @LastEditors: Disha
+ * @LastEditTime: 2024-07-03 15:57:20
+ * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberCheck\components\memberCheckByBank.vue
+-->
 <script lang="tsx" setup>
     import { useList } from '@/hooks';
     import { memberCheckByBank } from '@/api';
@@ -10,6 +18,7 @@
         pageNum: 1,
         pageSize: 20,
         checkValue: '',
+    
     });
 
     const { tableLoading, pagination, handleQuery, dataList, handleReset, getData } = useList<Request_API.memberCheckParams, any>({
