@@ -16,8 +16,6 @@
         bankName: '',
         bankCardnumber: '',
         cardholdersName: '',
-        startTime: '',
-        endTime: '',
     });
 
     const { validBankChannelSettings } = useValidBankChannelSettings();
