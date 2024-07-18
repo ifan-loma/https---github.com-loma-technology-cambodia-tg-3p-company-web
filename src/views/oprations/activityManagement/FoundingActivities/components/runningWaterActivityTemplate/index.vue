@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { saveTemplate, getactiveDetail } from '@/api';
+    import { saveTemplate, getactiveDetail, getActivityNumber } from '@/api';
     import { cloneDeep } from 'lodash-es';
     import { useLoading, useGameVenue } from '@/hooks';
     const { gameVenueList } = useGameVenue();
@@ -9,9 +9,10 @@
     const router = useRouter();
     const route = useRoute();
     const id = ref(route.query.id || '');
-
+    const activityNo = ref('');
     const tabData = ref({
         basic: {
+            activityNumber: '',
             id: null,
             activeType: 2,
             activityName: '',
@@ -31,9 +32,9 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, ratio: 10, magnification: 1, amount: 1000, entryFee: 10 },
-                    { vipLevel: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
-                    { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
+                    { vipLevel: 1, bonusRatio: 10, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { vipLevel: 2, bonusRatio: 20, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { vipLevel: 3, bonusRatio: 30, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                 ],
                 vipLevel: null,
                 incentiveMethods: 0,
@@ -85,6 +86,11 @@
         }
     };
 
+    const _getActivityNumber = async () => {
+        const { message } = await getActivityNumber();
+        activityNo.value = message;
+        tabData.value['basic'].activityNumber = activityNo.value;
+    };
     const getData = async () => {
         if (id.value) {
             const { datas } = await getactiveDetail(id.value as string);
@@ -101,6 +107,8 @@
                     }
                 }
             }
+        } else {
+            _getActivityNumber();
         }
     };
 
