@@ -64,12 +64,39 @@
             },
         },
         {
-            title: t('奖金打码倍率 （倍）'),
+            title: t('报名奖励金币'),
+            key: 'enrolmentRewards',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('奖金打码倍率 （倍数）'),
             key: 'magnification',
             width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('分奖人数'),
+            key: 'numberOfPrizewinners',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('赠送比例 （%）'),
+            key: 'bonusRatio',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.bonusRatio} show-button={false}></NInputNumber>;
             },
         },
     ];
@@ -91,12 +118,21 @@
             },
         },
         {
-            title: t('赠送比例 （%）'),
-            key: 'ratio',
+            title: t('报名费'),
+            key: 'entryFee',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('报名奖励金币'),
+            key: 'enrolmentRewards',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
             },
         },
         {
@@ -108,13 +144,31 @@
                 return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
             },
         },
+        {
+            title: t('分奖人数'),
+            key: 'numberOfPrizewinners',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
+            },
+        },
+        {
+            title: t('赠送比例 （%）'),
+            key: 'bonusRatio',
+            width: 200,
+            align: 'center',
+            render(row: any) {
+                return <NInputNumber v-model:value={row.bonusRatio} show-button={false}></NInputNumber>;
+            },
+        },
     ];
 
     const updateParentData = () => {
         const activeVenues = [
             {
                 activityPlatformId: params.value.activeVenues,
-                platformName: props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
+                platformName: props.gameVenueList.length && props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
             },
         ];
         const data = {
@@ -137,10 +191,12 @@
     const addRow = () => {
         params.value.incentives.push({
             vipLevel: params.value.incentives.length + 1,
-            ratio: 10 * (params.value.incentives.length + 1),
+            bonusRatio: 10 * (params.value.incentives.length + 1),
             magnification: 1 * (params.value.incentives.length + 1),
             amount: 1000 * (params.value.incentives.length + 1),
             entryFee: 10 * (params.value.incentives.length + 1),
+            enrolmentRewards: 20 * (params.value.incentives.length + 1),
+            numberOfPrizewinners: 1 * (params.value.incentives.length + 1),
         });
     };
 
@@ -152,7 +208,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-100%">
+    <n-card class="flex-1 p-5 max-w-1400 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">

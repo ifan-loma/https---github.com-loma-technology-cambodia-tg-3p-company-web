@@ -78,7 +78,7 @@
         const activeVenues = [
             {
                 activityPlatformId: params.value.activeVenues,
-                platformName: props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
+                platformName: props.gameVenueList.length && props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
             },
         ];
         const data = {

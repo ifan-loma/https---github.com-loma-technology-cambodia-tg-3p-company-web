@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { saveTemplate, getactiveDetail } from '@/api';
+    import { saveTemplate, getactiveDetail, getActivityNumber } from '@/api';
     import { cloneDeep } from 'lodash-es';
     import { useLoading, useGameVenue } from '@/hooks';
     const { gameVenueList } = useGameVenue();
@@ -9,9 +9,10 @@
     const router = useRouter();
     const route = useRoute();
     const id = ref(route.query.id || '');
-
+    const activityNo = ref('');
     const PARAMS = {
         basic: {
+            activityNumber: '',
             id: null,
             activeType: 1,
             activityName: '',
@@ -84,6 +85,11 @@
             }
         }
     };
+    const _getActivityNumber = async () => {
+        const { message } = await getActivityNumber();
+        activityNo.value = message;
+        tabData.value['basic'].activityNumber = activityNo.value;
+    };
 
     const getData = async () => {
         if (id.value) {
@@ -101,6 +107,8 @@
                     }
                 }
             }
+        } else {
+            _getActivityNumber();
         }
     };
 
