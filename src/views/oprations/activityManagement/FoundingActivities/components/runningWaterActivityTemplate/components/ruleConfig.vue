@@ -43,8 +43,9 @@
         return outputArray.join(',');
     }
 
-    function updateValue(e) {
+    function updateValue(e, i) {
         console.log('Updating...', e);
+        params.value.incentives[i].bonusRatio = e;
     }
     const columns: DataTableColumns<any> = [
         {
@@ -95,6 +96,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
+                row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
                 return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
             },
         },
@@ -103,11 +105,8 @@
             key: 'bonusRatio',
             width: 200,
             align: 'center',
-            render(row: any) {
-                // const number = generateOutputString(row.numberOfPrizewinners);
-                // row.bonusRatio = number;
-                // return <NInput v-model:value={row.bonusRatio} show-button={false}></NInput>;
-                return <NInput v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e)}></NInput>;
+            render(row: any, index: number) {
+                return <NInput value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
             },
         },
     ];
