@@ -170,7 +170,6 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
-            vvvvvv
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true">
                     <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @update:checked="toggleAllGameVenues">
