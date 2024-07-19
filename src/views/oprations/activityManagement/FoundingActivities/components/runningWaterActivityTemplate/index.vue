@@ -32,12 +32,14 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, bonusRatio: 10, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 2, bonusRatio: 20, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 3, bonusRatio: 30, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { vipLevel: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { vipLevel: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { vipLevel: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                 ],
                 vipLevel: null,
-                incentiveMethods: 0,
+                // incentiveMethods: 0,
+                openConditionType: 1,
+                openConditionValue: '',
             },
         },
         frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },

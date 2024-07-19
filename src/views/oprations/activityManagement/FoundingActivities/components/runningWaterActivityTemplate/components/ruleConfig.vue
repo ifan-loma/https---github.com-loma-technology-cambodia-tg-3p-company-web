@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
+    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules, NInput } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
 
     interface Props {
@@ -18,7 +18,8 @@
         vipLevel: null,
         activeVenues: [] as any[],
         incentives: [] as any[],
-        incentiveMethods: 0,
+        openConditionType: 1,
+        openConditionValue: '',
     });
     const rules: FormRules = {
         vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
@@ -37,7 +38,15 @@
         { value: 9, label: 'VIP9' },
         { value: 10, label: 'VIP10' },
     ];
+    function generateOutputString(n: number): string {
+        const outputArray = Array(n).fill(10);
+        return outputArray.join(',');
+    }
 
+    function updateValue(e, i) {
+        console.log('Updating...', e);
+        params.value.incentives[i].bonusRatio = e;
+    }
     const columns: DataTableColumns<any> = [
         {
             title: t('等级'),
@@ -87,6 +96,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
+                row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
                 return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
             },
         },
@@ -95,71 +105,8 @@
             key: 'bonusRatio',
             width: 200,
             align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.bonusRatio} show-button={false}></NInputNumber>;
-            },
-        },
-    ];
-
-    const columns0: DataTableColumns<any> = [
-        {
-            title: t('等级'),
-            key: 'vipLevel',
-            width: 100,
-            align: 'center',
-        },
-        {
-            title: t('流水金额（¥）'),
-            key: 'amount',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('报名费'),
-            key: 'entryFee',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('报名奖励金币'),
-            key: 'enrolmentRewards',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('奖金打码倍率 （倍数）'),
-            key: 'magnification',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('分奖人数'),
-            key: 'numberOfPrizewinners',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
-            },
-        },
-        {
-            title: t('赠送比例 （%）'),
-            key: 'bonusRatio',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.bonusRatio} show-button={false}></NInputNumber>;
+            render(row: any, index: number) {
+                return <NInput value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
             },
         },
     ];
@@ -191,12 +138,13 @@
     const addRow = () => {
         params.value.incentives.push({
             vipLevel: params.value.incentives.length + 1,
-            bonusRatio: 10 * (params.value.incentives.length + 1),
             magnification: 1 * (params.value.incentives.length + 1),
             amount: 1000 * (params.value.incentives.length + 1),
             entryFee: 10 * (params.value.incentives.length + 1),
             enrolmentRewards: 20 * (params.value.incentives.length + 1),
             numberOfPrizewinners: 1 * (params.value.incentives.length + 1),
+            // bonusRatio: generateOutputString(params.value.incentives['numberOfPrizewinners'][params.value.incentives.length - 1]),
+            bonusRatio: 0,
         });
     };
 
@@ -221,13 +169,14 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true">
-                    <n-radio-group v-model:value="params.incentiveMethods">
+                <n-form-item-gi :span="10" :label="$t('开启条件')" :required="true">
+                    <n-radio-group v-model:value="params.openConditionType">
                         <n-space>
-                            <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
-                            <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
+                            <n-radio :value="1">{{ $t('到期就开') }}</n-radio>
+                            <n-radio :value="2">{{ $t('满足人数') }}</n-radio>
                         </n-space>
                     </n-radio-group>
+                    <n-input-number v-show="params.openConditionType === 2" v-model:value="params.openConditionValue" :showButton="false" />
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
@@ -237,12 +186,8 @@
                     </template>
                     {{ $t('添加') }}
                 </n-button>
-                <template v-if="params.incentiveMethods">
-                    <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />
-                </template>
-                <template v-else>
-                    <CustomdataTable min-height="550" :columns="columns0" :data="params.incentives" />
-                </template>
+
+                <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />
             </n-space>
         </CustomForm>
     </n-card>
