@@ -27,26 +27,26 @@
         <div class="container relative h-full py-8 mx-auto sm:px-40">
             <div class="flex h-full">
                 <div class="hidden min-h-full pl-16 mr-16 xl:flex xl:flex-col xl:w-6/12">
-                    <Transition name="slide-right" mode="out-in">
+                    <!-- <Transition name="slide-right" mode="out-in">
                         <span v-show="showComponent" class="enter-x app-logo">
                             <span class="flex items-center">
                                 <img src="@/assets/images/logo.png" class="w-48 mr-10" alt="logo" />
                                 <n-gradient-text type="info" class="title text-#fff text-24">{{ $t('KK管理后台') }}</n-gradient-text>
                             </span>
                         </span>
-                    </Transition>
+                    </Transition> -->
                     <Transition name="slide-right" mode="out-in">
                         <div v-show="showComponent" class="my-auto">
-                            <img alt="title" src="@/assets/svg/login-box-bg.svg" class="w-1/2 -mt-48 enter-x" />
+                            <img alt="title" src="@/assets/svg/login-box-bg.svg" class="w-500 enter-x" />
                         </div>
                     </Transition>
                 </div>
-                <div class="flex w-full h-full py-20 xl:h-auto xl:py-0 xl:my-0 xl:w-6/12">
+                <div class="flex w-full h-full py-20 xl:h-auto xl:py-0 xl:my-0 xl:w-6/12 -mt-48">
                     <Transition name="slide-left" mode="out-in">
                         <div
                             v-show="showComponent"
                             :class="`login-form`"
-                            class="relative !w-450 px-20 py-32 mx-auto my-auto rounded-md xl:ml-48 xl:bg-transparent sm:px-32 xl:p-16 xl:shadow-none sm:w-3/4 lg:w-2/4 xl:w-auto -enter-x !rounded-8">
+                            class="relative !w-360 px-32 py-32 mx-auto my-auto rounded-md xl:bg-transparent sm:px-32 xl:p-16 xl:shadow-none sm:w-3/4 lg:w-2/4 xl:w-auto -enter-x !rounded-8">
                             <Transition name="slide-left" mode="out-in">
                                 <component :is="activeComponent === 1 ? qrcode : login" @switchComponent="switchComponent" />
                             </Transition>

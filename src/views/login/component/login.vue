@@ -94,7 +94,7 @@
         <h2 class="mb-12 text-20 font-bold text-center xl:text-28 enter-x dark:text-#fff">
             {{ $t('登录') }}
         </h2>
-        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="px-16 enter-x w-full">
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="enter-x w-full">
             <n-form-item path="username">
                 <n-input
                     v-model:value="loginInfo.username"
