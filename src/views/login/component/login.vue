@@ -28,8 +28,8 @@
         username: '',
         password: '',
         merchantCode: '',
-        grant_type: 'password',
-        account_type: 'MERCHANT',
+        grantType: 'password',
+        accountType: 'MERCHANT',
         deviceId: userStore.deviceId,
     });
 

@@ -25,8 +25,8 @@
         googleCode: '',
         username: userStore.username,
         password: userStore.password,
-        grant_type: 'password',
-        account_type: 'MERCHANT',
+        grantType: 'password',
+        accountType: 'MERCHANT',
         deviceId: userStore.deviceId,
         merchantCode: userStore.merchantCode,
     });
