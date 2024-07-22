@@ -25,7 +25,7 @@ export const useUserStore = defineStore('userStore', {
             username: '',
             qrcode: '',
             deviceId: '',
-            merchant_code: '',
+            merchantCode: '',
         };
     },
     getters: {
@@ -35,7 +35,7 @@ export const useUserStore = defineStore('userStore', {
         gettemplateupLoadUrl: state => state.templateupLoadUrl,
         getFirstTime: state => state.first_time,
         getUserName: state => state.username,
-        getMerchantCode: state => state.merchant_code,
+        getMerchantCode: state => state.merchantCode,
         getOldPassWord: state => state.oldPassword,
     },
     actions: {
@@ -45,7 +45,7 @@ export const useUserStore = defineStore('userStore', {
                 datas: { access_token, first_time, datas },
             } = await postpreLogin({ params });
             this.username = params.username;
-            this.merchant_code = params.merchant_code;
+            this.merchantCode = params.merchantCode;
             if (access_token) {
                 this.first_time = first_time;
                 this.setJWT(access_token);
@@ -100,7 +100,7 @@ export const useUserStore = defineStore('userStore', {
             await getlogOut();
             this.JWT = '';
             this.username = '';
-            this.merchant_code = '';
+            this.merchantCode = '';
             this.password = '';
             this.oldPassword = '';
             toLogin();

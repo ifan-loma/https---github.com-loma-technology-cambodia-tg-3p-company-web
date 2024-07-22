@@ -31,7 +31,9 @@
 
     const editorRef = shallowRef();
 
-    const toolbarConfig = {};
+    const toolbarConfig: any = {};
+
+    toolbarConfig.excludeKeys = ['fullScreen', 'codeBlock', 'todo'];
 
     const editorConfig = { placeholder: t('请输入内容'), readOnly: false, autoFocus: false };
 

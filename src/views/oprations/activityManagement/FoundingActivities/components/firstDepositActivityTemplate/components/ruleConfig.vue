@@ -62,11 +62,11 @@
         },
         {
             title: t('赠送金额 （¥）'),
-            key: 'entryFee',
+            key: 'ratio',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
             },
         },
         {

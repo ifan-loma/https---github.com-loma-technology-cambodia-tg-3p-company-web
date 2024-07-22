@@ -27,7 +27,7 @@
     const loginInfo = ref<Request_API.loginParams>({
         username: '',
         password: '',
-        merchant_code: '',
+        merchantCode: '',
         grant_type: 'password',
         account_type: 'MERCHANT',
         deviceId: userStore.deviceId,
@@ -37,7 +37,7 @@
 
     const rules = {
         username: [{ required: true, message: t('请输入账号'), trigger: ['blur', 'input'] }],
-        merchant_code: [
+        merchantCode: [
             {
                 required: true,
                 message: t('请输入商户代码'),
@@ -94,7 +94,7 @@
         <h2 class="mb-12 text-20 font-bold text-center xl:text-28 enter-x dark:text-#fff">
             {{ $t('登录') }}
         </h2>
-        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="px-16 enter-x w-full">
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="enter-x w-full">
             <n-form-item path="username">
                 <n-input
                     v-model:value="loginInfo.username"
@@ -124,9 +124,9 @@
                     </template>
                 </n-input>
             </n-form-item>
-            <n-form-item path="merchant_code">
+            <n-form-item path="merchantCode">
                 <n-input
-                    v-model:value="loginInfo.merchant_code"
+                    v-model:value="loginInfo.merchantCode"
                     autofocus
                     class="text-16 h-44 f-c-c rounded-8"
                     :placeholder="$t('6位数字代码')"

@@ -25,7 +25,7 @@ export const queryPhoneList = makeRequest({
 });
 
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
-    url: UAA_PREFIX + 'oauth/validate/prelogin',
+    url: PREFIX + 'auth/login',
     method: 'post',
 });
 

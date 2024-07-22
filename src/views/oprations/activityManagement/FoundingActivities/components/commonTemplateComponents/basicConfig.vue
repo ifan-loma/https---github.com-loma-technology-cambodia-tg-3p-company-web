@@ -1,6 +1,5 @@
 <script lang="ts" setup>
     import type { FormRules, NDatePicker } from 'naive-ui';
-
     import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
 
@@ -34,6 +33,7 @@
     ];
 
     const params = ref({
+        activityNumber: '',
         activityName: '',
         mainTitleCn: '',
         detailUrl: '',
@@ -197,8 +197,11 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('活动对象')">
+                <n-form-item-gi :span="12" :label="$t('活动对象')">
                     <n-select :options="activityObjects" v-model:value="params.target" @update:value="handleSelect" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="12" :label="$t('活动id')" :required="true">
+                    <n-input disabled :value="params.activityNumber" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="10" :label="$t('活动开关')">
                     <n-radio-group v-model:value="params.status">

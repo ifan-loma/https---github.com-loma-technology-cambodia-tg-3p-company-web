@@ -38,3 +38,8 @@ export const postactivityActiveList = makeRequest<any>({
     url: PREFIX + 'merchant/active/activityActiveLists',
     method: 'post',
 });
+
+export const getActivityNumber = makeRequest<any>({
+    url: PREFIX + 'merchant/active/generator/activityNumbers',
+    method: 'post',
+});
