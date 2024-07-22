@@ -14,8 +14,8 @@ declare namespace Request_API {
     interface loginParams {
         username: string;
         password: string;
-        grant_type: string;
-        account_type: string;
+        grantType: string;
+        accountType: string;
         deviceId?: string;
         merchantCode: string;
     }
