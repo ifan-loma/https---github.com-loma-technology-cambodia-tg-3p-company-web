@@ -95,6 +95,15 @@
             },
         },
         {
+            title: t('场馆费率'),
+            key: 'rate',
+            width: 100,
+            align: 'center',
+            render(row) {
+                return row.rate ? <div>{`${row.rate}%`}</div> : '-';
+            },
+        },
+        {
             title: t('PC游戏图标'),
             key: 'gameImgPc',
             width: 150,
@@ -123,15 +132,6 @@
             key: 'updatedTime',
             width: 200,
             align: 'center',
-        },
-        {
-            title: t('场馆费'),
-            key: 'rate',
-            width: 100,
-            align: 'center',
-            render(row) {
-                return row.rate ? <div>{`${row.rate}%`}</div> : '-';
-            },
         },
         {
             title: t('操作'),
