@@ -1,10 +1,18 @@
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-01-11 09:02:34
+ * @LastEditors: your name
+ * @LastEditTime: 2024-07-27 15:11:47
+ * @FilePath: \kk-merchant-web-vue\src\router\index.ts
+ */
 import type { App } from 'vue';
 import type { RouteType, RoutesType } from '~/types/router';
 
+import { usePermissionStore, useUserStore } from '@/store';
 import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
 import { setupRouterGuard } from './guard';
 import { EMPTY_ROUTE, NOT_FOUND_ROUTE, basicRoutes } from './routes';
-import { useUserStore, usePermissionStore, useLangStore } from '@/store';
 
 const isHash = import.meta.env.VITE_USE_HASH === 'true';
 
@@ -28,9 +36,7 @@ export async function setupRouter(app: App) {
 export async function addDynamicRoutes() {
     try {
         const permissionStore = usePermissionStore();
-        const langStore = useLangStore();
-
-        await Promise.all([permissionStore.getUserMenus(), langStore.getLanguageList()]);
+        await Promise.all([permissionStore.getUserMenus()]);
         permissionStore.createAsyncRoutes();
         permissionStore.menus.forEach((route: RouteType) => {
             router.addRoute(route);
