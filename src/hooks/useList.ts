@@ -2,11 +2,9 @@ import { type DialogReactive } from 'naive-ui';
 
 import { cloneDeep } from 'lodash-es';
 
-import { getCurrentDateTimeString, handleExport } from '@/utils';
+import { handleExport } from '@/utils';
 
 interface pageType {
-    page?: number;
-    limit?: number;
     pageNum?: number;
     pageSize?: number;
 }
@@ -20,24 +18,20 @@ interface handleOptions {
 
 type paramsType<T> = T & pageType;
 
-export default function useList<T, k, U = any>({
+export default function useList<T, k>({
     params,
     queryMethod,
-    exportMethod,
     key,
     rangeOptions,
     handleOptions,
     isInit = true,
-    totalKey,
 }: {
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
-    exportMethod?: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
-    totalKey?: string;
 }) {
     const initData = cloneDeep(params.value);
 
@@ -52,7 +46,6 @@ export default function useList<T, k, U = any>({
     const curItemdetail = ref<Partial<k>>({});
     const showModel = ref(false);
     const handleMap: any = {};
-    const total = ref<U>();
 
     const pagination = reactive({
         page: 1,
@@ -62,29 +55,19 @@ export default function useList<T, k, U = any>({
         itemCount: 0,
         onUpdatePage: (page: number) => {
             pagination.page = page;
-            if (params.value.page) {
-                params.value.page = page;
-            } else {
-                params.value.pageNum = page;
-            }
+            params.value.pageNum = page;
             getData();
         },
         onUpdatePageSize: (pageSize: number) => {
             pagination.pageSize = pageSize;
             pagination.page = 1;
-            if (params.value.page) {
-                params.value.page = 1;
-                params.value.limit = pageSize;
-            } else {
-                params.value.pageNum = 1;
-                params.value.pageSize = pageSize;
-            }
+            params.value.pageNum = 1;
+            params.value.pageSize = pageSize;
             getData();
         },
     });
 
     const rowKey = (row: any) => row[key || 'id'];
-    const rowKeyCompleteData = (row: any) => row;
 
     const getData = async () => {
         tableLoading.value = true;
@@ -92,16 +75,14 @@ export default function useList<T, k, U = any>({
             const { datas } = await queryMethod({
                 params: params.value,
             });
-            if (datas && datas.pageResult) {
-                dataList.value = datas.pageResult.data;
-                pagination.itemCount = datas.pageResult.count;
-                if (totalKey) {
-                    total.value = datas[totalKey] || {};
-                }
-                return;
+            if (params.value.pageNum) {
+                //分页
+                dataList.value = datas.data ? datas.data : [];
+                pagination.itemCount = datas ? datas.count : 0;
+            } else {
+                //不分页
+                dataList.value = datas ? datas : [];
             }
-            dataList.value = datas ? datas.data : [];
-            pagination.itemCount = datas ? datas.count : 0;
         } finally {
             tableLoading.value = false;
         }
@@ -110,9 +91,7 @@ export default function useList<T, k, U = any>({
     const handleQuery = async () => {
         searchLoading.value = true;
         pagination.page = 1;
-        if (params.value.page) {
-            params.value.page = 1;
-        } else {
+        if (params.value.pageNum) {
             params.value.pageNum = 1;
         }
         try {
@@ -140,15 +119,6 @@ export default function useList<T, k, U = any>({
         exportLoading.value = true;
         try {
             handleExport(dataList.value, fileName);
-        } finally {
-            exportLoading.value = false;
-        }
-    };
-    const Export = async () => {
-        exportLoading.value = true;
-        try {
-            const { datas } = exportMethod && (await exportMethod({ params: params.value }));
-            handleExport(datas, getCurrentDateTimeString());
         } finally {
             exportLoading.value = false;
         }
@@ -182,28 +152,12 @@ export default function useList<T, k, U = any>({
     };
 
     const handleupdateRange = (v: string[]) => {
-        if (!v) {
-            range.value = null;
-            params.value[rangeOptions![0]] = '';
-            params.value[rangeOptions![1]] = '';
-        } else {
-            if (rangeOptions) {
-                if (rangeOptions[0]) {
-                    params.value[rangeOptions[0]] = v[0];
-                }
-                if (rangeOptions[1]) {
-                    params.value[rangeOptions[1]] = v[1];
-                }
-            }
-        }
-    };
-    const handleupdateRangeWithoutTime = (v: string[]) => {
         if (rangeOptions) {
             if (rangeOptions[0]) {
-                params.value[rangeOptions[0]] = v[0];
+                params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
             }
             if (rangeOptions[1]) {
-                params.value[rangeOptions[1]] = v[1];
+                params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
             }
         }
     };
@@ -219,6 +173,7 @@ export default function useList<T, k, U = any>({
             getData();
         }
     });
+
     return {
         range,
         dataList,
@@ -230,16 +185,12 @@ export default function useList<T, k, U = any>({
         showModel,
         curItemdetail,
         handleMap,
-        total,
         rowKey,
-        rowKeyCompleteData,
         getData,
         handleQuery,
         handleReset,
         handleShowModal,
         handleupdateRange,
-        handleupdateRangeWithoutTime,
         handleExporttable,
-        Export,
     };
 }

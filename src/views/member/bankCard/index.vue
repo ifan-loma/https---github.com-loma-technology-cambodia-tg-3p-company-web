@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-25 10:35:11
+ * @LastEditTime: 2024-07-27 15:20:39
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\bankCardManagement\index.vue
 -->
@@ -17,6 +17,8 @@
     const { copy } = useClipboard();
 
     interface paramsType {
+        pageNum: number;
+        pageSize: number;
         bankCardNumber: string;
         bankName: string;
         rejectNumber: Array<string>;
@@ -28,6 +30,8 @@
     }
 
     const params = ref<paramsType>({
+        pageNum: 1,
+        pageSize: 20,
         bankCardNumber: '', //银行卡号
         bankName: '', //银行名称
         rejectNumber: [], //会员提款被拒次数
@@ -153,10 +157,8 @@
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
-                            <NSwitch v-model:value={rowData.status} >
-                            {{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}
-                        </NSwitch>
-                                                </NSpace>
+                            <NSwitch v-model:value={rowData.status}>{{ checked: () => t('启用中'), unchecked: () => t('禁用中') }}</NSwitch>
+                        </NSpace>
                     );
                 },
             },

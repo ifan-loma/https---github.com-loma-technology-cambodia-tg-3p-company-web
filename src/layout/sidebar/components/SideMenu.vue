@@ -1,9 +1,9 @@
 <script setup lang="ts">
-    import type { MenuInst, MenuOption, GlobalThemeOverrides } from 'naive-ui';
-    import type { Meta, RouteType } from '~/types/router';
-    import { darkTheme } from 'naive-ui';
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
-    import { isUrl, renderCustomIcon, renderIcon } from '@/utils';
+    import { isUrl, renderIcon } from '@/utils';
+    import type { GlobalThemeOverrides, MenuInst, MenuOption } from 'naive-ui';
+    import { darkTheme } from 'naive-ui';
+    import type { Meta, RouteType } from '~/types/router';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -23,14 +23,16 @@
             primaryColor: '#0960bd',
         },
     };
+
     const menu = ref<MenuInst>();
+
     watch(currentRoute, async () => {
         await nextTick();
         menu.value?.showOption();
     });
 
     const menuOptions = computed(() => {
-        return permissionStore.menus.map(item => getMenuItem(item)).sort((a, b) => a.order - b.order);
+        return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.order - b.order);
     });
 
     function resolvePath(basePath: string, path: string) {
@@ -45,6 +47,7 @@
         label: string;
         key: string;
         path: string;
+        show?: boolean;
         icon: (() => import('vue').VNodeChild) | null;
         order: number;
         children?: Array<MenuItem>;
@@ -52,41 +55,35 @@
 
     function getMenuItem(route: RouteType, basePath = ''): MenuItem {
         let menuItem: MenuItem = {
-            label: t((route.meta && route.meta.title) || route.name),
+            label: t(route.meta?.title as string),
             key: route.name,
+            show: route.isHidden,
             path: resolvePath(basePath, route.path),
             icon: getIcon(route.meta),
             order: route.meta?.order || 0,
         };
 
-        const visibleChildren = route.children ? route.children.filter((item: RouteType) => item.name && !item.isHidden) : [];
-
-        if (!visibleChildren.length) return menuItem;
-
-        if (route.name === 'home') {
-            // if (visibleChildren.length === 1) {
-            const singleRoute = visibleChildren[0];
-            menuItem = {
-                label: t(singleRoute.meta?.title as string),
-                key: singleRoute.name,
-                path: resolvePath(menuItem.path, singleRoute.path),
-                icon: getIcon(singleRoute.meta),
-                order: menuItem.order,
-            };
-            const visibleItems = singleRoute.children ? singleRoute.children.filter((item: RouteType) => item.name && !item.isHidden) : [];
-
-            if (visibleItems.length === 1) menuItem = getMenuItem(visibleItems[0], menuItem.path);
-            else if (visibleItems.length > 1)
-                menuItem.children = visibleItems.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
-        } else {
-            menuItem.children = visibleChildren.map(item => getMenuItem(item, menuItem.path)).sort((a, b) => a.order - b.order);
+        if (route.name === 'home' || route.name === 'operation') {
+            return menuItem;
         }
-
+        if (route.children && route.children.length >= 1) {
+            menuItem.children = [];
+            route.children.map((item: any) => {
+                menuItem.children?.push({
+                    label: t(item.meta?.title as string),
+                    show: item.isHidden,
+                    key: item.name,
+                    path: item.path,
+                    icon: getIcon(item.meta),
+                    order: item.meta?.order || 0,
+                });
+            });
+            menuItem.children.sort((a, b) => a.order - b.order);
+        }
         return menuItem;
     }
 
     function getIcon(meta?: Meta): (() => import('vue').VNodeChild) | null {
-        if (meta?.customIcon) return renderCustomIcon(meta.customIcon, { size: 18 });
         if (meta?.icon) return renderIcon(meta.icon, { size: 18 });
         return renderIcon('ant-design:account-book-filled', { size: 18 });
     }
@@ -112,13 +109,13 @@
         <n-menu
             ref="menu"
             class="side-menu"
-            :class="{ menuBgColor: themeStore.menuBgColor !== '#ffffff' }"
             accordion
             :indent="18"
+            :class="{ menuBgColor: themeStore.menuBgColor !== '#ffffff' }"
             :collapsed-icon-size="22"
             :collapsed-width="64"
             :options="(menuOptions as any)"
-            :value="(currentRoute.meta && currentRoute.meta.activeMenu) || currentRoute.name"
+            :value="(currentRoute.name as any)"
             @update:value="handleMenuSelect" />
     </n-config-provider>
 </template>
