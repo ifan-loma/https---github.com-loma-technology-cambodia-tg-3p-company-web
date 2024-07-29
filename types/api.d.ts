@@ -1384,8 +1384,8 @@ declare namespace Request_API {
         loading?: boolean;
     }
     interface customerServiceParams {
-        page?: number;
-        limit?: number;
+        pageSize?: number;
+        pageNum?: number;
         serviceName: string;
         serviceLink: string;
         status: number | string;

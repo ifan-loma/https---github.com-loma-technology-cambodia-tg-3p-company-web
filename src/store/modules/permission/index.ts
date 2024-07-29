@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-01 14:05:50
  * @LastEditors: your name
- * @LastEditTime: 2024-07-29 15:57:57
+ * @LastEditTime: 2024-07-29 18:47:55
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
  */
@@ -63,9 +63,9 @@ export const usePermissionStore = defineStore('permissionStore', {
                         obj.component = modulesRoutes[modulesRoutesKeys[i]];
                     }
                     obj.label = (i18n.global.t as unknown as (key: string) => string)(cur.name);
-                    obj.key = cur.id;
+                    obj.key = cur.authorizationId;
                     obj.menuType = cur.menuType;
-                    obj.isHidden = cur.visible;
+                    obj.show = cur.visible;
                     obj.icon = getIcon(`ant-design:${cur.iconurl}`);
                     obj.meta.order = cur.sort;
                     obj.meta.title = (i18n.global.t as unknown as (key: string) => string)(cur.name);
