@@ -1,16 +1,5 @@
 <script lang="ts" setup>
-    import { dataOverviewVue, trendChartVue, todoListVue } from './components';
-
-    // import { getMerchantlistDropdown } from '@/api';
-
-    // const merchantlist = ref<Request_API.merchantlistDropdownResult[]>([]);
-
-    // const _getMerchantlistDropdown = async () => {
-    //     const { datas } = await getMerchantlistDropdown({ params: null });
-    //     merchantlist.value = datas;
-    // };
-
-    // _getMerchantlistDropdown();
+    import { dataOverviewVue, todoListVue, trendChartVue } from './components';
 </script>
 
 <template>

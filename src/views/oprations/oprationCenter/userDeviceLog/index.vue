@@ -4,11 +4,11 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
-    import { addressBook } from './component';
+    import { getfindAllContact, getfindAllUserDevices } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { getfindAllUserDevices, getfindAllContact } from '@/api';
-    import { TheIcon, IconButton } from '@/components/custom/index';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+    import { addressBook } from './component';
 
     const { t } = useI18n();
 
@@ -18,8 +18,8 @@
         status: '',
         deviceModel: '',
         loginIp: '',
-        page: 1,
-        limit: 20,
+        pageNum: 1,
+        pageSize: 20,
     });
 
     const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, showModel } =

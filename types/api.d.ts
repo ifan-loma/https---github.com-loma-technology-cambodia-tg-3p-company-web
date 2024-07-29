@@ -1301,8 +1301,8 @@ declare namespace Request_API {
         creationTimeTo: string;
         deviceModel: string;
         loginIp: string;
-        page: number;
-        limit: number;
+        pageSize: number;
+        pageNum: number;
     }
 
     interface userDeviceLogRes extends ModelInterface {
