@@ -1,11 +1,13 @@
 <script lang="ts" setup>
     import type { FormInst } from 'naive-ui';
 
-    import { useUserStore, usePermissionStore } from '@/store';
+    import { usePermissionStore, useUserStore } from '@/store';
 
+    import TypeIt from '@/components/ReTypeit';
     import { addDynamicRoutes } from '@/router';
 
     import { useLoading } from '@/hooks';
+    import Motion from '../motion';
 
     interface Emits {
         (e: 'switchComponent', val: number): void;
@@ -91,55 +93,65 @@
 
 <template>
     <div>
-        <h2 class="mb-12 text-20 font-bold text-center xl:text-28 enter-x dark:text-#fff">
-            {{ $t('登录') }}
-        </h2>
-        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" class="enter-x w-full">
-            <n-form-item path="username">
-                <n-input
-                    v-model:value="loginInfo.username"
-                    autofocus
-                    class="text-16 h-44 f-c-c rounded-8"
-                    :placeholder="$t('请输入账号')"
-                    :minlength="5"
-                    :maxlength="15"
-                    @keydown.enter="handleLogin">
-                    <template #prefix>
-                        <TheIcon icon="ant-design:user-outlined" :size="18" />
-                    </template>
-                </n-input>
-            </n-form-item>
-            <n-form-item path="password">
-                <n-input
-                    v-model:value="loginInfo.password"
-                    class="text-16 h-44 f-c-c rounded-8"
-                    type="password"
-                    show-password-on="click"
-                    :placeholder="$t('请输入密码')"
-                    :minlength="5"
-                    :maxlength="15"
-                    @keydown.enter="handleLogin">
-                    <template #prefix>
-                        <TheIcon icon="ant-design:lock-outlined" :size="18" />
-                    </template>
-                </n-input>
-            </n-form-item>
-            <n-form-item path="merchantCode">
-                <n-input
-                    v-model:value="loginInfo.merchantCode"
-                    autofocus
-                    class="text-16 h-44 f-c-c rounded-8"
-                    :placeholder="$t('6位数字代码')"
-                    :maxlength="6"
-                    @keydown.enter="handleLogin">
-                    <template #prefix>
-                        <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
-                    </template>
-                </n-input>
-            </n-form-item>
-            <n-button class="w-full h-44 text-16 rounded-8 dark:text-#fff" type="info" :loading="loading" @click="handleLogin">
-                {{ $t('登录') }}
-            </n-button>
+        <div class="flex-col items-center">
+            <img src="@/assets/images/logo.png" class="w-75" alt="logo" />
+            <Motion>
+                <h2 class="text-#999 font-700 my-15">
+                    <TypeIt :options="{ strings: [$t('KK商户管理后台')], cursor: false, speed: 100 }" />
+                </h2>
+            </Motion>
+        </div>
+        <n-form ref="formRef" :rules="rules" :model="loginInfo" label-placement="left" size="large">
+            <Motion :delay="100">
+                <n-form-item path="username">
+                    <n-input
+                        v-model:value="loginInfo.username"
+                        autofocus
+                        :placeholder="$t('账号')"
+                        :minlength="5"
+                        :maxlength="15"
+                        @keydown.enter="handleLogin">
+                        <template #prefix>
+                            <TheIcon icon="ant-design:user-outlined" :size="18" />
+                        </template>
+                    </n-input>
+                </n-form-item>
+            </Motion>
+            <Motion :delay="150">
+                <n-form-item path="password">
+                    <n-input
+                        v-model:value="loginInfo.password"
+                        type="password"
+                        show-password-on="click"
+                        :placeholder="$t('密码')"
+                        :minlength="5"
+                        :maxlength="15"
+                        @keydown.enter="handleLogin">
+                        <template #prefix>
+                            <TheIcon icon="ant-design:lock-outlined" :size="18" />
+                        </template>
+                    </n-input>
+                </n-form-item>
+            </Motion>
+            <Motion :delay="200">
+                <n-form-item path="merchantCode">
+                    <n-input
+                        v-model:value="loginInfo.merchantCode"
+                        autofocus
+                        :placeholder="$t('商户代码')"
+                        :maxlength="6"
+                        @keydown.enter="handleLogin">
+                        <template #prefix>
+                            <TheIcon icon="ant-design:safety-certificate-twotone" :size="18" />
+                        </template>
+                    </n-input>
+                </n-form-item>
+            </Motion>
+            <Motion :delay="250">
+                <n-button class="w-full dark:text-#fff" size="large" type="info" :loading="loading" @click="handleLogin">
+                    {{ $t('登录') }}
+                </n-button>
+            </Motion>
         </n-form>
     </div>
 </template>

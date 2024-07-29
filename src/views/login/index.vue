@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { useThemeStore } from '~/src/store';
-    import { ToggleTheme, ToggleLang, qrcode, login, changePassword } from './component';
+    import { ToggleLang, ToggleTheme, changePassword, login, qrcode } from './component';
 
     const activeComponent = ref(0);
 
@@ -12,46 +12,31 @@
 
     onMounted(() => {
         setTimeout(() => (showComponent.value = true), 100);
-        // showComponent.value = true;
     });
 </script>
 
 <template>
     <div class="relative w-full h-full px-16 bg-#fff login-container dark:bg-#293146" :class="theme.darkMode ? 'login-container-dark' : ''">
         <Transition name="slide-left" mode="out-in">
-            <div v-show="showComponent" class="flex items-center absolute right-16 top-16 gap-12">
-                <ToggleTheme class="z-1 -enter-x" />
+            <div v-show="showComponent" class="flex items-center absolute right-35 top-16 gap-12">
+                <ToggleTheme class="z-1 -enter-x mr-15" />
                 <ToggleLang class="z-1 -enter-x" />
             </div>
         </Transition>
         <div class="container relative h-full py-8 mx-auto sm:px-40">
             <div class="flex h-full">
                 <div class="hidden min-h-full pl-16 mr-16 xl:flex xl:flex-col xl:w-6/12">
-                    <!-- <Transition name="slide-right" mode="out-in">
-                        <span v-show="showComponent" class="enter-x app-logo">
-                            <span class="flex items-center">
-                                <img src="@/assets/images/logo.png" class="w-48 mr-10" alt="logo" />
-                                <n-gradient-text type="info" class="title text-#fff text-24">{{ $t('KK管理后台') }}</n-gradient-text>
-                            </span>
-                        </span>
-                    </Transition> -->
-                    <Transition name="slide-right" mode="out-in">
-                        <div v-show="showComponent" class="my-auto">
-                            <img alt="title" src="@/assets/svg/login-box-bg.svg" class="w-500 enter-x" />
-                        </div>
-                    </Transition>
+                    <div v-show="showComponent" class="my-auto">
+                        <img alt="title" src="@/assets/svg/login-box-bg.svg" class="w-500 enter-x" />
+                    </div>
                 </div>
                 <div class="flex w-full h-full py-20 xl:h-auto xl:py-0 xl:my-0 xl:w-6/12 -mt-48">
-                    <Transition name="slide-left" mode="out-in">
-                        <div
-                            v-show="showComponent"
-                            :class="`login-form`"
-                            class="relative !w-360 px-32 py-32 mx-auto my-auto rounded-md xl:bg-transparent sm:px-32 xl:p-16 xl:shadow-none sm:w-3/4 lg:w-2/4 xl:w-auto -enter-x !rounded-8">
-                            <Transition name="slide-left" mode="out-in">
-                                <component :is="activeComponent === 1 ? qrcode : login" @switchComponent="switchComponent" />
-                            </Transition>
-                        </div>
-                    </Transition>
+                    <div
+                        v-show="showComponent"
+                        :class="`login-form`"
+                        class="relative !w-360 px-32 py-32 mx-auto my-auto rounded-md xl:bg-transparent sm:px-32 xl:p-16 xl:shadow-none sm:w-3/4 lg:w-2/4 xl:w-auto -enter-x !rounded-8">
+                        <component :is="activeComponent === 1 ? qrcode : login" @switchComponent="switchComponent" />
+                    </div>
                 </div>
             </div>
         </div>

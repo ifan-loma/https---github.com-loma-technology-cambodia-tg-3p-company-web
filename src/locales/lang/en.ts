@@ -1,5 +1,5 @@
 const enlang = {
-    KK商户管理后台: 'KK Merchant',
+    KK商户管理后台: 'KK Merchant Backstage',
     首页: 'Home',
     修改密码: 'Change password',
     退出登录: 'Log Out',
@@ -600,7 +600,6 @@ const enlang = {
     提现金额: 'Withdrawal Amount',
     '登录失效, 请重新登': 'Log in to fail, please log in again',
     已退出登录: 'Exit login',
-    KK商户后台: 'KK merchant background',
     请输入商户代码: 'Please enter the merchant code',
     商户代码应为6位数字: 'Merchant code should be 6 digits numbers',
     密码长度不能小于5: 'The password length cannot be less than 5',
@@ -773,6 +772,7 @@ const enlang = {
     出款成功: 'Contribute',
     会员管理: 'Member management',
     财务出款记录: 'Financial records',
+    商户代码: 'Merchant code',
 };
 
 export { enlang };

@@ -1,7 +1,16 @@
-<script lang="ts" setup>
+<!--
+ * @Author: your name
+ * @Date: 2024-03-04 14:04:07
+ * @LastEditors: your name
+ * @LastEditTime: 2024-07-29 19:33:31
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\login\component\ToggleLang.vue
+-->
+<script lang="tsx" setup>
     import { useLangStore } from '@/store';
 
     import { loadLocaleMessages } from '@/locales';
+    import { TheIcon } from '~/src/components/custom';
 
     const langStore = useLangStore();
 
@@ -9,29 +18,31 @@
 
     const options = [
         {
-            label: 'chinese',
+            label: '中文',
             key: 'zh',
+            icon: () => {
+                return <TheIcon class="cursor-pointer" icon="flagpack:cn" size={22} />;
+            },
         },
         {
-            label: 'english',
+            label: 'English',
             key: 'en',
+            icon: () => {
+                return <TheIcon class="cursor-pointer" icon="flagpack:gb-nir" size={22} />;
+            },
         },
     ];
 
     const handleSelect = (key: string) => {
-        language.value = key;
-        loadLocaleMessages(key);
-        location.reload();
+        if (langStore.getLanguage !== key) {
+            language.value = key;
+            loadLocaleMessages(key);
+            location.reload();
+        }
     };
 </script>
 <template>
-    <div class="overflow-hidden">
-        <n-dropdown :options="options" trigger="hover" :value="language" :on-select="handleSelect">
-            <n-button tertiary circle type="info">
-                <template #icon>
-                    <TheIcon class="cursor-pointer rounded-50 overflow-hidden" icon="ant-design:translation-outlined" :size="22" />
-                </template>
-            </n-button>
-        </n-dropdown>
-    </div>
+    <n-dropdown :options="options" trigger="hover" :value="language" :on-select="handleSelect">
+        <TheIcon class="cursor-pointer" icon="ant-design:translation-outlined" :size="24" />
+    </n-dropdown>
 </template>

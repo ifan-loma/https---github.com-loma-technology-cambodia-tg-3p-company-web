@@ -1,6 +1,14 @@
-import themeSetting from '~/settings/theme.json';
-import type { GlobalThemeOverrides } from 'naive-ui';
+/*
+ * @Description:
+ * @Author: Disha
+ * @Date: 2024-06-21 12:23:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-07-29 19:31:14
+ * @FilePath: \kk-merchant-web-vue\src\store\modules\theme\helpers.ts
+ */
 import { addColorAlpha, getColorPalette } from '@/utils';
+import type { GlobalThemeOverrides } from 'naive-ui';
+import themeSetting from '~/settings/theme.json';
 
 type ColorType = 'primary' | 'info' | 'success' | 'warning' | 'error';
 type ColorScene = '' | 'Suppl' | 'Hover' | 'Pressed' | 'Active';
@@ -19,9 +27,9 @@ export function initThemeSettings(): Theme.Setting {
     const settingSlider = themeSetting.settingSlider || { width: 300, collapsedWidth: 100, collapsed: false };
     const header = themeSetting.header || { visible: true, height: 60 };
     const tab = themeSetting.tab || { visible: true, height: 50 };
-    const primaryColor = themeSetting.primaryColor || '#259cd8';
+    const primaryColor = themeSetting.primaryColor || '#409EFF';
     const otherColor = themeSetting.otherColor || {
-        info: '#259cd8',
+        info: '#409EFF',
         success: '#52c41a',
         warning: '#faad14',
         error: '#f5222d',
@@ -36,7 +44,7 @@ export function getNaiveThemeOverrides(colors: Record<ColorType, string>): Globa
     const { primary, info, success, warning, error } = colors;
 
     const themeColors = getThemeColors([
-        ['primary', primary],
+        ['primary', info],
         ['info', info],
         ['success', success],
         ['warning', warning],
