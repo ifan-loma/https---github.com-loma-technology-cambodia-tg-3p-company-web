@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { getMenus, getRolesList, deleteRoleById } from '@/api';
+    import { deleteRoleById, getMenus, getRolesList } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -113,7 +113,7 @@
 
     const _getAllMenus = async () => {
         const { datas } = await getMenus({ params: { platformType: 2 } });
-        menus.value = datas.data;
+        menus.value = datas as any;
     };
 
     _getAllMenus();

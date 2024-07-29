@@ -1,16 +1,15 @@
 <script setup lang="ts">
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
-    import { isUrl, renderIcon } from '@/utils';
+    import { isUrl } from '@/utils';
     import type { GlobalThemeOverrides, MenuInst, MenuOption } from 'naive-ui';
     import { darkTheme } from 'naive-ui';
-    import type { Meta, RouteType } from '~/types/router';
 
-    const { t } = useI18n();
     const router = useRouter();
     const currentRoute = useRoute();
     const permissionStore = usePermissionStore();
     const themeStore = useThemeStore();
     const appStore = useAppStore();
+    const { t } = useI18n();
 
     const themeOverrides: GlobalThemeOverrides = {
         common: {
@@ -35,14 +34,6 @@
         return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.order - b.order);
     });
 
-    function resolvePath(basePath: string, path: string) {
-        if (isUrl(path)) return path;
-        return `/${[basePath, path]
-            .filter(path => !!path && path !== '/')
-            .map(path => path.replace(/(^\/)|(\/$)/g, ''))
-            .join('/')}`;
-    }
-
     interface MenuItem {
         label: string;
         key: string;
@@ -53,39 +44,21 @@
         children?: Array<MenuItem>;
     }
 
-    function getMenuItem(route: RouteType, basePath = ''): MenuItem {
+    function getMenuItem(route: any) {
         let menuItem: MenuItem = {
-            label: t(route.meta?.title as string),
+            label: t(route.label),
             key: route.name,
             show: route.isHidden,
-            path: resolvePath(basePath, route.path),
-            icon: getIcon(route.meta),
-            order: route.meta?.order || 0,
+            path: route.path,
+            icon: route.icon,
+            order: route.order,
         };
 
-        if (route.name === 'home' || route.name === 'operation') {
+        if (route.menuType === 'P') {
             return menuItem;
+        } else {
+            return route;
         }
-        if (route.children && route.children.length >= 1) {
-            menuItem.children = [];
-            route.children.map((item: any) => {
-                menuItem.children?.push({
-                    label: t(item.meta?.title as string),
-                    show: item.isHidden,
-                    key: item.name,
-                    path: item.path,
-                    icon: getIcon(item.meta),
-                    order: item.meta?.order || 0,
-                });
-            });
-            menuItem.children.sort((a, b) => a.order - b.order);
-        }
-        return menuItem;
-    }
-
-    function getIcon(meta?: Meta): (() => import('vue').VNodeChild) | null {
-        if (meta?.icon) return renderIcon(meta.icon, { size: 18 });
-        return renderIcon('ant-design:account-book-filled', { size: 18 });
     }
 
     function handleMenuSelect(key: string, item: MenuOption) {

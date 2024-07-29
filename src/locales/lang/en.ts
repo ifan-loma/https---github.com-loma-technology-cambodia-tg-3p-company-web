@@ -771,6 +771,8 @@ const enlang = {
     出款备注: 'Notes',
     订单创建时间: 'Order creation time',
     出款成功: 'Contribute',
+    会员管理: 'Member management',
+    财务出款记录: 'Financial records',
 };
 
 export { enlang };

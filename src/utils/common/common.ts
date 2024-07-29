@@ -1,3 +1,4 @@
+import { isUrl, renderIcon } from '@/utils';
 import dayjs from 'dayjs';
 
 type Time = undefined | string | Date;
@@ -50,4 +51,17 @@ export function onlyAllowNumber(value: string) {
 }
 export function validateWithoutWhitespace(value: string) {
     return /^\S+$/.test(value);
+}
+
+export function resolvePath(basePath: string, path: string) {
+    if (isUrl(path)) return path;
+    return `/${[basePath, path]
+        .filter(path => !!path && path !== '/')
+        .map(path => path.replace(/(^\/)|(\/$)/g, ''))
+        .join('/')}`;
+}
+
+export function getIcon(icon: string): (() => import('vue').VNodeChild) | null {
+    if (icon) return renderIcon(icon, { size: 18 });
+    return renderIcon('ant-design:account-book-filled', { size: 18 });
 }
