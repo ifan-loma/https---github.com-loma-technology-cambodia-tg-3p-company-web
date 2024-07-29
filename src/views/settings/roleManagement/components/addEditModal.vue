@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { getTreeIds } from '@/utils';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { postsaveRole, postupdateRole } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { getTreeIds } from '@/utils';
     import { difference, sortedUniq } from 'lodash-es';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         curItemdetail: Partial<Request_API.roleResult>;
@@ -24,6 +24,7 @@
         menuIds: [],
         dataScope: 'CREATOR',
         remarks: '',
+        idType: 1,
     };
 
     const { t } = useI18n();
@@ -44,24 +45,13 @@
             trigger: ['blur', 'change'],
             message: t('请输入角色名称'),
         },
-        remarks: {
-            required: true,
-            trigger: ['blur', 'change'],
-            message: t('请输入角色描述'),
-        },
-        menuIds: {
-            type: 'array',
-            required: true,
-            trigger: ['blur', 'change'],
-            message: t('请选择权限'),
-        },
     };
 
     const handleConfirm = async () => {
         const ids = Array.from(getCheckedDataIds()).filter(item => item) as number[];
         const reqParams = {
             ...params.value,
-            menuIds: ids.filter(item => item),
+            menuIds: ids,
         };
         setModalLoading(true);
         try {
@@ -100,12 +90,6 @@
         return sortedUniq([...ids, ...parentIds]);
     };
 
-    const selectAllMenu = v => {
-        params.value.menuIds = v ? treeIds.value : [];
-        params.value.dataScope = v ? 'ALL' : 'CREATOR';
-        console.log(' params.value', params.value.menuIds);
-    };
-
     const handleParams = () => {
         generateParams();
         allMenuChecked.value = props.curItemdetail
@@ -139,10 +123,7 @@
                         maxRows: 6,
                     }" />
             </n-form-item>
-            <n-form-item :label="$t('角色权限')" path="menuIds">
-                <n-checkbox v-model:checked="allMenuChecked" :label="$t('选择全部')" @update:checked="selectAllMenu" />
-            </n-form-item>
-            <n-form-item label="&nbsp;" :show-feedback="false">
+            <n-form-item :label="$t('菜单')" :show-feedback="false">
                 <n-card size="small">
                     <n-scrollbar class="max-h-300">
                         <n-tree

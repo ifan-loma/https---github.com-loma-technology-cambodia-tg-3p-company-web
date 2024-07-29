@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { wheelofFortune, competition, firstDeposit, recharge, turnover, freeRegister } from './components';
     import { useAcitvityList } from '@/hooks';
+    import { competition, firstDeposit, freeRegister, recharge, turnover, wheelofFortune } from './components';
 
     const { acitvitiesList } = useAcitvityList();
 

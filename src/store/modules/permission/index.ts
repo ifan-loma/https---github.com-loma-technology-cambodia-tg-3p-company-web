@@ -2,17 +2,17 @@
  * @Author: your name
  * @Date: 2024-03-01 14:05:50
  * @LastEditors: your name
- * @LastEditTime: 2024-07-27 16:08:48
+ * @LastEditTime: 2024-07-29 15:57:57
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
  */
-import { basicRoutes } from '@/router/routes';
-import { defineStore } from 'pinia';
-import type { RoutesType } from '~/types/router';
-
 import { getUserMenus } from '@/api';
+import { basicRoutes } from '@/router/routes';
+import { getIcon, resolvePath } from '@/utils';
 import { cloneDeep } from 'lodash-es';
-// import { useKeepAliveStore } from '@/store';
+import { defineStore } from 'pinia';
+import { i18n } from '~/src/locales';
+import type { RoutesType } from '~/types/router';
 const Layout = () => import('@/layout/index.vue');
 const modulesRoutes = import.meta.glob('/src/views/**/index.vue');
 
@@ -38,7 +38,6 @@ export const usePermissionStore = defineStore('permissionStore', {
                     platformType: 2,
                 },
             });
-            console.log(datas);
             this.userMenus = datas as any;
         },
         createAsyncRoutes() {
@@ -49,23 +48,27 @@ export const usePermissionStore = defineStore('permissionStore', {
                     obj.meta = {};
                     obj.name = cur.authorizationId;
                     if (cur.menuType === 'C') {
-                        obj.path = cur.url;
-                        if (cur.subMenus) {
-                            obj.redirect = cur.subMenus[0].url;
+                        if (cur.parentId === 0) {
+                            obj.path = resolvePath('', cur.url);
+                            if (cur.subMenus) {
+                                obj.redirect = resolvePath('', cur.subMenus[0].url);
+                            }
+                            obj.component = Layout;
+                        } else {
+                            obj.path = resolvePath('', cur.url);
                         }
-                        obj.component = Layout;
                     } else {
-                        obj.path = cur.url;
-                        const i = modulesRoutesKeys.findIndex(ev => ev.includes((cur.url + '/index.vue') as any));
+                        obj.path = resolvePath('', cur.url);
+                        const i = modulesRoutesKeys.findIndex(ev => ev.includes((resolvePath('', cur.url) + '/index.vue') as any));
                         obj.component = modulesRoutes[modulesRoutesKeys[i]];
                     }
-                    obj.label = cur.name;
+                    obj.label = (i18n.global.t as unknown as (key: string) => string)(cur.name);
                     obj.key = cur.id;
                     obj.menuType = cur.menuType;
                     obj.isHidden = cur.visible;
-                    obj.meta.icon = `ant-design:${cur.iconurl}`;
+                    obj.icon = getIcon(`ant-design:${cur.iconurl}`);
                     obj.meta.order = cur.sort;
-                    obj.meta.title = cur.name;
+                    obj.meta.title = (i18n.global.t as unknown as (key: string) => string)(cur.name);
                     if (cur.subMenus) {
                         if (cur.menuType === 'P') {
                             obj.meta.permission = cur.subMenus.filter((i: any) => i.menuType === 'B').map((i: any) => i.authorizationId);
