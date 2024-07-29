@@ -48,7 +48,7 @@
         let menuItem: MenuItem = {
             label: t(route.label),
             key: route.name,
-            show: route.isHidden,
+            show: route.show,
             path: route.path,
             icon: route.icon,
             order: route.order,

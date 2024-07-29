@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NTag, NButton, NSwitch, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addEditModal } from './components';
-    import { getfindCustomerService, postupdateStatusCustomerservice, postDeleteCustomerservice } from '@/api';
+    import { getfindCustomerService, postDeleteCustomerservice, postupdateStatusCustomerservice } from '@/api';
+    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
+    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
@@ -30,6 +30,8 @@
         serviceName: '',
         serviceAccount: '',
         status: '',
+        pageSize: 1,
+        pageNum: 20,
     });
 
     const {
