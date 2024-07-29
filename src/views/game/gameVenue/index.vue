@@ -4,11 +4,11 @@
     };
 </script>
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import { addModal } from './components';
-    import { useList, usekeepAlive } from '@/hooks';
     import { getGameVenueList } from '@/api';
+import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
+import { useList, usekeepAlive } from '@/hooks';
+import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+import { addModal } from './components';
 
     const { t } = useI18n();
 
