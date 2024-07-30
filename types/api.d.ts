@@ -1612,10 +1612,11 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         memberAccount: string;
-        basicAgent: string;
         registrationDateStart: string;
         registrationDateEnd: string;
         memberStatus: string;
+        vipLevel: string;
+        recommender: string;
     }
 
     interface memberListRes {

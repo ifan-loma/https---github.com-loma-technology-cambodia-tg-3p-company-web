@@ -2,6 +2,12 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
+//会员列表查询
+export const queryMemberList = makeRequest({
+    url: PREFIX + 'merchant/member/list',
+    method: 'post',
+});
+
 //打码清零
 export const memberClearTurnover = (memberId: number) => {
     return makeRequest<any>({
@@ -30,12 +36,6 @@ export const memberUnbundleRealName = (memberId: number) => {
 export const queryMemberGameWallet = makeRequest({
     url: PREFIX + 'merchant/member/game/wallet',
     method: 'get',
-});
-
-//会员列表查询
-export const queryMemberList = makeRequest({
-    url: PREFIX + 'merchant/member/list',
-    method: 'post',
 });
 
 //修改会员状态
