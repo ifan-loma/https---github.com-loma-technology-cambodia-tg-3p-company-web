@@ -1,53 +1,44 @@
 <script lang="tsx" setup>
-    import { postqueryBettingRecords, postqueryGameListBasedonVenue } from '@/api';
+    import { queryGameVenueList, reportBetRecordPage } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList, useGameVenue } from '@/hooks';
-    import { DataTableCreateSummary, NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
-    interface totalKey {
-        totalBetAmount: number;
-        totalEffectiveBetAmount: number;
-        totalLossWinAmount: number;
-    }
     const { t } = useI18n();
-    const gamesList = ref([]);
-    const betOrderStatus = [
-        { value: '', label: t('全部 ') },
-        { value: 1, label: t('已结算') },
-        { value: 2, label: t('未结算') },
-        { value: 3, label: t('已取消') },
-    ];
-    const searchDateType = [
-        { value: 1, label: t('下注时间查询') },
-        { value: 2, label: t('结算时间查询') },
-    ];
-
-    const { gameVenueList } = useGameVenue();
 
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        betOrderStatus: '',
-        memberName: '',
-        venueId: null,
-        memberNameThird: '',
-        betNo: '',
-        gameId: null,
-        searchDateType: null,
-        orderField: '',
-        orderType: null,
+        memberName: '', //会员账号
+        memberNameThird: '', //第三方会员账号
+        betNo: '', //注单号
+        venueCode: '', //场馆code
+        gameCategoryId: undefined, //游戏分类id
+        gameId: undefined, //游戏id
+        betOrderStatus: '', //注单状态 0:已取消,1未结算,2已结算
+        searchDateType: 1, //1-下注时间 2-结算时间
+        dateStart: '', //时间-起始
+        dateEnd: '', //时间-结束
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange, total } = useList<
-        Request_API.betRecordParams,
-        Request_API.betRecords,
-        totalKey
-    >({
-        params,
-        queryMethod: postqueryBettingRecords,
-        totalKey: 'gameBetStatisticsVo',
-        rangeOptions: ['dateStart', 'dateEnd'],
-    });
+    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange } = useList<any, any>(
+        {
+            params,
+            queryMethod: reportBetRecordPage,
+            rangeOptions: ['dateStart', 'dateEnd'],
+        },
+    );
+
+    const betOrderStatus = [
+        { value: '', label: t('全部 ') },
+        { value: 0, label: t('已取消') },
+        { value: 1, label: t('未结算') },
+        { value: 2, label: t('已结算') },
+    ];
+    const searchDateType = [
+        { value: 1, label: t('下注时间') },
+        { value: 2, label: t('结算时间') },
+    ];
 
     const columns: DataTableColumns<Request_API.betRecords> = [
         {
@@ -157,125 +148,108 @@
         },
     ];
 
-    const createSummary: DataTableCreateSummary<any> = () => {
+    const summary = () => {
         return [
             {
-                memberName: {
-                    value: [h('span', t('总计'))],
-                    colSpan: 1,
-                },
-                memberPhone: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                memberNameThird: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                betNo: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                venueName: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                gameName: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                betContent: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-
-                betAmount: {
-                    value: h('span', total.value?.totalBetAmount),
-                    colSpan: 1,
-                },
-
-                effectiveBetAmount: {
-                    value: h('span', total.value?.totalEffectiveBetAmount),
-                    colSpan: 1,
-                },
-
+                memberName: { value: [h('span', t('总计'))] },
+                memberPhone: { value: h('span', '') },
+                memberNameThird: { value: h('span', '') },
+                betNo: { value: h('span', '') },
+                venueName: { value: h('span', '') },
+                gameName: { value: h('span', '') },
+                betContent: { value: h('span', '') },
+                betAmount: { value: h('span', total.value?.totalBetAmount) },
+                effectiveBetAmount: { value: h('span', total.value?.totalEffectiveBetAmount) },
                 lossWinAmount: {
                     value: h(
                         'span',
                         { style: (total.value?.totalLossWinAmount as number) > 0 ? 'color: green' : 'color: red' },
                         total.value?.totalLossWinAmount,
                     ),
-                    colSpan: 1,
                 },
-                betOrderStatus: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                betDate: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
-                settleDate: {
-                    value: h('span', ''),
-                    colSpan: 1,
-                },
+                betOrderStatus: { value: h('span', '') },
+                betDate: { value: h('span', '') },
+                settleDate: { value: h('span', '') },
             },
         ];
     };
-    const summary = createSummary;
 
+    const gamesList = ref([]);
     const getGameList = async () => {
-        const { datas } = await postqueryGameListBasedonVenue({ params: { venueId: params.value.venueId, paramsFlag: 1 } });
-        gamesList.value = datas;
+        try {
+            gamesList.value = [];
+            const { datas } = await postqueryGameListBasedonVenue({ params: { venueId: params.value.venueId, paramsFlag: 1 } });
+            gamesList.value = datas;
+        } catch (error) {
+            console.log(error);
+        }
     };
+
+    const gameVenueList = ref([]);
+    const getGameVenueList = async () => {
+        gameVenueList.value = [];
+        try {
+            const { datas } = await queryGameVenueList();
+            gameVenueList.value = datas.unshift({});
+        } catch (err) {
+            console.log(err);
+        }
+    };
+
+    onMounted(() => {
+        getGameVenueList();
+    });
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.memberName" :placeholder="$t('会员账号')" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('第三方会员账号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.memberNameThird" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.memberNameThird" :placeholder="$t('第三方会员账号')" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('注单号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.betNo" :placeholder="$t('请输入')" />
+                <n-input v-model:value="params.betNo" :placeholder="$t('注单号')" class="w-140" />
             </n-form-item>
+
             <n-form-item :label="$t('游戏')" label-placement="left" :show-feedback="false">
-                <n-select
-                    class="w-180"
-                    type="text"
-                    v-model:value="params.venueId"
-                    :placeholder="$t('请选择')"
-                    :options="gameVenueList"
-                    label-field="gameVenueNameCn"
-                    value-field="id"
-                    @update:value="getGameList" />
+                <n-input-group class="w-280">
+                    <n-select
+                        :style="{ width: '40%' }"
+                        v-model:value="params.venueCode"
+                        :placeholder="$t('游戏场馆')"
+                        :options="gameVenueList"
+                        filterable
+                        label-field="gameVenueNameCn"
+                        value-field="gameVenueCode"
+                        @update:value="getGameList"></n-select>
+                    <n-select
+                        :style="{ width: '60%' }"
+                        v-model:value="params.gameId"
+                        :placeholder="$t('请选择')"
+                        :options="gamesList"
+                        value-field="id"
+                        label-field="gameNameCn" />
+                </n-input-group>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select
-                    class="w-180"
-                    type="text"
-                    v-model:value="params.gameId"
-                    :placeholder="$t('请选择')"
-                    :options="gamesList"
-                    value-field="id"
-                    label-field="gameNameCn" />
+                <n-input-group>
+                    <n-select class="w-120" type="text" v-model:value="params.searchDateType" :placeholder="$t('请选择')" :options="searchDateType" />
+                    <n-date-picker
+                        class="w-380"
+                        v-model:value="range"
+                        type="datetimerange"
+                        :default-time="['00:00:00', '23:59:59']"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
+                        @update:formatted-value="handleupdateRange" />
+                </n-input-group>
             </n-form-item>
             <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('请选择')" :options="betOrderStatus" />
+                <n-select class="w-140" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('状态')" :options="betOrderStatus" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.searchDateType" :placeholder="$t('请选择')" :options="searchDateType" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
-            </n-form-item>
+
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
@@ -292,4 +266,3 @@
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" :summary="summary" />
     </CommonPage>
 </template>
-<style lang="scss" scoped></style>
