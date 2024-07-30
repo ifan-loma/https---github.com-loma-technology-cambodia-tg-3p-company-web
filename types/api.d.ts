@@ -514,7 +514,7 @@ declare namespace Request_API {
 
     interface merchantStatusParams {
         merchantId: number;
-        status: boolean;
+        isEnabled: boolean;
     }
 
     interface saveMerchantParams {

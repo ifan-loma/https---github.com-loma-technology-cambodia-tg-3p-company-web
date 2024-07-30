@@ -21,6 +21,7 @@
         "css-render": "0.15.12",
         "dayjs": "^1.11.8",
         "echarts": "^5.4.1",
+        "html2canvas": "^1.4.1",
         "lodash-es": "^4.17.21",
         "naive-ui": "^2.38.1",
         "pinia": "^2.1.4",
