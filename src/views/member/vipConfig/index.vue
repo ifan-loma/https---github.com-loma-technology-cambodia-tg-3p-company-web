@@ -274,8 +274,6 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-data-table
-            :min-height="600"
-            :max-height="600"
             :single-line="false"
             :row-key="(rowData:any) => rowData.id"
             :columns="columns"

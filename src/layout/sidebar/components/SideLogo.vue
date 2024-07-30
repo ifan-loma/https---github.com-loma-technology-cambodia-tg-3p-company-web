@@ -13,7 +13,7 @@
 </script>
 
 <template>
-    <router-link class="h-60 f-c-c flex-col mt-25" to="/">
+    <router-link class="h-60 f-c-c flex-col mt-15" to="/">
         <img src="@/assets/images/logo.png" class="w-42" alt="logo" />
         <h2
             v-show="!themeStore.sider.collapsed"
