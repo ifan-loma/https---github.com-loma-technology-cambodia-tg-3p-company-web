@@ -349,6 +349,7 @@ declare namespace Request_API {
         updatedBy: string;
         currencyName: string;
         currencyCode: string;
+        currencyIcon: string;
         loading?: boolean;
     }
     interface saveCurrencyParams {

@@ -164,15 +164,10 @@
     //总计
     const createSummary: DataTableCreateSummary = () => {
         return {
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计'), colSpan: 2 },
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
             pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
             centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
             withdrawAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawAmount) },
-            remainingTurnovers: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnovers) },
-            '': { value: h('span', '-') },
-            registerDate: { value: h('span', '-') },
-            status: { value: h('span', '-') },
-            operate: { value: h('span', '-') },
         };
     };
 

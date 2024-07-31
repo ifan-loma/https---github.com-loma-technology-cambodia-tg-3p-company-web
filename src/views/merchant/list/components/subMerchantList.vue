@@ -139,7 +139,7 @@
             align: 'center',
             width: 100,
             render(row) {
-                const item = props.currencyList.filter((item: any) => item.id === row.currencyId)[0];
+                const item = props.currencyList.filter((item: any) => item.langId === row.currencyId)[0];
                 return item ? (
                     <NTag round size="small" type="success" class="mr-6 mb-6">
                         {item.currencyName}

@@ -105,8 +105,8 @@
                     <n-col :span="8" class="flex items-center">
                         <span class="font-700">{{ $t('币种') }}：</span>
                         <n-button text v-if="curItemdetail.currencyId">
-                            <n-avatar :src="currencyList.find(i => i.id === curItemdetail.currencyId)?.currencyIcon" :size="18" round />
-                            <span class="ml-4">{{ currencyList.find(i => i.id === curItemdetail.currencyId)?.currencyName }}</span>
+                            <n-avatar :src="currencyList.find(i => i.currencyId === curItemdetail.currencyId)?.currencyIcon" :size="18" round />
+                            <span class="ml-4">{{ currencyList.find(i => i.currencyId === curItemdetail.currencyId)?.currencyName }}</span>
                         </n-button>
                     </n-col>
                 </n-row>
