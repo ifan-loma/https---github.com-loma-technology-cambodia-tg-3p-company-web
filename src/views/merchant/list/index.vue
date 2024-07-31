@@ -280,7 +280,7 @@
     };
 
     const handleStatus = (row: Request_API.merchantListRes) => {
-        const text = row.isEnabled ? t('禁用后，该商户后台无法登录，客户端不可使用(维护状态)') : t('确定要启用该商户吗') + '?';
+        const text = row.isEnabled ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
 
         const type = row.isEnabled ? 'error' : 'success';
 
