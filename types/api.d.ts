@@ -349,6 +349,7 @@ declare namespace Request_API {
         updatedBy: string;
         currencyName: string;
         currencyCode: string;
+        currencyIcon: string;
         loading?: boolean;
     }
     interface saveCurrencyParams {
@@ -514,7 +515,7 @@ declare namespace Request_API {
 
     interface merchantStatusParams {
         merchantId: number;
-        status: boolean;
+        isEnabled: boolean;
     }
 
     interface saveMerchantParams {
@@ -1384,8 +1385,8 @@ declare namespace Request_API {
         loading?: boolean;
     }
     interface customerServiceParams {
-        page?: number;
-        limit?: number;
+        pageSize?: number;
+        pageNum?: number;
         serviceName: string;
         serviceLink: string;
         status: number | string;
@@ -1612,10 +1613,11 @@ declare namespace Request_API {
         pageNum: number;
         pageSize: number;
         memberAccount: string;
-        basicAgent: string;
         registrationDateStart: string;
         registrationDateEnd: string;
         memberStatus: string;
+        vipLevel: string;
+        recommender: string;
     }
 
     interface memberListRes {

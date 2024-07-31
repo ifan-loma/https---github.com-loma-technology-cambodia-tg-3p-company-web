@@ -1,0 +1,438 @@
+<script lang="tsx" setup>
+    import {
+        deleteMerchant,
+        getfindAllMerchant,
+        getfindMerchantCompleteData,
+        getrolesDropDownBox,
+        postfindAllCurrencies,
+        putMerchantupdateStatus,
+    } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { detailsModal, editModal, subMerchantList, userInfo } from './components';
+
+    const { t } = useI18n();
+    const { hasPermission } = usePermission();
+    const { merchantList, setMerchantsList } = useMerchantsList();
+    const { payerList } = usePayerList();
+
+    const status = [
+        { value: '', label: t('全部') },
+        { value: 1, label: t('启用') },
+        { value: 0, label: t('禁用') },
+    ];
+
+    const params = ref<any>({
+        creationTimeFrom: '',
+        creationTimeTo: '',
+        isEnabled: '',
+        searchInput: '',
+        searchType: 1,
+        pageNum: 1,
+        pageSize: 20,
+    });
+
+    const currencyList = ref<Request_API.allCurrenciesRes[]>([]);
+
+    const merchantId = ref('');
+    const showDetailsModel = ref(false);
+    const showInfoModal = ref(false);
+    const showSubMerchantList = ref(false);
+    const addInfoRes = ref<Partial<Request_API.addMerchantRes>>({});
+    const roleList = ref<any[]>([]);
+
+    const merchantNameOptions = computed(() => {
+        return [{ merchantName: t('全部'), merchantCode: t('全部'), id: '' }, ...merchantList.value];
+    });
+
+    const {
+        range,
+        curItemdetail,
+        showModel,
+        dataList,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleReset,
+        getData,
+        handleupdateRange,
+        handleMap,
+    } = useList<Request_API.merchantListParams, Request_API.merchantListRes | Request_API.MerchantCompleteDataRes>({
+        params,
+        queryMethod: getfindAllMerchant,
+        rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteMerchant,
+                text: '确定要删除数据吗',
+                successText: '操作成功',
+            },
+        ],
+    });
+
+    const columns: DataTableColumns<Request_API.merchantListRes> = [
+        {
+            title: t('商户名称'),
+            key: 'merchantName',
+            align: 'center',
+            width: 150,
+            fixed: 'left',
+        },
+        {
+            title: t('商户编码'),
+            key: 'merchantCode',
+            align: 'center',
+            width: 150,
+        },
+        {
+            title: t('商户初始账号'),
+            key: 'merchantAccount',
+            align: 'center',
+            width: 150,
+        },
+        {
+            title: t('下级商户'),
+            key: 'downMerchantNumber',
+            align: 'center',
+            width: 120,
+            render(row) {
+                return (
+                    <n-button
+                        text
+                        type="info"
+                        ghost
+                        size="small"
+                        class={row.downMerchantNumber ? 'underline' : ''}
+                        onClick={() => handleShowSubMerchant(row)}
+                        disabled={!row.downMerchantNumber}>
+                        {row.downMerchantNumber}
+                    </n-button>
+                );
+            },
+        },
+        {
+            title: t('商户角色'),
+            key: 'merchantAccount',
+            align: 'center',
+            width: 120,
+            render(row) {
+                return row.roleName ? (
+                    <NTag size="small" round type="warning" class="mr-6 mb-6">
+                        {row.roleName}
+                    </NTag>
+                ) : (
+                    '-'
+                );
+            },
+        },
+        {
+            title: t('支持语言'),
+            key: 'languageList',
+            align: 'center',
+            width: 160,
+            ellipsis: {
+                tooltip: {
+                    width: 160,
+                },
+            },
+            render(row) {
+                return row.languageList
+                    ?.filter((item: any) => item.languageName)
+                    .map((item, index) => (
+                        <span key={item.languageCode} class="mr-4 text-12">
+                            {item.languageName}
+                            {index !== row.languageList.length - 1 ? ',' : ''}
+                        </span>
+                    ));
+            },
+        },
+        {
+            title: t('币种'),
+            key: 'currency',
+            align: 'center',
+            width: 100,
+            render(row: any) {
+                const item = currencyList.value.filter((item: any) => item.currencyId === row.currencyId)[0];
+                return item ? (
+                    <NButton text>
+                        {{ default: () => item.currencyName, icon: () => <NAvatar src={item.currencyIcon} size={16} round></NAvatar> }}
+                    </NButton>
+                ) : (
+                    '--'
+                );
+            },
+        },
+        {
+            title: t('商户状态'),
+            key: 'isEnabled',
+            align: 'center',
+            width: 120,
+            render(row) {
+                return hasPermission('merchantList:merchantStatus') ? (
+                    <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('停用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.isEnabled ? t('开启') : t('停用')) }}
+                    </NButton>
+                );
+            },
+        },
+        {
+            title: t('IP白名单'),
+            key: 'isEnabled',
+            align: 'center',
+            width: 120,
+            render(row) {
+                return hasPermission('merchantList:ipWhite') ? (
+                    <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('停用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.isEnabled ? t('开启') : t('停用')) }}
+                    </NButton>
+                );
+            },
+        },
+        {
+            title: t('会员人数'),
+            key: 'noOfMember',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('创建人'),
+            key: 'createdBy',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('创建时间'),
+            key: 'createdTime',
+            align: 'center',
+            width: 170,
+        },
+
+        {
+            title: t('操作'),
+            key: 'index',
+            align: 'center',
+            width: 160,
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            loading={row.loading}
+                            onClick={() => handleShowModal(row)}
+                            auth="merchantList:edit"
+                        />
+                        <IconButton
+                            auth="merchantList:details"
+                            text={t('查看详情')}
+                            icon="ant-design:profile"
+                            type="warning"
+                            loading={row.datailsLoading}
+                            onClick={() => handleShowDetailsModal(row)}
+                        />
+                        <IconButton
+                            auth="merchantList:delete"
+                            text={t('删除')}
+                            icon="ant-design:delete-outlined"
+                            type="error"
+                            onClick={() => handleMap.delete({ params: { id: row.id, isEnabled: 2, merchantCode: row.merchantCode } })}
+                        />
+                    </NSpace>
+                );
+            },
+        },
+    ];
+
+    const handleShowModal = async (row?: Request_API.merchantListRes) => {
+        if (row) {
+            curItemdetail.value = row;
+            curItemdetail.value.id = row.id;
+            showModel.value = true;
+        } else {
+            curItemdetail.value = {};
+            showModel.value = true;
+        }
+    };
+
+    const handleShowInfoModal = (datas: any) => {
+        showInfoModal.value = true;
+        datas.adminLink = 'www.google.com';
+        addInfoRes.value = datas;
+    };
+
+    const handleShowDetailsModal = async (row?: Request_API.merchantListRes) => {
+        if (row) {
+            row.datailsLoading = true;
+            try {
+                const { datas } = await getfindMerchantCompleteData(row.id);
+                curItemdetail.value = datas;
+                showDetailsModel.value = true;
+            } finally {
+                row.datailsLoading = false;
+            }
+        }
+    };
+
+    const handleStatus = (row: Request_API.merchantListRes) => {
+        const text = row.isEnabled ? t('禁用后，该商户后台无法登录，客户端不可使用(维护状态)') : t('确定要启用该商户吗') + '?';
+
+        const type = row.isEnabled ? 'error' : 'success';
+
+        const dialog = window.$dialog?.create({
+            type,
+            title: t('提示'),
+            content: text,
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) } });
+                    row.isEnabled = Boolean(!row.isEnabled);
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                } finally {
+                    dialog.loading = false;
+                    row.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
+
+    const _postfindAllCurrencies = async () => {
+        const { datas } = await postfindAllCurrencies({ params: {} });
+        currencyList.value = datas || [];
+    };
+
+    const handleSearchType = (value: number) => {
+        const item = merchantList.value.find(item => item.id === value);
+        params.value.searchInput = (params.value.searchType === 1 ? item?.merchantName : item?.merchantCode) as string;
+    };
+
+    const _getrolesDropDownBox = async () => {
+        const { datas } = await getrolesDropDownBox({ params: { idType: 1 } });
+        roleList.value = datas;
+    };
+
+    const handleShowSubMerchant = async (row: Request_API.merchantListRes) => {
+        if (row.downMerchantNumber) {
+            showSubMerchantList.value = true;
+            curItemdetail.value = row;
+        }
+    };
+
+    const filterType = [
+        { value: 1, label: t('商户名称') },
+        { value: 2, label: t('商户编码') },
+    ];
+    const renderOption = ({ node, option }: { node: VNode; option: SelectOption }) => {
+        return <NTooltip>{{ trigger: () => node, default: () => option.label }}</NTooltip>;
+    };
+
+    const renderOption2 = ({ node, option }: { node: VNode; option: SelectOption }) => {
+        return (
+            <NTooltip>{{ trigger: () => node, default: () => (params.value.searchType === 1 ? option.merchantName : option.merchantCode) }}</NTooltip>
+        );
+    };
+
+    _getrolesDropDownBox();
+    _postfindAllCurrencies();
+
+    watch(
+        () => params.value.searchType,
+        n => {
+            params.value.searchInput = '';
+            merchantId.value = '';
+        },
+    );
+</script>
+
+<template>
+    <CommonPage>
+        <n-space inline class="mb-10">
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input-group>
+                    <n-select class="w-120" v-model:value="params.searchType" :options="filterType" :render-option="renderOption" />
+                    <n-select
+                        @update:value="handleSearchType"
+                        class="w-180"
+                        filterable
+                        v-model:value="merchantId"
+                        :options="merchantNameOptions"
+                        :label-field="params.searchType === 1 ? 'merchantName' : 'merchantCode'"
+                        value-field="id"
+                        :render-option="renderOption2" />
+                </n-input-group>
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
+                <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />
+            </n-form-item>
+            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('开始日期')"
+                    :end-placeholder="$t('结束日期')"
+                    @update:formatted-value="handleupdateRange" />
+            </n-form-item>
+            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
+                <template #icon>
+                    <TheIcon icon="ant-design:search-outlined" />
+                </template>
+                {{ $t('查询') }}
+            </n-button>
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+                <template #icon>
+                    <TheIcon icon="ant-design:reload-outlined" />
+                </template>
+                {{ $t('重置') }}
+            </n-button>
+            <n-button type="info" @click="handleShowModal()" v-auth="'merchantList:add'">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" />
+                </template>
+                {{ $t('新增') }}
+            </n-button>
+        </n-space>
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
+        <editModal
+            v-model:show="showModel"
+            :curItemdetail="curItemdetail"
+            @getData="getData"
+            :currencyList="currencyList"
+            :roleList="roleList"
+            :payerList="payerList"
+            @showInfo="handleShowInfoModal"
+            @setMerchantsList="setMerchantsList" />
+        <detailsModal
+            @showInfo="handleShowInfoModal"
+            :payerList="payerList"
+            v-model:show="showDetailsModel"
+            :curItemdetail="curItemdetail"
+            :roleList="roleList"
+            :currencyList="currencyList" />
+        <userInfo v-model:show="showInfoModal" :addInfoRes="addInfoRes" />
+        <subMerchantList
+            v-model:show="showSubMerchantList"
+            :parent="(curItemdetail as Request_API.merchantListRes)"
+            :currencyList="currencyList"
+            :roleList="roleList"
+            :merchantList="merchantList" />
+    </CommonPage>
+</template>
+
+<style lang="scss" scoped></style>

@@ -1,0 +1,79 @@
+/*
+ * @Author: your name
+ * @Date: 2024-07-30 15:48:34
+ * @LastEditors: your name
+ * @LastEditTime: 2024-07-30 20:23:11
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
+ */
+import makeRequest from '../../request';
+
+const PREFIX = '/merchant-backend-center/';
+
+//商户列表-Find All Merchant
+export const getfindAllMerchant = makeRequest<any>({
+    url: PREFIX + 'merchant/findAllMerchant',
+    method: 'get',
+});
+
+// 新增商户
+export const postaddMerchant = makeRequest<Request_API.addMerchantRes, Partial<Request_API.saveMerchantParams>>({
+    url: PREFIX + 'merchant/addSubMerchant',
+    method: 'post',
+});
+
+//删除商户
+export const deleteMerchant = makeRequest<any, any>({
+    url: PREFIX + 'merchant/deleteMerchant',
+    method: 'post',
+});
+
+// 修改商户状态
+export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantStatusParams>({
+    url: PREFIX + 'merchant/update/status',
+    method: 'put',
+});
+
+// 获取商户详情
+export const getfindMerchantCompleteData = (id: number) => {
+    return makeRequest<Request_API.MerchantCompleteDataRes>({
+        url: PREFIX + `merchant/findMerchant/${id}`,
+        method: 'get',
+    })();
+};
+
+//获取角色下拉
+export const getrolesDropDownBox = makeRequest<any, any>({
+    url: PREFIX + 'roles/rolesDropDownBox',
+    method: 'post',
+});
+
+//获取币种列表
+export const postfindAllCurrencies = makeRequest<any, any>({
+    url: PREFIX + 'currency/getCurrencyBoxList',
+    method: 'get',
+});
+
+// 获取所有商户名称和编码
+export const getfindAllMerchantNameAndCode = makeRequest<Request_API.pageType<Request_API.merchantNameAndCodeRes[]>>({
+    url: PREFIX + 'merchant/findAllMerchantNameAndCode',
+    method: 'get',
+});
+
+//获取支付商下拉列表
+export const getpPayerProviderList = makeRequest<any>({
+    url: PREFIX + 'paymentProvider/selectList',
+    method: 'post',
+});
+
+// 获取商户编号
+export const getgenerateMerchantSerialNumber = makeRequest<string>({
+    url: PREFIX + 'merchant/merchantSerialNumber',
+    method: 'get',
+});
+
+//获取所有游戏场馆
+export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
+    url: PREFIX + 'gameVenue/queryGameVenueList',
+    method: 'post',
+});

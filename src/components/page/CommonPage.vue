@@ -32,5 +32,6 @@
     :deep(.n-card__content) {
         display: flex;
         flex-direction: column;
+        padding: 15px !important;
     }
 </style>

@@ -18,13 +18,14 @@ interface handleOptions {
 
 type paramsType<T> = T & pageType;
 
-export default function useList<T, k>({
+export default function useList<T, k, U = any>({
     params,
     queryMethod,
     key,
     rangeOptions,
     handleOptions,
     isInit = true,
+    totalKey,
 }: {
     params: Ref<paramsType<T>>;
     isInit?: boolean;
@@ -32,6 +33,7 @@ export default function useList<T, k>({
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
+    totalKey?: string;
 }) {
     const initData = cloneDeep(params.value);
 
@@ -46,6 +48,7 @@ export default function useList<T, k>({
     const curItemdetail = ref<Partial<k>>({});
     const showModel = ref(false);
     const handleMap: any = {};
+    const total = ref<U>();
 
     const pagination = reactive({
         page: 1,
@@ -77,8 +80,14 @@ export default function useList<T, k>({
             });
             if (params.value.pageNum) {
                 //分页
-                dataList.value = datas.data ? datas.data : [];
-                pagination.itemCount = datas ? datas.count : 0;
+                if (totalKey) {
+                    dataList.value = datas.pageResult.data;
+                    pagination.itemCount = datas.pageResult.count;
+                    total.value = datas[totalKey];
+                } else {
+                    dataList.value = datas.data ? datas.data : [];
+                    pagination.itemCount = datas ? datas.count : 0;
+                }
             } else {
                 //不分页
                 dataList.value = datas ? datas : [];
@@ -154,10 +163,10 @@ export default function useList<T, k>({
     const handleupdateRange = (v: string[]) => {
         if (rangeOptions) {
             if (rangeOptions[0]) {
-                params.value[rangeOptions[0]] = v[0] + ' 00:00:00';
+                params.value[rangeOptions[0]] = v[0];
             }
             if (rangeOptions[1]) {
-                params.value[rangeOptions[1]] = v[1] + ' 23:59:59';
+                params.value[rangeOptions[1]] = v[1];
             }
         }
     };
@@ -185,6 +194,7 @@ export default function useList<T, k>({
         showModel,
         curItemdetail,
         handleMap,
+        total,
         rowKey,
         getData,
         handleQuery,

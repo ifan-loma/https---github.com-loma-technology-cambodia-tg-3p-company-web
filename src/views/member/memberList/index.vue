@@ -1,17 +1,10 @@
 <script lang="tsx" setup>
+    import { memberClearTurnover, memberResetLoginPassword, memberUnbundleRealName, queryMemberList, updateMemberStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePhoneList } from '@/hooks';
-    import { DialogReactive, NBadge, NButton, NFlex, NSpace, NSwitch, type DataTableColumns, type DataTableCreateSummary } from 'naive-ui';
-    import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
     import usePermission from '@/hooks/usePermission';
-    import {
-        memberClearTurnover,
-        memberResetLoginPassword,
-        memberUnbundleRealName,
-        queryMemberGameWallet,
-        queryMemberList,
-        updateMemberStatus,
-    } from '@/api';
+    import { DataTableCreateSummary, DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -28,33 +21,27 @@
         pageNum: 1,
         pageSize: 20,
         memberAccount: '', //会员账号
-        basicAgent: '', //基础代理
+        memberStatus: '', //会员状态 0-冻结 1-正常
+        vipLevel: '', //VIP等级 - vip level of the member
+        recommender: '', //上级邀请人who recommed this member - member account
         registrationDateStart: '', //注册时间-开始， yyyy-mm-dd hh:mm:ss
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
-        memberStatus: '', //会员状态 0-冻结 1-正常
     });
-
-    interface totalKey {
-        pendingCashbackAmount: number;
-        centerBalance: number;
-        withdrawAmount: number;
-        remainingTurnovers: number;
-    }
 
     const {
         range,
         dataList,
-        total,
         tableLoading,
         searchLoading,
         resetLoading,
         pagination,
         handleQuery,
         handleReset,
+        total,
         getData,
         handleupdateRange,
         curItemdetail,
-    } = useList<Request_API.memberListParams, Request_API.memberListRes[], totalKey>({
+    } = useList({
         params,
         queryMethod: queryMemberList,
         rangeOptions: ['registrationDateStart', 'registrationDateEnd'],
@@ -65,7 +52,6 @@
         router.push('/memberManagement/memberListDetails/' + row.memberId);
     };
 
-    const activeMemberId = ref('');
     const columns: DataTableColumns<Request_API.memberListRes> = [
         {
             type: 'selection',
@@ -79,104 +65,71 @@
             key: 'memberAccount',
             align: 'center',
             fixed: 'left',
-            width: 200,
-            render(row) {
-                return (
-                    <NFlex justify="center" align="center">
-                        <NBadge dot type={!row.status ? 'error' : 'success'} processing></NBadge>
-                        <span class="leading-1">{row.memberAccount}</span>
-                    </NFlex>
-                );
-            },
+            width: 140,
         },
         {
-            title: t('基础代理'),
-            key: 'basicAgent',
+            title: t('代理账号'),
+            key: 'agentAccName',
             align: 'center',
-            width: 200,
-            render(row) {
-                return <span class="text-green-600">{{ default: () => row.basicAgent ?? '-' }}</span>;
-            },
+            width: 140,
+        },
+        {
+            title: t('上级代理ID'),
+            key: 'parentAgentId',
+            align: 'center',
+            width: 120,
         },
         {
             title: t('推荐人'),
             key: 'referrer',
             align: 'center',
-            width: 200,
+            width: 120,
         },
         {
             title: t('VIP等级'),
             key: 'vipLevel',
             align: 'center',
-            width: 150,
+            width: 120,
         },
         {
             title: t('手机号'),
             key: 'phoneNumber',
             align: 'center',
-            width: 200,
+            width: 170,
             render(row: any) {
                 return row.phoneCode + row.phoneNumber;
             },
         },
         {
-            title: t('中心余额'),
+            title: t('会员余额'),
             key: 'centerBalance',
             align: 'center',
-            width: 150,
+            width: 120,
         },
         {
-            title: t('可提款金额'),
-            key: 'withdrawAmount',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('待领取洗码'),
+            title: t('冻结金额'),
             key: 'pendingCashbackAmount',
             align: 'center',
-            width: 150,
-            render(row) {
-                return <span class="text-green-600">{{ default: () => row.pendingCashbackAmount ?? '-' }}</span>;
-            },
+            width: 120,
         },
         {
-            title: t('剩余打码量'),
-            key: 'remainingTurnovers',
+            title: t('邀请码'),
+            key: 'inviteCode',
             align: 'center',
-            width: 150,
-        },
-        {
-            title: t('游戏余额'),
-            key: '',
-            align: 'center',
-            width: 150,
-            render(row: any) {
-                return (
-                    <NButton
-                        text
-                        type="success"
-                        loading={activeMemberId.value === row.memberId.toString()}
-                        onClick={() => queryGameBalance(row)}
-                        v-auth={'search'}>
-                        {{ default: () => t('查询'), icon: () => <TheIcon icon="ant-design:search-outlined" /> }}
-                    </NButton>
-                );
-            },
+            width: 120,
         },
         {
             title: t('注册时间'),
             key: 'registerDate',
             align: 'center',
-            width: 200,
+            width: 170,
         },
-
         {
             title: t('会员状态'),
             key: 'status',
             align: 'center',
-            width: 150,
-            render(row: Request_API.memberListRes) {
+            width: 120,
+            render(row: any) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('正常'), unchecked: () => t('冻结') }}
@@ -208,6 +161,16 @@
         },
     ];
 
+    //总计
+    const createSummary: DataTableCreateSummary = () => {
+        return {
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
+            centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
+            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawAmount) },
+        };
+    };
+
     //编辑用户
     const editMemberShow = ref(false);
     const editMemberHandle = async (item: Request_API.memberListRes) => {
@@ -219,29 +182,6 @@
     const walletList = ref<Request_API.memberGameWalletRes[]>([]);
     const memberGameBalanceShow = ref(false);
     const memberId = ref(0);
-    const queryGameBalance = async (row: Request_API.memberListRes) => {
-        activeMemberId.value = row.memberId.toString();
-        try {
-            const { datas } = await queryMemberGameWallet({
-                params: {
-                    memberId: row.memberId,
-                },
-            });
-            if (datas.length > 0) {
-                datas.forEach((item: any) => {
-                    item.balance = '';
-                    item.loading = false;
-                });
-                walletList.value = datas;
-                memberGameBalanceShow.value = true;
-                memberId.value = row.memberId;
-            } else {
-                window.$notification?.success({ title: t('暂无数据'), duration: 1000 });
-            }
-        } finally {
-            activeMemberId.value = '';
-        }
-    };
 
     //修改会员状态
     const handleStatus = (row: Request_API.memberListRes) => {
@@ -375,25 +315,6 @@
         resetWithdrawalPasswordShow.value = true;
     };
 
-    //总计
-    const createSummary: DataTableCreateSummary = () => {
-        return {
-            basicAgent: { value: h('span', '-') },
-            referrer: { value: h('span', '-') },
-            vipLevel: { value: h('span', '-') },
-            phoneNumber: { value: h('span', '-') },
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
-            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
-            centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
-            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawAmount) },
-            remainingTurnovers: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnovers) },
-            '': { value: h('span', '-') },
-            registerDate: { value: h('span', '-') },
-            status: { value: h('span', '-') },
-            operate: { value: h('span', '-') },
-        };
-    };
-
     //转移会员
     const transferMemberShow = ref(false);
     const transferMemberhandle = () => {
@@ -412,13 +333,19 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space vertical class="mb-10">
+        <n-space vertical class="mb-5">
             <n-space inline>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                    <CustomInput v-model:value="params.memberAccount" />
+                    <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('代理线')">
-                    <CustomInput v-model:value="params.basicAgent" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员状态')">
+                    <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" :placeholder="$t('会员状态')" class="w-100!" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('VIP等级')">
+                    <CustomInput v-model:value="params.vipLevel" :placeholder="$t('VIP等级')" class="w-120!" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('上级邀请人')">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('上级邀请人')" class="w-120!" />
                 </n-form-item>
                 <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
@@ -429,45 +356,6 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员状态')">
-                    <n-select class="w-180" v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" />
-                </n-form-item>
-            </n-space>
-            <n-space>
-                <n-button @click="handleDialog('clearTurnover')" type="info" v-auth="'clearTurnover'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('打码清零') }}
-                </n-button>
-                <n-button @click="handleDialog('resetLoginPassword')" type="info" v-auth="'resetLoginPassword'">
-                    <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
-                    {{ $t('重置登录密码') }}
-                </n-button>
-                <n-button @click="handleDialog('resetWithdrawalPassword')" type="info" v-auth="'resetWithdrawalPassword'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('重置提现密码') }}
-                </n-button>
-                <n-button @click="handleDialog('unbindBankCard')" type="info" v-auth="'unbindBankCard'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('解绑银行卡认证') }}
-                </n-button>
-                <n-button @click="addMember" type="info" v-auth="'add'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
-                    </template>
-                    {{ $t('新增用户') }}
-                </n-button>
-                <n-button @click="transferMemberhandle" type="info" v-auth="'transferMember'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:arrows-alt-outlined" />
-                    </template>
-                    {{ $t('转移会员') }}
-                </n-button>
                 <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
@@ -480,6 +368,47 @@
                     </template>
                     {{ $t('重置') }}
                 </n-button>
+            </n-space>
+            <n-space justify="space-between">
+                <n-space>
+                    <n-button @click="handleDialog('clearTurnover')" type="info" v-auth="'clearTurnover'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" />
+                        </template>
+                        {{ $t('打码清零') }}
+                    </n-button>
+                    <n-button @click="handleDialog('resetLoginPassword')" type="info" v-auth="'resetLoginPassword'">
+                        <template #icon><TheIcon icon="ant-design:reload-outlined" /></template>
+                        {{ $t('重置登录密码') }}
+                    </n-button>
+                    <n-button @click="handleDialog('resetWithdrawalPassword')" type="info" v-auth="'resetWithdrawalPassword'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" />
+                        </template>
+                        {{ $t('重置提现密码') }}
+                    </n-button>
+                    <n-button @click="handleDialog('unbindBankCard')" type="info" v-auth="'unbindBankCard'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" />
+                        </template>
+                        {{ $t('解绑银行卡认证') }}
+                    </n-button>
+
+                    <n-button @click="transferMemberhandle" type="info" v-auth="'transferMember'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:arrows-alt-outlined" />
+                        </template>
+                        {{ $t('转移会员') }}
+                    </n-button>
+                </n-space>
+                <n-space>
+                    <n-button @click="addMember" type="info" v-auth="'add'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:plus-circle-outlined" />
+                        </template>
+                        {{ $t('新增用户') }}
+                    </n-button>
+                </n-space>
             </n-space>
         </n-space>
         <CustomdataTable

@@ -55,7 +55,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('ipWhitelistSwitch')">
+                <n-form-item :label="$t('IP白名单开关')">
                     <n-switch v-model:value="params.ipWhitelistConfigurationSwitch" />
                 </n-form-item>
                 <n-space justify="center">
