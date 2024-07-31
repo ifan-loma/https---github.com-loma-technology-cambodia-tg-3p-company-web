@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules, type FormItemRule, NFormItem, NInput } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { postsaveUpdateUser } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { NFormItem, type FormItemRule, type FormRules } from 'naive-ui';
 
     interface Props {
         curItemdetail: Partial<Request_API.UsersListResult>;
@@ -42,7 +42,7 @@
             value: true,
         },
         {
-            label: t('停用'),
+            label: t('禁用'),
             value: false,
         },
     ];

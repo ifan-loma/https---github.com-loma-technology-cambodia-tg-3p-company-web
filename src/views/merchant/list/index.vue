@@ -1,14 +1,7 @@
 <script lang="tsx" setup>
-    import {
-        deleteMerchant,
-        getfindAllMerchant,
-        getfindMerchantCompleteData,
-        getrolesDropDownBox,
-        postfindAllCurrencies,
-        putMerchantupdateStatus,
-    } from '@/api';
+    import { deleteMerchant, getfindAllMerchant, getfindMerchantCompleteData, getrolesDropDownBox, putMerchantupdateStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
     import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { detailsModal, editModal, subMerchantList, userInfo } from './components';
 
@@ -16,7 +9,7 @@
     const { hasPermission } = usePermission();
     const { merchantList, setMerchantsList } = useMerchantsList();
     const { payerList } = usePayerList();
-
+    const { currencyList } = useCurrencyList();
     const status = [
         { value: '', label: t('全部') },
         { value: 1, label: t('启用') },
@@ -32,8 +25,6 @@
         pageNum: 1,
         pageSize: 20,
     });
-
-    const currencyList = ref<Request_API.allCurrenciesRes[]>([]);
 
     const merchantId = ref('');
     const showDetailsModel = ref(false);
@@ -174,11 +165,11 @@
             render(row) {
                 return hasPermission('merchantList:merchantStatus') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('停用') }}
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('停用')) }}
+                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
                     </NButton>
                 );
             },
@@ -191,11 +182,11 @@
             render(row) {
                 return hasPermission('merchantList:ipWhite') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('停用') }}
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('停用')) }}
+                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
                     </NButton>
                 );
             },
@@ -312,11 +303,6 @@
         }) as DialogReactive;
     };
 
-    const _postfindAllCurrencies = async () => {
-        const { datas } = await postfindAllCurrencies({ params: {} });
-        currencyList.value = datas || [];
-    };
-
     const handleSearchType = (value: number) => {
         const item = merchantList.value.find(item => item.id === value);
         params.value.searchInput = (params.value.searchType === 1 ? item?.merchantName : item?.merchantCode) as string;
@@ -338,9 +324,6 @@
         { value: 1, label: t('商户名称') },
         { value: 2, label: t('商户编码') },
     ];
-    const renderOption = ({ node, option }: { node: VNode; option: SelectOption }) => {
-        return <NTooltip>{{ trigger: () => node, default: () => option.label }}</NTooltip>;
-    };
 
     const renderOption2 = ({ node, option }: { node: VNode; option: SelectOption }) => {
         return (
@@ -349,7 +332,6 @@
     };
 
     _getrolesDropDownBox();
-    _postfindAllCurrencies();
 
     watch(
         () => params.value.searchType,
@@ -365,7 +347,7 @@
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input-group>
-                    <n-select class="w-120" v-model:value="params.searchType" :options="filterType" :render-option="renderOption" />
+                    <n-select class="w-120" v-model:value="params.searchType" :options="filterType" />
                     <n-select
                         @update:value="handleSearchType"
                         class="w-180"

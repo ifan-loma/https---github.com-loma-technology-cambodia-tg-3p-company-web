@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { editDepositChannelStatus, getSelectByCurrencyId, payoutChannelList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useList } from '@/hooks';
+    import { useCurrencyList, useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
@@ -18,7 +18,7 @@
         payerName: '', //支付厂商
     });
 
-    const { currencySelectList } = useCurrencySelectList();
+    const { currencyList } = useCurrencyList();
 
     const STATUS = [
         { value: '', label: t('全部') },
@@ -225,7 +225,7 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.currencyId"
-                    :options="[{ currencyId: '', currencyName: t('全部') }, ...currencySelectList]"
+                    :options="[{ currencyId: '', currencyName: t('全部') }, ...currencyList]"
                     label-field="currencyName"
                     value-field="currencyId" />
             </n-form-item>
@@ -257,7 +257,7 @@
             @getData="getData"
             :curItemdetail="curItemdetail"
             :payerSelectList="payerSelectList"
-            :currencySelectList="currencySelectList"
+            :currencySelectList="currencyList"
             @currencyUpdate="currencyUpdate" />
     </CommonPage>
 </template>

@@ -81,7 +81,7 @@ export const memberTransfer = makeRequest({
 });
 
 export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
-    url: PREFIX + 'company/merchant/updateMerchant',
+    url: PREFIX + 'merchant/updateMerchant',
     method: 'put',
 });
 
