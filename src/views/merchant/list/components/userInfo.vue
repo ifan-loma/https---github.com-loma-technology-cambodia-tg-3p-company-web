@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
+    import { useClipboard, useCustomModal } from '@/hooks';
     import html2canvas from 'html2canvas';
-    import { useCustomModal, useClipboard } from '@/hooks';
 
     interface Props {
         show: boolean;

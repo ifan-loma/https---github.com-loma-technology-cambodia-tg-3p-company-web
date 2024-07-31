@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-07-30 18:37:47
+ * @LastEditTime: 2024-07-31 12:43:41
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -127,10 +127,10 @@
             //默认支持语言全选
             languageList.value &&
                 languageList.value.forEach((item: any) => {
-                    params.value.languages.push(item.id);
+                    params.value.languages.push(item.langId);
                 });
             //默认币种种类选择第一个
-            params.value.currency = props.currencyList.length ? props.currencyList[0].id : null;
+            params.value.currency = props.currencyList.length ? props.currencyList[0].currencyId : null;
             //默认商户角色择第一个
             params.value.roleId = props.roleList.length ? props.roleList[0].roleId : null;
             //默认三方支付
@@ -198,7 +198,7 @@
                         v-model:value="params.currency"
                         :options="currencyList"
                         :render-label="renderLabel"
-                        value-field="id" />
+                        value-field="currencyId" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="20">
@@ -210,7 +210,7 @@
                 <n-checkbox-group v-model:value="params.languages">
                     <n-grid x-gap="30" y-gap="15" :cols="5">
                         <n-gi v-for="(item, index) in languageList" :key="index">
-                            <n-checkbox :value="item.id">
+                            <n-checkbox :value="item.langId">
                                 <div class="flex items-center">
                                     <n-avatar :src="item.languageIcon" round :size="18"></n-avatar>
                                     <span class="ml-4">{{ item.languageName }}</span>

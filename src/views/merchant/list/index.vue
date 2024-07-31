@@ -9,7 +9,7 @@
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
-    import { NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
@@ -155,14 +155,14 @@
             key: 'currency',
             align: 'center',
             width: 100,
-            render(row) {
-                const item = currencyList.value.filter((item: any) => item.id === row.currencyId)[0];
+            render(row: any) {
+                const item = currencyList.value.filter((item: any) => item.currencyId === row.currencyId)[0];
                 return item ? (
-                    <NTag round size="small" type="success" class="mr-6 mb-6">
-                        {item.currencyName}
-                    </NTag>
+                    <NButton text>
+                        {{ default: () => item.currencyName, icon: () => <NAvatar src={item.currencyIcon} size={16} round></NAvatar> }}
+                    </NButton>
                 ) : (
-                    '-'
+                    '--'
                 );
             },
         },
@@ -276,16 +276,13 @@
 
     const handleShowDetailsModal = async (row?: Request_API.merchantListRes) => {
         if (row) {
-            // row.datailsLoading = true;
-            curItemdetail.value = row;
-            curItemdetail.value.id = row.id;
-            showDetailsModel.value = true;
+            row.datailsLoading = true;
             try {
                 const { datas } = await getfindMerchantCompleteData(row.id);
                 curItemdetail.value = datas;
-                curItemdetail.value.id = row.id;
+                showDetailsModel.value = true;
             } finally {
-                // row.datailsLoading = false;
+                row.datailsLoading = false;
             }
         }
     };
