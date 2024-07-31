@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules, NInput } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { postmenuSaveOrUpdate } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -149,7 +149,7 @@
                 <n-radio-group v-model:value="params.isEnabled" name="enabled">
                     <n-space>
                         <n-radio :value="true">{{ $t('正常') }}</n-radio>
-                        <n-radio :value="false">{{ $t('停用') }}</n-radio>
+                        <n-radio :value="false">{{ $t('禁用') }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>

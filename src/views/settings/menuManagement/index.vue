@@ -33,7 +33,7 @@
             value: 1,
         },
         {
-            label: t('停用'),
+            label: t('禁用'),
             value: 0,
         },
     ];
@@ -114,7 +114,7 @@
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('停用')}
+                        {t('禁用')}
                     </NTag>
                 );
             },

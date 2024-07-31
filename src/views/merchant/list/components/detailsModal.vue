@@ -100,7 +100,7 @@
                     <n-col :span="8">
                         <span class="font-700">{{ $t('商户状态') }}：</span>
                         <n-button text type="success" v-if="curItemdetail.isEnabled">{{ $t('开启') }}</n-button>
-                        <n-button text type="error" v-else>{{ $t('停用') }}</n-button>
+                        <n-button text type="error" v-else>{{ $t('禁用') }}</n-button>
                     </n-col>
                     <n-col :span="8" class="flex items-center">
                         <span class="font-700">{{ $t('币种') }}：</span>

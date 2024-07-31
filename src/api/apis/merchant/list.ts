@@ -48,12 +48,6 @@ export const getrolesDropDownBox = makeRequest<any, any>({
     method: 'post',
 });
 
-//获取币种列表
-export const postfindAllCurrencies = makeRequest<any, any>({
-    url: PREFIX + 'currency/getCurrencyBoxList',
-    method: 'get',
-});
-
 // 获取所有商户名称和编码
 export const getfindAllMerchantNameAndCode = makeRequest<Request_API.pageType<Request_API.merchantNameAndCodeRes[]>>({
     url: PREFIX + 'merchant/findAllMerchantNameAndCode',

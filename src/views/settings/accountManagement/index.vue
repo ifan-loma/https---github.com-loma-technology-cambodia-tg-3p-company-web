@@ -140,7 +140,7 @@
                     ) : (
                         <NTag round type="error">
                             {' '}
-                            {t('停用')}
+                            {t('禁用')}
                         </NTag>
                     );
                 },

@@ -1,14 +1,14 @@
 <script lang="tsx" setup>
     import { changeStatusOfOnlineDepositType, onlineDepositTypeList } from '@/api';
     import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useDepositTabSelectList, useDepositTypeSelectList, useList } from '@/hooks';
+    import { useCurrencyList, useDepositTabSelectList, useDepositTypeSelectList, useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
     const { t } = useI18n();
-    const { currencySelectList } = useCurrencySelectList();
+    const { currencyList } = useCurrencyList();
     const { depositTypeSelectList, _useDepositTypeSelectList } = useDepositTypeSelectList();
     const { depositTabSelectList } = useDepositTabSelectList();
 
@@ -192,7 +192,7 @@
                 <n-select
                     class="w-200"
                     v-model:value="params.currencyId"
-                    :options="[{ currencyId: '', currencyName: t('全部') }, ...currencySelectList]"
+                    :options="[{ currencyId: '', currencyName: t('全部') }, ...currencyList]"
                     label-field="currencyName"
                     value-field="currencyId" />
             </n-form-item>
@@ -229,7 +229,7 @@
             v-model:show="showModel"
             @getData="refresh"
             :curItemdetail="curItemdetail"
-            :currencySelectList="currencySelectList"
+            :currencySelectList="currencyList"
             :depositTabSelectList="depositTabSelectList"
             :_useDepositTypeSelectList="_useDepositTypeSelectList" />
     </CommonPage>
