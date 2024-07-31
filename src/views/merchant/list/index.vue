@@ -124,6 +124,7 @@
             title: t('支持语言'),
             key: 'languageList',
             align: 'center',
+            resizable: true,
             width: 160,
             ellipsis: {
                 tooltip: {
