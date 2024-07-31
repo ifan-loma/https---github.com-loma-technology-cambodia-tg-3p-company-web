@@ -175,23 +175,23 @@
                 );
             },
         },
-        {
-            title: t('IP白名单'),
-            key: 'isEnabled',
-            align: 'center',
-            width: 120,
-            render(row) {
-                return hasPermission('merchantList:ipWhite') ? (
-                    <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
-                    </NSwitch>
-                ) : (
-                    <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
-                    </NButton>
-                );
-            },
-        },
+        // {
+        //     title: t('IP白名单'),
+        //     key: 'isEnabled',
+        //     align: 'center',
+        //     width: 120,
+        //     render(row) {
+        //         return hasPermission('merchantList:ipWhite') ? (
+        //             <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
+        //                 {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+        //             </NSwitch>
+        //         ) : (
+        //             <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
+        //                 {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+        //             </NButton>
+        //         );
+        //     },
+        // },
         {
             title: t('会员人数'),
             key: 'noOfMember',
@@ -293,7 +293,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) } });
+                    await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) ? 1 : 0 } });
                     row.isEnabled = Boolean(!row.isEnabled);
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {

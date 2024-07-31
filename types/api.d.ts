@@ -423,27 +423,9 @@ declare namespace Request_API {
         status: number;
     }
 
-    interface viewLanguageMappingParams {
-        pageNum?: number;
-        pageSize?: number;
-        merchantId?: number | null;
-    }
-
     interface languageListVos {
         langId: number;
         languageName: string;
-    }
-
-    interface viewLanguageMappingRes {
-        createdBy: string;
-        createdTime: string;
-        id: number;
-        merchantId: number;
-        merchantName: string;
-        remarks: string;
-        updatedBy: string;
-        updatedTime: string;
-        languageListVos: languageListVos[];
     }
 
     interface saveLanguageMappingParams {
@@ -452,27 +434,9 @@ declare namespace Request_API {
         langId: number[];
     }
 
-    interface viewCurrencyMappingParams {
-        pageNum?: number;
-        pageSize?: number;
-        merchantId?: number | null;
-    }
-
     interface currencyListVos {
         currencyId: number;
         currencyName: string;
-    }
-
-    interface viewCurrencyMappingRes {
-        createdBy: string;
-        createdTime: string;
-        id: number;
-        merchantId: number;
-        merchantName: string;
-        remarks: string;
-        updatedBy: string;
-        updatedTime: string;
-        currencyListVos: currencyListVos[];
     }
 
     interface saveCurrencyMappingParams {
@@ -515,7 +479,7 @@ declare namespace Request_API {
 
     interface merchantStatusParams {
         merchantId: number;
-        isEnabled: boolean;
+        isEnabled: boolean | number;
     }
 
     interface saveMerchantParams {
