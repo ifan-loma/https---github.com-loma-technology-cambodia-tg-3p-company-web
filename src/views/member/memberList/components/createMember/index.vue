@@ -25,11 +25,12 @@
     });
 
     const PARAMS = {
+        recommender: '', //人人代代理
         memberAccount: '', //会员账号
         password: '', //密码
-        phoneCode: '86', //手机区号
+        phoneCode: undefined, //手机区号
         phoneNumber: '', //手机号
-        basicAgentId: null, //基层代理
+        inviteCode: '', //推广码
     };
 
     const { formRef, submit } = useCustomForm();
@@ -65,7 +66,6 @@
             password: [{ required: true, validator: passwordValidate, trigger: ['blur', 'input'] }],
             phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
             phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
-            basicAgentId: [{ required: true, type: 'number', message: t('请选择基层代理'), trigger: ['change', 'blur'] }],
         };
     });
 
@@ -123,24 +123,23 @@
         class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
             <n-form-item :label="$t('会员账号')" path="memberAccount">
-                <CustomInput v-model:value="params.memberAccount" :placeholder="$t('请输入会员账号')" />
+                <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" />
             </n-form-item>
+
             <n-form-item :label="$t('密码')" path="password">
-                <CustomInput v-model:value="params.password" :placeholder="$t('请输入密码')" type="password" show-password-on="click" />
+                <CustomInput v-model:value="params.password" :placeholder="$t('密码')" type="password" show-password-on="click" />
             </n-form-item>
             <n-form-item :label="$t('手机号码')" path="phoneNumber">
                 <n-input-group>
-                    <n-select class="w-300" v-model:value="params.phoneCode" :options="phoneCodeList" />
-                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('请输入手机号码')" />
+                    <n-select class="w-300" v-model:value="params.phoneCode" :options="phoneCodeList" :placeholder="$t('手机区号')" />
+                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('基层代理')" path="basicAgentId">
-                <n-select
-                    :loading="loading"
-                    v-model:value="params.basicAgentId"
-                    :options="basicAgentList"
-                    label-field="agentName"
-                    value-field="agentId" />
+            <n-form-item :label="$t('人人代账号')" path="recommender">
+                <CustomInput v-model:value="params.recommender" :placeholder="$t('人人代账号')" />
+            </n-form-item>
+            <n-form-item :label="$t('推广码')" path="inviteCode">
+                <CustomInput v-model:value="params.inviteCode" :placeholder="$t('推广码')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

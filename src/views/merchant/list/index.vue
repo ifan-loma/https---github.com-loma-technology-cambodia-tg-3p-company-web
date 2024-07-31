@@ -317,7 +317,7 @@
 
     const _postfindAllCurrencies = async () => {
         const { datas } = await postfindAllCurrencies({ params: {} });
-        currencyList.value = datas.data || [];
+        currencyList.value = datas || [];
     };
 
     const handleSearchType = (value: number) => {
