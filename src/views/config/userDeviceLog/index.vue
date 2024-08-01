@@ -47,44 +47,36 @@
             title: t('设备厂商'),
             key: 'vendorName',
             align: 'center',
-            width: 150,
-            fixed: 'left',
         },
         {
             title: t('设备型号'),
             key: 'deviceModel',
             align: 'center',
-            width: 150,
         },
         {
             title: t('系统版本号'),
             key: 'deviceVersion',
             align: 'center',
-            width: 150,
         },
         {
-            title: t('udid'),
+            title: 'UDID',
             key: 'deviceId',
             align: 'center',
-            width: 350,
         },
         {
             title: t('创建时间'),
             key: 'createdTime',
             align: 'center',
-            width: 200,
         },
         {
             title: t('IP'),
             key: 'loginIp',
             align: 'center',
-            width: 150,
         },
         {
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 50,
             fixed: 'right',
             render(row) {
                 return (

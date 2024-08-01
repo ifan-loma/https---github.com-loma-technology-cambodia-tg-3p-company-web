@@ -851,6 +851,10 @@ const enlang = {
     验证码: 'Verification code',
     手机号登录: 'Mobile phone number login',
     最多下属注册人数不能为空: 'Most of the number of registered people cannot be empty',
+    设备厂商: 'Equipment',
+    设备型号: 'Device model',
+    系统版本号: 'System version number',
+    通讯录: 'Address book',
 };
 
 export { enlang };
