@@ -7,6 +7,7 @@
         frontendLoginConfig,
         frontendRegistrationConfig,
         googleSwitch,
+        ipWhitelistSwitch,
         memberBankCard,
         platformConfig,
         promotionConfig,
@@ -16,18 +17,14 @@
         siteSwitch,
         subordinates,
         venueConfig,
-        ipWhitelistSwitch,
     } from './components';
 
-    // import { useLoading } from '@/hooks';
     const { t } = useI18n();
 
     const target = ref(null);
     const targetIsVisible = useElementVisibility(target);
     const curItemdetail = ref({});
     const showanchor = ref(false);
-
-    // const { setLoading, loading } = useLoading();
 
     const tabs = [
         { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
@@ -56,9 +53,9 @@
     };
 
     const _getapplicationSetting = async () => {
-        // setLoading(true);
         try {
             const { datas } = await getapplicationSetting();
+            console.log(datas);
             curItemdetail.value = datas;
             showanchor.value = true;
         } finally {
@@ -114,5 +111,3 @@
         </div>
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

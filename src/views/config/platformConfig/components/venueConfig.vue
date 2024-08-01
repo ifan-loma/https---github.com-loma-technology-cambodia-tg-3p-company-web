@@ -1,7 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-07-31 14:39:36
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-01 11:32:20
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\venueConfig.vue
+-->
 <script lang="ts" setup>
-    import { useCustomForm, useLoading, useGameVenue } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
-    const { gameVenueList, getMerchantMappedGameVenues } = useGameVenue();
+    import { useCustomForm, useGameVenue, useLoading } from '@/hooks';
+    const { gameVenueList } = useGameVenue();
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
@@ -24,19 +32,21 @@
         try {
             await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            getMerchantMappedGameVenues();
+            //getMerchantMappedGameVenues();
         } finally {
             setLoading(false);
         }
     };
 
     const generateParams = () => {
-        params.value.gameVenueRebate = gameVenueList.value.map(item => {
-            return {
-                gameVenueId: item.id as number,
-                gameRebate: item.gameRebate ?? 0,
-            };
-        });
+        params.value.gameVenueRebate =
+            gameVenueList.value &&
+            gameVenueList.value.map(item => {
+                return {
+                    gameVenueId: item.id as number,
+                    gameRebate: item.gameRebate ?? 0,
+                };
+            });
     };
 
     generateParams();

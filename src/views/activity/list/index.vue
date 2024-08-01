@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NSpace, NButton, NTag, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { useList, useAcitvityList } from '@/hooks';
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useAcitvityList, useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
 
     import usePermission from '@/hooks/usePermission';
 
@@ -233,7 +233,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" v-auth="'add'" @click="router.push('./FoundingActivities')">
+            <n-button type="info" v-auth="'add'" @click="router.push('/activity/founding')">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
