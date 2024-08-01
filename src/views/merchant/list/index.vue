@@ -314,7 +314,7 @@
 
     //商户白名单开关
     const handleMerchantIpSwitch = (row: any) => {
-        const text = row.ipSwitch ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
+        const text = row.ipSwitch ? t('确定要禁用IP白名单吗') + '?' : t('确定要启用IP白名单吗') + '?';
 
         const type = row.ipSwitch ? 'error' : 'success';
 
