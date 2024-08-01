@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-07-31 12:43:41
+ * @LastEditTime: 2024-07-31 14:54:49
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -104,6 +104,7 @@
         params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
         params.value.gameVenues = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
         params.value.currency = props.curItemdetail.currencyId;
+        params.value.merchantAccount = props.curItemdetail.merchantAccount.slice(1);
         params.value.roleId = Number(props.curItemdetail.roleId);
         params.value.providerIds = props.curItemdetail?.providerIds || [];
     };

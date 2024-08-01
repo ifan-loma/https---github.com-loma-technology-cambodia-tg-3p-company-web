@@ -2,19 +2,13 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-07-30 20:23:11
+ * @LastEditTime: 2024-07-31 16:01:36
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
 import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
-
-//商户列表-Find All Merchant
-export const getfindAllMerchant = makeRequest<any>({
-    url: PREFIX + 'merchant/findAllMerchant',
-    method: 'get',
-});
 
 // 新增商户
 export const postaddMerchant = makeRequest<Request_API.addMerchantRes, Partial<Request_API.saveMerchantParams>>({
@@ -34,6 +28,12 @@ export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantSta
     method: 'put',
 });
 
+//商户列表-Find All Merchant
+export const getfindAllMerchant = makeRequest<any>({
+    url: PREFIX + 'merchant/findAllMerchant',
+    method: 'get',
+});
+
 // 获取商户详情
 export const getfindMerchantCompleteData = (id: number) => {
     return makeRequest<Request_API.MerchantCompleteDataRes>({
@@ -46,12 +46,6 @@ export const getfindMerchantCompleteData = (id: number) => {
 export const getrolesDropDownBox = makeRequest<any, any>({
     url: PREFIX + 'roles/rolesDropDownBox',
     method: 'post',
-});
-
-//获取币种列表
-export const postfindAllCurrencies = makeRequest<any, any>({
-    url: PREFIX + 'currency/getCurrencyBoxList',
-    method: 'get',
 });
 
 // 获取所有商户名称和编码

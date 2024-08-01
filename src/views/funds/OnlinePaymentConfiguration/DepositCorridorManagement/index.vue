@@ -1,14 +1,14 @@
 <script lang="tsx" setup>
     import { depositChannelList, editDepositChannelStatus, getSelectByCurrencyId, getSelectByProviderId, payerTypeList } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencySelectList, useList } from '@/hooks';
+    import { useCurrencyList, useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
 
-    const { currencySelectList } = useCurrencySelectList();
+    const { currencyList } = useCurrencyList();
 
     const { hasPermission } = usePermission();
 
@@ -269,7 +269,7 @@
                 <n-select
                     class="w-150"
                     v-model:value="params.currencyId"
-                    :options="[{ id: '', currencyName: t('全部') }, ...currencySelectList]"
+                    :options="[{ id: '', currencyName: t('全部') }, ...currencyList]"
                     label-field="currencyName"
                     value-field="id" />
             </n-form-item>
@@ -310,7 +310,7 @@
             v-model:show="showModel"
             @getData="getData"
             :curItemdetail="curItemdetail"
-            :currencySelectList="currencySelectList"
+            :currencySelectList="currencyList"
             :payerSelectList="payerSelectList"
             :depositTypeSelectList="depositTypeSelectList"
             @currencyUpdate="currencyUpdate"

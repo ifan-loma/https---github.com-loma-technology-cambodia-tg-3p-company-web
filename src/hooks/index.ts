@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-07-30 17:00:12
+ * @LastEditTime: 2024-07-31 14:15:11
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\hooks\index.ts
  */
@@ -11,7 +11,7 @@ import useBoolean from './useBoolean';
 
 import useAllGameVenueList from './useAllGameVenueList';
 import useClipboard from './useClipboard';
-import useCurrencySelectList from './useCurrencySelectList';
+import useCurrencyList from './useCurrencyList';
 import useCustomForm from './useCustomForm';
 import useCustomModal from './useCustomModal';
 import useDepositChannelSelectList from './useDepositChannelSelectList';
@@ -46,7 +46,7 @@ export {
     useAllGameVenueList,
     useBoolean,
     useClipboard,
-    useCurrencySelectList,
+    useCurrencyList,
     useCustomForm,
     useCustomModal,
     useDepositChannelSelectList,

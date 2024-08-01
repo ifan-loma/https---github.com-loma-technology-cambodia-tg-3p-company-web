@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-05-28 10:18:58
  * @LastEditors: your name
- * @LastEditTime: 2024-06-06 11:40:19
+ * @LastEditTime: 2024-07-31 14:10:28
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
  */
@@ -23,7 +23,7 @@ export const getDepositChannelSelectList = makeRequest<Request_API.PaymentType[]
 });
 
 //获取商户币种下拉列表
-export const getCurrencySelectList = makeRequest<Request_API.allCurrenciesRes[]>({
+export const getCurrencyBoxList = makeRequest<Request_API.allCurrenciesRes[]>({
     url: PREFIX + 'currency/getCurrencyBoxList',
     method: 'get',
 });

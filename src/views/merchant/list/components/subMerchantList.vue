@@ -157,7 +157,7 @@
             render(row) {
                 return (
                     <NSwitch value={row.isEnabled} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('停用') }}
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 );
             },

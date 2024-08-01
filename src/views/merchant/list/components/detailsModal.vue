@@ -77,9 +77,11 @@
                     </div>
                 </div>
                 <n-row class="!mb-20">
-                    <n-col :span="8">
+                    <n-col :span="24">
                         <span class="font-700">{{ $t('商户名称') }}：</span>
-                        <span>{{ curItemdetail.merchantName }}</span>
+                        <span>
+                            {{ curItemdetail.merchantName }}
+                        </span>
                     </n-col>
                 </n-row>
                 <n-row class="!mb-20">
@@ -88,19 +90,19 @@
                         <span>{{ curItemdetail.merchantCode }}</span>
                     </n-col>
                     <n-col :span="8">
-                        <span class="font-700">{{ $t('商户初始账号') }}：</span>
-                        <span>{{ curItemdetail.merchantAccount }}</span>
-                    </n-col>
-                    <n-col :span="8">
                         <span class="font-700">{{ $t('商户角色') }}：</span>
                         <span>{{ curItemdetail.roleName }}</span>
+                    </n-col>
+                    <n-col :span="8">
+                        <span class="font-700">{{ $t('商户初始账号') }}：</span>
+                        <span>{{ curItemdetail.merchantAccount }}</span>
                     </n-col>
                 </n-row>
                 <n-row class="!mb-20">
                     <n-col :span="8">
                         <span class="font-700">{{ $t('商户状态') }}：</span>
                         <n-button text type="success" v-if="curItemdetail.isEnabled">{{ $t('开启') }}</n-button>
-                        <n-button text type="error" v-else>{{ $t('停用') }}</n-button>
+                        <n-button text type="error" v-else>{{ $t('禁用') }}</n-button>
                     </n-col>
                     <n-col :span="8" class="flex items-center">
                         <span class="font-700">{{ $t('币种') }}：</span>
