@@ -327,7 +327,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await updateIpWhiteSwitch({ params: { allId: row.id, ipSwitch: Boolean(!row.ipSwitch) ? 1 : 0 } });
+                    await updateIpWhiteSwitch({ params: { allId: row.merchantId, ipSwitch: Boolean(!row.ipSwitch) ? 1 : 0 } });
                     row.ipSwitch = Boolean(!row.ipSwitch);
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
