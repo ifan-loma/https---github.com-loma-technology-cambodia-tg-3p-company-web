@@ -1,7 +1,14 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-01 11:35:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-01 12:09:13
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\rechargeSwitch.vue
+-->
 <script lang="ts" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -51,7 +58,7 @@
             </h1>
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('上传充值凭证开关')" :required="true" path="ip">
-                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t(' 站点名称')" />
+                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('站点名称')" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'rechargeSwitch'">

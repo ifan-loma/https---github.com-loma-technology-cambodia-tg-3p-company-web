@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-07-31 16:01:36
+ * @LastEditTime: 2024-08-01 15:19:50
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -69,5 +69,11 @@ export const getgenerateMerchantSerialNumber = makeRequest<string>({
 //获取所有游戏场馆
 export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
     url: PREFIX + 'gameVenue/queryGameVenueList',
+    method: 'post',
+});
+
+//修改商户ip控制状态 -- Modify ip control status
+export const updateIpWhiteSwitch = makeRequest<any>({
+    url: PREFIX + 'ipList/merchant/update/switch',
     method: 'post',
 });

@@ -1,8 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-01 11:35:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-01 12:06:57
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\risk.vue
+-->
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -55,7 +62,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('ip最大注册量')" :required="true" path="registrationMaxNumberAllowed">
+                <n-form-item :label="'IP' + $t('最大注册量')" :required="true" path="registrationMaxNumberAllowed">
                     <n-input-number v-model:value="params.registrationMaxNumberAllowed" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">

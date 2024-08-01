@@ -1,5 +1,12 @@
 <script lang="tsx" setup>
-    import { deleteMerchant, getfindAllMerchant, getfindMerchantCompleteData, getrolesDropDownBox, putMerchantupdateStatus } from '@/api';
+    import {
+        deleteMerchant,
+        getfindAllMerchant,
+        getfindMerchantCompleteData,
+        getrolesDropDownBox,
+        putMerchantupdateStatus,
+        updateIpWhiteSwitch,
+    } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
     import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
@@ -175,23 +182,23 @@
                 );
             },
         },
-        // {
-        //     title: t('IP白名单'),
-        //     key: 'isEnabled',
-        //     align: 'center',
-        //     width: 120,
-        //     render(row) {
-        //         return hasPermission('merchantList:ipWhite') ? (
-        //             <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-        //                 {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
-        //             </NSwitch>
-        //         ) : (
-        //             <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-        //                 {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
-        //             </NButton>
-        //         );
-        //     },
-        // },
+        {
+            title: t('IP白名单'),
+            key: 'isEnabled',
+            align: 'center',
+            width: 120,
+            render(row) {
+                return hasPermission('merchantList:ipWhite') ? (
+                    <NSwitch value={Boolean(row.merchantIpSwitch)} onUpdateValue={() => handleMerchantIpSwitch(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.merchantIpSwitch ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.merchantIpSwitch ? t('开启') : t('禁用')) }}
+                    </NButton>
+                );
+            },
+        },
         {
             title: t('会员人数'),
             key: 'noOfMember',
@@ -279,6 +286,7 @@
         }
     };
 
+    //商户状态编辑
     const handleStatus = (row: Request_API.merchantListRes) => {
         const text = row.isEnabled ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
 
@@ -295,6 +303,32 @@
                 try {
                     await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) ? 1 : 0 } });
                     row.isEnabled = Boolean(!row.isEnabled);
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                } finally {
+                    dialog.loading = false;
+                    row.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
+
+    //商户白名单开关
+    const handleMerchantIpSwitch = (row: any) => {
+        const text = row.ipSwitch ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
+
+        const type = row.ipSwitch ? 'error' : 'success';
+
+        const dialog = window.$dialog?.create({
+            type,
+            title: t('提示'),
+            content: text,
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await updateIpWhiteSwitch({ params: { allId: row.id, ipSwitch: Boolean(!row.ipSwitch) ? 1 : 0 } });
+                    row.ipSwitch = Boolean(!row.ipSwitch);
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;

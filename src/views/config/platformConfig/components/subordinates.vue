@@ -1,8 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-01 11:35:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-01 12:14:51
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\subordinates.vue
+-->
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -23,7 +30,7 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        subordinatesMaxNumber: [{ required: true, message: t('Please enter'), trigger: ['blur', 'input'], type: 'number' }],
+        subordinatesMaxNumber: [{ required: true, message: t('最多下属注册人数不能为空'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
