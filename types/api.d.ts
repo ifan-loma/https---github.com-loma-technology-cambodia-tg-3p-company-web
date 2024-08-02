@@ -1582,6 +1582,7 @@ declare namespace Request_API {
         memberStatus: string;
         vipLevel: string;
         recommender: string;
+        merchantId?: string;
     }
 
     interface memberListRes {

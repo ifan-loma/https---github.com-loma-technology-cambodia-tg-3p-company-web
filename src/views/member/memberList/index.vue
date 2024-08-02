@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { memberClearTurnover, memberResetLoginPassword, memberUnbundleRealName, queryMemberList, updateMemberStatus } from '@/api';
+    import { memberClearTurnover, memberResetLoginPassword, memberUnbundleRealName, queryDirecteMberList, updateMemberStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePhoneList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
@@ -43,7 +43,7 @@
         curItemdetail,
     } = useList({
         params,
-        queryMethod: queryMemberList,
+        queryMethod: queryDirecteMberList,
         rangeOptions: ['registrationDateStart', 'registrationDateEnd'],
         totalKey: 'total',
     });
@@ -61,68 +61,22 @@
             width: 50,
         },
         {
+            title: t('用户') + 'ID',
+            key: 'userId',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('会员') + 'ID',
+            key: 'memberId',
+            align: 'center',
+            width: 120,
+        },
+        {
             title: t('会员账号'),
             key: 'memberAccount',
             align: 'center',
-            fixed: 'left',
-            width: 140,
-        },
-        {
-            title: t('代理账号'),
-            key: 'agentAccName',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('上级代理ID'),
-            key: 'parentAgentId',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('推荐人'),
-            key: 'referrer',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('VIP等级'),
-            key: 'vipLevel',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('手机号'),
-            key: 'phoneNumber',
-            align: 'center',
-            width: 170,
-            render(row: any) {
-                return row.phoneCode + row.phoneNumber;
-            },
-        },
-        {
-            title: t('会员余额'),
-            key: 'centerBalance',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('冻结金额'),
-            key: 'pendingCashbackAmount',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('邀请码'),
-            key: 'inviteCode',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('注册时间'),
-            key: 'registerDate',
-            align: 'center',
-            width: 170,
+            width: 160,
         },
         {
             title: t('会员状态'),
@@ -137,7 +91,64 @@
                 );
             },
         },
+        {
+            title: t('推荐人'),
+            key: 'referrer',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('邀请码'),
+            key: 'inviteCode',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('VIP等级'),
+            key: 'vipLevel',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('手机号'),
+            key: 'phoneNumber',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return row.phoneCode + row.phoneNumber;
+            },
+        },
+        {
+            title: t('会员余额'),
+            key: 'centerBalance',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('可提款金额'),
+            key: 'withdrawalAmount',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('待领取洗码'),
+            key: 'pendingCashbackAmount',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('剩余打码量'),
+            key: 'remainingTurnover',
+            align: 'center',
+            width: 140,
+        },
 
+        {
+            title: t('注册时间'),
+            key: 'registerDate',
+            align: 'center',
+            width: 170,
+        },
         {
             title: t('操作'),
             key: 'operate',
@@ -164,10 +175,19 @@
     //总计
     const createSummary: DataTableCreateSummary = () => {
         return {
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
-            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
+            userId: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            memberId: { value: h('span', '-') },
+            memberAccount: { value: h('span', '-') },
+            status: { value: h('span', '-') },
+            referrer: { value: h('span', '-') },
+            inviteCode: { value: h('span', '-') },
+            vipLevel: { value: h('span', '-') },
+            phoneNumber: { value: h('span', '-') },
             centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
-            withdrawAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawAmount) },
+            withdrawalAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawalAmount) },
+            pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
+            remainingTurnover: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnover) },
+            registerDate: { value: h('span', '-') },
         };
     };
 

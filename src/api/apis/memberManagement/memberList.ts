@@ -3,7 +3,7 @@ import makeRequest from '../../request';
 const PREFIX = '/merchant-backend-center/';
 
 //商户直属会员列表 member list
-export const queryMemberList = makeRequest({
+export const queryDirecteMberList = makeRequest({
     url: PREFIX + 'merchant/direct/member/List',
     method: 'post',
 });
