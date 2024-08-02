@@ -38,8 +38,8 @@
         roleId: null,
         creationTimeFrom: '',
         creationTimeTo: '',
-        page: 1,
-        limit: 20,
+        pageNum: 1,
+        pageSize: 20,
     });
 
     const checkedrowkeys = ref<Array<number>>([]);

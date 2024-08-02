@@ -139,8 +139,8 @@ declare namespace Request_API {
         id?: number | null;
     }
     interface UsersListParams {
-        limit: number;
-        page: number;
+        pageNum: number;
+        pageSize: number;
         roleId: number | null;
         status: string | number;
         userName: string;
@@ -172,16 +172,6 @@ declare namespace Request_API {
         parentId: null | string;
         remarks: null | string;
         menuIds: null | string;
-    }
-
-    interface UsersListParams {
-        limit: number;
-        page: number;
-        roleId: number | null;
-        status: string | number;
-        userName: string;
-        creationTimeFrom: string;
-        creationTimeTo: string;
     }
 
     interface MerchantAdminListParams {

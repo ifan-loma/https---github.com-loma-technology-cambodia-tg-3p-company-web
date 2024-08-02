@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -71,7 +70,7 @@
                     <n-input v-model:value="params.domainName" />
                 </n-form-item>
                 <n-grid :cols="24">
-                    <n-form-item-gi :span="8" :label="$t('Logo')" path="logoPath" :required="true">
+                    <n-form-item-gi :span="8" label="Logo" path="logoPath" :required="true">
                         <Customupload v-model:src="params.logoPath" @finish="validate" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="16">
@@ -85,16 +84,16 @@
                         </n-space>
                     </n-form-item-gi>
                 </n-grid>
-                <n-form-item :label="$t('PC地址')" :required="true" path="siteAddressPc">
+                <n-form-item :label="'PC' + $t('地址')" :required="true" path="siteAddressPc">
                     <n-input v-model:value="params.siteAddressPc" />
                 </n-form-item>
-                <n-form-item :label="$t('H5地址')" :required="true" path="siteAddressH5">
+                <n-form-item :label="'H5' + $t('地址')" :required="true" path="siteAddressH5">
                     <n-input v-model:value="params.siteAddressH5" />
                 </n-form-item>
-                <n-form-item :label="$t('IOS下载地址')" :required="true" path="apkAddressIos">
+                <n-form-item :label="'IOS' + $t('下载地址')" :required="true" path="apkAddressIos">
                     <n-input v-model:value="params.apkAddressIos" />
                 </n-form-item>
-                <n-form-item :label="$t(' Android下载地址')" :required="true" path="apkAddressAndroid">
+                <n-form-item :label="'Android' + $t('下载地址')" :required="true" path="apkAddressAndroid">
                     <n-input v-model:value="params.apkAddressAndroid" />
                 </n-form-item>
                 <n-space justify="center">

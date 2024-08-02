@@ -1,5 +1,4 @@
-export * from './gameVenueManagement';
-export * from './walletManagement';
+export * from './abnormalTicket';
 export * from './allGameManagement';
 export * from './bettingSlip';
-export * from './abnormalTicket';
+export * from './gameVenueManagement';

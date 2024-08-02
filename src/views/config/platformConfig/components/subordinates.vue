@@ -1,8 +1,15 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-01 11:35:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-01 12:14:51
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\subordinates.vue
+-->
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -13,7 +20,7 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        registrationMaxNumberAllowed: null,
+        subordinatesMaxNumber: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -23,20 +30,19 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        registrationMaxNumberAllowed: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        subordinatesMaxNumber: [{ required: true, message: t('最多下属注册人数不能为空'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('PLATFORM_RISK_ALLOCATION')({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            await postsaveapplicationSetting('SUBORDINATES_CONFIG')({ params: params.value });
+            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
         }
     };
-
     watch(
         () => props.curItemdetail.id,
         n => {
@@ -50,16 +56,16 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000">
         <n-space vertical size="large">
-            <h1 class="text-20 flex-y-center">
+            <h1 class="flex-y-center text-20">
                 <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('ip最大注册量')" :required="true" path="registrationMaxNumberAllowed">
-                    <n-input-number v-model:value="params.registrationMaxNumberAllowed" :showButton="false" />
+                <n-form-item :label="$t('人人代直属下级最大个数')" :required="true" path="subordinatesMaxNumber">
+                    <n-input-number v-model:value="params.subordinatesMaxNumber" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">
-                    <n-button type="success" @click="submit" :loading="loading" v-auth="'risk'">
+                    <n-button type="success" @click="submit" :loading="loading" v-auth="'subordinates'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>

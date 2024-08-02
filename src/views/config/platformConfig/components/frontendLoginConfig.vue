@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -47,8 +46,13 @@
         n => {
             if (n) {
                 generateParams();
-                params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
-                params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
+                if (props.curItemdetail.accountLoginType) {
+                    params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
+                }
+
+                if (props.curItemdetail.mobileLoginType) {
+                    params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
+                }
             }
         },
     );
