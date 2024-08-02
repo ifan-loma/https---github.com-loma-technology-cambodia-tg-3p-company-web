@@ -7,7 +7,7 @@ export const getfindRolesForMerchantId = makeRequest({
     method: 'get',
 });
 
-export const getfindUsers = makeRequest<Request_API.roleResult[], Request_API.roleResultParams>({
+export const getfindUsers = makeRequest<Request_API.pageType<Request_API.roleResult[]>, Request_API.roleResultParams>({
     url: PREFIX + 'merchant/users/findMerchantUsers',
     method: 'get',
 });
