@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-08-03 17:06:10
+ * @LastEditTime: 2024-08-03 17:36:25
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -149,7 +149,7 @@
             //默认接入游戏全选
             gameVenueList.value &&
                 gameVenueList.value.forEach((v: any) => {
-                    params.value.gameVenues?.push(v.id);
+                    params.value.gameVenues?.push(v.gameVenueId);
                 });
             //默认短信通道全选
             props.smsChannelList &&

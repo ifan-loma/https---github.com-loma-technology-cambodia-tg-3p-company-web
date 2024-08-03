@@ -10,6 +10,7 @@
 
     const params = ref<Partial<Request_API.roleResultParams>>({
         name: null,
+        idType: 1,
         pageNum: 1,
         pageSize: 20,
     });
