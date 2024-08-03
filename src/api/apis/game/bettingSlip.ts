@@ -15,11 +15,6 @@ export const reportBetRecordPage = makeRequest<any, any>({
     url: PREFIX + 'report/betRecordPage',
     method: 'post',
 });
-//商户游戏场馆下拉列表 Merchant Game Venue Dropdown List
-export const queryGameVenueList = makeRequest({
-    url: PREFIX + 'gameVenue/queryGameVenueList',
-    method: 'post',
-});
 
 export const postqueryGameListBasedonVenue = makeRequest<any, any>({
     url: PREFIX + 'game/queryGameList',

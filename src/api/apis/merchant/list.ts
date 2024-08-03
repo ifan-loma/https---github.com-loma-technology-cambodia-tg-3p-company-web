@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-08-01 15:19:50
+ * @LastEditTime: 2024-08-03 14:46:24
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -66,9 +66,9 @@ export const getgenerateMerchantSerialNumber = makeRequest<string>({
     method: 'get',
 });
 
-//获取所有游戏场馆
+//查询商户游戏场馆列表 Query the list of merchant game venues
 export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: PREFIX + 'gameVenue/queryGameVenueList',
+    url: PREFIX + 'merchantGameVenues/findGameVenueByMerchantList',
     method: 'post',
 });
 

@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { queryGameVenueList, reportBetRecordPage } from '@/api';
+    import { getfindAllMerchant, reportBetRecordPage } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
@@ -189,7 +189,7 @@
     const getGameVenueList = async () => {
         gameVenueList.value = [];
         try {
-            const { datas } = await queryGameVenueList();
+            const { datas } = await getfindAllMerchant();
             gameVenueList.value = datas.unshift({});
         } catch (err) {
             console.log(err);
