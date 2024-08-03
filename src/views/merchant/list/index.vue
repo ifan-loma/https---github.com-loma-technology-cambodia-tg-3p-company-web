@@ -116,6 +116,30 @@
             },
         },
         {
+            title: t('会员总人数'),
+            key: 'numberMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('直属会员人数 '),
+            key: 'directNumberMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('代理总人数'),
+            key: 'agentMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('直属代理人数'),
+            key: 'directAgentMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
             title: t('商户角色'),
             key: 'merchantAccount',
             align: 'center',
@@ -216,12 +240,6 @@
                     </NButton>
                 );
             },
-        },
-        {
-            title: t('会员人数'),
-            key: 'noOfMember',
-            align: 'center',
-            width: 120,
         },
         {
             title: t('创建人'),
