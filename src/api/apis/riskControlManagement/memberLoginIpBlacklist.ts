@@ -11,3 +11,8 @@ export const createBlackListRegistrationIp = makeRequest<null, Request_API.saveI
     url: PREFIX + 'merchant/member/addRegistrationBlackListIp',
     method: 'post',
 });
+
+export const postOperationLogs = makeRequest<Request_API.menuResult[]>({
+    url: PREFIX + 'operationLog/list',
+    method: 'post',
+});
