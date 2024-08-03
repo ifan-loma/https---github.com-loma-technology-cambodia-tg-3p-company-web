@@ -5,12 +5,15 @@
         getfindMerchantCompleteData,
         getrolesDropDownBox,
         putMerchantupdateStatus,
+        queryAllActivityList,
+        querySmsChannelAllList,
+        querySmsChannelConfigDetail,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
     import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
-    import { detailsModal, editModal, subMerchantList, userInfo } from './components';
+    import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
     const { hasPermission } = usePermission();
@@ -147,6 +150,21 @@
                             {index !== row.languageList.length - 1 ? ',' : ''}
                         </span>
                     ));
+            },
+        },
+        {
+            title: t('短信通道'),
+            key: 'smsChannels',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return row.smsChannels && row.smsChannels.length ? (
+                    <NButton type="primary" size="small" loading={row.loading2} dashed onClick={() => smsConfig(row)}>
+                        {{ default: () => t('前往配置') }}
+                    </NButton>
+                ) : (
+                    t('暂无')
+                );
             },
         },
         {
@@ -355,6 +373,42 @@
         }
     };
 
+    //获取短信通道列表
+    const smsChannelList = ref<any[]>([]);
+    const getSmsChannelList = async () => {
+        try {
+            const { datas } = await querySmsChannelAllList();
+            smsChannelList.value = datas as any;
+        } catch (err) {
+            console.log(err);
+        }
+    };
+
+    //短信通道配置
+    const smsShow = ref(false);
+    const smsDataList = ref<any[]>([]);
+    const smsConfig = (row: any) => {
+        smsDataList.value = [];
+        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.id));
+        smsDataList.value.forEach(async (item: any, index: number) => {
+            try {
+                row.loading2 = true;
+                const { datas } = await querySmsChannelConfigDetail({
+                    params: {
+                        merchantId: row.merchantId,
+                        smsChannelId: item.id,
+                    },
+                });
+                smsDataList.value[index].config = datas;
+                smsDataList.value[index].merchantId = row.merchantId;
+                smsDataList.value[index].loading = row.loading;
+                smsShow.value = true;
+            } finally {
+                row.loading2 = false;
+            }
+        });
+    };
+
     const filterType = [
         { value: 1, label: t('商户名称') },
         { value: 2, label: t('商户编码') },
@@ -366,7 +420,19 @@
         );
     };
 
+    const activityList = ref<any[]>([]);
+    const getAllActivityList = async () => {
+        try {
+            const { datas } = await queryAllActivityList();
+            activityList.value = datas;
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     _getrolesDropDownBox();
+    getSmsChannelList();
+    getAllActivityList();
 
     watch(
         () => params.value.searchType,
@@ -433,6 +499,8 @@
             :currencyList="currencyList"
             :roleList="roleList"
             :payerList="payerList"
+            :smsChannelList="smsChannelList"
+            :activityList="activityList"
             @showInfo="handleShowInfoModal"
             @setMerchantsList="setMerchantsList" />
         <detailsModal
@@ -449,6 +517,7 @@
             :currencyList="currencyList"
             :roleList="roleList"
             :merchantList="merchantList" />
+        <SmsConfigModel v-model:show="smsShow" :dataList="smsDataList" />
     </CommonPage>
 </template>
 

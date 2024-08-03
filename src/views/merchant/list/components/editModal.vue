@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-07-31 14:54:49
+ * @LastEditTime: 2024-08-03 17:06:10
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -19,6 +19,8 @@
         currencyList: any;
         roleList: any;
         payerList: any;
+        smsChannelList: any;
+        activityList: any;
     }
 
     interface Emits {
@@ -40,6 +42,8 @@
         languages: [],
         gameVenues: [],
         providerIds: [],
+        smsChannels: [],
+        activities: [],
         applicationNotes: '',
         merchantAccountId: '',
     };
@@ -68,6 +72,8 @@
         languages: [{ required: true, message: t('请至少选择1种语言'), trigger: ['blur', 'change'], type: 'array' }],
         gameVenues: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
         providerIds: [{ required: true, message: t('三方支付不能为空'), trigger: ['blur', 'change'], type: 'array' }],
+        smsChannels: [{ required: true, message: t('请至少选择1个短信通道'), trigger: ['blur', 'change'], type: 'array' }],
+        activities: [{ required: true, message: t('请至少选择1个活动'), trigger: ['blur', 'change'], type: 'array' }],
     };
 
     const postData = async () => {
@@ -107,6 +113,7 @@
         params.value.merchantAccount = props.curItemdetail.merchantAccount.slice(1);
         params.value.roleId = Number(props.curItemdetail.roleId);
         params.value.providerIds = props.curItemdetail?.providerIds || [];
+        params.value.activities = props.curItemdetail?.activities || [];
     };
 
     const _getgenerateMerchantSerialNumber = async () => {
@@ -131,9 +138,9 @@
                     params.value.languages.push(item.langId);
                 });
             //默认币种种类选择第一个
-            params.value.currency = props.currencyList.length ? props.currencyList[0].currencyId : null;
+            params.value.currency = props.currencyList[0].currencyId || null;
             //默认商户角色择第一个
-            params.value.roleId = props.roleList.length ? props.roleList[0].roleId : null;
+            params.value.roleId = props.roleList[0].roleId || null;
             //默认三方支付
             props.payerList &&
                 props.payerList.forEach((item: any) => {
@@ -143,6 +150,16 @@
             gameVenueList.value &&
                 gameVenueList.value.forEach((v: any) => {
                     params.value.gameVenues?.push(v.id);
+                });
+            //默认短信通道全选
+            props.smsChannelList &&
+                props.smsChannelList.forEach((v: any) => {
+                    params.value.smsChannels?.push(v.id);
+                });
+            //默认活动全选
+            props.activityList &&
+                props.activityList.forEach((v: any) => {
+                    params.value.activities?.push(v.activityId);
                 });
         }
         selectAllLangStatus.value = false;
@@ -243,6 +260,20 @@
                 <n-checkbox-group v-model:value="params.providerIds">
                     <n-space item-style="display: flex;">
                         <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />
+                    </n-space>
+                </n-checkbox-group>
+            </n-form-item>
+            <n-form-item :label="$t('短信通道配置')" path="smsChannels" label-placement="top" label-align="left">
+                <n-checkbox-group v-model:value="params.smsChannels">
+                    <n-space item-style="display: flex;">
+                        <n-checkbox :value="item.id" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
+                    </n-space>
+                </n-checkbox-group>
+            </n-form-item>
+            <n-form-item :label="$t('活动配置')" path="activities" label-placement="top" label-align="left">
+                <n-checkbox-group v-model:value="params.activities">
+                    <n-space item-style="display: flex;">
+                        <n-checkbox :value="item.activityId" :label="item.activityName" v-for="(item, index) in activityList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>
