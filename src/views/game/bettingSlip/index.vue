@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { getfindAllMerchant, reportBetRecordPage } from '@/api';
+    import { getfindAllMerchant, postqueryGameListBasedonVenue, reportBetRecordPage } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
