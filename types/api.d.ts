@@ -370,6 +370,8 @@ declare namespace Request_API {
         pageNum?: number;
         pageSize?: number;
         userId?: string;
+        operationStartDate?: string;
+        operationEndDate?: string;
         operationPage?: string | null;
         operationIP?: string | null;
         type?: number;
