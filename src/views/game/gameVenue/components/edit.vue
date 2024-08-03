@@ -110,7 +110,7 @@
                     <n-input-number class="w-100%" v-model:value="params.sort" :min="1" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('热门排序')" path="popularSort">
-                    <n-input-number class="w-100%" v-model:value="params.popularSort" :min="1" />
+                    <n-input-number class="w-100%" v-model:value="params.popularSort" :min="0" />
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('状态')" :required="true">
