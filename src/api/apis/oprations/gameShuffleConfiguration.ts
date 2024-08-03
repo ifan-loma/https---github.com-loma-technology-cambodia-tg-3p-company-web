@@ -8,3 +8,8 @@ export const postupdateGameCashback = (endpoint: string) => {
         method: 'post',
     });
 };
+
+export const getGameList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
+    url: PREFIX + 'game/queryMerchantListPage',
+    method: 'post',
+});
