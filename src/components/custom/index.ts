@@ -1,6 +1,6 @@
-import IconButton from './iconButton.vue';
-import TheIcon from './TheIcon.vue';
 import CustomImage from './CustomImage.vue';
 import CustomInput from './CustomInput.vue';
+import TheIcon from './TheIcon.vue';
+import IconButton from './iconButton.vue';
 
-export { IconButton, TheIcon, CustomImage, CustomInput };
+export { CustomImage, CustomInput, IconButton, TheIcon };

@@ -370,6 +370,8 @@ declare namespace Request_API {
         pageNum?: number;
         pageSize?: number;
         userId?: string;
+        operationStartDate?: string;
+        operationEndDate?: string;
         operationPage?: string | null;
         operationIP?: string | null;
         type?: number;
@@ -1572,6 +1574,7 @@ declare namespace Request_API {
         memberStatus: string;
         vipLevel: string;
         recommender: string;
+        merchantId?: string;
     }
 
     interface memberListRes {
