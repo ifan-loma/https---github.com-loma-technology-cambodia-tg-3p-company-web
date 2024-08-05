@@ -64,9 +64,6 @@
     .login-container {
         min-height: 100%;
         overflow: hidden;
-        @media (max-width: 1280px) {
-            background-color: #293146;
-        }
         &::before {
             content: '';
             z-index: 0;
@@ -80,10 +77,6 @@
             background-repeat: no-repeat;
             background-position: 100%;
             background-size: auto 100%;
-
-            @media (max-width: 1280px) {
-                display: none;
-            }
         }
         .app-logo {
             position: absolute;
