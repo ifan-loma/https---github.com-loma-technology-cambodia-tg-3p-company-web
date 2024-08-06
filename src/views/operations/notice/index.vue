@@ -2,12 +2,12 @@
     import { type DataTableColumns, type DialogReactive, NSpace, NButton, NTag } from 'naive-ui';
     import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
     import { addEditModal } from './components';
-    import { useList } from '@/hooks';
+    import { useList, useLangLabel } from '@/hooks';
     import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
-    import { useLangStore } from '@/store';
 
     const { t } = useI18n();
-    const langStore = useLangStore();
+
+    const { languageList } = useLangLabel();
     const params = ref<Request_API.merchantAnnouncementConfigParams>({
         title: '',
         isEnabled: '',
@@ -113,7 +113,7 @@
                 align: 'center',
                 width: 100,
                 render(row) {
-                    return langStore.languageLabelList.find(item => item.languageCode === row.languageCode)?.languageName;
+                    return languageList.value.find(item => item.languageCode === row.languageCode)?.languageName;
                 },
             },
             {
