@@ -1,9 +1,10 @@
 <script lang="tsx" setup>
     import { memberClearTurnover, memberResetLoginPassword, memberUnbundleRealName, queryDirecteMberList, updateMemberStatus } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, usePhoneList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
-    import { DataTableCreateSummary, DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { renderIcon } from '~/src/utils';
     import { createMember, editMember, memberGameBalance, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
@@ -54,35 +55,11 @@
 
     const columns: DataTableColumns<Request_API.memberListRes> = [
         {
-            type: 'selection',
-            multiple: false,
-            align: 'center',
-            fixed: 'left',
-            width: 50,
-        },
-        {
-            title: t('用户') + 'ID',
-            key: 'userId',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('会员') + 'ID',
-            key: 'memberId',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('会员账号'),
-            key: 'memberAccount',
-            align: 'center',
-            width: 160,
-        },
-        {
             title: t('会员状态'),
             key: 'status',
             align: 'center',
             width: 120,
+            fixed: 'right',
             render(row: any) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
@@ -92,32 +69,12 @@
             },
         },
         {
-            title: t('推荐人'),
-            key: 'referrer',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('邀请码'),
-            key: 'inviteCode',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('VIP等级'),
-            key: 'vipLevel',
-            align: 'center',
-            width: 120,
-        },
-        {
-            title: t('手机号'),
-            key: 'phoneNumber',
+            title: t('会员账号'),
+            key: 'memberAccount',
             align: 'center',
             width: 160,
-            render(row: any) {
-                return row.phoneCode + row.phoneNumber;
-            },
         },
+
         {
             title: t('会员余额'),
             key: 'centerBalance',
@@ -144,6 +101,33 @@
         },
 
         {
+            title: t('VIP等级'),
+            key: 'vipLevel',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('手机号'),
+            key: 'phoneNumber',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return '(+' + row.phoneCode + ')' + row.phoneNumber;
+            },
+        },
+        {
+            title: t('推荐人'),
+            key: 'referrer',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('邀请码'),
+            key: 'inviteCode',
+            align: 'center',
+            width: 120,
+        },
+        {
             title: t('注册时间'),
             key: 'registerDate',
             align: 'center',
@@ -153,24 +137,82 @@
             title: t('操作'),
             key: 'operate',
             align: 'center',
-            width: 100,
+            width: 160,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => editMemberHandle(row)}
-                            auth="edit"
-                        />
-                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(row)} auth="detail" />
+                        {/* <IconButton
+                                            text={t('编辑')}
+                                            icon="ant-design:edit-outlined"
+                                            type="primary"
+                                            onClick={() => editMemberHandle(row)}
+                                            auth="edit"
+                                        />
+                                        <IconButton text={t('详情')} icon="ant-design:profile" type="warning" onClick={() => handleShowDetails(row)} auth="detail" /> */}
+                        <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
+                            <NButton size="small" type="primary" icon-placement="right">
+                                {{ default: () => t('操作'), icon: () => <TheIcon icon="icon-park-solid:down-one" /> }}
+                            </NButton>
+                        </NDropdown>
                     </NSpace>
                 );
             },
         },
     ];
+
+    const options = [
+        {
+            label: '编辑',
+            key: 'edit',
+            icon: renderIcon('ep:edit'),
+        },
+        {
+            label: '查看详情',
+            key: 'details',
+            icon: renderIcon('clarity:details-line'),
+        },
+        {
+            label: '打码清零',
+            key: 'clear',
+            icon: renderIcon('ant-design:clear-outlined'),
+        },
+        {
+            label: '转移会员',
+            key: 'transfer',
+            icon: renderIcon('solar:square-transfer-horizontal-linear'),
+        },
+        {
+            label: '重置登录密码',
+            key: 'loginPassword',
+            icon: renderIcon('ic:outline-lock-reset'),
+        },
+        {
+            label: '重置提现密码',
+            key: 'withdrawPassword',
+            icon: renderIcon('material-symbols:lock-reset-sharp'),
+        },
+    ];
+    const editMemberShow = ref(false);
+    const transferMemberShow = ref(false);
+
+    const handleSelect = (key: string | number, item: any) => {
+        if (key === 'edit') {
+            editMemberShow.value = true;
+            curItemdetail.value = item;
+        } else if (key === 'transfer') {
+            dataList.value.forEach((item: any) => {
+                if (item.memberId === checkedRowKeys.value[0]) {
+                    curItemdetail.value = item;
+                }
+            });
+            transferMemberShow.value = true;
+        } else if (key === 'details') {
+            console.log(key);
+        } else {
+            handleDialog(key as string);
+        }
+    };
 
     //总计
     const createSummary: DataTableCreateSummary = () => {
@@ -189,13 +231,6 @@
             remainingTurnover: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnover) },
             registerDate: { value: h('span', '-') },
         };
-    };
-
-    //编辑用户
-    const editMemberShow = ref(false);
-    const editMemberHandle = async (item: Request_API.memberListRes) => {
-        editMemberShow.value = true;
-        curItemdetail.value = item as any;
     };
 
     //游戏钱包
@@ -255,18 +290,15 @@
     //公共提示弹窗
     const checkedRowKeys = ref([]);
     const rowKey = (row: any) => row.memberId;
+
     const content = {
-        clearTurnover: t('确定将此用户打码量清零吗') + ' ?',
-        resetLoginPassword: t('确定重置该账号登录密码') + ' ?',
-        resetWithdrawalPassword: t('确定重置此用户提现密码吗') + ' ?',
+        clear: t('确定将此用户打码量清零吗') + ' ?',
+        loginPassword: t('确定重置该账号登录密码') + ' ?',
+        withdrawPassword: t('确定重置此用户提现密码吗') + ' ?',
         unbindBankCard: t('确定解除该用户银行卡实名') + ' ?',
     };
 
     const handleDialog = (type: string) => {
-        if (!checkedRowKeys.value.length) {
-            window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
-            return;
-        }
         const dialog = window.$dialog?.error({
             title: t('提示'),
             content: content[type],
@@ -275,7 +307,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 return new Promise(resolve => {
-                    if (type === 'resetLoginPassword') {
+                    if (type === 'loginPassword') {
                         queryLoginPassword()
                             .then(() => {
                                 dialog.loading = false;
@@ -284,13 +316,13 @@
                             .catch(() => {
                                 dialog.destroy();
                             });
-                    } else if (type === 'resetWithdrawalPassword') {
+                    } else if (type === 'withdrawPassword') {
                         resetWithdrawalPasswordHandle()
                             .then(resolve)
                             .catch(() => {
                                 dialog.destroy();
                             });
-                    } else if (type === 'clearTurnover') {
+                    } else if (type === 'clear') {
                         clearTurnover()
                             .then(resolve)
                             .catch(() => {
@@ -334,21 +366,6 @@
         memberId.value = checkedRowKeys.value[0];
         resetWithdrawalPasswordShow.value = true;
     };
-
-    //转移会员
-    const transferMemberShow = ref(false);
-    const transferMemberhandle = () => {
-        if (!checkedRowKeys.value.length) {
-            window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
-            return;
-        }
-        dataList.value.forEach((item: any) => {
-            if (item.memberId === checkedRowKeys.value[0]) {
-                curItemdetail.value = item;
-            }
-        });
-        transferMemberShow.value = true;
-    };
 </script>
 
 <template>
@@ -388,6 +405,12 @@
                     </template>
                     {{ $t('重置') }}
                 </n-button>
+                <n-button @click="addMember" type="info" v-auth="'add'">
+                    <template #icon>
+                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                    </template>
+                    {{ $t('新增用户') }}
+                </n-button>
             </n-space>
             <n-space justify="space-between">
                 <n-space>
@@ -419,14 +442,6 @@
                             <TheIcon icon="ant-design:arrows-alt-outlined" />
                         </template>
                         {{ $t('转移会员') }}
-                    </n-button>
-                </n-space>
-                <n-space>
-                    <n-button @click="addMember" type="info" v-auth="'add'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:plus-circle-outlined" />
-                        </template>
-                        {{ $t('新增用户') }}
                     </n-button>
                 </n-space>
             </n-space>
