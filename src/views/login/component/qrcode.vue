@@ -1,11 +1,11 @@
 <script setup lang="ts">
-    import type { FormRules, FormInst } from 'naive-ui';
+    import type { FormInst, FormRules } from 'naive-ui';
 
     import { useLoading } from '@/hooks';
 
     import { addDynamicRoutes } from '@/router';
 
-    import { useUserStore, usePermissionStore } from '@/store';
+    import { usePermissionStore, useUserStore } from '@/store';
 
     interface Emits {
         (e: 'switchComponent', val: number): void;

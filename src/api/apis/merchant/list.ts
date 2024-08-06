@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-08-03 16:47:30
+ * @LastEditTime: 2024-08-06 10:54:09
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -99,5 +99,5 @@ export const addOrUpdateSmsChannelConfig = makeRequest({
 //查询所有的活动类型信息 - all activity list
 export const queryAllActivityList = makeRequest({
     url: PREFIX + 'merchant/active/activityActiveLists',
-    method: 'post',
+    method: 'get',
 });
