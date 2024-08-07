@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
     import {
-deleteMerchant,
-getfindAllMerchant,
-getfindMerchantCompleteData,
-getrolesDropDownBox,
-putMerchantupdateStatus,
-queryAllActivityList,
-querySmsChannelAllList,
-querySmsChannelConfigDetail,
-updateIpWhiteSwitch,
-} from '@/api';
-import { IconButton, TheIcon } from '@/components/custom/index';
-import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
-import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
-import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
+        deleteMerchant,
+        getfindAllMerchant,
+        getfindMerchantCompleteData,
+        getrolesDropDownBox,
+        putMerchantupdateStatus,
+        queryAllActivityList,
+        querySmsChannelAllList,
+        querySmsChannelConfigDetail,
+        updateIpWhiteSwitch,
+    } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
     const { hasPermission } = usePermission();
