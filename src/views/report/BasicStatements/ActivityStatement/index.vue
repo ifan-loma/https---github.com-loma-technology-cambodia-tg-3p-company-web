@@ -214,6 +214,12 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
+            <n-button type="default" v-auth="'export'">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" :size="16" />
+                </template>
+                {{ $t('导出') }}
+            </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
