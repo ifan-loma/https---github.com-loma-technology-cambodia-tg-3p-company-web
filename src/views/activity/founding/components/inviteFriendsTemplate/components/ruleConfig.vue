@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-08-06 19:46:53
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 14:09:19
+ * @LastEditTime: 2024-08-07 16:56:14
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\inviteFriendsTemplate\components\ruleConfig.vue
 -->
@@ -21,7 +21,6 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        taskName: '', //任务标题 Title of task
         condition: '', //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
         firstDepositAmount: null, //首存金额 Friends First Deposit Amount
         awardRules: [
@@ -50,7 +49,7 @@
 
     const updateParentData = () => {
         const ruleData = {
-            redPackRain: { ...params.value },
+            invitationRule: { ...params.value },
         };
         emit('update:data', ruleData, 'rule');
     };

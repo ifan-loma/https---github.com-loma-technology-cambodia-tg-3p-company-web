@@ -30,7 +30,6 @@
 
         rule: {
             invitationRule: {
-                taskName: '', //任务标题 Title of task
                 condition: '', //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
                 firstDepositAmount: null, //首存金额 Friends First Deposit Amount
                 awardRules: [
@@ -95,7 +94,6 @@
     const getData = async () => {
         if (id.value) {
             const { datas } = await getactiveDetail(id.value as string);
-            console.log(datas);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
                     tabData.value[tabKey].invitationRule = cloneDeep(datas['invitationRule']);
