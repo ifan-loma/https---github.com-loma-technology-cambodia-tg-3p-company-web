@@ -1,3 +1,11 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-01 11:35:33
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-07 14:28:26
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\commonTemplateComponents\contentConfig.vue
+-->
 <script lang="tsx" setup>
     import { useLangStore } from '@/store';
     interface Props {
@@ -16,6 +24,7 @@
     const updateParentData = () => {
         emit('update:data', params.value, 'content');
     };
+
     const generateParamsArray = () => {
         if (props.curItemdetail.activeDetails) {
             params.value.activeDetails = langStore.getlanguageLabel.map(item => {
@@ -48,8 +57,6 @@
     };
 
     generateParamsArray();
-
-    console.log(langStore);
 
     watch(() => params.value, updateParentData, { deep: true });
 

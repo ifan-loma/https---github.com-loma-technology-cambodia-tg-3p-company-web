@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-08-06 19:46:53
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 12:23:12
+ * @LastEditTime: 2024-08-07 14:05:56
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\redEnvelopeRainTemplate\components\ruleConfig.vue
 -->
@@ -193,14 +193,14 @@
                                 trigger: ['change', 'blur'],
                             }">
                             <n-time-picker v-model:value="item.times" class="w-140" />
-                            <n-button v-if="index === params.redPackRainTimes.length - 1" @click="plusHandle">
+                            <n-button v-if="params.redPackRainTimes.length > 1" @click="minusHandle(index)">
                                 <template #icon>
-                                    <TheIcon icon="ant-design:plus-outlined" />
+                                    <TheIcon icon="ant-design:delete-outlined" class="text-red" />
                                 </template>
                             </n-button>
-                            <n-button v-else @click="minusHandle(index)">
+                            <n-button v-if="index === params.redPackRainTimes.length - 1" @click="plusHandle">
                                 <template #icon>
-                                    <TheIcon icon="ant-design:delete-outlined" />
+                                    <TheIcon icon="ant-design:plus-outlined" class="text-blue-500" />
                                 </template>
                             </n-button>
                         </n-form-item>

@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2024-07-31 14:39:35
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-07 14:11:38
+ * @Description:
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\user.ts
+ */
 import makeRequest from '../request';
 
 const PREFIX = '/merchant-backend-center/';
@@ -34,6 +42,7 @@ export const post2FALogin = makeRequest<any, Request_API.loginParams>({
     method: 'post',
 });
 
+//
 export const postfindSysLanguageList = makeRequest<Request_API.languageListVos[]>({
     url: PREFIX + 'merchant/viewLanguage',
     method: 'post',

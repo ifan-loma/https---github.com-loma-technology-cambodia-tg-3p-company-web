@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type FormRules, NButton, NSpace, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomImage } from '@/components/custom/index';
-    import addEditModal from './component/addEditModal.vue';
-    import { useLangStore } from '@/store';
+    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
     import { useCustomForm, useParams } from '@/hooks';
+    import { useLangStore } from '@/store';
+    import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
+    import addEditModal from './component/addEditModal.vue';
 
     interface Props {
         curItemdetail: any;
@@ -54,7 +54,7 @@
                 },
             },
         ];
-        const dynamicColumns = langStore.getlanguageLabel?.map(item => {
+        const dynamicColumns = langStore.getlanguageLabel?.map((item: any) => {
             return {
                 title: t(item.languageName) + ' ' + t('标题'),
                 key: item.langCode,
