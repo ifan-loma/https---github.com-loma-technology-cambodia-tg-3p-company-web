@@ -22,3 +22,4 @@ export * from './apis/merchant/merchantPayManagement';
 export * from './apis/merchant/list';
 export * from './apis/merchant/activityConfig';
 export * from './apis/merchant/smsConfig';
+export * from './apis/oprations/venueConfig';

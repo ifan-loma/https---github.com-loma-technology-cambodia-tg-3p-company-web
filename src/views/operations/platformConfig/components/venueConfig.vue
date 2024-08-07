@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\venueConfig.vue
 -->
 <script lang="ts" setup>
-    import { postsaveapplicationSetting } from '@/api';
+    import { updateMerchantGameVenueRateAndGameRate } from '@/api';
     import { useCustomForm, useAllGameVenueList, useLoading } from '@/hooks';
     const { gameVenueList } = useAllGameVenueList();
     const { loading, setLoading } = useLoading();
@@ -30,9 +30,8 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            await updateMerchantGameVenueRateAndGameRate({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            //getMerchantMappedGameVenues();
         } finally {
             setLoading(false);
         }
@@ -43,7 +42,7 @@
             gameVenueList.value &&
             gameVenueList.value.map(item => {
                 return {
-                    gameVenueId: item.id as number,
+                    gameVenueId: item.gameVenueId as number,
                     gameRebate: item.gameRebate ?? 0,
                 };
             });
