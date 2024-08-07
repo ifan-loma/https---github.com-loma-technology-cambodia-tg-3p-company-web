@@ -2150,4 +2150,64 @@ declare namespace Request_API {
         currencyId: number | string;
         isEnabled: string;
     }
+
+    interface Formula {
+        id?: number;
+        countCode?: string;
+        countName?: string;
+        countMethod?: string;
+        countType?: string;
+        merchantId?: number;
+        calculationOrder?: string;
+    }
+
+    interface FormulaRes {
+        calculationMethodList: Formula[];
+        calculationTypeList: Formula[];
+        validAmountOptionsList: Formula[];
+        formulaFieldMappingVo: Formula[];
+        washbackCalculationOptionsList: Formula[];
+        vipLevelTurnoverAmountCalculationOptionsList: Formula[];
+        renrendaiRebateCalculationOptionsList: Formula[];
+        agentRebateAmountCalculationOptionsList: Formula[];
+        vipActivityTurnoverCalculationOptionsList: Formula[];
+        platformProfitLossSettlementOptionsList: Formula[];
+        grossProfitSummary2CalculationOptionsList: Formula[];
+        platformRebateAmountCalculationOptionsList: Formula[];
+    }
+
+    interface viewLanguageMappingParams {
+        pageNum?: number;
+        pageSize?: number;
+        merchantId?: number | string;
+    }
+
+    interface languageListVos {
+        langId: number;
+        languageName: string;
+    }
+
+    interface viewLanguageMappingRes {
+        createdBy: string;
+        createdTime: string;
+        id: number;
+        merchantId: number;
+        merchantName: string;
+        remarks: string;
+        updatedBy: string;
+        updatedTime: string;
+        languageListVos: languageListVos[];
+    }
+
+    interface saveLanguageMappingParams {
+        merchantId: number | null;
+        remarks: string;
+        langId: number[];
+    }
+
+    interface saveLanguageMappingReqParams {
+        merchantId: number | null;
+        remarks: string;
+        langId: number;
+    }
 }

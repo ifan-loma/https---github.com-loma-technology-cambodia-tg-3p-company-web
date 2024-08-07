@@ -16,5 +16,9 @@ export * from './apis/reportManagement';
 export * from './apis/riskControlManagement';
 export * from './apis/settings';
 export * from './apis/user';
-
+export * from './apis/merchant/merchantLanguageConfig';
+export * from './apis/merchant/calculationFormula';
+export * from './apis/merchant/merchantPayManagement';
 export * from './apis/merchant/list';
+export * from './apis/merchant/activityConfig';
+export * from './apis/merchant/smsConfig';

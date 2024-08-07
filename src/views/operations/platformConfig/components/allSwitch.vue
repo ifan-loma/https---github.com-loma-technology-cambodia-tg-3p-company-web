@@ -20,7 +20,7 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        agentGenerationSwitch: 0,
+        everyoneSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -31,7 +31,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('AGENT_GENERATION_SWITCH_CONFIG')({ params: { agentConfig: params.value } });
+            await postsaveapplicationSetting('AGENT_GENERATION_SWITCH_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -39,9 +39,9 @@
         }
     };
     const _generateParams = () => {
-        if (props.curItemdetail.agentConfig) {
+        if (props.curItemdetail) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.agentConfig[key];
+                params.value[key] = props.curItemdetail[key];
             }
         }
     };
@@ -66,7 +66,7 @@
             <p class="color-#ef9f1d">{{ $t('温馨提示：如果关闭，将隐藏客户端代理中心页面') }}</p>
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('人人代开关')">
-                    <n-switch v-model:value="params.agentGenerationSwitch" />
+                    <n-switch v-model:value="params.everyoneSwitch" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'allSwitch'">
