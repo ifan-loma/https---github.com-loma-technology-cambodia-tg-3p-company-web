@@ -7,9 +7,9 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\transferMember\index.vue
 -->
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
     import { memberTransfer, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useParams, useLoading } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { t } = useI18n();
     interface Props {

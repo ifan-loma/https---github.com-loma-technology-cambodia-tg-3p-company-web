@@ -36,7 +36,7 @@ export const postWheelofFortuneActiveStatistics = makeRequest<Request_API.mercha
 
 export const postactivityActiveList = makeRequest<any>({
     url: PREFIX + 'merchant/active/activityActiveLists',
-    method: 'post',
+    method: 'get',
 });
 
 export const getActivityNumber = makeRequest<any>({

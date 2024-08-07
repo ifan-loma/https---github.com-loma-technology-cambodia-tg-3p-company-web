@@ -82,6 +82,7 @@ declare namespace Request_API {
 
     interface roleResultParams {
         name: string | null;
+        idType: number | string;
         pageNum?: number;
         pageSize?: number;
     }

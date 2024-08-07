@@ -8,6 +8,18 @@ export const queryDirecteMberList = makeRequest({
     method: 'post',
 });
 
+//新增会员
+export const addMember = makeRequest({
+    url: PREFIX + 'merchant/member/add',
+    method: 'post',
+});
+
+//编辑会员
+export const updateMember = makeRequest({
+    url: PREFIX + 'merchant/member/edit',
+    method: 'post',
+});
+
 //打码清零
 export const memberClearTurnover = (memberId: number) => {
     return makeRequest<any>({
@@ -32,21 +44,9 @@ export const memberUnbundleRealName = (memberId: number) => {
     })();
 };
 
-//游戏钱包
-export const queryMemberGameWallet = makeRequest({
-    url: PREFIX + 'merchant/member/game/wallet',
-    method: 'get',
-});
-
 //修改会员状态
 export const updateMemberStatus = makeRequest({
     url: PREFIX + 'merchant/member/modify/status',
-    method: 'post',
-});
-
-//新增会员
-export const addMember = makeRequest({
-    url: PREFIX + 'merchant/member/add',
     method: 'post',
 });
 
@@ -56,25 +56,13 @@ export const queryMerchantAgentList = makeRequest({
     method: 'get',
 });
 
-//编辑会员
-export const updateMember = makeRequest({
-    url: PREFIX + 'merchant/member/edit',
-    method: 'post',
-});
-
-//游戏余额
-export const queryMemberGameWalletBalance = makeRequest({
-    url: PREFIX + 'merchant/member/game/wallet/balance',
-    method: 'get',
-});
-
-//重置提现密码
+//重置提现密码 Reset withdrawal password
 export const resetMemberWithdrawPasswrod = makeRequest({
     url: PREFIX + 'merchant/member/reset/withdraw/password',
     method: 'post',
 });
 
-//会员转移
+//会员转移 Membership transfer
 export const memberTransfer = makeRequest({
     url: PREFIX + 'merchant/member/transfer',
     method: 'post',
@@ -96,6 +84,7 @@ export const queryFundingInfo = makeRequest({
     url: PREFIX + 'membershipDetails/fundingInformation',
     method: 'post',
 });
+
 //会员详情-推广数据
 export const querPromotionInfo = makeRequest({
     url: PREFIX + 'membershipDetails/promotionalData',

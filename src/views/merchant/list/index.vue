@@ -1,16 +1,19 @@
 <script lang="tsx" setup>
     import {
-        deleteMerchant,
-        getfindAllMerchant,
-        getfindMerchantCompleteData,
-        getrolesDropDownBox,
-        putMerchantupdateStatus,
-        updateIpWhiteSwitch,
-    } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
-    import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
-    import { detailsModal, editModal, subMerchantList, userInfo } from './components';
+deleteMerchant,
+getfindAllMerchant,
+getfindMerchantCompleteData,
+getrolesDropDownBox,
+putMerchantupdateStatus,
+queryAllActivityList,
+querySmsChannelAllList,
+querySmsChannelConfigDetail,
+updateIpWhiteSwitch,
+} from '@/api';
+import { IconButton, TheIcon } from '@/components/custom/index';
+import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
+import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
     const { hasPermission } = usePermission();
@@ -113,6 +116,30 @@
             },
         },
         {
+            title: t('会员总人数'),
+            key: 'numberMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('直属会员人数 '),
+            key: 'directNumberMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('代理总人数'),
+            key: 'agentMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
+            title: t('直属代理人数'),
+            key: 'directAgentMembers',
+            align: 'center',
+            width: 120,
+        },
+        {
             title: t('商户角色'),
             key: 'merchantAccount',
             align: 'center',
@@ -147,6 +174,21 @@
                             {index !== row.languageList.length - 1 ? ',' : ''}
                         </span>
                     ));
+            },
+        },
+        {
+            title: t('短信通道'),
+            key: 'smsChannels',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return row.smsChannels && row.smsChannels.length ? (
+                    <NButton type="primary" size="small" loading={row.loading2} dashed onClick={() => smsConfig(row)}>
+                        {{ default: () => t('前往配置') }}
+                    </NButton>
+                ) : (
+                    t('暂无')
+                );
             },
         },
         {
@@ -198,12 +240,6 @@
                     </NButton>
                 );
             },
-        },
-        {
-            title: t('会员人数'),
-            key: 'noOfMember',
-            align: 'center',
-            width: 120,
         },
         {
             title: t('创建人'),
@@ -355,6 +391,42 @@
         }
     };
 
+    //获取短信通道列表
+    const smsChannelList = ref<any[]>([]);
+    const getSmsChannelList = async () => {
+        try {
+            const { datas } = await querySmsChannelAllList();
+            smsChannelList.value = datas as any;
+        } catch (err) {
+            console.log(err);
+        }
+    };
+
+    //短信通道配置
+    const smsShow = ref(false);
+    const smsDataList = ref<any[]>([]);
+    const smsConfig = (row: any) => {
+        smsDataList.value = [];
+        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.id));
+        smsDataList.value.forEach(async (item: any, index: number) => {
+            try {
+                row.loading2 = true;
+                const { datas } = await querySmsChannelConfigDetail({
+                    params: {
+                        merchantId: row.merchantId,
+                        smsChannelId: item.id,
+                    },
+                });
+                smsDataList.value[index].config = datas;
+                smsDataList.value[index].merchantId = row.merchantId;
+                smsDataList.value[index].loading = row.loading;
+                smsShow.value = true;
+            } finally {
+                row.loading2 = false;
+            }
+        });
+    };
+
     const filterType = [
         { value: 1, label: t('商户名称') },
         { value: 2, label: t('商户编码') },
@@ -366,7 +438,19 @@
         );
     };
 
+    const activityList = ref<any[]>([]);
+    const getAllActivityList = async () => {
+        try {
+            const { datas } = await queryAllActivityList();
+            activityList.value = datas;
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     _getrolesDropDownBox();
+    getSmsChannelList();
+    getAllActivityList();
 
     watch(
         () => params.value.searchType,
@@ -422,7 +506,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增') }}
+                {{ $t('新增商户') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
@@ -433,6 +517,8 @@
             :currencyList="currencyList"
             :roleList="roleList"
             :payerList="payerList"
+            :smsChannelList="smsChannelList"
+            :activityList="activityList"
             @showInfo="handleShowInfoModal"
             @setMerchantsList="setMerchantsList" />
         <detailsModal
@@ -449,6 +535,7 @@
             :currencyList="currencyList"
             :roleList="roleList"
             :merchantList="merchantList" />
+        <SmsConfigModel v-model:show="smsShow" :dataList="smsDataList" />
     </CommonPage>
 </template>
 

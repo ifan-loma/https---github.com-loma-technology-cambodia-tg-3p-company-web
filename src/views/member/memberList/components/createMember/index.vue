@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { addMember, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { addMember } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
@@ -35,7 +35,6 @@
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
-    const { loading, setLoading } = useLoading();
 
     const memberAccountValidate = (rule: FormItemRule, val: string) => {
         if (!val) {
@@ -94,33 +93,10 @@
             setModalLoading(false);
         }
     };
-
-    const basicAgentList = ref([]);
-
-    const getBasicAgent = async () => {
-        setLoading(true);
-        try {
-            const { datas } = await queryMerchantAgentList();
-            basicAgentList.value = datas;
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const handleInit = () => {
-        getBasicAgent();
-    };
 </script>
 
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        :loading="modalLoading"
-        :title="title"
-        :on-after-leave="close"
-        @submit="submit"
-        :handleInit="handleInit"
-        class="w-500">
+    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
             <n-form-item :label="$t('会员账号')" path="memberAccount">
                 <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" />

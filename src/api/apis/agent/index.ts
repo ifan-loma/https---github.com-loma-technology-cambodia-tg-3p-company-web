@@ -3,7 +3,13 @@ import makeRequest from '../../request';
 const PREFIX = '/merchant-backend-center/';
 
 //分页查询商户代理列表
-export const queryPageAgentList = makeRequest<Request_API.pageType<Request_API.Game[]>>({
+export const queryPageAgentList = makeRequest({
     url: PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: 'post',
+});
+
+//新增代理 - Save Agent
+export const addAgent = makeRequest({
+    url: PREFIX + 'agent/save',
     method: 'post',
 });

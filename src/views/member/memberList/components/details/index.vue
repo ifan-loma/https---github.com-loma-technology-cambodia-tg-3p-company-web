@@ -2,11 +2,12 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-03-29 18:32:38
+ * @LastEditTime: 2024-08-06 19:12:17
  * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\index.vue
+ * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\index.vue
 -->
 <script lang="ts" setup>
+    import { useCustomModal } from '~/src/hooks';
     import {
         baseInfo,
         codeWashingConfig,
@@ -23,7 +24,18 @@
         vipLevelRecord,
     } from './components';
 
+    interface Props {
+        show: boolean;
+        curItemdetail: any;
+    }
+
+    const props = defineProps<Props>();
+
+    const { showModal } = useCustomModal(props, {});
+
     const { t } = useI18n();
+
+    console.log(props.curItemdetail);
 
     const tabs = [
         { name: 'baseInfo', label: t('基本信息'), content: baseInfo },
@@ -43,16 +55,11 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-tabs type="line" animated placement="right">
+    <CustomModal v-model:show="showModal" class="w-80% min-h-600">
+        <n-tabs type="line" animated placement="top">
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :is="tab.content"></component>
+                <component :is="tab.content" :curItemdetail="curItemdetail"></component>
             </n-tab-pane>
         </n-tabs>
-    </CommonPage>
+    </CustomModal>
 </template>
-<style scoped>
-    /* :deep(.n-tabs .n-tabs-tab-pad) {
-        width: 100px;
-    } */
-</style>
