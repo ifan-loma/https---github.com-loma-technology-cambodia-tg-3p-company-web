@@ -2,14 +2,14 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-03-30 11:15:22
+ * @LastEditTime: 2024-08-07 10:41:09
  * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\thirdPartyAccount\index.vue
+ * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
 -->
 <script lang="tsx" setup>
     import { queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList, useGameVenue } from '@/hooks';
+    import { useGameVenue, useList } from '@/hooks';
     import { useLangStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
     const lang = useLangStore().getLanguage;
@@ -19,17 +19,17 @@
     interface paramsType {
         pageNum: number;
         pageSize: number;
-        account: string;
-        accountType: number | string;
-        gamePlatform: string;
+        kkUserName: string;
+        providerUserName: string;
+        venueCode: string;
     }
 
     const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        accountType: 1, //账号类型
-        account: '', //账号
-        gamePlatform: '', //游戏平台
+        kkUserName: '',
+        providerUserName: '',
+        venueCode: '',
     });
 
     const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList } = useList<
@@ -50,7 +50,7 @@
             },
             {
                 title: t('第三方游戏账号'),
-                key: 'thirdPartyGameAccount',
+                key: 'providerCode',
                 align: 'center',
             },
             {
