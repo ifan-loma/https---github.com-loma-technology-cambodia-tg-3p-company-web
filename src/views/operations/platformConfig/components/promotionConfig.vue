@@ -33,7 +33,7 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('PLAYER_REBATE_CONFIG')({ params: { agentConfig: params.value } });
+            await postsaveapplicationSetting('PLAYER_REBATE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -41,9 +41,9 @@
         }
     };
     const _gerateParams = () => {
-        if (props.curItemdetail.agentConfig) {
+        if (props.curItemdetail) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail.agentConfig[key];
+                params.value[key] = props.curItemdetail[key];
             }
         }
     };
