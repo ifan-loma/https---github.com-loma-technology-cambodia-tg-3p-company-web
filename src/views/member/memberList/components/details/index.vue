@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 17:34:07
+ * @LastEditTime: 2024-08-07 18:03:55
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\index.vue
 -->
@@ -56,11 +56,19 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-90% h-800" :hidenfooter="true">
-        <n-tabs type="line" animated placement="top">
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
-                <component :is="tab.content" :curItemdetail="curItemdetail"></component>
+    <CustomModal v-model:show="showModal" class="w-90% h-90vh" :hidenfooter="true">
+        <n-tabs type="line" animated placement="top" class="h-100%">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100%">
+                <div class="cus-scroll-y wh-full flex-col">
+                    <component :is="tab.content" :curItemdetail="curItemdetail"></component>
+                </div>
             </n-tab-pane>
         </n-tabs>
     </CustomModal>
 </template>
+
+<style scoped lang="scss">
+    :deep(.n-tabs-pane-wrapper) {
+        height: 100%;
+    }
+</style>
