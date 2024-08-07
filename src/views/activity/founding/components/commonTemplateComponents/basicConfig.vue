@@ -114,12 +114,12 @@
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
-        params.value.activityTimeStart = v[0];
-        params.value.activityTimeEnd = v[1];
+        params.value.activityTimeStart = v[0] + ' 00:00:00';
+        params.value.activityTimeEnd = v[1] + ' 23:59:59';
     };
     const updateShowtimeRange = (v: string[] | string) => {
-        params.value.showDatetimeStart = v[0];
-        params.value.showDatetimeEnd = v[1];
+        params.value.showDatetimeStart = v[0] + ' 00:00:00';
+        params.value.showDatetimeEnd = v[1] + ' 23:59:59';
     };
     const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;

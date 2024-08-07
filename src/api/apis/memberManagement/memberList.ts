@@ -113,3 +113,9 @@ export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.W
     url: PREFIX + 'master/withdrawals/list',
     method: 'get',
 });
+
+//根据会员id查询所需打码量返回集合
+export const getUsersRequiredCaptcha = makeRequest({
+    url: PREFIX + 'users/requiredCaptcha',
+    method: 'get',
+});

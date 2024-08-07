@@ -2,9 +2,9 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-04-13 16:24:14
+ * @LastEditTime: 2024-08-07 17:17:15
  * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\baseInfo\index.vue
+ * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\components\baseInfo\index.vue
 -->
 <script lang="ts" setup>
     import { queryBaseInfo } from '@/api';
@@ -31,9 +31,9 @@
         resData.value = datas;
     };
 
-    onMounted(() => {
-        getData();
-    });
+    // onMounted(() => {
+    //     getData();
+    // });
 </script>
 
 <template>

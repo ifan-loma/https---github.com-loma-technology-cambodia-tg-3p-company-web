@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-04 14:04:07
  * @LastEditors: your name
- * @LastEditTime: 2024-08-06 19:12:17
+ * @LastEditTime: 2024-08-07 17:34:07
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\index.vue
 -->
@@ -28,14 +28,15 @@
         show: boolean;
         curItemdetail: any;
     }
+    interface Emits {
+        (e: 'update:show', val: boolean): void;
+    }
 
     const props = defineProps<Props>();
-
-    const { showModal } = useCustomModal(props, {});
+    const emit = defineEmits<Emits>();
+    const { showModal } = useCustomModal(props, emit);
 
     const { t } = useI18n();
-
-    console.log(props.curItemdetail);
 
     const tabs = [
         { name: 'baseInfo', label: t('基本信息'), content: baseInfo },
@@ -55,7 +56,7 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-80% min-h-600">
+    <CustomModal v-model:show="showModal" class="w-90% h-800" :hidenfooter="true">
         <n-tabs type="line" animated placement="top">
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label">
                 <component :is="tab.content" :curItemdetail="curItemdetail"></component>
