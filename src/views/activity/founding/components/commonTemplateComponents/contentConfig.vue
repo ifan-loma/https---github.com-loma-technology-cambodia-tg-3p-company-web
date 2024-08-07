@@ -2,12 +2,13 @@
  * @Author: your name
  * @Date: 2024-08-01 11:35:33
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 14:28:26
+ * @LastEditTime: 2024-08-07 15:32:44
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\commonTemplateComponents\contentConfig.vue
 -->
 <script lang="tsx" setup>
-    import { useLangStore } from '@/store';
+    import { postfindSysLanguageList } from '~/src/api';
+
     interface Props {
         curItemdetail: any;
     }
@@ -16,7 +17,7 @@
     }
 
     const { t } = useI18n();
-    const langStore = useLangStore();
+    const langList = ref<any[]>([]);
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const params = ref({ activeDetails: [] as any[] });
@@ -27,7 +28,7 @@
 
     const generateParamsArray = () => {
         if (props.curItemdetail.activeDetails) {
-            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+            params.value.activeDetails = langList.value.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -37,7 +38,7 @@
                 };
             });
         } else {
-            params.value.activeDetails = langStore.getlanguageLabel.map(item => {
+            params.value.activeDetails = langList.value.map((item: any) => {
                 return {
                     language: item.languageCode,
                     name: item.languageName,
@@ -56,12 +57,20 @@
         return Promise.resolve();
     };
 
-    generateParamsArray();
-
     watch(() => params.value, updateParentData, { deep: true });
 
     defineExpose({
         validate,
+    });
+
+    const getLang = async () => {
+        const { datas } = await postfindSysLanguageList({});
+        langList.value = datas || [];
+        generateParamsArray();
+    };
+
+    onMounted(() => {
+        getLang();
     });
 </script>
 
