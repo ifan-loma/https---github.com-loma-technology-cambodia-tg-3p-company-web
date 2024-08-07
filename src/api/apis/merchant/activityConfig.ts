@@ -6,7 +6,7 @@
  * @Description:
  * @FilePath: \kk-company-web-vue\src\api\apis\activityConfig.ts
  */
-import makeRequest from '../request';
+import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
@@ -47,8 +47,8 @@ export const postsaveEventActivity = makeRequest<null, Request_API.saveEventActi
     method: 'post',
 });
 
-//查询所有的活动类型信息 - all activity list
-export const queryAllActivityList = makeRequest({
-    url: PREFIX + 'activity/all/listEventActivity',
-    method: 'get',
-});
+// //查询所有的活动类型信息 - all activity list
+// export const queryAllActivityList = makeRequest({
+//     url: PREFIX + 'activity/all/listEventActivity',
+//     method: 'get',
+// });

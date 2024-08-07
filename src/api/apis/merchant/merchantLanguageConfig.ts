@@ -1,4 +1,4 @@
-import makeRequest from '../request';
+import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
@@ -15,7 +15,7 @@ export const postaddLanguageMapping = makeRequest<null, Request_API.saveLanguage
 });
 
 // 语言列表
-export const postfindSysLanguageList = makeRequest<Request_API.pageType<Request_API.sysLanguageListRes[]>, Request_API.sysLanguageListParams>({
+export const _postfindSysLanguageList = makeRequest<Request_API.pageType<Request_API.sysLanguageListRes[]>, Request_API.sysLanguageListParams>({
     url: PREFIX + 'language/list',
     method: 'post',
 });

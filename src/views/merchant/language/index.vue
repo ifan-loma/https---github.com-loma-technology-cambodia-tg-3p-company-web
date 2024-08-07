@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { deleteSysLanguage, postfindSysLanguageList, postupdateSysLanguage } from '@/api';
+    import { deleteSysLanguage, _postfindSysLanguageList, postupdateSysLanguage } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { DialogReactive, NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
@@ -29,7 +29,7 @@
         getData,
     } = useList<Request_API.sysLanguageListParams, Request_API.sysLanguageListRes>({
         params,
-        queryMethod: postfindSysLanguageList,
+        queryMethod: _postfindSysLanguageList,
         handleOptions: [
             {
                 event: 'delete',

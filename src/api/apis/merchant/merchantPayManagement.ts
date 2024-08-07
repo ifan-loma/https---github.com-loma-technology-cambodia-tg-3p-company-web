@@ -6,7 +6,7 @@
  * @Description:
  * @FilePath: \kk-company-web-vue\src\api\apis\merchantPayManagement.ts
  */
-import makeRequest from '../request';
+import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
@@ -29,7 +29,7 @@ export const getfindAllPayer = makeRequest<Request_API.pageType<Request_API.find
 });
 
 //获取支付商下拉列表
-export const getpPayerProviderList = makeRequest<any>({
+export const _getpPayerProviderList = makeRequest<any>({
     url: PREFIX + 'company/payer/provider/list',
     method: 'post',
 });

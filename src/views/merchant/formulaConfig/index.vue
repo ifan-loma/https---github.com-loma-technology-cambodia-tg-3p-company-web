@@ -7,7 +7,7 @@
  * @FilePath: \kk-company-web-vue\src\views\merchantConfig\formulaConfig\index.vue
 -->
 <script lang="tsx" setup>
-    import { addCalculationFormulaTable, getCalculationFormulaTableMapper } from '@/api/apis/calculationFormula';
+    import { addCalculationFormulaTable, getCalculationFormulaTableMapper } from '@/api';
     import { useLangStore } from '@/store';
     import { cloneDeep } from 'lodash-es';
     import { NSpace } from 'naive-ui';
@@ -259,3 +259,4 @@
 </template>
 
 <style lang="scss" scoped></style>
+~/src/api/apis/merchant/calculationFormula
