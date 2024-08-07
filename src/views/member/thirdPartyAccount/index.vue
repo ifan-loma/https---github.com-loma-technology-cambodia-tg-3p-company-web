@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 10:41:09
+ * @LastEditTime: 2024-08-07 15:48:58
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
 -->
@@ -27,9 +27,9 @@
     const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        kkUserName: '',
-        providerUserName: '',
-        venueCode: '',
+        kkUserName: '', //会员账号 Member username
+        providerUserName: '', //三方账号/Member username associated with the third party
+        venueCode: '', //场馆code/Member username associated with the third party
     });
 
     const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList } = useList<
@@ -44,36 +44,29 @@
     const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
         return [
             {
-                title: t('我方账号'),
-                key: 'ourAccount',
+                title: t('会员账号'),
+                key: 'kkUserName',
                 align: 'center',
             },
             {
-                title: t('第三方游戏账号'),
+                title: t('三方账号'),
+                key: 'providerUserName',
+                align: 'center',
+            },
+            {
+                title: t('三方游戏商代码'),
                 key: 'providerCode',
                 align: 'center',
             },
             {
-                title: t('游戏平台'),
-                key: 'gamePlatform  ',
+                title: t('商户编码/盘口'),
+                key: 'handicap',
                 align: 'center',
             },
         ];
     };
 
     const columns = createColumns();
-
-    //账号
-    const ACCOUNTTYPE = [
-        {
-            label: t('我的账号'),
-            value: 1,
-        },
-        {
-            label: t('第三方游戏账号'),
-            value: 2,
-        },
-    ];
 
     const arr = ref([
         {
@@ -97,13 +90,13 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-input-group>
-                    <n-select v-model:value="params.accountType" :options="ACCOUNTTYPE" class="w-160" />
-                    <CustomInput v-model:value="params.account" :placeholder="$t('请输入账号')" class="!w-180" />
-                </n-input-group>
+                <n-input v-model:value="params.kkUserName" :placeholder="$t('会员账号')" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.providerUserName" :placeholder="$t('三方账号')" />
             </n-form-item>
             <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.gamePlatform" :options="GAMEPLATFORM" filterable class="w-160" />
+                <n-select v-model:value="params.venueCode" :options="GAMEPLATFORM" filterable class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
