@@ -2,18 +2,17 @@
  * @Author: your name
  * @Date: 2024-03-07 10:19:48
  * @LastEditors: your name
- * @LastEditTime: 2024-08-07 15:48:58
+ * @LastEditTime: 2024-08-07 16:07:36
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryMemberThirdAccountList } from '@/api';
+    import { getfindAllGameVenue, queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useGameVenue, useList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { useLangStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
     const lang = useLangStore().getLanguage;
-    const { gameVenueList } = useGameVenue();
     const { t } = useI18n();
 
     interface paramsType {
@@ -32,7 +31,7 @@
         venueCode: '', //场馆code/Member username associated with the third party
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList } = useList<
+    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList, getData } = useList<
         paramsType,
         Request_API.operationLogResult
     >({
@@ -68,35 +67,39 @@
 
     const columns = createColumns();
 
-    const arr = ref([
-        {
-            label: t('全部'),
-            value: '',
-        },
-    ]);
-
-    const GAMEPLATFORM = computed(() => {
-        gameVenueList.value.forEach((item: any) => {
-            arr.value.push({
-                label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
-                value: item.id,
+    const gameVenueOptions = ref<any[]>([]);
+    const getGameList = async () => {
+        gameVenueOptions.value = [];
+        try {
+            const { datas } = await getfindAllGameVenue({ params: { fixedParams: 1 } });
+            datas.forEach((item: any) => {
+                gameVenueOptions.value.push({
+                    label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
+                    value: item.gameVenueCode,
+                });
             });
-        });
-        return arr.value;
+            params.value.venueCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
+            getData();
+        } catch (err) {
+            console.error(err);
+        }
+    };
+    onMounted(() => {
+        getGameList();
     });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.kkUserName" :placeholder="$t('会员账号')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('三方账号')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.providerUserName" :placeholder="$t('三方账号')" />
             </n-form-item>
             <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.venueCode" :options="GAMEPLATFORM" filterable class="w-160" />
+                <n-select v-model:value="params.venueCode" :options="gameVenueOptions" filterable class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
