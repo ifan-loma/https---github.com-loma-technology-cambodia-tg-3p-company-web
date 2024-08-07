@@ -8,8 +8,8 @@
 -->
 <script lang="ts" setup>
     import { postsaveapplicationSetting } from '@/api';
-    import { useCustomForm, useGameVenue, useLoading } from '@/hooks';
-    const { gameVenueList } = useGameVenue();
+    import { useCustomForm, useAllGameVenueList, useLoading } from '@/hooks';
+    const { gameVenueList } = useAllGameVenueList();
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
@@ -50,6 +50,13 @@
     };
 
     generateParams();
+
+    watch(
+        () => gameVenueList.value.length,
+        () => {
+            generateParams();
+        },
+    );
 </script>
 
 <template>

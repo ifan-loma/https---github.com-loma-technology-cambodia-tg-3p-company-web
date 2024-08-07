@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
     import {
-deleteMerchant,
-getfindAllMerchant,
-getfindMerchantCompleteData,
-getrolesDropDownBox,
-putMerchantupdateStatus,
-queryAllActivityList,
-querySmsChannelAllList,
-querySmsChannelConfigDetail,
-updateIpWhiteSwitch,
-} from '@/api';
-import { IconButton, TheIcon } from '@/components/custom/index';
-import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
-import { NAvatar, NButton, NSpace, NSwitch, NTag, NTooltip, SelectOption, type DataTableColumns, type DialogReactive } from 'naive-ui';
-import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
+        deleteMerchant,
+        getfindAllMerchant,
+        getfindMerchantCompleteData,
+        getrolesDropDownBox,
+        putMerchantupdateStatus,
+        queryAllActivityList,
+        querySmsChannelAllList,
+        querySmsChannelConfigDetail,
+        updateIpWhiteSwitch,
+    } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
     const { hasPermission } = usePermission();
@@ -27,25 +27,20 @@ import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } fr
     ];
 
     const params = ref<any>({
-        creationTimeFrom: '',
-        creationTimeTo: '',
-        isEnabled: '',
-        searchInput: '',
-        searchType: 1,
         pageNum: 1,
         pageSize: 20,
+        creationTimeFrom: '',
+        creationTimeTo: '',
+        isEnabled: '', //商户状态(1:开启,0:禁用)
+        merchantName: '', //商户名称
+        merchantCode: '', //商户编码 Merchant code
     });
 
-    const merchantId = ref('');
     const showDetailsModel = ref(false);
     const showInfoModal = ref(false);
     const showSubMerchantList = ref(false);
     const addInfoRes = ref<Partial<Request_API.addMerchantRes>>({});
     const roleList = ref<any[]>([]);
-
-    const merchantNameOptions = computed(() => {
-        return [{ merchantName: t('全部'), merchantCode: t('全部'), id: '' }, ...merchantList.value];
-    });
 
     const {
         range,
@@ -374,11 +369,6 @@ import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } fr
         }) as DialogReactive;
     };
 
-    const handleSearchType = (value: number) => {
-        const item = merchantList.value.find(item => item.id === value);
-        params.value.searchInput = (params.value.searchType === 1 ? item?.merchantName : item?.merchantCode) as string;
-    };
-
     const _getrolesDropDownBox = async () => {
         const { datas } = await getrolesDropDownBox({ params: { idType: 1 } });
         roleList.value = datas;
@@ -427,17 +417,6 @@ import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } fr
         });
     };
 
-    const filterType = [
-        { value: 1, label: t('商户名称') },
-        { value: 2, label: t('商户编码') },
-    ];
-
-    const renderOption2 = ({ node, option }: { node: VNode; option: SelectOption }) => {
-        return (
-            <NTooltip>{{ trigger: () => node, default: () => (params.value.searchType === 1 ? option.merchantName : option.merchantCode) }}</NTooltip>
-        );
-    };
-
     const activityList = ref<any[]>([]);
     const getAllActivityList = async () => {
         try {
@@ -451,32 +430,16 @@ import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } fr
     _getrolesDropDownBox();
     getSmsChannelList();
     getAllActivityList();
-
-    watch(
-        () => params.value.searchType,
-        n => {
-            params.value.searchInput = '';
-            merchantId.value = '';
-        },
-    );
 </script>
 
 <template>
     <CommonPage>
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-input-group>
-                    <n-select class="w-120" v-model:value="params.searchType" :options="filterType" />
-                    <n-select
-                        @update:value="handleSearchType"
-                        class="w-180"
-                        filterable
-                        v-model:value="merchantId"
-                        :options="merchantNameOptions"
-                        :label-field="params.searchType === 1 ? 'merchantName' : 'merchantCode'"
-                        value-field="id"
-                        :render-option="renderOption2" />
-                </n-input-group>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户名称')">
+                <n-input v-model:value="params.merchantName" :placeholder="$t('商户名称')" clearable class="!w-160"></n-input>
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户编码')">
+                <n-input v-model:value="params.merchantCode" :placeholder="$t('商户编码')" clearable class="!w-160"></n-input>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
                 <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />

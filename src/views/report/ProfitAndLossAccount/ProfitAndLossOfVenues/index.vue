@@ -83,16 +83,16 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false">
+            <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
                 <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
             </n-form-item>
-            <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false">
+            <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.type" class="w-180" :options="venueTypeOptions" />
             </n-form-item>
-            <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false">
+            <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.name" class="w-180" :options="venueNameOptions" />
             </n-form-item>
-            <n-form-item :show-feedback="false">
+            <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
                     <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
                         <template #icon>

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-    import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { saveTemplate, getactiveDetail, getActivityNumber } from '@/api';
-    import { cloneDeep } from 'lodash-es';
+    import { getActivityNumber, getactiveDetail, saveTemplate } from '@/api';
     import { useLoading } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
+    import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
     const router = useRouter();
@@ -44,7 +44,7 @@
         { name: 'basic', label: t('基础配置'), content: basicConfig },
         { name: 'rule', label: t('规则配置'), content: ruleConfig },
         { name: 'frontend', label: t('前端配置'), content: frontendConfig },
-        { name: 'content', label: t('前端配置'), content: contentConfig },
+        { name: 'content', label: t('内容配置'), content: contentConfig },
     ];
 
     const updateData = (data, tabName) => {

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import type { FormRules, NDatePicker } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
+    import type { FormRules, NDatePicker } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -20,8 +20,6 @@
     const showTime = ref<any>(null);
     const activityTime = ref<any>(null);
     const { t } = useI18n();
-    const router = useRoute();
-    const activityType = ref(Number(router.query.activityType) || '');
     const selectAll = ref(false);
 
     const emit = defineEmits<Emits>();

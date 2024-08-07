@@ -2,14 +2,16 @@
  * @Author: your name
  * @Date: 2024-07-31 14:39:36
  * @LastEditors: your name
- * @LastEditTime: 2024-07-31 20:08:45
+ * @LastEditTime: 2024-08-06 19:45:52
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\index.vue
 -->
 <script lang="ts" setup>
     import {
         firstDepositActivityTemplate,
+        inviteFriendsTemplate,
         luckyWheelActivityTemplate,
+        redEnvelopeRainTemplate,
         registrationActivityTemplate,
         runningWaterActivityTemplate,
         topupActivityTemplate,
@@ -30,48 +32,9 @@
         4: shallowRef(luckyWheelActivityTemplate),
         5: shallowRef(topupActivityTemplate),
         6: shallowRef(registrationActivityTemplate),
+        7: shallowRef(redEnvelopeRainTemplate),
+        8: shallowRef(inviteFriendsTemplate),
     });
-
-    const { t } = useI18n();
-    const tabs = ref([
-        {
-            label: t('首存活动first deposit activity '),
-            component: shallowRef(firstDepositActivityTemplate),
-            name: 'firstDepositActivityTemplate',
-            activityType: 1,
-        },
-        {
-            label: t('幸运转盘The Lucky Wheel'),
-            component: luckyWheelActivityTemplate,
-            name: 'luckyWheelActivityTemplate',
-            activityType: 4,
-        },
-        {
-            label: t('充值送top-up bonus'),
-            component: shallowRef(topupActivityTemplate),
-            name: 'topupActivityTemplate',
-            activityType: 5,
-        },
-        {
-            label: t('注册送registration bonus '),
-            component: shallowRef(registrationActivityTemplate),
-            name: 'registrationActivityTemplate',
-            activityType: 6,
-        },
-
-        {
-            label: t('单一api竞赛活动turnover '),
-            component: shallowRef(turnoverActivityTemplate),
-            name: 'turnoverActivityTemplate',
-            activityType: 3,
-        },
-        {
-            label: t('单一api流水活动runningWater '),
-            component: shallowRef(runningWaterActivityTemplate),
-            name: 'runningWaterActivityTemplate',
-            activityType: 2,
-        },
-    ]);
 
     const computedTabs = computed(() =>
         activityType.value ? acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value)) : acitvitiesList.value,
