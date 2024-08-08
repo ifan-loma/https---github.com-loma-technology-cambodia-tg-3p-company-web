@@ -4,5 +4,5 @@ const PREFIX = '/merchant-backend-center/';
 
 export const updateMerchantGameVenueRateAndGameRate = makeRequest({
     url: PREFIX + '/merchantGameVenues/updateMerchantGameVenueRateAndGameRate',
-    method: 'put',
+    method: 'post',
 });

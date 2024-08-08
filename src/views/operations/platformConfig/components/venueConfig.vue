@@ -18,7 +18,7 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueRebate: [] as { gameVenueId: number; gameRebate: number }[],
+        gameVenueConfigurationList: [] as { gameVenueId: number; gameRebate: number }[],
     });
 
     const { t } = useI18n();
@@ -38,7 +38,7 @@
     };
 
     const generateParams = () => {
-        params.value.gameVenueRebate =
+        params.value.gameVenueConfigurationList =
             gameVenueList.value &&
             gameVenueList.value.map(item => {
                 return {
@@ -66,13 +66,13 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" @handle="postData">
-                <template v-if="params.gameVenueRebate.length">
+                <template v-if="params.gameVenueConfigurationList.length">
                     <n-form-item
-                        v-for="(item, index) in params.gameVenueRebate"
+                        v-for="(item, index) in params.gameVenueConfigurationList"
                         :key="item"
                         :label="gameVenueList[index].gameVenueNameCn"
                         :required="true"
-                        :path="`gameVenueRebate[${index}].gameRebate`"
+                        :path="`gameVenueConfigurationList[${index}].gameRebate`"
                         :rule="{
                             required: true,
                             message: `${$t('请输入')}`,
