@@ -2,9 +2,9 @@
  * @Author: your name
  * @Date: 2024-08-08 13:54:37
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 18:13:38
+ * @LastEditTime: 2024-08-08 20:14:08
  * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\merchant\smsChannel\index.vue
+ * @FilePath: \kk-merchant-web-vue\src\views\sms\list\index.vue
 -->
 <script lang="tsx" setup>
     import { getSmsChannelConfigConfigDetail, getfindSmsChannelList, postupdateSmsChannelStatus } from '@/api';
@@ -17,11 +17,7 @@
 
     const { hasPermission } = usePermission();
 
-    const params = ref<any>({
-        pageNum: 1,
-        pageSize: 20,
-        smsChannelName: '',
-    });
+    const params = ref<any>({});
 
     const { dataList, tableLoading, getData } = useList<any, Request_API.smsChannelListRes>({
         params,

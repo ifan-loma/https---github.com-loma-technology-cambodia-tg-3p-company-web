@@ -397,14 +397,14 @@
     const smsDataList = ref<any[]>([]);
     const smsConfig = (row: any) => {
         smsDataList.value = [];
-        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.id));
+        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.smsChannelId));
         smsDataList.value.forEach(async (item: any, index: number) => {
             try {
                 row.loading2 = true;
                 const { datas } = await getSmsChannelConfigConfigDetail({
                     params: {
                         merchantId: row.merchantId,
-                        smsChannelId: item.id,
+                        smsChannelId: item.smsChannelId,
                     },
                 });
                 smsDataList.value[index].config = datas;
@@ -490,7 +490,8 @@
             v-model:show="showDetailsModel"
             :curItemdetail="curItemdetail"
             :roleList="roleList"
-            :currencyList="currencyList" />
+            :currencyList="currencyList"
+            :smsChannelList="smsChannelList" />
         <userInfo v-model:show="showInfoModal" :addInfoRes="addInfoRes" />
         <subMerchantList
             v-model:show="showSubMerchantList"

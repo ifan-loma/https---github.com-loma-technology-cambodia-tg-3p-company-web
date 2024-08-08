@@ -8,6 +8,7 @@
         currencyList: any;
         roleList: any;
         payerList: any;
+        smsChannelList: any;
     }
 
     interface Emits {
@@ -169,7 +170,7 @@
                         <n-grid x-gap="30" y-gap="15" :cols="5" v-if="curItemdetail.smsChannel && curItemdetail.smsChannel.length">
                             <n-gi v-for="(item, index) in curItemdetail.smsChannel" :key="index">
                                 <n-tag type="success" class="w-100 justify-center">
-                                    {{ item.name }}
+                                    {{ smsChannelList.find((i: any) => i.smsChannelId === item)?.name }}
                                 </n-tag>
                             </n-gi>
                         </n-grid>

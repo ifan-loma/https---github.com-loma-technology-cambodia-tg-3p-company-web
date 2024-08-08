@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-08-03 17:36:25
+ * @LastEditTime: 2024-08-08 20:13:05
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -266,7 +266,7 @@
             <n-form-item :label="$t('短信通道配置')" path="smsChannels" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.smsChannels">
                     <n-space item-style="display: flex;">
-                        <n-checkbox :value="item.id" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
+                        <n-checkbox :value="item.smsChannelId" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>
