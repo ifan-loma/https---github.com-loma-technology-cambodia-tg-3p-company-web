@@ -1,9 +1,8 @@
 <script lang="tsx" setup>
+    import { geteventAcitivity, updateStatus } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    // import { addModal } from './components';
-    import { deleteEventActivity, geteventAcitivity, updateStatus } from '@/api';
     import { useList, usePermission } from '@/hooks';
+    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
 
     const { hasPermission } = usePermission();
 
@@ -21,14 +20,6 @@
     >({
         params,
         queryMethod: geteventAcitivity,
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: deleteEventActivity,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
-            },
-        ],
     });
 
     const columns: DataTableColumns<Request_API.listEventActivityRes> = [
@@ -36,14 +27,12 @@
             title: t('活动种类'),
             key: 'activityName',
             align: 'center',
-            width: 150,
             fixed: 'left',
         },
         {
             title: t('状态'),
             key: 'isEnabled',
             align: 'center',
-            width: 120,
             render(row: any) {
                 return hasPermission('activity:status') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
@@ -57,56 +46,10 @@
             },
         },
         {
-            title: t('创建人'),
-            key: 'createdBy',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('更新人'),
-            key: 'createdBy',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 200,
-        },
-        {
-            title: t('更新时间'),
-            key: 'updatedTime',
-            align: 'center',
-            width: 200,
-        },
-        {
             title: t('备注'),
             key: 'remarks',
             align: 'center',
-            width: 200,
-            ellipsis: { tooltip: true },
         },
-        // {
-        //     title: t('操作'),
-        //     key: 'index',
-        //     align: 'center',
-        //     width: 100,
-        //     fixed: 'right',
-        //     render(row) {
-        //         return (
-        //             <NSpace justify="center">
-        //                 <IconButton
-        //                     text={t('删除')}
-        //                     icon="ant-design:delete-outlined"
-        //                     type="error"
-        //                     onClick={() => handleMap.delete(row.id)}
-        //                     v-auth="'delete'"
-        //                 />
-        //             </NSpace>
-        //         );
-        //     },
-        // },
     ];
 
     const handleStatus = (row: any) => {
@@ -154,15 +97,8 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <!-- <n-button type="info" @click="handleShowModal()" auth="add">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
-                </template>
-                {{ $t('新增') }}
-            </n-button> -->
         </n-space>
         <CustomdataTable :loading="tableLoading" :pagination="pagination" :columns="columns" :data="dataList" />
-        <!-- <addModal v-model:show="showModel" @getData="getData" /> -->
     </CommonPage>
 </template>
 
