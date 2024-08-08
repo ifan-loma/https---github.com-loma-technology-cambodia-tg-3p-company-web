@@ -2,9 +2,9 @@
  * @Author: your name
  * @Date: 2024-05-23 16:20:56
  * @LastEditors: your name
- * @LastEditTime: 2024-08-03 14:14:16
+ * @LastEditTime: 2024-08-08 13:52:19
  * @Description:
- * @FilePath: \kk-company-web-vue\src\api\apis\activityConfig.ts
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\activityConfig.ts
  */
 import makeRequest from '../../request';
 
@@ -29,8 +29,8 @@ export const updateStatus = makeRequest<null, any>({
 });
 
 // 活动管理列表
-export const geteventAcitivity = makeRequest<Request_API.pageType<Request_API.ActivityRes[]>>({
-    url: PREFIX + 'activity/listEventActivity',
+export const geteventAcitivity = makeRequest({
+    url: PREFIX + 'merchant/active/list',
     method: 'post',
 });
 

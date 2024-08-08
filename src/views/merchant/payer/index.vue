@@ -1,21 +1,18 @@
 <script lang="tsx" setup>
     import { payerList, updatePayerStatus } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList, usePayerSelectList } from '@/hooks';
-    import usePermission from '@/hooks/usePermission';
+    import { useList } from '@/hooks';
     import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
-
-    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.PayerSearchParams>({
-        pageNum: 1,
-        pageSize: 20,
-        providerId: '', //支付商Id
-        payerCode: '', //商户号
-        depositStatus: '', //存款状态
-        withdrawalStatus: '', //提款状态
+    const params = ref({
+        pageNum: 1, //Current page | 当前页
+        pageSize: 20, //Quantity per page | 每页条数
+        payerName: '', //支付商名称 provider name
+        payerCode: '', //支付商编码 provider code
+        depositStatus: '', //存款状态 deposit status
+        withdrawalStatus: '', //提款状态 withdraw status
     });
 
     const STATUS = [
@@ -24,36 +21,22 @@
         { value: 1, label: t('启用') },
     ];
 
-    const { payerSelectList } = usePayerSelectList();
-
-    const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList<
-        Request_API.PayerSearchParams,
-        Request_API.Payer
-    >({
+    const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList({
         params,
         queryMethod: payerList,
     });
 
     const handleStatus = (row: any, paymentType: number) => {
-        if (paymentType === 2 && !hasPermission('withdrawalStatus')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
-            return;
-        }
-        if (paymentType === 1 && !hasPermission('depositStatus')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
-            return;
-        }
-
         let content = '';
         let type = '';
         let isEnabled = false;
         if (paymentType === 2) {
             content = row.withdrawalStatus ? t('您确定要禁用吗') : t('您确定要启用吗');
-            type = row.withdrawalStatus ? 'warning' : 'success';
+            type = row.withdrawalStatus ? 'error' : 'success';
             isEnabled = row.withdrawalStatus ? false : true;
         } else {
             content = row.depositStatus ? t('您确定要禁用吗') : t('您确定要启用吗');
-            type = row.depositStatus ? 'warning' : 'success';
+            type = row.depositStatus ? 'error' : 'success';
             isEnabled = row.depositStatus ? false : true;
         }
 
@@ -65,14 +48,15 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    const params = {
-                        id: row.id,
-                        isEnabled: isEnabled,
-                        paymentType: paymentType,
-                    };
-                    await updatePayerStatus({ params });
+                    await updatePayerStatus({
+                        params: {
+                            id: row.id,
+                            isEnabled: isEnabled,
+                            paymentType: paymentType,
+                        },
+                    });
                     getData();
-                    window.$notification?.success({ title: t('状态已变更'), duration: 1000 });
+                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                 }
@@ -82,14 +66,14 @@
 
     const columns: DataTableColumns<Request_API.Payer> = [
         {
-            title: t('支付商'),
+            title: t('支付商名称'),
             key: 'payerName',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('商户号'),
+            title: t('支付商编码'),
             key: 'payerCode',
             width: 150,
             align: 'center',
@@ -124,32 +108,17 @@
                 );
             },
         },
-
-        {
-            title: t('最后操作人'),
-            key: 'updatedBy',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('最后更新时间'),
-            key: 'updatedTime',
-            align: 'center',
-            width: 200,
-        },
     ];
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付商')">
-                <n-select
-                    class="w-150"
-                    v-model:value="params.providerId"
-                    :options="[{ id: '', payerName: $t('全部') }, ...payerSelectList]"
-                    label-field="payerName"
-                    value-field="id" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付商名称')">
+                <n-input v-model:value="params.payerName" :placeholder="$t('支付商名称')" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付商编码')">
+                <n-input v-model:value="params.payerCode" :placeholder="$t('支付商编码')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('存款状态')">
                 <n-select class="w-150" v-model:value="params.depositStatus" :options="STATUS" />
