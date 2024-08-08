@@ -1,97 +1,133 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
-    import { postOperationLogs } from '~/src/api';
+    import { postVenueProfitLossReport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
-        date: null;
-        type: number;
-        name: string;
+        pageNum: number;
+        pageSize: number;
+        venueId: number;
+        gameCategoryId: number;
+        dateStart: string;
+        dateEnd: string;
+        merchantId: number;
     }
 
     interface responseType {}
 
-    const params = ref<paramsType>({
-        date: null,
-        type: 0,
-        name: '',
+    const params = ref<any>({
+        pageNum: 1,
+        pageSize: 20,
+        dateStart: '',
+        dateEnd: '',
+        venueId: null,
+        gameCategoryId: null,
     });
 
-    const venueTypeOptions = [];
-    const venueNameOptions = [];
-
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable } = useList<paramsType, responseType>({
+    const {
+        tableLoading,
+        showModel,
+        searchLoading,
+        range,
+        resetLoading,
+        pagination,
+        dataList,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+    } = useList<paramsType, responseType>({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: postVenueProfitLossReport,
+        rangeOptions: ['dateStart', 'dateEnd'],
+        totalKey: 'hello',
     });
 
     const columns = [
         {
-            title: t('场馆名称'),
-            key: 'name',
+            title: 'betCount',
+            key: 'betCount',
             align: 'center',
         },
         {
-            title: t('场馆类型'),
-            key: 'type',
+            title: 'betTotalAmount',
+            key: 'betTotalAmount',
             align: 'center',
         },
         {
-            title: t('注单量'),
-            key: 'volume',
-            align: 'center',
-            render(row: any) {
-                return Number(row.volume).toLocaleString();
-            },
-        },
-        {
-            title: t('投注人数'),
-            key: 'name',
+            title: 'bettorNumber',
+            key: 'bettorNumber',
             align: 'center',
         },
         {
-            title: t('投注金额'),
-            key: 'name',
+            title: 'effectiveBetTotalAmount',
+            key: 'effectiveBetTotalAmount',
             align: 'center',
         },
         {
-            title: t('有效投注'),
-            key: 'name',
+            title: 'gameCategoryId',
+            key: 'gameCategoryId',
             align: 'center',
         },
         {
-            title: t('投注盈亏'),
-            key: 'name',
+            title: 'gameCategoryNameCn',
+            key: 'gameCategoryNameCn',
             align: 'center',
         },
         {
-            title: t('场馆费'),
-            key: 'name',
+            title: 'gameCategoryNameEn',
+            key: 'gameCategoryNameEn',
+            align: 'center',
+        },
+        {
+            title: 'totalLossWinAmount',
+            key: 'totalLossWinAmount',
+            align: 'center',
+        },
+        {
+            title: 'venueCode',
+            key: 'venueCode',
+            align: 'center',
+        },
+        {
+            title: 'venueFee',
+            key: 'venueFee',
+            align: 'center',
+        },
+        {
+            title: 'venueFeeLossAmount',
+            key: 'venueFeeLossAmount',
+            align: 'center',
+        },
+        {
+            title: 'venueId',
+            key: 'venueId',
+            align: 'center',
+        },
+        {
+            title: 'venueName',
+            key: 'venueName',
             align: 'center',
         },
     ];
 
-    const tableData = [
-        {
-            name: 'kk体育',
-            type: '体育',
-            volume: '1000000',
-        },
-    ];
+    const handleShowModal = () => {
+        showModel.value = true;
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
-                <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
+                <n-date-picker class="w-320" v-model:value="range" type="datetimerange" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
+            <!-- <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.type" class="w-180" :options="venueTypeOptions" />
             </n-form-item>
             <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.name" class="w-180" :options="venueNameOptions" />
-            </n-form-item>
+            </n-form-item> -->
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
                     <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
@@ -115,8 +151,8 @@
                 </n-space>
             </n-form-item>
         </n-space>
-
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <!-- <Edit v-model:show="showModel" :curItemdetail="curItemdetail" /> -->
     </CommonPage>
 </template>
 
