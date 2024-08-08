@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-08-08 13:54:37
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 17:25:03
+ * @LastEditTime: 2024-08-08 17:26:16
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\smsChannel\index.vue
 -->
@@ -50,7 +50,18 @@
             key: 'encodingCode',
             align: 'center',
         },
-
+        {
+            title: t('参数配置'),
+            key: '',
+            align: 'center',
+            render(row: any) {
+                return (
+                    <NButton type="primary" dashed loading={row.loading1} size="small" onClick={() => smsConfig(row)}>
+                        {{ default: () => t('配置'), icon: () => <TheIcon icon="ant-design:setting-outlined" /> }}
+                    </NButton>
+                );
+            },
+        },
         {
             title: t('状态'),
             key: 'status',
@@ -72,18 +83,6 @@
             key: 'description',
             align: 'center',
             ellipsis: { tooltip: true },
-        },
-        {
-            title: t('配置'),
-            key: '',
-            align: 'center',
-            render(row: any) {
-                return (
-                    <NButton type="primary" dashed loading={row.loading1} size="small" onClick={() => smsConfig(row)}>
-                        {{ default: () => t('配置'), icon: () => <TheIcon icon="ant-design:setting-outlined" /> }}
-                    </NButton>
-                );
-            },
         },
     ];
 
