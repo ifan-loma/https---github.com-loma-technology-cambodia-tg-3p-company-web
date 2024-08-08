@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\commonTemplateComponents\contentConfig.vue
 -->
 <script lang="tsx" setup>
-    import { postfindSysLanguageList } from '~/src/api';
+    import { useLangLabel } from '@/hooks';
 
     interface Props {
         curItemdetail: any;
@@ -17,7 +17,7 @@
     }
 
     const { t } = useI18n();
-    const langList = ref<any[]>([]);
+
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const params = ref({ activeDetails: [] as any[] });
@@ -26,9 +26,11 @@
         emit('update:data', params.value, 'content');
     };
 
+    const { languageList } = useLangLabel();
+
     const generateParamsArray = () => {
         if (props.curItemdetail.activeDetails) {
-            params.value.activeDetails = langList.value.map((item: any) => {
+            params.value.activeDetails = languageList.value.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activeDetails.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -38,7 +40,7 @@
                 };
             });
         } else {
-            params.value.activeDetails = langList.value.map((item: any) => {
+            params.value.activeDetails = languageList.value.map((item: any) => {
                 return {
                     language: item.languageCode,
                     name: item.languageName,
@@ -63,15 +65,15 @@
         validate,
     });
 
-    const getLang = async () => {
-        const { datas } = await postfindSysLanguageList({});
-        langList.value = datas || [];
-        generateParamsArray();
-    };
-
-    onMounted(() => {
-        getLang();
-    });
+    watch(
+        () => languageList.value.length,
+        () => {
+            generateParamsArray();
+        },
+        {
+            immediate: true,
+        },
+    );
 </script>
 
 <template>

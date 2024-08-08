@@ -54,7 +54,7 @@
     const handleEdit = (row: Request_API.activityListResult) => {
         if (!row.activeType) return;
         router.push({
-            path: '/oprations/activityManagement/FoundingActivities',
+            path: '/activity/founding',
             query: { id: row.activeId, activityType: row.activeType },
         });
     };

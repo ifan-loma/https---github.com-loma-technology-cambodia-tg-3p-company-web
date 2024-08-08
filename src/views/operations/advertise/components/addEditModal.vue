@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
-    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLoading, useParams, useAllGameVenueList } from '@/hooks';
     import { type FormRules } from 'naive-ui';
     // import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
 
@@ -21,7 +21,7 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const optionList = ref([]);
+    const optionList = ref<any[]>([]);
 
     const initialParams: Request_API.saveUpdateadvertisementParans = {
         id: null,
@@ -40,6 +40,7 @@
 
     const { t } = useI18n();
     const { loading, setLoading } = useLoading();
+    const { gameVenueList } = useAllGameVenueList();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增'), t('编辑')],
@@ -121,7 +122,7 @@
         initParams();
         range.value = null;
         params.value.carouselCategory = props.carouselCategory;
-        handleRedirectType(1);
+        handleRedirectType(101);
     };
     const _generateParams = async () => {
         await handleRedirectType(params.value.redirectTypeId);
@@ -138,8 +139,8 @@
         if (val === 101) {
             setLoading(true);
             try {
-                const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
-                optionList.value = datas ? datas : [];
+                // const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
+                optionList.value = gameVenueList.value;
                 // const url = props.redirectList.find((item: { id: number }) => item.id === 1)?.redirectBaseUrl ?? '';
                 // optionList.value.forEach((item: any) => {
                 //     item.redirectUrl = url + item.id;
@@ -246,8 +247,8 @@
                         v-model:value="params.redirectBaseUrl"
                         :options="optionList"
                         :loading="loading"
-                        :label-field="params.redirectTypeId === 101 ? 'categoryNameCn' : 'activeName'"
-                        value-field="id" />
+                        :label-field="params.redirectTypeId === 101 ? 'gameVenueNameCn' : 'activeName'"
+                        :value-field="params.redirectTypeId === 101 ? 'gameVenueId' : 'activeId'" />
                     <CustomInput v-else v-model:value="params.redirectBaseUrl" />
                 </n-form-item>
             </div>

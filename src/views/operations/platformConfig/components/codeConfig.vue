@@ -13,8 +13,8 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        turnoverResetSettingValue: null,
-        turnoverMagnificationValue: null,
+        codingZeroPointSetting: null,
+        codingRatio: null,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -23,14 +23,14 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        turnoverResetSettingValue: [{ required: true, message: t('请输入周转率重置设置值'), trigger: ['blur', 'input'], type: 'number' }],
-        turnoverMagnificationValue: [{ required: true, message: t('请输入周转放大倍数值'), trigger: ['blur', 'input'], type: 'number' }],
+        codingZeroPointSetting: [{ required: true, message: t('请输入周转率重置设置值'), trigger: ['blur', 'input'], type: 'number' }],
+        codingRatio: [{ required: true, message: t('请输入周转放大倍数值'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('PLATFORM_CODING_MAGNIFICATION_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('ADD_MOSAIC')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -64,11 +64,11 @@
             </h1>
             <p class="color-#ef9f1d">{{ $t('温馨提示：当用户余额小于当前设置值时，用户剩余打码量清零') }}</p>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('打码清零点设置')" :required="true" path="turnoverResetSettingValue">
-                    <n-input-number v-model:value="params.turnoverResetSettingValue" :showButton="false" />
+                <n-form-item :label="$t('打码清零点设置')" :required="true" path="codingZeroPointSetting">
+                    <n-input-number v-model:value="params.codingZeroPointSetting" :showButton="false" />
                 </n-form-item>
-                <n-form-item :label="$t('打码倍率')" :required="true" path="turnoverMagnificationValue">
-                    <n-input-number v-model:value="params.turnoverMagnificationValue" :showButton="false" />
+                <n-form-item :label="$t('打码倍率')" :required="true" path="codingRatio">
+                    <n-input-number v-model:value="params.codingRatio" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">
