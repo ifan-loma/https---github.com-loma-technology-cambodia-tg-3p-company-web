@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 17:10:19
+ * @LastEditTime: 2024-08-08 18:31:31
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -76,12 +76,6 @@ export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
 export const updateIpWhiteSwitch = makeRequest<any>({
     url: PREFIX + 'ipList/merchant/update/switch',
     method: 'post',
-});
-
-//商家短信通道列表
-export const querySmsChannelAllList = makeRequest({
-    url: PREFIX + 'smsChannelConfig/id/list',
-    method: 'get',
 });
 
 //查询所有的活动类型信息 - all activity list

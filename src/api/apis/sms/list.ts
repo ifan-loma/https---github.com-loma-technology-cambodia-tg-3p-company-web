@@ -2,9 +2,9 @@
  * @Author: your name
  * @Date: 2024-07-30 15:38:54
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 17:19:33
+ * @LastEditTime: 2024-08-08 18:59:07
  * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\smsConfig.ts
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\sms\list.ts
  */
 import makeRequest from '../../request';
 

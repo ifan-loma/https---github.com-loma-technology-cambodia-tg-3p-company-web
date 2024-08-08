@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 17:11:08
+ * @LastEditTime: 2024-08-08 19:04:31
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\index.ts
  */
@@ -14,10 +14,11 @@ export * from './apis/memberManagement';
 export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
 export * from './apis/merchant/merchantLanguageConfig';
-export * from './apis/merchant/smsConfig';
 export * from './apis/oprations';
 export * from './apis/oprations/venueConfig';
 export * from './apis/reportManagement';
 export * from './apis/riskControlManagement';
 export * from './apis/settings';
+export * from './apis/sms/list';
+export * from './apis/sms/smsCode';
 export * from './apis/user';

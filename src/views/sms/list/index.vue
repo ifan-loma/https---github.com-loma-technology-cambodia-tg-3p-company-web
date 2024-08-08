@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-08-08 13:54:37
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 17:26:16
+ * @LastEditTime: 2024-08-08 18:13:38
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\smsChannel\index.vue
 -->
@@ -23,7 +23,7 @@
         smsChannelName: '',
     });
 
-    const { dataList, tableLoading } = useList<any, Request_API.smsChannelListRes>({
+    const { dataList, tableLoading, getData } = useList<any, Request_API.smsChannelListRes>({
         params,
         queryMethod: getfindSmsChannelList,
     });
@@ -31,9 +31,10 @@
     const handleStatus = async (rowData: any) => {
         rowData.loading = true;
         try {
-            await postupdateSmsChannelStatus({ params: { smsChannelId: rowData.smsChannelId, isEnable: Number(!rowData.isEnable) } });
+            await postupdateSmsChannelStatus({ params: { smsChannelId: rowData.smsChannelId, isEnable: rowData.isEnabled ? 0 : 1 } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.isEnable = !rowData.isEnable;
+            rowData.isEnabled = rowData.isEnabled ? 0 : 1;
+            getData();
         } finally {
             rowData.loading = false;
         }
@@ -64,25 +65,19 @@
         },
         {
             title: t('状态'),
-            key: 'status',
+            key: 'isEnabled',
             align: 'center',
             render(row) {
                 return hasPermission('smsChannel:status') ? (
-                    <NSwitch value={row.status} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
+                    <NSwitch value={Boolean(row.isEnabled)} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 ) : (
-                    <NButton text color={row.status ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.status ? t('开启') : t('禁用')) }}
+                    <NButton text color={Boolean(row.isEnabled) ? '#18A058' : '#d03050'}>
+                        {{ default: () => (Boolean(row.isEnabled) ? t('开启') : t('禁用')) }}
                     </NButton>
                 );
             },
-        },
-        {
-            title: t('描述'),
-            key: 'description',
-            align: 'center',
-            ellipsis: { tooltip: true },
         },
     ];
 

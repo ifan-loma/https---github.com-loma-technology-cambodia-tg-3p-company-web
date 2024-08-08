@@ -4,10 +4,10 @@
         getSmsChannelConfigConfigDetail,
         getfindAllMerchant,
         getfindMerchantCompleteData,
+        getfindSmsChannelList,
         getrolesDropDownBox,
         putMerchantupdateStatus,
         queryAllActivityList,
-        querySmsChannelAllList,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
@@ -385,7 +385,7 @@
     const smsChannelList = ref<any[]>([]);
     const getSmsChannelList = async () => {
         try {
-            const { datas } = await querySmsChannelAllList();
+            const { datas } = await getfindSmsChannelList();
             smsChannelList.value = datas as any;
         } catch (err) {
             console.log(err);

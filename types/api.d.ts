@@ -719,7 +719,7 @@ declare namespace Request_API {
         encodingCode: string;
         id: number;
         name: string;
-        status: boolean;
+        isEnabled: number | boolean;
         updatedBy: null;
         updatedTime: string;
         loading?: boolean;
