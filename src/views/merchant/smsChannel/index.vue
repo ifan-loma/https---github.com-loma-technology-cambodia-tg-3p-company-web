@@ -1,9 +1,17 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-08-08 13:54:37
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-08 17:26:16
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\merchant\smsChannel\index.vue
+-->
 <script lang="tsx" setup>
-    import { deleteSmsChannel, getfindSmsChannelList, postupdateSmsChannelStatus } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList, useMerchantsList, usePermission } from '@/hooks';
-    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { addEditModal } from './components';
+    import { getSmsChannelConfigConfigDetail, getfindSmsChannelList, postupdateSmsChannelStatus } from '@/api';
+    import { useList, usePermission } from '@/hooks';
+    import { NButton, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
+    import { SmsConfig } from './components';
 
     const { t } = useI18n();
 
@@ -15,39 +23,17 @@
         smsChannelName: '',
     });
 
-    const {
-        curItemdetail,
-        showModel,
-        dataList,
-        tableLoading,
-        searchLoading,
-        resetLoading,
-        handleMap,
-        handleQuery,
-        handleReset,
-        handleShowModal,
-        getData,
-    } = useList<any, Request_API.smsChannelListRes>({
+    const { dataList, tableLoading } = useList<any, Request_API.smsChannelListRes>({
         params,
         queryMethod: getfindSmsChannelList,
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: deleteSmsChannel,
-                text: '确定要删除SMS渠道吗',
-                successText: '操作成功',
-            },
-        ],
     });
-
-    const { merchantList } = useMerchantsList();
 
     const handleStatus = async (rowData: any) => {
         rowData.loading = true;
         try {
-            await postupdateSmsChannelStatus({ params: { id: rowData.id, status: Number(!rowData.status) } });
+            await postupdateSmsChannelStatus({ params: { smsChannelId: rowData.smsChannelId, isEnable: Number(!rowData.isEnable) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.status = !rowData.status;
+            rowData.isEnable = !rowData.isEnable;
         } finally {
             rowData.loading = false;
         }
@@ -58,22 +44,31 @@
             title: t('短信渠道'),
             key: 'name',
             align: 'center',
-            ellipsis: { tooltip: true },
-            fixed: 'left',
         },
         {
-            title: t('code编码'),
+            title: t('Code编码'),
             key: 'encodingCode',
             align: 'center',
         },
         {
+            title: t('参数配置'),
+            key: '',
+            align: 'center',
+            render(row: any) {
+                return (
+                    <NButton type="primary" dashed loading={row.loading1} size="small" onClick={() => smsConfig(row)}>
+                        {{ default: () => t('配置'), icon: () => <TheIcon icon="ant-design:setting-outlined" /> }}
+                    </NButton>
+                );
+            },
+        },
+        {
             title: t('状态'),
             key: 'status',
-            width: 140,
             align: 'center',
             render(row) {
                 return hasPermission('smsChannel:status') ? (
-                    <NSwitch size="small" value={row.status} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
+                    <NSwitch value={row.status} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 ) : (
@@ -86,91 +81,45 @@
         {
             title: t('描述'),
             key: 'description',
-            width: 200,
             align: 'center',
             ellipsis: { tooltip: true },
         },
-        {
-            title: t('创建人'),
-            key: 'createdBy',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 170,
-        },
-        {
-            title: t('更新人'),
-            key: 'updatedBy',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('更新时间'),
-            key: 'updatedTime',
-            align: 'center',
-            width: 170,
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            fixed: 'right',
-            width: 140,
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(row)}
-                            auth="smsChannel:edit"
-                        />
-                        <IconButton
-                            text={t('删除')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
-                            auth="smsChannel:delete"
-                        />
-                    </NSpace>
-                );
-            },
-        },
     ];
+
+    //短信通道配置
+    const smsShow = ref(false);
+    const smsDataList = ref<any[]>([
+        {
+            config: [],
+            merchantId: '',
+            smsChannelId: '',
+            loading: false,
+        },
+    ]);
+    const smsConfig = async (row: any) => {
+        row.loading1 = true;
+        try {
+            const { datas } = await getSmsChannelConfigConfigDetail({
+                params: {
+                    smsChannelId: row.smsChannelId,
+                    merchantId: row.merchantId,
+                },
+            });
+            smsDataList.value[0].config = datas;
+            smsDataList.value[0].merchantId = row.merchantId;
+            smsDataList.value[0].smsChannelId = row.smsChannelId;
+            smsDataList.value[0].loading = false;
+            smsShow.value = true;
+        } finally {
+            row.loading1 = false;
+        }
+    };
 </script>
 
 <template>
     <CommonPage>
-        <n-space class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('短信渠道')">
-                <CustomInput v-model:value="params.smsChannelName" />
-            </n-form-item>
-            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'smsChannel:query'">
-                <template #icon>
-                    <TheIcon icon="ant-design:search-outlined" />
-                </template>
-                {{ $t('查询') }}
-            </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'smsChannel:query'">
-                <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" />
-                </template>
-                {{ $t('重置') }}
-            </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'smsChannel:add'">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
-            </n-button>
-        </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
-        <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :merchantList="merchantList" />
+        <SmsConfig v-model:show="smsShow" :dataList="smsDataList" />
     </CommonPage>
 </template>
 

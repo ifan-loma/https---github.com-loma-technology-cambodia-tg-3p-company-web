@@ -2,46 +2,34 @@
  * @Author: your name
  * @Date: 2024-07-30 15:38:54
  * @LastEditors: your name
- * @LastEditTime: 2024-08-01 18:10:28
+ * @LastEditTime: 2024-08-08 17:19:33
  * @Description:
- * @FilePath: \kk-company-web-vue\src\api\apis\smsConfig.ts
+ * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\smsConfig.ts
  */
 import makeRequest from '../../request';
 
-const PREFIX = '/api-company-backend/';
+const PREFIX = '/merchant-backend-center/';
 
-// sms channel list - 短信频道列表
-export const getfindSmsChannelList = makeRequest<Request_API.pageType<Request_API.smsChannelManagementRes[]>>({
-    url: PREFIX + 'smsChannel/list',
+// 商家簡訊管道分頁 merchant sms channel pagination
+export const getfindSmsChannelList = makeRequest({
+    url: PREFIX + 'smsChannelConfig/list',
     method: 'get',
 });
 
-// delete sms channel - 删除短信通道
-export const deleteSmsChannel = makeRequest<{}>({
-    url: PREFIX + `smsChannel/deleteSmsChannel`,
-    method: 'delete',
-});
-
-// adding new sms channel - 添加新的短信通道
-export const postaddSmsChannel = makeRequest<null, Partial<Request_API.saveSMSChannelParams>>({
-    url: PREFIX + 'smsChannel/addSmsChannel',
-    method: 'post',
-});
-
-// updating sms channel - 更新短信频道
-export const postupdateSmsChannel = makeRequest<null, Partial<Request_API.saveSMSChannelParams>>({
-    url: PREFIX + 'smsChannel/updateSmsChannel',
-    method: 'post',
-});
-
 //update status of sms channel - 更新短信通道状态
-export const postupdateSmsChannelStatus = makeRequest<null, any>({
-    url: PREFIX + 'smsChannel/updateSmsChannelStatus',
+export const postupdateSmsChannelStatus = makeRequest({
+    url: PREFIX + 'smsChannelConfig/updateStatus',
     method: 'post',
 });
 
-// //sms channel list - 短信频道列表 基本信息(不分页)
-// export const querySmsChannelAllList = makeRequest({
-//     url: PREFIX + 'smsChannel/all/list',
-//     method: 'get',
-// });
+//查询通道详情
+export const getSmsChannelConfigConfigDetail = makeRequest({
+    url: PREFIX + 'smsChannelConfig/configDetail',
+    method: 'get',
+});
+
+//儲存或更新商家配置 save or update merchant config
+export const addOrUpdateSmsChannelConfig = makeRequest({
+    url: PREFIX + 'smsChannelConfig/addOrUpdateSmsChannelConfig',
+    method: 'post',
+});
