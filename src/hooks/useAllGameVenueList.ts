@@ -18,7 +18,7 @@ export default function useAllGameVenueList() {
             const { gameCategoryId, gameCategoryCn } = item;
             let category = acc.find(category => category.key === gameCategoryCn + gameCategoryId);
             if (!category) {
-                category = { key: gameCategoryCn + gameCategoryId, label: gameCategoryCn, children: [] };
+                category = { key: gameCategoryCn + gameCategoryId, label: gameCategoryCn, gameCategoryId, children: [] };
                 acc.push(category);
             }
             item.key = item.gameVenueId;
@@ -27,6 +27,7 @@ export default function useAllGameVenueList() {
             return acc;
         }, []),
     );
+    const gameCategory = computed(() => groupedByCategory.value.map(item => ({ label: item.label, value: item.gameCategoryId })));
 
     const setGameVenueList = gameVenueStore.setGameVenueList;
 
@@ -37,6 +38,7 @@ export default function useAllGameVenueList() {
     return {
         gameVenueList,
         groupedByCategory,
+        gameCategory,
         setGameVenueList,
     };
 }

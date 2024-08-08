@@ -53,6 +53,7 @@
         :single-line="false"
         striped
         flex-height
+        :loading="loading"
         v-bind="$attrs"
         :scroll-x="fixedWidth ? scrollX : undefined"
         :remote="remote"
