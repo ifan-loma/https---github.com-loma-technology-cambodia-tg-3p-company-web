@@ -1,13 +1,13 @@
 <script lang="tsx" setup>
     import {
         deleteMerchant,
+        getSmsChannelConfigConfigDetail,
         getfindAllMerchant,
         getfindMerchantCompleteData,
         getrolesDropDownBox,
         putMerchantupdateStatus,
         queryAllActivityList,
         querySmsChannelAllList,
-        querySmsChannelConfigDetail,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
@@ -401,7 +401,7 @@
         smsDataList.value.forEach(async (item: any, index: number) => {
             try {
                 row.loading2 = true;
-                const { datas } = await querySmsChannelConfigDetail({
+                const { datas } = await getSmsChannelConfigConfigDetail({
                     params: {
                         merchantId: row.merchantId,
                         smsChannelId: item.id,

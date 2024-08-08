@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-08-06 10:54:09
+ * @LastEditTime: 2024-08-08 17:10:19
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -82,18 +82,6 @@ export const updateIpWhiteSwitch = makeRequest<any>({
 export const querySmsChannelAllList = makeRequest({
     url: PREFIX + 'smsChannelConfig/id/list',
     method: 'get',
-});
-
-//merchant sms channel config - 查询商户短信通道配置
-export const querySmsChannelConfigDetail = makeRequest({
-    url: PREFIX + 'smsChannelConfig/configDetail',
-    method: 'get',
-});
-
-//儲存或更新商家配置 save or update merchant config
-export const addOrUpdateSmsChannelConfig = makeRequest({
-    url: PREFIX + 'smsChannelConfig/addOrUpdateSmsChannelConfig',
-    method: 'post',
 });
 
 //查询所有的活动类型信息 - all activity list
