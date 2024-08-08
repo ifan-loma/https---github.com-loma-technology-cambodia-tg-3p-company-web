@@ -135,7 +135,13 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
-                <n-date-picker class="w-320" v-model:value="range" type="datetimerange" clearable @update:formatted-value="handleupdateRange" />
+                <n-date-picker
+                    :default-time="[undefined, '23:59:59']"
+                    class="w-320"
+                    v-model:value="range"
+                    type="datetimerange"
+                    clearable
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.gameCategoryId" class="w-180" :options="gameCategory" />
