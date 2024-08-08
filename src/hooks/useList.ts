@@ -26,6 +26,7 @@ export default function useList<T, k, U = any>({
     handleOptions,
     isInit = true,
     totalKey,
+    subtotalKey,
 }: {
     params: Ref<paramsType<T>>;
     isInit?: boolean;
@@ -34,6 +35,7 @@ export default function useList<T, k, U = any>({
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
     totalKey?: string;
+    subtotalKey?: string;
 }) {
     const initData = cloneDeep(params.value);
 
@@ -49,6 +51,7 @@ export default function useList<T, k, U = any>({
     const showModel = ref(false);
     const handleMap: any = {};
     const total = ref<U>();
+    const subtotal = ref<U>();
 
     const pagination = reactive({
         page: 1,
@@ -80,6 +83,10 @@ export default function useList<T, k, U = any>({
             });
             if (params.value.pageNum) {
                 //分页
+                if (subtotalKey) {
+                    subtotal.value = datas[subtotalKey];
+                    console.log(subtotal.value);
+                }
                 if (totalKey) {
                     dataList.value = datas.pageResult.data;
                     pagination.itemCount = datas.pageResult.count;
@@ -195,6 +202,7 @@ export default function useList<T, k, U = any>({
         curItemdetail,
         handleMap,
         total,
+        subtotal,
         rowKey,
         getData,
         handleQuery,

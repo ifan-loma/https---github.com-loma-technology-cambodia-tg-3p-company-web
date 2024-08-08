@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-    import { useList } from '@/hooks';
+    import { useList, useAllGameVenueList } from '@/hooks';
     import { postVenueProfitLossReport } from '@/api';
     const { t } = useI18n();
+    const { gameCategory, gameVenueList } = useAllGameVenueList();
 
     interface paramsType {
         pageNum: number;
@@ -36,98 +37,123 @@
         handleReset,
         handleExporttable,
         handleupdateRange,
+        subtotal,
+        total,
     } = useList<paramsType, responseType>({
         params,
         queryMethod: postVenueProfitLossReport,
         rangeOptions: ['dateStart', 'dateEnd'],
-        totalKey: 'hello',
+        subtotalKey: 'companyVenueWinCurrentVo',
+        totalKey: 'companyVenueWinManyVo',
+    });
+
+    const _gameVenueList = computed(() => {
+        return gameVenueList.value.filter(item => item.gameCategoryId == params.value.gameCategoryId);
     });
 
     const columns = [
         {
-            title: 'betCount',
-            key: 'betCount',
+            title: t('场馆名称'),
+            key: 'venueName',
             align: 'center',
         },
         {
-            title: 'betTotalAmount',
-            key: 'betTotalAmount',
-            align: 'center',
-        },
-        {
-            title: 'bettorNumber',
-            key: 'bettorNumber',
-            align: 'center',
-        },
-        {
-            title: 'effectiveBetTotalAmount',
-            key: 'effectiveBetTotalAmount',
-            align: 'center',
-        },
-        {
-            title: 'gameCategoryId',
-            key: 'gameCategoryId',
-            align: 'center',
-        },
-        {
-            title: 'gameCategoryNameCn',
+            title: t('场馆类型'),
             key: 'gameCategoryNameCn',
             align: 'center',
         },
         {
-            title: 'gameCategoryNameEn',
-            key: 'gameCategoryNameEn',
+            title: t('注单量'),
+            key: 'betCount',
             align: 'center',
         },
         {
-            title: 'totalLossWinAmount',
+            title: t('投注人数'),
+            key: 'bettorNumber',
+            align: 'center',
+        },
+        {
+            title: t('投注金额'),
+            key: 'betTotalAmount',
+            align: 'center',
+        },
+        {
+            title: t('有效投注'),
+            key: 'effectiveBetTotalAmount',
+            align: 'center',
+        },
+        {
+            title: t('投注盈亏'),
             key: 'totalLossWinAmount',
             align: 'center',
         },
         {
-            title: 'venueCode',
-            key: 'venueCode',
-            align: 'center',
-        },
-        {
-            title: 'venueFee',
-            key: 'venueFee',
-            align: 'center',
-        },
-        {
-            title: 'venueFeeLossAmount',
+            title: t('场馆费'),
             key: 'venueFeeLossAmount',
-            align: 'center',
-        },
-        {
-            title: 'venueId',
-            key: 'venueId',
-            align: 'center',
-        },
-        {
-            title: 'venueName',
-            key: 'venueName',
             align: 'center',
         },
     ];
 
+    const summary = () => {
+        return [
+            {
+                venueName: { value: [h('span', t('小计'))] },
+                gameCategoryNameCn: { value: h('span', '-') },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
+                betTotalAmount: { value: h('span', subtotal.value.betTotalAmount) },
+                effectiveBetTotalAmount: { value: h('span', subtotal.value.effectiveBetTotalAmount) },
+                totalLossWinAmount: { value: h('span', subtotal.value.totalLossWinAmount) },
+                venueFeeLossAmount: { value: h('span', subtotal.value.venueFeeLossAmount) },
+            },
+            {
+                venueName: { value: [h('span', t('总计'))] },
+                gameCategoryNameCn: { value: h('span', '-') },
+                betCount: { value: h('span', total.value.betCount) },
+                bettorNumber: { value: h('span', total.value.bettorNumber) },
+                betTotalAmount: { value: h('span', total.value.betTotalAmount) },
+                effectiveBetTotalAmount: { value: h('span', total.value.effectiveBetTotalAmount) },
+                totalLossWinAmount: { value: h('span', total.value.totalLossWinAmount) },
+                venueFeeLossAmount: { value: h('span', total.value.venueFeeLossAmount) },
+            },
+        ];
+    };
+
     const handleShowModal = () => {
         showModel.value = true;
     };
+
+    watch(
+        () => params.value.gameCategoryId,
+        () => {
+            params.value.venueId = null;
+        },
+    );
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
-                <n-date-picker class="w-320" v-model:value="range" type="datetimerange" clearable @update:formatted-value="handleupdateRange" />
+                <n-date-picker
+                    :default-time="[undefined, '23:59:59']"
+                    class="w-320"
+                    v-model:value="range"
+                    type="datetimerange"
+                    clearable
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <!-- <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
-                <n-select v-model:value="params.type" class="w-180" :options="venueTypeOptions" />
+            <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
+                <n-select v-model:value="params.gameCategoryId" class="w-180" :options="gameCategory" />
             </n-form-item>
             <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false" label-placement="left">
-                <n-select v-model:value="params.name" class="w-180" :options="venueNameOptions" />
-            </n-form-item> -->
+                <n-select
+                    v-model:value="params.venueId"
+                    class="w-180"
+                    :options="_gameVenueList"
+                    label-field="gameVenueNameCn"
+                    value-field="gameVenueId" />
+            </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
                     <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
@@ -151,7 +177,7 @@
                 </n-space>
             </n-form-item>
         </n-space>
-        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
         <!-- <Edit v-model:show="showModel" :curItemdetail="curItemdetail" /> -->
     </CommonPage>
 </template>

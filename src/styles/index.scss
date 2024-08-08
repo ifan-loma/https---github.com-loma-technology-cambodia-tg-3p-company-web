@@ -102,7 +102,7 @@ body {
     .n-data-table-tr {
         &:nth-last-child(2).n-data-table-tr--summary {
             position: sticky;
-            bottom  : 38px;
+            bottom  : 33px;
             z-index : 2;
         }
 
@@ -131,6 +131,7 @@ body {
 .fade-leave-to {
     opacity: 0;
 }
+
 .dark {
     .n-data-table-td--last-row {
         border-bottom: 1px solid #2d2d30 !important;
