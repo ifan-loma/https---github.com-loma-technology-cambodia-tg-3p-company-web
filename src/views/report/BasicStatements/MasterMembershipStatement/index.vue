@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postMemberGeneralReportPage } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
@@ -10,12 +10,14 @@
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
     const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        memberId: 0,
+        vipLevel: 0,
+        memberAccount: '',
+        dateStart: '',
+        dateEnd: '',
     });
     const dataType = ref('today');
 
@@ -39,74 +41,75 @@
         handleExporttable,
     } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postMemberGeneralReportPage,
+        rangeOptions: ['dateStart', 'dateEnd'],
+        totalKey: 'memberGeneralReportSummaryVo',
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
             title: t('会员账号'),
-            key: 'operationPageName',
+            key: 'memberAccount',
             align: 'center',
         },
         {
             title: t('VIP等级'),
-            key: 'operationType',
+            key: 'vipLevel',
             align: 'center',
         },
         {
             title: t('基层代理'),
-            key: 'operationDescription',
+            key: 'baseProxy',
             align: 'center',
         },
         {
             title: t('投注次数'),
-            key: 'operated',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('投注金额'),
-            key: 'operationTime',
+            key: 'betCount',
             align: 'center',
         },
         {
             title: t('有效投注金额'),
-            key: 'operationBefore',
+            key: 'betEffectiveAmount',
             align: 'center',
         },
         {
             title: t('用户输赢'),
-            key: 'operationAfter',
+            key: 'bonusAmount',
             align: 'center',
         },
         {
             title: t('洗码金额'),
-            key: 'remark',
+            key: 'memberAccount',
             align: 'center',
         },
         {
             title: t('人人代佣金'),
-            key: 'remark',
+            key: 'memberId',
             align: 'center',
         },
         {
             title: t('提款手续费'),
-            key: 'remark',
+            key: 'p2PCommissionAmount',
             align: 'center',
         },
         {
             title: t('充值金额'),
-            key: 'remark',
+            key: 'rechargeAmount',
             align: 'center',
         },
         {
             title: t('提款金额'),
-            key: 'remark',
+            key: 'userWinLossAmount',
             align: 'center',
         },
         {
             title: t('红利'),
-            key: 'remark',
+            key: 'washAmount',
             align: 'center',
         },
     ];

@@ -139,7 +139,7 @@
                     :default-time="[undefined, '23:59:59']"
                     class="w-320"
                     v-model:value="range"
-                    type="datetimerange"
+                    type="daterange"
                     clearable
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
