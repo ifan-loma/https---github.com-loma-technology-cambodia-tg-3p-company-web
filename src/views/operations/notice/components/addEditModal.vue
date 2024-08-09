@@ -91,8 +91,8 @@
 
     const recipientType = [
         { value: 0, label: t('全部') },
-        { value: 1, label: t('会员') },
-        { value: 2, label: t('代理') },
+        { value: 7, label: t('会员') },
+        { value: 6, label: t('代理') },
     ];
 </script>
 <template>

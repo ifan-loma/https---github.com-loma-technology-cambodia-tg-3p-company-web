@@ -130,6 +130,9 @@
                 ellipsis: {
                     tooltip: true,
                 },
+                render(row) {
+                    return row.content.replace(/<[^>]*>/g, '');
+                },
             },
             {
                 title: t('状态'),
