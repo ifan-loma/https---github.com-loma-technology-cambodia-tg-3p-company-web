@@ -80,7 +80,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('日期')" path="date" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('统计日期')" path="date" label-placement="left" :show-feedback="false">
                 <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
 
