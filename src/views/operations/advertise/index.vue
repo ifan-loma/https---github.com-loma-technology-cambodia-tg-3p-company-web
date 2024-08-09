@@ -155,11 +155,11 @@
         },
         {
             title: t('跳转目标'),
-            key: 'redirectUrl',
+            key: 'redirectTypeId',
             width: 120,
             align: 'center',
-            ellipsis: {
-                tooltip: true,
+            render(row) {
+                return redirectList.value.filter(item => item.id === row.redirectTypeId)[0]?.redirectTypeName || '-';
             },
         },
         {
@@ -262,7 +262,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <n-space inline>
             <n-tabs type="line" animated :on-update:value="change">
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.id" :tab="tab.label"></n-tab-pane>
             </n-tabs>

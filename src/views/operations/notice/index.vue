@@ -241,7 +241,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-20">
+        <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('标题')">
                 <CustomInput v-model:value="params.title" />
             </n-form-item>
