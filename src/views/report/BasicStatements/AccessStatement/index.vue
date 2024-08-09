@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postOperationLogs } from '~/src/api';
+    import { postDepositTakePage } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
@@ -14,91 +14,129 @@
 
     interface responseType {}
 
-    const params = ref<paramsType>({
-        date: null,
-        type: 0,
-        name: '',
-        min: '',
-        max: '',
+    const params = ref<any>({
+        pageNum: 1,
+        pageSize: 20,
+        searchDateStart: '',
+        searchDateEnd: '',
+        userType: 0,
     });
 
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable } = useList<paramsType, responseType>({
+    const {
+        tableLoading,
+        dataList,
+        total,
+        subtotal,
+        range,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+    } = useList<paramsType, responseType>({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: postDepositTakePage,
+        totalKey: 'merchantDepositTakeAnyVo',
+        subtotalKey: 'merchantDepositTakeCurrentVo',
+        rangeOptions: ['searchDateStart', 'searchDateEnd'],
     });
 
     const columns = [
         {
             title: t('日期'),
-            key: 'name',
+            key: 'depositTakeTime',
             align: 'center',
         },
         {
             title: t('存款人数'),
-            key: 'type',
+            key: 'depositMemberCount',
             align: 'center',
         },
         {
             title: t('存款次数'),
-            key: 'volume',
+            key: 'depositCount',
             align: 'center',
         },
         {
             title: t('存款总额'),
-            key: 'name',
+            key: 'depositTotalAmount',
             align: 'center',
         },
         {
             title: t('取款人数'),
-            key: 'name',
+            key: 'takeMemberCount',
             align: 'center',
         },
         {
             title: t('大额取款人数'),
-            key: 'name',
+            key: 'takeBigMemberCount',
             align: 'center',
         },
         {
             title: t('取款次数'),
-            key: 'name',
+            key: 'takeCount',
             align: 'center',
         },
         {
             title: t('大额取款次'),
-            key: 'name',
+            key: 'takeBigCount',
             align: 'center',
         },
         {
             title: t('大额取款金额'),
-            key: 'name',
+            key: 'takeBigAmount',
             align: 'center',
         },
         {
             title: t('取款总额'),
-            key: 'name',
+            key: 'takeTotalAmount',
             align: 'center',
         },
         {
             title: t('存取差'),
-            key: 'name',
+            key: 'depositTakeDiffAmount',
             align: 'center',
         },
     ];
 
-    const tableData = [
-        {
-            name: 'kk体育',
-            type: '体育',
-            volume: '1000000',
-        },
-    ];
+    const summary = () => {
+        return [
+            {
+                depositTakeTime: { value: [h('span', t('小计'))] },
+                depositMemberCount: { value: h('span', subtotal.value.depositMemberCount) },
+                depositCount: { value: h('span', subtotal.value.depositCount) },
+                depositTotalAmount: { value: h('span', subtotal.value.depositTotalAmount) },
+                takeMemberCount: { value: h('span', subtotal.value.takeMemberCount) },
+                takeBigMemberCount: { value: h('span', subtotal.value.takeBigMemberCount) },
+                takeCount: { value: h('span', subtotal.value.takeCount) },
+                takeBigCount: { value: h('span', subtotal.value.takeBigCount) },
+                takeBigAmount: { value: h('span', subtotal.value.takeBigAmount) },
+                depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
+            },
+            {
+                depositTakeTime: { value: [h('span', t('总计'))] },
+                depositMemberCount: { value: h('span', total.value.depositMemberCount) },
+                depositCount: { value: h('span', total.value.depositCount) },
+                depositTotalAmount: { value: h('span', total.value.depositTotalAmount) },
+                takeMemberCount: { value: h('span', total.value.takeMemberCount) },
+                takeBigMemberCount: { value: h('span', total.value.takeBigMemberCount) },
+                takeCount: { value: h('span', total.value.takeCount) },
+                takeBigCount: { value: h('span', total.value.takeBigCount) },
+                takeBigAmount: { value: h('span', total.value.takeBigAmount) },
+                takeTotalAmount: { value: h('span', total.value.takeTotalAmount) },
+                depositTakeDiffAmount: { value: h('span', total.value.depositTakeDiffAmount) },
+            },
+        ];
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('日期')" path="date" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
+                <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
@@ -124,7 +162,7 @@
             </n-form-item>
         </n-space>
 
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
 
