@@ -1,100 +1,87 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postOperationLogs } from '~/src/api';
+    import { postMemberDailyProfitLossPage } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
-        date: null;
-        type: number;
-        name: string;
-        min: string;
-        max: string;
+        pageNum: number;
+        pageSize: number;
+        betDateStart: string;
+        betDateEnd: string;
     }
 
     interface responseType {}
 
     const params = ref<paramsType>({
-        date: null,
-        type: 0,
-        name: '',
-        min: '',
-        max: '',
+        pageNum: 1,
+        pageSize: 20,
+        betDateStart: '',
+        betDateEnd: '',
     });
 
-    const venueTypeOptions = [];
-
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable } = useList<paramsType, responseType>({
-        params,
-        queryMethod: postOperationLogs,
-    });
+    const { tableLoading, searchLoading, range, dataList, resetLoading, pagination, handleQuery, handleReset, handleExporttable, handleupdateRange } =
+        useList<paramsType, responseType>({
+            params,
+            queryMethod: postMemberDailyProfitLossPage,
+            rangeOptions: ['betDateStart', 'betDateEnd'],
+            totalKey: 'memberDailyProfitLossTotalVo',
+        });
 
     const columns = [
         {
             title: t('日期'),
-            key: 'name',
+            key: 'dateTimeDay',
             align: 'center',
         },
         {
             title: t('总优惠'),
-            key: 'type',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('总返水'),
-            key: 'volume',
+            key: 'backAmount',
             align: 'center',
         },
         {
             title: t('其他调整'),
-            key: 'name',
+            key: 'betCount',
             align: 'center',
         },
         {
             title: t('投注人数'),
-            key: 'name',
+            key: 'betEffectiveAmount',
             align: 'center',
         },
         {
             title: t('投注量'),
-            key: 'name',
+            key: 'betVolume',
             align: 'center',
         },
         {
             title: t('投注金额'),
-            key: 'name',
+            key: 'betWinLossAmount',
             align: 'center',
         },
         {
             title: t('有效投注'),
-            key: 'name',
+            key: 'discountAmount',
             align: 'center',
         },
         {
             title: t('净盈亏'),
-            key: 'name',
+            key: 'otherAmount',
             align: 'center',
         },
     ];
-
-    const tableData = [
-        {
-            name: 'kk体育',
-            type: '体育',
-            volume: '1000000',
-        },
-    ];
-
-    const viewdetail = (row: any) => {
-        console.log(row);
-    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('日期')" path="date" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
+            <n-form-item :label="$t('统计日期')" path="date" label-placement="left" :show-feedback="false">
+                <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
 
             <n-form-item label-placement="left" :show-feedback="false">
@@ -120,8 +107,7 @@
                 </n-space>
             </n-form-item>
         </n-space>
-
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
 
