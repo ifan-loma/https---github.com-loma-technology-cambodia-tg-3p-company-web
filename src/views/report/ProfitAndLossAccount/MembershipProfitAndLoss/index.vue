@@ -23,37 +23,52 @@
 
     interface responseType {}
 
-    const params = ref<paramsType>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         betDateStart: '',
         betDateEnd: '',
-        betCountMin: 0,
-        betCountMax: 0,
-        betWinAmountMin: 0,
-        betWinAmountMax: 0,
-        memberId: 0,
+        betCountMin: null,
+        betCountMax: null,
+        betWinAmountMin: null,
+        betWinAmountMax: null,
+        memberId: null,
         memberAccount: '',
-        betAmountMin: 0,
-        betAmountMax: 0,
-        netWinAmountMin: 0,
-        netWinAmountMax: 0,
+        betAmountMin: null,
+        betAmountMax: null,
+        netWinAmountMin: null,
+        netWinAmountMax: null,
     });
 
-    const venueTypeOptions = [];
+    function onlyAllowNumber(value: string) {
+        return !value || /^\d+$/.test(value);
+    }
 
-    const { tableLoading, dataList, range, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable, handleupdateRange } =
-        useList<paramsType, responseType>({
-            params,
-            queryMethod: postMemberProfitLossPage,
-            totalKey: 'memberProfitLossSumVo',
-            rangeOptions: ['betDateStart', 'betDateEnd'],
-        });
+    const {
+        tableLoading,
+        subtotal,
+        total,
+        dataList,
+        range,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+    } = useList<paramsType, responseType>({
+        params,
+        queryMethod: postMemberProfitLossPage,
+        totalKey: 'memberProfitLossSumVo',
+        subtotalKey: 'memberProfitLossCurrentVo',
+        rangeOptions: ['betDateStart', 'betDateEnd'],
+    });
 
     const columns = [
         {
             title: t('会员账号'),
-            key: 'memberId',
+            key: 'memberName',
             align: 'center',
             render(row: any) {
                 return [
@@ -81,27 +96,27 @@
         },
         {
             title: t('注单量'),
-            key: 'betAmount',
+            key: 'discountAmount',
             align: 'center',
         },
         {
             title: t('投注金额'),
-            key: 'betEffectiveAmount',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('有效投注'),
-            key: 'betWinLossAmount',
+            key: 'betEffectiveAmount',
             align: 'center',
         },
         {
             title: t('投注盈亏'),
-            key: 'backAmount',
+            key: 'betWinLossAmount',
             align: 'center',
         },
         {
             title: t('返水金额'),
-            key: 'discountAmount',
+            key: 'backAmount',
             align: 'center',
         },
         {
@@ -119,6 +134,35 @@
     const viewdetail = (row: any) => {
         console.log(row);
     };
+
+    const summary = () => {
+        return [
+            {
+                memberName: { value: [h('span', t('小计'))] },
+                vipLevel: { value: h('span', subtotal.value.vipLevel) },
+                accountStatus: { value: h('span', subtotal.value.accountStatus) },
+                discountAmount: { value: h('span', subtotal.value.discountAmount) },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
+                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
+                betWinLossAmount: { value: h('span', subtotal.value.betWinLossAmount) },
+                backAmount: { value: h('span', subtotal.value.backAmount) },
+                otherAmount: { value: h('span', subtotal.value.otherAmount) },
+                netAmount: { value: h('span', subtotal.value.netAmount) },
+            },
+            {
+                memberName: { value: [h('span', t('总计'))] },
+                vipLevel: { value: h('span', total.value.vipLevel) },
+                accountStatus: { value: h('span', total.value.accountStatus) },
+                discountAmount: { value: h('span', total.value.discountAmount) },
+                betAmount: { value: h('span', total.value.betAmount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
+                backAmount: { value: h('span', total.value.backAmount) },
+                otherAmount: { value: h('span', total.value.otherAmount) },
+                netAmount: { value: h('span', total.value.netAmount) },
+            },
+        ];
+    };
 </script>
 
 <template>
@@ -129,33 +173,33 @@
             </n-form-item>
             <n-form-item :label="$t('注单量')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betCountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betCountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('投注盈亏')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('会员账号')" path="type" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" :options="venueTypeOptions" />
+                <n-input class="!w-160" v-model:value="params.memberAccount" />
             </n-form-item>
             <n-form-item :label="$t('投注金额')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.betAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('净盈亏')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.netWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" />
+                    <n-input class="!w-160" v-model:value="params.netWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
@@ -181,7 +225,7 @@
                 </n-space>
             </n-form-item>
         </n-space>
-        <CustomdataTable :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
 
