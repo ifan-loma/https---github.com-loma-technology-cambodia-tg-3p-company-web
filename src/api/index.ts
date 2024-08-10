@@ -2,10 +2,11 @@
  * @Author: your name
  * @Date: 2024-03-02 16:15:00
  * @LastEditors: your name
- * @LastEditTime: 2024-08-08 19:04:31
+ * @LastEditTime: 2024-08-09 11:44:04
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\index.ts
  */
+export * from '@/api/apis/payer/list';
 export * from './apis/agent';
 export * from './apis/fundsManagement';
 export * from './apis/game';

@@ -110,7 +110,7 @@
         params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
         params.value.gameVenues = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
         params.value.currency = props.curItemdetail.currencyId;
-        params.value.merchantAccount = props.curItemdetail.merchantAccount.slice(1);
+        params.value.merchantAccount = props.curItemdetail.merchantAccount;
         params.value.roleId = Number(props.curItemdetail.roleId);
         params.value.providerIds = props.curItemdetail?.providerIds || [];
         params.value.activities = props.curItemdetail?.activities || [];
@@ -154,7 +154,7 @@
             //默认短信通道全选
             props.smsChannelList &&
                 props.smsChannelList.forEach((v: any) => {
-                    params.value.smsChannels?.push(v.id);
+                    params.value.smsChannels?.push(v.smsChannelId);
                 });
             //默认活动全选
             props.activityList &&
