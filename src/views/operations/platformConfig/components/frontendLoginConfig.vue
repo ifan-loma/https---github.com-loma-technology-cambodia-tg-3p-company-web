@@ -74,7 +74,7 @@
                             </n-form-item>
                             <n-checkbox-group v-model:value="params.accountLoginType">
                                 <n-space>
-                                    <n-checkbox value="0" disabled>
+                                    <n-checkbox value="0" :disabled="params.mobileLoginActive">
                                         {{ $t('密码') }}
                                     </n-checkbox>
                                     <n-checkbox value="1" :disabled="!params.accountLoginActive || !params.accountLoginType.includes('0')">

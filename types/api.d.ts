@@ -1324,7 +1324,7 @@ declare namespace Request_API {
         removedTime: string;
         isRedirect: boolean;
         redirectTypeId: number;
-        redirectBaseUrl: string | null;
+        redirectUrl: string | null | number;
         carouselImagePath: string;
         status: number;
         carouselCategory: number;

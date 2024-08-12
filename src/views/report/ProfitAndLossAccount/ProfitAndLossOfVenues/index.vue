@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { useList, useAllGameVenueList } from '@/hooks';
-    import { postVenueProfitLossReport } from '@/api';
+    import { postVenueProfitLossReport, exportVenueProfitLossReport } from '@/api';
     const { t } = useI18n();
     const { gameCategory, gameVenueList } = useAllGameVenueList();
 
@@ -39,12 +39,14 @@
         handleupdateRange,
         subtotal,
         total,
+        exportLoading,
     } = useList<paramsType, responseType>({
         params,
         queryMethod: postVenueProfitLossReport,
         rangeOptions: ['dateStart', 'dateEnd'],
         subtotalKey: 'companyVenueWinCurrentVo',
         totalKey: 'companyVenueWinManyVo',
+        exportMethod: exportVenueProfitLossReport,
     });
 
     const _gameVenueList = computed(() => {
@@ -139,7 +141,7 @@
                     :default-time="[undefined, '23:59:59']"
                     class="w-320"
                     v-model:value="range"
-                    type="datetimerange"
+                    type="daterange"
                     clearable
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
@@ -168,7 +170,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('场馆盈亏') + '.xlsx')" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>

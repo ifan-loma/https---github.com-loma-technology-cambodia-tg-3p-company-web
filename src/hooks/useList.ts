@@ -25,12 +25,14 @@ export default function useList<T, k, U = any>({
     rangeOptions,
     handleOptions,
     isInit = true,
+    exportMethod,
     totalKey,
     subtotalKey,
 }: {
     params: Ref<paramsType<T>>;
     isInit?: boolean;
     queryMethod: Function;
+    exportMethod?: Function;
     key?: string;
     rangeOptions?: string[];
     handleOptions?: handleOptions[];
@@ -132,9 +134,12 @@ export default function useList<T, k, U = any>({
     };
 
     const handleExporttable = async (fileName: string) => {
+        if (!exportMethod) return;
+
         exportLoading.value = true;
         try {
-            handleExport(dataList.value, fileName);
+            const { datas } = await exportMethod({ params: params.value });
+            handleExport(datas, fileName);
         } finally {
             exportLoading.value = false;
         }
