@@ -6,3 +6,8 @@ export const postBetRecordPage = makeRequest({
     url: PREFIX + 'report/betRecordPage',
     method: 'post',
 });
+
+export const exportBetRecordReportExport = makeRequest({
+    url: PREFIX + 'report/betRecordReportExport',
+    method: 'post',
+});

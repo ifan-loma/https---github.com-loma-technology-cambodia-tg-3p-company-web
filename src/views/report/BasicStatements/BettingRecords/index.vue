@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postBetRecordPage } from '@/api';
+    import { postBetRecordPage, exportBetRecordReportExport } from '@/api';
     import { useList } from '@/hooks';
     import { type DataTableColumns } from 'naive-ui';
 
@@ -11,7 +11,7 @@
         memberName: '',
         memberNameThird: '',
         betNo: '',
-        venueCode: '',
+        venueCode: 'AG',
         gameCategoryId: null,
         gameId: null,
         betOrderStatus: null,
@@ -42,6 +42,7 @@
         queryMethod: postBetRecordPage,
         rangeOptions: ['dateStart', 'dateEnd'],
         totalKey: 'gameBetStatisticsVo',
+        exportMethod: exportBetRecordReportExport,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
