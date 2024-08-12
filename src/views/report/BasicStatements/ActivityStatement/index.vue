@@ -36,7 +36,7 @@
         handleupdateRange,
         handleReset,
         getData,
-        handleExporttable
+        handleExporttable,
     } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
         queryMethod: postActivityReportPage,
@@ -225,7 +225,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('活动报表'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

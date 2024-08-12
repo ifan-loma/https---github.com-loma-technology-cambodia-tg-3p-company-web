@@ -10,4 +10,5 @@ export const postMemberGeneralReportPage = makeRequest({
 export const exportMemberGeneralReportExport = makeRequest({
     url: PREFIX + 'report/getMemberGeneralReportExport',
     method: 'post',
+    isExport: true,
 });

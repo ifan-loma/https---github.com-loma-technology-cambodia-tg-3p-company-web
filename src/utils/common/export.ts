@@ -59,7 +59,7 @@ export function handleExport(content: any, customFileName: string) {
     const blob = new Blob([content], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8',
     });
-    const filename = customFileName + '.xlsx';
+    const filename = customFileName;
     const URL = window.URL || window.webkitURL;
     const objectUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');

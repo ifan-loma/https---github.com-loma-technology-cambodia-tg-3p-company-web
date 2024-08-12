@@ -10,4 +10,5 @@ export const postMemberDailyProfitLossPage = makeRequest({
 export const exportMemberDailyProfitLossExport = makeRequest({
     url: PREFIX + 'report/getMemberDailyProfitLossExport',
     method: 'post',
+    isExport: true,
 });

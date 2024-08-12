@@ -110,7 +110,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('每日盈亏'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>

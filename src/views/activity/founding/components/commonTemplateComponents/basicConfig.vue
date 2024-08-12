@@ -71,7 +71,7 @@
             header: {
                 name: t('会员账号（请逐行输入会员账号）'),
             },
-            filename: `${t('活动会员模板')}.xlsx`,
+            filename: `${t('活动会员模板')}`,
             json2sheetOpts: {
                 header: ['name'],
             },

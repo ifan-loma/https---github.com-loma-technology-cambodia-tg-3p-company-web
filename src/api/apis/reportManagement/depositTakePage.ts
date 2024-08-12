@@ -10,4 +10,5 @@ export const postDepositTakePage = makeRequest({
 export const exportDepositTakePageExport = makeRequest({
     url: PREFIX + 'report/depositTakePageExport',
     method: 'post',
+    isExport: true,
 });

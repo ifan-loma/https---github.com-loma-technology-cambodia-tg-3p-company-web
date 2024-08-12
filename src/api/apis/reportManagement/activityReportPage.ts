@@ -10,4 +10,5 @@ export const postActivityReportPage = makeRequest({
 export const exportActivityReportExport = makeRequest({
     url: PREFIX + 'report/getActivityReportExport',
     method: 'post',
+    isExport: true,
 });

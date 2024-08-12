@@ -10,4 +10,5 @@ export const postProxyReconciliationPage = makeRequest({
 export const exportProxyReconciliationExport = makeRequest({
     url: PREFIX + 'report/getProxyReconciliationExport',
     method: 'post',
+    isExport: true,
 });
