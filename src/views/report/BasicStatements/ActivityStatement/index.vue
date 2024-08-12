@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postActivityReportPage } from '@/api';
+    import { postActivityReportPage, exportActivityReportExport } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
     import { NTag, type DataTableColumns } from 'naive-ui';
@@ -24,14 +24,25 @@
     }));
     const timeIndex = ref(null);
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        exportLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        getData,
+        handleExporttable
+    } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
         queryMethod: postActivityReportPage,
         rangeOptions: ['betDateStart', 'betDateEnd'],
         totalKey: 'activityReportSummaryVo',
+        exportMethod: exportActivityReportExport,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
@@ -214,7 +225,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

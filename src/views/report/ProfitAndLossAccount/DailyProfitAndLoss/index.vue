@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postMemberDailyProfitLossPage } from '@/api';
+    import { postMemberDailyProfitLossPage, exportMemberDailyProfitLossExport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
@@ -20,13 +20,25 @@
         betDateEnd: '',
     });
 
-    const { tableLoading, searchLoading, range, dataList, resetLoading, pagination, handleQuery, handleReset, handleExporttable, handleupdateRange } =
-        useList<paramsType, responseType>({
-            params,
-            queryMethod: postMemberDailyProfitLossPage,
-            rangeOptions: ['betDateStart', 'betDateEnd'],
-            totalKey: 'memberDailyProfitLossTotalVo',
-        });
+    const {
+        tableLoading,
+        searchLoading,
+        range,
+        dataList,
+        resetLoading,
+        pagination,
+        exportLoading,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+    } = useList<paramsType, responseType>({
+        params,
+        queryMethod: postMemberDailyProfitLossPage,
+        rangeOptions: ['betDateStart', 'betDateEnd'],
+        totalKey: 'memberDailyProfitLossTotalVo',
+        exportMethod: exportMemberDailyProfitLossExport,
+    });
 
     const columns = [
         {
@@ -98,7 +110,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>

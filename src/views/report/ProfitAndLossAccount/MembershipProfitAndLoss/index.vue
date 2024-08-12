@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postMemberProfitLossPage } from '@/api';
+    import { postMemberProfitLossPage, exportMemberProfitLossExport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
@@ -53,6 +53,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        exportLoading,
         handleQuery,
         handleReset,
         handleExporttable,
@@ -63,6 +64,7 @@
         totalKey: 'memberProfitLossSumVo',
         subtotalKey: 'memberProfitLossCurrentVo',
         rangeOptions: ['betDateStart', 'betDateEnd'],
+        exportMethod: exportMemberProfitLossExport,
     });
 
     const columns = [
@@ -216,7 +218,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>

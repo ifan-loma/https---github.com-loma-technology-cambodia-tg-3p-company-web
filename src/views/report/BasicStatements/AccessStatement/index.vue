@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postDepositTakePage } from '@/api';
+    import { postDepositTakePage, exportDepositTakePageExport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
@@ -31,6 +31,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        exportLoading,
         handleQuery,
         handleReset,
         handleExporttable,
@@ -41,6 +42,7 @@
         totalKey: 'merchantDepositTakeAnyVo',
         subtotalKey: 'merchantDepositTakeCurrentVo',
         rangeOptions: ['searchDateStart', 'searchDateEnd'],
+        exportMethod: exportDepositTakePageExport,
     });
 
     const columns = [
@@ -152,7 +154,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
