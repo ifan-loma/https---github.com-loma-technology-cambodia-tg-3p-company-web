@@ -289,13 +289,16 @@
 
     const handleShowModal = async (row?: Request_API.merchantListRes) => {
         if (row) {
-            curItemdetail.value = row;
-            curItemdetail.value.id = row.id;
-            showModel.value = true;
+            try {
+                const { datas } = await getfindMerchantCompleteData(row.id);
+                curItemdetail.value = datas;
+            } finally {
+                row.loading = false;
+            }
         } else {
             curItemdetail.value = {};
-            showModel.value = true;
         }
+        showModel.value = true;
     };
 
     const handleShowInfoModal = (datas: any) => {

@@ -127,7 +127,7 @@
     };
 
     const handleInit = () => {
-        if (props.curItemdetail.id) {
+        if (Object.getOwnPropertyNames(props.curItemdetail).length !== 0) {
             handleParams();
         } else {
             _getgenerateMerchantSerialNumber();
