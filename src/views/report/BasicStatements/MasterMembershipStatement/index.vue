@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postMemberGeneralReportPage } from '@/api';
+    import { postMemberGeneralReportPage, exportMemberGeneralReportExport } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
@@ -34,6 +34,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        exportLoading,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -44,6 +45,7 @@
         queryMethod: postMemberGeneralReportPage,
         rangeOptions: ['dateStart', 'dateEnd'],
         totalKey: 'memberGeneralReportSummaryVo',
+        exportMethod: exportMemberGeneralReportExport,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
@@ -268,7 +270,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
