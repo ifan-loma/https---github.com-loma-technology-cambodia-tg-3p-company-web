@@ -83,3 +83,9 @@ export const queryAllActivityList = makeRequest({
     url: PREFIX + 'merchant/active/activityActiveLists',
     method: 'get',
 });
+
+//重置用户密码 - Reset User Password
+export const resetPassword = makeRequest({
+    url: PREFIX + 'users/resetPassword',
+    method: 'put',
+});

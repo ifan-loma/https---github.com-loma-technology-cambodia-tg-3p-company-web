@@ -8,6 +8,7 @@
         getrolesDropDownBox,
         putMerchantupdateStatus,
         queryAllActivityList,
+        resetPassword,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
@@ -65,6 +66,12 @@
                 event: 'delete',
                 asyncFunction: deleteMerchant,
                 text: '确定要删除数据吗',
+                successText: '操作成功',
+            },
+            {
+                event: 'resetPassword',
+                asyncFunction: resetPassword,
+                text: '是否重置子商户密码',
                 successText: '操作成功',
             },
         ],
@@ -273,6 +280,12 @@
                             type="warning"
                             loading={row.datailsLoading}
                             onClick={() => handleShowDetailsModal(row)}
+                        />
+                        <IconButton
+                            text={t('重置密码')}
+                            icon="fluent:password-reset-48-regular"
+                            type="error"
+                            onClick={() => handleMap.resetPassword({ params: { id: row.id } })}
                         />
                         <IconButton
                             auth="merchantList:delete"
