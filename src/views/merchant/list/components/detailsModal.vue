@@ -55,7 +55,7 @@
             merchantName: props.curItemdetail.merchantName,
             merchantCode: props.curItemdetail.merchantCode,
             merchantAccount: props.curItemdetail.merchantAccount,
-            currency: props.currencyList.find(item => item.id === props.curItemdetail.currencyId)?.currencyName,
+            currency: props.currencyList.find((item: any) => item.currencyId === props.curItemdetail.currencyId)?.currencyName,
         };
         emit('showInfo', addInfoRes);
     };

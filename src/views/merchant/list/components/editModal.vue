@@ -89,12 +89,13 @@
             if (isEdit.value) {
                 emit('setMerchantsList');
             } else {
+                console.log(cloneParams);
                 const addInfoRes = {
                     merchantName: cloneParams.merchantName,
                     merchantCode: cloneParams.merchantCode,
-                    merchantAccount: cloneParams.merchantAccount,
+                    merchantAccount: datas.merchantAccount,
                     password: datas.merchantPassword,
-                    currency: props.currencyList.find(item => item.id === cloneParams.currency)?.currencyName,
+                    currency: props.currencyList.find((item: any) => item.currencyId === cloneParams.currency)?.currencyName,
                 };
                 emit('showInfo', addInfoRes);
             }
@@ -113,7 +114,8 @@
         params.value.merchantAccount = props.curItemdetail.merchantAccount;
         params.value.roleId = Number(props.curItemdetail.roleId);
         params.value.providerIds = props.curItemdetail?.providerIds || [];
-        params.value.activities = props.curItemdetail?.activities || [];
+        params.value.activities = props.curItemdetail?.activitiesIds || [];
+        params.value.smsChannels = props.curItemdetail?.smsChannel || [];
     };
 
     const _getgenerateMerchantSerialNumber = async () => {
@@ -201,12 +203,6 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('商户初始账号')" path="merchantAccount">
-                    <n-input-group>
-                        <n-input-group-label>{{ LABLE_NAME }}</n-input-group-label>
-                        <CustomInput :disabled="isEdit" v-model:value="params.merchantAccount" clearable :maxlength="15" :allow-input="noSideSpace" />
-                    </n-input-group>
-                </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('货币种类')" path="currency">
                     <n-select
                         :disabled="isEdit"
@@ -218,8 +214,6 @@
                         :render-label="renderLabel"
                         value-field="currencyId" />
                 </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="20">
                 <n-form-item-gi :span="12" :label="$t('商户角色')" path="roleId">
                     <n-select clearable filterable v-model:value="params.roleId" :options="roleList" value-field="roleId" label-field="roleName" />
                 </n-form-item-gi>
