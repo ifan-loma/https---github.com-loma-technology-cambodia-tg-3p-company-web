@@ -73,7 +73,7 @@
         if (props.curItemdetail.id) {
             params.value = {
                 id: props.curItemdetail.id,
-                agentAccName: props.curItemdetail.agentAccount,
+                agentAccName: props.curItemdetail.agentAccName,
                 proxyModeType: props.curItemdetail.proxyModeType,
                 commissionRatio: props.curItemdetail.commissionRatio,
                 depositAmount: props.curItemdetail.depositAmount,
