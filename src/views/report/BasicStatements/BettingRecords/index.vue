@@ -3,7 +3,7 @@
     import { useList } from '@/hooks';
     import { type DataTableColumns } from 'naive-ui';
 
-    // const { t } = useI18n();
+    const { t } = useI18n();
 
     const params = ref<any>({
         pageNum: 1,
@@ -31,6 +31,7 @@
         tableLoading,
         searchLoading,
         resetLoading,
+        total,
         pagination,
         exportLoading,
         handleQuery,
@@ -78,7 +79,7 @@
         },
         {
             title: '下注金额',
-            key: 'betContent',
+            key: 'betAmount',
             align: 'center',
         },
         {
@@ -107,6 +108,25 @@
             align: 'center',
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                memberId: { value: [h('span', t('小计'))] },
+                memberPhone: { value: h('span', total.value.memberPhone) },
+                memberIdThird: { value: h('span', total.value.memberIdThird) },
+                betNo: { value: h('span', total.value.betNo) },
+                gameId: { value: h('span', total.value.gameId) },
+                betContent: { value: h('span', total.value.betContent) },
+                betAmount: { value: h('span', total.value.betAmount) },
+                effectiveBetAmount: { value: h('span', total.value.effectiveBetAmount) },
+                lossWinAmount: { value: h('span', total.value.lossWinAmount) },
+                betOrderStatus: { value: h('span', total.value.betOrderStatus) },
+                betDate: { value: h('span', total.value.betDate) },
+                settleDate: { value: h('span', total.value.settleDate) },
+            },
+        ];
+    };
 </script>
 
 <template>
@@ -154,7 +174,7 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 
