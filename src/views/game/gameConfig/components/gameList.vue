@@ -31,8 +31,8 @@
                     newList &&
                     newList.map(game => ({
                         label: props.language === 'zh' ? game.gameVenueNameCn : game.gameVenueNameEn,
-                        key: game.id?.toString(),
-                        icon: () => (game.iconApp ? <img src={game.iconApp} class="max-w-30 h-30 pt-2" /> : null),
+                        key: game.gameVenueId?.toString(),
+                        icon: () => (game.gameImgApp ? <img src={game.gameImgApp} class="max-w-30 h-30 pt-2" /> : null),
                     }));
             }
         },
