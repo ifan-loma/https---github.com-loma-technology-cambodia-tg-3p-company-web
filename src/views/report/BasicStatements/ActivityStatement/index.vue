@@ -32,6 +32,8 @@
         exportLoading,
         resetLoading,
         pagination,
+        total,
+        subtotal,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -83,10 +85,25 @@
         },
         {
             title: t('超级转盘活动优惠领取人数'),
-            key: 'freeDiscountsAmount',
+            key: 'supperMemberCount',
             align: 'center',
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                updatedTime: { value: [h('span', t('小计'))] },
+                totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
+                vipBenefitsDiscountsAmount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
+                vipPromotionDiscountsAmount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
+                registerDiscountsAmount: { value: h('span', total.value.registerDiscountsAmount) },
+                rechargeDiscountsAmount: { value: h('span', total.value.rechargeDiscountsAmount) },
+                freeMemberCount: { value: h('span', total.value.freeMemberCount) },
+                supperMemberCount: { value: h('span', total.value.supperMemberCount) },
+            },
+        ];
+    };
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -232,7 +249,7 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

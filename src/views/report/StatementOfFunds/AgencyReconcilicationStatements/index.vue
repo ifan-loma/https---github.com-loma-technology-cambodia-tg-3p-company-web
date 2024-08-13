@@ -32,6 +32,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        total,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -113,6 +114,21 @@
             },
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                agentAccount: { value: [h('span', t('小计'))] },
+                betCount: { value: h('span', total.value.betCount) },
+                betAmount: { value: h('span', total.value.betAmount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                userWinLossAmount: { value: h('span', total.value.userWinLossAmount) },
+                washAmount: { value: h('span', total.value.washAmount) },
+                bonusAmount: { value: h('span', total.value.bonusAmount) },
+                profitAmount: { value: h('span', total.value.profitAmount) },
+            },
+        ];
+    };
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -215,6 +231,7 @@
             </n-button>
         </n-space>
         <CustomdataTable
+            :summary="summary"
             :row-key="(row:RowData) => row.agentAccount"
             :pagination="pagination"
             :loading="tableLoading"

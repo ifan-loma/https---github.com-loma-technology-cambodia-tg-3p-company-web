@@ -34,6 +34,8 @@
         searchLoading,
         resetLoading,
         pagination,
+        subtotal,
+        total,
         exportLoading,
         handleQuery,
         handleupdateRange,
@@ -81,22 +83,22 @@
         },
         {
             title: t('用户输赢'),
-            key: 'bonusAmount',
+            key: 'userWinLossAmount',
             align: 'center',
         },
         {
             title: t('洗码金额'),
-            key: 'memberAccount',
+            key: 'washAmount',
             align: 'center',
         },
         {
             title: t('人人代佣金'),
-            key: 'memberId',
+            key: 'p2PCommissionAmount',
             align: 'center',
         },
         {
             title: t('提款手续费'),
-            key: 'p2PCommissionAmount',
+            key: 'withdrawalHandlingFee',
             align: 'center',
         },
         {
@@ -106,15 +108,35 @@
         },
         {
             title: t('提款金额'),
-            key: 'userWinLossAmount',
+            key: 'withdrawalAmount',
             align: 'center',
         },
         {
             title: t('红利'),
-            key: 'washAmount',
+            key: 'bonusAmount',
             align: 'center',
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                memberAccount: { value: [h('span', t('小计'))] },
+                vipLevel: { value: h('span', total.value.vipLevel) },
+                baseProxy: { value: h('span', total.value.baseProxy) },
+                betAmount: { value: h('span', total.value.betAmount) },
+                betCount: { value: h('span', total.value.betCount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                userWinLossAmount: { value: h('span', total.value.userWinLossAmount) },
+                washAmount: { value: h('span', total.value.washAmount) },
+                p2PCommissionAmount: { value: h('span', total.value.p2PCommissionAmount) },
+                withdrawalHandlingFee: { value: h('span', total.value.withdrawalHandlingFee) },
+                rechargeAmount: { value: h('span', total.value.rechargeAmount) },
+                withdrawalAmount: { value: h('span', total.value.withdrawalAmount) },
+                bonusAmount: { value: h('span', total.value.bonusAmount) },
+            },
+        ];
+    };
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -277,7 +299,7 @@
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 
