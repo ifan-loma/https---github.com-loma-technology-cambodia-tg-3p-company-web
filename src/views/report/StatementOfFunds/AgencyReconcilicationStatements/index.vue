@@ -62,7 +62,7 @@
         {
             title: t('代理账号'),
             key: 'agentAccount',
-            align: 'left',
+            align: 'center',
         },
         {
             title: t('投注笔数'),
@@ -118,7 +118,7 @@
     const summary = () => {
         return [
             {
-                agentAccount: { value: [h('span', t('小计'))] },
+                agentAccount: { value: [h('span', t('总计'))] },
                 betCount: { value: h('span', total.value.betCount) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },

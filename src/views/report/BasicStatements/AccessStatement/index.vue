@@ -106,6 +106,18 @@
     const summary = () => {
         return [
             {
+                depositTakeTime: { value: [h('span', t('小计'))] },
+                depositMemberCount: { value: h('span', subtotal.value.depositMemberCount) },
+                depositCount: { value: h('span', subtotal.value.depositCount) },
+                depositTotalAmount: { value: h('span', subtotal.value.depositTotalAmount) },
+                takeMemberCount: { value: h('span', subtotal.value.takeMemberCount) },
+                takeBigMemberCount: { value: h('span', subtotal.value.takeBigMemberCount) },
+                takeCount: { value: h('span', subtotal.value.takeCount) },
+                takeBigCount: { value: h('span', subtotal.value.takeBigCount) },
+                takeBigAmount: { value: h('span', subtotal.value.takeBigAmount) },
+                depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
+            },
+            {
                 depositTakeTime: { value: [h('span', t('总计'))] },
                 depositMemberCount: { value: h('span', total.value.depositMemberCount) },
                 depositCount: { value: h('span', total.value.depositCount) },
@@ -117,18 +129,6 @@
                 takeBigAmount: { value: h('span', total.value.takeBigAmount) },
                 takeTotalAmount: { value: h('span', total.value.takeTotalAmount) },
                 depositTakeDiffAmount: { value: h('span', total.value.depositTakeDiffAmount) },
-            },
-            {
-                depositTakeTime: { value: [h('span', t('小计'))] },
-                depositMemberCount: { value: h('span', subtotal.value.depositMemberCount) },
-                depositCount: { value: h('span', subtotal.value.depositCount) },
-                depositTotalAmount: { value: h('span', subtotal.value.depositTotalAmount) },
-                takeMemberCount: { value: h('span', subtotal.value.takeMemberCount) },
-                takeBigMemberCount: { value: h('span', subtotal.value.takeBigMemberCount) },
-                takeCount: { value: h('span', subtotal.value.takeCount) },
-                takeBigCount: { value: h('span', subtotal.value.takeBigCount) },
-                takeBigAmount: { value: h('span', subtotal.value.takeBigAmount) },
-                depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
             },
         ];
     };

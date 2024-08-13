@@ -94,17 +94,6 @@
     const summary = () => {
         return [
             {
-                dateTimeDay: { value: [h('span', t('总计'))] },
-                betAmount: { value: h('span', total.value.betAmount) },
-                backAmount: { value: h('span', total.value.backAmount) },
-                betCount: { value: h('span', total.value.betCount) },
-                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
-                betVolume: { value: h('span', total.value.betVolume) },
-                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
-                discountAmount: { value: h('span', total.value.discountAmount) },
-                otherAmount: { value: h('span', total.value.otherAmount) },
-            },
-            {
                 dateTimeDay: { value: [h('span', t('小计'))] },
                 betAmount: { value: h('span', subtotal.value.betAmount) },
                 backAmount: { value: h('span', subtotal.value.backAmount) },
@@ -114,6 +103,17 @@
                 betWinLossAmount: { value: h('span', subtotal.value.betWinLossAmount) },
                 discountAmount: { value: h('span', subtotal.value.discountAmount) },
                 otherAmount: { value: h('span', subtotal.value.otherAmount) },
+            },
+            {
+                dateTimeDay: { value: [h('span', t('总计'))] },
+                betAmount: { value: h('span', total.value.betAmount) },
+                backAmount: { value: h('span', total.value.backAmount) },
+                betCount: { value: h('span', total.value.betCount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                betVolume: { value: h('span', total.value.betVolume) },
+                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
+                discountAmount: { value: h('span', total.value.discountAmount) },
+                otherAmount: { value: h('span', total.value.otherAmount) },
             },
         ];
     };

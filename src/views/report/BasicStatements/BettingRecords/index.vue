@@ -112,7 +112,7 @@
     const summary = () => {
         return [
             {
-                memberId: { value: [h('span', t('小计'))] },
+                memberId: { value: [h('span', t('总计'))] },
                 memberPhone: { value: h('span', total.value.memberPhone) },
                 memberIdThird: { value: h('span', total.value.memberIdThird) },
                 betNo: { value: h('span', total.value.betNo) },

@@ -93,7 +93,7 @@
     const summary = () => {
         return [
             {
-                updatedTime: { value: [h('span', t('小计'))] },
+                updatedTime: { value: [h('span', t('总计'))] },
                 totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
                 vipBenefitsDiscountsAmount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
                 vipPromotionDiscountsAmount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
