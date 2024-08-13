@@ -8,10 +8,11 @@
 -->
 <script lang="tsx" setup>
     import { queryPageAgentList } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList, usePermission } from '@/hooks';
+    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { Edit } from './components';
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -63,55 +64,50 @@
         pagination,
         tableLoading,
         dataList,
+        getData,
     } = useList({
         params,
         queryMethod: queryPageAgentList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const columns: DataTableColumns<any> = [
         {
             title: t('代理账号'),
             key: 'agentAccount',
             align: 'center',
-        },
-        {
-            title: t('用户ID'),
-            key: 'userId',
-            align: 'center',
-        },
-        {
-            title: t('上级代理ID'),
-            key: 'parentAgentId',
-            align: 'center',
+            width: 120,
         },
         {
             title: t('上级代理账号'),
             key: 'parentAgentName',
             align: 'center',
+            width: 120,
         },
 
         {
             title: t('代理返佣比例') + '%',
             key: 'commissionRatio',
             align: 'center',
-        },
-        {
-            title: t('商户ID'),
-            key: 'merchantId',
-            align: 'center',
+            width: 120,
         },
         {
             title: t('代理状态'),
             key: 'isEnabled',
             align: 'center',
+            render(row) {
+                return hasPermission('agent:agentList:status') ? (
+                    <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                    </NButton>
+                );
+            },
         },
-        {
-            title: t('注册时间'),
-            key: 'registeredTime',
-            align: 'center',
-            width: 170,
-        },
+
         {
             title: t('押金'),
             key: 'depositAmount',
@@ -120,11 +116,6 @@
         {
             title: t('剩余押金'),
             key: 'remainingAmount',
-            align: 'center',
-        },
-        {
-            title: t('谷歌验证码'),
-            key: 'twoFaEnabled',
             align: 'center',
         },
         {
@@ -147,22 +138,16 @@
             key: 'proxyTiers',
             align: 'center',
         },
-
         {
-            title: t('创建人'),
-            key: 'createdBy',
+            title: t('注册时间'),
+            key: 'registeredTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('更新人'),
             key: 'updatedBy',
             align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 170,
         },
         {
             title: t('更新时间'),
@@ -175,11 +160,40 @@
             key: 'remarks',
             align: 'center',
         },
+        {
+            title: t('操作'),
+            key: '',
+            align: 'center',
+            fixed: 'right',
+            render(row: any) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            loading={row.loading}
+                            auth="agent:agentList:edit"
+                            onClick={() => handleShowModal(row)}
+                        />
+                    </NSpace>
+                );
+            },
+        },
     ];
 
-    const handleShowModal = () => {
+    //新增代理和编辑
+    const handleShowModal = (row?: any) => {
+        if (row) {
+            curItemdetail.value = row;
+        } else {
+            curItemdetail.value = {};
+        }
         showModel.value = true;
     };
+
+    //修改代理状态
+    const handleStatus = (row: any) => {};
 </script>
 
 <template>
@@ -203,19 +217,19 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'merchantList:add'">
+            <n-button type="info" @click="handleShowModal()" v-auth="'agent:agentList:add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -223,6 +237,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
-        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" />
+        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>

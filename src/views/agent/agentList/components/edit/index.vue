@@ -7,9 +7,8 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\components\edit\index.vue
 -->
 <script lang="tsx" setup>
-    import { addAgent, putupdateMerchant } from '@/api';
+    import { addAgent } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { cloneDeep } from 'lodash-es';
     import { type FormRules } from 'naive-ui';
 
     interface Props {
@@ -20,11 +19,10 @@
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
-        (e: 'setMerchantsList'): void;
-        (e: 'showInfo', datas: any): void;
     }
 
     const PARAMS = {
+        id: undefined,
         agentAccName: '', //代理账号(上级账号+代理账号) - Agent account (superior account + agent account)
         proxyModeType: 0, //代理模型（0佣金模式、1占成模式) - Agency Model (0 Commission Model, 1 Commission Model)
         commissionRatio: 0, //佣金比例或占成比例 - Commission Ratio
@@ -36,9 +34,9 @@
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
-    const { isEdit, setModalLoading, modalLoading, showModal } = useCustomModal(props, emit);
+    const { setModalLoading, modalLoading, showModal } = useCustomModal(props, emit);
     const { formRef, submit } = useCustomForm();
-    const { params, initParams } = useParams<any>(PARAMS, props);
+    const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
         agentAccName: [{ required: true, message: t('代理账号不能为空'), trigger: ['blur', 'input'] }],
@@ -51,27 +49,13 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            const cloneParams = cloneDeep(params.value);
-            !isEdit.value ? await addAgent({ params: cloneParams }) : await putupdateMerchant({ params: cloneParams });
+            await addAgent({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
             setModalLoading(false);
         }
-    };
-
-    const handleParams = () => {
-        Object.keys(params.value).forEach(key => {
-            params.value[key] = props.curItemdetail[key];
-        });
-        params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
-        params.value.gameVenues = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
-        params.value.currency = props.curItemdetail.currencyId;
-        params.value.merchantAccount = props.curItemdetail.merchantAccount.slice(1);
-        params.value.roleId = Number(props.curItemdetail.roleId);
-        params.value.providerIds = props.curItemdetail?.providerIds || [];
-        params.value.activities = props.curItemdetail?.activities || [];
     };
 
     const proxyModeTypeOptions = [
@@ -86,7 +70,25 @@
     ];
 
     const handleInit = () => {
-        props.curItemdetail.id ? handleParams() : initParams();
+        if (props.curItemdetail.id) {
+            params.value = {
+                id: props.curItemdetail.id,
+                agentAccName: props.curItemdetail.agentAccount,
+                proxyModeType: props.curItemdetail.proxyModeType,
+                commissionRatio: props.curItemdetail.commissionRatio,
+                depositAmount: props.curItemdetail.depositAmount,
+                proxyRestrictionTiers: props.curItemdetail.proxyRestrictionTiers || '',
+            };
+        } else {
+            params.value = {
+                id: undefined,
+                agentAccName: '',
+                proxyModeType: 0,
+                commissionRatio: 0,
+                depositAmount: 0,
+                proxyRestrictionTiers: 3,
+            };
+        }
     };
 
     //代理模型切换事件
@@ -100,7 +102,7 @@
     <CustomModal
         v-model:show="showModal"
         class="w-450"
-        :title="isEdit ? $t('编辑代理') : $t('新增代理')"
+        :title="params.id ? $t('编辑代理') : $t('新增代理')"
         :loading="modalLoading"
         :handleInit="handleInit"
         @submit="submit">
