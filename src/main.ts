@@ -24,6 +24,7 @@ import { setupStore } from './store';
 import { setupRouter } from './router';
 
 import { MotionPlugin } from '@vueuse/motion';
+
 import { setupI18n } from './locales';
 
 import { setupNaiveDiscreteApi } from './utils';

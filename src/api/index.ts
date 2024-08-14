@@ -26,3 +26,5 @@ export * from './apis/user';
 
 export * from './apis/member/memberList';
 export * from './apis/member/memberList/details/baseInfo';
+
+export * from './apis/oprations/promotion';

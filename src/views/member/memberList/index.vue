@@ -125,12 +125,6 @@
             width: 140,
         },
         {
-            title: t('注册时间'),
-            key: 'registerDate',
-            align: 'center',
-            width: 170,
-        },
-        {
             title: t('操作'),
             key: 'operate',
             align: 'center',
