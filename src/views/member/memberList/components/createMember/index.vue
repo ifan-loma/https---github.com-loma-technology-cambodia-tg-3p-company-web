@@ -23,8 +23,7 @@
         id: undefined,
         phoneCode: '', //手机区号 (Phone Area Code)
         phoneNumber: '', //手机号 (Phone Number)
-        inviteCode: '', //推广码 inviteCode
-        recommender: '', //人人代代理账号(上级会员账号) (Renren proxy account (superior member account))
+        recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
 
     const { formRef, submit } = useCustomForm();
@@ -60,15 +59,14 @@
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 inviteCode: props.curItemdetail.inviteCode, //推广码 inviteCode
-                recommender: props.curItemdetail.recommender, //人人代代理账号(上级会员账号) (Renren proxy account (superior member account))
+                recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
             params.value = {
                 id: undefined,
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: '', //手机号 (Phone Number)
-                inviteCode: '', //推广码 inviteCode
-                recommender: '', //人人代代理账号(上级会员账号) (Renren proxy account (superior member account))
+                recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
         }
     };
@@ -88,16 +86,13 @@
     <CustomModal
         v-model:show="showModal"
         :loading="modalLoading"
-        :title="curItemdetail.id ? $t('编辑会员') : $t('新增会员')"
+        :title="curItemdetail.memberId ? $t('编辑会员') : $t('新增会员')"
         :on-after-leave="close"
         @submit="submit"
         class="w-450"
         :handle-init="init">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-            <n-form-item :label="$t('人人代账号')" path="recommender">
-                <CustomInput v-model:value="params.recommender" :placeholder="$t('人人代账号')" />
-            </n-form-item>
-            <n-form-item :label="$t('手机号码')" :show-feedback="false">
+            <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
                 <n-input-group>
                     <n-form-item path="phoneCode" class="!w-180">
                         <n-select
@@ -114,8 +109,8 @@
                     </n-form-item>
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('推广码')" path="inviteCode">
-                <CustomInput v-model:value="params.inviteCode" :placeholder="$t('推广码')" />
+            <n-form-item :label="$t('推荐人账号')" path="recommender">
+                <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

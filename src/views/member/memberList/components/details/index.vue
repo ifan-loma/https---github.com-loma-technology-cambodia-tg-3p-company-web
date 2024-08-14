@@ -53,11 +53,16 @@
         { name: 'memberLoginLog', label: t('会员登录日志'), content: memberLoginLog },
         { name: 'vipLevelRecord', label: t('vip等级记录'), content: vipLevelRecord },
     ];
+
+    const title = ref('基本信息');
+    const updateTabs = (val: string) => {
+        title.value = tabs.filter(i => val === i.name)[0].label;
+    };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-90% h-90vh" :hidenfooter="true">
-        <n-tabs type="line" animated placement="top" class="h-100%">
+    <CustomModal v-model:show="showModal" :title="title" class="w-60% h-90vh" :hidenfooter="true">
+        <n-tabs type="line" animated placement="right" class="h-100%" @update:value="updateTabs">
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100%">
                 <div class="cus-scroll-y wh-full flex-col">
                     <component :is="tab.content" :curItemdetail="curItemdetail"></component>

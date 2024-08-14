@@ -1,4 +1,4 @@
-import makeRequest from '../../request';
+import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
 
@@ -71,12 +71,6 @@ export const memberTransfer = makeRequest({
 export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
     url: PREFIX + 'merchant/updateMerchant',
     method: 'put',
-});
-
-//会员详情-》基本信息
-export const queryBaseInfo = makeRequest({
-    url: PREFIX + 'membershipDetails/basicInformation',
-    method: 'post',
 });
 
 //会员详情-资金信息
