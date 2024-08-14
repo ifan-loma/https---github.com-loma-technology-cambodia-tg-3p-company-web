@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryPageAgentList } from '@/api';
+    import { queryPageAgentList, queryProxyMode } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
@@ -78,13 +78,30 @@
             align: 'center',
             width: 120,
         },
-        {
-            title: t('上级代理账号'),
-            key: 'parentAgentName',
-            align: 'center',
-            width: 120,
-        },
 
+        {
+            title: t('代理模型'),
+            key: 'proxyModeType',
+            align: 'center',
+            render(row: any) {
+                return proxymodeList.value.filter(i => row.proxyModeType === i.value)[0].label;
+            },
+        },
+        {
+            title: t('代理层级'),
+            key: 'proxyTiers',
+            align: 'center',
+        },
+        {
+            title: t('押金'),
+            key: 'depositAmount',
+            align: 'center',
+        },
+        {
+            title: t('剩余押金'),
+            key: 'remainingAmount',
+            align: 'center',
+        },
         {
             title: t('代理返佣比例') + '%',
             key: 'commissionRatio',
@@ -107,16 +124,11 @@
                 );
             },
         },
-
         {
-            title: t('押金'),
-            key: 'depositAmount',
+            title: t('上级代理账号'),
+            key: 'parentAgentName',
             align: 'center',
-        },
-        {
-            title: t('剩余押金'),
-            key: 'remainingAmount',
-            align: 'center',
+            width: 120,
         },
         {
             title: t('下级代理数'),
@@ -128,16 +140,7 @@
             key: 'teamMemberCount',
             align: 'center',
         },
-        {
-            title: t('代理模型'),
-            key: 'proxyModeType',
-            align: 'center',
-        },
-        {
-            title: t('代理层级'),
-            key: 'proxyTiers',
-            align: 'center',
-        },
+
         {
             title: t('注册时间'),
             key: 'registeredTime',
@@ -194,6 +197,26 @@
 
     //修改代理状态
     const handleStatus = (row: any) => {};
+
+    //获取代理模型
+
+    const proxymodeList = ref<any[]>([]);
+    const getAgentProxyMode = async () => {
+        try {
+            const { datas } = await queryProxyMode();
+            Object.keys(datas).forEach(key => {
+                proxymodeList.value.push({
+                    label: datas[key],
+                    value: Number(key),
+                });
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+    onMounted(() => {
+        getAgentProxyMode();
+    });
 </script>
 
 <template>
@@ -237,6 +260,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
-        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" />
     </CommonPage>
 </template>

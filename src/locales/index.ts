@@ -29,7 +29,11 @@ const initPageLang = () => {
             en: enlang,
             zh: zhlang,
         },
+        legacy: false,
         silentTranslationWarn: true,
+        missingWarn: false,
+        silentFallbackWarn: true,
+        fallbackWarn: false,
     });
 
     loadLocaleMessages(getInitLanguage());

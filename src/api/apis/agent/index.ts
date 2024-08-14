@@ -13,3 +13,9 @@ export const addAgent = makeRequest({
     url: PREFIX + 'agent/save',
     method: 'post',
 });
+
+//代理模型 - Proxy Mode
+export const queryProxyMode = makeRequest({
+    url: PREFIX + 'agent/proxyMode',
+    method: 'get',
+});

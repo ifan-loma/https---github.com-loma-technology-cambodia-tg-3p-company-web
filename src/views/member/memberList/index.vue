@@ -1,13 +1,19 @@
 <script lang="tsx" setup>
-    import { memberClearTurnover, memberResetLoginPassword, memberUnbundleRealName, queryDirecteMberList, updateMemberStatus } from '@/api';
+    import {
+        memberClearTurnover,
+        memberResetLoginPassword,
+        memberUnbundleRealName,
+        queryCountryList,
+        queryDirecteMberList,
+        updateMemberStatus,
+    } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList, usePhoneList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { renderIcon } from '~/src/utils';
-    import { Details, createMember, editMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import { Details, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
-    const { phoneList } = usePhoneList();
 
     const ACCOUNTSTATUS = [
         { value: '', label: t('全部') },
@@ -51,11 +57,13 @@
             title: t('会员账号'),
             key: 'memberAccount',
             align: 'center',
+            width: 180,
         },
         {
-            title: t('会员状态'),
+            title: t('状态'),
             key: 'status',
             align: 'center',
+            width: 140,
             render(row: any) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
@@ -68,45 +76,52 @@
             title: t('VIP等级'),
             key: 'vipLevel',
             align: 'center',
+            width: 140,
         },
         {
             title: t('手机号'),
             key: 'phoneNumber',
             align: 'center',
+            width: 170,
             render(row: any) {
-                return '(+' + row.phoneCode + ')' + row.phoneNumber;
+                return '+' + row.phoneCode + row.phoneNumber;
             },
         },
-        {
-            title: t('会员余额'),
-            key: 'centerBalance',
-            align: 'center',
-        },
-        {
-            title: t('可提款金额'),
-            key: 'withdrawalAmount',
-            align: 'center',
-        },
-        {
-            title: t('待领取洗码'),
-            key: 'pendingCashbackAmount',
-            align: 'center',
-        },
-        {
-            title: t('剩余打码量'),
-            key: 'remainingTurnover',
-            align: 'center',
-        },
-
         {
             title: t('推荐人'),
             key: 'referrer',
             align: 'center',
+            width: 140,
         },
         {
             title: t('邀请码'),
             key: 'inviteCode',
             align: 'center',
+            width: 140,
+        },
+        {
+            title: t('会员余额'),
+            key: 'centerBalance',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('可提款金额'),
+            key: 'withdrawalAmount',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('待领取洗码'),
+            key: 'pendingCashbackAmount',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('剩余打码量'),
+            key: 'remainingTurnover',
+            align: 'center',
+            width: 140,
         },
         {
             title: t('注册时间'),
@@ -135,7 +150,7 @@
     const options = [
         {
             label: '编辑',
-            key: 'edit',
+            key: 'editOrAdd',
             icon: renderIcon('ep:edit'),
         },
         {
@@ -165,15 +180,15 @@
         },
     ];
 
-    const editMemberShow = ref(false);
+    const editOrAddShow = ref(false);
     const transferMemberShow = ref(false);
     const detailsShow = ref(false);
     const memberId = ref(0);
 
-    const handleSelect = (key: string | number, item: any) => {
-        if (key === 'edit') {
-            editMemberShow.value = true;
-            curItemdetail.value = item;
+    const handleSelect = (key: string | number, item?: any) => {
+        if (key === 'editOrAdd') {
+            curItemdetail.value = item ?? {};
+            editOrAddShow.value = true;
         } else if (key === 'transfer') {
             curItemdetail.value = item;
             transferMemberShow.value = true;
@@ -190,16 +205,10 @@
     const createSummary: DataTableCreateSummary = () => {
         return {
             memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
-            status: { value: h('span', '-') },
-            referrer: { value: h('span', '-') },
-            inviteCode: { value: h('span', '-') },
-            vipLevel: { value: h('span', '-') },
-            phoneNumber: { value: h('span', '-') },
             centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
             withdrawalAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawalAmount) },
             pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
             remainingTurnover: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.remainingTurnover) },
-            registerDate: { value: h('span', '-') },
         };
     };
 
@@ -242,12 +251,6 @@
         }
     };
 
-    //新增会员
-    const createMemberShow = ref(false);
-    const addMember = () => {
-        createMemberShow.value = true;
-    };
-
     const content = {
         clear: t('确定将此用户打码量清零吗') + ' ?',
         loginPassword: t('确定重置该账号登录密码') + ' ?',
@@ -287,6 +290,20 @@
             },
         }) as DialogReactive;
     };
+
+    const countryList = ref<any[]>([]);
+    const getCountryList = async () => {
+        try {
+            const { datas } = await queryCountryList();
+            countryList.value = datas;
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    onMounted(() => {
+        getCountryList();
+    });
 </script>
 
 <template>
@@ -296,14 +313,14 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
                     <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员状态')">
-                    <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" :placeholder="$t('会员状态')" class="w-100!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                    <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-160!" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('VIP等级')">
-                    <CustomInput v-model:value="params.vipLevel" :placeholder="$t('VIP等级')" class="w-120!" />
+                    <CustomInput v-model:value="params.vipLevel" :placeholder="$t('VIP等级')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('上级邀请人')">
-                    <CustomInput v-model:value="params.recommender" :placeholder="$t('上级邀请人')" class="w-120!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('推荐人')">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人')" class="w-160!" />
                 </n-form-item>
                 <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
@@ -314,23 +331,23 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
-                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
                     {{ $t('查询') }}
                 </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+                <n-button @click="handleReset" type="warning" :loading="resetLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button @click="addMember" type="info" v-auth="'add'">
+                <n-button @click="handleSelect('editOrAdd')" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('新增用户') }}
+                    {{ $t('新增会员') }}
                 </n-button>
             </n-space>
         </n-space>
@@ -341,8 +358,7 @@
             :data="dataList"
             :summary="createSummary"
             summary-placement="bottom" />
-        <createMember v-model:show="createMemberShow" @getData="getData" :phoneList="phoneList" />
-        <editMember v-model:show="editMemberShow" :curItemdetail="curItemdetail" @getData="getData" :phoneList="phoneList" />
+        <createMember v-model:show="editOrAddShow" @getData="getData" :countryList="countryList" :curItemdetail="curItemdetail" />
         <resetLoginPassword :loginPassword="loginPassword" v-model:show="loginPasswordShow" />
         <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
         <transferMember :curItemdetail="curItemdetail" v-model:show="transferMemberShow" @getData="getData" />

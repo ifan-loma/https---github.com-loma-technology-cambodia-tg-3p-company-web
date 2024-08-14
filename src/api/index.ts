@@ -11,7 +11,7 @@ export * from './apis/agent';
 export * from './apis/fundsManagement';
 export * from './apis/game';
 export * from './apis/home';
-export * from './apis/memberManagement';
+export * from './apis/member';
 export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
 export * from './apis/merchant/merchantLanguageConfig';

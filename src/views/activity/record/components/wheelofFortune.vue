@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     import { postactivityRecordsList } from '@/api';
     import { useList } from '@/hooks';

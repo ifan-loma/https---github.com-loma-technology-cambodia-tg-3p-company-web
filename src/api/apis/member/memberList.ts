@@ -8,16 +8,16 @@ export const queryDirecteMberList = makeRequest({
     method: 'post',
 });
 
-//新增会员
-export const addMember = makeRequest({
-    url: PREFIX + 'merchant/member/add',
+//新增/编辑会员
+export const addOrEditMember = makeRequest({
+    url: PREFIX + 'merchant/member/save',
     method: 'post',
 });
 
-//编辑会员
-export const updateMember = makeRequest({
-    url: PREFIX + 'merchant/member/edit',
-    method: 'post',
+//国家列表查询 country list
+export const queryCountryList = makeRequest({
+    url: PREFIX + 'country/list',
+    method: 'get',
 });
 
 //打码清零

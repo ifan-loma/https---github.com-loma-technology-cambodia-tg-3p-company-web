@@ -26,12 +26,6 @@ export const getlogOut = makeRequest({
     method: 'get',
 });
 
-//手机号列表
-export const queryPhoneList = makeRequest({
-    url: PREFIX + 'phone/list',
-    method: 'get',
-});
-
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
     url: PREFIX + 'auth/login',
     method: 'post',
