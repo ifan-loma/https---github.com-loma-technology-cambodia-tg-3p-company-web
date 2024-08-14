@@ -62,11 +62,11 @@
                         status={row.gameVenueId ? undefined : 'error'}
                         options={gameVenueOptions.value as []}
                         labelField={locale.value === 'zh' ? 'gameVenueNameCn' : 'gameVenueNameEn'}
-                        valueField="id"></NSelect>
+                        valueField="gameVenueId"></NSelect>
                 ) : locale.value === 'zh' ? (
-                    props.gameVenueList.filter(item => item.id === row.gameVenueId)[0].gameVenueNameCn
+                    props.gameVenueList.filter(item => item.gameVenueId === row.gameVenueId)[0]?.gameVenueNameCn
                 ) : (
-                    props.gameVenueList.filter(item => item.id === row.gameVenueId)[0].gameVenueNameEn
+                    props.gameVenueList.filter(item => item.gameVenueId === row.gameVenueId)[0]?.gameVenueNameEn
                 );
             },
         },
@@ -216,24 +216,24 @@
         const len = props.merchantList.filter(item => item.merchantCode === params.value.merchantCode).length;
         if (len) {
             params.value.id = props.merchantList.filter(item => item.merchantCode === params.value.merchantCode)[0].id;
-            getDetail(params.value.id);
+            getDetail(params.value.merchantCode as string);
         }
     };
 
     const _getfindMerchantCompleteData = async (value: number, option: any) => {
         params.value.id = option.id;
-        getDetail(option.id);
+        getDetail(option.merchantCode as string);
         params.value.gameVenueMerchantList = props.dataList.find((item: any) => item.merchantId === option.id)?.gameVenueMerchantList || [];
     };
 
-    const getDetail = async (id: number) => {
+    const getDetail = async (merchantCode: string) => {
         setLoading(true);
         try {
             const { datas } = await getMerchantListforGameVenues({
                 params: {
                     pageNum: 1,
                     pageSize: 10000,
-                    merchantId: id,
+                    merchantCode,
                 },
             });
             params.value.gameVenueMerchantList = datas.data.map(item => ({
