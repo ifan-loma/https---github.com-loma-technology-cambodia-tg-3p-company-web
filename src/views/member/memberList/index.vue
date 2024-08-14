@@ -60,6 +60,12 @@
             width: 180,
         },
         {
+            title: t('推荐人账号'),
+            key: 'referrer',
+            align: 'center',
+            width: 140,
+        },
+        {
             title: t('状态'),
             key: 'status',
             align: 'center',
@@ -87,12 +93,7 @@
                 return '+' + row.phoneCode + row.phoneNumber;
             },
         },
-        {
-            title: t('推荐人'),
-            key: 'referrer',
-            align: 'center',
-            width: 140,
-        },
+
         {
             title: t('邀请码'),
             key: 'inviteCode',
@@ -319,8 +320,8 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('VIP等级')">
                     <CustomInput v-model:value="params.vipLevel" :placeholder="$t('VIP等级')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('推荐人')">
-                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('推荐人账号')">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" class="w-160!" />
                 </n-form-item>
                 <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker

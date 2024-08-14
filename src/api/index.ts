@@ -23,3 +23,6 @@ export * from './apis/settings';
 export * from './apis/sms/list';
 export * from './apis/sms/smsCode';
 export * from './apis/user';
+
+export * from './apis/member/memberList';
+export * from './apis/member/memberList/details/baseInfo';

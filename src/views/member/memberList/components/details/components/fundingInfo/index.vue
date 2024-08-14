@@ -8,19 +8,25 @@
 -->
 <script lang="ts" setup>
     import { queryFundingInfo } from '@/api';
-    import { useRoute } from 'vue-router';
-
-    const route = useRoute();
+    const props = defineProps<{
+        curItemdetail: any;
+    }>();
 
     const resData = ref<Request_API.fundingInfoTypeRes>({} as any);
 
+    const loading = ref(false);
     const getData = async () => {
-        const { datas } = await queryFundingInfo({
-            params: {
-                memberId: route.params.id,
-            },
-        });
-        resData.value = datas;
+        loading.value = true;
+        try {
+            const { datas } = await queryFundingInfo({
+                params: {
+                    memberId: props.curItemdetail.memberId,
+                },
+            });
+            resData.value = datas;
+        } finally {
+            loading.value = false;
+        }
     };
 
     onMounted(() => {
@@ -29,15 +35,29 @@
 </script>
 
 <template>
-    <n-descriptions label-placement="left" :title="$t('资金信息')" bordered :column="3">
-        <n-descriptions-item :label="$t('中心余额')">{{ resData.centralBalance ?? '-' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('待领取洗码')">{{ resData.pendingCashbackAmount ?? '-' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('剩余打码量')">{{ resData.remainingTurnoverAmount ?? '-' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('可提款金额')">{{ resData.withdrawAmount ?? '-' }}</n-descriptions-item>
-        <n-descriptions-item :label="item?.split(':')[0]" v-for="(item, index) in resData.walletMap" :key="index">
-            {{ item?.split(':')[1] ?? '-' }}
-        </n-descriptions-item>
-    </n-descriptions>
+    <div v-if="loading" class="text-center mt-60">
+        <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
+    </div>
+    <n-grid x-gap="12" y-gap="12" :cols="4" v-else>
+        <n-gi>
+            <span class="mr-8">{{ $t('中心余额') }}:</span>
+            <span>{{ resData.centralBalance ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('待领取洗码') }}:</span>
+            <span>{{ resData.pendingCashbackAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('剩余打码量') }}:</span>
+            <span>{{ resData.remainingTurnoverAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('可提款金额') }}:</span>
+            <span>{{ resData.withdrawAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi v-for="(item, index) in resData.walletMap" :key="index">
+            <span class="mr-8">{{ item?.split(':')[0] }}:</span>
+            <span>{{ item?.split(':')[1] ?? '-' }}</span>
+        </n-gi>
+    </n-grid>
 </template>
-
-<style lang="scss" scoped></style>

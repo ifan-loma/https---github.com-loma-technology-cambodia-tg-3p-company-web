@@ -1,26 +1,24 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-04 14:04:07
- * @LastEditors: your name
- * @LastEditTime: 2024-04-13 15:10:36
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\promotionData\index.vue
--->
 <script lang="ts" setup>
-    import { querPromotionInfo } from '@/api';
-    import { useRoute } from 'vue-router';
+    import { queryFundingInfo } from '@/api';
+    const props = defineProps<{
+        curItemdetail: any;
+    }>();
 
-    const route = useRoute();
+    const resData = ref<Request_API.fundingInfoTypeRes>({} as any);
 
-    const baseInfoData = ref<Request_API.baseInfoTypeRes>({} as any);
-
+    const loading = ref(false);
     const getData = async () => {
-        const { datas } = await querPromotionInfo({
-            params: {
-                memberId: route.params.id,
-            },
-        });
-        baseInfoData.value = datas;
+        loading.value = true;
+        try {
+            const { datas } = await queryFundingInfo({
+                params: {
+                    memberId: props.curItemdetail.memberId,
+                },
+            });
+            resData.value = datas;
+        } finally {
+            loading.value = false;
+        }
     };
 
     onMounted(() => {
@@ -29,18 +27,29 @@
 </script>
 
 <template>
-    <n-descriptions label-placement="left" :title="$t('推广数据')" bordered :column="3">
-        <n-descriptions-item :label="$t('直属下线人数')">{{ baseInfoData.registerTime ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('附属下线人数')">{{ baseInfoData.memberAccount ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('下线累计流水')">{{ baseInfoData.registeredIP ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('直属下线流水')">
-            {{ baseInfoData.phoneCode ?? '--' }}{{ baseInfoData.phoneNumber ?? '--' }}
-        </n-descriptions-item>
-        <n-descriptions-item :label="$t('附属下线流水')">{{ baseInfoData.email ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('累计获得佣金')">{{ baseInfoData.registeredDomain ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('直属下线佣金')">{{ baseInfoData.registeredDomain ?? '--' }}</n-descriptions-item>
-        <n-descriptions-item :label="$t('附属下线佣金')">{{ baseInfoData.registeredDomain ?? '--' }}</n-descriptions-item>
-    </n-descriptions>
+    <div v-if="loading" class="text-center mt-60">
+        <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
+    </div>
+    <n-grid x-gap="12" y-gap="12" :cols="4" v-else>
+        <n-gi>
+            <span class="mr-8">{{ $t('中心余额') }}:</span>
+            <span>{{ resData.centralBalance ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('待领取洗码') }}:</span>
+            <span>{{ resData.pendingCashbackAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('剩余打码量') }}:</span>
+            <span>{{ resData.remainingTurnoverAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('可提款金额') }}:</span>
+            <span>{{ resData.withdrawAmount ?? '-' }}</span>
+        </n-gi>
+        <n-gi v-for="(item, index) in resData.walletMap" :key="index">
+            <span class="mr-8">{{ item?.split(':')[0] }}:</span>
+            <span>{{ item?.split(':')[1] ?? '-' }}</span>
+        </n-gi>
+    </n-grid>
 </template>
-
-<style lang="scss" scoped></style>
