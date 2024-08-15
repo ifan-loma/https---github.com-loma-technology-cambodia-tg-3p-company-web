@@ -318,7 +318,7 @@
                     addInfoRes.value = {
                         merchantName: row.merchantName,
                         merchantAccount: row.merchantAccount,
-                        currency: row.currency,
+                        currency: currencyList.value.find((i: any) => i.currencyId === row.currencyId)?.currencyName,
                         merchantCode: row.merchantCode,
                         password: datas,
                         adminLink: '',
