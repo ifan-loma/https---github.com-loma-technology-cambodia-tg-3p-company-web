@@ -22,7 +22,7 @@
         serviceName: '',
         serviceAccount: '',
         serviceLink: '',
-        status: 1,
+        isEnabled: true,
         logo: '',
         id: null,
     };
@@ -35,8 +35,8 @@
     const { params, initParams, generateParams } = useParams<Request_API.customerServiceParams>(PARAMS, props);
 
     const status = [
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: true, label: t('启用') },
+        { value: false, label: t('禁用') },
     ];
 
     const rules: FormRules = {
@@ -106,7 +106,7 @@
                 <n-input v-model:value="params.serviceLink" :placeholder="$t('请输入')" :maxlength="20" />
             </n-form-item>
             <n-form-item :label="$t('状态')">
-                <n-radio-group v-model:value="params.status" name="status">
+                <n-radio-group v-model:value="params.isEnabled" name="isEnabled">
                     <n-space>
                         <n-radio :value="item.value" v-for="item in status" :key="item.value">{{ item.label }}</n-radio>
                     </n-space>

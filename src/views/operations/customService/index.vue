@@ -29,9 +29,9 @@
         serviceLink: '',
         serviceName: '',
         serviceAccount: '',
-        status: '',
-        pageSize: 1,
-        pageNum: 20,
+        isEnabled: '',
+        pageSize: 20,
+        pageNum: 1,
     });
 
     const {
@@ -66,9 +66,9 @@
         }
         rowData.loading = true;
         try {
-            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.status) } });
+            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.isEnabled) } });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            rowData.status = !rowData.status;
+            rowData.isEnabled = !rowData.isEnabled;
         } finally {
             rowData.loading = false;
         }
@@ -99,13 +99,13 @@
         },
         {
             title: t('状态'),
-            key: 'status',
+            key: 'isEnabled',
             align: 'center',
             width: 100,
             render(row) {
                 return (
                     <NSwitch
-                        value={row.status}
+                        value={row.isEnabled}
                         loading={row.loading}
                         onUpdateValue={() => {
                             handleStatus(row);
@@ -185,13 +185,11 @@
                     <CustomInput class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('请输入')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
-                    <n-select class="!w-120" v-model:value="params.status" :options="status" />
+                    <n-select class="!w-120" v-model:value="params.isEnabled" :options="status" />
                 </n-form-item>
-
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('链接')">
                     <CustomInput class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
                 </n-form-item>
-
                 <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
