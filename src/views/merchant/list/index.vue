@@ -40,7 +40,7 @@
     const showDetailsModel = ref(false);
     const showInfoModal = ref(false);
     const showSubMerchantList = ref(false);
-    const addInfoRes = ref<Partial<Request_API.addMerchantRes>>({});
+    const addInfoRes = ref<any>();
     const roleList = ref<any[]>([]);
 
     const {
@@ -66,12 +66,6 @@
                 event: 'delete',
                 asyncFunction: deleteMerchant,
                 text: '确定要删除数据吗',
-                successText: '操作成功',
-            },
-            {
-                event: 'resetPassword',
-                asyncFunction: resetPassword,
-                text: '是否重置子商户密码',
                 successText: '操作成功',
             },
         ],
@@ -255,7 +249,6 @@
             align: 'center',
             width: 170,
         },
-
         {
             title: t('操作'),
             key: 'index',
@@ -281,12 +274,7 @@
                             loading={row.datailsLoading}
                             onClick={() => handleShowDetailsModal(row)}
                         />
-                        <IconButton
-                            text={t('重置密码')}
-                            icon="fluent:password-reset-48-regular"
-                            type="error"
-                            onClick={() => handleMap.resetPassword({ params: { id: row.id } })}
-                        />
+                        <IconButton text={t('重置密码')} icon="fluent:password-reset-48-regular" type="error" onClick={() => resetPasswword(row)} />
                         <IconButton
                             auth="merchantList:delete"
                             text={t('删除')}
@@ -312,6 +300,35 @@
             curItemdetail.value = {};
         }
         showModel.value = true;
+    };
+
+    const dialog = ref<any>();
+    //重置密码
+    const resetPasswword = (row: any) => {
+        dialog.value = window.$dialog?.error({
+            title: t('提示'),
+            content: t('确认重置该商户的登录密码') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            maskClosable: false,
+            onPositiveClick: async () => {
+                dialog.value.loading = true;
+                try {
+                    const { datas } = await resetPassword({ params: { id: row.merchantAccountId } });
+                    addInfoRes.value = {
+                        merchantName: row.merchantName,
+                        merchantAccount: row.merchantAccount,
+                        currency: row.currency,
+                        merchantCode: row.merchantCode,
+                        password: datas,
+                        adminLink: '',
+                    };
+                    showInfoModal.value = true;
+                } finally {
+                    dialog.value.loading = false;
+                }
+            },
+        });
     };
 
     const handleShowInfoModal = (datas: any) => {
