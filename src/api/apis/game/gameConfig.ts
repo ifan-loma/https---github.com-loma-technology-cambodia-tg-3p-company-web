@@ -10,6 +10,6 @@ export const getMerchantListforGameVenues = makeRequest({
 
 // (商户)批量修改费率,洗码比例 (Merchant) Modify rates and code washing ratio in batches
 export const batchSaveOrUpdateGameVenueConfiguration = makeRequest({
-    url: PREFIX + 'gameVenueConfiguration/updateMerchantGameVenueRateAndGameRate',
+    url: PREFIX + 'merchantGameVenues/updateMerchantGameVenueRateAndGameRate',
     method: 'post',
 });
