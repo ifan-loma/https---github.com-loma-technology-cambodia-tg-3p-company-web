@@ -1,11 +1,3 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-07-17 17:18:14
- * @LastEditors: your name
- * @LastEditTime: 2024-08-02 18:02:34
- * @FilePath: \kk-merchant-web-vue\src\views\game\gameVenue\components\edit.vue
--->
 <script lang="ts" setup>
     import { queryMerchantGameCategoryList, updateMerchantGameVenueManagement } from '@/api';
     import { useAllGameVenueList, useCustomForm, useCustomModal, useParams } from '@/hooks';

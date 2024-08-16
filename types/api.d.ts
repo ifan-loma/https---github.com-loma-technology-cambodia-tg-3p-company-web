@@ -853,6 +853,7 @@ declare namespace Request_API {
         gameImgPcFile?: File;
         gameRebate?: number;
         rate?: number;
+        gameMode?: number | string;
     }
 
     interface Game extends ModelInterface {

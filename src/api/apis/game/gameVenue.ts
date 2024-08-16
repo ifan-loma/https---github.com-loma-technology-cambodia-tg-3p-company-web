@@ -27,3 +27,15 @@ export const queryMerchantGameCategoryList = makeRequest({
     url: PREFIX + 'queryMerchantGameCategoryList',
     method: 'post',
 });
+
+//游戏列表分页查询 - Game List Paging
+export const queryGameListPage = makeRequest({
+    url: PREFIX + 'game/queryGameListPage',
+    method: 'post',
+});
+
+//根据游戏场馆查询子游戏类型分类 Query sub-game type classification based on game venues
+export const queryGameClassificationList = makeRequest({
+    url: PREFIX + 'game/queryGameClassificationList',
+    method: 'post',
+});
