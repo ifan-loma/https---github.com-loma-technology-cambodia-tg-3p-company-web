@@ -24,6 +24,7 @@
         sort: 1,
         popularSort: 1,
         isEnabled: 0,
+        gameMode: false,
         gameImgPc: '',
         gameImgApp: '',
         gameVenueCode: '',
@@ -105,6 +106,14 @@
                     <n-input-number class="w-100%" v-model:value="params.popularSort" :min="0" />
                 </n-form-item-gi>
             </n-grid>
+            <n-form-item :label="$t('游戏模式')" path="gameMode">
+                <n-radio-group v-model:value="params.gameMode" name="isEnabled">
+                    <n-space>
+                        <n-radio :value="false">{{ $t('大厅') }}</n-radio>
+                        <n-radio :value="true">{{ $t('子游戏') }}</n-radio>
+                    </n-space>
+                </n-radio-group>
+            </n-form-item>
             <n-form-item :label="$t('状态')" :required="true">
                 <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
                     <n-space>

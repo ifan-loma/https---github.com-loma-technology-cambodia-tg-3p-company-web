@@ -11,15 +11,10 @@
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        gameVenueId: '',
-        gameVenueCode: '',
-        createdBy: '',
-        startsCreationTime: '',
-        endCreationTime: '',
+        gameVenueName: '',
     });
 
     const {
-        range,
         tableLoading,
         curItemdetail,
         dataList,
@@ -30,7 +25,6 @@
         handleShowModal,
         handleQuery,
         handleReset,
-        handleupdateRange,
         getData,
     } = useList({
         params,
@@ -54,12 +48,6 @@
             title: t('热门排序'),
             key: 'popularSort',
             width: 80,
-            align: 'center',
-        },
-        {
-            title: t('场馆编码'),
-            key: 'gameVenueCode',
-            width: 140,
             align: 'center',
         },
         {
@@ -136,44 +124,6 @@
             },
         },
         {
-            title: t('游戏费率') + '%',
-            key: 'rate',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('洗码比例'),
-            key: 'gameRebate',
-            width: 120,
-            align: 'center',
-        },
-
-        {
-            title: t('创建人'),
-            key: 'updatedBy',
-            width: 120,
-            align: 'center',
-        },
-
-        {
-            title: t('更新人'),
-            key: 'updatedBy',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'updatedTime',
-            width: 170,
-            align: 'center',
-        },
-        {
-            title: t('更新时间'),
-            key: 'updatedTime',
-            width: 170,
-            align: 'center',
-        },
-        {
             title: t('操作'),
             key: 'index',
             width: 200,
@@ -215,20 +165,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('场馆编码')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.gameVenueCode" :placeholder="$t('场馆编码')" />
-            </n-form-item>
-            <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.createdBy" :placeholder="$t('创建人')" />
-            </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="datetimerange"
-                    :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
+            <n-form-item :label="$t('名称')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" :placeholder="$t('请输入')" v-model:value="params.gameVenueName" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
