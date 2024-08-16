@@ -5,7 +5,7 @@
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.GameVenue>;
+        curItemdetail: any;
     }
 
     interface Emits {
@@ -107,7 +107,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-form-item :label="$t('游戏模式')" path="gameMode">
-                <n-radio-group v-model:value="params.gameMode" name="isEnabled">
+                <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
                     <n-space>
                         <n-radio :value="false">{{ $t('大厅') }}</n-radio>
                         <n-radio :value="true">{{ $t('子游戏') }}</n-radio>
