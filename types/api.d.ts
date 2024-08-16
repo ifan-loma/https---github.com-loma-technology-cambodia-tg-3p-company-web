@@ -1340,7 +1340,7 @@ declare namespace Request_API {
         serviceAccount: string;
         serviceLink: string;
         serviceName: string;
-        status: boolean;
+        isEnabled: boolean | string;
         loading?: boolean;
     }
     interface customerServiceParams {
@@ -1348,7 +1348,7 @@ declare namespace Request_API {
         pageNum?: number;
         serviceName: string;
         serviceLink: string;
-        status: number | string;
+        isEnabled: boolean | string;
         serviceAccount?: string;
         logo?: string;
         id?: number | null;
