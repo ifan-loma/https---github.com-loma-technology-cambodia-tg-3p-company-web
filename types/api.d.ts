@@ -1329,6 +1329,7 @@ declare namespace Request_API {
         carouselImagePath: string;
         status: number;
         carouselCategory: number;
+        imageInfos: any[];
     }
 
     interface customerServiceRes extends ModelInterface {
