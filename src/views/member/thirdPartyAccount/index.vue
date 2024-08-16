@@ -20,15 +20,17 @@
         pageSize: number;
         kkUserName: string;
         providerUserName: string;
-        venueCode: string;
+        gameVenueCode: string;
+        merchantId: string | number;
     }
 
     const params = ref<paramsType>({
         pageNum: 1,
         pageSize: 20,
-        kkUserName: '', //会员账号 Member username
-        providerUserName: '', //三方账号/Member username associated with the third party
-        venueCode: '', //场馆code/Member username associated with the third party
+        kkUserName: '', //会员用户名/Member username
+        providerUserName: '', //与第三方相关的会员用户名/Member username associated with the third partyy
+        gameVenueCode: '', //场馆code/Member username associated with the third party
+        merchantId: '', //商户id merchant id
     });
 
     const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList, getData } = useList<
@@ -43,14 +45,16 @@
     const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
         return [
             {
-                title: t('会员账号'),
-                key: 'kkUserName',
+                title: t('商户ID'),
+                key: 'merchantId',
                 align: 'center',
+                width: 160,
             },
             {
-                title: t('三方账号'),
-                key: 'providerUserName',
+                title: t('用户ID'),
+                key: 'userId',
                 align: 'center',
+                width: 160,
             },
             {
                 title: t('三方游戏商代码'),
@@ -60,6 +64,17 @@
             {
                 title: t('商户编码/盘口'),
                 key: 'handicap',
+                align: 'center',
+            },
+
+            {
+                title: t('会员用户名'),
+                key: 'kkUserName',
+                align: 'center',
+            },
+            {
+                title: t('三方用户名'),
+                key: 'providerUserName',
                 align: 'center',
             },
         ];
@@ -78,7 +93,7 @@
                     value: item.gameVenueCode,
                 });
             });
-            params.value.venueCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
+            params.value.gameVenueCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
             getData();
         } catch (err) {
             console.error(err);
@@ -92,14 +107,14 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.kkUserName" :placeholder="$t('会员账号')" />
+            <n-form-item :label="$t('会员用户名')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.kkUserName" :placeholder="$t('会员用户名')" />
             </n-form-item>
-            <n-form-item :label="$t('三方账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.providerUserName" :placeholder="$t('三方账号')" />
+            <n-form-item :label="$t('三方用户名')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.providerUserName" :placeholder="$t('三方用户名')" />
             </n-form-item>
             <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.venueCode" :options="gameVenueOptions" filterable class="w-160" />
+                <n-select v-model:value="params.gameVenueCode" :options="gameVenueOptions" filterable class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
