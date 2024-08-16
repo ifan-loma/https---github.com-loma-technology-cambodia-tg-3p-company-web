@@ -7,23 +7,21 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\memberBankList\index.vue
 -->
 <script setup lang="ts">
-    import { querBankCardList } from '@/api';
+    import { queryBank } from '@/api';
     import { useList } from '@/hooks';
-    import { useRoute } from 'vue-router';
 
-    const route = useRoute();
     const { t } = useI18n();
 
-    interface paramsType {
-        memberId: number | string;
-    }
-    const params = ref<paramsType>({
-        memberId: route.params.id.toString(),
+    const props = defineProps<{
+        curItemdetail: any;
+    }>();
+    const params = ref({
+        memberId: props.curItemdetail.memberId,
     });
 
-    const { dataList, tableLoading } = useList<paramsType, any>({
+    const { dataList, tableLoading } = useList({
         params,
-        queryMethod: querBankCardList,
+        queryMethod: queryBank,
     });
     const createColumns = () => {
         return [

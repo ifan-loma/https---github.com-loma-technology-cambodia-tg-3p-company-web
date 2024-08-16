@@ -9,11 +9,11 @@
 <script lang="ts" setup>
     import { useCustomModal } from '~/src/hooks';
     import {
+        bank,
         baseInfo,
         codeWashingConfig,
         coinAddressList,
         fundingInfo,
-        memberBankList,
         memberCodeAccountChanges,
         memberDailyTurnover,
         memberFundsAccountChanges,
@@ -42,7 +42,7 @@
         { name: 'baseInfo', label: t('基本信息'), content: baseInfo },
         { name: 'fundingInfo', label: t('资金信息'), content: fundingInfo },
         { name: 'promotionData', label: t('推广数据'), content: promotionData },
-        { name: 'memberBankLoist', label: t('会员银行卡列表'), content: memberBankList },
+        { name: 'bank', label: t('会员银行卡列表'), content: bank },
         { name: 'coinAddressList', label: t('虚拟币地址列表'), content: coinAddressList },
         { name: 'codeWashingConfig', label: t('会员洗码配置'), content: codeWashingConfig },
         { name: 'thirdPartyFundDetails', label: t('第三方资金明细'), content: thirdPartyFundDetails },

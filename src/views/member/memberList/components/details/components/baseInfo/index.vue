@@ -55,10 +55,6 @@
                 <span>{{ resData.registerTime ?? '-' }}</span>
             </n-gi>
             <n-gi>
-                <span class="mr-8">{{ $t('注册时间') }}:</span>
-                <span>{{ resData.registerTime ?? '-' }}</span>
-            </n-gi>
-            <n-gi>
                 <span class="mr-8">{{ $t('会员账号') }}:</span>
                 <span>{{ resData.memberAccount ?? '-' }}</span>
             </n-gi>

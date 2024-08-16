@@ -73,12 +73,6 @@ export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMercha
     method: 'put',
 });
 
-//会员详情-资金信息
-export const queryFundingInfo = makeRequest({
-    url: PREFIX + 'membershipDetails/fundingInformation',
-    method: 'post',
-});
-
 //会员详情-推广数据
 export const querPromotionInfo = makeRequest({
     url: PREFIX + 'membershipDetails/promotionalData',
