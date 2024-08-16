@@ -23,7 +23,7 @@ export const useUserStore = defineStore('userStore', {
             oldPassword: '',
             password: '',
             username: '',
-            qrcode: '',
+            qrUrl: '',
             deviceId: '',
             merchantCode: '',
         };
@@ -42,7 +42,7 @@ export const useUserStore = defineStore('userStore', {
         async login(params: Request_API.loginParams) {
             this.JWT = '';
             const {
-                datas: { access_token, first_time, datas },
+                datas: { access_token, first_time, qrUrl },
             } = await postpreLogin({ params });
             this.username = params.username;
             this.merchantCode = params.merchantCode;
@@ -58,7 +58,7 @@ export const useUserStore = defineStore('userStore', {
                 return Promise.resolve();
             } else {
                 this.password = params.password;
-                this.qrcode = datas || '';
+                this.qrUrl = qrUrl || '';
                 return Promise.resolve(1);
             }
         },
