@@ -78,7 +78,7 @@
                                         {{ $t('密码') }}
                                     </n-checkbox>
                                     <n-checkbox value="1" :disabled="!params.accountLoginActive || !params.accountLoginType.includes('0')">
-                                        {{ $t('验证码') }}
+                                        {{ $t('图片验证码') }}
                                     </n-checkbox>
                                 </n-space>
                             </n-checkbox-group>
@@ -93,7 +93,7 @@
                                         {{ $t('密码') }}
                                     </n-checkbox>
                                     <n-checkbox value="1" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('0')">
-                                        {{ $t('验证码') }}
+                                        {{ $t('短信验证码') }}
                                     </n-checkbox>
                                 </n-space>
                             </n-checkbox-group>
