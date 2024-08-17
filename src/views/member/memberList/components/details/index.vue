@@ -14,16 +14,12 @@
         changeFundsAccount,
         codeWashingConfig,
         cryptoCurrency,
-        fundingInfo,
         codeAccountChanges,
         dailyTurnover,
         loginLog,
-        memberRechargeFlow,
-        promotionData,
         thirdPartyFundDetails,
         vipLevelRecord,
     } from './components';
-
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -39,22 +35,19 @@
     const { t } = useI18n();
 
     const tabs = [
-        { name: 'baseInfo', label: t('基本信息'), content: baseInfo },
-        { name: 'fundingInfo', label: t('资金信息'), content: fundingInfo },
-        { name: 'promotionData', label: t('推广数据'), content: promotionData },
+        { name: 'baseInfo', label: t('用户详情'), content: baseInfo },
         { name: 'bank', label: t('会员银行卡列表'), content: bank },
         { name: 'cryptoCurrency', label: t('虚拟币地址列表'), content: cryptoCurrency },
         { name: 'codeWashingConfig', label: t('会员洗码配置'), content: codeWashingConfig },
         { name: 'thirdPartyFundDetails', label: t('第三方资金明细'), content: thirdPartyFundDetails },
         { name: 'changeFundsAccount', label: t('会员资金帐变'), content: changeFundsAccount },
-        { name: 'memberRechargeFlow', label: t('会员充值流水'), content: memberRechargeFlow },
         { name: 'codeAccountChanges', label: t('会员打码帐变'), content: codeAccountChanges },
         { name: 'dailyTurnover', label: t('会员每日流水'), content: dailyTurnover },
         { name: 'loginLog', label: t('会员登录日志'), content: loginLog },
         { name: 'vipLevelRecord', label: t('vip等级记录'), content: vipLevelRecord },
     ];
 
-    const title = ref('基本信息');
+    const title = ref('用户详情');
     const updateTabs = (val: string) => {
         title.value = tabs.filter(i => val === i.name)[0].label;
     };
