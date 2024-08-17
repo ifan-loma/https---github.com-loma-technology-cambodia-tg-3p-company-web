@@ -1,13 +1,5 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-29 17:10:54
- * @LastEditors: your name
- * @LastEditTime: 2024-04-13 15:23:31
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
--->
 <script setup lang="tsx">
-    import { queryMemberFundAccountDetails } from '@/api';
+    import { queryMemberFundAccountDetails, queryAmountChangeTypeList } from '@/api';
     import { useList } from '@/hooks';
     import { DataTableColumns } from 'naive-ui';
 
@@ -22,11 +14,14 @@
         memberId: props.curItemdetail.memberId,
         type: '', //账变类型 Change Type
         orderNo: '', //订单号 Order Number
+        startTime: '', //开始时间
+        endTime: '', //	结束时间
     });
 
-    const { dataList, tableLoading, pagination, handleQuery, handleReset, searchLoading, resetLoading } = useList({
+    const { dataList, tableLoading, pagination, handleQuery, handleReset, searchLoading, resetLoading, rang, handleupdateRange } = useList({
         params,
         queryMethod: queryMemberFundAccountDetails,
+        rangeOptions: ['startTime', 'endTime'],
     });
 
     const TYPE = {
@@ -99,6 +94,29 @@
             align: 'center',
         },
     ];
+
+    const typeList = ref<any[]>([]);
+    const getAmountChangeTypeList = async () => {
+        typeList.value = [];
+        try {
+            const { datas } = await queryAmountChangeTypeList();
+            Object.keys(datas).forEach(key => {
+                typeList.value.push({
+                    label: t(datas[key]),
+                    value: key,
+                });
+            });
+            typeList.value.unshift({
+                label: t('全部'),
+                value: '',
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+    onMounted(() => {
+        getAmountChangeTypeList();
+    });
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full flex-col">
@@ -108,7 +126,16 @@
                     <CustomInput v-model:value="params.orderNo" :placeholder="$t('订单号')" class="w-160!" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账变类型')">
-                    <n-select v-model:value="params.type" :options="typeOptions" class="w-160!" />
+                    <n-select v-model:value="params.type" filterable :options="typeList" class="w-160!" />
+                </n-form-item>
+                <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
+                    <n-date-picker
+                        v-model:value="range"
+                        type="datetimerange"
+                        :default-time="['00:00:00', '23:59:59']"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
+                        @update:formatted-value="handleupdateRange" />
                 </n-form-item>
                 <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
