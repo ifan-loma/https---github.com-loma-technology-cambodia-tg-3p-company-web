@@ -11,12 +11,12 @@
     import {
         bank,
         baseInfo,
+        changeFundsAccount,
         codeWashingConfig,
-        coinAddressList,
+        cryptoCurrency,
         fundingInfo,
         memberCodeAccountChanges,
         memberDailyTurnover,
-        memberFundsAccountChanges,
         memberLoginLog,
         memberRechargeFlow,
         promotionData,
@@ -43,10 +43,10 @@
         { name: 'fundingInfo', label: t('资金信息'), content: fundingInfo },
         { name: 'promotionData', label: t('推广数据'), content: promotionData },
         { name: 'bank', label: t('会员银行卡列表'), content: bank },
-        { name: 'coinAddressList', label: t('虚拟币地址列表'), content: coinAddressList },
+        { name: 'cryptoCurrency', label: t('虚拟币地址列表'), content: cryptoCurrency },
         { name: 'codeWashingConfig', label: t('会员洗码配置'), content: codeWashingConfig },
         { name: 'thirdPartyFundDetails', label: t('第三方资金明细'), content: thirdPartyFundDetails },
-        { name: 'memberFundsAccountChanges', label: t('会员资金帐变'), content: memberFundsAccountChanges },
+        { name: 'changeFundsAccount', label: t('会员资金帐变'), content: changeFundsAccount },
         { name: 'memberRechargeFlow', label: t('会员充值流水'), content: memberRechargeFlow },
         { name: 'memberCodeAccountChanges', label: t('会员打码帐变'), content: memberCodeAccountChanges },
         { name: 'memberDailyTurnover', label: t('会员每日流水'), content: memberDailyTurnover },
@@ -61,15 +61,17 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :title="title" class="w-60% h-90vh" :hidenfooter="true">
-        <n-tabs type="line" animated placement="right" class="h-100%" @update:value="updateTabs">
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100%">
-                <div class="cus-scroll-y wh-full flex-col">
-                    <component :is="tab.content" :curItemdetail="curItemdetail"></component>
-                </div>
-            </n-tab-pane>
-        </n-tabs>
-    </CustomModal>
+    <n-drawer v-model:show="showModal" width="80%" placement="right">
+        <n-drawer-content :title="title" closable>
+            <n-tabs type="line" animated placement="right" class="h-100%" @update:value="updateTabs">
+                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100%">
+                    <div class="cus-scroll-y wh-full flex-col">
+                        <component :is="tab.content" :curItemdetail="curItemdetail"></component>
+                    </div>
+                </n-tab-pane>
+            </n-tabs>
+        </n-drawer-content>
+    </n-drawer>
 </template>
 
 <style scoped lang="scss">

@@ -87,7 +87,6 @@ export default function useList<T, k, U = any>({
                 //分页
                 if (subtotalKey) {
                     subtotal.value = datas[subtotalKey];
-                    console.log(subtotal.value);
                 }
                 if (totalKey) {
                     dataList.value = datas.pageResult.data;
