@@ -27,6 +27,8 @@ export * from './apis/user';
 export * from './apis/member/memberList';
 export * from './apis/member/memberList/details/bank';
 export * from './apis/member/memberList/details/baseInfo';
+export * from './apis/member/memberList/details/changeFundsAccount';
+export * from './apis/member/memberList/details/cryptoCurrency';
 export * from './apis/member/memberList/details/fundingInfo';
 export * from './apis/member/memberList/details/promotionData';
 
