@@ -25,6 +25,7 @@
         popularSort: 1,
         isEnabled: 0,
         gameMode: false,
+        gameLog: '',
         gameImgPc: '',
         gameImgApp: '',
         gameVenueCode: '',
@@ -52,6 +53,7 @@
         gameVenueCode: [{ required: true, trigger: ['blur', 'input'], message: t('游戏编码不能为空') }],
         gameImgPc: [{ required: true, trigger: ['blur', 'input'], message: t('请上传PC游戏图标') }],
         gameImgApp: [{ required: true, trigger: ['blur', 'input'], message: t('请上传移动端游戏图标') }],
+        gameLog: [{ required: true, trigger: ['blur', 'input'], message: t('请上传游戏Logo') }],
         sort: [{ type: 'number', message: t('排序值不能为空'), trigger: ['blur', 'input'] }],
         popularSort: [{ type: 'number', message: t('热门排序值不能为空'), trigger: ['blur', 'input'] }],
         gameCategoryId: [{ type: 'number', required: true, trigger: ['blur', 'input'], message: t('请选择游戏分类') }],
@@ -124,10 +126,13 @@
                 </n-radio-group>
             </n-form-item>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('PC游戏图标')" path="gameImgPc">
+                <n-form-item-gi :span="8" :label="$t('游戏Logo')" path="gameLog">
+                    <Customupload v-model:src="params.gameLog" @finish="validate" />
+                </n-form-item-gi>
+                <n-form-item-gi :span="8" :label="$t('PC游戏图标')" path="gameImgPc">
                     <Customupload v-model:src="params.gameImgPc" @finish="validate" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('移动端游戏图标')" path="gameImgApp">
+                <n-form-item-gi :span="8" :label="$t('移动端游戏图标')" path="gameImgApp">
                     <Customupload v-model:src="params.gameImgApp" @finish="validate" />
                 </n-form-item-gi>
             </n-grid>
