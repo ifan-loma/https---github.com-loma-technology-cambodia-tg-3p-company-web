@@ -74,6 +74,7 @@
             title: t('下级商户'),
             key: 'downMerchantNumber',
             align: 'center',
+            width: 120,
             render(row) {
                 return row.isCreateSubMerchant ? <NText type="info">{row.downMerchantNumber}</NText> : '-';
             },
