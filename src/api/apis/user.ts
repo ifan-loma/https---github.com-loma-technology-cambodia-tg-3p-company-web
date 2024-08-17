@@ -32,7 +32,7 @@ export const postpreLogin = makeRequest<any, Request_API.loginParams>({
 });
 
 export const post2FALogin = makeRequest<any, Request_API.loginParams>({
-    url: UAA_PREFIX + 'oauth/validate/2FAValidate',
+    url: PREFIX + 'auth/login',
     method: 'post',
 });
 

@@ -78,8 +78,8 @@
             {{ $t('谷歌验证码登录') }}
         </h2>
         <n-form ref="formRef" label-placement="left" :rules="rules" :model="params" class="px-16 enter-x w-full">
-            <n-form-item class="f-c-c mb-30" v-show="userStore.qrcode">
-                <n-image color="#18a058" width="150" height="150" :src="userStore.qrcode" />
+            <n-form-item class="f-c-c mb-30" v-show="userStore.qrUrl">
+                <n-image color="#18a058" width="150" height="150" :src="userStore.qrUrl" />
             </n-form-item>
             <n-form-item path="googleCode">
                 <CustomInput
