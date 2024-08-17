@@ -51,6 +51,15 @@
             align: 'center',
         },
         {
+            title: t('游戏') + 'Logo',
+            key: 'gameLog',
+            width: 120,
+            align: 'center',
+            render(row) {
+                return <CustomImage src={row.gameLog} width="40" height="40" class="border-rd-50%"></CustomImage>;
+            },
+        },
+        {
             title: t('游戏模式'),
             key: 'gameMode',
             width: 140,
