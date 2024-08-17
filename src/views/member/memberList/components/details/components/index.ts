@@ -4,9 +4,9 @@ import changeFundsAccount from './changeFundsAccount/index.vue';
 import codeWashingConfig from './codeWashingConfig/index.vue';
 import cryptoCurrency from './cryptoCurrency/index.vue';
 import fundingInfo from './fundingInfo/index.vue';
-import memberCodeAccountChanges from './memberCodeAccountChanges/index.vue';
-import memberDailyTurnover from './memberDailyTurnover/index.vue';
-import memberLoginLog from './memberLoginLog/index.vue';
+import codeAccountChanges from './codeAccountChanges/index.vue';
+import dailyTurnover from './dailyTurnover/index.vue';
+import loginLog from './loginLog/index.vue';
 import memberRechargeFlow from './memberRechargeFlow/index.vue';
 import promotionData from './promotionData/index.vue';
 import thirdPartyFundDetails from './thirdPartyFundDetails/index.vue';
@@ -19,9 +19,9 @@ export {
     codeWashingConfig,
     cryptoCurrency,
     fundingInfo,
-    memberCodeAccountChanges,
-    memberDailyTurnover,
-    memberLoginLog,
+    codeAccountChanges,
+    dailyTurnover,
+    loginLog,
     memberRechargeFlow,
     promotionData,
     thirdPartyFundDetails,

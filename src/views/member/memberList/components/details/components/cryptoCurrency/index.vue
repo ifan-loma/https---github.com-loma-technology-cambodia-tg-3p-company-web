@@ -59,5 +59,7 @@
     ];
 </script>
 <template>
-    <CustomdataTable :loading="tableLoading" :columns="columns" class="h-90%" :data="dataList" />
+    <CommonPage class="cus-scroll-y wh-full flex-col">
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
+    </CommonPage>
 </template>

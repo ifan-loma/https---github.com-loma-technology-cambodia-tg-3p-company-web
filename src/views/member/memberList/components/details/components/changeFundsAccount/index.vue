@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
 -->
 <script setup lang="tsx">
-    import { queryVirtualCoinList } from '@/api';
+    import { queryMemberFundAccountDetails } from '@/api';
     import { useList } from '@/hooks';
     import { DataTableColumns } from 'naive-ui';
 
@@ -26,7 +26,7 @@
 
     const { dataList, tableLoading, pagination, handleQuery, handleReset, searchLoading, resetLoading } = useList({
         params,
-        queryMethod: queryVirtualCoinList,
+        queryMethod: queryMemberFundAccountDetails,
     });
 
     const TYPE = {

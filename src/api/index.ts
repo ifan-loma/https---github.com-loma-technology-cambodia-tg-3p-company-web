@@ -31,5 +31,8 @@ export * from './apis/member/memberList/details/changeFundsAccount';
 export * from './apis/member/memberList/details/cryptoCurrency';
 export * from './apis/member/memberList/details/fundingInfo';
 export * from './apis/member/memberList/details/promotionData';
+export * from './apis/member/memberList/details/thirdPartyFundDetails';
+export * from './apis/member/memberList/details/dailyTurnover';
+export * from './apis/member/memberList/details/codeAccountChanges';
 
 export * from './apis/oprations/promotion';

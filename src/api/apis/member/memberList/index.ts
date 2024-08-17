@@ -68,24 +68,7 @@ export const memberTransfer = makeRequest({
     method: 'post',
 });
 
-export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
-    url: PREFIX + 'merchant/updateMerchant',
-    method: 'put',
-});
-
-//会员详情-推广数据
-export const querPromotionInfo = makeRequest({
-    url: PREFIX + 'membershipDetails/promotionalData',
-    method: 'post',
-});
-
 export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
     url: PREFIX + 'master/withdrawals/list',
     method: 'get',
-});
-
-//根据会员id查询所需打码量返回集合
-export const getUsersRequiredCaptcha = makeRequest({
-    url: PREFIX + 'users/requiredCaptcha',
-    method: 'post',
 });

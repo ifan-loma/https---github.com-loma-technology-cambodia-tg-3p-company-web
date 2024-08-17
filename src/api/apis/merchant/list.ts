@@ -28,6 +28,12 @@ export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantSta
     method: 'put',
 });
 
+//编辑商户-updating existing merchant
+export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
+    url: PREFIX + 'merchant/updateMerchant',
+    method: 'put',
+});
+
 //商户列表-Find All Merchant
 export const getfindAllMerchant = makeRequest<any>({
     url: PREFIX + 'merchant/findAllMerchant',
