@@ -331,7 +331,7 @@
                 </div>
             </n-space>
             <n-form-item
-                :label="item.languageCode + '：'"
+                :label="item.languageName + '：'"
                 require-mark-placement="left"
                 label-placement="top"
                 label-width="100"
