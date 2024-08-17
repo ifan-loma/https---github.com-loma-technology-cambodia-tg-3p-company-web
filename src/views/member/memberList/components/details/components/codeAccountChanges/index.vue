@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-08-06 19:27:26
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 17:54:01
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\components\memberCodeAccountChanges\index.vue
--->
 <script setup lang="ts">
     import { DataTableColumns } from 'naive-ui';
     import { getUsersRequiredCaptcha } from '~/src/api';
@@ -19,7 +11,7 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        userId: props.curItemdetail.userId,
+        memberId: props.curItemdetail.memberId,
     });
 
     const { dataList, tableLoading, pagination } = useList({
