@@ -18,7 +18,7 @@
         turnoverActivityTemplate,
     } from './components';
 
-    import { useAcitvityList } from '@/hooks';
+    import { useAcitvityList, useLangLabel } from '@/hooks';
 
     const { acitvitiesList } = useAcitvityList();
 
@@ -39,6 +39,8 @@
     const computedTabs = computed(() =>
         activityType.value ? acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value)) : acitvitiesList.value,
     );
+
+    useLangLabel();
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">

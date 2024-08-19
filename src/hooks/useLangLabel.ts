@@ -7,6 +7,8 @@ export default function useLangLabel() {
 
     const setLanguage = langStore.setLanguage;
 
+    const getLanguageList = langStore.getLanguageList;
+
     if (!langStore.getlanguageLabel.length) {
         langStore.getLanguageList();
     }
@@ -14,5 +16,6 @@ export default function useLangLabel() {
     return {
         languageList,
         setLanguage,
+        getLanguageList,
     };
 }
