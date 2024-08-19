@@ -23,6 +23,7 @@ export const updateMemberStatus = makeRequest({
 export const memberListExport = makeRequest({
     url: PREFIX + 'merchant/direct/member/List/exportExcel',
     method: 'post',
+    isExport: true,
 });
 
 //国家列表查询 country list
