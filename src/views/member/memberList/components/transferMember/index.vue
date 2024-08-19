@@ -7,8 +7,8 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\transferMember\index.vue
 -->
 <script lang="ts" setup>
-    import { memberTransfer, queryMerchantAgentList } from '@/api';
-    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { memberTransfer } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
 
     const { t } = useI18n();
@@ -29,12 +29,12 @@
 
     const PARAMS = {
         memberId: '',
-        newAgentId: null,
+        newAgentId: '',
     };
 
     const rules = computed<FormRules>(() => {
         return {
-            newAgentId: [{ required: true, type: 'number', message: t('请选择基础代理'), trigger: ['blur', 'change'] }],
+            newAgentId: [{ required: true, type: 'number', message: t('新代理账号不能为空'), trigger: ['blur', 'change'] }],
         };
     });
 
@@ -43,7 +43,6 @@
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
-    const { loading, setLoading } = useLoading();
 
     const close = () => initParams();
 
@@ -51,7 +50,10 @@
         setModalLoading(true);
         try {
             const res = await memberTransfer({
-                params: params.value,
+                params: {
+                    memberId: props.curItemdetail.memberId,
+                    newAgentId: params.value.newAgentId,
+                },
             });
             window.$notification?.success({ title: res.message, duration: 1000 });
             emit('getData');
@@ -61,28 +63,11 @@
         }
     };
 
-    const memberAccount = ref('');
-
-    const basicAgentList = ref([]);
-
-    const getBasicAgent = async () => {
-        setLoading(true);
-        try {
-            const { datas } = await queryMerchantAgentList({
-                params: {
-                    type: 2,
-                },
-            });
-            basicAgentList.value = datas;
-        } finally {
-            setLoading(false);
-        }
-    };
+    const newAgentOptions = ref<any[]>([]);
+    const getAgentList = () => {};
 
     const handleInit = () => {
-        getBasicAgent();
-        params.value.memberId = props.curItemdetail.memberId;
-        memberAccount.value = props.curItemdetail.memberAccount;
+        getAgentList();
     };
 </script>
 
@@ -97,15 +82,10 @@
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
             <n-form-item :label="$t('会员账号')">
-                <n-input v-model:value="memberAccount" disabled></n-input>
+                <span>{{ curItemdetail.memberAccount }}</span>
             </n-form-item>
-            <n-form-item :label="$t('基层代理')" path="newAgentId">
-                <n-select
-                    :loading="loading"
-                    v-model:value="params.newAgentId"
-                    :options="basicAgentList"
-                    label-field="agentName"
-                    value-field="agentId" />
+            <n-form-item :label="$t('新代理账号')" path="newAgentId">
+                <n-select v-model:value="params.newAgentId" :options="newAgentOptions" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

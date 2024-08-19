@@ -1,6 +1,5 @@
+import type { JSON2SheetOpts, WorkBook, WritingOptions } from 'xlsx';
 import { utils, writeFile } from 'xlsx';
-import type { WorkBook } from 'xlsx';
-import type { JSON2SheetOpts, WritingOptions } from 'xlsx';
 
 const DEF_FILE_NAME = 'excel-list.xlsx';
 const DEF_SHEET_NAME = 'sheet';
@@ -70,6 +69,7 @@ export function handleExport(content: any, customFileName: string) {
     a.remove();
     URL.revokeObjectURL(objectUrl);
 }
+
 export const getAssetsFile = (url: string) => {
     return new URL(`../../assets/images/${url}`, import.meta.url).href;
 };
