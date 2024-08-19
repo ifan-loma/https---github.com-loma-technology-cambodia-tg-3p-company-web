@@ -2,10 +2,10 @@ import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
 
-//會員銀行卡列表 Member Bank card list
+//查询会员已经绑定银行卡列表 Query the list of bank cards that members have bound
 export const queryBank = makeRequest({
     url: PREFIX + 'merchant/member/findBindCardList',
-    method: 'get',
+    method: 'post',
 });
 
 //取消银行卡绑定

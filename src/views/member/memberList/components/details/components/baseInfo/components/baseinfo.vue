@@ -40,7 +40,7 @@
     <div v-if="loading" class="text-center mt-60">
         <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
     </div>
-    <n-grid x-gap="12" y-gap="20" :cols="4" v-else>
+    <n-grid x-gap="12" y-gap="20" cols="1 400:2 600:3 800:4" v-else>
         <n-gi>
             <span class="mr-8">{{ $t('会员账号') }}:</span>
             <span>{{ resData.memberAccount ?? '-' }}</span>

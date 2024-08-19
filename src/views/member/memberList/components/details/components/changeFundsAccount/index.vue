@@ -1,7 +1,8 @@
 <script setup lang="tsx">
-    import { queryMemberFundAccountDetails, queryAmountChangeTypeList } from '@/api';
+    import { queryAmountChangeTypeList, queryMemberFundAccountDetails } from '@/api';
     import { useList } from '@/hooks';
-    import { DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -18,7 +19,7 @@
         endTime: '', //	结束时间
     });
 
-    const { dataList, tableLoading, pagination, handleQuery, handleReset, searchLoading, resetLoading, rang, handleupdateRange } = useList({
+    const { dataList, tableLoading, pagination, handleQuery, handleReset, searchLoading, resetLoading, range, handleupdateRange } = useList({
         params,
         queryMethod: queryMemberFundAccountDetails,
         rangeOptions: ['startTime', 'endTime'],
@@ -28,21 +29,6 @@
         1: t('充值'),
         2: t('提现'),
     };
-
-    const typeOptions = ref([
-        {
-            label: t('全部'),
-            value: '',
-        },
-        {
-            label: t('充值'),
-            value: 1,
-        },
-        {
-            label: t('提现'),
-            value: 2,
-        },
-    ]);
 
     const columns: DataTableColumns = [
         {

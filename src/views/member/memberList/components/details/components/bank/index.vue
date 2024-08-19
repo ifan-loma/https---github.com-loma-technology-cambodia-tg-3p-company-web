@@ -1,13 +1,5 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-29 17:10:54
- * @LastEditors: your name
- * @LastEditTime: 2024-04-13 15:23:31
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
--->
 <script setup lang="ts">
-    import { queryVirtualCoinList } from '@/api';
+    import { queryBank } from '@/api';
     import { useList } from '@/hooks';
     import { DataTableColumns } from 'naive-ui';
 
@@ -22,7 +14,7 @@
 
     const { dataList, tableLoading } = useList({
         params,
-        queryMethod: queryVirtualCoinList,
+        queryMethod: queryBank,
     });
 
     const columns: DataTableColumns = [
@@ -69,7 +61,7 @@
     ];
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full flex-col">
+    <CommonPage class="wh-full">
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>

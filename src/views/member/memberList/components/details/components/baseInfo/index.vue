@@ -1,13 +1,5 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-04 14:04:07
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 17:17:15
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\member\memberList\components\details\components\baseInfo\index.vue
--->
 <script lang="ts" setup>
-    const props = defineProps<{
+    defineProps<{
         curItemdetail: any;
     }>();
     import baseInfo from './components/baseinfo.vue';
