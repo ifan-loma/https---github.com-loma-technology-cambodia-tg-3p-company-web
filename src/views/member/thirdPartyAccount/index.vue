@@ -33,10 +33,7 @@
         merchantId: '', //商户id merchant id
     });
 
-    const { tableLoading, handleReset, pagination, searchLoading, handleQuery, resetLoading, dataList, getData } = useList<
-        paramsType,
-        Request_API.operationLogResult
-    >({
+    const { tableLoading, pagination, searchLoading, handleQuery, dataList, getData } = useList<paramsType, Request_API.operationLogResult>({
         params,
         isInit: false,
         queryMethod: queryMemberThirdAccountList,
@@ -45,16 +42,14 @@
     const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
         return [
             {
-                title: t('商户ID'),
-                key: 'merchantId',
+                title: t('会员用户名'),
+                key: 'kkUserName',
                 align: 'center',
-                width: 160,
             },
             {
-                title: t('用户ID'),
-                key: 'userId',
+                title: t('三方用户名'),
+                key: 'providerUserName',
                 align: 'center',
-                width: 160,
             },
             {
                 title: t('三方游戏商代码'),
@@ -64,17 +59,6 @@
             {
                 title: t('商户编码/盘口'),
                 key: 'handicap',
-                align: 'center',
-            },
-
-            {
-                title: t('会员用户名'),
-                key: 'kkUserName',
-                align: 'center',
-            },
-            {
-                title: t('三方用户名'),
-                key: 'providerUserName',
                 align: 'center',
             },
         ];
@@ -97,6 +81,20 @@
             getData();
         } catch (err) {
             console.error(err);
+        }
+    };
+
+    const resetLoading = ref(false);
+    const _handleReset = async () => {
+        resetLoading.value = true;
+        dataList.value = [];
+        params.value.kkUserName = '';
+        params.value.providerUserName = '';
+        params.value.gameVenueCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
+        try {
+            await getData();
+        } finally {
+            resetLoading.value = false;
         }
     };
     onMounted(() => {
@@ -122,7 +120,7 @@
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
