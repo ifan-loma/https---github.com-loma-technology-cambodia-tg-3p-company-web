@@ -19,6 +19,12 @@ export const updateMemberStatus = makeRequest({
     method: 'post',
 });
 
+//校验会员名是否存在 true 存在 - false 不存在
+export const isCheckMemberName = makeRequest({
+    url: PREFIX + 'merchant/member/checkMemberName',
+    method: 'get',
+});
+
 //商户直属会员列表导出 member list
 export const memberListExport = makeRequest({
     url: PREFIX + 'merchant/direct/member/List/exportExcel',

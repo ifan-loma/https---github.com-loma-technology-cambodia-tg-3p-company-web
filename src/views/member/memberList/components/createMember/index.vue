@@ -1,7 +1,7 @@
 <script setup lang="tsx">
-    import { addOrEditMember } from '@/api';
+    import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormRules, SelectRenderLabel } from 'naive-ui';
+    import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -21,7 +21,7 @@
 
     const PARAMS = {
         id: undefined,
-        phoneCode: '', //手机区号 (Phone Area Code)
+        phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: '', //手机号 (Phone Number)
         recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
@@ -29,12 +29,39 @@
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
 
-    const rules = computed<FormRules>(() => {
-        return {
-            phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
-            phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
-        };
-    });
+    const rules: FormRules = {
+        phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
+        phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
+        recommender: [
+            {
+                required: false,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    try {
+                        const { datas } = await isCheckMemberName({
+                            params: {
+                                memberAccountNumber: value,
+                            },
+                        });
+                        return new Promise<void>((resolve, reject) => {
+                            if (!datas) {
+                                reject(new Error('推荐人账号不存在'));
+                            } else {
+                                if (props.curItemdetail.memberAccount && props.curItemdetail.memberAccount === value) {
+                                    reject(new Error('推荐人账号不能为自己的账号'));
+                                } else {
+                                    resolve();
+                                }
+                            }
+                        });
+                    } catch (err) {
+                        console.log(err);
+                    }
+                },
+            },
+        ],
+    };
 
     const close = () => initParams();
 
@@ -58,7 +85,6 @@
                 id: props.curItemdetail.memberId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
-                inviteCode: props.curItemdetail.inviteCode, //推广码 inviteCode
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
