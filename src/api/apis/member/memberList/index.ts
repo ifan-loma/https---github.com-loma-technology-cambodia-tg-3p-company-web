@@ -13,6 +13,11 @@ export const addOrEditMember = makeRequest({
     url: PREFIX + 'merchant/member/save',
     method: 'post',
 });
+//修改会员状态
+export const updateMemberStatus = makeRequest({
+    url: PREFIX + 'merchant/member/modify/status',
+    method: 'post',
+});
 
 //商户直属会员列表导出 member list
 export const memberListExport = makeRequest({
@@ -26,15 +31,9 @@ export const queryCountryList = makeRequest({
     method: 'get',
 });
 
-//修改会员状态
-export const updateMemberStatus = makeRequest({
-    url: PREFIX + 'merchant/member/modify/status',
-    method: 'post',
-});
-
-//查询商户下基层代理信息
+//查询当前商户下所有代理
 export const queryMerchantAgentList = makeRequest({
-    url: PREFIX + 'merchant/member/basic/agent/list',
+    url: PREFIX + 'agent/findAgentListByCo',
     method: 'get',
 });
 
