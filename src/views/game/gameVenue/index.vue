@@ -37,7 +37,7 @@
         true: t('子游戏'),
     };
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const columns: DataTableColumns<any> = [
         {
             title: t('排序'),
             key: 'sort',

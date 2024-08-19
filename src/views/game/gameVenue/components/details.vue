@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
     import { queryGameClassificationList, queryGameListPage } from '@/api';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
-    import { InternalRowData } from 'naive-ui/es/data-table/src/interface';
     import { CustomImage } from '~/src/components/custom';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
     import { useList } from '~/src/hooks';
@@ -33,7 +32,7 @@
         emit('close');
     };
 
-    const { tableLoading, dataList, pagination, handleQuery, getData, handleReset, resetLoading } = useList({
+    const { tableLoading, dataList, pagination, handleQuery, getData, resetLoading } = useList({
         params,
         queryMethod: queryGameListPage,
     });
@@ -83,38 +82,38 @@
             },
         },
         {
-            title: t('PC游戏图标'),
-            key: 'gameIconPc',
+            title: t('中文图标'),
+            key: 'gameIconCn',
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameIconPc as string} width="40" height="40" class="border-rd-50%"></CustomImage>;
+                return <CustomImage src={row.gameIconCn as string} width="40" height="40" class="border-rd-50%"></CustomImage>;
             },
         },
         {
-            title: t('移动端游戏图标'),
-            key: 'gameIconApp',
+            title: t('英文图标'),
+            key: 'gameIconEn',
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameIconApp as string} width="40" height="40" class="border-rd-50%"></CustomImage>;
+                return <CustomImage src={row.gameIconEn as string} width="40" height="40" class="border-rd-50%"></CustomImage>;
             },
         },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            fixed: 'right',
-            render(row) {
-                function handleShowModal(row: InternalRowData) {
-                    throw new Error('Function not implemented.');
-                }
-                return (
-                    <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
-                        {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
-                    </NButton>
-                );
-            },
-        },
+        // {
+        //     title: t('操作'),
+        //     key: 'index',
+        //     align: 'center',
+        //     fixed: 'right',
+        //     render(row) {
+        //         function handleShowModal(row: InternalRowData) {
+        //             throw new Error('Function not implemented.');
+        //         }
+        //         return (
+        //             <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
+        //                 {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
+        //             </NButton>
+        //         );
+        //     },
+        // },
     ];
 
     //游戏分类
@@ -152,13 +151,16 @@
     //重置
     const _handleReset = () => {
         gameTypes.value = '';
-        handleReset();
+        params.value.gameTypes = [];
+        params.value.gameName = '';
+        getData();
     };
 
     watch(
         () => props.gameVenueCode,
         o => {
             if (o) {
+                dataList.value = [];
                 params.value.gameVenueCode = props.gameVenueCode;
                 gameShow.value = props.show;
                 getGameClassificationList();
