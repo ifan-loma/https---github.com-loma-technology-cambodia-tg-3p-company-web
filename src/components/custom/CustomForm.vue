@@ -39,7 +39,7 @@
 </script>
 
 <template>
-    <n-form v-bind="$attrs" ref="formRef" label-placement="left" label-align="right" label-width="auto">
+    <n-form v-bind="$attrs" ref="formRef" label-placement="left" require-mark-placement="left" label-align="right" label-width="auto">
         <slot></slot>
     </n-form>
 </template>

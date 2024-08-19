@@ -36,5 +36,6 @@ export * from './apis/member/memberList/details/loginLog';
 export * from './apis/member/memberList/details/promotionData';
 export * from './apis/member/memberList/details/thirdPartyFundDetails';
 export * from './apis/member/memberList/details/vipLevelRecord';
+export * from './apis/member/memberList/transferMember';
 
 export * from './apis/oprations/promotion';

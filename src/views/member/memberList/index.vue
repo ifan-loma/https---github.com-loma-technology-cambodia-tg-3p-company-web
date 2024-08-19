@@ -1,6 +1,7 @@
 <script lang="tsx" setup>
     import {
         memberClearTurnover,
+        memberListExport,
         memberResetLoginPassword,
         memberUnbundleRealName,
         queryCountryList,
@@ -45,9 +46,12 @@
         getData,
         handleupdateRange,
         curItemdetail,
+        handleExporttable,
+        exportLoading,
     } = useList({
         params,
         queryMethod: queryDirecteMberList,
+        exportMethod: memberListExport,
         rangeOptions: ['registrationDateStart', 'registrationDateEnd'],
         totalKey: 'total',
     });
@@ -338,13 +342,21 @@
                     </template>
                     {{ $t('重置') }}
                 </n-button>
-                <n-button @click="handleSelect('editOrAdd')" type="info">
-                    <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
-                    </template>
-                    {{ $t('新增会员') }}
-                </n-button>
             </n-space>
+        </n-space>
+        <n-space justify="end">
+            <n-button @click="handleSelect('editOrAdd')" type="info">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" />
+                </template>
+                {{ $t('新增会员') }}
+            </n-button>
+            <n-button @click="handleExporttable($t('会员列表'))" type="info" :loading="exportLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" />
+                </template>
+                {{ $t('导出') }}
+            </n-button>
         </n-space>
         <CustomdataTable
             :loading="tableLoading"

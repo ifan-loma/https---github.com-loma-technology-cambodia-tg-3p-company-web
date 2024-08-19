@@ -14,12 +14,40 @@ export const addOrEditMember = makeRequest({
     method: 'post',
 });
 
+//商户直属会员列表导出 member list
+export const memberListExport = makeRequest({
+    url: PREFIX + 'merchant/direct/member/List/exportExcel',
+    method: 'post',
+});
+
 //国家列表查询 country list
 export const queryCountryList = makeRequest({
     url: PREFIX + 'country/list',
     method: 'get',
 });
 
+//修改会员状态
+export const updateMemberStatus = makeRequest({
+    url: PREFIX + 'merchant/member/modify/status',
+    method: 'post',
+});
+
+//查询商户下基层代理信息
+export const queryMerchantAgentList = makeRequest({
+    url: PREFIX + 'merchant/member/basic/agent/list',
+    method: 'get',
+});
+
+//重置提现密码 Reset withdrawal password
+export const resetMemberWithdrawPasswrod = makeRequest({
+    url: PREFIX + 'merchant/member/reset/withdraw/password',
+    method: 'post',
+});
+
+export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
+    url: PREFIX + 'master/withdrawals/list',
+    method: 'get',
+});
 //打码清零
 export const memberClearTurnover = (memberId: number) => {
     return makeRequest<any>({
@@ -43,32 +71,3 @@ export const memberUnbundleRealName = (memberId: number) => {
         method: 'get',
     })();
 };
-
-//修改会员状态
-export const updateMemberStatus = makeRequest({
-    url: PREFIX + 'merchant/member/modify/status',
-    method: 'post',
-});
-
-//查询商户下基层代理信息
-export const queryMerchantAgentList = makeRequest({
-    url: PREFIX + 'merchant/member/basic/agent/list',
-    method: 'get',
-});
-
-//重置提现密码 Reset withdrawal password
-export const resetMemberWithdrawPasswrod = makeRequest({
-    url: PREFIX + 'merchant/member/reset/withdraw/password',
-    method: 'post',
-});
-
-//会员转移 Membership transfer
-export const memberTransfer = makeRequest({
-    url: PREFIX + 'merchant/member/transfer',
-    method: 'post',
-});
-
-export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
-    url: PREFIX + 'master/withdrawals/list',
-    method: 'get',
-});
