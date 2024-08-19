@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\transferMember\index.vue
 -->
 <script lang="ts" setup>
-    import { memberTransfer } from '@/api';
+    import { memberTransfer, queryMerchantAgentList } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
 
@@ -29,12 +29,12 @@
 
     const PARAMS = {
         memberId: '',
-        newAgentId: '',
+        newAgentId: null,
     };
 
     const rules = computed<FormRules>(() => {
         return {
-            newAgentId: [{ required: true, type: 'number', message: t('新代理账号不能为空'), trigger: ['blur', 'change'] }],
+            newAgentId: [{ required: true, type: 'number', message: t('新代理不能为空'), trigger: ['blur', 'change'] }],
         };
     });
 
@@ -64,7 +64,21 @@
     };
 
     const newAgentOptions = ref<any[]>([]);
-    const getAgentList = () => {};
+    const getAgentList = async () => {
+        newAgentOptions.value = [];
+        try {
+            const { datas } = await queryMerchantAgentList();
+            datas &&
+                datas.forEach((item: any) => {
+                    newAgentOptions.value.push({
+                        label: item.agentAccName,
+                        value: item.id,
+                    });
+                });
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     const handleInit = () => {
         getAgentList();
@@ -76,7 +90,7 @@
         v-model:show="showModal"
         :loading="modalLoading"
         :on-after-leave="close"
-        class="w-500"
+        class="w-400"
         :title="title"
         @submit="submit"
         :handleInit="handleInit">
@@ -84,8 +98,8 @@
             <n-form-item :label="$t('会员账号')">
                 <span>{{ curItemdetail.memberAccount }}</span>
             </n-form-item>
-            <n-form-item :label="$t('新代理账号')" path="newAgentId">
-                <n-select v-model:value="params.newAgentId" :options="newAgentOptions" />
+            <n-form-item :label="$t('新代理')" path="newAgentId">
+                <n-select v-model:value="params.newAgentId" :options="newAgentOptions" :placeholder="$t('新代理')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>
