@@ -19,3 +19,9 @@ export const queryProxyMode = makeRequest({
     url: PREFIX + 'agent/proxyMode',
     method: 'get',
 });
+
+//更新代理人用户状态
+export const updateAgentStatus = makeRequest({
+    url: PREFIX + 'agentRelationships/updateStatus',
+    method: 'put',
+});

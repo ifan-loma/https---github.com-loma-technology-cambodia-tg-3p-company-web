@@ -7,10 +7,10 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryPageAgentList, queryProxyMode } from '@/api';
+    import { queryPageAgentList, queryProxyMode, updateAgentStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
-    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { Edit } from './components';
     const { hasPermission } = usePermission();
 
@@ -179,11 +179,24 @@
                             auth="agent:agentList:edit"
                             onClick={() => handleShowModal(row)}
                         />
+                        <IconButton
+                            text={t('重置密码')}
+                            icon="mdi:password-reset"
+                            type="primary"
+                            loading={row.loading}
+                            auth="agent:agentList:edit"
+                            onClick={() => resetPassword(row)}
+                        />
                     </NSpace>
                 );
             },
         },
     ];
+
+    //重置代理密码
+    const resetPassword = row => {
+        console.log(row);
+    };
 
     //新增代理和编辑
     const handleShowModal = (row?: any) => {
@@ -196,7 +209,30 @@
     };
 
     //修改代理状态
-    const handleStatus = (row: any) => {};
+    const handleStatus = async (row: any) => {
+        const dialog = window.$dialog?.[row.isEnabled ? 'error' : 'success']({
+            title: t('提示'),
+            content: row.isEnabled ? t('此操作将禁用该代理, 是否继续') + '?' : t('此操作将启用该代理, 是否继续') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await updateAgentStatus({
+                        params: {
+                            userId: row.userId,
+                            agentId: row.id,
+                            status: !row.isEnabled,
+                        },
+                    });
+                    window.$message?.success(t('操作成功'));
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
 
     //获取代理模型
 
