@@ -8,8 +8,8 @@ export const queryBank = makeRequest({
     method: 'post',
 });
 
-//取消银行卡绑定
-export const cancelBindBank = makeRequest({
+//会员解绑银行卡 member un bind bankcard
+export const unBindBank = makeRequest({
     url: PREFIX + 'merchant/member/memberUnBindCard',
-    method: 'get',
+    method: 'post',
 });
