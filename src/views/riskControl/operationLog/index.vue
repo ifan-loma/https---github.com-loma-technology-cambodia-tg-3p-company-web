@@ -45,12 +45,16 @@
                         {t('新增')}
                     </NTag>
                 ) : row.operationType === 2 ? (
-                    <NTag round type="info">
+                    <NTag round type="warning">
                         {t('修改')}
                     </NTag>
                 ) : row.operationType === 3 ? (
                     <NTag round type="error">
                         {t('删除')}
+                    </NTag>
+                ) : row.operationType === 4 ? (
+                    <NTag round type="info">
+                        {t('查询')}
                     </NTag>
                 ) : (
                     ''
