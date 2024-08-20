@@ -54,13 +54,6 @@ export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.W
     url: PREFIX + 'master/withdrawals/list',
     method: 'get',
 });
-//打码清零
-export const memberClearTurnover = (memberId: number) => {
-    return makeRequest<any>({
-        url: PREFIX + `merchant/member/clear/turnover/${memberId}`,
-        method: 'get',
-    })();
-};
 
 //重置登录密码
 export const memberResetLoginPassword = (memberId: number) => {
