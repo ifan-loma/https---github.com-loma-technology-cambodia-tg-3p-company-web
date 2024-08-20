@@ -1,6 +1,5 @@
 <script lang="tsx" setup>
     import {
-        memberClearTurnover,
         memberListExport,
         memberResetLoginPassword,
         memberUnbundleRealName,
@@ -12,7 +11,7 @@
     import { useList } from '@/hooks';
     import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { renderIcon } from '~/src/utils';
-    import { Details, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import { Details, codeClearing, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
 
@@ -158,8 +157,8 @@
             icon: renderIcon('clarity:details-line'),
         },
         {
-            label: '打码清零',
-            key: 'clear',
+            label: '打码详情',
+            key: 'codeClear',
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
@@ -185,15 +184,15 @@
     const memberId = ref(0);
 
     const handleSelect = (key: string | number, item?: any) => {
+        curItemdetail.value = item ?? {};
         if (key === 'editOrAdd') {
-            curItemdetail.value = item ?? {};
             editOrAddShow.value = true;
         } else if (key === 'transfer') {
-            curItemdetail.value = item;
             transferMemberShow.value = true;
         } else if (key === 'details') {
-            curItemdetail.value = item;
             detailsShow.value = true;
+        } else if (key === 'codeClear') {
+            codeClearShow.value = true;
         } else {
             memberId.value = item.memberId;
             handleDialog(key as string);
@@ -251,7 +250,6 @@
     };
 
     const content = {
-        clear: t('确定将此用户打码量清零吗') + ' ?',
         loginPassword: t('确定重置该账号登录密码') + ' ?',
         withdrawPassword: t('确定重置此用户提现密码吗') + ' ?',
         unbindBankCard: t('确定解除该用户银行卡实名') + ' ?',
@@ -260,6 +258,7 @@
     const loginPasswordShow = ref(false);
     const loginPassword = ref('');
     const resetWithdrawalPasswordShow = ref(false);
+    const codeClearShow = ref(false);
 
     const handleDialog = (type: string) => {
         const dialog = window.$dialog?.error({
@@ -278,9 +277,6 @@
                     } else if (type === 'withdrawPassword') {
                         resetWithdrawalPasswordShow.value = true;
                         dialog.destroy();
-                    } else if (type === 'clear') {
-                        const res = await memberClearTurnover(memberId.value);
-                        window.$notification?.success({ title: res.message, duration: 1000 });
                     } else {
                         const res = await memberUnbundleRealName(memberId.value);
                         window.$notification?.success({ title: res.message, duration: 1000 });
@@ -370,6 +366,7 @@
         <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
         <transferMember :curItemdetail="curItemdetail" v-model:show="transferMemberShow" @getData="getData" />
         <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <codeClearing v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 

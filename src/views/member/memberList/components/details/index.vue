@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { useCustomModal } from '~/src/hooks';
+    import { useCustomModal } from '@/hooks';
     import {
         bank,
         baseInfo,
