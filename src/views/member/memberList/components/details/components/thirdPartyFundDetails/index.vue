@@ -9,7 +9,8 @@
 <script setup lang="tsx">
     import { queryThirdFundDetails } from '@/api';
     import { useList } from '@/hooks';
-    import { DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
 
     const { t } = useI18n();
     const props = defineProps<{

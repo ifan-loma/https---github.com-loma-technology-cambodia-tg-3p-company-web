@@ -13,7 +13,7 @@
         try {
             const { datas } = await queryPromotionalData({
                 params: {
-                    memberId: props.curItemdetail.memberId,
+                    userId: props.curItemdetail.userId,
                 },
             });
             resData.value = datas;
