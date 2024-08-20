@@ -47,11 +47,23 @@
             if (n) {
                 generateParams();
                 if (props.curItemdetail.accountLoginType) {
-                    params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
+                    if (props.curItemdetail.accountLoginType.includes(',')) {
+                        params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
+                    } else {
+                        params.value.accountLoginType = [params.value.accountLoginType];
+                    }
+                } else {
+                    params.value.accountLoginType = [];
                 }
 
                 if (props.curItemdetail.mobileLoginType) {
-                    params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
+                    if (props.curItemdetail.accountLoginType.includes(',')) {
+                        params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
+                    } else {
+                        params.value.mobileLoginType = [params.value.mobileLoginType];
+                    }
+                } else {
+                    params.value.mobileLoginType = [];
                 }
             }
         },

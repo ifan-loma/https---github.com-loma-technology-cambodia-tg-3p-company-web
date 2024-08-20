@@ -40,7 +40,7 @@
     const _gerateParams = () => {
         if (props.curItemdetail) {
             for (const key in params.value) {
-                params.value[key] = props.curItemdetail[key];
+                params.value[key] = Number(props.curItemdetail[key]);
             }
         }
     };
