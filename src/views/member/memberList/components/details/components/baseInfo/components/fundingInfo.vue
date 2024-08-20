@@ -4,7 +4,7 @@
         curItemdetail: any;
     }>();
 
-    const resData = ref<Request_API.fundingInfoTypeRes>({} as any);
+    const resData = ref<any>({} as any);
 
     const loading = ref(false);
     const getData = async () => {
@@ -33,7 +33,7 @@
     <n-grid x-gap="12" y-gap="20" cols="1 400:2 600:3 800:4" v-else>
         <n-gi>
             <span class="mr-8">{{ $t('中心余额') }}:</span>
-            <span>{{ resData.centralBalance ?? '-' }}</span>
+            <span>{{ resData.centerBalance ?? '-' }}</span>
         </n-gi>
         <n-gi>
             <span class="mr-8">{{ $t('待领取洗码') }}:</span>
@@ -41,15 +41,15 @@
         </n-gi>
         <n-gi>
             <span class="mr-8">{{ $t('剩余打码量') }}:</span>
-            <span>{{ resData.remainingTurnoverAmount ?? '-' }}</span>
+            <span>{{ resData.remainingTurnover ?? '-' }}</span>
         </n-gi>
         <n-gi>
             <span class="mr-8">{{ $t('可提款金额') }}:</span>
-            <span>{{ resData.withdrawAmount ?? '-' }}</span>
+            <span>{{ resData.withdrawalAmount ?? '-' }}</span>
         </n-gi>
-        <n-gi v-for="(item, index) in resData.walletMap" :key="index">
+        <!-- <n-gi v-for="(item, index) in resData.walletMap" :key="index">
             <span class="mr-8">{{ item?.split(':')[0] }}:</span>
             <span>{{ item?.split(':')[1] ?? '-' }}</span>
-        </n-gi>
+        </n-gi> -->
     </n-grid>
 </template>
