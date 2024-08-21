@@ -13,7 +13,7 @@
         pageNum: 1,
         pageSize: 20,
         memberId: props.curItemdetail.memberId,
-        type: '', //账变类型 Change Type
+        changeTypeCode: '', //账变类型 Change Type
         orderNo: '', //订单号 Order Number
         startTime: '', //开始时间
         endTime: '', //	结束时间
@@ -24,11 +24,6 @@
         queryMethod: queryMemberFundAccountDetails,
         rangeOptions: ['startTime', 'endTime'],
     });
-
-    const TYPE = {
-        1: t('充值'),
-        2: t('提现'),
-    };
 
     const columns: DataTableColumns = [
         {
