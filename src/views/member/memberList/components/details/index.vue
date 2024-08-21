@@ -1,15 +1,6 @@
 <script lang="ts" setup>
     import { useCustomModal } from '@/hooks';
-    import {
-        bank,
-        baseInfo,
-        changeFundsAccount,
-        codeWashingConfig,
-        cryptoCurrency,
-        loginLog,
-        thirdPartyFundDetails,
-        vipLevelRecord,
-    } from './components';
+    import { bank, baseInfo, changeFundsAccount, cryptoCurrency, loginLog, thirdPartyFundDetails, vipLevelRecord } from './components';
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -28,7 +19,6 @@
         { name: 'baseInfo', label: t('用户详情'), content: baseInfo },
         { name: 'bank', label: t('银行卡'), content: bank },
         { name: 'cryptoCurrency', label: t('虚拟币地址'), content: cryptoCurrency },
-        { name: 'codeWashingConfig', label: t('会员洗码'), content: codeWashingConfig },
         { name: 'thirdPartyFundDetails', label: t('三方资金明细'), content: thirdPartyFundDetails },
         { name: 'changeFundsAccount', label: t('资金帐变'), content: changeFundsAccount },
         { name: 'loginLog', label: t('登录日志'), content: loginLog },
