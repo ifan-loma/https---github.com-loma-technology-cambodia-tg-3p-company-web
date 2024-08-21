@@ -18,4 +18,3 @@ export * from './membershipIncreaseAudit';
 export * from './onlineDepositTypeManagement';
 export * from './onlinePayoutChannelManagement';
 export * from './receivingBankCardManagement';
-export * from './recordOfMembersManualIncreaseAudit';
