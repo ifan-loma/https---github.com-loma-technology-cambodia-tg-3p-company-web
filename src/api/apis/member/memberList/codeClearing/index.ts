@@ -2,14 +2,8 @@ import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
 
-//根据打码id清空打码记录
-export const clearBettingrecordsrequired = makeRequest({
-    url: PREFIX + 'users/emptybettingrecordsrequired',
-    method: 'post',
-});
-
-//1.增加根据会员id查询所需打码量返回集合
-export const queryCodeClearList = makeRequest({
-    url: PREFIX + 'users/requiredCaptcha',
+//查询用户洗码领取记录 Clear user code volume based on ID
+export const queryMemberCodeWashRecordVo = makeRequest({
+    url: PREFIX + 'merchant/member/getMemberCodeWashRecordVo',
     method: 'get',
 });

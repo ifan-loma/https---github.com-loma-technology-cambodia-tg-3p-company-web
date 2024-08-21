@@ -24,6 +24,7 @@ export * from './apis/user';
 export * from './apis/member/memberCheck';
 export * from './apis/member/memberList';
 export * from './apis/member/memberList/codeClearing';
+export * from './apis/member/memberList/coding';
 export * from './apis/member/memberList/details/bank';
 export * from './apis/member/memberList/details/baseInfo';
 export * from './apis/member/memberList/details/changeFundsAccount';

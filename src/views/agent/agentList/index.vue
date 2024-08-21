@@ -136,11 +136,20 @@
             align: 'center',
         },
         {
+            title: t('团队代理数'),
+            key: 'teamAgentCount',
+            align: 'center',
+        },
+        {
+            title: t('下级会员数'),
+            key: 'subMemberCount',
+            align: 'center',
+        },
+        {
             title: t('团队会员数'),
             key: 'teamMemberCount',
             align: 'center',
         },
-
         {
             title: t('注册时间'),
             key: 'registeredTime',

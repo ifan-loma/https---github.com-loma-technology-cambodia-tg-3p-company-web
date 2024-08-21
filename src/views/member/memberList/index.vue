@@ -11,7 +11,7 @@
     import { useList } from '@/hooks';
     import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { renderIcon } from '~/src/utils';
-    import { Details, codeClearing, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import { Details, codeClear, coding, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
 
     const { t } = useI18n();
 
@@ -158,6 +158,11 @@
         },
         {
             label: '打码详情',
+            key: 'coding',
+            icon: renderIcon('ant-design:clear-outlined'),
+        },
+        {
+            label: '洗码详情',
             key: 'codeClear',
             icon: renderIcon('ant-design:clear-outlined'),
         },
@@ -182,6 +187,8 @@
     const transferMemberShow = ref(false);
     const detailsShow = ref(false);
     const memberId = ref(0);
+    const codingShow = ref(false);
+    const codeClearShow = ref(false);
 
     const handleSelect = (key: string | number, item?: any) => {
         curItemdetail.value = item ?? {};
@@ -191,6 +198,8 @@
             transferMemberShow.value = true;
         } else if (key === 'details') {
             detailsShow.value = true;
+        } else if (key === 'coding') {
+            codingShow.value = true;
         } else if (key === 'codeClear') {
             codeClearShow.value = true;
         } else {
@@ -258,7 +267,6 @@
     const loginPasswordShow = ref(false);
     const loginPassword = ref('');
     const resetWithdrawalPasswordShow = ref(false);
-    const codeClearShow = ref(false);
 
     const handleDialog = (type: string) => {
         const dialog = window.$dialog?.error({
@@ -366,7 +374,8 @@
         <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
         <transferMember :curItemdetail="curItemdetail" v-model:show="transferMemberShow" @getData="getData" />
         <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
-        <codeClearing v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <coding v-model:show="codingShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <codeClear v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 
