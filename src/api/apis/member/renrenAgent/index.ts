@@ -1,4 +1,4 @@
-import makeRequest from '../../request';
+import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
 

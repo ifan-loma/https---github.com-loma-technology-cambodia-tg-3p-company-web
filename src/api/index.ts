@@ -11,7 +11,6 @@ export * from './apis/agent';
 export * from './apis/fundsManagement';
 export * from './apis/game';
 export * from './apis/home';
-export * from './apis/member';
 export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
 export * from './apis/merchant/merchantLanguageConfig';
@@ -24,6 +23,8 @@ export * from './apis/sms/list';
 export * from './apis/sms/smsCode';
 export * from './apis/user';
 
+export * from './apis/member/exceptionOrders';
+export * from './apis/member/memberCheck';
 export * from './apis/member/memberList';
 export * from './apis/member/memberList/codeClearing';
 export * from './apis/member/memberList/details/bank';
@@ -38,5 +39,8 @@ export * from './apis/member/memberList/details/promotionData';
 export * from './apis/member/memberList/details/thirdPartyFundDetails';
 export * from './apis/member/memberList/details/vipLevelRecord';
 export * from './apis/member/memberList/transferMember';
+export * from './apis/member/renrenAgent';
+export * from './apis/member/thirdPartyAccount';
+export * from './apis/member/vipConfig';
 
 export * from './apis/oprations/promotion';
