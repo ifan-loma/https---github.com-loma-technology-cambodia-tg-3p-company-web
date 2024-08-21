@@ -6,7 +6,7 @@
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\memberManagement\thirdPartyAccount.ts
  */
-import makeRequest from '../../request';
+import makeRequest from '../../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
