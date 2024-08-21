@@ -104,7 +104,7 @@
                     <CustomInput v-model:value="params.orderNo" :placeholder="$t('订单号')" class="w-160!" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账变类型')">
-                    <n-select v-model:value="params.type" filterable :options="typeList" class="w-160!" />
+                    <n-select v-model:value="params.changeTypeCode" filterable :options="typeList" class="w-160!" />
                 </n-form-item>
                 <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
                     <n-date-picker
