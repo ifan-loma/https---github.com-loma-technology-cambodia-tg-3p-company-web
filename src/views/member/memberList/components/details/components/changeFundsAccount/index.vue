@@ -32,11 +32,6 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('会员账号'),
-            key: 'memberAccount',
-            align: 'center',
-        },
-        {
             title: t('订单号'),
             key: 'orderNo',
             align: 'center',
