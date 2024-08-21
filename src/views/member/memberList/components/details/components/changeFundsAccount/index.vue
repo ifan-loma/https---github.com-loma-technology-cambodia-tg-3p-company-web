@@ -38,11 +38,8 @@
         },
         {
             title: t('交易类型'),
-            key: 'type',
+            key: 'changeTypeName',
             align: 'center',
-            render(row) {
-                return TYPE[row.type as string];
-            },
         },
         {
             title: t('变动金额'),
@@ -61,17 +58,22 @@
         },
         {
             title: t('变动前金额'),
-            key: 'amountBefore',
+            key: 'beforeAmount',
             align: 'center',
         },
         {
             title: t('变动后金额'),
-            key: 'amountAfter',
+            key: 'afterAmount',
             align: 'center',
         },
         {
             title: t('更新时间'),
-            key: 'updateTime',
+            key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('备注'),
+            key: 'remark',
             align: 'center',
         },
     ];
