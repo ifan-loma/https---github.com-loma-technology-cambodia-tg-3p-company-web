@@ -63,9 +63,12 @@
         },
         {
             title: t('操作对象'),
-            key: 'operationFunction',
+            key: 'operateDescription',
             align: 'center',
             width: 200,
+            ellipsis: {
+                tooltip: true,
+            },
         },
 
         {
@@ -88,7 +91,7 @@
         },
         {
             title: t('操作人'),
-            key: 'operated',
+            key: 'updatedBy',
             align: 'center',
             width: 200,
         },
