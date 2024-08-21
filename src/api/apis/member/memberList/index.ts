@@ -8,6 +8,26 @@ export const queryDirecteMberList = makeRequest({
     method: 'post',
 });
 
+//商户直属会员列表导出 member list
+export const memberListExport = makeRequest({
+    url: PREFIX + 'merchant/direct/member/List/exportExcel',
+    method: 'post',
+    isExport: true,
+});
+
+//商户团队会员列表 member list
+export const queryTeamMemberList = makeRequest({
+    url: PREFIX + 'merchant/team/member/List',
+    method: 'post',
+});
+
+//商户团队会员列表导出 member list
+export const teamMemberListExport = makeRequest({
+    url: PREFIX + 'merchant/direct/member/List/exportExcel',
+    method: 'post',
+    isExport: true,
+});
+
 //新增/编辑会员
 export const addOrEditMember = makeRequest({
     url: PREFIX + 'merchant/member/save',
@@ -23,13 +43,6 @@ export const updateMemberStatus = makeRequest({
 export const isCheckMemberName = makeRequest({
     url: PREFIX + 'merchant/member/checkMemberName',
     method: 'get',
-});
-
-//商户直属会员列表导出 member list
-export const memberListExport = makeRequest({
-    url: PREFIX + 'merchant/direct/member/List/exportExcel',
-    method: 'post',
-    isExport: true,
 });
 
 //国家列表查询 country list
