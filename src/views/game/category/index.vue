@@ -95,20 +95,9 @@
             },
         },
         {
-            title: t('创建人'),
-            key: 'createdBy',
-            align: 'center',
-        },
-        {
             title: t('更新人'),
             key: 'updatedBy',
             align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 170,
         },
         {
             title: t('更新时间'),

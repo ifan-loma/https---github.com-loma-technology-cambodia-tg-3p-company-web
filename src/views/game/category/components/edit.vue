@@ -67,7 +67,7 @@
                 trigger: ['blur', 'input'],
             },
         ],
-        gameImgPc: [
+        iconPc: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
@@ -75,7 +75,7 @@
             },
         ],
 
-        gameImgApp: [
+        iconApp: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
