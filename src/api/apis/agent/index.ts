@@ -25,3 +25,15 @@ export const updateAgentStatus = makeRequest({
     url: PREFIX + 'agentRelationships/updateStatus',
     method: 'put',
 });
+
+//重置代理人用户密码 -- Reset agent user password
+export const resetAgentPassword = makeRequest({
+    url: PREFIX + 'agent/reset/password',
+    method: 'put',
+});
+
+//重置谷歌验证码 -- Reset Google Authenticator
+export const resetAgentGoogleCode = makeRequest({
+    url: PREFIX + 'agentRelationships/resetGoogle',
+    method: 'put',
+});

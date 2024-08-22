@@ -7,11 +7,11 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryPageAgentList, queryProxyMode, updateAgentStatus } from '@/api';
+    import { queryPageAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { Edit } from './components';
+    import { Edit, password } from './components';
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
@@ -112,7 +112,7 @@
             title: t('代理状态'),
             key: 'isEnabled',
             align: 'center',
-            render(row) {
+            render(row: any) {
                 return hasPermission('agent:agentList:status') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
@@ -120,6 +120,22 @@
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
                         {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                    </NButton>
+                );
+            },
+        },
+        {
+            title: t('谷歌验证码'),
+            key: 'twoFaEnabled',
+            align: 'center',
+            render(row: any) {
+                return hasPermission('agent:agentList:status') ? (
+                    <NSwitch value={Boolean(row.twoFaEnabled)} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.twoFaEnabled ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.twoFaEnabled ? t('开启') : t('禁用')) }}
                     </NButton>
                 );
             },
@@ -203,8 +219,26 @@
     ];
 
     //重置代理密码
-    const resetPassword = row => {
-        console.log(row);
+    const pasShow = ref(false);
+    const newPassword = ref('');
+    const resetPassword = (row: any) => {
+        window.$dialog?.warning({
+            title: t('提示'),
+            content: t('该操作将重置代理密码，是否继续') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                try {
+                    const { datas } = await resetAgentPassword({
+                        params: {
+                            userId: row.id,
+                        },
+                    });
+                    newPassword.value = datas?.password;
+                    pasShow.value = true;
+                } catch (err) {}
+            },
+        }) as DialogReactive;
     };
 
     //新增代理和编辑
@@ -244,7 +278,6 @@
     };
 
     //获取代理模型
-
     const proxymodeList = ref<any[]>([]);
     const getAgentProxyMode = async () => {
         try {
@@ -306,5 +339,6 @@
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
         <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" />
+        <password v-model:show="pasShow" :password="newPassword" />
     </CommonPage>
 </template>
