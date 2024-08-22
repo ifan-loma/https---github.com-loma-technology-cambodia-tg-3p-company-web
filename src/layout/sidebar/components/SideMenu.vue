@@ -31,7 +31,7 @@
     });
 
     const menuOptions = computed(() => {
-        return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.order - b.order);
+        return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.meta.order - b.meta.order);
     });
 
     interface MenuItem {
@@ -40,8 +40,8 @@
         path: string;
         show?: boolean;
         icon: (() => import('vue').VNodeChild) | null;
-        order: number;
         children?: Array<MenuItem>;
+        meta: {};
     }
 
     function getMenuItem(route: any) {
@@ -51,7 +51,10 @@
             show: route.show,
             path: route.path,
             icon: route.icon,
-            order: route.order,
+            meta: {
+                order: route.meta.order,
+                title: t(route.label),
+            },
         };
 
         if (route.menuType === 'P') {

@@ -73,7 +73,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                         if (cur.menuType === 'P') {
                             obj.meta.permission = cur.subMenus.filter((i: any) => i.menuType === 'B').map((i: any) => i.authorizationId);
                         } else {
-                            obj.children = generateRoutes(cur.subMenus);
+                            obj.children = generateRoutes(cur.subMenus).sort((a: any, b: any) => a.meta.order - b.meta.order);
                         }
                     }
                     pre.push(obj);
