@@ -39,3 +39,9 @@ export const queryGameClassificationList = makeRequest({
     url: PREFIX + 'game/queryGameClassificationList',
     method: 'post',
 });
+
+//查询商户游戏场馆列表 Query the list of merchant game venues
+export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
+    url: PREFIX + 'merchantGameVenues/findGameVenueByMerchantList',
+    method: 'post',
+});

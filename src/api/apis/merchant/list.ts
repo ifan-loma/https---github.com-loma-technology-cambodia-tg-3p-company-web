@@ -72,12 +72,6 @@ export const getgenerateMerchantSerialNumber = makeRequest<string>({
     method: 'get',
 });
 
-//查询商户游戏场馆列表 Query the list of merchant game venues
-export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: PREFIX + 'merchantGameVenues/findGameVenueByMerchantList',
-    method: 'post',
-});
-
 //修改商户ip控制状态 -- Modify ip control status
 export const updateIpWhiteSwitch = makeRequest<any>({
     url: PREFIX + 'ipList/merchant/update/switch',
