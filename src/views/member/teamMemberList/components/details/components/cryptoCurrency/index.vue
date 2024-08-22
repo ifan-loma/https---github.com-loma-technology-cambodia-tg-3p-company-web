@@ -6,7 +6,7 @@
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
 -->
-<script setup lang="ts">
+<script setup lang="tsx">
     import { queryVirtualCoinList } from '@/api';
     import { useList } from '@/hooks';
     import { DataTableColumns } from 'naive-ui';
@@ -25,6 +25,20 @@
         queryMethod: queryVirtualCoinList,
     });
 
+    const BINDSTATUS = ref({
+        0: t('未绑定'),
+        1: t('已绑定'),
+    });
+
+    const DEFAULTOPTION = ref({
+        0: t('否'),
+        1: t('是'),
+    });
+
+    const STATUSCOLOR = {
+        0: 'error',
+        1: 'success',
+    };
     const columns: DataTableColumns = [
         {
             title: t('币种'),
@@ -45,11 +59,25 @@
             title: t('绑定状态'),
             key: 'bindStatus',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={STATUSCOLOR[row.bindStatus]}>
+                        {{ default: () => BINDSTATUS.value[row.bindStatus] }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('是否默认'),
             key: 'defaultOption',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={STATUSCOLOR[row.defaultOption]}>
+                        {{ default: () => DEFAULTOPTION.value[row.defaultOption] }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('更新时间'),
