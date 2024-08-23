@@ -18,8 +18,7 @@
 
     const initialParams = {
         id: undefined,
-        gameVenueNameCn: undefined,
-        gameVenueNameEn: undefined,
+        gameVenueName: undefined,
         gameCategoryId: undefined,
         sort: 1,
         popularSort: 1,
@@ -30,6 +29,8 @@
         gameImgApp: '',
         gameVenueCode: '',
         iconApp: '',
+        languageCode: '',
+        oneClickModification: 1,
     };
 
     const { t } = useI18n();
@@ -48,8 +49,7 @@
     };
 
     const rules: FormRules = {
-        gameVenueNameCn: [{ required: true, trigger: ['blur', 'input'], message: t('游戏场馆-中文名称不能为空') }],
-        gameVenueNameEn: [{ required: true, trigger: ['blur', 'input'], message: t('游戏场馆-英文名称不能为空') }],
+        gameVenueName: [{ required: true, trigger: ['blur', 'input'], message: t('游戏场馆不能为空') }],
         gameVenueCode: [{ required: true, trigger: ['blur', 'input'], message: t('游戏编码不能为空') }],
         gameImgPc: [{ required: true, trigger: ['blur', 'input'], message: t('请上传PC游戏图标') }],
         gameImgApp: [{ required: true, trigger: ['blur', 'input'], message: t('请上传移动端游戏图标') }],
@@ -74,6 +74,7 @@
 
     const handleInit = () => {
         generateParams();
+        params.value.oneClickModification = 1;
         getGameCategoryList();
     };
 </script>
@@ -81,11 +82,8 @@
     <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('游戏场馆-中文名称')" path="gameVenueNameCn">
-                    <CustomInput v-model:value="params.gameVenueNameCn" :placeholder="$t('游戏场馆-中文名称')" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('游戏场馆-英文名称')" path="gameVenueNameEn">
-                    <CustomInput v-model:value="params.gameVenueNameEn" :placeholder="$t('游戏场馆-英文名称')" />
+                <n-form-item-gi :span="12" :label="$t('游戏场馆')" path="gameVenueName">
+                    <CustomInput v-model:value="params.gameVenueName" :placeholder="$t('游戏场馆')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
@@ -122,6 +120,14 @@
                         <n-radio :value="0">{{ $t('启用') }}</n-radio>
                         <n-radio :value="1">{{ $t('维护') }}</n-radio>
                         <n-radio :value="2">{{ $t('下架') }}</n-radio>
+                    </n-space>
+                </n-radio-group>
+            </n-form-item>
+            <n-form-item :label="$t('是否一键修改所有语言')" path="oneClickModification">
+                <n-radio-group v-model:value="params.oneClickModification">
+                    <n-space>
+                        <n-radio :value="1">{{ $t('是') }}</n-radio>
+                        <n-radio :value="0">{{ $t('否') }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>

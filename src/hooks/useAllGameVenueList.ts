@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-07-31 14:39:35
- * @LastEditors: your name
- * @LastEditTime: 2024-08-03 18:58:13
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\hooks\useAllGameVenueList.ts
- */
 import { useGameVenueStore } from '@/store';
 
 export default function useAllGameVenueList() {
@@ -15,19 +7,18 @@ export default function useAllGameVenueList() {
 
     const groupedByCategory = computed(() =>
         gameVenueStore.getGameVenueList.reduce((acc: any[], item: any, index) => {
-            const { gameCategoryId, gameCategoryCn } = item;
-            let category = acc.find(category => category.key === gameCategoryCn + gameCategoryId);
+            const { gameCategoryId, gameCategory } = item;
+            let category = acc.find(category => category.key === gameCategory + gameCategoryId);
             if (!category) {
-                category = { key: gameCategoryCn + gameCategoryId, label: gameCategoryCn, gameCategoryId, children: [] };
+                category = { key: gameCategory + gameCategoryId, label: gameCategory, children: [] };
                 acc.push(category);
             }
-            item.key = item.gameVenueId;
-            item.label = item.gameVenueNameCn;
+            item.key = item.id;
+            item.label = item.gameVenueName;
             category.children.push(item);
             return acc;
         }, []),
     );
-    const gameCategory = computed(() => groupedByCategory.value.map(item => ({ label: item.label, value: item.gameCategoryId })));
 
     const setGameVenueList = gameVenueStore.setGameVenueList;
 
@@ -38,7 +29,6 @@ export default function useAllGameVenueList() {
     return {
         gameVenueList,
         groupedByCategory,
-        gameCategory,
         setGameVenueList,
     };
 }

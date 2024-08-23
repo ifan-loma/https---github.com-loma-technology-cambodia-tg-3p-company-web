@@ -47,15 +47,9 @@
         },
         {
             title: t('中文名称'),
-            key: 'gameNameCn',
+            key: 'gameName',
             align: 'center',
         },
-        {
-            title: t('英文名称'),
-            key: 'gameNameEn',
-            align: 'center',
-        },
-
         {
             title: t('游戏分类'),
             key: 'gameTypeName',
@@ -98,22 +92,6 @@
                 return <CustomImage src={row.gameIconEn as string} width="40" height="40" class="border-rd-50%"></CustomImage>;
             },
         },
-        // {
-        //     title: t('操作'),
-        //     key: 'index',
-        //     align: 'center',
-        //     fixed: 'right',
-        //     render(row) {
-        //         function handleShowModal(row: InternalRowData) {
-        //             throw new Error('Function not implemented.');
-        //         }
-        //         return (
-        //             <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
-        //                 {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
-        //             </NButton>
-        //         );
-        //     },
-        // },
     ];
 
     //游戏分类

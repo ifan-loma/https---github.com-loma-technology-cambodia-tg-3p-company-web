@@ -40,7 +40,7 @@
         merchantName: '',
         merchantAccount: '',
         languages: [],
-        gameVenues: [],
+        gameVenueCodeList: [],
         providerIds: [],
         smsChannels: [],
         activities: [],
@@ -70,7 +70,7 @@
         currency: [{ required: true, message: t('币种不能为空'), trigger: ['blur', 'change'], type: 'number' }],
         roleId: [{ required: true, message: t('商户角色不能为空'), trigger: ['blur', 'change'], type: 'number' }],
         languages: [{ required: true, message: t('请至少选择1种语言'), trigger: ['blur', 'change'], type: 'array' }],
-        gameVenues: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
+        gameVenueCodeList: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
         providerIds: [{ required: true, message: t('三方支付不能为空'), trigger: ['blur', 'change'], type: 'array' }],
         smsChannels: [{ required: true, message: t('请至少选择1个短信通道'), trigger: ['blur', 'change'], type: 'array' }],
         activities: [{ required: true, message: t('请至少选择1个活动'), trigger: ['blur', 'change'], type: 'array' }],
@@ -80,8 +80,20 @@
         setModalLoading(true);
         try {
             const cloneParams = cloneDeep(params.value);
-            cloneParams.gameVenues = cloneParams.gameVenues?.filter((item: any) => typeof item === 'number');
+            cloneParams.gameVenueCodeList = cloneParams.gameVenueCodeList?.filter((item: any) => typeof item === 'number');
             cloneParams.merchantAccount = LABLE_NAME + cloneParams.merchantAccount;
+            const arr = ref<any[]>([]);
+            cloneParams.gameVenueCodeList?.map((i: any) => {
+                gameVenueList.value.map((j: any) => {
+                    if (i === j.id) {
+                        arr.value.push({
+                            gameCategoryId: j.gameCategoryId,
+                            gameVenueCode: j.gameVenueCode,
+                        });
+                    }
+                });
+            });
+            cloneParams.gameVenueCodeList = arr.value as any;
             const { datas } = !isEdit.value ? await postaddMerchant({ params: cloneParams }) : await putupdateMerchant({ params: cloneParams });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
@@ -109,7 +121,7 @@
             params.value[key] = props.curItemdetail[key];
         });
         params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
-        params.value.gameVenues = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
+        params.value.gameVenueCodeList = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
         params.value.currency = props.curItemdetail.currencyId;
         params.value.merchantAccount = props.curItemdetail.merchantAccount;
         params.value.roleId = Number(props.curItemdetail.roleId);
@@ -151,7 +163,7 @@
             //默认接入游戏全选
             gameVenueList.value &&
                 gameVenueList.value.forEach((v: any) => {
-                    params.value.gameVenues?.push(v.gameVenueId);
+                    params.value.gameVenueCodeList?.push(v.id);
                 });
             //默认短信通道全选
             props.smsChannelList &&
@@ -170,7 +182,7 @@
     };
 
     const updateCheckedKeys = (keys: number[]) => {
-        params.value.gameVenues = keys;
+        params.value.gameVenueCodeList = keys;
     };
 
     //货币种类label自定义
@@ -232,13 +244,13 @@
                     </n-grid>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('接入游戏')" path="gameVenues" label-placement="top" label-align="left">
+            <n-form-item :label="$t('接入游戏')" path="gameVenueCodeList" label-placement="top" label-align="left">
                 <n-card size="small">
                     <n-scrollbar class="h-160">
                         <n-tree
                             ref="tree"
                             cascade
-                            :checked-keys="params.gameVenues"
+                            :checked-keys="params.gameVenueCodeList"
                             check-on-click
                             expand-on-click
                             show-line
