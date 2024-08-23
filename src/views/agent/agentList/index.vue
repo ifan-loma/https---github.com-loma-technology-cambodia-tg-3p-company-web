@@ -77,6 +77,7 @@
             key: 'agentAccount',
             align: 'center',
             width: 120,
+            fixed: 'left',
         },
 
         {
