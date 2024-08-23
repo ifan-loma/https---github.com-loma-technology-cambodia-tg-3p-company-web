@@ -32,8 +32,8 @@ export const resetAgentPassword = makeRequest({
     method: 'put',
 });
 
-//重置谷歌验证码 -- Reset Google Authenticator
-export const resetAgentGoogleCode = makeRequest({
-    url: PREFIX + 'agentRelationships/resetGoogle',
-    method: 'put',
+//转移代理人 -- Transfer Agent
+export const updateTransferAgent = makeRequest({
+    url: PREFIX + 'agentRelationships/transferAgent',
+    method: 'post',
 });

@@ -16,6 +16,7 @@
         accountLoginType: [],
         mobileLoginActive: false,
         mobileLoginType: [],
+        mobileLoginGraphics: false, //手机号登录-图片验证码:1-启用，0-禁用 Login with mobile phone number-picture verification code 1-enabled, 0-disabled
     };
 
     const { t } = useI18n();
@@ -80,7 +81,7 @@
             <CustomForm ref="formRef" :model="params" @handle="postData">
                 <n-space vertical class="mb-10">
                     <div class="flex justify-between mb-10">
-                        <n-card class="w-1/3 mr-10">
+                        <n-card class="mr-10">
                             <n-form-item :label="$t('账号登录')">
                                 <n-switch :disabled="!params.mobileLoginActive" v-model:value="params.accountLoginActive" />
                             </n-form-item>
@@ -95,7 +96,7 @@
                                 </n-space>
                             </n-checkbox-group>
                         </n-card>
-                        <n-card class="w-1/3 mr-10">
+                        <n-card class="mr-10">
                             <n-form-item :label="$t('手机号登录')" :required="true">
                                 <n-switch :disabled="!params.accountLoginActive" v-model:value="params.mobileLoginActive" />
                             </n-form-item>
@@ -107,21 +108,12 @@
                                     <n-checkbox value="1" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('0')">
                                         {{ $t('短信验证码') }}
                                     </n-checkbox>
+                                    <n-checkbox value="1" :disabled="!params.mobileLoginGraphics || !params.mobileLoginType.includes('0')">
+                                        {{ $t('图片验证码') }}
+                                    </n-checkbox>
                                 </n-space>
                             </n-checkbox-group>
                         </n-card>
-                        <!-- <n-card class="w-1/3 mr-10">
-                        <n-form-item :label="$t('社交账号登录')" :required="true" path="ip">
-                            <n-switch v-model:value="params.socialAccountLoginActive" :placeholder="$t('站点名称')" />
-                        </n-form-item>
-                        <n-checkbox-group v-model:value="params.ip" name="ip" path="ip">
-                            <n-space>
-                                <n-checkbox :value="0">{{ $t('FB') }}</n-checkbox>
-                                <n-checkbox :value="1">{{ $t('Tik tok') }}</n-checkbox>
-                                <n-checkbox :value="2">{{ $t('Gmail') }}</n-checkbox>
-                            </n-space>
-                        </n-checkbox-group>
-                    </n-card> -->
                     </div>
                     <n-space justify="center">
                         <n-button type="success" @click="postData" :loading="loading" v-auth="'frontendLoginConfig'">

@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {

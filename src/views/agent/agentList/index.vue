@@ -11,7 +11,7 @@
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { Edit, password } from './components';
+    import { Edit, password, transfer } from './components';
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
@@ -125,22 +125,6 @@
             },
         },
         {
-            title: t('谷歌验证码'),
-            key: 'twoFaEnabled',
-            align: 'center',
-            render(row: any) {
-                return hasPermission('agent:agentList:status') ? (
-                    <NSwitch value={Boolean(row.twoFaEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
-                    </NSwitch>
-                ) : (
-                    <NButton text color={row.twoFaEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.twoFaEnabled ? t('开启') : t('禁用')) }}
-                    </NButton>
-                );
-            },
-        },
-        {
             title: t('上级代理账号'),
             key: 'parentAgentName',
             align: 'center',
@@ -212,11 +196,25 @@
                             auth="agent:agentList:edit"
                             onClick={() => resetPassword(row)}
                         />
+                        <IconButton
+                            text={t('转移代理')}
+                            icon="solar:square-transfer-horizontal-linear"
+                            type="primary"
+                            loading={row.loading}
+                            onClick={() => transferAgent(row)}
+                        />
                     </NSpace>
                 );
             },
         },
     ];
+
+    //转移代理
+    const transferAgentShow = ref(false);
+    const transferAgent = (row: any) => {
+        curItemdetail.value = row;
+        transferAgentShow.value = true;
+    };
 
     //重置代理密码
     const pasShow = ref(false);
@@ -340,5 +338,6 @@
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
         <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" />
         <password v-model:show="pasShow" :password="newPassword" />
+        <transfer :curItemdetail="curItemdetail" v-model:show="transferAgentShow" @getData="getData" />
     </CommonPage>
 </template>

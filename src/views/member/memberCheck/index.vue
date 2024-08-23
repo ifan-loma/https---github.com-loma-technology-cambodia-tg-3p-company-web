@@ -1,66 +1,92 @@
+<!--
+ * @Author: your name
+ * @Date: 2024-03-07 10:19:48
+ * @LastEditors: your name
+ * @LastEditTime: 2024-08-07 16:07:36
+ * @Description: 
+ * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
+-->
 <script lang="tsx" setup>
-    import { useLoading } from '@/hooks';
-
-    import { memberCheckByIp, memberCheckByBank } from './components';
-
-    const { loading: searchLoading, setLoading: setSearchLoading } = useLoading();
-    const { loading: resetLoading, setLoading: setResetLoading } = useLoading();
+    import { memberCheckByIp } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const checkType = ref(1);
-    const checkValue = ref('');
-    const componentRef = ref();
+    const params = ref({
+        pageNum: 1,
+        pageSize: 20,
+        memberId: '', //会员ID - Member ID
+        checkValue: '', //IP地址 - IP Address
+    });
 
-    //反查类型
-    const BACKCHECKTYPE = [
+    const { tableLoading, pagination, searchLoading, handleQuery, dataList, handleReset, resetLoading } = useList({
+        params,
+        queryMethod: memberCheckByIp,
+    });
+
+    const columns: DataTableColumns = [
         {
-            label: t('IP地址'),
-            value: 1,
+            title: t('用户ID'),
+            key: 'userId',
+            align: 'center',
+            width: 100,
         },
         {
-            label: t('银行卡号'),
-            value: 2,
+            title: t('用户名'),
+            key: 'userName',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('来源'),
+            key: 'deviceNumber',
+            align: 'center',
+        },
+        {
+            title: t('IP地址'),
+            key: 'ipAddress',
+            align: 'center',
+        },
+        {
+            title: t('IP位置'),
+            key: 'ipLocation',
+            align: 'center',
+        },
+        {
+            title: t('是否首次通过当前IP登录'),
+            key: 'firstByIp',
+            align: 'center',
+        },
+        {
+            title: t('使用行为'),
+            key: 'loginType',
+            align: 'center',
+        },
+        {
+            title: t('登录时间'),
+            key: 'loginTime',
+            align: 'center',
+            width: 170,
+        },
+        {
+            title: t('注册时间'),
+            key: 'registrationTime',
+            align: 'center',
+            width: 170,
         },
     ];
-
-    const selectChangehandle = (val: any) => {
-        checkType.value = val;
-        checkValue.value = '';
-    };
-
-    const handleQuery = async () => {
-        setSearchLoading(true);
-        try {
-            await componentRef.value.handleQuery();
-        } finally {
-            setSearchLoading(false);
-        }
-    };
-
-    const handleReset = async () => {
-        setResetLoading(true);
-        try {
-            await componentRef.value.handleReset();
-        } finally {
-            setResetLoading(false);
-        }
-    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false">
-                <n-input-group>
-                    <n-select
-                        :placeholder="$t('请选择反查类型')"
-                        v-model:value="checkType"
-                        :on-update:value="selectChangehandle"
-                        :options="BACKCHECKTYPE"
-                        class="w-140" />
-                    <n-input v-model:value="checkValue" :placeholder="checkType === 1 ? $t('请输入IP') : $t('请输入银行卡号')" class="!w-260" />
-                </n-input-group>
+            <n-form-item :label="$t('会员ID')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberId" :placeholder="$t('会员ID')" />
+            </n-form-item>
+            <n-form-item :label="$t('IP地址')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.checkValue" :placeholder="$t('IP地址')" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -75,8 +101,6 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
-        <component :is="checkType === 1 ? memberCheckByIp : memberCheckByBank" ref="componentRef"></component>
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

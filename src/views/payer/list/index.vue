@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { payerList, updatePayChannel, updatePayerStatus } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { payerList, updatePayerStatus } from '@/api';
+import { TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -65,31 +65,31 @@
     };
 
     //支付通道启用/禁用
-    const updateIsEmabled = (row: any) => {
-        const type = row.isEnabled ? 'error' : 'success';
-        const tipsMessage = row.isEnabled ? t('此操作将禁用该通道, 是否继续') + '?' : t('此操作将启用该通道, 是否继续') + '?';
-        const dialog = window.$dialog?.[type]({
-            title: t('提示'),
-            content: tipsMessage,
-            positiveText: t('确定'),
-            negativeText: t('取消'),
-            onPositiveClick: async () => {
-                dialog.loading = true;
-                try {
-                    await updatePayChannel({
-                        params: {
-                            id: row.id,
-                            isEnabled: !row.isEnabled,
-                        },
-                    });
-                    getData();
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-                } finally {
-                    dialog.loading = false;
-                }
-            },
-        }) as DialogReactive;
-    };
+    // const updateIsEmabled = (row: any) => {
+    //     const type = row.isEnabled ? 'error' : 'success';
+    //     const tipsMessage = row.isEnabled ? t('此操作将禁用该通道, 是否继续') + '?' : t('此操作将启用该通道, 是否继续') + '?';
+    //     const dialog = window.$dialog?.[type]({
+    //         title: t('提示'),
+    //         content: tipsMessage,
+    //         positiveText: t('确定'),
+    //         negativeText: t('取消'),
+    //         onPositiveClick: async () => {
+    //             dialog.loading = true;
+    //             try {
+    //                 await updatePayChannel({
+    //                     params: {
+    //                         id: row.id,
+    //                         isEnabled: !row.isEnabled,
+    //                     },
+    //                 });
+    //                 getData();
+    //                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+    //             } finally {
+    //                 dialog.loading = false;
+    //             }
+    //         },
+    //     }) as DialogReactive;
+    // };
 
     const PAYMENTTYPE = ref({
         1: t('存款'),
