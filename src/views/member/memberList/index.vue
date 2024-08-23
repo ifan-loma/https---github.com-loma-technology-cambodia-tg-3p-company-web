@@ -61,6 +61,7 @@
             key: 'memberAccount',
             align: 'center',
             width: 180,
+            fixed: 'left',
         },
         {
             title: t('推荐人账号'),
@@ -311,7 +312,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space vertical class="mb-15">
+        <n-space vertical class="mb-10">
             <n-space inline>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
                     <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" class="w-160!" />
@@ -334,6 +335,10 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
+            </n-space>
+        </n-space>
+        <n-space justify="space-between" class="mb-10">
+            <n-space>
                 <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
@@ -347,20 +352,20 @@
                     {{ $t('重置') }}
                 </n-button>
             </n-space>
-        </n-space>
-        <n-space justify="end">
-            <n-button @click="handleSelect('editOrAdd')" type="info">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增会员') }}
-            </n-button>
-            <n-button @click="handleExporttable($t('会员列表'))" type="info" :loading="exportLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:export-outlined" />
-                </template>
-                {{ $t('导出') }}
-            </n-button>
+            <n-space>
+                <n-button @click="handleSelect('editOrAdd')" type="info">
+                    <template #icon>
+                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                    </template>
+                    {{ $t('新增会员') }}
+                </n-button>
+                <n-button @click="handleExporttable($t('会员列表'))" type="info" :loading="exportLoading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:export-outlined" />
+                    </template>
+                    {{ $t('导出') }}
+                </n-button>
+            </n-space>
         </n-space>
         <CustomdataTable
             :loading="tableLoading"
