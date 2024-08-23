@@ -28,7 +28,7 @@
     const columns: DataTableColumns<Request_API.GameVenue> = [
         {
             title: t('接入游戏'),
-            key: 'gameVenueNameCn',
+            key: 'gameVenueName',
             align: 'center',
             width: 150,
         },

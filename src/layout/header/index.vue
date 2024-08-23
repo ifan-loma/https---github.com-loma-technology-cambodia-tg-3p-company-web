@@ -1,18 +1,10 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-02 16:15:00
- * @LastEditors: Disha
- * @LastEditTime: 2024-07-03 09:57:36
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\layout\header\index.vue
--->
 <script setup lang="ts">
-    import MenuCollapse from './components/MenuCollapse.vue';
+    import ToggleLang from '@/components/ToggleLang/index.vue';
     import BreadCrumb from './components/BreadCrumb.vue';
-    import ToggleLang from './components/ToggleLang.vue';
     import FullScreen from './components/FullScreen.vue';
-    import UserAvatar from './components/UserAvatar.vue';
+    import MenuCollapse from './components/MenuCollapse.vue';
     import Settings from './components/Settings.vue';
+    import UserAvatar from './components/UserAvatar.vue';
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 import type { RequestConfig } from '~/types/axios';
 
-import { useUserStore, useLangStore } from '@/store';
+import { useLangStore, useUserStore } from '@/store';
 
-import { stringify } from '@/utils';
+import { getLocal, stringify } from '@/utils';
 
 let userStore: ReturnType<typeof useUserStore>;
 let langStore: ReturnType<typeof useLangStore>;
@@ -31,7 +31,7 @@ const handlerRequestHeader = {
 
             if (config.headers) {
                 config.headers.authorization = userStore.getJWT ? `${userStore.getJWT}` : 'basic d2ViQXBwOndlYkFwcA==';
-                config.headers.language = langStore.getLanguage;
+                config.headers['accept-language'] = getLocal('language');
             }
 
             if (config.isExport) config.responseType = 'blob';

@@ -1,17 +1,7 @@
-/*
- * @Author: your name
- * @Date: 2024-03-02 16:15:00
- * @LastEditors: your name
- * @LastEditTime: 2024-07-29 19:24:37
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\main.ts
- */
 import '@/styles/index.scss';
 import '@/styles/reset.css';
 import 'uno.css';
 import 'virtual:svg-icons-register';
-
-// import { postbackendFullSource } from '@/api';
 
 import { createApp } from 'vue';
 
@@ -25,8 +15,9 @@ import { setupRouter } from './router';
 
 import { MotionPlugin } from '@vueuse/motion';
 
-import { setupI18n } from './locales';
+import { i18n, setupI18n } from './locales';
 
+import { getTanslateMessages } from '@/api';
 import { setupNaiveDiscreteApi } from './utils';
 
 async function setupApp() {
@@ -41,8 +32,22 @@ async function setupApp() {
     await setupRouter(app);
 
     setupGlobDirectives(app);
-
-    app.mount('#app');
+    try {
+        const getLoacalMessages = async () => {
+            try {
+                const { datas } = await getTanslateMessages();
+                Object.keys(datas).forEach(item => {
+                    i18n.global.setLocaleMessage(item, datas[item as keyof typeof datas]);
+                });
+                app.mount('#app');
+            } catch (error) {
+                app.mount('#app');
+            }
+        };
+        getLoacalMessages();
+    } catch (err) {
+        console.error(err);
+    }
 }
 
 setupApp();

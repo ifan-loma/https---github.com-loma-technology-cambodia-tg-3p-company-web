@@ -1,4 +1,4 @@
-import { postfindSysLanguageList } from '@/api';
+import { queryLangeageList } from '@/api';
 import { defineStore } from 'pinia';
 
 export const useLangStore = defineStore('langStore', {
@@ -17,7 +17,7 @@ export const useLangStore = defineStore('langStore', {
     },
     actions: {
         async getLanguageList() {
-            const { datas } = await postfindSysLanguageList({});
+            const { datas } = await queryLangeageList({});
             this.languageLabelList = datas || [];
         },
 

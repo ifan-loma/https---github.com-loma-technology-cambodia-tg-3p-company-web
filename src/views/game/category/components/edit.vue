@@ -1,11 +1,3 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-07-17 17:18:14
- * @LastEditors: your name
- * @LastEditTime: 2024-08-02 17:16:37
- * @FilePath: \kk-merchant-web-vue\src\views\game\category\components\edit.vue
--->
 <script lang="ts" setup>
     import { updateMerchantGameCategory } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
@@ -28,12 +20,12 @@
         id: undefined,
         merchantId: undefined,
         gameCategoriesId: '',
-        categoryNameCn: '',
-        categoryNameEn: '',
+        categoryName: '',
         iconPc: '',
         iconApp: '',
         isEnabled: 0,
         categorySort: 0,
+        languageCode: '',
     };
 
     const { t } = useI18n();
@@ -49,14 +41,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('中文名称不能为空'),
-            },
-        ],
-        categoryNameEn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('英文名称不能为空'),
+                message: t('分类名称不能为空'),
             },
         ],
         categorySort: [
@@ -104,11 +89,8 @@
     <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('中文名称')" path="categoryNameCn">
-                    <CustomInput v-model:value="params.categoryNameCn" :placeholder="$t('中文名称')" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('英文名称')" path="categoryNameEn">
-                    <CustomInput v-model:value="params.categoryNameEn" :placeholder="$t('英文名称')" />
+                <n-form-item-gi :span="12" :label="$t('分类名称')" path="categoryName">
+                    <CustomInput v-model:value="params.categoryName" :placeholder="$t('分类名称')" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
