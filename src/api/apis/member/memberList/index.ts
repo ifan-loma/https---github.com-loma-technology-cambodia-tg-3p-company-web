@@ -63,11 +63,6 @@ export const resetMemberWithdrawPasswrod = makeRequest({
     method: 'post',
 });
 
-export const getWithdrawalsList = makeRequest<Request_API.pageType<Request_API.WithdrawalsListRes[]>>({
-    url: PREFIX + 'master/withdrawals/list',
-    method: 'get',
-});
-
 //重置登录密码
 export const memberResetLoginPassword = (memberId: number) => {
     return makeRequest<any>({

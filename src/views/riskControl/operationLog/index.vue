@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs, postOperationLogPageDropdown } from '@/api';
+    import { postOperationLogPageDropdown, queryOperationLogList } from '@/api';
     import { useList } from '@/hooks';
 
     import { NTag, type DataTableColumns } from 'naive-ui';
@@ -19,8 +19,7 @@
         Request_API.operationLogResult
     >({
         params,
-        queryMethod: postOperationLogs,
-        // rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryOperationLogList,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [

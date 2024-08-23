@@ -1,13 +1,13 @@
 <script lang="tsx" setup>
-    import { deleteIp, postfindWhiteListIps } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { postfindWhiteListIps } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.ipParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
         filterType: 1,
@@ -22,7 +22,7 @@
             value: 1,
         },
         {
-            label: t('最后操作人'),
+            label: t('更新人'),
             value: 2,
         },
     ];
@@ -36,83 +36,40 @@
         resetLoading,
         pagination,
         curItemdetail,
-        handleMap,
         handleQuery,
         handleReset,
         handleShowModal,
         handleupdateRange,
         getData,
-    } = useList<Request_API.ipParams, Request_API.ipBlacklistResult>({
+    } = useList({
         params,
         queryMethod: postfindWhiteListIps,
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: deleteIp,
-                text: '确定解除IP白名单',
-                successText: '操作成功',
-            },
-        ],
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.ipBlacklistResult> = [
+    const columns: DataTableColumns = [
         {
             title: t('白名单IP'),
             key: 'ip',
             align: 'center',
-            width: 200,
             fixed: 'left',
         },
         {
             title: t('更新时间'),
             key: 'updatedTime',
             align: 'center',
-            width: 200,
         },
         {
-            title: t('最后操作人'),
+            title: t('更新人'),
             key: 'updatedBy',
             align: 'center',
-            width: 200,
-            render(row) {
-                return row.updatedBy === null ? row.createdBy : row.updatedBy;
-            },
         },
         {
             title: t('备注'),
             key: 'remark',
             align: 'center',
-            width: 400,
             ellipsis: {
                 tooltip: true,
-            },
-        },
-        {
-            title: t('操作'),
-            key: 'index',
-            align: 'center',
-            width: 100,
-            fixed: 'right',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <IconButton
-                            text={t('编辑')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(row)}
-                            auth="edit"
-                        />
-                        <IconButton
-                            text={t('删除')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete(row.id)}
-                            auth="delete"
-                        />
-                    </NSpace>
-                );
             },
         },
     ];
@@ -159,5 +116,3 @@
         <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

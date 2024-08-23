@@ -73,6 +73,12 @@
 
     const columns: DataTableColumns<any> = [
         {
+            title: t('上级代理账号'),
+            key: 'parentAgentName',
+            align: 'center',
+            width: 120,
+        },
+        {
             title: t('代理账号'),
             key: 'agentAccount',
             align: 'center',
@@ -88,9 +94,10 @@
             },
         },
         {
-            title: t('代理层级'),
+            title: t('层级'),
             key: 'proxyTiers',
             align: 'center',
+            width: 100,
         },
         {
             title: t('押金'),
@@ -124,12 +131,7 @@
                 );
             },
         },
-        {
-            title: t('上级代理账号'),
-            key: 'parentAgentName',
-            align: 'center',
-            width: 120,
-        },
+
         {
             title: t('下级代理数'),
             key: 'subagentCount',
@@ -149,12 +151,6 @@
             title: t('团队会员数'),
             key: 'teamMemberCount',
             align: 'center',
-        },
-        {
-            title: t('注册时间'),
-            key: 'registeredTime',
-            align: 'center',
-            width: 170,
         },
         {
             title: t('更新人'),
