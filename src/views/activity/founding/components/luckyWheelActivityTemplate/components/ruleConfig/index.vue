@@ -4,6 +4,7 @@
     import { useLangStore } from '@/store';
     import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
+    import { min } from 'lodash-es';
 
     interface Props {
         curItemdetail: any;
@@ -176,14 +177,14 @@
                 <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt">
                     <n-input-group>
                         <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.loginCnt" clearable />
+                        <n-input-number v-model:value="params.loginCnt" clearable :min="0" />
                         <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('每花费') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.costAmount" clearable />
+                        <n-input-number v-model:value="params.costAmount" clearable :min="0" />
                         <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
