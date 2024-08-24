@@ -986,7 +986,7 @@ declare namespace Request_API {
     interface depositChannelParams {
         pageNum: number;
         pageSize: number;
-        isEnabled: string; //是否启用 1是 0否
+        isEnabled: string; //是否启用 1是 number否
         channelCode: string; //通道编码
         channelName: string; //通道名称
         currencyId: string; //支持币种
@@ -1001,7 +1001,7 @@ declare namespace Request_API {
         bizTypeCode?: number | undefined | null; //存款类型-支付商所支持的业务类型(如银行卡/虚拟币/微信/支付宝等)
         channelName: string; //通道名称
         orderSort: number | undefined; //排序值
-        isEnabled: number; // 通道状态 -是否启用 1是 0否
+        isEnabled: number; // 通道状态 -是否启用 1是 number否
         singleMinAmount: number; //单笔限额 - 下限
         singleMaxAmount: number; //单笔限额 -上限
         remark: string; //备注
@@ -1681,7 +1681,7 @@ declare namespace Request_API {
 
     interface GetAgentAccountChangesStatementRes extends ModelInterface {
         agentAccount: string;
-        agentId: 10160;
+        agentId: 1number16number;
         agentType: string;
         baseAgentId: number;
         centralAgentId: number;
@@ -2187,5 +2187,46 @@ declare namespace Request_API {
         merchantId: number | null;
         remarks: string;
         langId: number;
+    }
+
+    interface homeReportParams {
+        searchStartTime: '';
+        searchEndTime: '';
+        searchTimeType: number;
+        merchantId: number | string;
+    }
+
+    interface homePage {
+        addMemberCount: number;
+        addUnderMemberCount: number;
+        activeMemberCount: number;
+        activeUnderMemberCount: number;
+        rechargeOrderCount: number;
+        rechargeOrderAmount: number;
+        rechargeUnderOrderCount: number;
+        rechargeUnderOrderAmount: number;
+        drawOrderCount: number;
+        drawOrderAmount: number;
+        drawUnderOrderCount: number;
+        drawUnderOrderAmount: number;
+        betAmount: number;
+        betUnderAmount: number;
+        memberWinLossAmount: number;
+        memberUnderWinLossAmount: number;
+        sendGameBetAmount: number;
+        sendUnderGameBetAmount: number;
+        settleAmount: number;
+        grossProfitAmount: number;
+        firstRechargeCount: number;
+        firstRechargeAmount: number;
+        onlineCount: number;
+        onlineUnderCount: number;
+    }
+
+    interface homeTrend {
+        addMemberCountMap: Object;
+		betAmountMap: Object;
+		platWinLossAmountMap: Object;
+		rechargeAmountMap: Object;
     }
 }
