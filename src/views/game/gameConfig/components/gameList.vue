@@ -30,7 +30,7 @@
                 menuOptions.value =
                     newList &&
                     newList.map(game => ({
-                        label: props.language === 'zh' ? game.gameVenueNameCn : game.gameVenueNameEn,
+                        label: game.gameVenueName,
                         key: game.gameVenueId?.toString(),
                         icon: () => (game.gameImgApp ? <img src={game.gameImgApp} class="max-w-30 h-30 pt-2" /> : null),
                     }));
