@@ -37,7 +37,6 @@ import useRedirectList from './useRedirectList';
 import useRouterPush from './useRouterPush';
 import useShowModal from './useShowModal';
 import useValidBankChannelSettings from './useValidBankChannelSettings';
-import useWithdrawalList from './useWithdrawalList';
 import usekeepAlive from './usekeepAlive';
 
 export {
@@ -71,6 +70,5 @@ export {
     useRouterPush,
     useShowModal,
     useValidBankChannelSettings,
-    useWithdrawalList,
     usekeepAlive,
 };

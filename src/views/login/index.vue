@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { useThemeStore } from '~/src/store';
-    import { ToggleLang, ToggleTheme, changePassword, login, qrcode } from './component';
+    import { ToggleTheme, changePassword, login, qrcode } from './component';
 
     const activeComponent = ref(0);
 
@@ -20,7 +20,6 @@
         <Transition name="slide-left" mode="out-in">
             <div v-show="showComponent" class="flex items-center absolute right-35 top-16 gap-12">
                 <ToggleTheme class="z-1 -enter-x mr-15" />
-                <ToggleLang class="z-1 -enter-x" />
             </div>
         </Transition>
         <div class="container relative h-full py-8 mx-auto sm:px-40">

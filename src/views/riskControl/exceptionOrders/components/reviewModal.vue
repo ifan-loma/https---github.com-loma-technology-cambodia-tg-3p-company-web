@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-16 17:23:42
- * @LastEditors: your name
- * @LastEditTime: 2024-03-30 16:49:55
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\exceptionOrders\components\reviewModal.vue
--->
 <script lang="ts" setup>
     import { gameBetAbnormalRecordAuditOrderById } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';

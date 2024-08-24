@@ -1,24 +1,17 @@
-<!--
- * @Author: your name
- * @Date: 2024-07-31 14:39:35
- * @LastEditors: your name
- * @LastEditTime: 2024-08-02 17:18:22
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\game\category\index.vue
--->
 <script setup lang="tsx">
     import { queryMerchantGameCategoryPage } from '@/api';
-    import { useList } from '@/hooks';
+    import { useLangLabel, useList } from '@/hooks';
     import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import Edit from './components/edit.vue';
 
     const { t } = useI18n();
-
+    const { languageList } = useLangLabel();
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         categoryName: '',
+        languageCode: 'zh-CN',
     });
 
     const {
@@ -57,13 +50,8 @@
             fixed: 'left',
         },
         {
-            title: t('中文名称'),
-            key: 'categoryNameCn',
-            align: 'center',
-        },
-        {
-            title: t('英文名称'),
-            key: 'categoryNameEn',
+            title: t('名称'),
+            key: 'categoryName',
             align: 'center',
         },
         {
@@ -129,6 +117,14 @@
         <n-space class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('分类名称')">
                 <CustomInput v-model:value="params.categoryName" />
+            </n-form-item>
+            <n-form-item :label="$t('语言')" label-placement="left" :show-feedback="false">
+                <n-select
+                    v-model:value="params.languageCode"
+                    label-field="languageName"
+                    value-field="languageCode"
+                    :options="languageList"
+                    class="w-160" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'game:gameCategory:query'">
                 <template #icon>

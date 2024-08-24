@@ -1,17 +1,19 @@
 <script lang="tsx" setup>
     import { QueryMerchantGameVenuePage } from '@/api';
     import { CustomImage, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useLangLabel, useList } from '@/hooks';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     import Details from './components/details.vue';
     import Edit from './components/edit.vue';
 
     const { t } = useI18n();
+    const { languageList } = useLangLabel();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         gameVenueName: '',
+        languageCode: 'zh-CN',
     });
 
     const {
@@ -69,27 +71,15 @@
             },
         },
         {
-            title: t('游戏场馆中文'),
-            key: 'gameVenueNameCn',
+            title: t('游戏场馆'),
+            key: 'gameVenueName',
             width: 140,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('游戏场馆英文'),
-            key: 'gameVenueNameEn',
-            width: 140,
-            align: 'center',
-        },
-        {
-            title: t('所属分类中文'),
-            key: 'gameCategoryCn',
-            width: 140,
-            align: 'center',
-        },
-        {
-            title: t('所属分类英文'),
-            key: 'gameCategoryEn',
+            title: t('所属分类'),
+            key: 'gameCategory',
             width: 140,
             align: 'center',
         },
@@ -176,6 +166,14 @@
         <n-space inline class="mb-10">
             <n-form-item :label="$t('名称')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" :placeholder="$t('请输入')" v-model:value="params.gameVenueName" />
+            </n-form-item>
+            <n-form-item :label="$t('语言')" label-placement="left" :show-feedback="false">
+                <n-select
+                    v-model:value="params.languageCode"
+                    label-field="languageName"
+                    value-field="languageCode"
+                    :options="languageList"
+                    class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

@@ -265,32 +265,7 @@ declare namespace Request_API {
         twoFaEnabled: boolean;
         loading?: boolean;
     }
-    interface ipParams {
-        pageNum: number;
-        pageSize: number;
-        updatedBy?: string;
-        filterName?: string;
-        filterType?: number;
-        startTime: string;
-        endTime: string;
-        operatorName?: string;
-    }
 
-    interface ipBlacklistResult {
-        id: number;
-        createdTime: string;
-        updatedTime: string;
-        updatedBy: string;
-        createdBy: string;
-        ip: string;
-        remark: string;
-        status: number;
-    }
-    interface saveIPParams {
-        ip: string;
-        remark?: string;
-        id?: number | null;
-    }
     interface sysLanguageListParams {
         pageNum?: number;
         pageSize?: number;

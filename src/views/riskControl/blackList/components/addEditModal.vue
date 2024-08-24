@@ -1,11 +1,11 @@
-<script lang="tsx" setup>
+<script lang="ts" setup>
+    import { addBlackList, updateBlackList } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    import { createBlackListRegistrationIp, putupdateIP } from '@/api';
 
     interface Props {
         show: boolean;
-        curItemdetail: Partial<Request_API.ipBlacklistResult>;
+        curItemdetail: any;
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -21,14 +21,11 @@
     };
 
     const { t } = useI18n();
-
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增黑名单'), t('编辑黑名单')],
     });
-
     const { formRef, submit } = useCustomForm();
-
-    const { params, generateParams, initParams } = useParams<Request_API.saveIPParams>(PARAMS, props);
+    const { params, handleInit } = useParams(PARAMS, props);
 
     const rules: FormRules = {
         ip: [
@@ -40,7 +37,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            isEdit.value ? await putupdateIP({ params: params.value }) : await createBlackListRegistrationIp({ params: params.value });
+            isEdit.value ? await updateBlackList({ params: params.value }) : await addBlackList({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -48,23 +45,15 @@
             setModalLoading(false);
         }
     };
-
-    const handleInitParams = () => {
-        initParams();
-    };
-
-    const handleInit = () => {
-        props.curItemdetail.id ? generateParams() : handleInitParams();
-    };
 </script>
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('IP')" :required="true" path="ip">
-                <n-input v-model:value="params.ip" :placeholder="$t('请输入IP')" />
+                <CustomInput v-model:value="params.ip" :placeholder="$t('IP')" />
             </n-form-item>
             <n-form-item :label="$t('备注')">
-                <n-input
+                <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="100"

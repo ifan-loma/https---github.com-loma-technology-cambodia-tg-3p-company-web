@@ -13,8 +13,9 @@ export * from './apis/oprations/vipConfig';
 
 export * from './apis/report';
 
-export * from './apis/riskControl';
+export * from './apis/riskControl/blackList';
 export * from './apis/riskControl/exceptionOrders';
+export * from './apis/riskControl/whiteList';
 
 export * from './apis/settings';
 export * from './apis/sms/list';
