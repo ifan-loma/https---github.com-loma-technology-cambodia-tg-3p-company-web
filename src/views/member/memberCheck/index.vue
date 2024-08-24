@@ -54,20 +54,22 @@
                 );
             },
         },
-        {
-            title: t('来源'),
-            key: 'deviceNumber',
-            align: 'center',
-        },
+        // {
+        //     title: t('来源'),
+        //     key: 'deviceNumber',
+        //     align: 'center',
+        // },
         {
             title: t('IP地址'),
             key: 'ipAddress',
             align: 'center',
+            width: 200,
         },
         {
             title: t('IP位置'),
             key: 'ipLocation',
             align: 'center',
+            width: 200,
         },
         {
             title: t('使用行为'),
