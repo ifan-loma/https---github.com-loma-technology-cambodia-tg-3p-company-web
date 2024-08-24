@@ -11,9 +11,13 @@
         (e: 'getData'): void;
     }
     const PARAMS = {
-        passwordSwitch: false,
-        verificationCodeSwitch: false,
-        accountSwitch: false,
+        accountSwitch: false, //账户开关1-启用，0-禁用
+        accountVerificationCodeSwitch: false, //账号注册图片验证码开关:1-启用,0-禁用
+
+        mobileRegisterSwitch: false, //手机注册切换:1-启用,0-禁用
+        smsVerificationCodeSwitch: false, //手机注册短信验证码开关:1-启用,0-禁用
+        verificationCodeSwitch: false, //手机注册图片验证码开关1-启用，0-禁用
+        passwordSwitch: false, //手机注册密码开关1-启用，0-禁用
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -23,6 +27,20 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const postData = async () => {
+        if (params.value.accountSwitch.toString() === 'false' && params.value.mobileRegisterSwitch.toString() === 'false') {
+            window.$notification?.error({ title: t('【账号注册】或者【手机号注册】必须选择其中一项或2项都开启'), duration: 3000 });
+            generateParams();
+            return false;
+        }
+
+        if (params.value.mobileRegisterSwitch.toString() === 'true') {
+            if (params.value.smsVerificationCodeSwitch.toString() === 'false' && params.value.passwordSwitch.toString() === 'false') {
+                window.$notification?.error({ title: t('【短信验证码】或【密码】必须勾选其中一项'), duration: 3000 });
+                generateParams();
+                return false;
+            }
+        }
+
         setLoading(true);
         try {
             await postsaveapplicationSetting('FRONT_END_REG_CONFIG')({ params: params.value });
@@ -45,33 +63,41 @@
 
 <template>
     <n-card class="flex-1 p-5 max-w-1000">
-        <n-space vertical size="large">
-            <h1 class="flex-y-center text-20">
-                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-                {{ props.label }}
-            </h1>
-            <p class="color-#ef9f1d">{{ $t('温馨提示，密码和验证码只能关闭一个') }}</p>
-            <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('账号开关')">
-                    <n-switch v-model:value="params.accountSwitch" />
-                </n-form-item>
-                <n-form-item :label="$t('密码开关')">
-                    <n-switch v-model:value="params.passwordSwitch" :disabled="!params.verificationCodeSwitch" />
-                </n-form-item>
-                <n-form-item :label="$t('验证码开关')">
-                    <n-switch v-model:value="params.verificationCodeSwitch" :disabled="!params.passwordSwitch" />
-                </n-form-item>
-                <n-space justify="center">
-                    <n-button type="success" @click="postData" :loading="loading" v-auth="'frontendRegistrationConfig'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:save-outlined" />
-                        </template>
-                        {{ $t('保存') }}
-                    </n-button>
-                </n-space>
-            </CustomForm>
-        </n-space>
+        <h1 class="flex-y-center text-20 mb-15">
+            <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
+            {{ props.label }}
+        </h1>
+        <CustomForm ref="formRef" :model="params">
+            <div class="flex justify-between mb-15">
+                <n-card class="mr-10">
+                    <n-form-item :label="$t('账号注册')">
+                        <n-switch v-model:value="params.accountSwitch" />
+                    </n-form-item>
+                    <n-form-item>
+                        <n-checkbox v-model:checked="params.accountVerificationCodeSwitch">{{ $t('图片验证码') }}</n-checkbox>
+                    </n-form-item>
+                </n-card>
+                <n-card class="mr-10">
+                    <n-form-item :label="$t('手机号注册')">
+                        <n-switch v-model:value="params.mobileRegisterSwitch" />
+                    </n-form-item>
+                    <n-form-item>
+                        <n-space item-style="display: flex;" align="center">
+                            <n-checkbox :label="$t('短信验证码')" v-model:checked="params.smsVerificationCodeSwitch" />
+                            <n-checkbox :label="$t('密码')" v-model:checked="params.passwordSwitch" />
+                            <n-checkbox :label="$t('图形验证码')" v-model:checked="params.verificationCodeSwitch" />
+                        </n-space>
+                    </n-form-item>
+                </n-card>
+            </div>
+            <n-space justify="center">
+                <n-button type="success" @click="postData" :loading="loading">
+                    <template #icon>
+                        <TheIcon icon="ant-design:save-outlined" />
+                    </template>
+                    {{ $t('保存') }}
+                </n-button>
+            </n-space>
+        </CustomForm>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>
