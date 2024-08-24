@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
-    import { useCustomForm } from '@/hooks';
-    import { useLoading } from '@/hooks';
+    import { useCustomForm, useLoading } from '@/hooks';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     const { loading } = useLoading();
     interface Props {
@@ -99,7 +98,6 @@
     generateParamsArray();
 
     const addRow = () => {
-        // params.value.incentives.length < 10
         params.value.incentives.push({
             vipLevel: params.value.incentives.length + 1,
             ratio: 10 * (params.value.incentives.length + 1),
@@ -107,7 +105,6 @@
             amount: 1000 * (params.value.incentives.length + 1),
             entryFee: 10 * (params.value.incentives.length + 1),
         });
-        // : window.$message?.error('Cant add more than 10 rows');
     };
 
     watch(() => params.value, updateParentData, { deep: true });

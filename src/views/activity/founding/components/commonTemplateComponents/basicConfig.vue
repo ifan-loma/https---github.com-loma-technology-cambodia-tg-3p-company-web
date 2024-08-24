@@ -146,10 +146,6 @@
         params.value.showDatetimeEnd = '';
     };
 
-    const disablePreviousDate = (ts: number) => {
-        return ts < Date.now();
-    };
-
     watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
     watch(() => params.value, updateParentData, { deep: true });

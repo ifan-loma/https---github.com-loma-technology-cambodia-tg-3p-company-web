@@ -1,20 +1,18 @@
 <script setup lang="ts">
-    import { zhCN, dateZhCN, enUS, dateEnUS } from 'naive-ui';
-    import type { GlobalThemeOverrides } from 'naive-ui';
-    import { useThemeStore, useLangStore, useUserStore } from '@/store';
-    import { useDevice } from '@/hooks';
+    import { useThemeStore, useUserStore } from '@/store';
+    import FingerprintJS from '@fingerprintjs/fingerprintjs';
+    import { useCssVar } from '@vueuse/core';
     import { kebabCase } from 'lodash-es';
-
+    import type { GlobalThemeOverrides } from 'naive-ui';
+    import { dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui';
+    import { getLocal } from '~/src/utils';
     type ThemeVars = Exclude<GlobalThemeOverrides['common'], undefined>;
     type ThemeVarsKeys = keyof ThemeVars;
-
     const themeStore = useThemeStore();
-    const langStore = useLangStore();
     const userStore = useUserStore();
-    const route = useRoute();
 
-    const localeMode = langStore.getLanguage === 'zh' ? zhCN : enUS;
-    const dateTimelocaleMode = langStore.getLanguage === 'zh' ? dateZhCN : dateEnUS;
+    const localeMode = getLocal('language') === 'zh-CN' ? zhCN : enUS;
+    const dateTimelocaleMode = getLocal('language') === 'zh-CN' ? dateZhCN : dateEnUS;
 
     watch(
         () => themeStore.naiveThemeOverrides.common,
@@ -22,7 +20,6 @@
             for (const key in common) {
                 useCssVar(`--${kebabCase(key)}`, document.documentElement).value = common[key as ThemeVarsKeys] || '';
                 if (key === 'primaryColor') window.localStorage.setItem('__THEME_COLOR__', common[key as ThemeVarsKeys] || '');
-                // localStorage.getItem('darkMode') === 'true' ? themeStore.toggleDarkModeDefault(true) : '';
             }
         },
         { immediate: true },
@@ -38,15 +35,15 @@
             immediate: true,
         },
     );
-
     function handleWindowResize() {
         themeStore.setIsMobile(document.body.offsetWidth <= 640);
     }
 
     const setUserDeviceId = async () => {
         try {
-            const deviceId = await useDevice();
-            userStore.setDeviceId(deviceId as string);
+            const fp = await FingerprintJS.load();
+            const result = await fp.get();
+            userStore.setDeviceId(result.visitorId);
         } catch (error) {
             console.error('Error setting device ID:', error);
         }
@@ -61,13 +58,6 @@
     onBeforeUnmount(() => {
         window.removeEventListener('resize', handleWindowResize);
     });
-
-    watch(
-        () => route.path,
-        n => {
-            if (n === '/login') window.$dialog?.destroyAll();
-        },
-    );
 </script>
 
 <template>
