@@ -73,6 +73,8 @@
             title: t('使用行为'),
             key: 'operationDescription',
             align: 'center',
+            width: 300,
+            ellipsis: { tooltip: true },
         },
         {
             title: t('操作时间'),
