@@ -89,5 +89,13 @@
             <span class="mr-8">{{ $t('注册时间') }}:</span>
             <span>{{ resData.registerTime ?? '-' }}</span>
         </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('最后登陆IP') }}:</span>
+            <span>{{ resData.lastLoginIp ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('最后登陆时间') }}:</span>
+            <span>{{ resData.lastLoginTime ?? '-' }}</span>
+        </n-gi>
     </n-grid>
 </template>
