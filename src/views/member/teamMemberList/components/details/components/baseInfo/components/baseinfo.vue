@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { queryBasicInformation } from '@/api';
     const { t } = useI18n();
-    const resData = ref<Request_API.baseInfoTypeRes>({} as any);
+    const resData = ref<any>({} as any);
 
     const props = defineProps<{
         curItemdetail: any;
