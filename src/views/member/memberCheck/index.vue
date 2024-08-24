@@ -54,11 +54,11 @@
                 );
             },
         },
-        {
-            title: t('来源'),
-            key: 'deviceNumber',
-            align: 'center',
-        },
+        // {
+        //     title: t('来源'),
+        //     key: 'deviceNumber',
+        //     align: 'center',
+        // },
         {
             title: t('IP地址'),
             key: 'ipAddress',
