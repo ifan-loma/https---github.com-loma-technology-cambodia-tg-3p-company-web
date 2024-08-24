@@ -1,12 +1,9 @@
 <script lang="tsx" setup>
     import { getCarouselAreaList, postDeleteAd, postqueryfindAllAds, postupdateStatusAd } from '@/api';
-    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, useRedirectList } from '@/hooks';
-    import usePermission from '@/hooks/usePermission';
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
-
-    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -91,9 +88,7 @@
         {
             title: t('轮播图区域'),
             key: 'carouselAreaId',
-            width: 120,
             align: 'center',
-            fixed: 'left',
             render(row) {
                 const item = crouselList.value?.find(item => item.id === row.carouselAreaId);
                 return item ? item.areaName : '-';
@@ -102,13 +97,11 @@
         {
             title: t('轮播图名称'),
             key: 'carouselName',
-            width: 120,
             align: 'center',
         },
         {
             title: t('轮播图时效'),
             key: 'timeLimitType',
-            width: 120,
             align: 'center',
             render(row) {
                 return row.timeLimitType === 1 ? (
@@ -125,21 +118,18 @@
         {
             title: t('轮播图上架时间'),
             key: 'addedTime',
-            width: 170,
             align: 'center',
             sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),
         },
         {
             title: t('轮播图下架时间'),
             key: 'removedTime',
-            width: 170,
             align: 'center',
             sorter: (a, b) => (a.removedTime < b.removedTime ? -1 : 1),
         },
         {
             title: t('是否跳转'),
             key: 'isRedirect',
-            width: 100,
             align: 'center',
             render(row) {
                 return row.isRedirect ? (
@@ -155,17 +145,15 @@
         },
         {
             title: t('跳转目标'),
-            key: 'redirectUrl',
-            width: 120,
+            key: 'redirectTypeId',
             align: 'center',
-            ellipsis: {
-                tooltip: true,
+            render(row) {
+                return redirectList.value.filter(item => item.id === row.redirectTypeId)[0]?.redirectTypeName || '-';
             },
         },
         {
             title: t('状态'),
             key: 'status',
-            width: 120,
             align: 'center',
             render(row) {
                 return (
@@ -181,57 +169,19 @@
             },
         },
         {
-            title: t('图片预览'),
-            key: 'carouselImagePath',
-            width: 150,
-            align: 'center',
-            render(row) {
-                return <CustomImage src={row.carouselImagePath} width="40" height="40"></CustomImage>;
-            },
-        },
-        {
-            title: t('创建人'),
-            key: 'createdBy',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            width: 170,
-            align: 'center',
-            sorter: (a, b) => (a.createdTime > b.createdTime ? 1 : -1),
-        },
-        {
-            title: t('最近操作人'),
-            key: 'updatedBy',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('最近操作时间'),
-            key: 'updatedTime',
-            width: 170,
-            align: 'center',
-            sorter: (a, b) => (a.updatedTime < b.updatedTime ? -1 : 1),
-        },
-        {
             title: t('操作'),
             key: 'index',
             align: 'center',
-            width: 120,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton text={t('编辑')} icon="ant-design:edit-outlined" type="info" onClick={() => handleShowModal(row)} auth="edit" />
-                        <IconButton
-                            text={t('删除')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete(row.id)}
-                            auth="delete"
-                        />
+                        <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('详情'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                        </NButton>
+                        <NButton size="small" type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('删除'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -262,7 +212,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
-        <n-space inline class="mb-10">
+        <n-space inline>
             <n-tabs type="line" animated :on-update:value="change">
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.id" :tab="tab.label"></n-tab-pane>
             </n-tabs>

@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     import { postactivityRecordsList } from '@/api';
     import { useList } from '@/hooks';
@@ -53,7 +53,7 @@
 </script>
 
 <template>
-    <n-space inline class="my-15">
+    <n-space inline class="mb-10">
         <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
             <CustomInput v-model:value="params.memberAccount" />
         </n-form-item>

@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-    import { postSaveUpdateAd, postqueryactivitiesList, postquerygameCategoryDropDown } from '@/api';
-    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
-    import { type FormRules } from 'naive-ui';
-    // import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    import { findLanguageBoxList, postSaveUpdateAd, postqueryactivitiesList } from '@/api';
+    import { useAllGameVenueList, useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -21,7 +19,7 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const optionList = ref([]);
+    const optionList = ref<any[]>([]);
 
     const initialParams: Request_API.saveUpdateadvertisementParans = {
         id: null,
@@ -31,15 +29,17 @@
         addedTime: '',
         removedTime: '',
         isRedirect: true,
-        redirectTypeId: 101,
-        redirectBaseUrl: null,
+        redirectTypeId: 1,
+        redirectUrl: null,
         carouselImagePath: '',
+        imageInfos: [],
         status: 1,
         carouselCategory: 1,
     };
 
     const { t } = useI18n();
     const { loading, setLoading } = useLoading();
+    const { gameVenueList } = useAllGameVenueList();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('新增'), t('编辑')],
@@ -57,7 +57,7 @@
         { label: t('永久'), value: 2 },
     ];
 
-    const rules = computed<FormRules>(() => {
+    const rules = computed(() => {
         return {
             carouselImagePath: [
                 {
@@ -80,11 +80,12 @@
                     message: t('请输入'),
                 },
             ],
-            redirectBaseUrl: [
+            redirectUrl: [
                 {
+                    type: [1, 2].includes(params.value.redirectTypeId) ? 'number' : null,
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
-                    message: t('请输入'),
+                    message: t('请选择'),
                 },
             ],
             removedTime: [
@@ -121,41 +122,34 @@
         initParams();
         range.value = null;
         params.value.carouselCategory = props.carouselCategory;
+        params.value.redirectUrl = null;
         handleRedirectType(1);
     };
     const _generateParams = async () => {
-        await handleRedirectType(params.value.redirectTypeId);
         generateParams();
+        await handleRedirectType(params.value.redirectTypeId);
 
         params.value.isRedirect = props.curItemdetail.isRedirect;
+        params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId) ? Number(params.value.redirectUrl) : params.value.redirectUrl;
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
+        params.value.imageInfos = [];
     };
 
     const handleRedirectType = async (val: number) => {
-        params.value.redirectBaseUrl = null;
-        if (val === 101) {
+        if (val === 1) {
             setLoading(true);
             try {
-                const { datas } = await postquerygameCategoryDropDown({ params: { paramsFlag: 1 } });
-                optionList.value = datas ? datas : [];
-                // const url = props.redirectList.find((item: { id: number }) => item.id === 1)?.redirectBaseUrl ?? '';
-                // optionList.value.forEach((item: any) => {
-                //     item.redirectUrl = url + item.id;
-                // });
+                optionList.value = gameVenueList.value;
             } finally {
                 setLoading(false);
             }
-        } else if (val === 102) {
+        } else if (val === 2) {
             setLoading(true);
             try {
                 const { datas } = await postqueryactivitiesList({ params: {} });
                 optionList.value = datas ? datas.data : [];
-                const url = props.redirectList.find((item: { id: number }) => item.id === 102).redirectBaseUrl;
-                optionList.value.forEach((item: any) => {
-                    item.redirectUrl = url + item.activeId;
-                });
             } finally {
                 setLoading(false);
             }
@@ -179,12 +173,48 @@
         range.value = null;
     };
 
+    //获取语言列表
+    const getLanguageList = async () => {
+        params.value.imageInfos = [];
+        try {
+            const { datas } = await findLanguageBoxList();
+            datas &&
+                datas.forEach((item: any) => {
+                    if (props.curItemdetail.id) {
+                        props.curItemdetail.imageInfo.forEach((i: any) => {
+                            if (item.languageCode === i.languageCode) {
+                                params.value.imageInfos.push({
+                                    imagePath: i.imagePath,
+                                    languageCode: item.languageCode,
+                                    languageName: item.languageName,
+                                });
+                            }
+                        });
+                    } else {
+                        params.value.imageInfos.push({
+                            imagePath: '',
+                            languageCode: item.languageCode,
+                            languageName: item.languageName,
+                        });
+                    }
+                });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     watch(
         () => props.carouselCategory,
         n => {
             if (n) {
                 params.value.carouselCategory = n;
             }
+        },
+    );
+    watch(
+        () => props.show,
+        o => {
+            if (o) getLanguageList();
         },
     );
 </script>
@@ -197,7 +227,7 @@
         :handleInit="handleInit"
         @submit="submit"
         @after-leave="afterLeave">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
             <n-form-item :label="$t('轮播图区域')" path="carouselAreaId">
                 <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
             </n-form-item>
@@ -239,21 +269,30 @@
                         @update:value="handleRedirectType" />
                 </n-form-item>
                 <n-form-item
-                    :label="params.redirectTypeId === 101 ? $t('游戏') : params.redirectTypeId === 102 ? $t('活动') : $t('URL链接')"
+                    :label="params.redirectTypeId === 1 ? $t('游戏') : params.redirectTypeId === 2 ? $t('活动') : $t('URL链接')"
                     path="redirectUrl">
                     <n-select
-                        v-if="[101, 102].includes(params.redirectTypeId)"
-                        v-model:value="params.redirectBaseUrl"
+                        v-if="[1, 2].includes(params.redirectTypeId)"
+                        v-model:value="params.redirectUrl"
                         :options="optionList"
                         :loading="loading"
-                        :label-field="params.redirectTypeId === 101 ? 'categoryNameCn' : 'activeName'"
-                        value-field="id" />
-                    <CustomInput v-else v-model:value="params.redirectBaseUrl" />
+                        :label-field="params.redirectTypeId === 1 ? 'gameVenueNameCn' : 'activeName'"
+                        :value-field="params.redirectTypeId === 1 ? 'gameVenueId' : 'activeType'" />
+                    <CustomInput v-else v-model:value="params.redirectUrl as string" />
                 </n-form-item>
             </div>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('图片上传')" path="carouselImagePath">
-                    <Customupload v-model:src="params.carouselImagePath" @finish="validate" />
+            <n-grid x-gap="12" :cols="2">
+                <n-form-item-gi
+                    :label="item.languageName"
+                    :path="`imageInfos[${index}].imagePath`"
+                    v-for="(item, index) in params.imageInfos"
+                    :rule="{
+                        required: true,
+                        message: $t('请上传图片'),
+                        trigger: ['change'],
+                    }"
+                    :key="index">
+                    <Customupload v-model:src="item.imagePath" @finish="validate" showPreview class="w-120" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

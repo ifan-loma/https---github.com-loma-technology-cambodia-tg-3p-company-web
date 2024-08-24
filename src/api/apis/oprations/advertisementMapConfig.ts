@@ -6,9 +6,14 @@
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\oprations\advertisementMapConfig.ts
  */
-import makeRequest from '../../request';
+import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
+//根据商户查询语言下拉框 Query language drop-down box based on merchant
+export const findLanguageBoxList = makeRequest({
+    url: PREFIX + 'language/findLanguageBoxList',
+    method: 'get',
+});
 
 //获取轮播图区域列表
 export const getCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({

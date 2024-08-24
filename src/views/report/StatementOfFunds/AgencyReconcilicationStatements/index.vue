@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postProxyReconciliationPage, exportProxyReconciliationExport } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getToday, getYesterday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
@@ -8,12 +8,14 @@
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        agentId: 0,
+        agentAccount: '',
+        dateType: 0,
+        betDateStart: '',
+        betDateEnd: '',
     });
     const dataType = ref('today');
 
@@ -30,6 +32,7 @@
         searchLoading,
         resetLoading,
         pagination,
+        total,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -37,8 +40,10 @@
         handleExporttable,
     } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postProxyReconciliationPage,
+        rangeOptions: ['betDateStart', 'betDateEnd'],
+        totalKey: 'proxyReconciliationSummaryVo',
+        exportMethod: exportProxyReconciliationExport,
     });
 
     type RowData = {
@@ -57,26 +62,26 @@
         {
             title: t('代理账号'),
             key: 'agentAccount',
-            align: 'left',
+            align: 'center',
         },
         {
             title: t('投注笔数'),
-            key: 'numberOfBets',
+            key: 'betCount',
             align: 'center',
         },
         {
             title: t('投注额'),
-            key: 'bettingAmount',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('有效投注额'),
-            key: 'effectiveBettingAmount',
+            key: 'betEffectiveAmount',
             align: 'center',
         },
         {
             title: t('用户输赢'),
-            key: 'userWwinsAndLosses',
+            key: 'userWinLossAmount',
             align: 'center',
             render(row) {
                 return (
@@ -88,17 +93,17 @@
         },
         {
             title: t('洗码金额'),
-            key: 'amountOfWashingCode',
+            key: 'washAmount',
             align: 'center',
         },
         {
             title: t('红利'),
-            key: 'bonuses',
+            key: 'bonusAmount',
             align: 'center',
         },
         {
             title: t('会员利润'),
-            key: 'membershipProfit',
+            key: 'profitAmount',
             align: 'center',
             render(row) {
                 return (
@@ -110,40 +115,20 @@
         },
     ];
 
-    const tableData: RowData[] = [
-        {
-            agentAccount: '2060000',
-            numberOfBets: '1000',
-            bettingAmount: '1000',
-            effectiveBettingAmount: '100.00',
-            userWinsAndLosses: '100.00',
-            amountOfWashingCode: '100.00',
-            bonuses: '100.00',
-            membershipProfit: '100.00',
-            children: [
-                {
-                    agentAccount: '08akioni',
-                    numberOfBets: '08',
-                    bettingAmount: '1000',
-                    effectiveBettingAmount: '100.00',
-                    userWinsAndLosses: '100.00',
-                    amountOfWashingCode: '100.00',
-                    bonuses: '100.00',
-                    membershipProfit: '100.00',
-                },
-            ],
-        },
-        {
-            agentAccount: '11akioni',
-            numberOfBets: '11',
-            bettingAmount: '1000',
-            effectiveBettingAmount: '100.00',
-            userWinsAndLosses: '-200.00',
-            amountOfWashingCode: '100.00',
-            bonuses: '100.00',
-            membershipProfit: '-200.00',
-        },
-    ];
+    const summary = () => {
+        return [
+            {
+                agentAccount: { value: [h('span', t('总计'))] },
+                betCount: { value: h('span', total.value.betCount) },
+                betAmount: { value: h('span', total.value.betAmount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                userWinLossAmount: { value: h('span', total.value.userWinLossAmount) },
+                washAmount: { value: h('span', total.value.washAmount) },
+                bonusAmount: { value: h('span', total.value.bonusAmount) },
+                profitAmount: { value: h('span', total.value.profitAmount) },
+            },
+        ];
+    };
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -157,8 +142,8 @@
     };
 
     const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
+        params.value.betDateStart = getToday().startDate;
+        params.value.betDateEnd = getToday().endDate;
         range.value = [];
         range.value[0] = getToday().startTime;
         range.value[1] = getToday().endTime;
@@ -172,8 +157,8 @@
     };
 
     const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
+        params.value.betDateStart = getYesterday().startDate;
+        params.value.betDateEnd = getYesterday().endDate;
         range.value = [];
         range.value[0] = getYesterday().startTime;
         range.value[1] = getYesterday().endTime;
@@ -187,7 +172,7 @@
     };
 
     const _handleReset = () => {
-        handleReset;
+        handleReset();
         initRange();
         dataType.value = 'today';
     };
@@ -203,7 +188,7 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.userId" />
+                <CustomInput v-model:value="params.agentId" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
@@ -238,7 +223,7 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+            <n-button type="default" @click="handleExporttable($t('代理对账报表'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
@@ -246,11 +231,12 @@
             </n-button>
         </n-space>
         <CustomdataTable
+            :summary="summary"
             :row-key="(row:RowData) => row.agentAccount"
             :pagination="pagination"
             :loading="tableLoading"
             :columns="columns"
-            :data="tableData" />
+            :data="dataList" />
     </CommonPage>
 </template>
 

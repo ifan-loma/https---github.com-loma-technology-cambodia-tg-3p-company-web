@@ -92,7 +92,7 @@
         initParams();
         params.value.awardNames = langStore.getlanguageLabel.map(item => {
             return {
-                language: item.langCode,
+                language: item.languageName,
                 detail: '',
             };
         });

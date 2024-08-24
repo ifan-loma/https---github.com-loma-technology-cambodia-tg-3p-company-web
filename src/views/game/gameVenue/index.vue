@@ -1,24 +1,22 @@
 <script lang="tsx" setup>
     import { QueryMerchantGameVenuePage } from '@/api';
     import { CustomImage, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useLangLabel, useList } from '@/hooks';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import Details from './components/details.vue';
     import Edit from './components/edit.vue';
 
     const { t } = useI18n();
+    const { languageList } = useLangLabel();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        gameVenueId: '',
-        gameVenueCode: '',
-        createdBy: '',
-        startsCreationTime: '',
-        endCreationTime: '',
+        gameVenueName: '',
+        languageCode: 'zh-CN',
     });
 
     const {
-        range,
         tableLoading,
         curItemdetail,
         dataList,
@@ -29,7 +27,6 @@
         handleShowModal,
         handleQuery,
         handleReset,
-        handleupdateRange,
         getData,
     } = useList({
         params,
@@ -37,7 +34,12 @@
         rangeOptions: ['startsCreationTime', 'endCreationTime'],
     });
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const GAMEMODE = {
+        false: t('大厅'),
+        true: t('子游戏'),
+    };
+
+    const columns: DataTableColumns<any> = [
         {
             title: t('排序'),
             key: 'sort',
@@ -51,33 +53,33 @@
             align: 'center',
         },
         {
-            title: t('场馆编码'),
-            key: 'gameVenueCode',
-            width: 140,
+            title: t('游戏') + 'Logo',
+            key: 'gameLog',
+            width: 120,
             align: 'center',
+            render(row) {
+                return <CustomImage src={row.gameLog} width="40" height="40" class="border-rd-50%"></CustomImage>;
+            },
         },
         {
-            title: t('游戏场馆中文'),
-            key: 'gameVenueNameCn',
+            title: t('游戏模式'),
+            key: 'gameMode',
+            width: 140,
+            align: 'center',
+            render(row: any) {
+                return GAMEMODE[row.gameMode];
+            },
+        },
+        {
+            title: t('游戏场馆'),
+            key: 'gameVenueName',
             width: 140,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('游戏场馆英文'),
-            key: 'gameVenueNameEn',
-            width: 140,
-            align: 'center',
-        },
-        {
-            title: t('所属分类中文'),
-            key: 'gameCategoryCn',
-            width: 140,
-            align: 'center',
-        },
-        {
-            title: t('所属分类英文'),
-            key: 'gameCategoryEn',
+            title: t('所属分类'),
+            key: 'gameCategory',
             width: 140,
             align: 'center',
         },
@@ -121,76 +123,57 @@
             },
         },
         {
-            title: t('游戏费率') + '%',
-            key: 'rate',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('洗码比例'),
-            key: 'gameRebate',
-            width: 120,
-            align: 'center',
-        },
-
-        {
-            title: t('创建人'),
-            key: 'updatedBy',
-            width: 120,
-            align: 'center',
-        },
-
-        {
-            title: t('更新人'),
-            key: 'updatedBy',
-            width: 120,
-            align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'updatedTime',
-            width: 170,
-            align: 'center',
-        },
-        {
-            title: t('更新时间'),
-            key: 'updatedTime',
-            width: 170,
-            align: 'center',
-        },
-        {
             title: t('操作'),
             key: 'index',
+            width: 200,
             align: 'center',
             fixed: 'right',
-            render(row) {
+            render(row: any) {
                 return (
-                    <NButton type="primary" size="small" onClick={() => handleShowModal(row)}>
-                        {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
-                    </NButton>
+                    <NSpace inline>
+                        <NButton type="primary" size="small" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
+                        </NButton>
+                        {row.isSubGame ? (
+                            <NButton type="primary" size="small" onClick={() => detailsHandle(row)}>
+                                {{ default: () => t('详情'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                            </NButton>
+                        ) : (
+                            ''
+                        )}
+                    </NSpace>
                 );
             },
         },
     ];
+
+    //查询子游戏
+    const showDetails = ref(false);
+    const gameVenueCode = ref('');
+    const detailsHandle = (row: any) => {
+        gameVenueCode.value = row.gameVenueCode;
+        showDetails.value = true;
+    };
+
+    const close = () => {
+        showDetails.value = false;
+        gameVenueCode.value = '';
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('场馆编码')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.gameVenueCode" :placeholder="$t('场馆编码')" />
+            <n-form-item :label="$t('名称')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" :placeholder="$t('请输入')" v-model:value="params.gameVenueName" />
             </n-form-item>
-            <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.createdBy" :placeholder="$t('创建人')" />
-            </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="datetimerange"
-                    :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
-                    @update:formatted-value="handleupdateRange" />
+            <n-form-item :label="$t('语言')" label-placement="left" :show-feedback="false">
+                <n-select
+                    v-model:value="params.languageCode"
+                    label-field="languageName"
+                    value-field="languageCode"
+                    :options="languageList"
+                    class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -207,6 +190,7 @@
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <Edit v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <Details v-model:show="showDetails" @getData="getData" @close="close" :gameVenueCode="gameVenueCode" />
     </CommonPage>
 </template>
 

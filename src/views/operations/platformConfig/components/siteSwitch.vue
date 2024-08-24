@@ -15,6 +15,7 @@
 
     const PARAMS = {
         applicationMaintenanceSwitch: 0,
+        gameMaintenanceSwitch: 0,
     };
 
     const { t } = useI18n();
@@ -28,6 +29,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLATFORM_MAINTENANCE_CONFIG')({ params: params.value });
+            await postsaveapplicationSetting('PLATFORM_GAME_MAINTENANCE_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -55,6 +57,9 @@
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('站点维护开关')" :required="true" path="applicationMaintenanceSwitch">
                     <n-switch v-model:value="params.applicationMaintenanceSwitch" />
+                </n-form-item>
+                <n-form-item label="游戏维护开关" :required="true" path="gameMaintenanceSwitch">
+                    <n-switch v-model:value="params.gameMaintenanceSwitch" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'siteSwitch'">

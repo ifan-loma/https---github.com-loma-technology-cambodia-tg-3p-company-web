@@ -2,6 +2,7 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
+//首存-单一APi-流水API-注册送-充值送统计 First deposit-single API-rolling API-registration bonus-recharge statistics
 export const postupdateActivityStatus = makeRequest<Request_API.customerServiceRes[]>({
     url: PREFIX + 'merchant/active/update/status',
     method: 'post',

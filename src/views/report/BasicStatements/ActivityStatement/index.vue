@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs } from '@/api';
+    import { postActivityReportPage, exportActivityReportExport } from '@/api';
     import { useList, useLoading } from '@/hooks';
     import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
     import { NTag, type DataTableColumns } from 'naive-ui';
@@ -10,12 +10,11 @@
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
     const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
 
-    const params = ref<Request_API.operationLogParams>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        userId: '',
-        operationStartDate: getToday().startDate,
-        operationEndDate: getToday().endDate,
+        betDateStart: '',
+        betDateEnd: '',
     });
     const dataType = ref('today');
 
@@ -25,57 +24,86 @@
     }));
     const timeIndex = ref(null);
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData } = useList<
-        Request_API.operationLogParams,
-        Request_API.operationLogResult
-    >({
+    const {
+        range,
+        dataList,
+        tableLoading,
+        searchLoading,
+        exportLoading,
+        resetLoading,
+        pagination,
+        total,
+        subtotal,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        getData,
+        handleExporttable,
+    } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
-        queryMethod: postOperationLogs,
-        rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: postActivityReportPage,
+        rangeOptions: ['betDateStart', 'betDateEnd'],
+        totalKey: 'activityReportSummaryVo',
+        exportMethod: exportActivityReportExport,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
             title: t('时间'),
-            key: 'operationPageName',
+            key: 'updatedTime',
             align: 'center',
         },
         {
             title: t('总优惠'),
-            key: 'operationType',
+            key: 'totalDiscountAmount',
             align: 'center',
         },
         {
             title: t('会员vip权益优惠'),
-            key: 'operationDescription',
+            key: 'vipBenefitsDiscountsAmount',
             align: 'center',
         },
         {
             title: t('会员vip晋级优惠领取人数'),
-            key: 'operated',
+            key: 'vipPromotionDiscountsAmount',
             align: 'center',
         },
         {
             title: t('注册送活动优惠领取人数'),
-            key: 'operationTime',
+            key: 'registerDiscountsAmount',
             align: 'center',
         },
         {
             title: t('充值送活动优惠领取人数'),
-            key: 'operationBefore',
+            key: 'rechargeDiscountsAmount',
             align: 'center',
         },
         {
             title: t('免费转盘活动优惠领取人数'),
-            key: 'operationAfter',
+            key: 'freeMemberCount',
             align: 'center',
         },
         {
             title: t('超级转盘活动优惠领取人数'),
-            key: 'remark',
+            key: 'supperMemberCount',
             align: 'center',
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                updatedTime: { value: [h('span', t('总计'))] },
+                totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
+                vipBenefitsDiscountsAmount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
+                vipPromotionDiscountsAmount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
+                registerDiscountsAmount: { value: h('span', total.value.registerDiscountsAmount) },
+                rechargeDiscountsAmount: { value: h('span', total.value.rechargeDiscountsAmount) },
+                freeMemberCount: { value: h('span', total.value.freeMemberCount) },
+                supperMemberCount: { value: h('span', total.value.supperMemberCount) },
+            },
+        ];
+    };
 
     const getDataList = (type: string) => {
         switch (type) {
@@ -214,14 +242,14 @@
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="default" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('活动报表'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
                 {{ $t('导出') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
 

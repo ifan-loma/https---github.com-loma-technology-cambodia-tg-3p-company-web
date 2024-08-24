@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import type { FormItemRule, FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { putchangePassword } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormItemRule } from 'naive-ui';
 
     interface Props {
         show: boolean;

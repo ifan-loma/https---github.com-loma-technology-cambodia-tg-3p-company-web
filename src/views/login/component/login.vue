@@ -27,9 +27,9 @@
     const query = route.query;
 
     const loginInfo = ref<Request_API.loginParams>({
-        username: '',
-        password: '',
-        merchantCode: '',
+        username: 'M18',
+        password: 'n528s480',
+        merchantCode: 'M36871',
         grantType: 'password',
         accountType: 'MERCHANT',
         deviceId: userStore.deviceId,

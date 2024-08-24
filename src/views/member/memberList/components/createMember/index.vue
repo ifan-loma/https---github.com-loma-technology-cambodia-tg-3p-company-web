@@ -1,89 +1,74 @@
-<script setup lang="ts">
-    import { addMember } from '@/api';
+<script setup lang="tsx">
+    import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormItemRule, FormRules } from 'naive-ui';
+    import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
 
-    interface Props {
-        show: boolean;
-        phoneList: any[];
-    }
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
-    const props = withDefaults(defineProps<Props>(), {
-        show: false,
-        phoneList: [] as any,
-    });
+    const props = defineProps<{
+        show: boolean;
+        countryList: any;
+        curItemdetail: any;
+    }>();
 
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
 
-    const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('创建会员')],
-    });
+    const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
 
     const PARAMS = {
-        recommender: '', //人人代代理
-        memberAccount: '', //会员账号
-        password: '', //密码
-        phoneCode: undefined, //手机区号
-        phoneNumber: '', //手机号
-        inviteCode: '', //推广码
+        id: undefined,
+        phoneCode: null, //手机区号 (Phone Area Code)
+        phoneNumber: '', //手机号 (Phone Number)
+        recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams(PARAMS);
 
-    const memberAccountValidate = (rule: FormItemRule, val: string) => {
-        if (!val) {
-            return new Error('请输入会员账号');
-        } else if (!/^[a-zA-Z0-9]{5,15}$/.test(val)) {
-            return new Error('必须为6-15位字母+数字');
-        }
-        return true;
-    };
-
-    const passwordValidate = (rule: FormItemRule, val: string) => {
-        if (!val) {
-            return new Error(t('请输入密码'));
-        } else if (!/^[a-zA-Z0-9]{5,15}$/.test(val)) {
-            return new Error('必须为6-15位字母+数字');
-        }
-        return true;
-    };
-    const rules = computed<FormRules>(() => {
-        return {
-            memberAccount: [
-                {
-                    required: true,
-                    validator: memberAccountValidate,
-                    trigger: ['input', 'blur'],
+    const rules: FormRules = {
+        phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
+        phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
+        recommender: [
+            {
+                required: false,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    try {
+                        const { datas } = await isCheckMemberName({
+                            params: {
+                                memberAccountNumber: value,
+                            },
+                        });
+                        return new Promise<void>((resolve, reject) => {
+                            if (!datas) {
+                                reject(new Error('推荐人账号不存在'));
+                            } else {
+                                if (props.curItemdetail.memberAccount && props.curItemdetail.memberAccount === value) {
+                                    reject(new Error('推荐人账号不能为自己的账号'));
+                                } else {
+                                    resolve();
+                                }
+                            }
+                        });
+                    } catch (err) {
+                        console.log(err);
+                    }
                 },
-            ],
-            password: [{ required: true, validator: passwordValidate, trigger: ['blur', 'input'] }],
-            phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
-            phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
-        };
-    });
-
-    //获取手机区号
-    const phoneCodeList = computed(() => {
-        return props.phoneList.map((item: any) => {
-            return {
-                label: `${item.country}（+${item.code}）`,
-                value: item.code,
-            };
-        });
-    });
+            },
+        ],
+    };
 
     const close = () => initParams();
 
     const createAgent = async () => {
         setModalLoading(true);
         try {
-            await addMember({
+            await addOrEditMember({
                 params: params.value,
             });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -93,29 +78,65 @@
             setModalLoading(false);
         }
     };
+
+    const init = () => {
+        if (props.curItemdetail.memberId) {
+            params.value = {
+                id: props.curItemdetail.memberId,
+                phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
+                phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
+                recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
+            };
+        } else {
+            params.value = {
+                id: undefined,
+                phoneCode: null, //手机区号 (Phone Area Code)
+                phoneNumber: '', //手机号 (Phone Number)
+                recommender: '', //推荐人账号 (Renren proxy account (superior member account))
+            };
+        }
+    };
+
+    //自定义区号标签
+    const renderLabel: SelectRenderLabel = (option: any) => {
+        return (
+            <div class="flex items-center">
+                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
+                <div class="w-100 truncate">{{ default: () => option.countryCnName }}</div>
+            </div>
+        );
+    };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
+    <CustomModal
+        v-model:show="showModal"
+        :loading="modalLoading"
+        :title="curItemdetail.memberId ? $t('编辑会员') : $t('新增会员')"
+        :on-after-leave="close"
+        @submit="submit"
+        class="w-450"
+        :handle-init="init">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-            <n-form-item :label="$t('会员账号')" path="memberAccount">
-                <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" />
-            </n-form-item>
-
-            <n-form-item :label="$t('密码')" path="password">
-                <CustomInput v-model:value="params.password" :placeholder="$t('密码')" type="password" show-password-on="click" />
-            </n-form-item>
-            <n-form-item :label="$t('手机号码')" path="phoneNumber">
+            <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
                 <n-input-group>
-                    <n-select class="w-300" v-model:value="params.phoneCode" :options="phoneCodeList" :placeholder="$t('手机区号')" />
-                    <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
+                    <n-form-item path="phoneCode" class="!w-180">
+                        <n-select
+                            v-model:value="params.phoneCode"
+                            :options="countryList"
+                            filterable
+                            :consistent-menu-width="false"
+                            :render-label="renderLabel"
+                            value-field="phoneCode"
+                            :placeholder="$t('手机区号')"></n-select>
+                    </n-form-item>
+                    <n-form-item path="phoneNumber" class="w-100%">
+                        <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
+                    </n-form-item>
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('人人代账号')" path="recommender">
-                <CustomInput v-model:value="params.recommender" :placeholder="$t('人人代账号')" />
-            </n-form-item>
-            <n-form-item :label="$t('推广码')" path="inviteCode">
-                <CustomInput v-model:value="params.inviteCode" :placeholder="$t('推广码')" />
+            <n-form-item :label="$t('推荐人账号')" path="recommender">
+                <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

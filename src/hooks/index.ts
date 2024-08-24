@@ -33,12 +33,10 @@ import usePayerList from './usePayerList';
 import usePayerSelectList from './usePayerSelectList';
 import usePaymentChannelSelectList from './usePaymentChannelSelectList';
 import usePermission from './usePermission';
-import usePhoneList from './usePhoneList';
 import useRedirectList from './useRedirectList';
 import useRouterPush from './useRouterPush';
 import useShowModal from './useShowModal';
 import useValidBankChannelSettings from './useValidBankChannelSettings';
-import useWithdrawalList from './useWithdrawalList';
 import usekeepAlive from './usekeepAlive';
 
 export {
@@ -68,11 +66,9 @@ export {
     usePaymentChannelSelectList,
     usePaymentTypeSelectList,
     usePermission,
-    usePhoneList,
     useRedirectList,
     useRouterPush,
     useShowModal,
     useValidBankChannelSettings,
-    useWithdrawalList,
     usekeepAlive,
 };

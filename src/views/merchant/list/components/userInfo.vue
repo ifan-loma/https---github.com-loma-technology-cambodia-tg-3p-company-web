@@ -92,5 +92,3 @@
         </n-result>
     </CustomModal>
 </template>
-
-<style lang="scss" scoped></style>

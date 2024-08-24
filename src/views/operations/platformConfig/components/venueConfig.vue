@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\venueConfig.vue
 -->
 <script lang="ts" setup>
-    import { postsaveapplicationSetting } from '@/api';
+    import { updateMerchantGameVenueRateAndGameRate } from '@/api';
     import { useCustomForm, useAllGameVenueList, useLoading } from '@/hooks';
     const { gameVenueList } = useAllGameVenueList();
     const { loading, setLoading } = useLoading();
@@ -18,7 +18,7 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueRebate: [] as { gameVenueId: number; gameRebate: number }[],
+        gameVenueConfigurationList: [] as { gameVenueId: number; gameRebate: number }[],
     });
 
     const { t } = useI18n();
@@ -30,20 +30,19 @@
     const postData = async () => {
         setLoading(true);
         try {
-            await postsaveapplicationSetting('GAME_REBATE_CONFIG')({ params: params.value });
+            await updateMerchantGameVenueRateAndGameRate({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            //getMerchantMappedGameVenues();
         } finally {
             setLoading(false);
         }
     };
 
     const generateParams = () => {
-        params.value.gameVenueRebate =
+        params.value.gameVenueConfigurationList =
             gameVenueList.value &&
             gameVenueList.value.map(item => {
                 return {
-                    gameVenueId: item.id as number,
+                    gameVenueId: item.gameVenueId as number,
                     gameRebate: item.gameRebate ?? 0,
                 };
             });
@@ -67,13 +66,13 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" @handle="postData">
-                <template v-if="params.gameVenueRebate.length">
+                <template v-if="params.gameVenueConfigurationList.length">
                     <n-form-item
-                        v-for="(item, index) in params.gameVenueRebate"
+                        v-for="(item, index) in params.gameVenueConfigurationList"
                         :key="item"
                         :label="gameVenueList[index].gameVenueNameCn"
                         :required="true"
-                        :path="`gameVenueRebate[${index}].gameRebate`"
+                        :path="`gameVenueConfigurationList[${index}].gameRebate`"
                         :rule="{
                             required: true,
                             message: `${$t('请输入')}`,

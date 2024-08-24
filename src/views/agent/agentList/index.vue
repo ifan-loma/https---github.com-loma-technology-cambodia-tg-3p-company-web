@@ -7,11 +7,12 @@
  * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\index.vue
 -->
 <script lang="tsx" setup>
-    import { queryPageAgentList } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
-    import { Edit } from './components';
+    import { queryPageAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList, usePermission } from '@/hooks';
+    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { Edit, password, transfer } from './components';
+    const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
@@ -63,54 +64,41 @@
         pagination,
         tableLoading,
         dataList,
+        getData,
     } = useList({
         params,
         queryMethod: queryPageAgentList,
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
-        {
-            title: t('代理账号'),
-            key: 'agentAccount',
-            align: 'center',
-        },
-        {
-            title: t('用户ID'),
-            key: 'userId',
-            align: 'center',
-        },
-        {
-            title: t('上级代理ID'),
-            key: 'parentAgentId',
-            align: 'center',
-        },
+    const columns: DataTableColumns<any> = [
         {
             title: t('上级代理账号'),
             key: 'parentAgentName',
             align: 'center',
+            width: 120,
+        },
+        {
+            title: t('代理账号'),
+            key: 'agentAccount',
+            align: 'center',
+            width: 120,
+            fixed: 'left',
         },
 
         {
-            title: t('代理返佣比例') + '%',
-            key: 'commissionRatio',
+            title: t('代理模型'),
+            key: 'proxyModeType',
             align: 'center',
+            render(row: any) {
+                return proxymodeList.value.filter(i => row.proxyModeType === i.value)[0].label;
+            },
         },
         {
-            title: t('商户ID'),
-            key: 'merchantId',
+            title: t('层级'),
+            key: 'proxyTiers',
             align: 'center',
-        },
-        {
-            title: t('代理状态'),
-            key: 'isEnabled',
-            align: 'center',
-        },
-        {
-            title: t('注册时间'),
-            key: 'registeredTime',
-            align: 'center',
-            width: 170,
+            width: 100,
         },
         {
             title: t('押金'),
@@ -123,13 +111,41 @@
             align: 'center',
         },
         {
-            title: t('谷歌验证码'),
-            key: 'twoFaEnabled',
+            title: t('代理返佣比例') + '%',
+            key: 'commissionRatio',
             align: 'center',
+            width: 120,
         },
+        {
+            title: t('代理状态'),
+            key: 'isEnabled',
+            align: 'center',
+            render(row: any) {
+                return hasPermission('agent:agentList:status') ? (
+                    <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                    </NSwitch>
+                ) : (
+                    <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                    </NButton>
+                );
+            },
+        },
+
         {
             title: t('下级代理数'),
             key: 'subagentCount',
+            align: 'center',
+        },
+        {
+            title: t('团队代理数'),
+            key: 'teamAgentCount',
+            align: 'center',
+        },
+        {
+            title: t('下级会员数'),
+            key: 'subMemberCount',
             align: 'center',
         },
         {
@@ -138,31 +154,9 @@
             align: 'center',
         },
         {
-            title: t('代理模型'),
-            key: 'proxyModeType',
-            align: 'center',
-        },
-        {
-            title: t('代理层级'),
-            key: 'proxyTiers',
-            align: 'center',
-        },
-
-        {
-            title: t('创建人'),
-            key: 'createdBy',
-            align: 'center',
-        },
-        {
             title: t('更新人'),
             key: 'updatedBy',
             align: 'center',
-        },
-        {
-            title: t('创建时间'),
-            key: 'createdTime',
-            align: 'center',
-            width: 170,
         },
         {
             title: t('更新时间'),
@@ -175,11 +169,127 @@
             key: 'remarks',
             align: 'center',
         },
+        {
+            title: t('操作'),
+            key: '',
+            align: 'center',
+            fixed: 'right',
+            render(row: any) {
+                return (
+                    <NSpace justify="center">
+                        <IconButton
+                            text={t('编辑')}
+                            icon="ant-design:edit-outlined"
+                            type="primary"
+                            loading={row.loading}
+                            auth="agent:agentList:edit"
+                            onClick={() => handleShowModal(row)}
+                        />
+                        <IconButton
+                            text={t('重置密码')}
+                            icon="mdi:password-reset"
+                            type="primary"
+                            loading={row.loading}
+                            auth="agent:agentList:edit"
+                            onClick={() => resetPassword(row)}
+                        />
+                        <IconButton
+                            text={t('转移代理')}
+                            icon="solar:square-transfer-horizontal-linear"
+                            type="primary"
+                            loading={row.loading}
+                            onClick={() => transferAgent(row)}
+                        />
+                    </NSpace>
+                );
+            },
+        },
     ];
 
-    const handleShowModal = () => {
+    //转移代理
+    const transferAgentShow = ref(false);
+    const transferAgent = (row: any) => {
+        curItemdetail.value = row;
+        transferAgentShow.value = true;
+    };
+
+    //重置代理密码
+    const pasShow = ref(false);
+    const newPassword = ref('');
+    const resetPassword = (row: any) => {
+        window.$dialog?.warning({
+            title: t('提示'),
+            content: t('该操作将重置代理密码，是否继续') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                try {
+                    const { datas } = await resetAgentPassword({
+                        params: {
+                            userId: row.id,
+                        },
+                    });
+                    newPassword.value = datas?.password;
+                    pasShow.value = true;
+                } catch (err) {}
+            },
+        }) as DialogReactive;
+    };
+
+    //新增代理和编辑
+    const handleShowModal = (row?: any) => {
+        if (row) {
+            curItemdetail.value = row;
+        } else {
+            curItemdetail.value = {};
+        }
         showModel.value = true;
     };
+
+    //修改代理状态
+    const handleStatus = async (row: any) => {
+        const dialog = window.$dialog?.[row.isEnabled ? 'error' : 'success']({
+            title: t('提示'),
+            content: row.isEnabled ? t('此操作将禁用该代理, 是否继续') + '?' : t('此操作将启用该代理, 是否继续') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await updateAgentStatus({
+                        params: {
+                            userId: row.userId,
+                            agentId: row.id,
+                            status: !row.isEnabled,
+                        },
+                    });
+                    window.$message?.success(t('操作成功'));
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
+
+    //获取代理模型
+    const proxymodeList = ref<any[]>([]);
+    const getAgentProxyMode = async () => {
+        try {
+            const { datas } = await queryProxyMode();
+            Object.keys(datas).forEach(key => {
+                proxymodeList.value.push({
+                    label: datas[key],
+                    value: Number(key),
+                });
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+    onMounted(() => {
+        getAgentProxyMode();
+    });
 </script>
 
 <template>
@@ -203,19 +313,19 @@
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
                 {{ $t('查询') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('重置') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'merchantList:add'">
+            <n-button type="info" @click="handleShowModal()" v-auth="'agent:agentList:add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -223,6 +333,8 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
-        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" />
+        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" />
+        <password v-model:show="pasShow" :password="newPassword" />
+        <transfer :curItemdetail="curItemdetail" v-model:show="transferAgentShow" @getData="getData" />
     </CommonPage>
 </template>

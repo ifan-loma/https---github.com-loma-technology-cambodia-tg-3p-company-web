@@ -8,6 +8,7 @@
         currencyList: any;
         roleList: any;
         payerList: any;
+        smsChannelList: any;
     }
 
     interface Emits {
@@ -27,7 +28,7 @@
     const columns: DataTableColumns<Request_API.GameVenue> = [
         {
             title: t('接入游戏'),
-            key: 'gameVenueNameCn',
+            key: 'gameVenueName',
             align: 'center',
             width: 150,
         },
@@ -54,7 +55,7 @@
             merchantName: props.curItemdetail.merchantName,
             merchantCode: props.curItemdetail.merchantCode,
             merchantAccount: props.curItemdetail.merchantAccount,
-            currency: props.currencyList.find(item => item.id === props.curItemdetail.currencyId)?.currencyName,
+            currency: props.currencyList.find((item: any) => item.currencyId === props.curItemdetail.currencyId)?.currencyName,
         };
         emit('showInfo', addInfoRes);
     };
@@ -169,7 +170,7 @@
                         <n-grid x-gap="30" y-gap="15" :cols="5" v-if="curItemdetail.smsChannel && curItemdetail.smsChannel.length">
                             <n-gi v-for="(item, index) in curItemdetail.smsChannel" :key="index">
                                 <n-tag type="success" class="w-100 justify-center">
-                                    {{ item.name }}
+                                    {{ smsChannelList.find((i: any) => i.smsChannelId === item)?.name }}
                                 </n-tag>
                             </n-gi>
                         </n-grid>

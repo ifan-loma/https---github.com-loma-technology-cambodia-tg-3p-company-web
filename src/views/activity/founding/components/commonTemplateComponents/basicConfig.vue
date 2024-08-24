@@ -71,7 +71,7 @@
             header: {
                 name: t('会员账号（请逐行输入会员账号）'),
             },
-            filename: `${t('活动会员模板')}.xlsx`,
+            filename: `${t('活动会员模板')}`,
             json2sheetOpts: {
                 header: ['name'],
             },
@@ -250,14 +250,12 @@
                         v-if="params.periodType"
                         v-model:formatted-value="showTime"
                         type="datetime"
-                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateShowtimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeShowtime"
                         type="daterange"
                         value-format="yyyy-MM-dd"
-                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
@@ -265,14 +263,12 @@
                         v-if="params.periodType"
                         v-model:formatted-value="activityTime"
                         type="datetime"
-                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateActivityTimeRange2" />
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeActivityTime"
                         type="daterange"
                         value-format="yyyy-MM-dd"
-                        :is-date-disabled="disablePreviousDate"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
             </n-grid>

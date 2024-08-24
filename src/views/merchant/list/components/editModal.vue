@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-03-09 10:52:14
  * @LastEditors: your name
- * @LastEditTime: 2024-08-03 17:36:25
+ * @LastEditTime: 2024-08-08 20:13:05
  * @Description: 
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
 -->
@@ -40,7 +40,7 @@
         merchantName: '',
         merchantAccount: '',
         languages: [],
-        gameVenues: [],
+        gameVenueCodeList: [],
         providerIds: [],
         smsChannels: [],
         activities: [],
@@ -70,7 +70,7 @@
         currency: [{ required: true, message: t('币种不能为空'), trigger: ['blur', 'change'], type: 'number' }],
         roleId: [{ required: true, message: t('商户角色不能为空'), trigger: ['blur', 'change'], type: 'number' }],
         languages: [{ required: true, message: t('请至少选择1种语言'), trigger: ['blur', 'change'], type: 'array' }],
-        gameVenues: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
+        gameVenueCodeList: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
         providerIds: [{ required: true, message: t('三方支付不能为空'), trigger: ['blur', 'change'], type: 'array' }],
         smsChannels: [{ required: true, message: t('请至少选择1个短信通道'), trigger: ['blur', 'change'], type: 'array' }],
         activities: [{ required: true, message: t('请至少选择1个活动'), trigger: ['blur', 'change'], type: 'array' }],
@@ -80,8 +80,20 @@
         setModalLoading(true);
         try {
             const cloneParams = cloneDeep(params.value);
-            cloneParams.gameVenues = cloneParams.gameVenues?.filter((item: any) => typeof item === 'number');
+            cloneParams.gameVenueCodeList = cloneParams.gameVenueCodeList?.filter((item: any) => typeof item === 'number');
             cloneParams.merchantAccount = LABLE_NAME + cloneParams.merchantAccount;
+            const arr = ref<any[]>([]);
+            cloneParams.gameVenueCodeList?.map((i: any) => {
+                gameVenueList.value.map((j: any) => {
+                    if (i === j.id) {
+                        arr.value.push({
+                            gameCategoryId: j.gameCategoryId,
+                            gameVenueCode: j.gameVenueCode,
+                        });
+                    }
+                });
+            });
+            cloneParams.gameVenueCodeList = arr.value as any;
             const { datas } = !isEdit.value ? await postaddMerchant({ params: cloneParams }) : await putupdateMerchant({ params: cloneParams });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
@@ -89,12 +101,13 @@
             if (isEdit.value) {
                 emit('setMerchantsList');
             } else {
+                console.log(cloneParams);
                 const addInfoRes = {
                     merchantName: cloneParams.merchantName,
                     merchantCode: cloneParams.merchantCode,
-                    merchantAccount: cloneParams.merchantAccount,
+                    merchantAccount: datas.merchantAccount,
                     password: datas.merchantPassword,
-                    currency: props.currencyList.find(item => item.id === cloneParams.currency)?.currencyName,
+                    currency: props.currencyList.find((item: any) => item.currencyId === cloneParams.currency)?.currencyName,
                 };
                 emit('showInfo', addInfoRes);
             }
@@ -108,12 +121,13 @@
             params.value[key] = props.curItemdetail[key];
         });
         params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
-        params.value.gameVenues = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
+        params.value.gameVenueCodeList = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
         params.value.currency = props.curItemdetail.currencyId;
-        params.value.merchantAccount = props.curItemdetail.merchantAccount.slice(1);
+        params.value.merchantAccount = props.curItemdetail.merchantAccount;
         params.value.roleId = Number(props.curItemdetail.roleId);
         params.value.providerIds = props.curItemdetail?.providerIds || [];
-        params.value.activities = props.curItemdetail?.activities || [];
+        params.value.activities = props.curItemdetail?.activitiesIds || [];
+        params.value.smsChannels = props.curItemdetail?.smsChannel || [];
     };
 
     const _getgenerateMerchantSerialNumber = async () => {
@@ -127,7 +141,7 @@
     };
 
     const handleInit = () => {
-        if (props.curItemdetail.id) {
+        if (Object.getOwnPropertyNames(props.curItemdetail).length !== 0) {
             handleParams();
         } else {
             _getgenerateMerchantSerialNumber();
@@ -149,12 +163,12 @@
             //默认接入游戏全选
             gameVenueList.value &&
                 gameVenueList.value.forEach((v: any) => {
-                    params.value.gameVenues?.push(v.gameVenueId);
+                    params.value.gameVenueCodeList?.push(v.id);
                 });
             //默认短信通道全选
             props.smsChannelList &&
                 props.smsChannelList.forEach((v: any) => {
-                    params.value.smsChannels?.push(v.id);
+                    params.value.smsChannels?.push(v.smsChannelId);
                 });
             //默认活动全选
             props.activityList &&
@@ -168,7 +182,7 @@
     };
 
     const updateCheckedKeys = (keys: number[]) => {
-        params.value.gameVenues = keys;
+        params.value.gameVenueCodeList = keys;
     };
 
     //货币种类label自定义
@@ -201,12 +215,6 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('商户初始账号')" path="merchantAccount">
-                    <n-input-group>
-                        <n-input-group-label>{{ LABLE_NAME }}</n-input-group-label>
-                        <CustomInput :disabled="isEdit" v-model:value="params.merchantAccount" clearable :maxlength="15" :allow-input="noSideSpace" />
-                    </n-input-group>
-                </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('货币种类')" path="currency">
                     <n-select
                         :disabled="isEdit"
@@ -218,8 +226,6 @@
                         :render-label="renderLabel"
                         value-field="currencyId" />
                 </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="20">
                 <n-form-item-gi :span="12" :label="$t('商户角色')" path="roleId">
                     <n-select clearable filterable v-model:value="params.roleId" :options="roleList" value-field="roleId" label-field="roleName" />
                 </n-form-item-gi>
@@ -238,13 +244,13 @@
                     </n-grid>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('接入游戏')" path="gameVenues" label-placement="top" label-align="left">
+            <n-form-item :label="$t('接入游戏')" path="gameVenueCodeList" label-placement="top" label-align="left">
                 <n-card size="small">
                     <n-scrollbar class="h-160">
                         <n-tree
                             ref="tree"
                             cascade
-                            :checked-keys="params.gameVenues"
+                            :checked-keys="params.gameVenueCodeList"
                             check-on-click
                             expand-on-click
                             show-line
@@ -266,7 +272,7 @@
             <n-form-item :label="$t('短信通道配置')" path="smsChannels" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.smsChannels">
                     <n-space item-style="display: flex;">
-                        <n-checkbox :value="item.id" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
+                        <n-checkbox :value="item.smsChannelId" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>

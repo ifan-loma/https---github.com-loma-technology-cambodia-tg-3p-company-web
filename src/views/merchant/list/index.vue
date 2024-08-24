@@ -1,13 +1,14 @@
 <script lang="tsx" setup>
     import {
         deleteMerchant,
+        getSmsChannelConfigConfigDetail,
         getfindAllMerchant,
         getfindMerchantCompleteData,
+        getfindSmsChannelList,
         getrolesDropDownBox,
         putMerchantupdateStatus,
         queryAllActivityList,
-        querySmsChannelAllList,
-        querySmsChannelConfigDetail,
+        resetPassword,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
@@ -39,7 +40,7 @@
     const showDetailsModel = ref(false);
     const showInfoModal = ref(false);
     const showSubMerchantList = ref(false);
-    const addInfoRes = ref<Partial<Request_API.addMerchantRes>>({});
+    const addInfoRes = ref<any>();
     const roleList = ref<any[]>([]);
 
     const {
@@ -248,7 +249,6 @@
             align: 'center',
             width: 170,
         },
-
         {
             title: t('操作'),
             key: 'index',
@@ -274,6 +274,7 @@
                             loading={row.datailsLoading}
                             onClick={() => handleShowDetailsModal(row)}
                         />
+                        <IconButton text={t('重置密码')} icon="fluent:password-reset-48-regular" type="error" onClick={() => resetPasswword(row)} />
                         <IconButton
                             auth="merchantList:delete"
                             text={t('删除')}
@@ -289,13 +290,45 @@
 
     const handleShowModal = async (row?: Request_API.merchantListRes) => {
         if (row) {
-            curItemdetail.value = row;
-            curItemdetail.value.id = row.id;
-            showModel.value = true;
+            try {
+                const { datas } = await getfindMerchantCompleteData(row.id);
+                curItemdetail.value = datas;
+            } finally {
+                row.loading = false;
+            }
         } else {
             curItemdetail.value = {};
-            showModel.value = true;
         }
+        showModel.value = true;
+    };
+
+    const dialog = ref<any>();
+    //重置密码
+    const resetPasswword = (row: any) => {
+        dialog.value = window.$dialog?.error({
+            title: t('提示'),
+            content: t('确认重置该商户的登录密码') + '?',
+            positiveText: t('确定'),
+            negativeText: t('取消'),
+            maskClosable: false,
+            onPositiveClick: async () => {
+                dialog.value.loading = true;
+                try {
+                    const { datas } = await resetPassword({ params: { id: row.merchantAccountId } });
+                    addInfoRes.value = {
+                        merchantName: row.merchantName,
+                        merchantAccount: row.merchantAccount,
+                        currency: currencyList.value.find((i: any) => i.currencyId === row.currencyId)?.currencyName,
+                        merchantCode: row.merchantCode,
+                        password: datas,
+                        adminLink: '',
+                    };
+                    showInfoModal.value = true;
+                } finally {
+                    dialog.value.loading = false;
+                }
+            },
+        });
     };
 
     const handleShowInfoModal = (datas: any) => {
@@ -385,7 +418,7 @@
     const smsChannelList = ref<any[]>([]);
     const getSmsChannelList = async () => {
         try {
-            const { datas } = await querySmsChannelAllList();
+            const { datas } = await getfindSmsChannelList();
             smsChannelList.value = datas as any;
         } catch (err) {
             console.log(err);
@@ -397,14 +430,14 @@
     const smsDataList = ref<any[]>([]);
     const smsConfig = (row: any) => {
         smsDataList.value = [];
-        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.id));
+        smsDataList.value = smsChannelList.value && smsChannelList.value.filter(item => row.smsChannels.includes(item.smsChannelId));
         smsDataList.value.forEach(async (item: any, index: number) => {
             try {
                 row.loading2 = true;
-                const { datas } = await querySmsChannelConfigDetail({
+                const { datas } = await getSmsChannelConfigConfigDetail({
                     params: {
                         merchantId: row.merchantId,
-                        smsChannelId: item.id,
+                        smsChannelId: item.smsChannelId,
                     },
                 });
                 smsDataList.value[index].config = datas;
@@ -490,7 +523,8 @@
             v-model:show="showDetailsModel"
             :curItemdetail="curItemdetail"
             :roleList="roleList"
-            :currencyList="currencyList" />
+            :currencyList="currencyList"
+            :smsChannelList="smsChannelList" />
         <userInfo v-model:show="showInfoModal" :addInfoRes="addInfoRes" />
         <subMerchantList
             v-model:show="showSubMerchantList"

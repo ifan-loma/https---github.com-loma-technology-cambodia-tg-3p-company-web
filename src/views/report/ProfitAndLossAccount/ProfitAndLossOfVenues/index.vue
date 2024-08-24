@@ -1,96 +1,160 @@
 <script lang="ts" setup>
-    import { useList } from '@/hooks';
-    import { postOperationLogs } from '~/src/api';
+    import { useList, useAllGameVenueList } from '@/hooks';
+    import { postVenueProfitLossReport, exportVenueProfitLossReport } from '@/api';
     const { t } = useI18n();
+    const { gameCategory, gameVenueList } = useAllGameVenueList();
 
     interface paramsType {
-        date: null;
-        type: number;
-        name: string;
+        pageNum: number;
+        pageSize: number;
+        venueId: number;
+        gameCategoryId: number;
+        dateStart: string;
+        dateEnd: string;
+        merchantId: number;
     }
 
     interface responseType {}
 
-    const params = ref<paramsType>({
-        date: null,
-        type: 0,
-        name: '',
+    const params = ref<any>({
+        pageNum: 1,
+        pageSize: 20,
+        dateStart: '',
+        dateEnd: '',
+        venueId: null,
+        gameCategoryId: null,
     });
 
-    const venueTypeOptions = [];
-    const venueNameOptions = [];
-
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable } = useList<paramsType, responseType>({
+    const {
+        tableLoading,
+        showModel,
+        searchLoading,
+        range,
+        resetLoading,
+        pagination,
+        dataList,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+        subtotal,
+        total,
+        exportLoading,
+    } = useList<paramsType, responseType>({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: postVenueProfitLossReport,
+        rangeOptions: ['dateStart', 'dateEnd'],
+        subtotalKey: 'companyVenueWinCurrentVo',
+        totalKey: 'companyVenueWinManyVo',
+        exportMethod: exportVenueProfitLossReport,
+    });
+
+    const _gameVenueList = computed(() => {
+        return gameVenueList.value.filter(item => item.gameCategoryId == params.value.gameCategoryId);
     });
 
     const columns = [
         {
             title: t('场馆名称'),
-            key: 'name',
+            key: 'venueName',
             align: 'center',
         },
         {
             title: t('场馆类型'),
-            key: 'type',
+            key: 'gameCategoryNameCn',
             align: 'center',
         },
         {
             title: t('注单量'),
-            key: 'volume',
+            key: 'betCount',
             align: 'center',
-            render(row: any) {
-                return Number(row.volume).toLocaleString();
-            },
         },
         {
             title: t('投注人数'),
-            key: 'name',
+            key: 'bettorNumber',
             align: 'center',
         },
         {
             title: t('投注金额'),
-            key: 'name',
+            key: 'betTotalAmount',
             align: 'center',
         },
         {
             title: t('有效投注'),
-            key: 'name',
+            key: 'effectiveBetTotalAmount',
             align: 'center',
         },
         {
             title: t('投注盈亏'),
-            key: 'name',
+            key: 'totalLossWinAmount',
             align: 'center',
         },
         {
             title: t('场馆费'),
-            key: 'name',
+            key: 'venueFeeLossAmount',
             align: 'center',
         },
     ];
 
-    const tableData = [
-        {
-            name: 'kk体育',
-            type: '体育',
-            volume: '1000000',
+    const summary = () => {
+        return [
+            {
+                venueName: { value: [h('span', t('小计'))] },
+                gameCategoryNameCn: { value: h('span', '-') },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
+                betTotalAmount: { value: h('span', subtotal.value.betTotalAmount) },
+                effectiveBetTotalAmount: { value: h('span', subtotal.value.effectiveBetTotalAmount) },
+                totalLossWinAmount: { value: h('span', subtotal.value.totalLossWinAmount) },
+                venueFeeLossAmount: { value: h('span', subtotal.value.venueFeeLossAmount) },
+            },
+            {
+                venueName: { value: [h('span', t('总计'))] },
+                gameCategoryNameCn: { value: h('span', '-') },
+                betCount: { value: h('span', total.value.betCount) },
+                bettorNumber: { value: h('span', total.value.bettorNumber) },
+                betTotalAmount: { value: h('span', total.value.betTotalAmount) },
+                effectiveBetTotalAmount: { value: h('span', total.value.effectiveBetTotalAmount) },
+                totalLossWinAmount: { value: h('span', total.value.totalLossWinAmount) },
+                venueFeeLossAmount: { value: h('span', total.value.venueFeeLossAmount) },
+            },
+        ];
+    };
+
+    const handleShowModal = () => {
+        showModel.value = true;
+    };
+
+    watch(
+        () => params.value.gameCategoryId,
+        () => {
+            params.value.venueId = null;
         },
-    ];
+    );
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
-                <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
+                <n-date-picker
+                    :default-time="[undefined, '23:59:59']"
+                    class="w-320"
+                    v-model:value="range"
+                    type="daterange"
+                    clearable
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
-                <n-select v-model:value="params.type" class="w-180" :options="venueTypeOptions" />
+                <n-select v-model:value="params.gameCategoryId" class="w-180" :options="gameCategory" />
             </n-form-item>
             <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false" label-placement="left">
-                <n-select v-model:value="params.name" class="w-180" :options="venueNameOptions" />
+                <n-select
+                    v-model:value="params.venueId"
+                    class="w-180"
+                    :options="_gameVenueList"
+                    label-field="gameVenueNameCn"
+                    value-field="gameVenueId" />
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
@@ -106,7 +170,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('场馆盈亏'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
@@ -115,8 +179,8 @@
                 </n-space>
             </n-form-item>
         </n-space>
-
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <!-- <Edit v-model:show="showModel" :curItemdetail="curItemdetail" /> -->
     </CommonPage>
 </template>
 

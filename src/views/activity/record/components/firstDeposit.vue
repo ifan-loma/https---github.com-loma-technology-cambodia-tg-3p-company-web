@@ -53,11 +53,10 @@
 </script>
 
 <template>
-    <n-space inline class="my-15">
+    <n-space inline class="mb-10">
         <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
             <CustomInput v-model:value="params.memberAccount" />
         </n-form-item>
-
         <n-form-item :label="$t('抽奖时间')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"

@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postOperationLogs, postOperationLogPageDropdown } from '@/api';
+    import { postOperationLogPageDropdown, queryOperationLogList } from '@/api';
     import { useList } from '@/hooks';
 
     import { NTag, type DataTableColumns } from 'naive-ui';
@@ -19,8 +19,7 @@
         Request_API.operationLogResult
     >({
         params,
-        queryMethod: postOperationLogs,
-        // rangeOptions: ['operationStartDate', 'operationEndDate'],
+        queryMethod: queryOperationLogList,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
@@ -45,12 +44,16 @@
                         {t('新增')}
                     </NTag>
                 ) : row.operationType === 2 ? (
-                    <NTag round type="info">
+                    <NTag round type="warning">
                         {t('修改')}
                     </NTag>
                 ) : row.operationType === 3 ? (
                     <NTag round type="error">
                         {t('删除')}
+                    </NTag>
+                ) : row.operationType === 4 ? (
+                    <NTag round type="info">
+                        {t('查询')}
                     </NTag>
                 ) : (
                     ''
@@ -59,9 +62,12 @@
         },
         {
             title: t('操作对象'),
-            key: 'operationFunction',
+            key: 'operateDescription',
             align: 'center',
             width: 200,
+            ellipsis: {
+                tooltip: true,
+            },
         },
 
         {
@@ -84,7 +90,7 @@
         },
         {
             title: t('操作人'),
-            key: 'operated',
+            key: 'updatedBy',
             align: 'center',
             width: 200,
         },

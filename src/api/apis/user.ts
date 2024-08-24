@@ -9,7 +9,6 @@
 import makeRequest from '../request';
 
 const PREFIX = '/merchant-backend-center/';
-const UAA_PREFIX = '/api-uaa/';
 
 export const putchangePassword = makeRequest<null, Request_API.changePasswordParams>({
     url: PREFIX + 'users/changePassword',
@@ -26,19 +25,13 @@ export const getlogOut = makeRequest({
     method: 'get',
 });
 
-//手机号列表
-export const queryPhoneList = makeRequest({
-    url: PREFIX + 'phone/list',
-    method: 'get',
-});
-
 export const postpreLogin = makeRequest<any, Request_API.loginParams>({
     url: PREFIX + 'auth/login',
     method: 'post',
 });
 
 export const post2FALogin = makeRequest<any, Request_API.loginParams>({
-    url: UAA_PREFIX + 'oauth/validate/2FAValidate',
+    url: PREFIX + 'auth/login',
     method: 'post',
 });
 
@@ -48,7 +41,7 @@ export const postfindSysLanguageList = makeRequest<Request_API.languageListVos[]
     method: 'post',
 });
 
-export const postfindBlackListIps = makeRequest<Request_API.ipBlacklistResult, Request_API.ipParams>({
+export const postfindBlackListIps = makeRequest({
     url: PREFIX + 'merchant/member/registrationIpLists',
     method: 'post',
 });

@@ -1,100 +1,129 @@
 <script lang="ts" setup>
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postOperationLogs } from '~/src/api';
+    import { postMemberDailyProfitLossPage, exportMemberDailyProfitLossExport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {
-        date: null;
-        type: number;
-        name: string;
-        min: string;
-        max: string;
+        pageNum: number;
+        pageSize: number;
+        betDateStart: string;
+        betDateEnd: string;
     }
 
     interface responseType {}
 
     const params = ref<paramsType>({
-        date: null,
-        type: 0,
-        name: '',
-        min: '',
-        max: '',
+        pageNum: 1,
+        pageSize: 20,
+        betDateStart: '',
+        betDateEnd: '',
     });
 
-    const venueTypeOptions = [];
-
-    const { tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleExporttable } = useList<paramsType, responseType>({
+    const {
+        tableLoading,
+        searchLoading,
+        range,
+        subtotal,
+        total,
+        dataList,
+        resetLoading,
+        pagination,
+        exportLoading,
+        handleQuery,
+        handleReset,
+        handleExporttable,
+        handleupdateRange,
+    } = useList<paramsType, responseType>({
         params,
-        queryMethod: postOperationLogs,
+        queryMethod: postMemberDailyProfitLossPage,
+        rangeOptions: ['betDateStart', 'betDateEnd'],
+        totalKey: 'memberDailyProfitLossTotalVo',
+        subtotalKey: 'memberDailyProfitLossCurrentVo',
+        exportMethod: exportMemberDailyProfitLossExport,
     });
 
     const columns = [
         {
             title: t('日期'),
-            key: 'name',
+            key: 'dateTimeDay',
             align: 'center',
         },
         {
             title: t('总优惠'),
-            key: 'type',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('总返水'),
-            key: 'volume',
+            key: 'backAmount',
             align: 'center',
         },
         {
             title: t('其他调整'),
-            key: 'name',
+            key: 'betCount',
             align: 'center',
         },
         {
             title: t('投注人数'),
-            key: 'name',
+            key: 'betEffectiveAmount',
             align: 'center',
         },
         {
             title: t('投注量'),
-            key: 'name',
+            key: 'betVolume',
             align: 'center',
         },
         {
             title: t('投注金额'),
-            key: 'name',
+            key: 'betWinLossAmount',
             align: 'center',
         },
         {
             title: t('有效投注'),
-            key: 'name',
+            key: 'discountAmount',
             align: 'center',
         },
         {
             title: t('净盈亏'),
-            key: 'name',
+            key: 'otherAmount',
             align: 'center',
         },
     ];
 
-    const tableData = [
-        {
-            name: 'kk体育',
-            type: '体育',
-            volume: '1000000',
-        },
-    ];
-
-    const viewdetail = (row: any) => {
-        console.log(row);
+    const summary = () => {
+        return [
+            {
+                dateTimeDay: { value: [h('span', t('小计'))] },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
+                backAmount: { value: h('span', subtotal.value.backAmount) },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
+                betVolume: { value: h('span', subtotal.value.betVolume) },
+                betWinLossAmount: { value: h('span', subtotal.value.betWinLossAmount) },
+                discountAmount: { value: h('span', subtotal.value.discountAmount) },
+                otherAmount: { value: h('span', subtotal.value.otherAmount) },
+            },
+            {
+                dateTimeDay: { value: [h('span', t('总计'))] },
+                betAmount: { value: h('span', total.value.betAmount) },
+                backAmount: { value: h('span', total.value.backAmount) },
+                betCount: { value: h('span', total.value.betCount) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                betVolume: { value: h('span', total.value.betVolume) },
+                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
+                discountAmount: { value: h('span', total.value.discountAmount) },
+                otherAmount: { value: h('span', total.value.otherAmount) },
+            },
+        ];
     };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('日期')" path="date" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" v-model:value="params.date" type="daterange" clearable />
+            <n-form-item :label="$t('统计日期')" path="date" label-placement="left" :show-feedback="false">
+                <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
 
             <n-form-item label-placement="left" :show-feedback="false">
@@ -111,7 +140,7 @@
                         </template>
                         {{ $t('重置') }}
                     </n-button>
-                    <n-button type="default" @click="handleExporttable('场馆.xlsx')" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('每日盈亏'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
@@ -120,8 +149,7 @@
                 </n-space>
             </n-form-item>
         </n-space>
-
-        <CustomdataTable :columns="columns" :data="tableData" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
 

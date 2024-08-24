@@ -2,7 +2,7 @@
  * @Author: your name
  * @Date: 2024-07-30 15:48:34
  * @LastEditors: your name
- * @LastEditTime: 2024-08-06 10:54:09
+ * @LastEditTime: 2024-08-08 18:31:31
  * @Description:
  * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\list.ts
  */
@@ -25,6 +25,12 @@ export const deleteMerchant = makeRequest<any, any>({
 // 修改商户状态
 export const putMerchantupdateStatus = makeRequest<null, Request_API.merchantStatusParams>({
     url: PREFIX + 'merchant/update/status',
+    method: 'put',
+});
+
+//编辑商户-updating existing merchant
+export const putupdateMerchant = makeRequest<any, Partial<Request_API.saveMerchantParams>>({
+    url: PREFIX + 'merchant/updateMerchant',
     method: 'put',
 });
 
@@ -66,33 +72,9 @@ export const getgenerateMerchantSerialNumber = makeRequest<string>({
     method: 'get',
 });
 
-//查询商户游戏场馆列表 Query the list of merchant game venues
-export const getfindAllGameVenue = makeRequest<Request_API.GameVenue[]>({
-    url: PREFIX + 'merchantGameVenues/findGameVenueByMerchantList',
-    method: 'post',
-});
-
 //修改商户ip控制状态 -- Modify ip control status
 export const updateIpWhiteSwitch = makeRequest<any>({
     url: PREFIX + 'ipList/merchant/update/switch',
-    method: 'post',
-});
-
-//商家短信通道列表
-export const querySmsChannelAllList = makeRequest({
-    url: PREFIX + 'smsChannelConfig/id/list',
-    method: 'get',
-});
-
-//merchant sms channel config - 查询商户短信通道配置
-export const querySmsChannelConfigDetail = makeRequest({
-    url: PREFIX + 'smsChannelConfig/configDetail',
-    method: 'get',
-});
-
-//儲存或更新商家配置 save or update merchant config
-export const addOrUpdateSmsChannelConfig = makeRequest({
-    url: PREFIX + 'smsChannelConfig/addOrUpdateSmsChannelConfig',
     method: 'post',
 });
 
@@ -100,4 +82,10 @@ export const addOrUpdateSmsChannelConfig = makeRequest({
 export const queryAllActivityList = makeRequest({
     url: PREFIX + 'merchant/active/activityActiveLists',
     method: 'get',
+});
+
+//重置用户密码 - Reset User Password
+export const resetPassword = makeRequest({
+    url: PREFIX + 'users/resetPassword',
+    method: 'put',
 });
