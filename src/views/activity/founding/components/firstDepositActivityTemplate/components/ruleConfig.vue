@@ -171,17 +171,19 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="24" :label="$t('活动场馆')" :required="true">
-                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @update:checked="toggleAllGameVenues">
-                        {{ $t('全选') }}
-                    </n-checkbox>
+                <n-form-item-gi :span="20" :label="$t('活动场馆')" :required="true">
                     <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
-                                {{ venue.gameVenueNameCn }}
+                                {{ venue.gameVenueName }}
                             </n-checkbox>
                         </n-space>
                     </n-checkbox-group>
+                </n-form-item-gi>
+                <n-form-item-gi :span="4" :required="true">
+                    <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @update:checked="toggleAllGameVenues">
+                        {{ $t('全选') }}
+                    </n-checkbox>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

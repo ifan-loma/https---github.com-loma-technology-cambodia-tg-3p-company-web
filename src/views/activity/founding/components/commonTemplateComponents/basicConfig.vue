@@ -164,7 +164,7 @@
     const generateParamsArray = () => {
         if (props.curItemdetail.id) {
             params.value.mainTitleCns = languageList.value.map((item: any) => {
-                const curItemDetail = props.curItemdetail.mainTitleCns.find((curItem: any) => curItem.language === item.languageCode);
+                const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
                     language: item.languageCode,
@@ -174,7 +174,7 @@
             });
 
             params.value.activityNames = languageList.value.map((item: any) => {
-                const curItemDetail = props.curItemdetail.activityNames.find(cuurItem => cuurItem.language === item.languageCode);
+                const curItemDetail = props.curItemdetail.activityNames?.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
                     language: item.languageCode,
@@ -190,7 +190,6 @@
                     detail: '',
                 };
             });
-
             params.value.activityNames = languageList.value.map((item: any) => {
                 return {
                     language: item.languageCode,
@@ -204,10 +203,18 @@
     watch(
         () => props.curItemdetail.id,
         () => {
-            generateParamsArray();
+            if (languageList.value.length) {
+                generateParamsArray();
+            }
         },
         {
             immediate: true,
+        },
+    );
+    watch(
+        () => languageList.value.length,
+        () => {
+            generateParamsArray();
         },
     );
 </script>
