@@ -2,6 +2,7 @@
     import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
+    import { memberInfo } from '../../components';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -65,12 +66,22 @@
 
     const close = () => initParams();
 
+    const memberInfoShow = ref(false);
+    const infoRes = ref({});
     const createAgent = async () => {
         setModalLoading(true);
         try {
-            await addOrEditMember({
+            const { datas } = await addOrEditMember({
                 params: params.value,
             });
+            if (!props.curItemdetail.memberId) {
+                infoRes.value = {
+                    memberAccount: datas.memberAccount,
+                    merchantCode: datas.merchantCode,
+                    password: datas.password,
+                };
+                memberInfoShow.value = true;
+            }
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
@@ -109,35 +120,38 @@
 </script>
 
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        :loading="modalLoading"
-        :title="curItemdetail.memberId ? $t('编辑会员') : $t('新增会员')"
-        :on-after-leave="close"
-        @submit="submit"
-        class="w-450"
-        :handle-init="init">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-            <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
-                <n-input-group>
-                    <n-form-item path="phoneCode" class="!w-180">
-                        <n-select
-                            v-model:value="params.phoneCode"
-                            :options="countryList"
-                            filterable
-                            :consistent-menu-width="false"
-                            :render-label="renderLabel"
-                            value-field="phoneCode"
-                            :placeholder="$t('手机区号')"></n-select>
-                    </n-form-item>
-                    <n-form-item path="phoneNumber" class="w-100%">
-                        <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
-                    </n-form-item>
-                </n-input-group>
-            </n-form-item>
-            <n-form-item :label="$t('推荐人账号')" path="recommender">
-                <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" />
-            </n-form-item>
-        </CustomForm>
-    </CustomModal>
+    <div>
+        <CustomModal
+            v-model:show="showModal"
+            :loading="modalLoading"
+            :title="curItemdetail.memberId ? $t('编辑会员') : $t('新增会员')"
+            :on-after-leave="close"
+            @submit="submit"
+            class="w-450"
+            :handle-init="init">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
+                <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
+                    <n-input-group>
+                        <n-form-item path="phoneCode" class="!w-180">
+                            <n-select
+                                v-model:value="params.phoneCode"
+                                :options="countryList"
+                                filterable
+                                :consistent-menu-width="false"
+                                :render-label="renderLabel"
+                                value-field="phoneCode"
+                                :placeholder="$t('手机区号')"></n-select>
+                        </n-form-item>
+                        <n-form-item path="phoneNumber" class="w-100%">
+                            <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
+                        </n-form-item>
+                    </n-input-group>
+                </n-form-item>
+                <n-form-item :label="$t('推荐人账号')" path="recommender">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" />
+                </n-form-item>
+            </CustomForm>
+        </CustomModal>
+        <memberInfo v-model:show="memberInfoShow" :infoRes="infoRes" />
+    </div>
 </template>

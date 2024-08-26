@@ -9,6 +9,7 @@
 <script lang="tsx" setup>
     import { memberCheckByIp } from '@/api';
     import { TheIcon } from '@/components/custom/index';
+    import Details from './details/index.vue';
     import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
@@ -21,10 +22,17 @@
         checkValue: '', //IP地址 - IP Address
     });
 
-    const { tableLoading, pagination, searchLoading, handleQuery, dataList, handleReset, resetLoading } = useList({
+    const { curItemdetail, tableLoading, pagination, searchLoading, handleQuery, dataList, handleReset, resetLoading } = useList({
         params,
         queryMethod: memberCheckByIp,
     });
+
+    const detailsShow = ref(false);
+
+    const showdetailsShow = (row: any) => {
+        curItemdetail.value = row;
+        detailsShow.value = true;
+    };
 
     const columns: DataTableColumns = [
         {
@@ -35,43 +43,43 @@
         },
         {
             title: t('用户名'),
-            key: 'userName',
+            key: 'memberAccount',
             align: 'center',
             width: 140,
+            render(row) {
+                return (
+                    <n-button text type="info" ghost size="small" class={row.memberAccount ? 'underline' : ''} onClick={() => showdetailsShow(row)}>
+                        {row.memberAccount}
+                    </n-button>
+                );
+            },
         },
-        {
-            title: t('来源'),
-            key: 'deviceNumber',
-            align: 'center',
-        },
+        // {
+        //     title: t('来源'),
+        //     key: 'deviceNumber',
+        //     align: 'center',
+        // },
         {
             title: t('IP地址'),
             key: 'ipAddress',
             align: 'center',
+            width: 200,
         },
         {
             title: t('IP位置'),
             key: 'ipLocation',
             align: 'center',
-        },
-        {
-            title: t('是否首次通过当前IP登录'),
-            key: 'firstByIp',
-            align: 'center',
+            width: 200,
         },
         {
             title: t('使用行为'),
-            key: 'loginType',
+            key: 'operationDescription',
             align: 'center',
+            width: 300,
+            ellipsis: { tooltip: true },
         },
         {
-            title: t('登录时间'),
-            key: 'loginTime',
-            align: 'center',
-            width: 170,
-        },
-        {
-            title: t('注册时间'),
+            title: t('操作时间'),
             key: 'registrationTime',
             align: 'center',
             width: 170,
@@ -101,6 +109,7 @@
                 {{ $t('重置') }}
             </n-button>
         </n-space>
+        <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" />
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
