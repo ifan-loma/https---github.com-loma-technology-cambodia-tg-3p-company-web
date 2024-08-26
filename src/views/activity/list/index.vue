@@ -10,7 +10,7 @@
     const { acitvitiesList } = useAcitvityList();
     const router = useRouter();
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const params = ref<Request_API.activityListParams>({
         pageNum: 1,
@@ -62,10 +62,13 @@
     const columns: DataTableColumns<Request_API.activityListResult> = [
         {
             title: t('活动名称'),
-            key: 'activeName',
+            key: 'activityNames',
             width: 200,
             align: 'center',
             fixed: 'left',
+            render(row: any) {
+                return row.activityNames.filter(o => o.language === locale.value)[0].detail;
+            },
         },
         {
             title: t('活动模板'),
@@ -73,7 +76,7 @@
             width: 200,
             align: 'center',
             render(row) {
-                return acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName ?? '-';
+                return acitvitiesList.value.find((item: any) => item.activityId === row.activeType)?.activityName ?? '-';
             },
         },
         {
@@ -81,6 +84,9 @@
             key: 'mainTitle',
             width: 150,
             align: 'center',
+            render(row: any) {
+                return row.mainTitleCns.filter((o: any) => o.language === locale.value)[0].detail;
+            },
         },
         {
             title: t('活动对象'),
