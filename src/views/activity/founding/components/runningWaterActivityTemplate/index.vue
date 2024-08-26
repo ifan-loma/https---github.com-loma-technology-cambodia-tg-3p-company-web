@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-    import { basicConfig, contentConfig, ruleConfig, frontendConfig } from './components';
-    import { saveTemplate, getactiveDetail, getActivityNumber } from '@/api';
+    import { getActivityNumber, getactiveDetail, saveTemplate } from '@/api';
+    import { useGameVenue, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import { useLoading, useGameVenue } from '@/hooks';
+    import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
     const { gameVenueList } = useGameVenue();
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
@@ -15,8 +15,8 @@
             activityNumber: '',
             id: null,
             activeType: 2,
-            activityName: '',
-            mainTitleCn: '',
+            activityNames: [] as any,
+            mainTitleCns: [] as any,
             detailUrl: '',
             target: 0,
             periodType: 0,
@@ -42,8 +42,12 @@
                 openConditionValue: '',
             },
         },
-        frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
-        content: { activeDetails: null },
+        frontend: {
+            activityImages: [] as any,
+        },
+        content: {
+            activeDetails: [] as any,
+        },
     });
 
     const tabRef = ref<any>();

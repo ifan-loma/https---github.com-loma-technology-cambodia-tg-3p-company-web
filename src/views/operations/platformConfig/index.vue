@@ -40,7 +40,7 @@
         { name: 'siteSwitch', label: t('站点维护'), content: siteSwitch, id: 'siteSwitch' },
         { name: 'rechargeSwitch', label: t('上传充值凭证开关'), content: rechargeSwitch, id: 'rechargeSwitch' },
         { name: 'googleSwitch', label: t('后台登录谷歌验证码开关'), content: googleSwitch, id: 'googleSwitch' },
-        { name: 'frontendRegistrationConfig', label: t('前端注册项配置'), content: frontendRegistrationConfig, id: 'frontendRegistrationConfig' },
+        { name: 'frontendRegistrationConfig', label: t('前端注册配置'), content: frontendRegistrationConfig, id: 'frontendRegistrationConfig' },
         { name: 'frontendLoginConfig', label: t('前端登录配置'), content: frontendLoginConfig, id: 'frontendLoginConfig' },
         { name: 'venuConfig', label: t('场馆返利比例配置'), content: venueConfig, id: 'venuConfig' },
     ];
@@ -55,7 +55,6 @@
     const _getapplicationSetting = async () => {
         try {
             const { datas } = await getapplicationSetting();
-            console.log(datas);
             curItemdetail.value = datas;
             showanchor.value = true;
         } finally {

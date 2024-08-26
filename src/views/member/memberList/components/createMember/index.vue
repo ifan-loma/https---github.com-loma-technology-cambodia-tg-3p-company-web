@@ -2,7 +2,7 @@
     import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
-    import { memberInfo } from '../../components';
+    import memberInfo from './memberInfo/index.vue';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;

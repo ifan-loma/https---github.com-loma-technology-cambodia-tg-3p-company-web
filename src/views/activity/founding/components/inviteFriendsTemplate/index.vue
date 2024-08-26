@@ -15,8 +15,8 @@
             activityNumber: '',
             id: null,
             activeType: 8,
-            activityName: '',
-            mainTitleCn: '',
+            activityNames: [] as any,
+            mainTitleCns: [] as any,
             detailUrl: '',
             target: 0,
             periodType: 0,
@@ -43,8 +43,12 @@
                 ],
             },
         },
-        frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
-        content: { activeDetails: null },
+        frontend: {
+            activityImages: [] as any,
+        },
+        content: {
+            activeDetails: [] as any,
+        },
     });
 
     const tabs = [
@@ -99,6 +103,7 @@
                     tabData.value[tabKey].invitationRule = cloneDeep(datas['invitationRule']);
                     continue;
                 }
+
                 for (const subKey in tabData.value[tabKey]) {
                     if (datas.hasOwnProperty(subKey)) {
                         tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);

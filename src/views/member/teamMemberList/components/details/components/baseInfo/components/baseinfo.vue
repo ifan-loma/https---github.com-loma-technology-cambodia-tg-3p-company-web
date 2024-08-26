@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { queryBasicInformation } from '@/api';
     const { t } = useI18n();
-    const resData = ref<Request_API.baseInfoTypeRes>({} as any);
+    const resData = ref<any>({} as any);
 
     const props = defineProps<{
         curItemdetail: any;
@@ -88,6 +88,14 @@
         <n-gi>
             <span class="mr-8">{{ $t('注册时间') }}:</span>
             <span>{{ resData.registerTime ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('最后登陆IP') }}:</span>
+            <span>{{ resData.lastLoginIp ?? '-' }}</span>
+        </n-gi>
+        <n-gi>
+            <span class="mr-8">{{ $t('最后登陆时间') }}:</span>
+            <span>{{ resData.lastLoginTime ?? '-' }}</span>
         </n-gi>
     </n-grid>
 </template>

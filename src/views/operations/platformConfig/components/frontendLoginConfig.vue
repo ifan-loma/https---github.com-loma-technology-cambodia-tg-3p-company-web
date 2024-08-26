@@ -12,29 +12,41 @@
     }
 
     const PARAMS = {
-        accountLoginActive: false,
-        accountLoginType: [],
-        mobileLoginActive: false,
-        mobileLoginType: [],
+        accountLoginActive: false, //帐户登录 1-启用，0-禁用 Account login 1-enabled, 0-disabled
+        accountLoginVerification: false, //账户登录:验证码 1-启用，0-禁用 Account login type: 2 verification code 1-enable, 0-disable
+
+        mobileLoginActive: false, //手机号登录 1-启用，0-禁用
+        mobileLoginPassword: false, //手机号登录类型:密码 1-启用，0-禁用 Mobile phone number login type: password 1-enable, 0-disable
+        mobileLoginVerification: false, //手机号登录类型:短信验证码1-启用，0-禁用 Mobile phone number login type: Verification code 1-enable, 0-disable
         mobileLoginGraphics: false, //手机号登录-图片验证码:1-启用，0-禁用 Login with mobile phone number-picture verification code 1-enabled, 0-disabled
+        loginFailFrequency: 1, //登录失败次数
     };
 
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { formRef } = useCustomForm();
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
+    const rules: FormRules = {
+        loginFailFrequency: [{ type: 'number', required: true, message: t('登录失败次数不能为空'), trigger: ['blur', 'input'] }],
+    };
+
     const postData = async () => {
+        if (params.value.accountLoginActive.toString() === 'false' && params.value.mobileLoginActive.toString() === 'false') {
+            window.$notification?.error({ title: t('【账号登录】或者【手机号登录】必须选择其中一项或2项都开启'), duration: 3000 });
+            generateParams();
+            return false;
+        }
+        if (params.value.mobileLoginActive.toString() === 'true') {
+            if (params.value.mobileLoginVerification.toString() === 'false' && params.value.mobileLoginPassword.toString() === 'false') {
+                window.$notification?.error({ title: t('【短信验证码】或【密码】必须勾选其中一项'), duration: 3000 });
+                generateParams();
+                return false;
+            }
+        }
         setLoading(true);
         try {
-            const p = {
-                accountLoginActive: params.value.accountLoginActive,
-                mobileLoginActive: params.value.mobileLoginActive,
-                accountLoginType: params.value.accountLoginType.join(','),
-                mobileLoginType: params.value.mobileLoginType.join(','),
-            };
-            await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: p });
+            await postsaveapplicationSetting('FRONT_END_LOGIN_CONFIG')({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
         } finally {
@@ -47,28 +59,13 @@
         n => {
             if (n) {
                 generateParams();
-                if (props.curItemdetail.accountLoginType) {
-                    if (props.curItemdetail.accountLoginType.includes(',')) {
-                        params.value.accountLoginType = props.curItemdetail.accountLoginType.split(',') as any;
-                    } else {
-                        params.value.accountLoginType = [params.value.accountLoginType];
-                    }
-                } else {
-                    params.value.accountLoginType = [];
-                }
-
-                if (props.curItemdetail.mobileLoginType) {
-                    if (props.curItemdetail.accountLoginType.includes(',')) {
-                        params.value.mobileLoginType = props.curItemdetail.mobileLoginType.split(',') as any;
-                    } else {
-                        params.value.mobileLoginType = [params.value.mobileLoginType];
-                    }
-                } else {
-                    params.value.mobileLoginType = [];
-                }
             }
         },
     );
+
+    const change = (value: any) => {
+        params.value.mobileLoginGraphics = false;
+    };
 </script>
 
 <template>
@@ -78,51 +75,48 @@
                 <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
                 {{ props.label }}
             </h1>
-            <CustomForm ref="formRef" :model="params" @handle="postData">
-                <n-space vertical class="mb-10">
-                    <div class="flex justify-between mb-10">
-                        <n-card class="mr-10">
-                            <n-form-item :label="$t('账号登录')">
-                                <n-switch :disabled="!params.mobileLoginActive" v-model:value="params.accountLoginActive" />
-                            </n-form-item>
-                            <n-checkbox-group v-model:value="params.accountLoginType">
-                                <n-space>
-                                    <n-checkbox value="0" :disabled="params.mobileLoginActive">
-                                        {{ $t('密码') }}
-                                    </n-checkbox>
-                                    <n-checkbox value="1" :disabled="!params.accountLoginActive || !params.accountLoginType.includes('0')">
-                                        {{ $t('图片验证码') }}
-                                    </n-checkbox>
-                                </n-space>
-                            </n-checkbox-group>
-                        </n-card>
-                        <n-card class="mr-10">
-                            <n-form-item :label="$t('手机号登录')" :required="true">
-                                <n-switch :disabled="!params.accountLoginActive" v-model:value="params.mobileLoginActive" />
-                            </n-form-item>
-                            <n-checkbox-group v-model:value="params.mobileLoginType">
-                                <n-space>
-                                    <n-checkbox value="0" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('1')">
-                                        {{ $t('密码') }}
-                                    </n-checkbox>
-                                    <n-checkbox value="1" :disabled="!params.mobileLoginActive || !params.mobileLoginType.includes('0')">
-                                        {{ $t('短信验证码') }}
-                                    </n-checkbox>
-                                    <n-checkbox value="1" :disabled="!params.mobileLoginGraphics || !params.mobileLoginType.includes('0')">
-                                        {{ $t('图片验证码') }}
-                                    </n-checkbox>
-                                </n-space>
-                            </n-checkbox-group>
-                        </n-card>
-                    </div>
-                    <n-space justify="center">
-                        <n-button type="success" @click="postData" :loading="loading" v-auth="'frontendLoginConfig'">
-                            <template #icon>
-                                <TheIcon icon="ant-design:save-outlined" />
-                            </template>
-                            {{ $t('保存') }}
-                        </n-button>
-                    </n-space>
+            <CustomForm ref="formRef" :model="params" :rules="rules">
+                <div class="flex justify-between mb-15">
+                    <n-card class="mr-10">
+                        <n-form-item :label="$t('账号登录')">
+                            <n-switch v-model:value="params.accountLoginActive" />
+                        </n-form-item>
+                        <n-form-item>
+                            <n-checkbox v-model:checked="params.accountLoginVerification" v-if="params.accountLoginActive">
+                                {{ $t('图片验证码') }}
+                            </n-checkbox>
+                        </n-form-item>
+                    </n-card>
+                    <n-card class="mr-10">
+                        <n-form-item :label="$t('手机号登录')">
+                            <n-switch v-model:value="params.mobileLoginActive" />
+                        </n-form-item>
+                        <n-form-item>
+                            <n-space item-style="display: flex;" align="center">
+                                <n-checkbox
+                                    :label="$t('短信验证码')"
+                                    v-model:checked="params.mobileLoginVerification"
+                                    @update:checked="change"
+                                    v-if="params.mobileLoginActive" />
+                                <n-checkbox :label="$t('密码')" v-model:checked="params.mobileLoginPassword" v-if="params.mobileLoginActive" />
+                                <n-checkbox
+                                    :label="$t('图形验证码')"
+                                    v-model:checked="params.mobileLoginGraphics"
+                                    v-if="params.mobileLoginVerification && params.mobileLoginActive" />
+                            </n-space>
+                        </n-form-item>
+                    </n-card>
+                </div>
+                <n-form-item :label="$t('登录失败次数')" path="loginFailFrequency">
+                    <n-input-number v-model:value="params.loginFailFrequency" :placeholder="$t('登录失败次数')" :min="1" />
+                </n-form-item>
+                <n-space justify="center">
+                    <n-button type="success" @click="postData" :loading="loading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('保存') }}
+                    </n-button>
                 </n-space>
             </CustomForm>
         </n-space>

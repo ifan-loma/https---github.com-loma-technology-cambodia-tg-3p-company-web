@@ -15,8 +15,8 @@
             activityNumber: '',
             id: null,
             activeType: 4,
-            activityName: '',
-            mainTitleCn: '',
+            activityNames: [] as any,
+            mainTitleCns: [] as any,
             detailUrl: '',
             target: 0,
             periodType: 0,
@@ -35,8 +35,12 @@
                 freeLotteryRatio: '',
             },
         },
-        frontend: { appMainPic: '', appListPic: '', pcMainPic: '', pcListPic: '' },
-        content: { activeDetails: null },
+        frontend: {
+            activityImages: [] as any,
+        },
+        content: {
+            activeDetails: [] as any,
+        },
     };
 
     const tabData = ref(cloneDeep(PARAMS));
