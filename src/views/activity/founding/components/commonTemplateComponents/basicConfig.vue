@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { useCustomForm } from '@/hooks';
+    import { useCustomForm, useLangLabel } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
-    import type { FormRules, NDatePicker } from 'naive-ui';
+    import { type FormRules, type NDatePicker } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -15,6 +15,7 @@
         show: false,
     });
 
+    const { languageList } = useLangLabel();
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
     const showTime = ref<any>(null);
@@ -25,15 +26,15 @@
     const emit = defineEmits<Emits>();
 
     const deviceList = [
-        { id: 1, label: t('PC') },
-        { id: 2, label: t('App') },
-        { id: 3, label: t('H5') },
+        { id: 1, label: 'PC' },
+        { id: 2, label: 'App' },
+        { id: 3, label: 'H5' },
     ];
 
     const params = ref({
         activityNumber: '',
-        activityName: '',
-        mainTitleCn: '',
+        activityNames: [] as any,
+        mainTitleCns: [] as any,
         detailUrl: '',
         target: 0,
         periodType: 0,
@@ -51,7 +52,6 @@
     const { formRef, validate } = useCustomForm();
     const rules = computed<FormRules>(() => {
         return {
-            activityName: [{ required: true, message: t('请输入活动名称'), trigger: ['blur', 'input'] }],
             detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
             mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
             showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
@@ -160,21 +160,100 @@
     const validateFile = async () => {
         await formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
     };
+
+    const generateParamsArray = () => {
+        if (props.curItemdetail.id) {
+            params.value.mainTitleCns = languageList.value.map((item: any) => {
+                const curItemDetail = props.curItemdetail.mainTitleCns.find((curItem: any) => curItem.language === item.languageCode);
+                const detailsValue = curItemDetail ? curItemDetail.detail : '';
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: detailsValue,
+                };
+            });
+
+            params.value.activityNames = languageList.value.map((item: any) => {
+                const curItemDetail = props.curItemdetail.activityNames.find(cuurItem => cuurItem.language === item.languageCode);
+                const detailsValue = curItemDetail ? curItemDetail.detail : '';
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: detailsValue,
+                };
+            });
+        } else {
+            params.value.mainTitleCns = languageList.value.map((item: any) => {
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: '',
+                };
+            });
+
+            params.value.activityNames = languageList.value.map((item: any) => {
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: '',
+                };
+            });
+        }
+    };
+
+    watch(
+        () => props.curItemdetail.id,
+        () => {
+            generateParamsArray();
+        },
+        {
+            immediate: true,
+        },
+    );
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-550">
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+    <n-card class="flex-1 p-5">
+        <CustomForm ref="formRef" :model="params" :rules="rules" label-width="100">
+            <n-card :title="$t('活动名称')" class="mb-15" v-if="languageList.length">
+                <n-grid :cols="24" :x-gap="12">
+                    <n-form-item-gi
+                        label-width="80"
+                        :span="8"
+                        :label="item.languageName"
+                        :path="`activityNames.${index}.detail`"
+                        v-for="(item, index) in params.activityNames"
+                        :rule="{
+                            required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
+                            message: `${item.languageName}${$t('活动名称不能为空')}`,
+                            trigger: ['input', 'blur'],
+                        }"
+                        :key="index">
+                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('不超过20个字')" />
+                    </n-form-item-gi>
+                </n-grid>
+            </n-card>
+            <n-card :title="$t('活动主标题')" class="mb-15" v-if="languageList.length">
+                <n-grid :cols="24" :x-gap="12">
+                    <n-form-item-gi
+                        label-width="80"
+                        :span="8"
+                        :label="item.languageName"
+                        v-for="(item, index) in params.mainTitleCns"
+                        :key="index"
+                        :path="`mainTitleCns.${index}.detail`"
+                        :rule="{
+                            required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
+                            message: `${item.languageName}${$t('活动主标题不能为空')}`,
+                            trigger: ['input', 'blur'],
+                        }">
+                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('不超过20个字')" />
+                    </n-form-item-gi>
+                </n-grid>
+            </n-card>
+
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('活动名称')" :required="true" path="activityName">
-                    <n-input v-model:value="params.activityName" :maxlength="20" :placeholder="$t('不超过20个字')" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('活动主标题')" :required="true" path="mainTitleCn">
-                    <n-input v-model:value="params.mainTitleCn" :maxlength="20" :placeholder="$t('不超过20个字')" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('详情页路由地址')" :required="true" path="detailUrl">
+                <n-form-item-gi :span="18" :label="$t('详情页地址')" :required="true" path="detailUrl">
                     <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
             </n-grid>

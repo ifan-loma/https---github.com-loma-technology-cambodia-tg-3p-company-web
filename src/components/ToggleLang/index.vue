@@ -21,15 +21,6 @@
             const { datas } = await queryLangeageList();
             datas &&
                 datas.forEach((item: any) => {
-                    // if (item.isEnabled) {
-                    //     options.value.push({
-                    //         label: item.languageName,
-                    //         key: item.languageCode,
-                    //         icon: () => {
-                    //             return <NAvatar round src={item.languageIcon} size={22} />;
-                    //         },
-                    //     });
-                    // }
                     options.value.push({
                         label: item.languageName,
                         key: item.languageCode,
@@ -38,7 +29,6 @@
                         },
                     });
                 });
-            console.log(datas);
         } catch (err) {
             console.error(err);
         }

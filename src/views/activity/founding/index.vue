@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-07-31 14:39:36
- * @LastEditors: your name
- * @LastEditTime: 2024-08-06 19:45:52
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\index.vue
--->
 <script lang="ts" setup>
     import {
         firstDepositActivityTemplate,
@@ -18,7 +10,7 @@
         turnoverActivityTemplate,
     } from './components';
 
-    import { useAcitvityList, useLangLabel } from '@/hooks';
+    import { useAcitvityList } from '@/hooks';
 
     const { acitvitiesList } = useAcitvityList();
 
@@ -39,8 +31,6 @@
     const computedTabs = computed(() =>
         activityType.value ? acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value)) : acitvitiesList.value,
     );
-
-    useLangLabel();
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
@@ -53,4 +43,3 @@
         </n-space>
     </CommonPage>
 </template>
-<style lang="scss" scoped></style>
