@@ -3,13 +3,13 @@
     import { TheIcon, IconButton } from '@/components/custom/index';
     import { addEditModal } from './components';
     import { getGameList, postupdateGameCashback } from '@/api';
-    import { useList, useGameVenue } from '@/hooks';
+    import { useList, useAllGameVenueList } from '@/hooks';
 
     import usePermission from '@/hooks/usePermission';
 
     const { hasPermission } = usePermission();
 
-    const { gameVenueList } = useGameVenue();
+    const { gameVenueList } = useAllGameVenueList();
     const { t } = useI18n();
     interface PARAMS {
         gameVenueId?: number | null;

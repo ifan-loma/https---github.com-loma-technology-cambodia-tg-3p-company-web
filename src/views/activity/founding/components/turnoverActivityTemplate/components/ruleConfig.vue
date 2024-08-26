@@ -119,7 +119,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
-                    <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueNameCn" value-field="id" />
+                    <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

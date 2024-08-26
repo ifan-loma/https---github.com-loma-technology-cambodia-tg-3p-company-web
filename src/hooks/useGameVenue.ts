@@ -13,14 +13,14 @@ export default function useGameVenue() {
 
     const gameVenueList = computed(() => gameVenueStore.getGameVenueList || []);
 
-    //const getMerchantMappedGameVenues = gameVenueStore.getMerchantMappedGameVenues;
+    const setGameVenueList = gameVenueStore.setGameVenueList;
 
-    // if (gameVenueStore.getGameVenueList.length === 0) {
-    //     gameVenueStore.getMerchantMappedGameVenues();
-    // }
+    if (gameVenueStore.getGameVenueList.length === 0) {
+        gameVenueStore.setGameVenueList();
+    }
 
     return {
         gameVenueList,
-        //getMerchantMappedGameVenues,
+        setGameVenueList,
     };
 }

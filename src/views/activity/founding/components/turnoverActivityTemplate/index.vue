@@ -1,9 +1,9 @@
 <script lang="ts" setup>
     import { getActivityNumber, getactiveDetail, saveTemplate } from '@/api';
-    import { useGameVenue, useLoading } from '@/hooks';
+    import { useAllGameVenueList, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
-    const { gameVenueList } = useGameVenue();
+    const { gameVenueList } = useAllGameVenueList();
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
     const router = useRouter();
