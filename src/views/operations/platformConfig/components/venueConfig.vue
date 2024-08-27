@@ -1,14 +1,6 @@
-<!--
- * @Author: your name
- * @Date: 2024-07-31 14:39:36
- * @LastEditors: your name
- * @LastEditTime: 2024-08-01 11:32:20
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\config\platformConfig\components\venueConfig.vue
--->
 <script lang="ts" setup>
     import { updateMerchantGameVenueRateAndGameRate } from '@/api';
-    import { useCustomForm, useAllGameVenueList, useLoading } from '@/hooks';
+    import { useAllGameVenueList, useCustomForm, useLoading } from '@/hooks';
     const { gameVenueList } = useAllGameVenueList();
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -18,7 +10,7 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueConfigurationList: [] as { gameVenueId: number; gameRebate: number }[],
+        gameVenueConfigurationList: [] as { gameVenueCode: string; gameRebate: number }[],
     });
 
     const { t } = useI18n();
@@ -40,9 +32,9 @@
     const generateParams = () => {
         params.value.gameVenueConfigurationList =
             gameVenueList.value &&
-            gameVenueList.value.map(item => {
+            gameVenueList.value.map((item: any) => {
                 return {
-                    gameVenueId: item.gameVenueId as number,
+                    gameVenueCode: item.gameVenueCode,
                     gameRebate: item.gameRebate ?? 0,
                 };
             });
@@ -70,7 +62,7 @@
                     <n-form-item
                         v-for="(item, index) in params.gameVenueConfigurationList"
                         :key="item"
-                        :label="gameVenueList[index].gameVenueNameCn"
+                        :label="gameVenueList[index].gameVenueName"
                         :required="true"
                         :path="`gameVenueConfigurationList[${index}].gameRebate`"
                         :rule="{

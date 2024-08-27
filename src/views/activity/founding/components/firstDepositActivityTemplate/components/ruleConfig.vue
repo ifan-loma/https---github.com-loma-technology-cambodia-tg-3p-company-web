@@ -119,7 +119,13 @@
     const updateParentData = () => {
         const activeVenues = props.gameVenueList
             .filter(venue => params.value.activeVenues.includes(venue.id))
-            .map(venue => ({ activityPlatformId: venue.id, platformName: venue.gameVenueNameCn }));
+            .map(venue => ({
+                gameVenueName: venue.gameVenueName,
+                gameVenueCode: venue.gameVenueCode,
+                categoryId: venue.gameCategoryId,
+                categoryName: venue.gameCategory,
+                activityPlatformId: venue.id,
+            }));
         const data = {
             activeTemplateRule: { ...params.value, activeVenues: activeVenues },
         };

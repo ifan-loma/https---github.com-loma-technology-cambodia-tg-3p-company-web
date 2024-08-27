@@ -21,14 +21,10 @@
 
     const langStore = useLangStore();
 
-    const gameBindShow = ref(false);
-
     const INIT_PARAMS: Params = {
         merchantCode: '',
         pageNum: 1,
         pageSize: 20,
-        startsCreationTime: '',
-        endCreationTime: '',
         gameVenueId: '',
     };
     const params = ref(cloneDeep(INIT_PARAMS));
@@ -39,21 +35,14 @@
         return [{ merchantName: t('全部'), merchantCode: '' }, ...merchantList.value];
     });
 
-    const { curItemdetail, showModel, tableLoading, dataList, pagination, handleQuery, getData, handleShowModal, handleupdateRange, range } = useList<
+    const { curItemdetail, showModel, tableLoading, dataList, pagination, handleQuery, getData, handleShowModal } = useList<
         Params,
         Request_API.MerchantConfiguration
     >({
         params,
         queryMethod: getMerchantListforGameVenues,
         isInit: false,
-        rangeOptions: ['startsCreationTime', 'endCreationTime'],
     });
-
-    //游戏绑定
-    const showRateModal = (row: any) => {
-        curItemdetail.value = row;
-        gameBindShow.value = true;
-    };
 
     const columns: DataTableColumns<Request_API.MerchantConfiguration> = [
         {
@@ -140,15 +129,6 @@
                                 :options="merchantNameOptions"
                                 label-field="merchantName"
                                 value-field="merchantCode" />
-                        </n-form-item>
-                        <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
-                            <n-date-picker
-                                v-model:value="range"
-                                type="datetimerange"
-                                :default-time="['00:00:00', '23:59:59']"
-                                :start-placeholder="$t('开始日期')"
-                                :end-placeholder="$t('结束日期')"
-                                @update:formatted-value="handleupdateRange" />
                         </n-form-item>
                         <n-button type="success" v-auth="'game:gameConfig:query'" @click="_handleQuery" :loading="searchLoading">
                             <template #icon>
