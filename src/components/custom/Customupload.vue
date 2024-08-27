@@ -14,12 +14,15 @@
         src: string | undefined;
         showPreview?: boolean;
         type?: number | undefined;
+        aspectRatio?: number;
     }
 
     interface Emits {
         (e: 'update:src', val: string): void;
         (e: 'finish'): void;
     }
+
+    const TOLERANCE = 0.1; // 允许的误差范围
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -44,26 +47,55 @@
     };
 
     const beforeUpload = async ({ file }: { file: UploadFileInfo }) => {
-        if (file.file) {
-            if (props.type && !!props.type) {
-                if (file.file?.size > 500 * 1024) {
-                    window.$notification?.error({
-                        title: t('请上传大小不超过500KB,格式为webp/jpg/jpeg的图片'),
-                        duration: 1000,
-                    });
-                    return false;
-                }
-            } else {
-                if (file.file?.size > 1024 * 1024) {
-                    window.$notification?.error({
-                        title: t('请上传大小不超过1MB格式为png/jpg/jpeg的图片'),
-                        duration: 1000,
-                    });
-                    return false;
-                }
+        let flag = true;
+
+        if (!file.file) return false;
+
+        if (props.type && !!props.type) {
+            if (file.file?.size > 500 * 1024) {
+                window.$notification?.error({
+                    title: t('请上传大小不超过500KB,格式为webp/jpg/jpeg的图片'),
+                    duration: 1000,
+                });
+                flag = false;
+            }
+        } else {
+            if (file.file?.size > 1024 * 1024) {
+                window.$notification?.error({
+                    title: t('请上传大小不超过1MB格式为png/jpg/jpeg的图片'),
+                    duration: 1000,
+                });
+                flag = false;
             }
         }
-        return true;
+        const valiRatio = () => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const aspectRatio = img.width / img.height;
+                        if (Math.abs(aspectRatio - (props.aspectRatio || 1)) <= TOLERANCE) {
+                            resolve(true);
+                            flag = true;
+                        } else {
+                            window.$notification?.error({
+                                title: t('图片宽高比不符合要求'),
+                                duration: 2000,
+                            });
+                            flag = false;
+                            reject(new Error('图片宽高比不符合要求'));
+                        }
+                    };
+                    img.src = e.target?.result as string;
+                };
+                reader.readAsDataURL(file.file as Blob);
+            });
+        };
+
+        await valiRatio();
+
+        return flag;
     };
 
     watchEffect(() => {
