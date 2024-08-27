@@ -30,7 +30,6 @@
     };
 
     const generateParams = () => {
-        console.log(gameVenueList.value);
         params.value.gameVenueConfigurationList =
             gameVenueList.value &&
             gameVenueList.value.map((item: any) => {
