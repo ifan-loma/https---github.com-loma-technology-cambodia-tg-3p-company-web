@@ -121,7 +121,7 @@
             params.value[key] = props.curItemdetail[key];
         });
         params.value.languages = props.curItemdetail?.languageList?.map(item => item.langId) || [];
-        params.value.gameVenueCodeList = props.curItemdetail?.merchantGameVenueVos?.map(item => item.gameVenueId) || [];
+        params.value.gameVenueCodeList = props.curItemdetail?.merchantGameVenueVos?.map((item: any) => item.gameVenueId) || [];
         params.value.currency = props.curItemdetail.currencyId;
         params.value.merchantAccount = props.curItemdetail.merchantAccount;
         params.value.roleId = Number(props.curItemdetail.roleId);
@@ -163,7 +163,7 @@
             //默认接入游戏全选
             gameVenueList.value &&
                 gameVenueList.value.forEach((v: any) => {
-                    params.value.gameVenueCodeList?.push(v.id);
+                    params.value.gameVenueCodeList?.push(v.gameVenueId);
                 });
             //默认短信通道全选
             props.smsChannelList &&
@@ -258,6 +258,7 @@
                             checkable
                             :selectable="false"
                             :data="groupedByCategory"
+                            key-field="gameVenueId"
                             @update:checked-keys="updateCheckedKeys" />
                     </n-scrollbar>
                 </n-card>
