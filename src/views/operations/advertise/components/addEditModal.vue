@@ -299,6 +299,7 @@
         <n-space vertical align="center">
             <div class="text-12 color-#d03030">
                 {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
+                {{ $t('图片大小比例为3:1') }}
             </div>
         </n-space>
     </CustomModal>

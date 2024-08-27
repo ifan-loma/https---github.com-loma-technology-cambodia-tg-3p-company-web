@@ -76,10 +76,12 @@
 
 <template>
     <CustomForm ref="formRef" :model="params">
-        <n-form-item>
-            <span class="text-12 color-#d03030">*{{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}</span>
-        </n-form-item>
-        <n-card v-for="(item, index) in params.activityImages" :key="index" class="mb-25">
+        <div>
+            <p class="text-12 color-#d03030">*{{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}</p>
+            <p class="text-12 color-#d03030">*{{ $t('APP主图的比例为1:1') }}</p>
+            <p class="text-12 color-#d03030">*{{ $t('APP列表图的比例为3:1') }}</p>
+        </div>
+        <n-card v-for="(item, index) in params.activityImages" :key="index" class="mb-25 w-1000">
             <h1 class="mb-20 flex-y-center text-16">{{ 'APP--' + item.languageName }}</h1>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi
@@ -102,7 +104,7 @@
                         message: `${item.languageName}${$t('APP列表图不能为空')}`,
                         trigger: ['change'],
                     }">
-                    <Customupload v-model:src="item.appListPic" @finish="finish" />
+                    <Customupload v-model:src="item.appListPic" :aspectRatio="3 / 1" @finish="finish" />
                 </n-form-item-gi>
             </n-grid>
             <h1 class="mb-20 flex-y-center text-16 mt-15">{{ 'PC--' + item.languageName }}</h1>
