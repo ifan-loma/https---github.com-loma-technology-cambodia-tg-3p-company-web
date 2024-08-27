@@ -112,10 +112,15 @@
     ];
 
     const updateParentData = () => {
+        const venue = props.gameVenueList.find(venue => venue.id === params.value.activeVenues);
+
         const activeVenues = [
             {
                 activityPlatformId: params.value.activeVenues,
-                platformName: props.gameVenueList.length && props.gameVenueList.find(venue => venue.id === params.value.activeVenues).gameVenueNameCn,
+                gameVenueName: venue.gameVenueName,
+                gameVenueCode: venue.gameVenueCode,
+                categoryId: venue.gameCategoryId,
+                categoryName: venue.gameCategory,
             },
         ];
         const data = {
@@ -129,8 +134,8 @@
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail.activeTemplateRule[key];
             }
-            const activeVenueId = params.value.activeVenues.length ? params.value.activeVenues[0].activityPlatformId : null;
-            params.value.activeVenues = activeVenueId;
+            const activityPlatformId = params.value.activeVenues.length ? params.value.activeVenues[0].activityPlatformId : null;
+            params.value.activeVenues = activityPlatformId;
         }
     };
     generateParamsArray();
