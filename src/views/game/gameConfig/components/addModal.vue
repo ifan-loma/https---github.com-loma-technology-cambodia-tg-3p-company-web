@@ -28,7 +28,7 @@
         gameVenueMerchantList: [],
     };
 
-    const { t, locale } = useI18n();
+    const { t } = useI18n();
     const { loading, setLoading } = useLoading();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('商户接入游戏场馆新增'), t('商户接入游戏场馆编辑')],
@@ -50,7 +50,7 @@
         },
     };
 
-    const columns: DataTableColumns<Request_API.GameVenueMerchant> = [
+    const columns: DataTableColumns = [
         {
             title: t('接入场馆'),
             key: 'id',
@@ -61,12 +61,10 @@
                         v-model:value={row.gameVenueId}
                         status={row.gameVenueId ? undefined : 'error'}
                         options={gameVenueOptions.value as []}
-                        labelField={locale.value === 'zh' ? 'gameVenueNameCn' : 'gameVenueNameEn'}
+                        labelField="gameVenueCode"
                         valueField="gameVenueId"></NSelect>
-                ) : locale.value === 'zh' ? (
-                    props.gameVenueList.filter(item => item.gameVenueId === row.gameVenueId)[0]?.gameVenueNameCn
                 ) : (
-                    props.gameVenueList.filter(item => item.gameVenueId === row.gameVenueId)[0]?.gameVenueNameEn
+                    props.gameVenueList.filter((item: any) => item.gameVenueCode === row.gameVenueCode)[0].gameVenueCode
                 );
             },
         },

@@ -791,6 +791,7 @@ declare namespace Request_API {
         gameVenueNameCn?: string;
         gameVenueNameEn?: string;
         merchantName?: string;
+        gameRebate?: number;
         rate?: number;
         // completed?: boolean;
         isEditing?: boolean;
@@ -809,6 +810,7 @@ declare namespace Request_API {
         data: MerchantConfiguration[];
     }
     interface GameVenue extends ModelInterface {
+        gameVenueCode: string;
         merchantCode?: string;
         gameVenueName?: string;
         gameVenueNameCn?: string;
@@ -1681,7 +1683,7 @@ declare namespace Request_API {
 
     interface GetAgentAccountChangesStatementRes extends ModelInterface {
         agentAccount: string;
-        agentId: 1number16number;
+        agentId: number;
         agentType: string;
         baseAgentId: number;
         centralAgentId: number;
@@ -2225,8 +2227,8 @@ declare namespace Request_API {
 
     interface homeTrend {
         addMemberCountMap: Object;
-		betAmountMap: Object;
-		platWinLossAmountMap: Object;
-		rechargeAmountMap: Object;
+        betAmountMap: Object;
+        platWinLossAmountMap: Object;
+        rechargeAmountMap: Object;
     }
 }
