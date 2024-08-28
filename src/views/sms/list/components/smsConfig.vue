@@ -7,7 +7,6 @@
  * @FilePath: \kk-merchant-web-vue\src\views\merchant\smsChannel\components\smsConfig.vue
 -->
 <script setup lang="ts">
-    import { FormInst } from 'naive-ui';
     import { addOrUpdateSmsChannelConfig } from '~/src/api';
     import { useCustomModal } from '~/src/hooks';
 
@@ -24,15 +23,16 @@
 
     const emit = defineEmits<Emits>();
 
-    const formRefs = ref<any[]>([]);
+    const fromRefMap = ref<any>({});
     const { showModal } = useCustomModal(props, emit);
-    const setFormRef = (index: number) => {
-        formRefs.value[index] = ref<FormInst | null>(null);
-        return formRefs.value[index];
+    const setFormRef = (el: any, index: number) => {
+        if (el) {
+            fromRefMap.value[`From_Ref_${index}`] = el;
+        }
     };
 
     const save = (item: any, index: number) => {
-        formRefs.value[index].value[0].validate(async (valid: any) => {
+        fromRefMap.value[`From_Ref_${index}`].validate(async (valid: any) => {
             if (!valid) {
                 try {
                     props.dataList[index].loading = true;
@@ -57,7 +57,7 @@
     <n-drawer v-model:show="showModal" :width="502" placement="right">
         <n-drawer-content :title="$t('短信通道配置')" closable>
             <n-card :title="item.name" v-for="(item, index) in dataList" :key="index" class="mb-25">
-                <n-form :ref="setFormRef(index)" :model="item">
+                <n-form :ref="(el:any)=>setFormRef(el,index)" :model="dataList[index]">
                     <n-form-item
                         v-for="(it, i) in item.config"
                         :key="i"
@@ -81,5 +81,3 @@
         </n-drawer-content>
     </n-drawer>
 </template>
-
-<style scoped></style>
