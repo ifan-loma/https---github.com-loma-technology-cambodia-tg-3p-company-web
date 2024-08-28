@@ -1,11 +1,12 @@
 <script lang="ts" setup>
-    import { queryMerchantGameCategoryList, updateMerchantGameVenueManagement } from '@/api';
-    import { useAllGameVenueList, useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { updateMerchantGameVenueManagement } from '@/api';
+    import { useAllGameVenueList, useCustomForm, useCustomModal, useParams, useLangLabel } from '@/hooks';
     import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
         curItemdetail: any;
+        allGameCategoryList: any;
     }
 
     interface Emits {
@@ -15,6 +16,8 @@
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
+
+    const { languageList } = useLangLabel();
 
     const initialParams = {
         id: undefined,
@@ -31,6 +34,7 @@
         iconApp: '',
         languageCode: '',
         oneClickModification: 1,
+        list: [] as any[],
     };
 
     const { t } = useI18n();
@@ -41,12 +45,6 @@
     const { setGameVenueList } = useAllGameVenueList();
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams } = useParams(initialParams, props);
-    const allGameCategoryList = ref<Request_API.GameCategory[]>([]);
-
-    const getGameCategoryList = async () => {
-        const { datas } = await queryMerchantGameCategoryList({ params: {} });
-        allGameCategoryList.value = datas ? datas : [];
-    };
 
     const rules: FormRules = {
         gameVenueName: [{ required: true, trigger: ['blur', 'input'], message: t('游戏场馆不能为空') }],
@@ -75,79 +73,164 @@
     const handleInit = () => {
         generateParams();
         params.value.oneClickModification = 1;
-        getGameCategoryList();
+        params.value.list = [];
+        languageList.value.forEach(item => {
+            params.value.list.push({
+                languageCode: item.languageCode,
+                languageName: item.languageName,
+                gameVenueName: '',
+                gameImgPc: '',
+                gameImgApp: '',
+                gameLog: '',
+            });
+        });
+        const list = props.curItemdetail.list || [];
+        if (list.length) {
+            list.forEach((item: any) => {
+                const i = params.value.list.find((listItem: any) => listItem.languageCode === item.languageCode);
+                i.gameVenueName = item.gameVenueName;
+                i.gameImgPc = item.gameImgPc;
+                i.gameImgApp = item.gameImgApp;
+                i.gameLog = item.gameLog;
+            });
+        }
     };
+
+    watch(
+        () => showModal.value,
+        n => {
+            if (n) {
+                handleInit();
+            }
+        },
+    );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('游戏场馆')" path="gameVenueName">
-                    <CustomInput v-model:value="params.gameVenueName" :placeholder="$t('游戏场馆')" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('所属分类')" path="gameCategoryId">
-                    <n-select
-                        v-model:value="params.gameCategoryId"
-                        label-field="categoryNameCn"
-                        value-field="id"
-                        :options="(allGameCategoryList as [])" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('游戏编码')" path="gameVenueCode">
-                    <n-input disabled v-model:value="params.gameVenueCode" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('排序')" path="sort">
-                    <n-input-number class="w-100%" v-model:value="params.sort" :min="1" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('热门排序')" path="popularSort">
-                    <n-input-number class="w-100%" v-model:value="params.popularSort" :min="0" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-form-item :label="$t('游戏模式')" path="gameMode">
-                <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
-                    <n-space>
-                        <n-radio :value="false">{{ $t('大厅') }}</n-radio>
-                        <n-radio :value="true">{{ $t('子游戏') }}</n-radio>
+    <n-drawer v-model:show="showModal" width="80%" placement="right">
+        <n-drawer-content closable>
+            <template #header>
+                {{ title }}
+            </template>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-card :title="$t('场馆名称')" size="small" class="mb-25">
+                    <n-grid :cols="4">
+                        <n-form-item-gi
+                            :label="item.languageName"
+                            :path="`list[${index}].gameVenueName`"
+                            v-for="(item, index) in params.list"
+                            :key="index"
+                            :rule="{
+                                required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                message: `${item.languageName}-${$t('场馆名称不能为空')}`,
+                                trigger: ['input', 'blur'],
+                            }">
+                            <CustomInput v-model:value="item.gameVenueName" :placeholder="item.languageName" />
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
+                <n-grid :cols="24" :x-gap="12">
+                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="gameCategoryId">
+                        <n-select
+                            v-model:value="params.gameCategoryId"
+                            label-field="categoryName"
+                            value-field="gameCategoriesId"
+                            :options="(allGameCategoryList as [])" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="8" :label="$t('游戏编码')" path="gameVenueCode">
+                        <n-input disabled v-model:value="params.gameVenueCode" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="8" :label="$t('游戏模式')" path="gameMode">
+                        <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
+                            <n-space>
+                                <n-radio :value="false">{{ $t('大厅') }}</n-radio>
+                                <n-radio :value="true">{{ $t('子游戏') }}</n-radio>
+                            </n-space>
+                        </n-radio-group>
+                    </n-form-item-gi>
+                </n-grid>
+                <n-grid :cols="24" :x-gap="12">
+                    <n-form-item-gi :span="8" :label="$t('热门排序')" path="popularSort">
+                        <n-input-number class="w-100%" v-model:value="params.popularSort" :min="0" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="8" :label="$t('排序')" path="sort">
+                        <n-input-number class="w-100%" v-model:value="params.sort" :min="1" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="8" :label="$t('状态')" path="gameMode">
+                        <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
+                            <n-space>
+                                <n-radio :value="0">{{ $t('启用') }}</n-radio>
+                                <n-radio :value="1">{{ $t('维护') }}</n-radio>
+                                <n-radio :value="2">{{ $t('下架') }}</n-radio>
+                            </n-space>
+                        </n-radio-group>
+                    </n-form-item-gi>
+                </n-grid>
+                <n-card :title="$t('场馆图片')" size="small" class="mb-25">
+                    <n-space vertical class="mb-20">
+                        <div class="text-12 color-#d03030">
+                            <p>{{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}</p>
+                            <p>
+                                {{ $t('图片大小比例为1:1') }}
+                            </p>
+                        </div>
                     </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <n-form-item :label="$t('状态')" :required="true">
-                <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
-                    <n-space>
-                        <n-radio :value="0">{{ $t('启用') }}</n-radio>
-                        <n-radio :value="1">{{ $t('维护') }}</n-radio>
-                        <n-radio :value="2">{{ $t('下架') }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <n-form-item :label="$t('是否一键修改所有语言')" path="oneClickModification">
-                <n-radio-group v-model:value="params.oneClickModification">
-                    <n-space>
-                        <n-radio :value="1">{{ $t('是') }}</n-radio>
-                        <n-radio :value="0">{{ $t('否') }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="8" :label="$t('游戏Logo')" path="gameLog">
-                    <Customupload v-model:src="params.gameLog" @finish="validate" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="8" :label="$t('PC游戏图标')" path="gameImgPc">
-                    <Customupload v-model:src="params.gameImgPc" @finish="validate" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="8" :label="$t('移动端游戏图标')" path="gameImgApp">
-                    <Customupload v-model:src="params.gameImgApp" @finish="validate" />
-                </n-form-item-gi>
-            </n-grid>
-        </CustomForm>
-        <n-space vertical align="center">
-            <div class="text-12 color-#d03030">
-                {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-                {{ $t('图片大小比例为1:1') }}
-            </div>
-        </n-space>
-    </CustomModal>
+                    <n-grid :cols="2">
+                        <n-form-item-gi
+                            :label="item.languageName"
+                            v-for="(item, index) in params.list"
+                            :key="index"
+                            label-placement="top"
+                            label-align="left">
+                            <div class="w-100% flex">
+                                <n-form-item
+                                    :rule="{
+                                        required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                        message: `${item.languageName}-${$t('场馆名称不能为空')}`,
+                                        trigger: ['input', 'blur'],
+                                    }"
+                                    class="w-33%"
+                                    :label="$t('游戏Logo')"
+                                    :path="`list[${index}].gameLog`"
+                                    label-placement="top"
+                                    label-align="left">
+                                    <Customupload v-model:src="item.gameLog" @finish="validate" />
+                                </n-form-item>
+                                <n-form-item
+                                    :rule="{
+                                        required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                        message: `${item.languageName}-${$t('场馆名称不能为空')}`,
+                                        trigger: ['input', 'blur'],
+                                    }"
+                                    class="w-33%"
+                                    :label="$t('PC游戏图标')"
+                                    :path="`list[${index}].gameImgPc`"
+                                    label-placement="top"
+                                    label-align="left">
+                                    <Customupload v-model:src="item.gameImgPc" @finish="validate" />
+                                </n-form-item>
+                                <n-form-item
+                                    :rule="{
+                                        required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                        message: `${item.languageName}-${$t('场馆名称不能为空')}`,
+                                        trigger: ['input', 'blur'],
+                                    }"
+                                    class="w-33%"
+                                    :label="$t('移动端游戏图标')"
+                                    :path="`list[${index}].gameImgApp`"
+                                    label-placement="top"
+                                    label-align="left">
+                                    <Customupload v-model:src="item.gameImgApp" @finish="validate" />
+                                </n-form-item>
+                            </div>
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">{{ $t('保存') }}</n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

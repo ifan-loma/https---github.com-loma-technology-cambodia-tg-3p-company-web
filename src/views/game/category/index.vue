@@ -1,17 +1,16 @@
 <script setup lang="tsx">
     import { queryMerchantGameCategoryPage } from '@/api';
-    import { useLangLabel, useList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import Edit from './components/edit.vue';
 
-    const { t } = useI18n();
-    const { languageList } = useLangLabel();
+    const { t, locale } = useI18n();
+
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         categoryName: '',
-        languageCode: 'zh-CN',
     });
 
     const {
@@ -53,13 +52,22 @@
             title: t('名称'),
             key: 'categoryName',
             align: 'center',
+            render(row) {
+                return row.list.find(item => item.languageCode === locale.value)?.categoryName;
+            },
         },
         {
             title: 'PC' + t('分类图标'),
             key: 'iconPc',
             align: 'center',
             render(row) {
-                return <NImage src={row.iconPc} width={40} height={40} class="border-rd-50%"></NImage>;
+                return (
+                    <NImage
+                        src={row.list.find(item => item.languageCode === locale.value)?.iconPc}
+                        width={40}
+                        height={40}
+                        class="border-rd-50%"></NImage>
+                );
             },
         },
         {
@@ -67,7 +75,13 @@
             key: 'iconApp',
             align: 'center',
             render(row) {
-                return <NImage src={row.iconApp} width={40} height={40} class="border-rd-50%"></NImage>;
+                return (
+                    <NImage
+                        src={row.list.find(item => item.languageCode === locale.value)?.iconApp}
+                        width={40}
+                        height={40}
+                        class="border-rd-50%"></NImage>
+                );
             },
         },
         {
@@ -117,14 +131,6 @@
         <n-space class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('分类名称')">
                 <CustomInput v-model:value="params.categoryName" />
-            </n-form-item>
-            <n-form-item :label="$t('语言')" label-placement="left" :show-feedback="false">
-                <n-select
-                    v-model:value="params.languageCode"
-                    label-field="languageName"
-                    value-field="languageCode"
-                    :options="languageList"
-                    class="w-160" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'game:gameCategory:query'">
                 <template #icon>

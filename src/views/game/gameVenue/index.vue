@@ -1,19 +1,17 @@
 <script lang="tsx" setup>
-    import { QueryMerchantGameVenuePage } from '@/api';
+    import { QueryMerchantGameVenuePage, queryMerchantGameCategoryList } from '@/api';
     import { CustomImage, TheIcon } from '@/components/custom/index';
-    import { useLangLabel, useList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     import Details from './components/details.vue';
     import Edit from './components/edit.vue';
 
-    const { t } = useI18n();
-    const { languageList } = useLangLabel();
+    const { t, locale } = useI18n();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         gameVenueName: '',
-        languageCode: 'zh-CN',
     });
 
     const {
@@ -58,7 +56,13 @@
             width: 120,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameLog} width="40" height="40" class="border-rd-50%"></CustomImage>;
+                return (
+                    <CustomImage
+                        src={row.list.find(item => item.languageCode === locale.value)?.gameLog}
+                        width="40"
+                        height="40"
+                        class="border-rd-50%"></CustomImage>
+                );
             },
         },
         {
@@ -76,6 +80,9 @@
             width: 140,
             align: 'center',
             fixed: 'left',
+            render(row) {
+                return row.list.find(item => item.languageCode === locale.value)?.gameVenueName;
+            },
         },
         {
             title: t('所属分类'),
@@ -89,7 +96,13 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameImgPc} width="40" height="40" class="border-rd-50%"></CustomImage>;
+                return (
+                    <CustomImage
+                        src={row.list.find(item => item.languageCode === locale.value)?.gameImgPc}
+                        width="40"
+                        height="40"
+                        class="border-rd-50%"></CustomImage>
+                );
             },
         },
         {
@@ -98,7 +111,13 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.gameImgApp} width="40" height="40" class="border-rd-50%"></CustomImage>;
+                return (
+                    <CustomImage
+                        src={row.list.find(item => item.languageCode === locale.value)?.gameImgApp}
+                        width="40"
+                        height="40"
+                        class="border-rd-50%"></CustomImage>
+                );
             },
         },
         {
@@ -150,10 +169,18 @@
     //查询子游戏
     const showDetails = ref(false);
     const gameVenueCode = ref('');
+    const allGameCategoryList = ref<Request_API.GameCategory[]>([]);
     const detailsHandle = (row: any) => {
         gameVenueCode.value = row.gameVenueCode;
         showDetails.value = true;
     };
+
+    const getGameCategoryList = async () => {
+        const { datas } = await queryMerchantGameCategoryList({ params: {} });
+        allGameCategoryList.value = datas ? datas : [];
+    };
+
+    getGameCategoryList();
 
     const close = () => {
         showDetails.value = false;
@@ -164,16 +191,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('名称')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('场馆名称')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" :placeholder="$t('请输入')" v-model:value="params.gameVenueName" />
-            </n-form-item>
-            <n-form-item :label="$t('语言')" label-placement="left" :show-feedback="false">
-                <n-select
-                    v-model:value="params.languageCode"
-                    label-field="languageName"
-                    value-field="languageCode"
-                    :options="languageList"
-                    class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -189,7 +208,7 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <Edit v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <Edit v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" :allGameCategoryList="allGameCategoryList" />
         <Details v-model:show="showDetails" @getData="getData" @close="close" :gameVenueCode="gameVenueCode" />
     </CommonPage>
 </template>

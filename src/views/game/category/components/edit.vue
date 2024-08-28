@@ -1,73 +1,35 @@
 <script lang="ts" setup>
     import { updateMerchantGameCategory } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { type FormRules } from 'naive-ui';
-
+    import { useCustomForm, useCustomModal, useLangLabel, useParams } from '@/hooks';
     interface Props {
+        curItemdetail: Partial<Request_API.GameCategory>;
         show: boolean;
-        curItemdetail: any;
     }
-
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
 
+    const { languageList } = useLangLabel();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams = {
-        id: undefined,
-        merchantId: undefined,
-        gameCategoriesId: '',
-        categoryName: '',
-        iconPc: '',
-        iconApp: '',
-        isEnabled: 0,
-        categorySort: 0,
-        languageCode: '',
+    const PARAMS = {
+        gameCategoriesId: undefined,
+        list: [] as any,
+        categoryName: '', //游戏分类名称中文 Game category name in Chinese
+        iconPc: '', //游戏分类pc图标 Game Category pc Icon
+        iconApp: '', //游戏分类App图标 Game Category App Icon
+        isEnabled: 1, //是否启用(1-启用 2-不启用),默认启用
+        categorySort: 1, //分类排序值(整数) Classification sort value (integer)
+        // gameCategoryId: null, //绑定游戏分类id 唯一标识
     };
 
     const { t } = useI18n();
 
-    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('编辑游戏分类')],
-    });
+    const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
     const { formRef, submit, validate } = useCustomForm();
-    const { params, generateParams } = useParams(initialParams, props);
-
-    const rules: FormRules = {
-        categoryNameCn: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('分类名称不能为空'),
-            },
-        ],
-        categorySort: [
-            {
-                type: 'number',
-                required: true,
-                message: t('排序值不能为空'),
-                trigger: ['blur', 'input'],
-            },
-        ],
-        iconPc: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请上传PC游戏图标'),
-            },
-        ],
-
-        iconApp: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('请上传移动端游戏图标'),
-            },
-        ],
-    };
+    const { params, generateParams } = useParams(PARAMS, props);
 
     const postData = async () => {
         setModalLoading(true);
@@ -75,52 +37,134 @@
             await updateMerchantGameCategory({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             showModal.value = false;
+
             emit('getData');
         } finally {
             setModalLoading(false);
         }
     };
 
-    const handleInit = () => {
+    const _generateParams = () => {
         generateParams();
+        params.value.list = [];
+        languageList.value.forEach(item => {
+            params.value.list.push({
+                languageCode: item.languageCode,
+                languageName: item.languageName,
+                categoryName: '',
+                iconApp: '',
+                iconPc: '',
+            });
+        });
+        const list = props.curItemdetail.list || [];
+        if (list.length) {
+            list.forEach((item: any) => {
+                const i = params.value.list.find((listItem: any) => listItem.languageCode === item.languageCode);
+                i.categoryName = item.categoryName;
+                i.iconApp = item.iconApp;
+                i.iconPc = item.iconPc;
+            });
+        }
     };
+
+    watch(
+        () => showModal.value,
+        n => {
+            if (n) {
+                _generateParams();
+            }
+        },
+    );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-800" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('分类名称')" path="categoryName">
-                    <CustomInput v-model:value="params.categoryName" :placeholder="$t('分类名称')" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('排序')" path="categorySort">
-                    <n-input-number class="w-100%" v-model:value="params.categorySort" :min="1" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('状态')" :required="true">
-                    <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
-                        <n-space>
-                            <n-radio :value="1">{{ $t('启用') }}</n-radio>
-                            <n-radio :value="2">{{ $t('禁用') }}</n-radio>
-                        </n-space>
-                    </n-radio-group>
-                </n-form-item-gi>
-            </n-grid>
-
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="'PC' + $t('分类图标')" path="iconPc">
-                    <Customupload v-model:src="params.iconPc" @finish="validate" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="'APP' + $t('分类图标')" path="iconApp">
-                    <Customupload v-model:src="params.iconApp" @finish="validate" />
-                </n-form-item-gi>
-            </n-grid>
-        </CustomForm>
-        <n-space vertical align="center">
-            <div class="text-12 color-#d03030">
-                {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-                {{ $t('图片大小比例为1:1') }}
-            </div>
-        </n-space>
-    </CustomModal>
+    <n-drawer v-model:show="showModal" width="80%" placement="right">
+        <n-drawer-content closable>
+            <template #header>
+                {{ $t('编辑分类') }}
+            </template>
+            <CustomForm ref="formRef" :model="params" @handle="postData" require-mark-placement="left">
+                <n-card :title="$t('分类名称')" size="small" class="mb-25">
+                    <n-grid :cols="4">
+                        <n-form-item-gi
+                            :label="item.languageName"
+                            :path="`list[${index}].categoryName`"
+                            v-for="(item, index) in params.list"
+                            :key="index"
+                            :rule="{
+                                required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                message: `${item.languageName}-${$t('分类名称不能为空')}`,
+                                trigger: ['input', 'blur'],
+                            }">
+                            <CustomInput v-model:value="item.categoryName" :placeholder="item.languageName" />
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
+                <n-grid :cols="3">
+                    <n-form-item-gi :label="$t('分类排序')" path="categorySort">
+                        <n-input-number class="w-200" v-model:value="params.categorySort" :min="1" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :label="$t('分类状态')">
+                        <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
+                            <n-space>
+                                <n-radio :value="1">{{ $t('启用') }}</n-radio>
+                                <n-radio :value="2">{{ $t('禁用') }}</n-radio>
+                            </n-space>
+                        </n-radio-group>
+                    </n-form-item-gi>
+                </n-grid>
+                <n-card :title="$t('分类图标')" size="small">
+                    <n-space vertical class="mb-20">
+                        <div class="text-12 color-#d03030">
+                            <p>{{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}</p>
+                            <p>
+                                {{ $t('图片大小比例为1:1') }}
+                            </p>
+                        </div>
+                    </n-space>
+                    <n-grid :cols="2">
+                        <n-form-item-gi
+                            :label="item.languageName"
+                            v-for="(item, index) in params.list"
+                            :key="index"
+                            label-placement="top"
+                            label-align="left">
+                            <div class="w-100% flex">
+                                <n-form-item
+                                    class="w-40%"
+                                    :path="`list[${index}].iconPc`"
+                                    :label="'PC' + $t('分类图标')"
+                                    label-placement="top"
+                                    label-align="left"
+                                    :rule="{
+                                        required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                        message: `${item.languageName}-${$t('分类图标不能为空')}`,
+                                        trigger: ['input', 'blur'],
+                                    }">
+                                    <Customupload v-model:src="item.iconPc" @finish="validate" />
+                                </n-form-item>
+                                <n-form-item
+                                    class="w-40%"
+                                    :path="`list[${index}].iconApp`"
+                                    :label="'APP' + $t('分类图标')"
+                                    label-placement="top"
+                                    label-align="left"
+                                    :rule="{
+                                        required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                        message: `${item.languageName}-${$t('分类图标不能为空')}`,
+                                        trigger: ['input', 'blur'],
+                                    }">
+                                    <Customupload v-model:src="item.iconApp" @finish="validate" />
+                                </n-form-item>
+                            </div>
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">{{ $t('保存') }}</n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>
