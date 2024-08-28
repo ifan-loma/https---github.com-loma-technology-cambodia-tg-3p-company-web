@@ -130,7 +130,7 @@
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item :label="$t('会员账号')" path="recommender">
+                <n-form-item v-if="curItemdetail.memberId" :label="$t('会员账号')" path="recommender">
                     <n-input v-bind="props" v-model:value="props.curItemdetail.memberAccount" readonly></n-input>
                 </n-form-item>
                 <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
