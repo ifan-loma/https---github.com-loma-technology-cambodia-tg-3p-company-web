@@ -30,8 +30,6 @@
         (e: 'showInfo', datas: any): void;
     }
 
-    const LABLE_NAME = 'm';
-
     const PARAMS = {
         id: null,
         merchantCode: '',
@@ -63,6 +61,7 @@
     const selectAllPayStatus = ref(false);
     const selectAllGameStatus = ref(false);
 
+    console.log(groupedByCategory);
     const rules: FormRules = {
         merchantName: [{ required: true, message: t('商户名称不能为空'), trigger: ['blur', 'input'] }],
         merchantCode: [{ required: true, message: t('商户编码不能为空'), trigger: ['blur', 'input'] }],
@@ -81,11 +80,11 @@
         try {
             const cloneParams = cloneDeep(params.value);
             cloneParams.gameVenueCodeList = cloneParams.gameVenueCodeList?.filter((item: any) => typeof item === 'number');
-            cloneParams.merchantAccount = LABLE_NAME + cloneParams.merchantAccount;
+            cloneParams.merchantAccount = cloneParams.merchantAccount;
             const arr = ref<any[]>([]);
             cloneParams.gameVenueCodeList?.map((i: any) => {
                 gameVenueList.value.map((j: any) => {
-                    if (i === j.id) {
+                    if (i === j.gameVenueId) {
                         arr.value.push({
                             gameCategoryId: j.gameCategoryId,
                             gameVenueCode: j.gameVenueCode,
@@ -93,6 +92,7 @@
                     }
                 });
             });
+
             cloneParams.gameVenueCodeList = arr.value as any;
             const { datas } = !isEdit.value ? await postaddMerchant({ params: cloneParams }) : await putupdateMerchant({ params: cloneParams });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
@@ -101,7 +101,6 @@
             if (isEdit.value) {
                 emit('setMerchantsList');
             } else {
-                console.log(cloneParams);
                 const addInfoRes = {
                     merchantName: cloneParams.merchantName,
                     merchantCode: cloneParams.merchantCode,
@@ -256,9 +255,7 @@
                             show-line
                             block-line
                             checkable
-                            :selectable="false"
                             :data="groupedByCategory"
-                            key-field="gameVenueId"
                             @update:checked-keys="updateCheckedKeys" />
                     </n-scrollbar>
                 </n-card>
