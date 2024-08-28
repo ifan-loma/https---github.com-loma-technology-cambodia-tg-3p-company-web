@@ -13,7 +13,7 @@ export default function useAllGameVenueList() {
                 category = { key: gameCategory + gameCategoryId, label: gameCategory, children: [] };
                 acc.push(category);
             }
-            item.key = item.id;
+            item.key = item.gameVenueId;
             item.label = item.gameVenueName;
             category.children.push(item);
             return acc;
