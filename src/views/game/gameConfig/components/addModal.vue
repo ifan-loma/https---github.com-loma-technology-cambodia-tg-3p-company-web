@@ -38,8 +38,12 @@
     const formItem = ref<FormItemInst>();
 
     const gameVenueOptions = computed(() =>
-        props.gameVenueList.filter(item => !params.value.gameVenueMerchantList.some(v => v.gameVenueId === item.id && !v.isEditing)),
+        props.gameVenueList.filter(
+            item => !params.value.gameVenueMerchantList.some((v: any) => v.gameVenueCode === item.gameVenueCode && !v.isEditing),
+        ),
     );
+
+    console.log(gameVenueOptions);
 
     const rule: FormItemRule = {
         trigger: ['blur', 'change'],
@@ -56,16 +60,7 @@
             key: 'id',
             align: 'center',
             render(row: any) {
-                return row.isEditing ? (
-                    <NSelect
-                        v-model:value={row.gameVenueId}
-                        status={row.gameVenueId ? undefined : 'error'}
-                        options={gameVenueOptions.value as []}
-                        labelField="gameVenueCode"
-                        valueField="gameVenueId"></NSelect>
-                ) : (
-                    props.gameVenueList.filter((item: any) => item.gameVenueCode === row.gameVenueCode)[0].gameVenueCode
-                );
+                return props.gameVenueList.filter((item: any) => item.gameVenueCode === row.gameVenueCode)[0].gameVenueCode;
             },
         },
         {
@@ -107,45 +102,11 @@
                                 }}
                             </NButton>
                         )}
-                        <NButton type="error" size="small" onClick={() => handleDelete(index)}>
-                            {{
-                                default: () => t('删除'),
-                                icon: () => <TheIcon icon="ant-design:delete-outlined"></TheIcon>,
-                            }}
-                        </NButton>
                     </NSpace>
                 );
             },
         },
     ];
-
-    const handleCreate = () => {
-        if (params.value.gameVenueMerchantList.filter(item => item.isEditing === true).length > 0) {
-            window.$message?.error(t('请先保存正在编辑的接入游戏场馆'));
-            return;
-        }
-        if (isEdit.value) {
-            params.value.gameVenueMerchantList.push({
-                id: undefined,
-                rate: 8,
-                gameRebate: 20,
-                isEditing: true,
-            });
-        } else {
-            formItem.value?.validate().then(() => {
-                if (props.gameVenueList.length === params.value.gameVenueMerchantList.length) {
-                    window.$message?.error(t('没有新的商户接入场馆'), { closable: false, duration: 1000 });
-                } else {
-                    params.value.gameVenueMerchantList.push({
-                        id: undefined,
-                        rate: 8,
-                        gameRebate: 20,
-                        isEditing: true,
-                    });
-                }
-            });
-        }
-    };
 
     const handleSave = async () => {
         if (!params.value.id) {
@@ -156,7 +117,7 @@
             window.$message?.error(t('请选择至少一个游戏场馆'));
             return;
         }
-        if (params.value.gameVenueMerchantList.some(item => !item.gameVenueId)) {
+        if (params.value.gameVenueMerchantList.some(item => !item.gameVenueCode)) {
             window.$message?.error(t('请选择游戏场馆'));
             return;
         }
@@ -167,7 +128,7 @@
                     merchantId: params.value.id,
                     merchantCode: props.merchantList.filter(item => item.id === params.value.id)[0].merchantCode,
                     gameVenueConfigurationList: params.value.gameVenueMerchantList.map(item => ({
-                        gameVenueId: item.gameVenueId,
+                        gameVenueCode: item.gameVenueCode,
                         rate: item.rate,
                         gameRebate: item.gameRebate,
                     })),
@@ -181,20 +142,8 @@
         }
     };
 
-    const handleDelete = (index: number) => {
-        window.$dialog?.error({
-            title: t('提示'),
-            content: t('确定要删除数据吗') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
-            onPositiveClick: () => {
-                params.value.gameVenueMerchantList.splice(index, 1);
-            },
-        });
-    };
-
     const handleUpdate = (rowData: Request_API.GameVenueMerchant) => {
-        if (!rowData.gameVenueId || !rowData.rate) {
+        if (!rowData.gameVenueCode || !rowData.rate) {
             window.$message?.error(t('必须填接入场馆名称和代理游戏费率'));
         } else {
             rowData.isEditing = false;
@@ -271,12 +220,6 @@
                         :on-update:value="_getfindMerchantCompleteData" />
                 </n-form-item>
             </template>
-            <n-button type="info" @click="handleCreate">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
-                </template>
-                {{ $t('新增') }}
-            </n-button>
             <n-button @click="handleSave" type="success" :loading="modalLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
