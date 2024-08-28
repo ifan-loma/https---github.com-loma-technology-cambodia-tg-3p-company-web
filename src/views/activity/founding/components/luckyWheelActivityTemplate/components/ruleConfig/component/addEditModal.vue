@@ -145,6 +145,7 @@
                         <n-space vertical class="text-12 color-#d03030">
                             <div>
                                 {{ $t('请上传图片！ 支持png、jpg，图片大小不超过500k') }}
+                                {{ $t('图片大小比例为1:1') }}
                             </div>
                         </n-space>
                     </n-form-item-gi>
