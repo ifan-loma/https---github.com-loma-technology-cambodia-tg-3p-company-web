@@ -77,7 +77,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right">
+    <n-drawer v-model:show="showModal" width="1400" placement="right">
         <n-drawer-content closable>
             <template #header>
                 {{ $t('编辑分类') }}
@@ -95,7 +95,7 @@
                                 message: `${item.languageName}-${$t('分类名称不能为空')}`,
                                 trigger: ['input', 'blur'],
                             }">
-                            <CustomInput v-model:value="item.categoryName" :placeholder="item.languageName" />
+                            <CustomInput v-model:value="item.categoryName" :placeholder="item.languageName" class="!w-200" />
                         </n-form-item-gi>
                     </n-grid>
                 </n-card>
@@ -121,7 +121,7 @@
                             </p>
                         </div>
                     </n-space>
-                    <n-grid :cols="2">
+                    <n-grid :cols="4">
                         <n-form-item-gi
                             :label="item.languageName"
                             v-for="(item, index) in params.list"

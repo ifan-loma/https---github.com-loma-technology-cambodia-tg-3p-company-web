@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { updateMerchantGameVenueManagement } from '@/api';
-    import { useAllGameVenueList, useCustomForm, useCustomModal, useParams, useLangLabel } from '@/hooks';
+    import { useAllGameVenueList, useCustomForm, useCustomModal, useLangLabel, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
 
     interface Props {
@@ -106,7 +106,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right">
+    <n-drawer v-model:show="showModal" width="1400" placement="right">
         <n-drawer-content closable>
             <template #header>
                 {{ title }}
@@ -124,7 +124,7 @@
                                 message: `${item.languageName}-${$t('场馆名称不能为空')}`,
                                 trigger: ['input', 'blur'],
                             }">
-                            <CustomInput v-model:value="item.gameVenueName" :placeholder="item.languageName" />
+                            <CustomInput v-model:value="item.gameVenueName" :placeholder="item.languageName" class="!w-200" />
                         </n-form-item-gi>
                     </n-grid>
                 </n-card>
@@ -174,7 +174,7 @@
                             </p>
                         </div>
                     </n-space>
-                    <n-grid :cols="2">
+                    <n-grid :cols="3">
                         <n-form-item-gi
                             :label="item.languageName"
                             v-for="(item, index) in params.list"
