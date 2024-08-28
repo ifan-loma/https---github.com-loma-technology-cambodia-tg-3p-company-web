@@ -71,6 +71,7 @@
 <template>
     <n-drawer v-model:show="showModal" width="80%" placement="right">
         <n-drawer-content :title="$t('洗码详情')" closable>
+            <div class="mb-10">{{ $t('会员账号') }}: {{ props.curItemdetail.memberAccount }}</div>
             <n-space v-if="total" class="mb-15">
                 <n-card hoverable class="w-240 text-red">
                     <n-statistic label="已领取洗码量" tabular-nums :value="total.receivedCodeWashAmount">
