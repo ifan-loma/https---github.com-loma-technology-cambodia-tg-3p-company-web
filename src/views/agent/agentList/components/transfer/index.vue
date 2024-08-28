@@ -97,7 +97,7 @@
         @submit="submit"
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
-            <n-form-item :label="$t('会员账号')">
+            <n-form-item :label="$t('代理账号')">
                 <span>{{ curItemdetail.agentAccount }}</span>
             </n-form-item>
             <n-form-item :label="$t('新代理')" path="receiveTransferId">
