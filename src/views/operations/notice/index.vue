@@ -122,18 +122,18 @@
                 align: 'center',
                 width: 200,
             },
-            {
-                title: t('内容'),
-                key: 'content',
-                align: 'center',
-                width: 200,
-                ellipsis: {
-                    tooltip: true,
-                },
-                render(row) {
-                    return row.content.replace(/<[^>]*>/g, '');
-                },
-            },
+            // {
+            //     title: t('内容'),
+            //     key: 'content',
+            //     align: 'center',
+            //     width: 200,
+            //     ellipsis: {
+            //         tooltip: true,
+            //     },
+            //     render(row) {
+            //         return row.content.replace(/<[^>]*>/g, '');
+            //     },
+            // },
             {
                 title: t('状态'),
                 key: 'status',
