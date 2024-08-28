@@ -201,7 +201,7 @@
 <template>
     <CustomModal
         v-model:show="showModal"
-        class="w-80%"
+        class="w-1200"
         :title="title"
         :handleInit="handleInit"
         @submit="submit"

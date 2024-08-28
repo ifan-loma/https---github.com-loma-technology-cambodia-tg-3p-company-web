@@ -73,7 +73,7 @@
         {
             title: t('活动模板'),
             key: 'activeType',
-            width: 200,
+            width: 140,
             align: 'center',
             render(row) {
                 return acitvitiesList.value.find((item: any) => item.activityId === row.activeType)?.activityName ?? '-';
@@ -91,7 +91,7 @@
         {
             title: t('活动对象'),
             key: 'target',
-            width: 200,
+            width: 140,
             align: 'center',
             render(row) {
                 return row.target ? (
@@ -108,7 +108,7 @@
         {
             title: t('活动时效'),
             key: 'periodType',
-            width: 150,
+            width: 140,
             align: 'center',
             render(row) {
                 return row.periodType ? (

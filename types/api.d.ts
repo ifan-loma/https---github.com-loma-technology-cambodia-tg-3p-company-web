@@ -862,6 +862,7 @@ declare namespace Request_API {
         categoryEnable?: number;
         isEditing?: boolean;
         loading?: boolean;
+        list?: any[];
     }
 
     interface GameVenueWallet extends ModelInterface {

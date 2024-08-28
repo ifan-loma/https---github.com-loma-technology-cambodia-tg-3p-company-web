@@ -148,7 +148,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="gameShow" width="80%" placement="right" @update-show="closeHandle">
+    <n-drawer v-model:show="gameShow" width="1200" placement="right" @update-show="closeHandle">
         <n-drawer-content title="详情" closable>
             <n-space inline class="mb-10">
                 <n-form-item :label="$t('游戏名称')" label-placement="left" :show-feedback="false">
@@ -160,7 +160,7 @@
                         :options="gameClassificationList"
                         label-field="gameTypeName"
                         value-field="gameType"
-                        class="min-w-160"></n-select>
+                        class="!w-200"></n-select>
                 </n-form-item>
                 <n-button type="success" @click="_handleQuery">
                     <template #icon>
