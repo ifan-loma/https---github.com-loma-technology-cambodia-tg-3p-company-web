@@ -134,6 +134,7 @@
                     {{ $t('打码清理') }}
                 </n-button>
             </template>
+            <div class="mb-10">{{ $t('会员账号') }}: {{ props.curItemdetail.memberAccount }}</div>
             <CustomdataTable
                 v-model:checked-row-keys="codeClearIds"
                 :loading="tableLoading"
