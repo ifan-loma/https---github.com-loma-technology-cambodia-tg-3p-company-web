@@ -140,6 +140,7 @@
                 <Customupload v-model:src="params.superscript" @finish="validate" :type="1" />
                 <div class="text-12 color-#d03030">
                     {{ $t('请上传大小不超过500KB, w150*h150, 格式为webp/jpg/jpeg的图片') }}
+                    {{ $t('图片大小比例为1:1') }}
                 </div>
             </n-form-item>
         </CustomForm>
