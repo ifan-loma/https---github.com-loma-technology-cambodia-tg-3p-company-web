@@ -142,12 +142,6 @@
                             </template>
                             {{ $t('重置') }}
                         </n-button>
-                        <n-button type="info" @click="handleShowModal()" v-auth="'game:gameConfig:add'">
-                            <template #icon>
-                                <TheIcon icon="ant-design:plus-circle-outlined" />
-                            </template>
-                            {{ $t('新增') }}
-                        </n-button>
                     </n-space>
                     <CustomdataTable :loading="tableLoading" :pagination="pagination" :columns="columns" :data="dataList" />
                     <addModal

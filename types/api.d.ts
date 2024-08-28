@@ -792,8 +792,8 @@ declare namespace Request_API {
         gameVenueNameEn?: string;
         merchantName?: string;
         gameRebate?: number;
+        gameVenueCode?: string;
         rate?: number;
-        // completed?: boolean;
         isEditing?: boolean;
     }
 
