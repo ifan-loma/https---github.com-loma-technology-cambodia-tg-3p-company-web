@@ -70,7 +70,6 @@
         roleId: [{ required: true, message: t('商户角色不能为空'), trigger: ['blur', 'change'], type: 'number' }],
         languages: [{ required: true, message: t('请至少选择1种语言'), trigger: ['blur', 'change'], type: 'array' }],
         gameVenueCodeList: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
-        providerIds: [{ required: true, message: t('三方支付不能为空'), trigger: ['blur', 'change'], type: 'array' }],
         smsChannels: [{ required: true, message: t('请至少选择1个短信通道'), trigger: ['blur', 'change'], type: 'array' }],
         activities: [{ required: true, message: t('请至少选择1个活动'), trigger: ['blur', 'change'], type: 'array' }],
     };
@@ -260,7 +259,7 @@
                     </n-scrollbar>
                 </n-card>
             </n-form-item>
-            <n-form-item :label="$t('三方支付')" path="providerIds" label-placement="top" label-align="left">
+            <n-form-item :label="$t('三方支付')" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.providerIds">
                     <n-space item-style="display: flex;">
                         <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />
