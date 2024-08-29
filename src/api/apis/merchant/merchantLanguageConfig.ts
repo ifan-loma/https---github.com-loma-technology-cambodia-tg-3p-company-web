@@ -1,12 +1,4 @@
-/*
- * @Author: your name
- * @Date: 2024-08-07 19:36:42
- * @LastEditors: your name
- * @LastEditTime: 2024-08-08 13:40:15
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\merchant\merchantLanguageConfig.ts
- */
-import makeRequest from '../../request';
+import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
 

@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-05-28 10:18:58
- * @LastEditors: your name
- * @LastEditTime: 2024-08-09 11:59:23
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\payer\list.ts
- */
 import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
