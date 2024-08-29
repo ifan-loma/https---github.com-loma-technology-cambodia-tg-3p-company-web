@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { postsaveapplicationSetting } from '@/api';
     import { useCustomForm, useLoading } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -28,10 +28,75 @@
 
     const rules: FormRules = {
         domainName: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        siteAddressPc: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        apkAddressIos: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        siteAddressH5: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        apkAddressAndroid: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        siteAddressPc: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator(rule: FormItemRule, value: string) {
+                    const regex =
+                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
+                    if (!value) {
+                        return new Error(t('PC地址不能为空'));
+                    } else if (!regex.test(value)) {
+                        return new Error(t('PC地址格式有误，请重新输入'));
+                    } else {
+                        return true;
+                    }
+                },
+            },
+        ],
+        siteAddressH5: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator(rule: FormItemRule, value: string) {
+                    const regex =
+                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
+                    if (!value) {
+                        return new Error(t('H5地址不能为空'));
+                    } else if (!regex.test(value)) {
+                        return new Error(t('H5地址格式有误，请重新输入'));
+                    } else {
+                        return true;
+                    }
+                },
+            },
+        ],
+
+        apkAddressIos: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator(rule: FormItemRule, value: string) {
+                    const regex =
+                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
+                    if (!value) {
+                        return new Error(t('IOS下载地址不能为空'));
+                    } else if (!regex.test(value)) {
+                        return new Error(t('IOS下载地址格式有误，请重新输入'));
+                    } else {
+                        return true;
+                    }
+                },
+            },
+        ],
+        apkAddressAndroid: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator(rule: FormItemRule, value: string) {
+                    const regex =
+                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
+                    if (!value) {
+                        return new Error(t('Android下载地址不能为空'));
+                    } else if (!regex.test(value)) {
+                        return new Error(t('Android下载地址格式有误，请重新输入'));
+                    } else {
+                        return true;
+                    }
+                },
+            },
+        ],
     };
 
     const postData = async () => {
