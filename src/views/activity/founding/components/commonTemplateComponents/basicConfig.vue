@@ -320,8 +320,8 @@
                 <n-form-item-gi :span="18" :label="$t('活动周期')">
                     <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
-                            <n-radio :value="0">{{ $t('指定时间') }}</n-radio>
-                            <n-radio :value="1">{{ $t('永久') }}</n-radio>
+                            <n-radio :value="1">{{ $t('指定时间') }}</n-radio>
+                            <n-radio :value="0">{{ $t('永久') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
@@ -329,7 +329,7 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
                     <n-date-picker
-                        v-if="params.periodType"
+                        v-if="params.periodType.toString() === '0'"
                         v-model:formatted-value="showTime"
                         type="datetime"
                         @update:formatted-value="updateShowtimeRange2" />
@@ -342,7 +342,7 @@
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
                     <n-date-picker
-                        v-if="params.periodType"
+                        v-if="params.periodType.toString() === '0'"
                         v-model:formatted-value="activityTime"
                         type="datetime"
                         @update:formatted-value="updateActivityTimeRange2" />
