@@ -295,8 +295,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('代理名称')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('代理名称')" />
+            <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
+                <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('代理账号')" />
             </n-form-item>
             <n-form-item :label="$t('是否包含下级')" label-placement="left" :show-feedback="false">
                 <n-select class="w-120" v-model:value="params.includeSubordinates" :options="INCLUDESUBORDINATES" />

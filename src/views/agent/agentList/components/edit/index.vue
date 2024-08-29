@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-09 10:52:14
- * @LastEditors: your name
- * @LastEditTime: 2024-08-06 13:50:56
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\components\edit\index.vue
--->
 <script lang="tsx" setup>
     import { addAgent } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
@@ -24,7 +16,6 @@
 
     const PARAMS = {
         id: undefined,
-        agentAccName: '', //代理账号(上级账号+代理账号) - Agent account (superior account + agent account)
         proxyModeType: '0', //代理模型（0佣金模式、1占成模式) - Agency Model (0 Commission Model, 1 Commission Model)
         commissionRatio: 0, //佣金比例或占成比例 - Commission Ratio
         depositAmount: 0, //押金 - Deposit Amount
@@ -40,7 +31,6 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentAccName: [{ required: true, message: t('代理账号不能为空'), trigger: ['blur', 'input'] }],
         proxyModeType: [{ required: true, message: t('代理模型不能为空'), trigger: ['blur', 'input'], type: 'number' }],
         commissionRatio: [{ required: true, message: t('佣金比例或占成比例不能为空'), trigger: ['blur', 'input'], type: 'number' }],
         depositAmount: [{ required: true, message: t('押金不能为空'), trigger: ['blur', 'change'], type: 'number' }],
@@ -62,7 +52,7 @@
         if (props.curItemdetail.id) {
             params.value = {
                 id: props.curItemdetail.id,
-                agentAccName: props.curItemdetail.agentAccName,
+                agentAccount: props.curItemdetail.agentAccount,
                 proxyModeType: props.curItemdetail.proxyModeType,
                 commissionRatio: props.curItemdetail.commissionRatio,
                 depositAmount: props.curItemdetail.depositAmount,
@@ -71,7 +61,6 @@
         } else {
             params.value = {
                 id: undefined,
-                agentAccName: '',
                 proxyModeType: 0,
                 commissionRatio: 0,
                 depositAmount: 0,
@@ -96,9 +85,7 @@
         :handleInit="handleInit"
         @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item path="agentAccName" :label="t('代理账号')">
-                <n-input v-model:value="params.agentAccName" :placeholder="t('代理账号')" clearable />
-            </n-form-item>
+            <n-form-item path="agentAccName" :label="t('代理账号')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
             <n-form-item path="proxyModeType" :label="t('代理模型')">
                 <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
             </n-form-item>
