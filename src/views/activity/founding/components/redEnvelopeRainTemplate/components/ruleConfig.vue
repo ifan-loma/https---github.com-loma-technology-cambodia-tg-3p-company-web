@@ -30,6 +30,38 @@
         redPackRainTimes: [],
         vipConfigs: [],
     };
+
+    const timeOptions = [
+        '00',
+        '01',
+        '02',
+        '03',
+        '04',
+        '05',
+        '06',
+        '07',
+        '08',
+        '09',
+        '10',
+        '11',
+        '12',
+        '13',
+        '14',
+        '15',
+        '16',
+        '17',
+        '18',
+        '19',
+        '20',
+        '21',
+        '22',
+        '23',
+    ].map(v => {
+        return {
+            value: v + ':00',
+            label: v + ':00',
+        };
+    });
     const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
 
@@ -66,6 +98,16 @@
     };
     const minusHandle = (index: number) => {
         params.value.redPackRainTimes.splice(index, 1);
+    };
+
+    const changeValue = (val: any) => {
+        timeOptions.filter((item: any) => {
+            if (!val.includes(item.value) && val.length > 5) {
+                item.disabled = true;
+            } else {
+                item.disabled = false;
+            }
+        });
     };
 </script>
 
@@ -186,17 +228,18 @@
                         <n-form-item
                             :path="`redPackRainTimes.${index}.times`"
                             :rule="{
+                                type: 'array',
                                 required: true,
                                 message: $t('请输入'),
                                 trigger: ['change', 'blur'],
                             }">
-                            <n-time-picker v-model:formatted-value="item.times" format="HH:00" value-format="HH:00" class="w-140" />
+                            <n-select v-model:value="item.times" multiple :options="timeOptions" class="w-490" @update:value="changeValue" />
                             <n-button v-if="params.redPackRainTimes.length > 1" @click="minusHandle(index)">
                                 <template #icon>
                                     <TheIcon icon="ant-design:delete-outlined" class="text-red" />
                                 </template>
                             </n-button>
-                            <n-button v-if="index === params.redPackRainTimes.length - 1 && params.redPackRainTimes.length < 6" @click="plusHandle">
+                            <n-button v-if="index === params.redPackRainTimes.length - 1" @click="plusHandle">
                                 <template #icon>
                                     <TheIcon icon="ant-design:plus-outlined" class="text-blue-500" />
                                 </template>
