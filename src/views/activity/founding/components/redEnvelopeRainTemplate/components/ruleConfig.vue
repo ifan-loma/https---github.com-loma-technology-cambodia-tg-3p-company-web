@@ -177,28 +177,26 @@
                         <n-form-item
                             :path="`redPackRainTimes.${index}.dataStr`"
                             :rule="{
-                                type: 'number',
                                 required: true,
                                 message: $t('请输入'),
                                 trigger: ['change', 'blur'],
                             }">
-                            <n-date-picker v-model:value="item.dataStr" type="date" class="w-160" />
+                            <n-date-picker v-model:formatted-value="item.dataStr" value-format="yyyy-MM-dd" type="date" class="w-160" />
                         </n-form-item>
                         <n-form-item
                             :path="`redPackRainTimes.${index}.times`"
                             :rule="{
-                                type: 'number',
                                 required: true,
                                 message: $t('请输入'),
                                 trigger: ['change', 'blur'],
                             }">
-                            <n-time-picker v-model:value="item.times" class="w-140" />
+                            <n-time-picker v-model:formatted-value="item.times" format="HH:00" value-format="HH:00" class="w-140" />
                             <n-button v-if="params.redPackRainTimes.length > 1" @click="minusHandle(index)">
                                 <template #icon>
                                     <TheIcon icon="ant-design:delete-outlined" class="text-red" />
                                 </template>
                             </n-button>
-                            <n-button v-if="index === params.redPackRainTimes.length - 1" @click="plusHandle">
+                            <n-button v-if="index === params.redPackRainTimes.length - 1 && params.redPackRainTimes.length < 6" @click="plusHandle">
                                 <template #icon>
                                     <TheIcon icon="ant-design:plus-outlined" class="text-blue-500" />
                                 </template>
