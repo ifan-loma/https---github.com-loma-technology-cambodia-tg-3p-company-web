@@ -74,10 +74,10 @@
                         params: {
                             merchantId: row.merchantId,
                             langId: row.langId,
-                            isEnabled: Boolean(!row.isEnabled),
+                            isEnabled: row.isEnabled === 1 ? 0 : 1,
                         },
                     });
-                    row.isEnabled = Boolean(!row.isEnabled);
+                    row.isEnabled = row.isEnabled === 1 ? 0 : 1;
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     getData();
                 } finally {
