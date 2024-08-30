@@ -227,12 +227,12 @@
             width: 120,
             render(row) {
                 return hasPermission('merchantList:ipWhite') ? (
-                    <NSwitch value={Boolean(row.merchantIpSwitch)} onUpdateValue={() => handleMerchantIpSwitch(row)}>
+                    <NSwitch value={row.ipSwitch} onUpdateValue={() => handleMerchantIpSwitch(row)}>
                         {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
                     </NSwitch>
                 ) : (
-                    <NButton text color={row.merchantIpSwitch ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.merchantIpSwitch ? t('开启') : t('禁用')) }}
+                    <NButton text color={row.ipSwitch ? '#18A058' : '#d03050'}>
+                        {{ default: () => (row.ipSwitch ? t('开启') : t('禁用')) }}
                     </NButton>
                 );
             },
@@ -391,8 +391,8 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await updateIpWhiteSwitch({ params: { allId: row.merchantId, ipSwitch: Boolean(!row.ipSwitch) ? 1 : 0 } });
-                    row.ipSwitch = Boolean(!row.ipSwitch);
+                    await updateIpWhiteSwitch({ params: { allId: row.merchantId, ipSwitch: !row.ipSwitch } });
+                    row.ipSwitch = !row.ipSwitch;
                     window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
