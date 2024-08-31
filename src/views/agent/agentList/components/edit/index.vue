@@ -48,6 +48,7 @@
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
+            agentInfoShow.value = true;
         } finally {
             setModalLoading(false);
         }
