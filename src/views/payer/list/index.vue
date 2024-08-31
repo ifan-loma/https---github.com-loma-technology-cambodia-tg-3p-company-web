@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { payerList, updatePayerStatus } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -64,7 +64,7 @@ import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } 
         }) as DialogReactive;
     };
 
-    //支付通道启用/禁用
+    // //支付通道启用/禁用
     // const updateIsEmabled = (row: any) => {
     //     const type = row.isEnabled ? 'error' : 'success';
     //     const tipsMessage = row.isEnabled ? t('此操作将禁用该通道, 是否继续') + '?' : t('此操作将启用该通道, 是否继续') + '?';
@@ -123,18 +123,20 @@ import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } 
             },
         },
 
-        {
-            title: t('通道状态'),
-            key: 'isEnabled',
-            align: 'center',
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <NSwitch value={!!row.isEnabled}>{{ checked: () => t('启用'), unchecked: () => t('禁用') }}</NSwitch>
-                    </NSpace>
-                );
-            },
-        },
+        // {
+        //     title: t('通道状态'),
+        //     key: 'isEnabled',
+        //     align: 'center',
+        //     render(row) {
+        //         return (
+        //             <NSpace justify="center">
+        //                 <NSwitch value={!!row.isEnabled} onUpdateValue={() => updateIsEmabled(row)}>
+        //                     {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+        //                 </NSwitch>
+        //             </NSpace>
+        //         );
+        //     },
+        // },
         {
             title: t('存款状态'),
             key: 'depositStatus',
@@ -178,8 +180,11 @@ import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } 
     ];
 
     //支付商配置
+    const smsShow = ref(false);
+    const smsDataList = ref<any>({});
     const config = (row: any) => {
-        console.log(row);
+        smsShow.value = true;
+        smsDataList.value = row;
     };
 </script>
 
@@ -212,5 +217,6 @@ import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } 
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <smsConfig v-model:show="smsShow" :dataList="smsDataList" />
     </CommonPage>
 </template>

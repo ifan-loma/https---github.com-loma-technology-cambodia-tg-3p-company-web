@@ -14,7 +14,10 @@ export const updatePayChannel = makeRequest({
     method: 'post',
 });
 
+//商户支付商 启用-禁用 - Merchant Payment Provider Enable-Disable
 export const updatePayerStatus = makeRequest({
     url: PREFIX + 'merchant/online/paymentType/update',
     method: 'post',
 });
+
+//获取商户指定支付商的支付配置信息 - Obtain the payment configuration information of the merchant's designated payment provider

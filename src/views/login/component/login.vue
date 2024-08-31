@@ -28,7 +28,7 @@
 
     const loginInfo = ref<Request_API.loginParams>({
         username: 'M18',
-        password: 'n528s480',
+        password: 'ny422y6y',
         merchantCode: 'M36871',
         grantType: 'password',
         accountType: 'MERCHANT',
