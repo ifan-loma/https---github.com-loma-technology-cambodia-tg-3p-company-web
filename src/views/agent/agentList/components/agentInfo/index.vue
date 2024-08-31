@@ -40,19 +40,22 @@
     };
 
     const copyContent = () => {
-        const content = `${t('代理账号')}:${props.list.agentAccName}\n${t('新密码')}: ${props.list.password}`;
+        const content = `${t('代理账号')}:${props.list.agentAccName}\n${t('密码')}: ${props.list.password}\n${t('登录地址')}: ${
+            props.list.backendLink
+        }`;
         copy(content, captureDiv.value as any);
         showModal.value = false;
     };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-350" :title="$t('密码重置成功')" :hidenfooter="true">
+    <CustomModal v-model:show="showModal" class="w-550" :title="$t('代理登录信息')" :hidenfooter="true">
         <n-result status="success">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
-                    <div>{{ $t('代理账号') }}:&nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
-                    <div>{{ $t('新密码') }}:&nbsp;{{ props.list.password ?? '**********' }}</div>
+                    <div class="mb-8">{{ $t('代理账号') }}: &nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
+                    <div class="mb-8">{{ $t('密码') }}: &nbsp;{{ props.list.password ?? '**********' }}</div>
+                    <div>{{ $t('登录地址') }}: &nbsp;{{ props.list.backendLink ?? '**********' }}</div>
                 </div>
                 <div class="mt-24">
                     <n-space justify="center">
