@@ -60,9 +60,11 @@
         if (list.length) {
             list.forEach((item: any) => {
                 const i = params.value.list.find((listItem: any) => listItem.languageCode === item.languageCode);
-                i.categoryName = item.categoryName;
-                i.iconApp = item.iconApp;
-                i.iconPc = item.iconPc;
+                if (i) {
+                    i.categoryName = item.categoryName;
+                    i.iconApp = item.iconApp;
+                    i.iconPc = item.iconPc;
+                }
             });
         }
     };

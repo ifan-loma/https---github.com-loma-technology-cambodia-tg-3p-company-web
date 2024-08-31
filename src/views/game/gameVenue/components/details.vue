@@ -47,7 +47,12 @@
         },
         {
             title: t('中文名称'),
-            key: 'gameName',
+            key: 'gameNameCn',
+            align: 'center',
+        },
+        {
+            title: t('英文名称'),
+            key: 'gameNameEn',
             align: 'center',
         },
         {

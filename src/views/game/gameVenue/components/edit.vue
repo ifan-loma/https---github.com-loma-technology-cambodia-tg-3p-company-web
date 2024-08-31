@@ -88,10 +88,12 @@
         if (list.length) {
             list.forEach((item: any) => {
                 const i = params.value.list.find((listItem: any) => listItem.languageCode === item.languageCode);
-                i.gameVenueName = item.gameVenueName;
-                i.gameImgPc = item.gameImgPc;
-                i.gameImgApp = item.gameImgApp;
-                i.gameLog = item.gameLog;
+                if (i) {
+                    i.gameVenueName = item.gameVenueName;
+                    i.gameImgPc = item.gameImgPc;
+                    i.gameImgApp = item.gameImgApp;
+                    i.gameLog = item.gameLog;
+                }
             });
         }
     };
