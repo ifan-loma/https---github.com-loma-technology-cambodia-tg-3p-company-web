@@ -2,6 +2,7 @@
     import { addAgent } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
+    import { agentInfo } from '../../components';
 
     interface Props {
         show: boolean;
@@ -37,10 +38,13 @@
         proxyRestrictionTiers: [{ required: true, message: t('代理层级不能为空'), trigger: ['blur', 'change'], type: 'number' }],
     };
 
+    const agentInfoShow = ref(false);
+    const list = ref({});
     const postData = async () => {
         setModalLoading(true);
         try {
-            await addAgent({ params: params.value });
+            const { datas } = await addAgent({ params: params.value });
+            list.value = datas;
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
             emit('getData');
             showModal.value = false;
@@ -48,6 +52,7 @@
             setModalLoading(false);
         }
     };
+
     const handleInit = () => {
         if (props.curItemdetail.id) {
             params.value = {
@@ -113,5 +118,6 @@
             </n-form-item>
             <span class="text-12 color-#ed1324">{{ $t('代理层级：0表示无限级，数字代表层级数') }}</span>
         </CustomForm>
+        <agentInfo v-model:show="agentInfoShow" :list="list" />
     </CustomModal>
 </template>
