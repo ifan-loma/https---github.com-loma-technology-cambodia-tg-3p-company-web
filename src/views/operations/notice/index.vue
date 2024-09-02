@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NSpace, NButton, NTag } from 'naive-ui';
-    import { TheIcon, IconButton, CustomInput } from '@/components/custom/index';
+    import { deleteMerchantAnnouncementConfig, getMerchantAnnouncementConfigByCriteria, updateMerchantAnnouncementConfigStatus } from '@/api';
+    import { CustomInput, IconButton, TheIcon } from '@/components/custom/index';
+    import { useLangLabel, useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
-    import { useList, useLangLabel } from '@/hooks';
-    import { getMerchantAnnouncementConfigByCriteria, deleteMerchantAnnouncementConfig, updateMerchantAnnouncementConfigStatus } from '@/api';
 
     const { t } = useI18n();
 
@@ -45,7 +45,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchantAnnouncementConfig,
-                text: '确定删除该公告',
+                text: '此操作将删除该公告，是否继续',
                 successText: '操作成功',
             },
         ],
@@ -56,7 +56,7 @@
         if (status) {
             const dialog = window.$dialog?.success({
                 title: t('提示'),
-                content: t('确定要上架吗') + '?',
+                content: t('此操作将上架该公告，是否继续') + '?',
                 positiveText: t('确定'),
                 negativeText: t('取消'),
                 onPositiveClick: async () => {
@@ -73,7 +73,7 @@
         } else {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
-                content: t('确定要下架吗') + '?',
+                content: t('此操作将下架该公告，是否继续') + '?',
                 positiveText: t('确定'),
                 negativeText: t('取消'),
                 onPositiveClick: async () => {
@@ -91,21 +91,6 @@
     };
 
     const columns = computed(() => {
-        // const dynamicColumns = langStore.languageLabelList?.map(item => {
-        //     return {
-        //         title: t(item.languageName) + ' ' + t('标题'),
-        //         key: item.languageCode,
-        //         align: 'center',
-        //         width: 150,
-        //         ellipsis: {
-        //             tooltip: true,
-        //         },
-        //         render(row: any) {
-        //             const languageDetails = row.detailsList.find(detail => detail.languageCode === item.languageCode);
-        //             return <NSpace justify="center">{languageDetails ? languageDetails.messageTitle : '-'}</NSpace>;
-        //         },
-        //     };
-        // });
         const actions = [
             {
                 title: t('语种'),
@@ -122,18 +107,6 @@
                 align: 'center',
                 width: 200,
             },
-            // {
-            //     title: t('内容'),
-            //     key: 'content',
-            //     align: 'center',
-            //     width: 200,
-            //     ellipsis: {
-            //         tooltip: true,
-            //     },
-            //     render(row) {
-            //         return row.content.replace(/<[^>]*>/g, '');
-            //     },
-            // },
             {
                 title: t('状态'),
                 key: 'status',
@@ -159,13 +132,13 @@
             },
 
             {
-                title: t('最后更新时间'),
+                title: t('更新时间'),
                 key: 'updatedTime',
                 width: 200,
                 align: 'center',
             },
             {
-                title: t('最后更新人'),
+                title: t('更新人'),
                 key: 'updatedBy',
                 width: 150,
                 align: 'center',
@@ -188,16 +161,6 @@
                 render(row) {
                     return (
                         <NSpace justify="center">
-                            <IconButton
-                                text={t('查看')}
-                                auth="detail"
-                                icon="ant-design:folder-view-outlined"
-                                type="warning"
-                                onClick={() => {
-                                    detailMode.value = true;
-                                    handleShowModal(row);
-                                }}
-                            />
                             <IconButton
                                 text={t('编辑')}
                                 icon="ant-design:edit-outlined"
@@ -288,5 +251,3 @@
         <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" :detailMode="detailMode" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

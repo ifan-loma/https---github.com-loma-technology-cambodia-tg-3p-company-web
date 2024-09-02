@@ -1,16 +1,7 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-04 16:28:09
- * @LastEditors: your name
- * @LastEditTime: 2024-05-28 11:38:54
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\vipConfig\index.vue
--->
 <script lang="tsx" setup>
     import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
-    import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
-
     import usePermission from '@/hooks/usePermission';
+    import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
@@ -26,14 +17,13 @@
         upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入升级奖励打码倍率') }],
     };
 
-    const searchFrom = ref<Request_API.getVipManageconfigParams>({
+    const searchFrom = ref({
         dailyRewardMultiplier: 0,
         degradeDuePeriod: 0,
         upgradeRewardMultiplier: 0,
         displayToggle: 0,
+        rules: [] as any[],
     });
-
-    const languageList = ref<Request_API.languageListType[]>([]);
 
     const createColumns = ({
         handleUpdateValue,
@@ -224,8 +214,10 @@
             searchFrom.value.dailyRewardMultiplier = res.datas.dailyRewardMultiplier;
             searchFrom.value.upgradeRewardMultiplier = res.datas.upgradeRewardMultiplier;
             tableData.value = res.datas.configurations;
-            languageList.value = res.datas.rules;
+            searchFrom.value.rules = res.datas.rules;
             searchFrom.value.displayToggle = res.datas.displayToggle;
+
+            console.log(searchFrom.value);
         } catch (error) {
             console.error(error);
         } finally {
@@ -246,16 +238,13 @@
     const updateData = async () => {
         btnLoading.value = true;
         try {
-            languageList.value.forEach(item => {
-                item.isRequired = true;
-            });
             await updateVipManagementConfig({
                 params: {
                     configurations: tableData.value,
                     degradeDuePeriod: searchFrom.value.degradeDuePeriod,
                     dailyRewardMultiplier: searchFrom.value.dailyRewardMultiplier,
                     upgradeRewardMultiplier: searchFrom.value.upgradeRewardMultiplier,
-                    rules: languageList.value,
+                    rules: searchFrom.value.rules,
                     displayToggle: searchFrom.value.displayToggle,
                 },
             });
@@ -266,6 +255,11 @@
         }
     };
 
+    const readonly = ref(false);
+
+    const getEditorData = (val: string, index: number) => {
+        searchFrom.value.rules[index].content = val;
+    };
     onMounted(() => {
         getData();
     });
@@ -331,22 +325,38 @@
                 </div>
             </n-space>
             <n-form-item
-                :label="item.languageName + '：'"
+                :label="item.languageName"
                 require-mark-placement="left"
+                :show-feedback="false"
                 label-placement="top"
                 label-width="100"
-                v-for="(item, index) in languageList"
+                v-for="(item, index) in searchFrom.rules"
                 :key="index">
-                <CustomEditor v-model:value="item.content" />
+                <template #label>
+                    <div class="flex items-center my-15">
+                        <n-avatar :src="item.languageIcon" size="small" round />
+                        <span class="ml-8 font-700">{{ item.languageName }}</span>
+                    </div>
+                </template>
+                <div class="flex-col">
+                    <CustomEditor :richData="item.content" @getData="value => getEditorData(value, index)" :readonly="readonly" />
+                    <n-divider class="!mb-0" v-if="index < searchFrom.rules.length - 1"></n-divider>
+                </div>
             </n-form-item>
-            <n-form-item>
+            <div class="w-100% flex justify-center my-30">
                 <n-button type="info" @click="saveConfig" :loading="btnLoading" v-auth="'save'">
                     <template #icon>
                         <TheIcon icon="ant-design:save-outlined" :size="16" />
                     </template>
                     {{ $t('保存配置') }}
                 </n-button>
-            </n-form-item>
+            </div>
         </n-form>
     </CommonPage>
 </template>
+
+<style lang="scss" scoped>
+    :deep(.w-e-full-screen-container) {
+        z-index: 99999 !important;
+    }
+</style>
