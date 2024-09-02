@@ -122,21 +122,6 @@
                 return PAYMENTTYPE.value[row.paymentType];
             },
         },
-
-        // {
-        //     title: t('通道状态'),
-        //     key: 'isEnabled',
-        //     align: 'center',
-        //     render(row) {
-        //         return (
-        //             <NSpace justify="center">
-        //                 <NSwitch value={!!row.isEnabled} onUpdateValue={() => updateIsEmabled(row)}>
-        //                     {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
-        //                 </NSwitch>
-        //             </NSpace>
-        //         );
-        //     },
-        // },
         {
             title: t('存款状态'),
             key: 'depositStatus',
