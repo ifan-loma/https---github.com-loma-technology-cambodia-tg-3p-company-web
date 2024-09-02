@@ -1,11 +1,13 @@
 <script lang="tsx" setup>
-    import { payerList, updatePayerStatus } from '@/api';
+    import { queryPayerConfig, queryPayerList, updatePayerStatus } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { useList, usePayerList } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import payerConfigModel from './component/payerConfig/index.vue';
 
     const { t } = useI18n();
 
+    const { payerList } = usePayerList();
     const params = ref({
         pageNum: 1, //Current page | 当前页
         pageSize: 20, //Quantity per page | 每页条数
@@ -23,7 +25,7 @@
 
     const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, getData } = useList({
         params,
-        queryMethod: payerList,
+        queryMethod: queryPayerList,
     });
 
     const handleStatus = (row: any, paymentType: number) => {
@@ -64,33 +66,6 @@
         }) as DialogReactive;
     };
 
-    // //支付通道启用/禁用
-    // const updateIsEmabled = (row: any) => {
-    //     const type = row.isEnabled ? 'error' : 'success';
-    //     const tipsMessage = row.isEnabled ? t('此操作将禁用该通道, 是否继续') + '?' : t('此操作将启用该通道, 是否继续') + '?';
-    //     const dialog = window.$dialog?.[type]({
-    //         title: t('提示'),
-    //         content: tipsMessage,
-    //         positiveText: t('确定'),
-    //         negativeText: t('取消'),
-    //         onPositiveClick: async () => {
-    //             dialog.loading = true;
-    //             try {
-    //                 await updatePayChannel({
-    //                     params: {
-    //                         id: row.id,
-    //                         isEnabled: !row.isEnabled,
-    //                     },
-    //                 });
-    //                 getData();
-    //                 window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-    //             } finally {
-    //                 dialog.loading = false;
-    //             }
-    //         },
-    //     }) as DialogReactive;
-    // };
-
     const PAYMENTTYPE = ref({
         1: t('存款'),
         2: t('取款'),
@@ -103,6 +78,15 @@
             key: 'orderSort',
             align: 'center',
             width: 60,
+        },
+        {
+            title: t('图标'),
+            key: 'payerIcon',
+            align: 'center',
+            width: 120,
+            render(row: any) {
+                return <NAvatar src={row.payerIcon} round size={22}></NAvatar>;
+            },
         },
         {
             title: t('支付商名称'),
@@ -156,8 +140,8 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton type="primary" size="small" loading={row.loading2} dashed onClick={() => config(row)}>
-                        {{ default: () => t('前往配置') }}
+                    <NButton type="primary" size="small" loading={row.loading3} dashed onClick={() => payerConfig(row)}>
+                        {{ default: () => t('前往配置'), icon: () => <TheIcon icon="icon-park-outline:config" /> }}
                     </NButton>
                 );
             },
@@ -165,11 +149,37 @@
     ];
 
     //支付商配置
-    const smsShow = ref(false);
-    const smsDataList = ref<any>({});
-    const config = (row: any) => {
-        smsShow.value = true;
-        smsDataList.value = row;
+    const payerShow = ref(false);
+    const payerDataList = ref<any[]>([]);
+    const providerIds = ref<any[]>([]);
+    const payerConfig = (row: any) => {
+        providerIds.value = [];
+        providerIds.value.push(row.providerId);
+
+        payerDataList.value = [];
+        payerDataList.value = payerList.value && payerList.value.filter(item => providerIds.value.includes(item.id));
+        providerIds.value &&
+            providerIds.value.forEach(async (item: any, index: number) => {
+                try {
+                    row.loading3 = true;
+                    const { datas } = await queryPayerConfig({
+                        params: {
+                            merchantId: row.merchantId,
+                            providerId: item,
+                        },
+                    });
+
+                    payerDataList.value[index].config = datas;
+                    payerDataList.value[index].merchantId = row.merchantId;
+                    payerDataList.value[index].loading = row.loading;
+
+                    payerShow.value = true;
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    row.loading3 = false;
+                }
+            });
     };
 </script>
 
@@ -202,6 +212,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <smsConfig v-model:show="smsShow" :dataList="smsDataList" />
+        <payerConfigModel v-model:show="payerShow" :dataList="payerDataList" />
     </CommonPage>
 </template>

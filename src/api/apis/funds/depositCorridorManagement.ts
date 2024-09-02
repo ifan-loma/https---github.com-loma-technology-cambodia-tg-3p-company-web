@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-05-28 10:18:58
- * @LastEditors: your name
- * @LastEditTime: 2024-07-31 14:10:28
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\fundsManagement\depositCorridorManagement.ts
- */
 import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
