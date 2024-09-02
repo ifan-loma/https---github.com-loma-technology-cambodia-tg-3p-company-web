@@ -108,6 +108,15 @@
         }
     };
 
+    const replaceIcon = (type, item: any) => {
+        params.value.list.forEach((listItem: any) => {
+            type === 'app'
+                ? (listItem.gameImgApp = item.gameImgApp)
+                : type === 'pc'
+                ? (listItem.gameImgPc = item.gameImgPc)
+                : (listItem.gameLog = item.gameLog);
+        });
+    };
     watch(
         () => showModal.value,
         n => {
@@ -186,7 +195,7 @@
                             </p>
                         </div>
                     </n-space>
-                    <n-grid :cols="3">
+                    <n-grid :cols="2">
                         <n-form-item-gi
                             :label="item.languageName"
                             v-for="(item, index) in params.list"
@@ -205,6 +214,17 @@
                                     :path="`list[${index}].gameLog`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('游戏Logo') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameLog" type="info" @click="replaceIcon('logo', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameLog" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
@@ -218,6 +238,17 @@
                                     :path="`list[${index}].gameImgPc`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('PC游戏图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameImgPc" type="info" @click="replaceIcon('pc', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameImgPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
@@ -231,6 +262,17 @@
                                     :path="`list[${index}].gameImgApp`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('移动端游戏图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameImgApp" type="info" @click="replaceIcon('app', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameImgApp" @finish="validate" />
                                 </n-form-item>
                             </div>

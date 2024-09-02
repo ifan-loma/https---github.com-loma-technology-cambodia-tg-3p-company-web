@@ -69,6 +69,12 @@
         }
     };
 
+    const replaceIcon = (type, item: any) => {
+        params.value.list.forEach((listItem: any) => {
+            type === 'app' ? (listItem.iconApp = item.iconPc) : (listItem.iconPc = item.iconPc);
+        });
+    };
+
     watch(
         () => showModal.value,
         n => {
@@ -123,7 +129,7 @@
                             </p>
                         </div>
                     </n-space>
-                    <n-grid :cols="4">
+                    <n-grid :cols="3">
                         <n-form-item-gi
                             :label="item.languageName"
                             v-for="(item, index) in params.list"
@@ -142,6 +148,17 @@
                                         message: `${item.languageName}-${$t('分类图标不能为空')}`,
                                         trigger: ['input', 'blur'],
                                     }">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ 'PC' + $t('分类图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.iconPc" type="info" @click="replaceIcon('pc', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.iconPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
@@ -155,6 +172,17 @@
                                         message: `${item.languageName}-${$t('分类图标不能为空')}`,
                                         trigger: ['input', 'blur'],
                                     }">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ 'APP' + $t('分类图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.iconApp" type="info" @click="replaceIcon('app', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.iconApp" @finish="validate" />
                                 </n-form-item>
                             </div>
