@@ -23,6 +23,7 @@
         id: undefined,
         gameVenueName: undefined,
         gameCategoryId: undefined,
+        updateGameCategoryId: undefined,
         sort: 1,
         popularSort: 1,
         isEnabled: 0,
@@ -55,6 +56,14 @@
         sort: [{ type: 'number', message: t('排序值不能为空'), trigger: ['blur', 'input'] }],
         popularSort: [{ type: 'number', message: t('热门排序值不能为空'), trigger: ['blur', 'input'] }],
         gameCategoryId: [{ type: 'number', required: true, trigger: ['blur', 'input'], message: t('请选择游戏分类') }],
+        updateGameCategoryId: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('please_select_game_category'),
+            },
+        ],
     };
 
     const postData = async () => {
@@ -73,6 +82,7 @@
     const handleInit = () => {
         generateParams();
         params.value.oneClickModification = 1;
+        params.value.updateGameCategoryId = params.value.gameCategoryId;
         params.value.list = [];
         languageList.value.forEach(item => {
             params.value.list.push({
@@ -131,9 +141,9 @@
                     </n-grid>
                 </n-card>
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="gameCategoryId">
+                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="updateGameCategoryId">
                         <n-select
-                            v-model:value="params.gameCategoryId"
+                            v-model:value="params.updateGameCategoryId"
                             label-field="categoryName"
                             value-field="gameCategoriesId"
                             :options="(allGameCategoryList as [])" />
