@@ -8,11 +8,13 @@
         getrolesDropDownBox,
         putMerchantupdateStatus,
         queryAllActivityList,
+        queryPayerConfig,
         resetPassword,
         updateIpWhiteSwitch,
     } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import payerConfigModel from '@/views/payer/list/component/payerConfig/index.vue';
     import { NAvatar, NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
@@ -184,6 +186,21 @@
                     </NButton>
                 ) : (
                     t('暂无')
+                );
+            },
+        },
+        {
+            title: t('payment_channel'),
+            key: 'providerIds',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return row.providerIds && row.providerIds.length ? (
+                    <NButton v-auth="merchantList:config" type="primary" size="small" loading={row.loading3} dashed onClick={() => payerConfig(row)}>
+                        {{ default: () => t('go_to') }}
+                    </NButton>
+                ) : (
+                    t('none')
                 );
             },
         },
@@ -450,6 +467,36 @@
         });
     };
 
+    //支付商配置
+    const payerShow = ref(false);
+    const payerDataList = ref<any[]>([]);
+    const payerConfig = (row: any) => {
+        payerDataList.value = [];
+        payerDataList.value = payerList.value && payerList.value.filter(item => row.providerIds.includes(item.id));
+        row.providerIds &&
+            row.providerIds.forEach(async (item: any, index: number) => {
+                try {
+                    row.loading3 = true;
+                    const { datas } = await queryPayerConfig({
+                        params: {
+                            merchantId: row.merchantId,
+                            providerId: item,
+                        },
+                    });
+
+                    payerDataList.value[index].config = datas;
+                    payerDataList.value[index].merchantId = row.merchantId;
+                    payerDataList.value[index].loading = row.loading;
+
+                    payerShow.value = true;
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    row.loading3 = false;
+                }
+            });
+    };
+
     const activityList = ref<any[]>([]);
     const getAllActivityList = async () => {
         try {
@@ -533,6 +580,7 @@
             :roleList="roleList"
             :merchantList="merchantList" />
         <SmsConfigModel v-model:show="smsShow" :dataList="smsDataList" />
+        <payerConfigModel v-model:show="payerShow" :dataList="payerDataList" />
     </CommonPage>
 </template>
 
