@@ -36,6 +36,7 @@
         languageCode: '',
         oneClickModification: 1,
         list: [] as any[],
+        rate: 0,
     };
 
     const { t } = useI18n();
@@ -150,17 +151,20 @@
                     </n-grid>
                 </n-card>
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="updateGameCategoryId">
+                    <n-form-item-gi :span="6" :label="$t('所属分类')" path="updateGameCategoryId">
                         <n-select
                             v-model:value="params.updateGameCategoryId"
                             label-field="categoryName"
                             value-field="gameCategoriesId"
                             :options="(allGameCategoryList as [])" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏编码')" path="gameVenueCode">
+                    <n-form-item-gi :span="6" :label="$t('费率')" path="updateGameCategoryId">
+                        <NInputNumber v-model:value="params.rate" :min="0" precision="2"></NInputNumber>
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="6" :label="$t('游戏编码')" path="gameVenueCode">
                         <n-input disabled v-model:value="params.gameVenueCode" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏模式')" path="gameMode">
+                    <n-form-item-gi :span="6" :label="$t('游戏模式')" path="gameMode">
                         <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
                             <n-space>
                                 <n-radio :value="false">{{ $t('大厅') }}</n-radio>
