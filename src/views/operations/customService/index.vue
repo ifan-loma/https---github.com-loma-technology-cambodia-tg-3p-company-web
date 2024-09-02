@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { getfindCustomerService, postDeleteCustomerservice, postupdateStatusCustomerservice } from '@/api';
-    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
-    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
@@ -121,7 +121,7 @@
             width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.logo}></CustomImage>;
+                return <NAvatar src={row.logo} size={32} round></NAvatar>;
             },
         },
 
