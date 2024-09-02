@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
-    import { useLangStore } from '@/store';
     import { createMerchantAnnouncementConfig, updateMerchantAnnouncementConfig } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { useLangStore } from '@/store';
+    import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -91,8 +91,8 @@
 
     const recipientType = [
         { value: 0, label: t('全部') },
-        { value: 7, label: t('会员') },
-        { value: 6, label: t('代理') },
+        { value: 1, label: t('会员') },
+        { value: 2, label: t('代理') },
     ];
 </script>
 <template>
