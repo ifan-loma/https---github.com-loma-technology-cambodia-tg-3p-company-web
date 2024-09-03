@@ -36,9 +36,11 @@
         languageCode: '',
         oneClickModification: 1,
         list: [] as any[],
+        rate: 0,
     };
 
     const { t } = useI18n();
+    const CustomuploadRef = ref();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('编辑游戏场馆')],
@@ -108,6 +110,12 @@
         }
     };
 
+    const clearImg = () => {
+        CustomuploadRef.value.forEach((item: any) => {
+            item.clean();
+        });
+    };
+
     const replaceIcon = (type, item: any) => {
         params.value.list.forEach((listItem: any) => {
             type === 'app'
@@ -150,17 +158,20 @@
                     </n-grid>
                 </n-card>
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="updateGameCategoryId">
+                    <n-form-item-gi :span="6" :label="$t('所属分类')" path="updateGameCategoryId">
                         <n-select
                             v-model:value="params.updateGameCategoryId"
                             label-field="categoryName"
                             value-field="gameCategoriesId"
                             :options="(allGameCategoryList as [])" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏编码')" path="gameVenueCode">
+                    <n-form-item-gi :span="6" :label="$t('费率')" path="updateGameCategoryId">
+                        <NInputNumber v-model:value="params.rate" :min="0" precision="2"></NInputNumber>
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="6" :label="$t('游戏编码')" path="gameVenueCode">
                         <n-input disabled v-model:value="params.gameVenueCode" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏模式')" path="gameMode">
+                    <n-form-item-gi :span="6" :label="$t('游戏模式')" path="gameMode">
                         <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
                             <n-space>
                                 <n-radio :value="false">{{ $t('大厅') }}</n-radio>
@@ -193,6 +204,7 @@
                             <p>
                                 {{ $t('图片大小比例为1:1') }}
                             </p>
+                            <n-button type="primary" @click="clearImg">{{ $t('一键清除') }}</n-button>
                         </div>
                     </n-space>
                     <n-grid :cols="2">
@@ -225,7 +237,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameLog" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameLog" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
                                     :rule="{
@@ -249,7 +261,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameImgPc" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameImgPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
                                     :rule="{
@@ -273,7 +285,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameImgApp" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameImgApp" @finish="validate" />
                                 </n-form-item>
                             </div>
                         </n-form-item-gi>

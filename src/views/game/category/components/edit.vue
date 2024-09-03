@@ -26,6 +26,7 @@
     };
 
     const { t } = useI18n();
+    const CustomuploadRef = ref<any[]>([]);
 
     const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
     const { formRef, submit, validate } = useCustomForm();
@@ -72,6 +73,12 @@
     const replaceIcon = (type, item: any) => {
         params.value.list.forEach((listItem: any) => {
             type === 'app' ? (listItem.iconApp = item.iconPc) : (listItem.iconPc = item.iconPc);
+        });
+    };
+
+    const clearImg = () => {
+        CustomuploadRef.value.forEach((item: any) => {
+            item.clean();
         });
     };
 
@@ -127,6 +134,7 @@
                             <p>
                                 {{ $t('图片大小比例为1:1') }}
                             </p>
+                            <n-button type="primary" @click="clearImg">{{ $t('一键清除') }}</n-button>
                         </div>
                     </n-space>
                     <n-grid :cols="3">
@@ -159,7 +167,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.iconPc" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.iconPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
                                     class="w-40%"
@@ -183,7 +191,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.iconApp" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.iconApp" @finish="validate" />
                                 </n-form-item>
                             </div>
                         </n-form-item-gi>

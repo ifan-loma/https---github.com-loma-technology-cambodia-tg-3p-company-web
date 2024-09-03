@@ -98,6 +98,11 @@
         return flag;
     };
 
+    const clean = () => {
+        fileList.value = [];
+        emit('update:src', '');
+    };
+
     watchEffect(() => {
         if (props.src) {
             fileList.value = [
@@ -109,6 +114,10 @@
                 },
             ];
         }
+    });
+
+    defineExpose({
+        clean,
     });
 </script>
 
