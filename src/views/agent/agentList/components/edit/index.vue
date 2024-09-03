@@ -12,6 +12,7 @@
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
+        (e: 'agentList', datas: any): void;
     }
 
     const PARAMS = {
@@ -40,14 +41,16 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            await addAgent({ params: params.value });
+            const { datas } = await addAgent({ params: params.value });
             window.$notification?.success({ title: t('操作成功'), duration: 1000 });
-            emit('getData');
             showModal.value = false;
+            emit('getData');
+            emit('agentList', datas);
         } finally {
             setModalLoading(false);
         }
     };
+
     const handleInit = () => {
         if (props.curItemdetail.id) {
             params.value = {

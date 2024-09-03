@@ -64,7 +64,7 @@
             },
         },
         {
-            title: t('赠送金额 （¥）'),
+            title: t('报名费'),
             key: 'entryFee',
             width: 200,
             align: 'center',
@@ -72,15 +72,15 @@
                 return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
             },
         },
-        {
-            title: t('报名奖励金币'),
-            key: 'enrolmentRewards',
-            width: 200,
-            align: 'center',
-            render(row: any) {
-                return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
-            },
-        },
+        // {
+        //     title: t('报名奖励金币'),
+        //     key: 'enrolmentRewards',
+        //     width: 200,
+        //     align: 'center',
+        //     render(row: any) {
+        //         return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
+        //     },
+        // },
         {
             title: t('奖金打码倍率 （倍数）'),
             key: 'magnification',

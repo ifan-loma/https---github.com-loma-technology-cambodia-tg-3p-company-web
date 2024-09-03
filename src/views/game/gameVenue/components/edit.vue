@@ -23,6 +23,7 @@
         id: undefined,
         gameVenueName: undefined,
         gameCategoryId: undefined,
+        updateGameCategoryId: undefined,
         sort: 1,
         popularSort: 1,
         isEnabled: 0,
@@ -35,6 +36,7 @@
         languageCode: '',
         oneClickModification: 1,
         list: [] as any[],
+        rate: 0,
     };
 
     const { t } = useI18n();
@@ -55,6 +57,14 @@
         sort: [{ type: 'number', message: t('排序值不能为空'), trigger: ['blur', 'input'] }],
         popularSort: [{ type: 'number', message: t('热门排序值不能为空'), trigger: ['blur', 'input'] }],
         gameCategoryId: [{ type: 'number', required: true, trigger: ['blur', 'input'], message: t('请选择游戏分类') }],
+        updateGameCategoryId: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('please_select_game_category'),
+            },
+        ],
     };
 
     const postData = async () => {
@@ -73,6 +83,7 @@
     const handleInit = () => {
         generateParams();
         params.value.oneClickModification = 1;
+        params.value.updateGameCategoryId = params.value.gameCategoryId;
         params.value.list = [];
         languageList.value.forEach(item => {
             params.value.list.push({
@@ -98,6 +109,15 @@
         }
     };
 
+    const replaceIcon = (type, item: any) => {
+        params.value.list.forEach((listItem: any) => {
+            type === 'app'
+                ? (listItem.gameImgApp = item.gameImgApp)
+                : type === 'pc'
+                ? (listItem.gameImgPc = item.gameImgPc)
+                : (listItem.gameLog = item.gameLog);
+        });
+    };
     watch(
         () => showModal.value,
         n => {
@@ -131,17 +151,20 @@
                     </n-grid>
                 </n-card>
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="8" :label="$t('所属分类')" path="gameCategoryId">
+                    <n-form-item-gi :span="6" :label="$t('所属分类')" path="updateGameCategoryId">
                         <n-select
-                            v-model:value="params.gameCategoryId"
+                            v-model:value="params.updateGameCategoryId"
                             label-field="categoryName"
                             value-field="gameCategoriesId"
                             :options="(allGameCategoryList as [])" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏编码')" path="gameVenueCode">
+                    <n-form-item-gi :span="6" :label="$t('费率')" path="updateGameCategoryId">
+                        <NInputNumber v-model:value="params.rate" :min="0" precision="2"></NInputNumber>
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="6" :label="$t('游戏编码')" path="gameVenueCode">
                         <n-input disabled v-model:value="params.gameVenueCode" />
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('游戏模式')" path="gameMode">
+                    <n-form-item-gi :span="6" :label="$t('游戏模式')" path="gameMode">
                         <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
                             <n-space>
                                 <n-radio :value="false">{{ $t('大厅') }}</n-radio>
@@ -176,7 +199,7 @@
                             </p>
                         </div>
                     </n-space>
-                    <n-grid :cols="3">
+                    <n-grid :cols="2">
                         <n-form-item-gi
                             :label="item.languageName"
                             v-for="(item, index) in params.list"
@@ -195,6 +218,17 @@
                                     :path="`list[${index}].gameLog`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('游戏Logo') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameLog" type="info" @click="replaceIcon('logo', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameLog" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
@@ -208,6 +242,17 @@
                                     :path="`list[${index}].gameImgPc`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('PC游戏图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameImgPc" type="info" @click="replaceIcon('pc', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameImgPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
@@ -221,6 +266,17 @@
                                     :path="`list[${index}].gameImgApp`"
                                     label-placement="top"
                                     label-align="left">
+                                    <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
+                                        <span class="mr-10">{{ $t('移动端游戏图标') }}</span>
+                                        <n-tooltip>
+                                            <template #trigger>
+                                                <n-button size="small" :disabled="!item.gameImgApp" type="info" @click="replaceIcon('app', item)">
+                                                    {{ $t('填充') }}
+                                                </n-button>
+                                            </template>
+                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                        </n-tooltip>
+                                    </template>
                                     <Customupload v-model:src="item.gameImgApp" @finish="validate" />
                                 </n-form-item>
                             </div>

@@ -27,6 +27,7 @@
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
+                    languageIcon: item.languageIcon,
                     detail: detailsValue,
                 };
             });
@@ -35,6 +36,7 @@
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
+                    languageIcon: item.languageIcon,
                     detail: '',
                 };
             });
@@ -57,28 +59,39 @@
         },
     );
 
-    const blur = () => {
-        formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
+    const readonly = ref(false);
+    const getEditorData = (val: string, index: number) => {
+        params.value.activeDetails[index].detail = val;
     };
 </script>
 
 <template>
-    <n-card :title="$t('活动详情')" class="flex-1 p-5 max-w-1000 h-100%">
-        <CustomForm :model="params" ref="formRef">
-            <template v-for="(item, index) in params.activeDetails" :key="index">
+    <CustomForm :model="params" ref="formRef">
+        <template v-for="(item, index) in params.activeDetails" :key="index">
+            <n-card class="mb-15">
+                <template #header>
+                    <div class="flex items-center my-15">
+                        <n-avatar :src="item.languageIcon" size="small" round />
+                        <span class="ml-8 font-700">{{ item.languageName }}</span>
+                    </div>
+                </template>
                 <n-form-item
-                    :label="item.languageName"
+                    :label="$t('活动详情')"
                     :path="`activeDetails[${index}].detail`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
                         message: `${item.languageName}${$t('活动详情不能为空')}`,
                         trigger: ['input', 'blur'],
                     }">
-                    <CustomEditor v-model:value="item.detail" @blur="blur" />
+                    <CustomEditor :richData="item.detail" @getData="value => getEditorData(value, index)" :readonly="readonly" />
                 </n-form-item>
-            </template>
-        </CustomForm>
-    </n-card>
+            </n-card>
+        </template>
+    </CustomForm>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+    :deep(.w-e-full-screen-container) {
+        z-index: 9999 !important;
+    }
+</style>

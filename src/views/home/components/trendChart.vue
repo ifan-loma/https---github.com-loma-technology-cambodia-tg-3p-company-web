@@ -270,5 +270,3 @@
         </n-grid>
     </div>
 </template>
-
-<style lang="scss" scoped></style>

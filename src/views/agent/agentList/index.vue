@@ -1,17 +1,9 @@
-<!--
- * @Author: your name
- * @Date: 2024-07-31 14:39:35
- * @LastEditors: your name
- * @LastEditTime: 2024-08-06 13:50:34
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\agent\agentList\index.vue
--->
 <script lang="tsx" setup>
     import { queryPageAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { Edit, password, transfer } from './components';
+    import { Edit, agentInfo, password, transfer } from './components';
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
@@ -237,6 +229,8 @@
     };
 
     //新增代理和编辑
+    const agentInfoShow = ref(false);
+    const list = ref<any[]>([]);
     const handleShowModal = (row?: any) => {
         if (row) {
             curItemdetail.value = row;
@@ -244,6 +238,12 @@
             curItemdetail.value = {};
         }
         showModel.value = true;
+    };
+
+    const agentList = (datas: any) => {
+        console.log(datas);
+        list.value = datas;
+        agentInfoShow.value = true;
     };
 
     //修改代理状态
@@ -333,8 +333,9 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
-        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" />
+        <Edit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" :proxymodeList="proxymodeList" @agentList="agentList" />
         <password v-model:show="pasShow" :password="newPassword" />
         <transfer :curItemdetail="curItemdetail" v-model:show="transferAgentShow" @getData="getData" />
+        <agentInfo v-model:show="agentInfoShow" :list="list" />
     </CommonPage>
 </template>

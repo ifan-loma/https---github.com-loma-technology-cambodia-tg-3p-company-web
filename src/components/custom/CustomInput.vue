@@ -33,8 +33,8 @@
 
 <template>
     <n-input v-bind="props" v-model:value="inpValue" @blur="blur" clearable>
-        <template #[slotName] v-for="(slot, slotName) in slots">
-            <slot :name="slotName" />
+        <template #[slotName] v-for="(slot, slotName) in slots" :key="slotName">
+            <slot :name="slotName" :slot="slot" />
         </template>
     </n-input>
 </template>

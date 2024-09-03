@@ -91,6 +91,12 @@
             align: 'center',
         },
         {
+            title: t('费率') + '%',
+            key: 'rate',
+            width: 100,
+            align: 'center',
+        },
+        {
             title: 'PC' + t('游戏图标'),
             key: 'gameImgPc',
             width: 150,
