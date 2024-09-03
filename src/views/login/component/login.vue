@@ -4,10 +4,10 @@
     import { usePermissionStore, useUserStore } from '@/store';
 
     import TypeIt from '@/components/ReTypeit';
-    import { addDynamicRoutes } from '@/router';
+import { addDynamicRoutes } from '@/router';
 
     import { useLoading } from '@/hooks';
-    import Motion from '../motion';
+import Motion from '../motion';
 
     interface Emits {
         (e: 'switchComponent', val: number): void;
@@ -27,9 +27,9 @@
     const query = route.query;
 
     const loginInfo = ref<Request_API.loginParams>({
-        username: 'M18',
-        password: 'ofrif204',
-        merchantCode: 'M36871',
+        username: 'M09',
+        password: 'gmguk9wr',
+        merchantCode: 'M68134',
         grantType: 'password',
         accountType: 'MERCHANT',
         deviceId: userStore.deviceId,

@@ -220,5 +220,3 @@
         </n-drawer-content>
     </n-drawer>
 </template>
-
-<style lang="scss" scoped></style>

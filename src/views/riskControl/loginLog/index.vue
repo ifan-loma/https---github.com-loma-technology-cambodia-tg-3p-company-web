@@ -1,19 +1,15 @@
 <script lang="ts" setup>
-    import { type DataTableColumns, NButton } from 'naive-ui';
-
-    import { getToday, getYesterday, getMonth, getLastMonth } from '@/utils';
-
-    import { useLoading, useList } from '@/hooks';
-
     import { postLoginLogs } from '@/api';
-
-    import TheIcon from '@/components/custom/TheIcon.vue';
+    import { useList, useLoading } from '@/hooks';
+    import { getLastMonth, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    import { NButton, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
     const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
     const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
     const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
     const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
+    const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
 
     const dataType = ref('today');
 
@@ -80,6 +76,9 @@
             case 'yesterday':
                 getYesterdayDate();
                 break;
+            case 'week':
+                getWeekDate();
+                break;
             case 'month':
                 getMonthDate();
                 break;
@@ -115,6 +114,21 @@
             dataType.value = 'yesterday';
         } finally {
             setYesterdayLoading(false);
+        }
+    };
+
+    const getWeekDate = async () => {
+        params.value.loginStartDate = getWeek().startDate;
+        params.value.loginEndDate = getWeek().endDate;
+        range.value = [];
+        range.value[0] = getWeek().startTime;
+        range.value[1] = getWeek().endTime;
+        setWeekLoading(true);
+        try {
+            await getData();
+            dataType.value = 'week';
+        } finally {
+            setWeekLoading(false);
         }
     };
 
@@ -173,7 +187,8 @@
             <n-form-item :label="$t('登录时间')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('开始日期')"
                     :end-placeholder="$t('结束日期')"
                     @update:formatted-value="handleupdateRange" />
@@ -189,6 +204,12 @@
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
                 {{ $t('昨日') }}
+            </n-button>
+            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
+                <template #icon>
+                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
+                </template>
+                {{ $t('本周') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
                 <template #icon>
@@ -219,5 +240,3 @@
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
