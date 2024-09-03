@@ -1,0 +1,3 @@
+const enlang = {};
+
+export { enlang };

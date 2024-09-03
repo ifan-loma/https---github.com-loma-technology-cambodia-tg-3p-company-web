@@ -1,0 +1,3 @@
+const zhlang = {};
+
+export { zhlang };

@@ -15,9 +15,8 @@ import { setupRouter } from './router';
 
 import { MotionPlugin } from '@vueuse/motion';
 
-import { i18n, setupI18n } from './locales';
+import { setupI18n, loadLocaleMessages } from './locales';
 
-import { getTanslateMessages } from '@/api';
 import { setupNaiveDiscreteApi } from './utils';
 
 async function setupApp() {
@@ -32,22 +31,26 @@ async function setupApp() {
     await setupRouter(app);
 
     setupGlobDirectives(app);
-    try {
-        const getLoacalMessages = async () => {
-            try {
-                const { datas } = await getTanslateMessages();
-                Object.keys(datas).forEach(item => {
-                    i18n.global.setLocaleMessage(item, datas[item as keyof typeof datas]);
-                });
-                app.mount('#app');
-            } catch (error) {
-                app.mount('#app');
-            }
-        };
-        getLoacalMessages();
-    } catch (err) {
-        console.error(err);
-    }
+
+    await loadLocaleMessages().then(() => {
+        app.mount('#app');
+    });
+    // try {
+    //     const getLoacalMessages = async () => {
+    //         try {
+    //             const { datas } = await getTanslateMessages();
+    //             Object.keys(datas).forEach(item => {
+    //                 i18n.global.setLocaleMessage(item, datas[item as keyof typeof datas]);
+    //             });
+    //             app.mount('#app');
+    //         } catch (error) {
+    //             app.mount('#app');
+    //         }
+    //     };
+    //     getLoacalMessages();
+    // } catch (err) {
+    //     console.error(err);
+    // }
 }
 
 setupApp();
