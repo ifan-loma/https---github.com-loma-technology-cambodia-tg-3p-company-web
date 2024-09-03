@@ -127,7 +127,7 @@
                     }">
                     <n-input-number v-model:value="params.beginTipTime" :showButton="false" class="w-160">
                         <template #suffix>
-                            {{ $t('秒') }}
+                            {{ $t('分钟') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
