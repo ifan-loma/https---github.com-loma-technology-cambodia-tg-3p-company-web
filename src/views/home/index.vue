@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { useMerchantsList, useLoading } from '@/hooks';
+    import { useLoading, useMerchantsList } from '@/hooks';
     import { dataOverviewVue, trendChartVue } from './components';
 
     const merchantId = ref<number | string>('');
@@ -72,5 +72,3 @@
         <trendChartVue :merchantId="merchantId" ref="trendChartVueRef" />
     </section>
 </template>
-
-<style lang="scss" scoped></style>

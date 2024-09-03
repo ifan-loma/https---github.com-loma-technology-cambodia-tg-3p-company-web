@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-    import type { FormRules, FormItemRule } from 'naive-ui';
-    import { useUserStore } from '@/store';
-    import { addDynamicRoutes } from '@/router';
-    import { useLoading, useCustomForm, useParams } from '@/hooks';
     import { putchangePassword } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import { addDynamicRoutes } from '@/router';
+    import { useUserStore } from '@/store';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     const PARMAS = {
         oldPassword: '',
@@ -57,7 +57,7 @@
                 Reflect.deleteProperty(query, 'redirect');
                 router.push({ path, query });
             } else {
-                router.push('/');
+                router.push('/home');
             }
         } finally {
             setLoading(false);
