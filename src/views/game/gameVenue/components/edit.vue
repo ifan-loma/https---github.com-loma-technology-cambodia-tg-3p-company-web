@@ -40,6 +40,7 @@
     };
 
     const { t } = useI18n();
+    const CustomuploadRef = ref();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('编辑游戏场馆')],
@@ -107,6 +108,12 @@
                 }
             });
         }
+    };
+
+    const clearImg = () => {
+        CustomuploadRef.value.forEach((item: any) => {
+            item.clean();
+        });
     };
 
     const replaceIcon = (type, item: any) => {
@@ -197,6 +204,7 @@
                             <p>
                                 {{ $t('图片大小比例为1:1') }}
                             </p>
+                            <n-button type="primary" @click="clearImg">{{ $t('一键清除') }}</n-button>
                         </div>
                     </n-space>
                     <n-grid :cols="2">
@@ -229,7 +237,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameLog" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameLog" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
                                     :rule="{
@@ -253,7 +261,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameImgPc" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameImgPc" @finish="validate" />
                                 </n-form-item>
                                 <n-form-item
                                     :rule="{
@@ -277,7 +285,7 @@
                                             {{ $t('其他语言未设置图片时，使用该图片') }}
                                         </n-tooltip>
                                     </template>
-                                    <Customupload v-model:src="item.gameImgApp" @finish="validate" />
+                                    <Customupload ref="CustomuploadRef" v-model:src="item.gameImgApp" @finish="validate" />
                                 </n-form-item>
                             </div>
                         </n-form-item-gi>
