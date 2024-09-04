@@ -53,8 +53,6 @@ const initPageLang = () => {
 
 export const loadLocaleMessages = async (lang = initLang) => {
     const langStroe = useLangStore();
-    console.log(lang);
-    console.log(initLang);
     if (Object.keys(i18n.global.messages.value as any).includes(lang)) {
         langStroe.setLanguage(lang);
         (i18n.global as unknown as Composer).locale.value = lang;

@@ -61,7 +61,6 @@
     const selectAllPayStatus = ref(false);
     const selectAllGameStatus = ref(false);
 
-    console.log(groupedByCategory);
     const rules: FormRules = {
         merchantName: [{ required: true, message: t('merchant_name_cannot'), trigger: ['blur', 'input'] }],
         merchantCode: [{ required: true, message: t('merchant_code_cannot'), trigger: ['blur', 'input'] }],

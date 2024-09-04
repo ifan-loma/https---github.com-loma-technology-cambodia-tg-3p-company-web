@@ -141,7 +141,7 @@
             title: t('merchant_role'),
             key: 'merchantAccount',
             align: 'center',
-            width: 120,
+            minWidth: 180,
             render(row) {
                 return row.roleName ? (
                     <NTag size="small" round type="warning" class="mr-6 mb-6">

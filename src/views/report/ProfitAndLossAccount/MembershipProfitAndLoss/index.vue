@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+    import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postMemberProfitLossPage, exportMemberProfitLossExport } from '@/api';
     const { t } = useI18n();
 
     interface paramsType {

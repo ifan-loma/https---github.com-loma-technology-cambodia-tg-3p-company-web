@@ -138,7 +138,6 @@ export default function useList<T, k, U = any>({
         exportLoading.value = true;
         try {
             const { datas } = await exportMethod({ params: params.value });
-            console.log(datas);
             handleExport(datas, fileName);
         } finally {
             exportLoading.value = false;

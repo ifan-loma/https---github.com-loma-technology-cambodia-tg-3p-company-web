@@ -166,10 +166,12 @@
                             :options="(allGameCategoryList as [])" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="6" :label="$t('rate')" path="updateGameCategoryId">
-                        <NInputNumber v-model:value="params.rate" :min="0" precision="2"></NInputNumber>
+                        <span>{{ params.rate }}%</span>
+                        <!-- <NInputNumber v-model:value="" :min="0" precision="2"></NInputNumber> -->
                     </n-form-item-gi>
                     <n-form-item-gi :span="6" :label="$t('game_code')" path="gameVenueCode">
-                        <n-input disabled v-model:value="params.gameVenueCode" />
+                        <span>{{ params.gameVenueCode }}</span>
+                        <!-- <n-input disabled v-model:value="" /> -->
                     </n-form-item-gi>
                     <n-form-item-gi :span="6" :label="$t('game_mode')" path="gameMode">
                         <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">

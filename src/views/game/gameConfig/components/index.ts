@@ -1,4 +1,3 @@
-import addModal from './addModal.vue';
-import gameList from './gameList.vue';
+import bindModel from './bindModel.vue';
 
-export { addModal, gameList };
+export { bindModel };

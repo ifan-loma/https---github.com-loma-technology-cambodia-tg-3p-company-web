@@ -26,7 +26,6 @@
         if (props.curItemdetail?.activityImages.length > 0) {
             params.value.activityImages = languageList.value.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activityImages.find((curItem: any) => curItem.language === item.languageCode);
-                console.log();
                 const appMainPic = curItemDetail ? curItemDetail.appMainPic : '';
                 const appListPic = curItemDetail ? curItemDetail.appListPic : '';
                 const pcMainPic = curItemDetail ? curItemDetail.pcMainPic : '';

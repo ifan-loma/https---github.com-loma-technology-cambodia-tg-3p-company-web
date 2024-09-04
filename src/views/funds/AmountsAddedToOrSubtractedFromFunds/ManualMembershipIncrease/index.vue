@@ -129,7 +129,6 @@
                 }
             },
         }) as DialogReactive;
-        console.log(params);
     };
 
     const handleInitParams = () => {

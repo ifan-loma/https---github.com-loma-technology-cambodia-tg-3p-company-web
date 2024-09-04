@@ -91,7 +91,6 @@
     const getData = async () => {
         if (id.value) {
             const { datas } = await getactiveDetail(id.value as string);
-            console.log(datas);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
                     tabData.value[tabKey].rechargeAndRegisterRule = cloneDeep(datas['rechargeAndRegisterRule']);

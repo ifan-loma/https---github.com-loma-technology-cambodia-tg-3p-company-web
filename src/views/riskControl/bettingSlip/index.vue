@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { getfindAllMerchant, postqueryGameListBasedonVenue, reportBetRecordPage } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+import { TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -19,15 +19,14 @@
         searchDateType: 1, //1-下注时间 2-结算时间
         dateStart: '', //时间-起始
         dateEnd: '', //时间-结束
+        venueId:""
     });
 
-    const { tableLoading, dataList, searchLoading, resetLoading, range, pagination, handleQuery, handleReset, handleupdateRange } = useList<any, any>(
-        {
-            params,
-            queryMethod: reportBetRecordPage,
-            rangeOptions: ['dateStart', 'dateEnd'],
-        },
-    );
+    const { tableLoading, dataList, searchLoading, resetLoading, total, range, pagination, handleQuery, handleReset, handleupdateRange } = useList({
+        params,
+        queryMethod: reportBetRecordPage,
+        rangeOptions: ['dateStart', 'dateEnd'],
+    });
 
     const betOrderStatus = [
         { value: '', label: t('all_') },

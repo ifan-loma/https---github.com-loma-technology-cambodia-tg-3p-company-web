@@ -1,15 +1,6 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-08 18:31:12
- * @LastEditors: Disha
- * @LastEditTime: 2024-07-19 11:30:24
- * @Description: 
- * @FilePath: \kk-company-web-vue\src\views\merchantManagement\gameConfig\components\gameList.vue
--->
-
 <script lang="tsx" setup>
     import { TheIcon } from '@/components/custom';
-    import type { MenuOption, MenuInst } from 'naive-ui';
+    import type { MenuInst, MenuOption } from 'naive-ui';
 
     const menu = ref<MenuInst>();
 
