@@ -241,7 +241,6 @@
     };
 
     const agentList = (datas: any) => {
-        console.log(datas);
         list.value = datas;
         agentInfoShow.value = true;
     };

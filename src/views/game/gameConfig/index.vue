@@ -5,7 +5,7 @@
     import { useLangStore } from '@/store';
     import { cloneDeep } from 'lodash-es';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
-    import { addModal, gameList } from './components';
+    import { addModal, gameBind, gameList } from './components';
 
     interface Params {
         pageNum: number;
@@ -72,6 +72,9 @@
             render(row: any) {
                 return (
                     <NSpace justify="center">
+                        <NButton loading={row.loading} type="primary" size="small" onClick={() => showRateModal(row)}>
+                            {{ default: () => t('运营商'), icon: () => <TheIcon icon="file-icons:binder" /> }}
+                        </NButton>
                         <NButton type="success" size="small" v-auth="game:gameConfig:edit" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('场馆设置'), icon: () => <TheIcon icon="uil:setting" /> }}
                         </NButton>
@@ -80,6 +83,13 @@
             },
         },
     ];
+
+    //游戏绑定
+    const gameBindShow = ref(false);
+    const showRateModal = (row: any) => {
+        curItemdetail.value = row;
+        gameBindShow.value = true;
+    };
 
     const onQuery = async gameVenueId => {
         params.value = { ...params.value, gameVenueId };
@@ -151,6 +161,7 @@
                         :curItemdetail="curItemdetail"
                         :merchantList="merchantList"
                         :gameVenueList="gameVenueList" />
+                    <gameBind v-model:show="gameBindShow" :curItemdetail="curItemdetail" />
                 </div>
             </n-layout-content>
         </n-layout>

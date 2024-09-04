@@ -1,13 +1,13 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
     import { postfindBlackListIps } from '@/api';
-    import { useList } from '@/hooks';
+import { IconButton, TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+import { addEditModal } from './components';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.PaymentTypeSearchParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
         status: '',
@@ -42,7 +42,6 @@
     const {
         range,
         showModel,
-        dataList,
         tableLoading,
         searchLoading,
         resetLoading,
@@ -53,18 +52,13 @@
         handleShowModal,
         handleupdateRange,
         getData,
-    } = useList<Request_API.PaymentTypeSearchParams, Request_API.PaymentType>({
+    } = useList({
         params,
         queryMethod: postfindBlackListIps,
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const handleStatus = (row: Request_API.PaymentType) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('status', row.status);
+    const handleStatus = (row: any) => {
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),
@@ -74,12 +68,10 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -92,12 +84,10 @@
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
-                        // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
                         getData();
                         window.$notification?.success({ title: t('操作成功'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -153,7 +143,7 @@
             key: 'status',
             align: 'center',
             width: 100,
-            render(row) {
+            render(row: any) {
                 return (
                     <NSpace justify="center">
                         <div>{!!row.status ? t('启用') : t('禁用')}</div>
@@ -167,7 +157,7 @@
             key: 'createdBy',
             align: 'center',
             width: 200,
-            render(row) {
+            render(row: any) {
                 return row.createdBy ?? '-';
             },
         },
@@ -182,7 +172,7 @@
             key: 'updatedBy',
             align: 'center',
             width: 200,
-            render(row) {
+            render(row:any) {
                 return row.updatedBy ?? '-';
             },
         },

@@ -61,7 +61,6 @@
     const selectAllPayStatus = ref(false);
     const selectAllGameStatus = ref(false);
 
-    console.log(groupedByCategory);
     const rules: FormRules = {
         merchantName: [{ required: true, message: t('商户名称不能为空'), trigger: ['blur', 'input'] }],
         merchantCode: [{ required: true, message: t('商户编码不能为空'), trigger: ['blur', 'input'] }],

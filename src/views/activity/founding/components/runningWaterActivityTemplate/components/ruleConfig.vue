@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules, NInput } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
+    import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -44,7 +44,6 @@
     }
 
     function updateValue(e, i) {
-        console.log('Updating...', e);
         params.value.incentives[i].bonusRatio = e;
     }
     const columns: DataTableColumns<any> = [
