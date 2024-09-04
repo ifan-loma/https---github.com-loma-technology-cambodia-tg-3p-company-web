@@ -203,7 +203,7 @@
 
         {
             id: 'sendGameBetAmount',
-            title: t('下级代理派发戏码(已领取状态)'),
+            title: t('sub-agent_status'),
             text: t('sub-agent_distributed'),
             value: 0,
             unit: '',

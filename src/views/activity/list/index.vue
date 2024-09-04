@@ -138,9 +138,9 @@
             align: 'center',
             render(row) {
                 return row.status === 2 ? (
-                    '未开始'
+                    t('not_started')
                 ) : row.status === 3 ? (
-                    '已结束'
+                    t('ended')
                 ) : (
                     <NSwitch
                         value={Boolean(row.status)}

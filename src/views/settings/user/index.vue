@@ -70,8 +70,8 @@
             {
                 event: 'reset',
                 asyncFunction: postReset2FA,
-                text: '是否重置谷歌验证码',
-                successText: '操作成功',
+                text: t('reset_google_verification'),
+                successText: t('operation_successful'),
             },
         ],
     });

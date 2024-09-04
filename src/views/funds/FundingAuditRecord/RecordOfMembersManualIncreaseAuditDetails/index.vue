@@ -175,13 +175,13 @@
                     <th>{{ t('application_time') }}</th>
                     <td>2021-09-16 17:00:55</td>
                     <th>{{ t('reason_for') }}</th>
-                    <td :colspan="3">活动金额给少了，人工补差</td>
+                    <td :colspan="3">{{ t('activity_too_low') }}</td>
                 </tr>
                 <tr>
                     <th>{{ t('adjustment_type') }}</th>
-                    <td>会员活动</td>
+                    <td>{{ t('member_activities') }}</td>
                     <th>{{ t('activity_type') }}</th>
-                    <td>首存活动</td>
+                    <td>{{ t('deposit_activity') }}</td>
                     <th>{{ t('activity_id') }}</th>
                     <td>12332132</td>
                     <th>{{ t('turnover_multiplier') }}</th>
@@ -211,7 +211,7 @@
                     <n-text>{{ t('first_review_time') }}: {{ '2019-09-16 17:00:55' }}</n-text>
                 </n-col>
                 <n-col :span="6">
-                    <n-text>{{ t('first_review_result') }}: {{ '通过' }}</n-text>
+                    <n-text>{{ t('first_review_result') }}: {{ t('through') }}</n-text>
                 </n-col>
             </n-row>
             <n-row gutter="12">
@@ -225,7 +225,7 @@
                     <n-text>{{ t('second_review_time') }}: {{ '2019-09-16 17:00:55' }}</n-text>
                 </n-col>
                 <n-col :span="6">
-                    <n-text>{{ t('second_review_result') }}: {{ '通过' }}</n-text>
+                    <n-text>{{ t('second_review_result') }}: {{ t('through') }}</n-text>
                 </n-col>
             </n-row>
         </n-card>

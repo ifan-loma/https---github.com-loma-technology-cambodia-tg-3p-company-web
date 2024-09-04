@@ -40,8 +40,8 @@
             {
                 event: 'delete',
                 asyncFunction: deleteBankCardManagement,
-                text: '确定删除该银行',
-                successText: '操作成功',
+                text: t('confirm_delete_this_bank'),
+                successText: t('operation_successful'),
             },
         ],
         rangeOptions: ['startTime', 'endTime'],

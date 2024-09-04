@@ -238,9 +238,9 @@
                     <th>{{ t('withdrawal_ip') }}</th>
                     <td>192.168.1.1</td>
                     <th>{{ t('is_this') }}</th>
-                    <td>否</td>
+                    <td>{{ t('no') }}</td>
                     <th>{{ t('withdrawal_method') }}</th>
-                    <td>银行卡提款</td>
+                    <td>{{ t('bank_card_withdrawal') }}</td>
                 </tr>
                 <tr>
                     <th>{{ t('total_withdrawal_count') }}</th>
@@ -250,7 +250,7 @@
                     <th>{{ t('total_withdrawal_amount_today') }}</th>
                     <td>0.00</td>
                     <th>{{ t('is_this_a') }}</th>
-                    <td>否</td>
+                    <td>{{ t('no') }}</td>
                     <th>{{ t('') }}</th>
                     <td></td>
                 </tr>
@@ -285,7 +285,7 @@
                     <n-text>{{ t('first_review_time') }}: {{ '2019-09-16 17:00:55' }}</n-text>
                 </n-col>
                 <n-col :span="6">
-                    <n-text>{{ t('first_review_result') }}: {{ '通过' }}</n-text>
+                    <n-text>{{ t('first_review_result') }}: {{ t('through') }}</n-text>
                 </n-col>
             </n-row>
             <n-row gutter="12">
@@ -299,7 +299,7 @@
                     <n-text>{{ t('second_review_time') }}: {{ '2019-09-16 17:00:55' }}</n-text>
                 </n-col>
                 <n-col :span="6">
-                    <n-text>{{ t('second_review_result') }}: {{ '通过' }}</n-text>
+                    <n-text>{{ t('second_review_result') }}: {{ t('through') }}</n-text>
                 </n-col>
             </n-row>
         </n-card>

@@ -45,8 +45,8 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchantAnnouncementConfig,
-                text: '此操作将删除该公告，是否继续',
-                successText: '操作成功',
+                text: t('delete_announcement'),
+                successText: t('operation_successful'),
             },
         ],
         rangeOptions: ['startTime', 'endTime'],

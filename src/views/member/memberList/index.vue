@@ -148,37 +148,37 @@
 
     const options = [
         {
-            label: '编辑',
+            label: t('edit'),
             key: 'editOrAdd',
             icon: renderIcon('ep:edit'),
         },
         {
-            label: '查看详情',
+            label: t('view_details'),
             key: 'details',
             icon: renderIcon('clarity:details-line'),
         },
         {
-            label: '打码详情',
+            label: t('betting_details'),
             key: 'coding',
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
-            label: '洗码详情',
+            label: t('turnover_details'),
             key: 'codeClear',
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
-            label: '转移会员',
+            label: t('transfer_member'),
             key: 'transfer',
             icon: renderIcon('solar:square-transfer-horizontal-linear'),
         },
         {
-            label: '重置登录密码',
+            label: t('reset_login'),
             key: 'loginPassword',
             icon: renderIcon('ic:outline-lock-reset'),
         },
         {
-            label: '重置提现密码',
+            label: t('reset_withdrawal_password'),
             key: 'withdrawPassword',
             icon: renderIcon('material-symbols:lock-reset-sharp'),
         },
@@ -212,7 +212,7 @@
     //总计
     const createSummary: DataTableCreateSummary = () => {
         return {
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, t('total_')) },
             centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
             withdrawalAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawalAmount) },
             pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },

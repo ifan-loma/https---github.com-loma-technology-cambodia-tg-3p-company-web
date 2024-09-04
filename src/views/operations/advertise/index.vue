@@ -26,9 +26,9 @@
     const { redirectList } = useRedirectList();
 
     const tabs = [
-        { name: 'APP端', label: t('app_side'), id: 1 },
-        { name: 'H5端', label: t('h5_side'), id: 2 },
-        { name: 'PC端', label: t('pc_side'), id: 3 },
+        { name: t('app_side'), label: t('app_side'), id: 1 },
+        { name: t('h5_side'), label: t('h5_side'), id: 2 },
+        { name: t('pc_side'), label: t('pc_side'), id: 3 },
     ];
 
     const jumpTargetList = [

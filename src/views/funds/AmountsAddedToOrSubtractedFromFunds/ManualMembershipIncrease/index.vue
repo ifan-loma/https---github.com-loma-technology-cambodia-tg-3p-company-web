@@ -171,7 +171,7 @@
                                 </n-button>
                             </n-form-item>
                             <n-form-item :label="$t('adjustment_type')" path="adjustmentType">
-                                <n-select v-model:value="params.adjustmentType" :options="ADJUSTMENT_TYPE" placeholder="请选择" />
+                                <n-select v-model:value="params.adjustmentType" :options="ADJUSTMENT_TYPE" :placeholder="$t('please_select')" />
                             </n-form-item>
                             <n-form-item :label="$t('activity_id')" path="activityId" v-show="params.adjustmentType === 0" :required="true">
                                 <n-input v-model:value="params.activityId" :placeholder="$t('please_enter')" />

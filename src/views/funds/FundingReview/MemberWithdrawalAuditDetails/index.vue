@@ -238,9 +238,9 @@
                     <th>{{ t('withdrawal_ip') }}</th>
                     <td>192.168.1.1</td>
                     <th>{{ t('is_this') }}</th>
-                    <td>否</td>
+                    <td>{{ t('no') }}</td>
                     <th>{{ t('withdrawal_method') }}</th>
-                    <td>银行卡提款</td>
+                    <td>{{ t('bank_card_withdrawal') }}</td>
                 </tr>
                 <tr>
                     <th>{{ t('total_withdrawal_count') }}</th>
@@ -250,7 +250,7 @@
                     <th>{{ t('total_withdrawal_amount_today') }}</th>
                     <td>0.00</td>
                     <th>{{ t('is_this_a') }}</th>
-                    <td>否</td>
+                    <td>{{ t('no') }}</td>
                     <th>{{ t('') }}</th>
                     <td></td>
                 </tr>

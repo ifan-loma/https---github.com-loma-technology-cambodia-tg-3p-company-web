@@ -58,7 +58,7 @@
                 <n-form-item :label="$t('site_maintenance_switch')" :required="true" path="applicationMaintenanceSwitch">
                     <n-switch v-model:value="params.applicationMaintenanceSwitch" />
                 </n-form-item>
-                <n-form-item label="游戏维护开关" :required="true" path="gameMaintenanceSwitch">
+                <n-form-item :label="t('maintenance_switch')" :required="true" path="gameMaintenanceSwitch">
                     <n-switch v-model:value="params.gameMaintenanceSwitch" />
                 </n-form-item>
                 <n-space justify="center">

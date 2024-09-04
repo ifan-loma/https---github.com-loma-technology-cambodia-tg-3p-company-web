@@ -54,8 +54,8 @@
             {
                 event: 'delete',
                 asyncFunction: postDeleteCustomerservice,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
+                text: t('are_you_sure_you_want'),
+                successText: t('operation_successful'),
             },
         ],
     });

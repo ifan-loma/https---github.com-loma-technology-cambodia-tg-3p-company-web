@@ -88,7 +88,7 @@
             align: 'center',
         },
         {
-            title: t('存款金额（¥）'),
+            title: t('deposit_amount'),
             key: 'amount',
             width: 200,
             align: 'center',

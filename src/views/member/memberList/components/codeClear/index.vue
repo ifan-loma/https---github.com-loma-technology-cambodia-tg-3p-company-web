@@ -74,21 +74,21 @@
             <div class="mb-10">{{ $t('member_account_') }}: {{ props.curItemdetail.memberAccount }}</div>
             <n-space v-if="total" class="mb-15">
                 <n-card hoverable class="w-240 text-red">
-                    <n-statistic label="已领取洗码量" tabular-nums :value="total.receivedCodeWashAmount">
+                    <n-statistic :label="t('wash_code_received')" tabular-nums :value="total.receivedCodeWashAmount">
                         <template #prefix>
                             <TheIcon icon="game-icons:brass-eye" />
                         </template>
                     </n-statistic>
                 </n-card>
                 <n-card hoverable class="w-240">
-                    <n-statistic label="剩余可领取洗码量" tabular-nums :value="total.remainingCodeWashAmount">
+                    <n-statistic :label="t('wash_code_available')" tabular-nums :value="total.remainingCodeWashAmount">
                         <template #prefix>
                             <TheIcon icon="game-icons:fish-monster" />
                         </template>
                     </n-statistic>
                 </n-card>
                 <n-card hoverable class="w-240">
-                    <n-statistic label="总洗码量" tabular-nums :value="total.totalCodeWashAmount">
+                    <n-statistic :label="t('total_code_amount')" tabular-nums :value="total.totalCodeWashAmount">
                         <template #prefix>
                             <TheIcon icon="game-icons:eyepatch" />
                         </template>

@@ -36,7 +36,7 @@
         setModalLoading(true);
         try {
             // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: '操作成功', duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {

@@ -46,8 +46,8 @@
             {
                 event: 'delete',
                 asyncFunction: deleteBankChannelSettings,
-                text: '确定删除银行',
-                successText: '操作成功',
+                text: t('confirm_delete_bank'),
+                successText: t('operation_successful'),
             },
         ],
         rangeOptions: ['startTime', 'endTime'],

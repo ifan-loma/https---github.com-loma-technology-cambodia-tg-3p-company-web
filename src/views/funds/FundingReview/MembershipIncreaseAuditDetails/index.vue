@@ -175,13 +175,13 @@
                     <th>{{ t('application_time') }}</th>
                     <td>2021-09-16 17:00:55</td>
                     <th>{{ t('reason_for') }}</th>
-                    <td :colspan="3">活动金额给少了，人工补差</td>
+                    <td :colspan="3">{{ t('activity_too_low') }}</td>
                 </tr>
                 <tr>
                     <th>{{ t('adjustment_type') }}</th>
-                    <td>会员活动</td>
+                    <td>{{ t('member_activities') }}</td>
                     <th>{{ t('activity_type') }}</th>
-                    <td>首存活动</td>
+                    <td>{{ t('deposit_activity') }}</td>
                     <th>{{ t('activity_id') }}</th>
                     <td>12332132</td>
                     <th>{{ t('turnover_multiplier') }}</th>

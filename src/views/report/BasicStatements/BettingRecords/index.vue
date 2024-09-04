@@ -20,7 +20,7 @@
         dateEnd: '',
     });
 
-    const timeList = ['全部', '百家乐', '龙虎', '牛牛'].map(v => ({
+    const timeList = [t('all'), t('baccarat'), t('dragon_tiger'), t('niu_niu')].map(v => ({
         label: v,
         value: v,
     }));
@@ -48,62 +48,62 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: '会员账号',
+            title: t('member_account_'),
             key: 'memberId',
             align: 'center',
         },
         {
-            title: '手机号',
+            title: t('phone_number'),
             key: 'memberPhone',
             align: 'center',
         },
         {
-            title: '第三方会员账号',
+            title: t('third-party_member'),
             key: 'memberIdThird',
             align: 'center',
         },
         {
-            title: '注单号',
+            title: t('bet_number'),
             key: 'betNo',
             align: 'center',
         },
         {
-            title: '游戏',
+            title: t('game'),
             key: 'gameId',
             align: 'center',
         },
         {
-            title: '下注内容',
+            title: t('betting_content'),
             key: 'betContent',
             align: 'center',
         },
         {
-            title: '下注金额',
+            title: t('bet_amount'),
             key: 'betAmount',
             align: 'center',
         },
         {
-            title: '有效下注',
+            title: t('valid_bet_'),
             key: 'effectiveBetAmount',
             align: 'center',
         },
         {
-            title: '输赢',
+            title: t('win/loss'),
             key: 'lossWinAmount',
             align: 'center',
         },
         {
-            title: '状态',
+            title: t('status'),
             key: 'betOrderStatus',
             align: 'center',
         },
         {
-            title: '下注时间',
+            title: t('betting_time'),
             key: 'betDate',
             align: 'center',
         },
         {
-            title: '结算时间',
+            title: t('settlement_time'),
             key: 'settleDate',
             align: 'center',
         },
@@ -132,19 +132,19 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label="会员账号" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('member_account_')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberName" />
             </n-form-item>
-            <n-form-item label="第三方会员账号" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('third-party_member')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberNameThird" />
             </n-form-item>
-            <n-form-item label="注单号" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.betNo" />
             </n-form-item>
-            <n-form-item label="游戏" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('game')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.gameId" :options="timeList" class="w-160" />
             </n-form-item>
-            <n-form-item label="状态" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('status')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.betOrderStatus" :options="timeList" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">

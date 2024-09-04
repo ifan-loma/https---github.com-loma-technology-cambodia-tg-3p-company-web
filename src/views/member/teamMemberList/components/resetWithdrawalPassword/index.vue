@@ -34,7 +34,7 @@
         if (!val) {
             return new Error(t('please_enter_a_new'));
         } else if (!/^[a-zA-Z0-9]{6}$/.test(val)) {
-            return new Error('必须为6位字母+数字');
+            return new Error(t('6c_numbers'));
         }
         return true;
     };

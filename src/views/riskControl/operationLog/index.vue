@@ -111,7 +111,7 @@
 
     const optionList = [
         { value: 1, label: t('operator') },
-        { value: 2, label: t(' 操作IP') },
+        { value: 2, label: t(' operation_ip') },
     ];
     const operationLogDropDown = ref([]);
 

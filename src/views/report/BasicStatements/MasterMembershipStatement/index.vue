@@ -21,11 +21,11 @@
     });
     const dataType = ref('today');
 
-    const timeList = ['美东时间查询', '北京时间查询'].map(v => ({
+    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
         label: v,
         value: v,
     }));
-    const timeIndex = ref('美东时间查询');
+    const timeIndex = ref(t('eastern_query'));
 
     const {
         range,

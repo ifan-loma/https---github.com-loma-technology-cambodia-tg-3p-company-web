@@ -154,7 +154,7 @@
 </script>
 <template>
     <n-drawer v-model:show="gameShow" width="1200" placement="right" @update-show="closeHandle">
-        <n-drawer-content title="详情" closable>
+        <n-drawer-content :title="t('details')" closable>
             <n-space inline class="mb-10">
                 <n-form-item :label="$t('game_name')" label-placement="left" :show-feedback="false">
                     <CustomInput type="text" v-model:value="params.gameName" :placeholder="$t('please_enter')" />

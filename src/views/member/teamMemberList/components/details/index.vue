@@ -25,7 +25,7 @@
         { name: 'vipLevelRecord', label: t('vip_level_record'), content: vipLevelRecord },
     ];
 
-    const title = ref('用户详情');
+    const title = ref(t('user_details'));
     const updateTabs = (val: string) => {
         title.value = tabs.filter(i => val === i.name)[0].label;
     };

@@ -47,10 +47,10 @@
                         });
                         return new Promise<void>((resolve, reject) => {
                             if (!datas) {
-                                reject(new Error('推荐人账号不存在'));
+                                reject(new Error(t('account_not_exist')));
                             } else {
                                 if (props.curItemdetail.memberAccount && props.curItemdetail.memberAccount === value) {
-                                    reject(new Error('推荐人账号不能为自己的账号'));
+                                    reject(new Error(t('account_own_account')));
                                 } else {
                                     resolve();
                                 }

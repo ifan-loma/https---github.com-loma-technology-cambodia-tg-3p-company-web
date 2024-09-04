@@ -84,7 +84,7 @@
                                 duration: 2000,
                             });
                             flag = false;
-                            reject(new Error('图片宽高比不符合要求'));
+                            reject(new Error(t('the_image')));
                         }
                     };
                     img.src = e.target?.result as string;

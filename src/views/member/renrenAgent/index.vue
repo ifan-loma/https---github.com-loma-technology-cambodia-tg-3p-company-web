@@ -200,7 +200,7 @@
     //总计
     const createSummary: DataTableCreateSummary = () => {
         return {
-            memberAccountNumber: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            memberAccountNumber: { value: h('span', { style: { fontWeight: 'bold' } }, t('total_')) },
             level: { value: h('span', '-') },
             recommender: { value: h('span', '-') },
             numberOfSubordinateplayers: { value: h('span', '-') },
