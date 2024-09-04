@@ -32,12 +32,12 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('venue_code'),
+            title: t('场馆编码'),
             key: 'gameVenueCode',
             align: 'center',
         },
         {
-            title: t('operator'),
+            title: t('游戏配置'),
             key: 'operator',
             align: 'center',
             fixed: 'right',
@@ -101,7 +101,7 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" :title="$t('operator_settings')" :hidenfooter="true" :handle-init="init" class="w-80%">
+    <CustomModal v-model:show="showModal" :title="$t('游戏配置')" :hidenfooter="true" :handle-init="init" class="w-80%">
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" class="h-75vh" />
         <bindModel v-model:show="bindShow" :propsData="propsData" @getData="getData" />
     </CustomModal>

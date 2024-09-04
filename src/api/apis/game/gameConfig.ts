@@ -17,7 +17,6 @@ export const batchSaveOrUpdateGameVenueConfiguration = makeRequest({
 //(运营商)查询游戏配置:商户游戏场馆与三方商户信息绑定列表 (Operator) Query game configuration: Binding list of merchant game venues and third-party merchant information
 export const getGameBindList = makeRequest({
     url: PREFIX + 'merchantGameVenues/findThirdPartyMerchantBindingList',
-
     method: 'post',
 });
 
