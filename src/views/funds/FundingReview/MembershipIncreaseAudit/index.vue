@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NCheckbox } from 'naive-ui';
-    import { TheIcon } from '@/components/custom/index';
     import { postfindBlackListIps } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
+    import { NButton, NCheckbox, NSpace, type DataTableColumns, type DialogReactive } from 'naive-ui';
     // import { addEditModal } from './components';
     import { useUserStore } from '@/store';
 
@@ -57,11 +57,6 @@
     });
 
     const handleLockedStatus = (row: Request_API.Fund) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('username', userStore.username);
         if (!row.lockedStatus) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

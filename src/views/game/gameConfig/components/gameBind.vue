@@ -68,7 +68,6 @@
 
     const propsData = ref<any>({});
     const bindOrUnbindGameHandle = async (row: any) => {
-        console.log(row.id === null);
         if (row.id === null) {
             try {
                 row.loading = true;

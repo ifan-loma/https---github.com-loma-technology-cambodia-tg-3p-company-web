@@ -50,11 +50,6 @@
     });
 
     const handleLockedStatus = (row: Request_API.Fund) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('username', userStore.username);
         if (!row.lockedStatus) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

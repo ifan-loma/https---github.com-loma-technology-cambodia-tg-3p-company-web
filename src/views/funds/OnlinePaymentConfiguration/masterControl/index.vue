@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, type DialogReactive, NButton, NSpace, NSwitch } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
     import { postfindBlackListIps } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -60,11 +60,6 @@
     });
 
     const handleStatus = (row: Request_API.PaymentType) => {
-        // if (!hasPermission('edit')) {
-        //     window.$message?.warning(t('您没有权限'));
-        //     return;
-        // }
-        console.log('status', row.status);
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('提示'),

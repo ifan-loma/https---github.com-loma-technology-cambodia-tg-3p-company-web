@@ -147,7 +147,6 @@
     watch(
         () => props.richData,
         o => {
-            console.log(o);
             valueHtml.value = props.richData === null ? '' : props.richData;
         },
     );

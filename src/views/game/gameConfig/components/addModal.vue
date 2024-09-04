@@ -43,8 +43,6 @@
         ),
     );
 
-    console.log(gameVenueOptions);
-
     const rule: FormItemRule = {
         trigger: ['blur', 'change'],
         validator() {
