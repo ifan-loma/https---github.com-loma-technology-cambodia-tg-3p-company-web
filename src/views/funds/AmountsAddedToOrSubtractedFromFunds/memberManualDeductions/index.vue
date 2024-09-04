@@ -2,7 +2,7 @@
     // import { findSysPlatformConfig, postSaveSysPlatformConfig } from '@/api';
 
     import { useCustomForm, useLoading, useParams } from '@/hooks';
-    import type { FormItemRule, FormRules } from 'naive-ui';
+import type { FormItemRule, FormRules } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -130,7 +130,6 @@
                 }
             },
         });
-        console.log(params);
     };
     const handleInitParams = () => {
         initParams();

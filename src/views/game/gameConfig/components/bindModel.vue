@@ -73,7 +73,6 @@
                 loading.value = true;
                 let json = ref<any>({});
                 getJson(params.value.json, json.value);
-                console.log(params.value);
                 if (props.propsData.type === 1) {
                     //新增
                     try {
