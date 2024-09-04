@@ -29,14 +29,14 @@
 
     const { t } = useI18n();
     const { title, showModal, modalLoading, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增'), t('编辑')],
+        title: [t('add_new'), t('edit')],
     });
     const { formRef, validate, submit } = useCustomForm();
     const { params, initParams, generateParams } = useParams<Request_API.customerServiceParams>(PARAMS, props);
 
     const status = [
-        { value: true, label: t('启用') },
-        { value: false, label: t('禁用') },
+        { value: true, label: t('enable') },
+        { value: false, label: t('disable') },
     ];
 
     const rules: FormRules = {
@@ -52,21 +52,21 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入账号'),
+                message: t('please_enter_account'),
             },
         ],
         serviceLink: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入链接'),
+                message: t('please_enter_a_link'),
             },
         ],
         logo: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传Logo'),
+                message: t('please_upload'),
             },
         ],
     };
@@ -75,7 +75,7 @@
         setModalLoading(true);
         try {
             await postSaveUpdateCustomerService({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('审核') : t('新增黑名单'), duration: 1000 });
+            window.$notification?.success({ title: isEdit.value ? t('review') : t('add_to'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
@@ -96,29 +96,29 @@
 <template>
     <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('名称')" path="serviceName">
-                <n-input v-model:value="params.serviceName" :placeholder="$t('请输入')" :maxlength="20" />
+            <n-form-item :label="$t('name')" path="serviceName">
+                <n-input v-model:value="params.serviceName" :placeholder="$t('please_enter')" :maxlength="20" />
             </n-form-item>
-            <n-form-item :label="$t('账号')" path="serviceAccount">
-                <n-input v-model:value="params.serviceAccount" :placeholder="$t('请输入')" :maxlength="20" />
+            <n-form-item :label="$t('account')" path="serviceAccount">
+                <n-input v-model:value="params.serviceAccount" :placeholder="$t('please_enter')" :maxlength="20" />
             </n-form-item>
-            <n-form-item :label="$t('链接')" path="serviceLink">
-                <n-input v-model:value="params.serviceLink" :placeholder="$t('请输入')" :maxlength="20" />
+            <n-form-item :label="$t('link')" path="serviceLink">
+                <n-input v-model:value="params.serviceLink" :placeholder="$t('please_enter')" :maxlength="20" />
             </n-form-item>
-            <n-form-item :label="$t('状态')">
+            <n-form-item :label="$t('status')">
                 <n-radio-group v-model:value="params.isEnabled" name="isEnabled">
                     <n-space>
                         <n-radio :value="item.value" v-for="item in status" :key="item.value">{{ item.label }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('Logo')" path="logo" :required="true">
+            <n-form-item :label="$t('logo')" path="logo" :required="true">
                 <Customupload v-model:src="params.logo" @finish="validate" />
             </n-form-item>
             <n-space vertical align="center" mb-10>
                 <div class="text-12 color-#d03030">
-                    {{ $t('请上传大小不超过2MB格式为png/jpg/jpeg的图片') }}
-                    {{ $t('图片大小比例为1:1') }}
+                    {{ $t('please_upload_an_image_not') }}
+                    {{ $t('image_size') }}
                 </div>
             </n-space>
         </CustomForm>

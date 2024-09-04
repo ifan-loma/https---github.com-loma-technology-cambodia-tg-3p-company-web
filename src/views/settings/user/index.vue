@@ -17,15 +17,15 @@
 
     const accountStatus = [
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('正常'),
+            label: t('normal'),
             value: 1,
         },
         {
-            label: t('禁用'),
+            label: t('disable'),
             value: 0,
         },
     ];
@@ -91,14 +91,14 @@
                 fixed: 'left',
             },
             {
-                title: t('管理员账号'),
+                title: t('admin_account'),
                 key: 'userName',
                 width: 150,
                 align: 'center',
                 fixed: 'left',
             },
             {
-                title: t('角色'),
+                title: t('role'),
                 key: 'roleName',
                 width: 150,
                 align: 'center',
@@ -108,46 +108,46 @@
                 // },
             },
             {
-                title: t('创建人'),
+                title: t('creator'),
                 key: 'createdBy',
                 width: 150,
                 align: 'center',
             },
 
             {
-                title: t('创建时间'),
+                title: t('creation_time'),
                 key: 'createdTime',
                 align: 'center',
                 width: 200,
             },
             {
-                title: t('最后更新时间'),
+                title: t('last_update'),
                 key: 'updatedTime',
                 align: 'center',
                 width: 200,
             },
 
             {
-                title: t('状态'),
+                title: t('status'),
                 key: 'isEnabled',
                 align: 'center',
                 width: 100,
                 render(row) {
                     return row.isEnabled ? (
                         <NTag round type="success">
-                            {t('开启')}
+                            {t('open')}
                         </NTag>
                     ) : (
                         <NTag round type="error">
                             {' '}
-                            {t('禁用')}
+                            {t('disable')}
                         </NTag>
                     );
                 },
             },
 
             {
-                title: t('谷歌验证码'),
+                title: t('google_verification'),
                 key: 'twoFaEnabled',
                 align: 'center',
                 width: 100,
@@ -159,13 +159,13 @@
                             onUpdateValue={() => {
                                 handleStatus(row);
                             }}>
-                            {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                            {{ checked: () => t('open'), unchecked: () => t('close') }}
                         </NSwitch>
                     );
                 },
             },
             {
-                title: t('备注'),
+                title: t('remarks_'),
                 key: 'remark',
                 align: 'center',
                 width: 150,
@@ -174,7 +174,7 @@
                 },
             },
             {
-                title: t('操作'),
+                title: t('operation'),
                 key: 'operate',
                 align: 'center',
                 width: 150,
@@ -186,14 +186,14 @@
                             {row.roleId !== '2' && (
                                 <>
                                     <IconButton
-                                        text={t('编辑')}
+                                        text={t('edit')}
                                         icon="ant-design:edit-outlined"
                                         type="primary"
                                         onClick={() => handleShowModal(row)}
                                         auth="edit"
                                     />
                                     <IconButton
-                                        text={t('修改登录密码')}
+                                        text={t('change_login')}
                                         icon="ant-design:setting-filled"
                                         type="error"
                                         onClick={() => handleResetPassword(row)}
@@ -202,7 +202,7 @@
                                 </>
                             )}
                             <IconButton
-                                text={t('重置谷歌验证码')}
+                                text={t('reset_google')}
                                 icon="ant-design:google-outlined"
                                 type="warning"
                                 onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.isEnabled) } })}
@@ -224,7 +224,7 @@
             rowData.loading = true;
             try {
                 await postTurnonoff2FA({ params: { userId: rowData.id, status: Number(!rowData.twoFaEnabled) } });
-                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 rowData.twoFaEnabled = !rowData.twoFaEnabled;
             } finally {
                 rowData.loading = false;
@@ -234,14 +234,19 @@
 
     const handleGoogleAuth = (type: string) => {
         if (!checkedrowkeys.value.length) {
-            window.$message?.error(t('请选择要操作的数据'), { duration: 1000 });
+            window.$message?.error(t('please_select_the_data'), { duration: 1000 });
             return;
         }
         const dialog = window.$dialog?.error({
-            title: t('提示'),
-            content: type === 'open' ? t('是否开启谷歌验证码?') : type === 'close' ? t('是否关闭谷歌验证码?') : t('是否重置谷歌验证码?'),
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content:
+                type === 'open'
+                    ? t('enable_google_verification')
+                    : type === 'close'
+                    ? t('disable_google_verification')
+                    : t('reset_google_verification'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
@@ -251,7 +256,7 @@
                         ? await postbatchturnoff2FA({ params: checkedrowkeys.value })
                         : await postbatchReset2FA({ params: checkedrowkeys.value });
                     getData();
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                 }
@@ -271,40 +276,40 @@
     <CommonPage>
         <n-space vertical class="mb-10">
             <n-space>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号状态')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('account_status_')">
                     <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('角色')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('role')">
                     <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="id" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('用户账号')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('user_account')">
                     <CustomInput class="!w-150" type="text" v-model:value="params.userName" />
                 </n-form-item>
-                <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"
                         type="daterange"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
                 <n-button class="mr-50" type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('新增用户') }}
+                    {{ $t('add_user') }}
                 </n-button>
             </n-space>
             <n-space>
@@ -312,19 +317,19 @@
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('开启谷歌验证码') }}
+                    {{ $t('enable_google') }}
                 </n-button>
                 <n-button @click="handleGoogleAuth('close')" type="error" v-auth="'closeGoogleAuth'">
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
-                    {{ $t('关闭谷歌验证码') }}
+                    {{ $t('disable_google') }}
                 </n-button>
                 <n-button @click="handleGoogleAuth('reset')" type="warning" v-auth="'bulkSetGoogleAuth'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置谷歌验证码') }}
+                    {{ $t('reset_google') }}
                 </n-button>
             </n-space>
         </n-space>

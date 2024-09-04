@@ -27,17 +27,17 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('订单号'),
+            title: t('order_number'),
             key: 'orderNo',
             align: 'center',
         },
         {
-            title: t('交易类型'),
+            title: t('transaction_type'),
             key: 'changeTypeName',
             align: 'center',
         },
         {
-            title: t('变动金额'),
+            title: t('change_amount'),
             key: 'amount',
             align: 'center',
             render(row: any) {
@@ -52,22 +52,22 @@
             },
         },
         {
-            title: t('变动前金额'),
+            title: t('amount_before_change'),
             key: 'beforeAmount',
             align: 'center',
         },
         {
-            title: t('变动后金额'),
+            title: t('amount_after_change'),
             key: 'afterAmount',
             align: 'center',
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'remark',
             align: 'center',
         },
@@ -85,7 +85,7 @@
                 });
             });
             typeList.value.unshift({
-                label: t('全部'),
+                label: t('all'),
                 value: '',
             });
         } catch (err) {
@@ -100,32 +100,32 @@
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space vertical class="mb-15">
             <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('订单号')">
-                    <CustomInput v-model:value="params.orderNo" :placeholder="$t('订单号')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
+                    <CustomInput v-model:value="params.orderNo" :placeholder="$t('order_number')" class="w-160!" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('账变类型')">
                     <n-select v-model:value="params.changeTypeCode" filterable :options="typeList" class="w-160!" />
                 </n-form-item>
-                <n-form-item :label="$t('账变时间')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('change_time')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
                 <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
             </n-space>
         </n-space>

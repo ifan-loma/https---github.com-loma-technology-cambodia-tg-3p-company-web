@@ -32,7 +32,7 @@
 
     const passwordValidate = (rule: FormItemRule, val: string) => {
         if (!val) {
-            return new Error(t('请输入新密码'));
+            return new Error(t('please_enter_a_new'));
         } else if (!/^[a-zA-Z0-9]{6}$/.test(val)) {
             return new Error('必须为6位字母+数字');
         }
@@ -49,7 +49,7 @@
     const { copy } = useClipboard();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('重置登录密码')],
+        title: [t('reset_login')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
@@ -79,7 +79,7 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
             <n-row>
                 <n-col :span="18">
-                    <n-form-item :label="$t('新密码')" path="password">
+                    <n-form-item :label="$t('new_password')" path="password">
                         <n-input v-model:value="params.password" :maxlength="6">
                             <template #prefix>
                                 <TheIcon icon="ant-design:lock-outlined" :size="18" />
@@ -89,7 +89,7 @@
                 </n-col>
                 <n-col :span="4" class="ml-8">
                     <n-button type="info" @click="copy(params.password)">
-                        {{ $t('复制') }}
+                        {{ $t('copy') }}
                         <template #icon>
                             <TheIcon icon="ant-design:copy-outlined" :size="18" />
                         </template>

@@ -10,30 +10,30 @@
 
     // const TYPE_OPTIONS = [
     //     {
-    //         label: t('全部'),
+    //         label: t('all'),
     //         value: '',
     //     },
     //     {
-    //         label: t('栏目'),
+    //         label: t('column'),
     //         value: 'C',
     //     },
     //     {
-    //         label: t('页面'),
+    //         label: t('page'),
     //         value: 'P',
     //     },
     // ];
 
     const STATUS_OPTIONS = [
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('正常'),
+            label: t('normal'),
             value: 1,
         },
         {
-            label: t('禁用'),
+            label: t('disable'),
             value: 0,
         },
     ];
@@ -48,14 +48,14 @@
     const columns: DataTableColumns<Request_API.menuResult> = [
         {
             title() {
-                return <div class="text-center">{t('菜单名称')}</div>;
+                return <div class="text-center">{t('menu_name')}</div>;
             },
             key: 'name',
             width: 240,
             fixed: 'left',
         },
         {
-            title: t('图标'),
+            title: t('icon'),
             key: 'iconurl',
             width: 50,
             align: 'center',
@@ -65,7 +65,7 @@
         },
 
         {
-            title: t('菜单url'),
+            title: t('menu_url'),
             key: 'url',
             width: 240,
             align: 'center',
@@ -75,81 +75,81 @@
             resizable: true,
         },
         {
-            title: t('授权标识'),
+            title: t('authorization_identifier'),
             key: 'authorizationId',
             width: 200,
             align: 'center',
             resizable: true,
         },
         {
-            title: t('菜单类型'),
+            title: t('menu_type'),
             key: 'menuType',
             width: 100,
             align: 'center',
             render(row) {
                 return row.menuType === 'C' ? (
                     <NButton size="small" dashed type="primary">
-                        {t('栏目')}
+                        {t('column')}
                     </NButton>
                 ) : row.menuType === 'P' ? (
                     <NButton size="small" dashed type="info">
-                        {t('页面')}
+                        {t('page')}
                     </NButton>
                 ) : (
                     <NButton size="small" dashed type="error">
-                        {t('按钮')}
+                        {t('button')}
                     </NButton>
                 );
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             width: 100,
             align: 'center',
             render(row) {
                 return row.isEnabled ? (
                     <NTag round type="success">
-                        {t('正常')}
+                        {t('normal')}
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('禁用')}
+                        {t('disable')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'sort',
             width: 80,
             align: 'center',
         },
         {
-            title: t('显示'),
+            title: t('display'),
             key: 'visible',
             width: 80,
             align: 'center',
             render(row) {
                 return row.visible ? (
                     <NTag round type="success">
-                        {t('是')}
+                        {t('yes')}
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('否')}
+                        {t('no')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             width: 170,
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 150,
@@ -158,7 +158,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('添加下级')}
+                            text={t('add_submenu')}
                             icon="ant-design:plus-circle-outlined"
                             type="info"
                             auth="addChild"
@@ -170,7 +170,7 @@
                             }}
                         />
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             auth="edit"
@@ -180,7 +180,7 @@
                             }}
                         />
                         <IconButton
-                            text={t('删除')}
+                            text={t('delete')}
                             icon="ant-design:delete-outlined"
                             type="error"
                             auth="delete"
@@ -222,32 +222,32 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('菜单名称')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('menu_name')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.name" :allow-input="noSideSpace" />
             </n-form-item>
-            <!-- <n-form-item :label="$t('菜单类型')" label-placement="left" :show-feedback="false">
+            <!-- <n-form-item :label="$t('menu_type')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.type" :options="TYPE_OPTIONS" />
             </n-form-item> -->
-            <n-form-item :label="$t('菜单状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('menu_status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS_OPTIONS" />
             </n-form-item>
             <n-button @click="handleQuery" type="primary" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增菜单') }}
+                {{ $t('add_new_menu') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" children-key="subMenus" :data="dataList" :row-key="rowKey" />

@@ -32,19 +32,19 @@
     });
 
     const activityActiveListOption = computed(() => {
-        return [{ activityName: t('全部'), activityId: '' }, ...acitvitiesList.value];
+        return [{ activityName: t('all'), activityId: '' }, ...acitvitiesList.value];
     });
 
     const handleStatus = async (rowData: Request_API.activityListResult) => {
         if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
             return;
         }
 
         rowData.loading = true;
         try {
             await postupdateActivityStatus({ params: { activeId: rowData.activeId, status: Number(!rowData.status) } });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.status = Boolean(!rowData.status);
         } finally {
             rowData.loading = false;
@@ -61,7 +61,7 @@
 
     const columns: DataTableColumns<Request_API.activityListResult> = [
         {
-            title: t('活动名称'),
+            title: t('activity_name'),
             key: 'activityNames',
             width: 200,
             align: 'center',
@@ -71,7 +71,7 @@
             },
         },
         {
-            title: t('活动模板'),
+            title: t('activity_template'),
             key: 'activeType',
             width: 140,
             align: 'center',
@@ -80,7 +80,7 @@
             },
         },
         {
-            title: t('活动主标题'),
+            title: t('activity_main'),
             key: 'mainTitle',
             width: 150,
             align: 'center',
@@ -89,41 +89,41 @@
             },
         },
         {
-            title: t('活动对象'),
+            title: t('activity_target'),
             key: 'target',
             width: 140,
             align: 'center',
             render(row) {
                 return row.target ? (
                     <NTag round type="info">
-                        {t('名单内会员')}
+                        {t('members_on')}
                     </NTag>
                 ) : (
                     <NTag round type="primary">
-                        {t('全部会员')}
+                        {t('all_members')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('活动时效'),
+            title: t('activity_validity'),
             key: 'periodType',
             width: 140,
             align: 'center',
             render(row) {
                 return row.periodType ? (
                     <NTag round type="success">
-                        {t('永久')}
+                        {t('permanent')}
                     </NTag>
                 ) : (
                     <NTag round type="info">
-                        {t('限时')}
+                        {t('limited_time')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('活动时间'),
+            title: t('activity_time'),
             key: 'periodType',
             width: 350,
             align: 'center',
@@ -132,7 +132,7 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'status',
             width: 100,
             align: 'center',
@@ -148,14 +148,14 @@
                         onUpdateValue={() => {
                             handleStatus(row);
                         }}>
-                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                        {{ checked: () => t('open'), unchecked: () => t('close') }}
                     </NSwitch>
                 );
             },
         },
 
         {
-            title: t('最近操作人'),
+            title: t('last_operator'),
             key: 'lastOperation',
             width: 150,
             align: 'center',
@@ -167,7 +167,7 @@
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 100,
@@ -177,7 +177,7 @@
                     <NSpace justify="center">
                         <IconButton
                             disabled={!acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName}
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleEdit(row)}
@@ -190,24 +190,24 @@
     ];
 
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('enable') },
+        { value: 0, label: t('disable') },
     ];
     const periodType = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('永久') },
-        { value: 0, label: t('限时') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('permanent') },
+        { value: 0, label: t('limited_time') },
     ];
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('活动名称')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('activity_name')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('活动模板')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('activity_template')" label-placement="left" :show-feedback="false">
                 <n-select
                     class="w-180"
                     v-model:value="params.activeType"
@@ -215,35 +215,35 @@
                     value-field="activityId"
                     label-field="activityName" />
             </n-form-item>
-            <n-form-item :label="$t('活动主标题')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('activity_main')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.status" :options="status" />
             </n-form-item>
-            <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('last_operator')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('活动时效')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('activity_validity')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" v-auth="'query'" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" v-auth="'add'" @click="router.push('/activity/founding')">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增') }}
+                {{ $t('add_new') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

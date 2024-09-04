@@ -77,31 +77,31 @@
 <template>
     <CustomForm ref="formRef" :model="params">
         <div>
-            <p class="text-12 color-#d03030">*{{ $t('请上传图片！支持png,jpg,图片大小不超过1M') }}</p>
-            <p class="text-12 color-#d03030">*{{ $t('APP主图的比例为1:1') }}</p>
-            <p class="text-12 color-#d03030">*{{ $t('APP列表图的比例为3:1') }}</p>
+            <p class="text-12 color-#d03030">*{{ $t('please_upload_an_image!') }}</p>
+            <p class="text-12 color-#d03030">*{{ $t('the_aspect') }}</p>
+            <p class="text-12 color-#d03030">*{{ $t('the_aspect_ratio') }}</p>
         </div>
         <n-card v-for="(item, index) in params.activityImages" :key="index" class="mb-25 w-1000">
             <h1 class="mb-20 flex-y-center text-16">{{ 'APP--' + item.languageName }}</h1>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi
                     :span="12"
-                    :label="$t('APP主图')"
+                    :label="$t('app_main')"
                     :path="`activityImages.${index}.appMainPic`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                        message: `${item.languageName}${$t('APP主图不能为空')}`,
+                        message: `${item.languageName}${$t('app_main_image')}`,
                         trigger: ['input', 'blur'],
                     }">
                     <Customupload v-model:src="item.appMainPic" @finish="finish" />
                 </n-form-item-gi>
                 <n-form-item-gi
                     :span="12"
-                    :label="$t('APP列表图')"
+                    :label="$t('app_list')"
                     :path="`activityImages.${index}.appListPic`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                        message: `${item.languageName}${$t('APP列表图不能为空')}`,
+                        message: `${item.languageName}${$t('app_list_image')}`,
                         trigger: ['change'],
                     }">
                     <Customupload v-model:src="item.appListPic" :aspectRatio="3 / 1" @finish="finish" />
@@ -111,22 +111,22 @@
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi
                     :span="12"
-                    :label="$t('PC主图')"
+                    :label="$t('pc_main')"
                     :path="`activityImages.${index}.pcMainPic`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                        message: `${item.languageName}${$t('APP列表图不能为空')}`,
+                        message: `${item.languageName}${$t('app_list_image')}`,
                         trigger: ['change'],
                     }">
                     <Customupload v-model:src="item.pcMainPic" @finish="finish" />
                 </n-form-item-gi>
                 <n-form-item-gi
                     :span="12"
-                    :label="$t('PC列表图')"
+                    :label="$t('pc_list')"
                     :path="`activityImages.${index}.pcListPic`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                        message: `${item.languageName}${$t('APP列表图不能为空')}`,
+                        message: `${item.languageName}${$t('app_list_image')}`,
                         trigger: ['change'],
                     }">
                     <Customupload v-model:src="item.pcListPic" @finish="finish" />

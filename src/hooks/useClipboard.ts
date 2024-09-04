@@ -13,7 +13,7 @@ export default function useClipboard() {
     const { t } = useI18n();
 
     const copy = async (text: string, el?: HTMLElement) => {
-        const labeltext = t('复制成功');
+        const labeltext = t('copy_successful');
         await toClipboard(text, el);
         window.$notification?.success({ title: `${labeltext}：${text}`, duration: 1000 });
     };

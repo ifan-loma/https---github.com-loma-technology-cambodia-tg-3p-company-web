@@ -29,7 +29,7 @@
     const createColumns = (): DataTableColumns<any> => {
         return [
             {
-                title: t('推广二维码'),
+                title: t('promotion_qr'),
                 key: 'url',
                 align: 'center',
                 render(row: any) {
@@ -37,7 +37,7 @@
                 },
             },
             {
-                title: t('推广链接'),
+                title: t('promotion_link'),
                 key: 'inviteLink',
                 align: 'center',
                 render(row: any) {
@@ -49,14 +49,14 @@
                                 onClick={() => {
                                     copy(`${row.inviteLink}/?code=${row.code}`);
                                 }}>
-                                {{ default: () => t('复制'), icon: () => <TheIcon icon="ant-design:copy-outlined"></TheIcon> }}
+                                {{ default: () => t('copy'), icon: () => <TheIcon icon="ant-design:copy-outlined"></TheIcon> }}
                             </NButton>
                         </NSpace>
                     );
                 },
             },
             {
-                title: t('操作'),
+                title: t('operation'),
                 key: 'operate',
                 align: 'center',
                 render(row: any) {
@@ -67,7 +67,7 @@
                                 onClick={() => {
                                     deleteLink(row);
                                 }}>
-                                {{ default: () => t('删除'), icon: () => <TheIcon icon="ant-design:delete-outlined"></TheIcon> }}
+                                {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined"></TheIcon> }}
                             </NButton>
                         </NSpace>
                     );
@@ -82,16 +82,16 @@
 
     const deleteLink = async (row: any) => {
         const d = window.$dialog?.error({
-            title: t('提示'),
-            content: t('此操作将永久删除该条数据, 是否继续?'),
-            positiveText: t('确认'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: t('this_operation_will_permanently'),
+            positiveText: t('confirm'),
+            negativeText: t('cancel'),
             maskClosable: false,
             onPositiveClick: async () => {
                 d!.loading = true;
                 try {
                     await deletePromotionalLink(row.id);
-                    window.$message?.success(t('删除成功'));
+                    window.$message?.success(t('deletion_successful'));
                     getData();
                 } finally {
                     d!.loading = false;
@@ -105,10 +105,10 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-form inline :model="params">
-            <n-form-item :label="$t('推广链接')" path="inviteLink" label-placement="left">
+            <n-form-item :label="$t('promotion_link')" path="inviteLink" label-placement="left">
                 <n-input v-model:value="params.inviteLink" />
             </n-form-item>
-            <n-form-item :label="$t('推广码')" path="code" label-placement="left">
+            <n-form-item :label="$t('promotion_code')" path="code" label-placement="left">
                 <n-input v-model:value="params.code" />
             </n-form-item>
             <n-space>
@@ -116,19 +116,19 @@
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" :size="16" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" :size="16" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
                 <n-button type="info" @click="createInviteLinkShow = true">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-outlined" :size="16" />
                     </template>
-                    {{ $t('新增推广链接') }}
+                    {{ $t('add_new_promotion') }}
                 </n-button>
             </n-space>
         </n-form>

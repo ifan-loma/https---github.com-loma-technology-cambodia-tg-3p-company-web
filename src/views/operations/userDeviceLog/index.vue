@@ -44,37 +44,37 @@
 
     const columns: DataTableColumns<Request_API.userDeviceLogRes> = [
         {
-            title: t('设备厂商'),
+            title: t('device_manufacturer'),
             key: 'vendorName',
             align: 'center',
         },
         {
-            title: t('设备型号'),
+            title: t('device_model'),
             key: 'deviceModel',
             align: 'center',
         },
         {
-            title: t('系统版本号'),
+            title: t('system_version'),
             key: 'deviceVersion',
             align: 'center',
         },
         {
-            title: 'UDID',
+            title: t('udid'),
             key: 'deviceId',
             align: 'center',
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
         },
         {
-            title: t('IP'),
+            title: t('ip'),
             key: 'loginIp',
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             fixed: 'right',
@@ -82,7 +82,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('通讯录')}
+                            text={t('contacts')}
                             icon="ant-design:book-twotone"
                             type="primary"
                             loading={row.loading}
@@ -99,31 +99,31 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('IP')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.loginIp" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('ip')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.loginIp" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('设备型号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.deviceModel" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('device_model')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.deviceModel" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('操作时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('operation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

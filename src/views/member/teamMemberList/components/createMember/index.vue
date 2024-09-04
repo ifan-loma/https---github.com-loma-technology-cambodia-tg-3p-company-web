@@ -31,8 +31,8 @@
     const { params, initParams } = useParams(PARAMS);
 
     const rules: FormRules = {
-        phoneCode: [{ required: true, message: t('请选择手机区号'), trigger: ['change'] }],
-        phoneNumber: [{ required: true, message: t('请输入手机号'), trigger: ['blur', 'input'] }],
+        phoneCode: [{ required: true, message: t('please_select_the_phone'), trigger: ['change'] }],
+        phoneNumber: [{ required: true, message: t('please_enter_the_phone'), trigger: ['blur', 'input'] }],
         recommender: [
             {
                 required: false,
@@ -82,7 +82,7 @@
                 };
                 memberInfoShow.value = true;
             }
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
@@ -124,16 +124,16 @@
         <CustomModal
             v-model:show="showModal"
             :loading="modalLoading"
-            :title="curItemdetail.memberId ? $t('编辑会员') : $t('新增会员')"
+            :title="curItemdetail.memberId ? $t('edit_member') : $t('new_members')"
             :on-after-leave="close"
             @submit="submit"
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item v-if="curItemdetail.memberId" :label="$t('会员账号')" path="recommender">
+                <n-form-item v-if="curItemdetail.memberId" :label="$t('member_account_')" path="recommender">
                     <n-input v-bind="props" v-model:value="props.curItemdetail.memberAccount" readonly></n-input>
                 </n-form-item>
-                <n-form-item :label="$t('手机号码')" :show-feedback="false" required>
+                <n-form-item :label="$t('phone_number_')" :show-feedback="false" required>
                     <n-input-group>
                         <n-form-item path="phoneCode" class="!w-280">
                             <n-select
@@ -143,15 +143,15 @@
                                 :consistent-menu-width="false"
                                 :render-label="renderLabel"
                                 value-field="phoneCode"
-                                :placeholder="$t('手机区号')"></n-select>
+                                :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('手机号')" />
+                            <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('phone_number')" />
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>
-                <n-form-item :label="$t('推荐人账号')" path="recommender">
-                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" />
+                <n-form-item :label="$t('referrer_account')" path="recommender">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('referrer_account')" />
                 </n-form-item>
             </CustomForm>
         </CustomModal>

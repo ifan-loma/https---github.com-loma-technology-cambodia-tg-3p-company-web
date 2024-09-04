@@ -23,7 +23,7 @@
     const { copy } = useClipboard();
 
     const { title, showModal, modalLoading } = useCustomModal(props, emit, {
-        title: [t('重置登录密码')],
+        title: [t('reset_login')],
     });
     const { formRef } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
@@ -46,7 +46,7 @@
         <CustomForm ref="formRef" :model="params">
             <n-row>
                 <n-col :span="18">
-                    <n-form-item :label="$t('新密码')" path="password">
+                    <n-form-item :label="$t('new_password')" path="password">
                         <n-input v-model:value="params.password" :disabled="true">
                             <template #prefix>
                                 <TheIcon icon="ant-design:lock-outlined" :size="18" />
@@ -56,7 +56,7 @@
                 </n-col>
                 <n-col :span="4" class="ml-8">
                     <n-button type="info" @click="copy(params.password)">
-                        {{ $t('复制') }}
+                        {{ $t('copy') }}
                         <template #icon>
                             <TheIcon icon="ant-design:copy-outlined" :size="18" />
                         </template>
@@ -68,7 +68,7 @@
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('确认') }}
+                    {{ $t('confirm') }}
                 </n-button>
             </n-space>
         </CustomForm>

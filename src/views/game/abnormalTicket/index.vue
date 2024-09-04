@@ -10,12 +10,12 @@
     const showDetails = ref(false);
 
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('待确认') },
-        { value: 2, label: t('审核通过') },
-        { value: 3, label: t('取消成功') },
-        { value: 4, label: t('审核通过上分 ') },
-        { value: 5, label: t('自动补单成功') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('pending_confirmation') },
+        { value: 2, label: t('audit_approved') },
+        { value: 3, label: t('cancellation_successful') },
+        { value: 4, label: t('audit_approved_for_credit') },
+        { value: 5, label: t('automatic_order') },
     ];
 
     const params = ref<Request_API.AbonormalOrderParams>({
@@ -55,75 +55,75 @@
 
     const columns: DataTableColumns<Request_API.AbonormalOrderRes> = [
         {
-            title: t('订单号'),
+            title: t('order_number'),
             key: 'betNo',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberName',
             width: 200,
             align: 'center',
         },
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'memberPhone',
             width: 200,
             align: 'center',
         },
         {
-            title: t('游戏平台'),
+            title: t('gaming_platform'),
             key: 'venueName',
             width: 200,
             align: 'center',
         },
         {
-            title: t('转账钱包'),
+            title: t('transfer_wallet'),
             key: 'fromWalletName',
             width: 150,
             align: 'center',
         },
 
         {
-            title: t('目标钱包'),
+            title: t('target_wallet'),
             key: 'toWalletName',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变前金额'),
+            title: t('amount_before'),
             key: 'changeBeforeAmount',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变金额'),
+            title: t('amount_changed'),
             key: 'changeAfterAmount',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变后金额'),
+            title: t('amount_after'),
             key: 'changeAmount  ',
             width: 150,
             align: 'center',
         },
         {
-            title: t('账变时间'),
+            title: t('change_time'),
             key: 'changeDate',
             width: 200,
             align: 'center',
         },
         {
-            title: t('审核时间'),
+            title: t('audit_time'),
             key: 'auditDate',
             width: 200,
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'auditStatus',
             width: 200,
             align: 'center',
@@ -134,23 +134,23 @@
                 switch (row.auditStatus) {
                     case 1:
                         tagType = 'warning';
-                        tagText = t('待确认');
+                        tagText = t('pending_confirmation');
                         break;
                     case 2:
                         tagType = 'success';
-                        tagText = t('审核通过');
+                        tagText = t('audit_approved');
                         break;
                     case 3:
                         tagType = 'error';
-                        tagText = t('取消成功');
+                        tagText = t('cancellation_successful');
                         break;
                     case 4:
                         tagType = 'success';
-                        tagText = t('审核通过上分');
+                        tagText = t('audit_approved_for');
                         break;
                     case 5:
                         tagType = 'success';
-                        tagText = t('自动补单成功');
+                        tagText = t('automatic_order');
                         break;
                 }
 
@@ -162,20 +162,20 @@
             },
         },
         {
-            title: t('审核人'),
+            title: t('auditor'),
             key: 'updatedBy',
             width: 150,
             align: 'center',
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'recordRemark',
             align: 'center',
             width: 200,
             ellipsis: { tooltip: true },
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             fixed: 'right',
             key: 'status',
             align: 'center',
@@ -185,7 +185,7 @@
                     <NSpace justify="center">
                         {row.auditStatus !== 1 ? (
                             <IconButton
-                                text={t('查看')}
+                                text={t('view')}
                                 icon="ant-design:folder-view-outlined"
                                 type="warning"
                                 onClick={() => handleShowDetails(row)}
@@ -193,7 +193,7 @@
                             />
                         ) : (
                             <IconButton
-                                text={t('审核')}
+                                text={t('review')}
                                 icon="ant-design:edit-outlined"
                                 type="primary"
                                 onClick={() => handleShowModal(row)}
@@ -209,35 +209,35 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('请输入')" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
+                <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('手机号')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('phone_number')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.memberPhone" :placeholder="$t('please_enter')" />
             </n-form-item>
 
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.auditStatus" :placeholder="$t('请输入')" :options="status" />
+            <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" v-model:value="params.auditStatus" :placeholder="$t('please_enter')" :options="status" />
             </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button v-auth="'query'" type="warning" @click="handleReset" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

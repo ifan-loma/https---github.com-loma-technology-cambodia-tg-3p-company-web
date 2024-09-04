@@ -39,14 +39,14 @@
         showModel.value = true;
     };
     const rules: FormRules = {
-        loginCnt: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        costAmount: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
-        freeLotteryRatio: [{ type: 'number', required: true, message: t('请输入'), trigger: ['blur', 'input'] }],
+        loginCnt: [{ type: 'number', required: true, message: t('please_enter'), trigger: ['blur', 'input'] }],
+        costAmount: [{ type: 'number', required: true, message: t('please_enter'), trigger: ['blur', 'input'] }],
+        freeLotteryRatio: [{ type: 'number', required: true, message: t('please_enter'), trigger: ['blur', 'input'] }],
     };
     const columns = computed(() => {
         const index = [
             {
-                title: t('位置'),
+                title: t('location'),
                 key: '',
                 width: 60,
                 align: 'center',
@@ -57,7 +57,7 @@
         ];
         const dynamicColumns = langStore.getlanguageLabel?.map((item: any) => {
             return {
-                title: t(item.languageName) + ' ' + t('标题'),
+                title: t(item.languageName) + ' ' + t('title'),
                 key: item.langCode,
                 align: 'center',
                 width: 150,
@@ -72,24 +72,24 @@
         });
         const actions = [
             {
-                title: t('奖品类型'),
+                title: t('prize_type'),
                 key: 'awardType',
                 width: 150,
                 align: 'center',
                 render(row) {
                     return row.awardType == 1 ? (
                         <NTag round type="info">
-                            {t('奖金')}
+                            {t('bonus')}
                         </NTag>
                     ) : (
                         <NTag round type="success">
-                            {t('VIP流水')}
+                            {t('vip_wagering')}
                         </NTag>
                     );
                 },
             },
             {
-                title: t('奖品图片'),
+                title: t('prize_image'),
                 key: 'fileUrl',
                 width: 200,
                 align: 'center',
@@ -98,25 +98,25 @@
                 },
             },
             {
-                title: t('金额'),
+                title: t('amount'),
                 key: 'amount',
                 width: 150,
                 align: 'center',
             },
             {
-                title: t('免费转中奖概率权重'),
+                title: t('free_transfer_winning'),
                 key: 'freeWinRatio',
                 width: 150,
                 align: 'center',
             },
             {
-                title: t('超级转中奖概率权重'),
+                title: t('super_transfer_winning'),
                 key: 'superWinRatio',
                 width: 150,
                 align: 'center',
             },
             {
-                title: t('操作'),
+                title: t('operation'),
                 key: 'index',
                 align: 'center',
                 width: 100,
@@ -125,7 +125,7 @@
                     return (
                         <NSpace justify="center">
                             <IconButton
-                                text={t('编辑')}
+                                text={t('edit')}
                                 icon="ant-design:edit-outlined"
                                 type="info"
                                 onClick={() => handleShowModal(row, index)}
@@ -174,18 +174,18 @@
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('免费转')" :required="true" path="loginCnt">
+                <n-form-item-gi :span="12" :label="$t('free_spin')" :required="true" path="loginCnt">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('登陆送') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('login_bonus') }}</n-input-group-label>
                         <n-input-number v-model:value="params.loginCnt" clearable :min="0" />
-                        <n-input-group-label>{{ $t('次抽奖') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('next_draw') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('超级转')" :required="true" path="costAmount">
+                <n-form-item-gi :span="12" :label="$t('super_spin')" :required="true" path="costAmount">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('每花费') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('for_every') }}</n-input-group-label>
                         <n-input-number v-model:value="params.costAmount" clearable :min="0" />
-                        <n-input-group-label>{{ $t('元 送1次抽奖') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('yuan_gives') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
             </n-grid>
@@ -194,15 +194,15 @@
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('添加') }}
+                    {{ $t('add') }}
                 </n-button>
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
             <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="freeLotteryRatio">
+                <n-form-item-gi :span="10" :label="$t('free_spin_bonus')" :required="true" path="freeLotteryRatio">
                     <n-input-group>
                         <n-input-number v-model:value="params.freeLotteryRatio" clearable />
-                        <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('times') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
             </n-grid>

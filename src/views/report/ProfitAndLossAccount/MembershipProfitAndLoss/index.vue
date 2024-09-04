@@ -69,7 +69,7 @@
 
     const columns = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberName',
             align: 'center',
             render(row: any) {
@@ -87,47 +87,47 @@
             },
         },
         {
-            title: t('VIP等级'),
+            title: t('vip_level'),
             key: 'vipLevel',
             align: 'center',
         },
         {
-            title: t('账号状态'),
+            title: t('account_status_'),
             key: 'accountStatus',
             align: 'center',
         },
         {
-            title: t('注单量'),
+            title: t('bet_slip'),
             key: 'discountAmount',
             align: 'center',
         },
         {
-            title: t('投注金额'),
+            title: t('betting_amount'),
             key: 'betAmount',
             align: 'center',
         },
         {
-            title: t('有效投注'),
+            title: t('valid_bet'),
             key: 'betEffectiveAmount',
             align: 'center',
         },
         {
-            title: t('投注盈亏'),
+            title: t('betting_profit'),
             key: 'betWinLossAmount',
             align: 'center',
         },
         {
-            title: t('返水金额'),
+            title: t('rebate_amount'),
             key: 'backAmount',
             align: 'center',
         },
         {
-            title: t('其他调整'),
+            title: t('other_adjustments'),
             key: 'otherAmount',
             align: 'center',
         },
         {
-            title: t('净盈亏'),
+            title: t('net_profit'),
             key: 'netAmount',
             align: 'center',
         },
@@ -140,7 +140,7 @@
     const summary = () => {
         return [
             {
-                memberName: { value: [h('span', t('小计'))] },
+                memberName: { value: [h('span', t('subtotal'))] },
                 vipLevel: { value: h('span', subtotal.value.vipLevel) },
                 accountStatus: { value: h('span', subtotal.value.accountStatus) },
                 discountAmount: { value: h('span', subtotal.value.discountAmount) },
@@ -152,7 +152,7 @@
                 netAmount: { value: h('span', subtotal.value.netAmount) },
             },
             {
-                memberName: { value: [h('span', t('总计'))] },
+                memberName: { value: [h('span', t('total_'))] },
                 vipLevel: { value: h('span', total.value.vipLevel) },
                 accountStatus: { value: h('span', total.value.accountStatus) },
                 discountAmount: { value: h('span', total.value.discountAmount) },
@@ -170,34 +170,34 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space class="mb-10" :model="params" label-placement="left" inline>
-            <n-form-item :label="$t('统计日期')" path="date" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('statistical_date')" path="date" label-placement="left" :show-feedback="false">
                 <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('注单量')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('bet_slip')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input class="!w-160" v-model:value="params.betCountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
                     <n-input class="!w-160" v-model:value="params.betCountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('投注盈亏')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('betting_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input class="!w-160" v-model:value="params.betWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
                     <n-input class="!w-160" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('会员账号')" path="type" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('member_account_')" path="type" label-placement="left" :show-feedback="false">
                 <n-input class="!w-160" v-model:value="params.memberAccount" />
             </n-form-item>
-            <n-form-item :label="$t('投注金额')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('betting_amount')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input class="!w-160" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
                     <n-input class="!w-160" v-model:value="params.betAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('净盈亏')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('net_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input class="!w-160" v-model:value="params.netWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
@@ -210,19 +210,19 @@
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
-                        {{ $t('查询') }}
+                        {{ $t('query') }}
                     </n-button>
                     <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
-                        {{ $t('重置') }}
+                        {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('会员盈亏'))" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('member_profit_and'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
-                        {{ $t('导出') }}
+                        {{ $t('export') }}
                     </n-button>
                 </n-space>
             </n-form-item>

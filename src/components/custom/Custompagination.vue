@@ -22,7 +22,7 @@
             <span class="mr-10">
                 <slot name="total"></slot>
             </span>
-            <n-tag :bordered="false" class="bg-#fafafc" dark:bg-hex-121212>{{ $t('共') }} {{ itemCount }} {{ $t('条') }}</n-tag>
+            <n-tag :bordered="false" class="bg-#fafafc" dark:bg-hex-121212>{{ $t('total') }} {{ itemCount }} {{ $t('items') }}</n-tag>
         </template>
     </n-pagination>
 </template>

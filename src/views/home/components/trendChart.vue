@@ -19,11 +19,11 @@
 
     const TYPE_OPTIONS = [
         {
-            label: t('日'),
+            label: t('day'),
             value: 1,
         },
         {
-            label: t('月'),
+            label: t('month'),
             value: 2,
         },
     ];
@@ -45,7 +45,7 @@
             containLabel: true,
         },
         legend: {
-            data: [t('新增会员'), t('投注金额'), t('平台输赢'), t('充值金额')],
+            data: [t('new_members'), t('betting_amount'), t('platform_win/loss'), t('recharge_amount')],
         },
         xAxis: [
             {
@@ -63,7 +63,7 @@
         ],
         series: [
             {
-                name: t('新增会员'),
+                name: t('new_members'),
                 type: 'line',
                 smooth: true,
                 areaStyle: {
@@ -91,7 +91,7 @@
                 data: [],
             },
             {
-                name: t('投注金额'),
+                name: t('betting_amount'),
                 type: 'line',
                 smooth: true,
                 areaStyle: {
@@ -119,7 +119,7 @@
                 data: [],
             },
             {
-                name: t('平台输赢'),
+                name: t('platform_win/loss'),
                 type: 'line',
                 smooth: true,
                 areaStyle: {
@@ -147,7 +147,7 @@
                 data: [],
             },
             {
-                name: t('充值金额'),
+                name: t('recharge_amount'),
                 type: 'line',
                 smooth: true,
                 areaStyle: {
@@ -231,7 +231,7 @@
         <n-card class="rounded-10 mt-10" size="small">
             <n-space justify="space-between">
                 <div class="flex items-center h-100%">
-                    <span class="text-16 font-bold">{{ $t('数据走势') }}</span>
+                    <span class="text-16 font-bold">{{ $t('data_trend') }}</span>
                     <span class="ml-10"></span>
                 </div>
                 <div class="flex flex-wrap">

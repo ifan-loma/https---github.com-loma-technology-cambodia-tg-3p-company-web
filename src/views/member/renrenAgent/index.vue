@@ -41,23 +41,23 @@
     const createColumns = (): DataTableColumns<any> => {
         return [
             {
-                title: t('会员账号'),
+                title: t('member_account_'),
                 key: 'memberAccountNumber',
                 align: 'center',
                 fixed: 'left',
             },
             {
-                title: t('层级'),
+                title: t('level_'),
                 key: 'level',
                 align: 'center',
             },
             {
-                title: t('上级人人代账号'),
+                title: t('superior_agent_account'),
                 key: 'recommender',
                 align: 'center',
             },
             {
-                title: t('下级玩家数'),
+                title: t('number_of_subordinate'),
                 key: 'numberOfSubordinateplayers',
                 align: 'center',
             },
@@ -67,12 +67,12 @@
                 align: 'center',
             },
             {
-                title: t('团队有效投注'),
+                title: t('team_valid'),
                 key: 'teamAmount',
                 align: 'center',
             },
             {
-                title: t('贡献佣金'),
+                title: t('commission_contribution'),
                 key: 'rebate',
                 align: 'center',
                 fixed: 'right',
@@ -218,29 +218,29 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberName" :placeholder="$t('请输入会员账号')" />
+            <n-form-item :label="$t('member_account_')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberName" :placeholder="$t('please_enter_the_member')" />
             </n-form-item>
-            <n-form-item :label="$t('北京时间查询')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('beijing_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <n-space inline class="mb-10">
@@ -248,37 +248,37 @@
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('今日') }}
+                {{ $t('today') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('昨日') }}
+                {{ $t('yesterday') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('本周') }}
+                {{ $t('this_week') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('上周') }}
+                {{ $t('last_week') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('本月') }}
+                {{ $t('this_month') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('上月') }}
+                {{ $t('last_month') }}
             </n-button>
         </n-space>
         <CustomdataTable

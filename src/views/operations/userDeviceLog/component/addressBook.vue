@@ -19,14 +19,14 @@
     const { modalLoading, showModal } = useCustomModal(props, emit, {});
     const columns: DataTableColumns<Request_API.addressBookRes> = [
         {
-            title: t('姓名'),
+            title: t('name_'),
             key: 'contactName',
             align: 'center',
             width: 200,
             fixed: 'left',
         },
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'mobileNumber',
             align: 'center',
             width: 150,
@@ -35,7 +35,7 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-600" :title="$t('通讯录')" :loading="modalLoading" :hidenfooter="true">
+    <CustomModal v-model:show="showModal" class="w-600" :title="$t('contacts')" :loading="modalLoading" :hidenfooter="true">
         <CustomdataTable :single-line="false" :columns="columns" :data="props.curItemList" :flex-height="undefined" :loading="loading" />
     </CustomModal>
 </template>

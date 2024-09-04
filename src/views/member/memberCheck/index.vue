@@ -36,13 +36,13 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('用户ID'),
+            title: t('user_id'),
             key: 'userId',
             align: 'center',
             width: 100,
         },
         {
-            title: t('用户名'),
+            title: t('username'),
             key: 'memberAccount',
             align: 'center',
             width: 140,
@@ -55,31 +55,31 @@
             },
         },
         // {
-        //     title: t('来源'),
+        //     title: t('source'),
         //     key: 'deviceNumber',
         //     align: 'center',
         // },
         {
-            title: t('IP地址'),
+            title: t('ip_address'),
             key: 'ipAddress',
             align: 'center',
             width: 200,
         },
         {
-            title: t('IP位置'),
+            title: t('ip_location'),
             key: 'ipLocation',
             align: 'center',
             width: 200,
         },
         {
-            title: t('使用行为'),
+            title: t('usage_behavior'),
             key: 'operationDescription',
             align: 'center',
             width: 300,
             ellipsis: { tooltip: true },
         },
         {
-            title: t('操作时间'),
+            title: t('operation_time'),
             key: 'registrationTime',
             align: 'center',
             width: 170,
@@ -90,23 +90,23 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('会员ID')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberId" :placeholder="$t('会员ID')" />
+            <n-form-item :label="$t('member_id')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberId" :placeholder="$t('member_id')" />
             </n-form-item>
-            <n-form-item :label="$t('IP地址')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.checkValue" :placeholder="$t('IP地址')" />
+            <n-form-item :label="$t('ip_address')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.checkValue" :placeholder="$t('ip_address')" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" />

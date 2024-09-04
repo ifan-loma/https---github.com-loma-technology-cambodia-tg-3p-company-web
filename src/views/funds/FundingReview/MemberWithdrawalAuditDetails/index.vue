@@ -33,49 +33,49 @@
 
     const memberRegistrationCols: DataTableColumns<Request_API.MemberRegistration> = [
         {
-            title: t('注册时间'),
+            title: t('registration_time'),
             key: 'registeredTime',
             align: 'center',
             width: 100,
         },
         {
-            title: t('最后登录时间'),
+            title: t('last_login_time'),
             key: 'lastLoginTime',
             align: 'center',
             width: 100,
         },
         {
-            title: t('最后下注时间'),
+            title: t('last_bet'),
             key: 'lastBettingTime',
             align: 'center',
             width: 100,
         },
         {
-            title: t('注册端'),
+            title: t('registration_endpoint'),
             key: 'registerDevice',
             align: 'center',
             width: 100,
         },
         {
-            title: t('注册IP'),
+            title: t('registration_ip'),
             key: 'registerIp',
             align: 'center',
             width: 100,
         },
         {
-            title: t('注册端设备编号'),
+            title: t('registration_device'),
             key: 'registerDeviceNo',
             align: 'center',
             width: 100,
         },
         {
-            title: t('注册域名'),
+            title: t('registration_domain'),
             key: 'registerDomain',
             align: 'center',
             width: 100,
         },
         {
-            title: t('基层代理'),
+            title: t('grassroots_agent'),
             key: 'registerFoundation',
             align: 'center',
             width: 100,
@@ -84,67 +84,67 @@
 
     const memberAccountCols: DataTableColumns<Request_API.MemberAccount> = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberAccount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('会员姓名'),
+            title: t('member_name'),
             key: 'memberName',
             align: 'center',
             width: 100,
         },
         {
-            title: t('账户状态'),
+            title: t('account_status'),
             key: 'accountStatus',
             align: 'center',
             width: 100,
         },
         {
-            title: t('VIP等级'),
+            title: t('vip_level'),
             key: 'vipLevel',
             align: 'center',
             width: 100,
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'remark',
             align: 'center',
             width: 100,
         },
         {
-            title: t('绑定银行卡数量'),
+            title: t('number_of_linked'),
             key: 'numOfConnectedBankCard',
             align: 'center',
             width: 100,
         },
         {
-            title: t('累计总存款金额（元）'),
+            title: t('total_deposit_amount_(yuan)'),
             key: 'depositAmount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('累计总存款次数'),
+            title: t('total_deposit'),
             key: 'depositCount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('累计总提款金额（元）'),
+            title: t('total_withdrawal_amount_(yuan)'),
             key: 'withdrawalAmount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('累计总提款次数'),
+            title: t('total_withdrawal'),
             key: 'withdrawalCount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('累计总存提款差额（元）'),
+            title: t('total_deposit_and'),
             key: 'differenceAmount',
             align: 'center',
             width: 100,
@@ -153,25 +153,25 @@
 
     const recentFundCols: DataTableColumns<Request_API.RecentFund> = [
         {
-            title: t('上次提款时间'),
+            title: t('last_withdrawal'),
             key: 'lastWithdrawalTime',
             align: 'center',
             width: 100,
         },
         {
-            title: t('上次提款金额'),
+            title: t('last_withdrawal_amount'),
             key: 'lastWithdrawalAmount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('上次提款至本次提款间存款金额'),
+            title: t('deposit_amount_between'),
             key: 'currentAmount',
             align: 'center',
             width: 100,
         },
         {
-            title: t('上次提款方式'),
+            title: t('last_withdrawal_method'),
             key: 'lastWithdrawalMethod',
             align: 'center',
             width: 100,
@@ -199,71 +199,71 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space justify="space-between" align="center" class="mb-10">
-            <n-h2 class="font-bold m-0">{{ t('会员提现审核详情') }}</n-h2>
+            <n-h2 class="font-bold m-0">{{ t('member_withdrawal') }}</n-h2>
             <n-space>
                 <n-button type="default" @click="goToList">
-                    {{ $t('取消') }}
+                    {{ $t('cancel') }}
                 </n-button>
                 <n-button type="success" @click="passAudit">
-                    {{ $t('一审通过') }}
+                    {{ $t('first_review_approved') }}
                 </n-button>
                 <n-button type="error" @click="rejectAudit">
-                    {{ $t('一审拒绝') }}
+                    {{ $t('first_review_rejected') }}
                 </n-button>
             </n-space>
         </n-space>
         <n-card content-style="padding: 8px" class="mb-20">
-            <n-h4 class="font-bold m-0">{{ t('会员注册信息') }}</n-h4>
+            <n-h4 class="font-bold m-0">{{ t('member_registration') }}</n-h4>
             <n-data-table :bordered="true" :single-line="false" :columns="memberRegistrationCols" :data="memberRegistrationData" />
         </n-card>
 
         <n-card content-style="padding: 8px" class="mb-20">
-            <n-h4 class="font-bold m-0">{{ t('会员账号信息') }}</n-h4>
+            <n-h4 class="font-bold m-0">{{ t('member_account_information') }}</n-h4>
             <n-data-table :bordered="true" :single-line="false" :columns="memberAccountCols" :data="memberAccountData" />
         </n-card>
 
         <n-card content-style="padding: 8px" class="mb-20">
-            <n-h4 class="font-bold m-0">{{ t('近期存提款信息') }}</n-h4>
+            <n-h4 class="font-bold m-0">{{ t('recent_deposit') }}</n-h4>
             <n-data-table :bordered="true" :single-line="false" :columns="recentFundCols" :data="recentFundData" />
         </n-card>
 
         <n-card content-style="padding: 8px" class="mb-20">
-            <n-h4 class="font-bold m-0">{{ t('本次提款信息') }}</n-h4>
+            <n-h4 class="font-bold m-0">{{ t('current_withdrawal') }}</n-h4>
             <n-table :bordered="true" :single-line="false" class="text-center">
                 <tr>
-                    <th>{{ t('订单号') }}</th>
+                    <th>{{ t('order_number') }}</th>
                     <td>t20210506456</td>
-                    <th>{{ t('订单来源') }}</th>
+                    <th>{{ t('order_source') }}</th>
                     <td>PC</td>
-                    <th>{{ t('提款IP') }}</th>
+                    <th>{{ t('withdrawal_ip') }}</th>
                     <td>192.168.1.1</td>
-                    <th>{{ t('是否为首提') }}</th>
+                    <th>{{ t('is_this') }}</th>
                     <td>否</td>
-                    <th>{{ t('提款方式') }}</th>
+                    <th>{{ t('withdrawal_method') }}</th>
                     <td>银行卡提款</td>
                 </tr>
                 <tr>
-                    <th>{{ t('今日提款次数') }}</th>
+                    <th>{{ t('total_withdrawal_count') }}</th>
                     <td>1</td>
-                    <th>{{ t('单日提款总次数') }}</th>
+                    <th>{{ t('total_withdrawal_count_in') }}</th>
                     <td>5</td>
-                    <th>{{ t('今日提款总额') }}</th>
+                    <th>{{ t('total_withdrawal_amount_today') }}</th>
                     <td>0.00</td>
-                    <th>{{ t('是否连续提款') }}</th>
+                    <th>{{ t('is_this_a') }}</th>
                     <td>否</td>
                     <th>{{ t('') }}</th>
                     <td></td>
                 </tr>
                 <tr>
-                    <th>{{ t('提款设备终端') }}</th>
+                    <th>{{ t('withdrawal_device') }}</th>
                     <td :colspan="3">NS11243058</td>
-                    <th>{{ t('提款绑定域名') }}</th>
+                    <th>{{ t('withdrawal_linked') }}</th>
                     <td :colspan="5">m.ty888.com</td>
                 </tr>
                 <tr>
-                    <th :rowspan="2">{{ t('今日提款次数') }}</th>
-                    <th :colspan="4">{{ t('单日提款总次数') }}</th>
-                    <th :colspan="5">{{ t('单日提款总次数') }}</th>
+                    <th :rowspan="2">{{ t('total_withdrawal_count') }}</th>
+                    <th :colspan="4">{{ t('total_withdrawal_count_in') }}</th>
+                    <th :colspan="5">{{ t('total_withdrawal_count_in') }}</th>
                 </tr>
                 <tr>
                     <td :colspan="4">10000.00</td>
@@ -273,11 +273,11 @@
         </n-card>
 
         <n-card content-style="padding: 8px;" class="mb-20">
-            <n-h4 class="font-bold mb-10">{{ t('审核信息') }}</n-h4>
+            <n-h4 class="font-bold mb-10">{{ t('review_information') }}</n-h4>
             <n-space>
-                <n-text>{{ t('一审人') }}: {{ 'zale001' }}</n-text>
-                <n-text>{{ t('一审时间') }}: {{ '2019-09-16 17:00:55' }}</n-text>
-                <n-text>{{ t('一审备注') }}: {{ 'zale001' }}</n-text>
+                <n-text>{{ t('first_reviewer') }}: {{ 'zale001' }}</n-text>
+                <n-text>{{ t('first_review_time') }}: {{ '2019-09-16 17:00:55' }}</n-text>
+                <n-text>{{ t('first_review_remarks') }}: {{ 'zale001' }}</n-text>
             </n-space>
         </n-card>
         <PassModal v-model:show="showPassModal" :id="(curItem.id as number)" @getData="getData" />

@@ -49,21 +49,21 @@
 
     const handleStatus = (row: Request_API.Bank) => {
         if (!hasPermission('isEnabled')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
             return;
         }
 
         if (row.isEnabled) {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('禁用后，该银行卡不可使用(维护状态)'),
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('after_disabling,_this'),
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateBankChannelManagement({ params: { ...row, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                         getData();
                     } finally {
                         dialog.loading = false;
@@ -72,15 +72,15 @@
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('确定要启用该银行卡吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you_sure_you_want_to_enable_this') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateBankChannelManagement({ params: { ...row, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                         getData();
                     } finally {
                         dialog.loading = false;
@@ -92,34 +92,34 @@
 
     const columns: DataTableColumns<Request_API.Bank> = [
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'sort',
             align: 'center',
             width: 50,
             fixed: 'left',
         },
         {
-            title: t('银行名称'),
+            title: t('bank_name'),
             key: 'bankName',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('持卡人姓名'),
+            title: t('cardholder_name'),
             key: 'cardholdersName',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('银行卡号'),
+            title: t('bank_card_number'),
             key: 'bankCardnumber',
             align: 'center',
             width: 200,
         },
         {
-            title: t('上架状态'),
+            title: t('listing_status'),
             key: 'isEnabled',
             align: 'center',
             width: 100,
@@ -127,14 +127,14 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
-                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                            {{ checked: () => t('enable'), unchecked: () => t('disable') }}
                         </NSwitch>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('单笔最小出款金额'),
+            title: t('single_transaction_minimum_withdrawal'),
             key: 'singleMinPayout',
             align: 'center',
             width: 200,
@@ -143,7 +143,7 @@
             },
         },
         {
-            title: t('单笔最大出款金额'),
+            title: t('single_transaction_maximum_withdrawal'),
             key: 'singleMaxPayout',
             align: 'center',
             width: 200,
@@ -152,7 +152,7 @@
             },
         },
         {
-            title: t('单笔最小收款金额'),
+            title: t('single_transaction_minimum'),
             key: 'singleMinReceive',
             align: 'center',
             width: 200,
@@ -161,7 +161,7 @@
             },
         },
         {
-            title: t('单笔最大收款金额'),
+            title: t('single_transaction_maximum'),
             key: 'singleMaxReceive',
             align: 'center',
             width: 200,
@@ -170,7 +170,7 @@
             },
         },
         {
-            title: t('每月最大收款额度'),
+            title: t('monthly_maximum'),
             key: 'maxMonthlyDeposit',
             align: 'center',
             width: 200,
@@ -179,7 +179,7 @@
             },
         },
         {
-            title: t('收款预警额度'),
+            title: t('receiving_warning'),
             key: 'paymentWarningAmount',
             align: 'center',
             width: 200,
@@ -188,7 +188,7 @@
             },
         },
         {
-            title: t('当前收款金额'),
+            title: t('current_receiving'),
             key: 'currentPaymentAmount',
             align: 'center',
             width: 200,
@@ -197,7 +197,7 @@
             },
         },
         {
-            title: t('剩余可用额度'),
+            title: t('remaining_available'),
             key: 'remainingAvailableCredit',
             align: 'center',
             width: 200,
@@ -208,7 +208,7 @@
             },
         },
         {
-            title: t('最后操作人'),
+            title: t('last_operator_'),
             key: 'updatedBy',
             align: 'center',
             width: 100,
@@ -217,13 +217,13 @@
             },
         },
         {
-            title: t('最后更新时间'),
+            title: t('last_update'),
             key: 'updatedTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'remarks',
             align: 'center',
             width: 300,
@@ -233,7 +233,7 @@
         },
 
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 100,
@@ -242,14 +242,14 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleShowModal(row)}
                             auth="edit"
                         />
                         <IconButton
-                            text={t('删除')}
+                            text={t('delete')}
                             icon="ant-design:delete-outlined"
                             type="error"
                             onClick={() => handleMap.delete(row.id)}
@@ -265,14 +265,14 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('银行名称')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.bankName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('bank_name')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.bankName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('银行卡号')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('bank_card_number')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('持卡人姓名')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('cardholder_name')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('please_enter')" />
             </n-form-item>
         </n-space>
         <n-space inline class="mb-10">
@@ -280,19 +280,19 @@
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增收款银行卡') }}
+                {{ $t('add_new_receiving') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

@@ -28,8 +28,8 @@
 
     const { t } = useI18n();
     const AMOUNTTYPE = ref({
-        1: t('充值送'),
-        2: t('注册送'),
+        1: t('recharge_bonus'),
+        2: t('registration_bonus'),
     });
     const columns: DataTableColumns = [
         {
@@ -40,27 +40,27 @@
         },
 
         {
-            title: t('剩余需要打码量'),
+            title: t('remaining_turnover_required'),
             key: 'remainingBetAmount',
             align: 'center',
         },
         {
-            title: t('已完成打码量'),
+            title: t('completed_turnover'),
             key: 'remainingBetAmount',
             align: 'center',
         },
         {
-            title: t('最少需要打码量'),
+            title: t('minimum_required'),
             key: 'requiredBetAmount',
             align: 'center',
         },
         {
-            title: t('金额'),
+            title: t('amount'),
             key: 'amount',
             align: 'center',
         },
         {
-            title: t('金额类型'),
+            title: t('amount_type'),
             key: 'amountType',
             align: 'center',
             render(row: any) {
@@ -72,17 +72,17 @@
             },
         },
         {
-            title: t('打码倍率'),
+            title: t('turnover_multiplier_'),
             key: 'codingMultiplier',
             align: 'center',
         },
         {
-            title: t('更新人'),
+            title: t('updater'),
             key: 'updatedBy',
             align: 'center',
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
         },
@@ -105,17 +105,17 @@
 
     const clearHandle = async () => {
         const dialog = window.$dialog?.error({
-            title: t('提示'),
-            content: t('该操作将永久清空打码记录，是否继续') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: t('this_operation_will_permanently_clear') + '?',
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
                     await clearBettingrecordsrequired({ params: codeClearIds.value });
                     codeClearIds.value = [];
                     getData();
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                 }
@@ -131,10 +131,10 @@
                     <template #icon>
                         <TheIcon icon="ant-design:clear-outlined" />
                     </template>
-                    {{ $t('打码清理') }}
+                    {{ $t('betting_clearance') }}
                 </n-button>
             </template>
-            <div class="mb-10">{{ $t('会员账号') }}: {{ props.curItemdetail.memberAccount }}</div>
+            <div class="mb-10">{{ $t('member_account_') }}: {{ props.curItemdetail.memberAccount }}</div>
             <CustomdataTable
                 v-model:checked-row-keys="codeClearIds"
                 :loading="tableLoading"

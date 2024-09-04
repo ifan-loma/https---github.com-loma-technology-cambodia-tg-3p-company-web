@@ -51,13 +51,13 @@
                         <template #icon>
                             <TheIcon icon="ant-design:check-circle-outlined" />
                         </template>
-                        {{ $t('确认') }}
+                        {{ $t('confirm') }}
                     </n-button>
                     <n-button @click="show = false" type="warning">
                         <template #icon>
                             <TheIcon icon="ion:ios-close-circle-outline" />
                         </template>
-                        {{ $t('取消') }}
+                        {{ $t('cancel') }}
                     </n-button>
                 </n-space>
             </slot>

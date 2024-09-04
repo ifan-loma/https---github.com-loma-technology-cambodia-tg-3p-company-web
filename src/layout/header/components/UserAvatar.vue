@@ -21,12 +21,12 @@
 
     const options = computed(() => [
         {
-            label: t('修改密码'),
+            label: t('change_password'),
             key: 'reset',
             icon: renderIcon('ant-design:security-scan-outlined', { size: 18 }),
         },
         {
-            label: t('退出登录'),
+            label: t('log_out'),
             key: 'logout',
             icon: renderIcon('ant-design:login-outlined', { size: 18 }),
         },
@@ -35,13 +35,13 @@
     function handleSelect(key: string) {
         if (key === 'logout') {
             window.$dialog?.error({
-                content: t('确认退出') + '?',
-                title: t('提示'),
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                content: t('confirm_log') + '?',
+                title: t('tip'),
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 async onPositiveClick() {
                     await userStore.logout();
-                    window.$notification?.success({ title: `${t('已退出登录')}!`, duration: 1000 });
+                    window.$notification?.success({ title: `${t('you_have')}!`, duration: 1000 });
                 },
             });
         } else show.value = true;

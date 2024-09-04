@@ -26,8 +26,8 @@
     });
 
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('请选择VIP等级要求'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('请选择活动场馆'), trigger: ['blur', 'input'], type: 'array' }],
+        vipLevel: [{ required: true, message: t('please_select_vip'), trigger: ['blur', 'input'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('please_select_activity'), trigger: ['blur', 'input'], type: 'array' }],
     };
 
     const vipLevelList = [
@@ -46,13 +46,13 @@
 
     const columns: DataTableColumns<any> = [
         {
-            title: t('等级'),
+            title: t('level'),
             key: 'vipLevel',
             width: 100,
             align: 'center',
         },
         {
-            title: t('限定本金（¥）'),
+            title: t('limited_principal'),
             key: 'amount',
             width: 200,
             align: 'center',
@@ -61,7 +61,7 @@
             },
         },
         {
-            title: t('赠送金额 （¥）'),
+            title: t('gift_amount'),
             key: 'ratio',
             width: 200,
             align: 'center',
@@ -70,7 +70,7 @@
             },
         },
         {
-            title: t('奖金打码倍率 （倍）'),
+            title: t('bonus_wagering'),
             key: 'magnification',
             width: 200,
             align: 'center',
@@ -82,7 +82,7 @@
 
     const columns0: DataTableColumns<any> = [
         {
-            title: t('等级'),
+            title: t('level'),
             key: 'vipLevel',
             width: 100,
             align: 'center',
@@ -97,7 +97,7 @@
             },
         },
         {
-            title: t('赠送比例 （%）'),
+            title: t('gift_ratio'),
             key: 'ratio',
             width: 200,
             align: 'center',
@@ -106,7 +106,7 @@
             },
         },
         {
-            title: t('奖金打码倍率 （倍数）'),
+            title: t('bonus_coding'),
             key: 'magnification',
             width: 200,
             align: 'center',
@@ -177,7 +177,7 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="20" :label="$t('活动场馆')" :required="true">
+                <n-form-item-gi :span="20" :label="$t('event_venue')" :required="true">
                     <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
@@ -188,21 +188,21 @@
                 </n-form-item-gi>
                 <n-form-item-gi :span="4" :required="true">
                     <n-checkbox class="w-150" v-model:checked="selectAllGameVenues" @update:checked="toggleAllGameVenues">
-                        {{ $t('全选') }}
+                        {{ $t('select_all') }}
                     </n-checkbox>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="vipLevel">
+                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
                     <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('赠送形式')" :required="true">
+                <n-form-item-gi :span="10" :label="$t('gift_form')" :required="true">
                     <n-radio-group v-model:value="params.incentiveMethods">
                         <n-space>
-                            <n-radio :value="0">{{ $t('比例金额') }}</n-radio>
-                            <n-radio :value="1">{{ $t('固定金额') }}</n-radio>
+                            <n-radio :value="0">{{ $t('proportional_amount') }}</n-radio>
+                            <n-radio :value="1">{{ $t('fixed_amount') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
@@ -212,7 +212,7 @@
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('添加') }}
+                    {{ $t('add') }}
                 </n-button>
                 <template v-if="params.incentiveMethods">
                     <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />

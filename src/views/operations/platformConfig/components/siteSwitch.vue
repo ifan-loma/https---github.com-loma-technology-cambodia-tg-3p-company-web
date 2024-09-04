@@ -30,7 +30,7 @@
         try {
             await postsaveapplicationSetting('PLATFORM_MAINTENANCE_CONFIG')({ params: params.value });
             await postsaveapplicationSetting('PLATFORM_GAME_MAINTENANCE_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -55,7 +55,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('站点维护开关')" :required="true" path="applicationMaintenanceSwitch">
+                <n-form-item :label="$t('site_maintenance_switch')" :required="true" path="applicationMaintenanceSwitch">
                     <n-switch v-model:value="params.applicationMaintenanceSwitch" />
                 </n-form-item>
                 <n-form-item label="游戏维护开关" :required="true" path="gameMaintenanceSwitch">
@@ -66,7 +66,7 @@
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-space>
             </CustomForm>

@@ -31,7 +31,7 @@
     const { t } = useI18n();
     const { loading, setLoading } = useLoading();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('商户接入游戏场馆新增'), t('商户接入游戏场馆编辑')],
+        title: [t('merchant_access'), t('merchant_access_game')],
     });
     const { params, generateParams, initParams } = useParams<Request_API.MerchantConfiguration>(PARAMS, props);
     const submit = () => {};
@@ -49,14 +49,14 @@
         trigger: ['blur', 'change'],
         validator() {
             if (!params.value.id) {
-                return new Error(t('请选择商户'));
+                return new Error(t('please_select_merchant'));
             }
         },
     };
 
     const columns: DataTableColumns = [
         {
-            title: t('接入场馆'),
+            title: t('access_venue'),
             key: 'id',
             align: 'center',
             render(row: any) {
@@ -64,7 +64,7 @@
             },
         },
         {
-            title: t('代理游戏费率') + '%',
+            title: t('agent_game') + '%',
             key: 'rate',
             align: 'center',
             render(row: any) {
@@ -72,7 +72,7 @@
             },
         },
         {
-            title: t('代理洗码比例') + '%',
+            title: t('agent_wash') + '%',
             key: 'rate',
             align: 'center',
             render(row: any) {
@@ -80,7 +80,7 @@
             },
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             fixed: 'right',
@@ -90,14 +90,14 @@
                         {rowData.isEditing ? (
                             <NButton type="success" size="small" onClick={() => handleUpdate(rowData)}>
                                 {{
-                                    default: () => t('确定'),
+                                    default: () => t('confirm_'),
                                     icon: () => <TheIcon icon="ant-design:save-outlined"></TheIcon>,
                                 }}
                             </NButton>
                         ) : (
                             <NButton type="info" size="small" onClick={() => setEditing(rowData)}>
                                 {{
-                                    default: () => t('编辑'),
+                                    default: () => t('edit'),
                                     icon: () => <TheIcon icon="ant-design:edit-outlined"></TheIcon>,
                                 }}
                             </NButton>
@@ -110,15 +110,15 @@
 
     const handleSave = async () => {
         if (!params.value.id) {
-            window.$message?.error(t('请选择商户'));
+            window.$message?.error(t('please_select_merchant'));
             return;
         }
         if (params.value.gameVenueMerchantList.length < 1) {
-            window.$message?.error(t('请选择至少一个游戏场馆'));
+            window.$message?.error(t('please_select_at_least_one_game'));
             return;
         }
         if (params.value.gameVenueMerchantList.some(item => !item.gameVenueCode)) {
-            window.$message?.error(t('请选择游戏场馆'));
+            window.$message?.error(t('please_select_game'));
             return;
         }
         setModalLoading(true);
@@ -134,7 +134,7 @@
                     })),
                 },
             });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
@@ -144,7 +144,7 @@
 
     const handleUpdate = (rowData: Request_API.GameVenueMerchant) => {
         if (!rowData.gameVenueCode || !rowData.rate) {
-            window.$message?.error(t('必须填接入场馆名称和代理游戏费率'));
+            window.$message?.error(t('you_must'));
         } else {
             rowData.isEditing = false;
         }
@@ -152,7 +152,7 @@
 
     const setEditing = (rowData: Request_API.GameVenueMerchant) => {
         if (params.value.gameVenueMerchantList.filter(item => item.isEditing === true).length > 0) {
-            window.$message?.error(t('请先保存正在编辑的接入游戏场馆'));
+            window.$message?.error(t('please_save'));
         } else {
             rowData.isEditing = true;
         }
@@ -209,7 +209,7 @@
         @after-leave="closeModal">
         <n-space class="mb-10">
             <template v-if="!isEdit">
-                <n-form-item ref="formItem" :show-feedback="false" :label="$t('选择商户')" label-placement="left" :rule="rule">
+                <n-form-item ref="formItem" :show-feedback="false" :label="$t('select_merchant')" label-placement="left" :rule="rule">
                     <n-select
                         filterable
                         class="w-180"
@@ -224,7 +224,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('保存') }}
+                {{ $t('save') }}
             </n-button>
         </n-space>
         <CustomdataTable class="h-75vh" :columns="columns" :loading="loading" :data="params.gameVenueMerchantList" />

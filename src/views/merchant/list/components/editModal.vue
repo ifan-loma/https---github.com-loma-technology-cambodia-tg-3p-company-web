@@ -63,15 +63,15 @@
 
     console.log(groupedByCategory);
     const rules: FormRules = {
-        merchantName: [{ required: true, message: t('商户名称不能为空'), trigger: ['blur', 'input'] }],
-        merchantCode: [{ required: true, message: t('商户编码不能为空'), trigger: ['blur', 'input'] }],
-        merchantAccount: [{ required: true, message: t('商户初始账号不能为空'), trigger: ['blur', 'input'] }],
-        currency: [{ required: true, message: t('币种不能为空'), trigger: ['blur', 'change'], type: 'number' }],
-        roleId: [{ required: true, message: t('商户角色不能为空'), trigger: ['blur', 'change'], type: 'number' }],
-        languages: [{ required: true, message: t('请至少选择1种语言'), trigger: ['blur', 'change'], type: 'array' }],
-        gameVenueCodeList: [{ required: true, message: t('请至少选择1个游戏'), trigger: ['blur', 'change'], type: 'array' }],
-        smsChannels: [{ required: true, message: t('请至少选择1个短信通道'), trigger: ['blur', 'change'], type: 'array' }],
-        activities: [{ required: true, message: t('请至少选择1个活动'), trigger: ['blur', 'change'], type: 'array' }],
+        merchantName: [{ required: true, message: t('merchant_name_cannot'), trigger: ['blur', 'input'] }],
+        merchantCode: [{ required: true, message: t('merchant_code_cannot'), trigger: ['blur', 'input'] }],
+        merchantAccount: [{ required: true, message: t('merchant_initial_account'), trigger: ['blur', 'input'] }],
+        currency: [{ required: true, message: t('currency_cannot'), trigger: ['blur', 'change'], type: 'number' }],
+        roleId: [{ required: true, message: t('merchant_role_cannot'), trigger: ['blur', 'change'], type: 'number' }],
+        languages: [{ required: true, message: t('please_select_at_least'), trigger: ['blur', 'change'], type: 'array' }],
+        gameVenueCodeList: [{ required: true, message: t('please_select_at'), trigger: ['blur', 'change'], type: 'array' }],
+        smsChannels: [{ required: true, message: t('please_select_at_least_one_sms'), trigger: ['blur', 'change'], type: 'array' }],
+        activities: [{ required: true, message: t('please_select_at_least_one'), trigger: ['blur', 'change'], type: 'array' }],
     };
 
     const postData = async () => {
@@ -94,7 +94,7 @@
 
             cloneParams.gameVenueCodeList = arr.value as any;
             const { datas } = !isEdit.value ? await postaddMerchant({ params: cloneParams }) : await putupdateMerchant({ params: cloneParams });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
             if (isEdit.value) {
@@ -198,22 +198,22 @@
     <CustomModal
         v-model:show="showModal"
         class="w-850"
-        :title="isEdit ? $t('编辑商户') : $t('新增商户')"
+        :title="isEdit ? $t('edit_merchant') : $t('add_new_merchant')"
         :loading="modalLoading"
         :handleInit="handleInit"
         @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('商户名称')" path="merchantName">
+                <n-form-item-gi :span="12" :label="$t('merchant_name')" path="merchantName">
                     <CustomInput :disabled="isEdit" v-model:value="params.merchantName" clearable :maxlength="15" :allow-input="noSideSpace" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('商户编码')" path="merchantCode">
+                <n-form-item-gi :span="12" :label="$t('merchant_code_')" path="merchantCode">
                     <n-spin v-if="loading" size="small" />
                     <span v-else>{{ params.merchantCode }}</span>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('货币种类')" path="currency">
+                <n-form-item-gi :span="12" :label="$t('currency_type_')" path="currency">
                     <n-select
                         :disabled="isEdit"
                         class="w-300"
@@ -224,11 +224,11 @@
                         :render-label="renderLabel"
                         value-field="currencyId" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('商户角色')" path="roleId">
+                <n-form-item-gi :span="12" :label="$t('merchant_role')" path="roleId">
                     <n-select clearable filterable v-model:value="params.roleId" :options="roleList" value-field="roleId" label-field="roleName" />
                 </n-form-item-gi>
             </n-grid>
-            <n-form-item :label="$t('支持语言')" path="languages" label-placement="top" label-align="left">
+            <n-form-item :label="$t('supported_languages')" path="languages" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.languages">
                     <n-grid x-gap="30" y-gap="15" :cols="5">
                         <n-gi v-for="(item, index) in languageList" :key="index">
@@ -242,7 +242,7 @@
                     </n-grid>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('接入游戏')" path="gameVenueCodeList" label-placement="top" label-align="left">
+            <n-form-item :label="$t('access_games')" path="gameVenueCodeList" label-placement="top" label-align="left">
                 <n-card size="small">
                     <n-scrollbar class="h-160">
                         <n-tree
@@ -259,29 +259,29 @@
                     </n-scrollbar>
                 </n-card>
             </n-form-item>
-            <n-form-item :label="$t('三方支付')" label-placement="top" label-align="left">
+            <n-form-item :label="$t('third-party_payment')" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.providerIds">
                     <n-space item-style="display: flex;">
                         <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('短信通道配置')" path="smsChannels" label-placement="top" label-align="left">
+            <n-form-item :label="$t('sms_channel_configuration')" path="smsChannels" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.smsChannels">
                     <n-space item-style="display: flex;">
                         <n-checkbox :value="item.smsChannelId" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('活动配置')" path="activities" label-placement="top" label-align="left">
+            <n-form-item :label="$t('activity_configuration')" path="activities" label-placement="top" label-align="left">
                 <n-checkbox-group v-model:value="params.activities">
                     <n-space item-style="display: flex;">
                         <n-checkbox :value="item.activityId" :label="item.activityName" v-for="(item, index) in activityList" :key="index" />
                     </n-space>
                 </n-checkbox-group>
             </n-form-item>
-            <n-form-item :label="$t('备注')" path="applicationNotes" label-placement="top" label-align="left">
-                <CustomInput type="textarea" v-model:value="params.applicationNotes" :maxlength="100" :placeholder="$t('100字以内')" show-count />
+            <n-form-item :label="$t('remarks_')" path="applicationNotes" label-placement="top" label-align="left">
+                <CustomInput type="textarea" v-model:value="params.applicationNotes" :maxlength="100" :placeholder="$t('within_100')" show-count />
             </n-form-item>
         </CustomForm>
     </CustomModal>

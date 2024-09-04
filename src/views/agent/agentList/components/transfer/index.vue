@@ -34,12 +34,12 @@
 
     const rules = computed<FormRules>(() => {
         return {
-            receiveTransferId: [{ required: true, type: 'number', message: t('新代理不能为空'), trigger: ['blur', 'change'] }],
+            receiveTransferId: [{ required: true, type: 'number', message: t('new_agent_cannot'), trigger: ['blur', 'change'] }],
         };
     });
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('转移代理')],
+        title: [t('transfer_agent')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
@@ -97,11 +97,11 @@
         @submit="submit"
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
-            <n-form-item :label="$t('代理账号')">
+            <n-form-item :label="$t('agent_account')">
                 <span>{{ curItemdetail.agentAccount }}</span>
             </n-form-item>
-            <n-form-item :label="$t('新代理')" path="receiveTransferId">
-                <n-select v-model:value="params.receiveTransferId" :options="newAgentOptions" :placeholder="$t('新代理')" />
+            <n-form-item :label="$t('new_agent')" path="receiveTransferId">
+                <n-select v-model:value="params.receiveTransferId" :options="newAgentOptions" :placeholder="$t('new_agent')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

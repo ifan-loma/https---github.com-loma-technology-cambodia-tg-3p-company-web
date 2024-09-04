@@ -21,7 +21,7 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('语言图标'),
+            title: t('language_icon'),
             key: 'currencyIcon',
             align: 'center',
             render(row) {
@@ -29,27 +29,27 @@
             },
         },
         {
-            title: t('语言名称'),
+            title: t('language_name'),
             key: 'languageName',
             align: 'center',
         },
         {
-            title: t('语言编码'),
+            title: t('language_code'),
             key: 'languageCode',
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             render(row: any) {
                 return hasPermission('language:status') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('open'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                        {{ default: () => (row.isEnabled ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },
@@ -57,16 +57,16 @@
     ];
 
     const handleStatus = (row: any) => {
-        const text = row.isEnabled ? t('是否要禁用该语言') + '?' : t('是否要启用该语言') + '?';
+        const text = row.isEnabled ? t('do_you_want') + '?' : t('do_you') + '?';
 
         const type = row.isEnabled ? 'error' : 'success';
 
         const dialog = window.$dialog?.create({
             type,
-            title: t('提示'),
+            title: t('tip'),
             content: text,
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
@@ -78,7 +78,7 @@
                         },
                     });
                     row.isEnabled = row.isEnabled === 1 ? 0 : 1;
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     getData();
                 } finally {
                     dialog.loading = false;
@@ -92,20 +92,20 @@
 <template>
     <CommonPage>
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('语言名称')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('language_name')">
                 <CustomInput v-model:value="params.languageName" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'language:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'language:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :single-line="false" :loading="tableLoading" :columns="columns" :data="dataList" />

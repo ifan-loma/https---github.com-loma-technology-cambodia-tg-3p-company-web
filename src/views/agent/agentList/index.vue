@@ -20,26 +20,26 @@
 
     const INCLUDESUBORDINATES = [
         {
-            label: t('包含'),
+            label: t('includes'),
             value: 1,
         },
         {
-            label: t('不包含'),
+            label: t('excludes'),
             value: 0,
         },
     ];
 
     const AGENTSTATUS = [
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('正常'),
+            label: t('normal'),
             value: 1,
         },
         {
-            label: t('禁用'),
+            label: t('disable'),
             value: 0,
         },
     ];
@@ -65,13 +65,13 @@
 
     const columns: DataTableColumns<any> = [
         {
-            title: t('上级代理账号'),
+            title: t('superior_agent'),
             key: 'parentAgentName',
             align: 'center',
             width: 120,
         },
         {
-            title: t('代理账号'),
+            title: t('agent_account'),
             key: 'agentAccount',
             align: 'center',
             width: 120,
@@ -79,7 +79,7 @@
         },
 
         {
-            title: t('代理模型'),
+            title: t('agent_model'),
             key: 'proxyModeType',
             align: 'center',
             render(row: any) {
@@ -87,82 +87,82 @@
             },
         },
         {
-            title: t('层级'),
+            title: t('level_'),
             key: 'proxyTiers',
             align: 'center',
             width: 100,
         },
         {
-            title: t('押金'),
+            title: t('deposit'),
             key: 'depositAmount',
             align: 'center',
         },
         {
-            title: t('剩余押金'),
+            title: t('remaining_deposit'),
             key: 'remainingAmount',
             align: 'center',
         },
         {
-            title: t('代理返佣比例') + '%',
+            title: t('agent_commission') + '%',
             key: 'commissionRatio',
             align: 'center',
             width: 120,
         },
         {
-            title: t('代理状态'),
+            title: t('agent_status'),
             key: 'isEnabled',
             align: 'center',
             render(row: any) {
                 return hasPermission('agent:agentList:status') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('open'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                        {{ default: () => (row.isEnabled ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },
         },
 
         {
-            title: t('下级代理数'),
+            title: t('number_of_lower-level'),
             key: 'subagentCount',
             align: 'center',
         },
         {
-            title: t('团队代理数'),
+            title: t('number_of_team'),
             key: 'teamAgentCount',
             align: 'center',
         },
         {
-            title: t('下级会员数'),
+            title: t('number_of_lower-level_members'),
             key: 'subMemberCount',
             align: 'center',
         },
         {
-            title: t('团队会员数'),
+            title: t('number_of_team_members'),
             key: 'teamMemberCount',
             align: 'center',
         },
         {
-            title: t('更新人'),
+            title: t('updater'),
             key: 'updatedBy',
             align: 'center',
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
             width: 170,
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'remarks',
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: '',
             align: 'center',
             fixed: 'right',
@@ -170,7 +170,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             loading={row.loading}
@@ -178,7 +178,7 @@
                             onClick={() => handleShowModal(row)}
                         />
                         <IconButton
-                            text={t('重置密码')}
+                            text={t('reset_password')}
                             icon="mdi:password-reset"
                             type="primary"
                             loading={row.loading}
@@ -186,7 +186,7 @@
                             onClick={() => resetPassword(row)}
                         />
                         <IconButton
-                            text={t('转移代理')}
+                            text={t('transfer_agent')}
                             icon="solar:square-transfer-horizontal-linear"
                             type="primary"
                             loading={row.loading}
@@ -210,10 +210,10 @@
     const newPassword = ref('');
     const resetPassword = (row: any) => {
         window.$dialog?.warning({
-            title: t('提示'),
-            content: t('该操作将重置代理密码，是否继续') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: t('this_operation_will_reset') + '?',
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 try {
                     const { datas } = await resetAgentPassword({
@@ -249,10 +249,10 @@
     //修改代理状态
     const handleStatus = async (row: any) => {
         const dialog = window.$dialog?.[row.isEnabled ? 'error' : 'success']({
-            title: t('提示'),
-            content: row.isEnabled ? t('此操作将禁用该代理, 是否继续') + '?' : t('此操作将启用该代理, 是否继续') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: row.isEnabled ? t('this_action_will') + '?' : t('this_action') + '?',
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
@@ -263,7 +263,7 @@
                             status: !row.isEnabled,
                         },
                     });
-                    window.$message?.success(t('操作成功'));
+                    window.$message?.success(t('operation_successful'));
                     getData();
                 } finally {
                     dialog.loading = false;
@@ -295,41 +295,41 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
-                <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('代理账号')" />
+            <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false">
+                <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('agent_account')" />
             </n-form-item>
-            <n-form-item :label="$t('是否包含下级')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('include_sub-levels?')" label-placement="left" :show-feedback="false">
                 <n-select class="w-120" v-model:value="params.includeSubordinates" :options="INCLUDESUBORDINATES" />
             </n-form-item>
-            <n-form-item :label="$t('代理状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('agent_status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-120" v-model:value="params.agentStatus" :options="AGENTSTATUS" />
             </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'agent:agentList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'agent:agentList:add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增代理') }}
+                {{ $t('add_new_agent') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>

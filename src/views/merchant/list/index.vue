@@ -24,9 +24,9 @@
     const { payerList } = usePayerList();
     const { currencyList } = useCurrencyList();
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('enable') },
+        { value: 0, label: t('disable') },
     ];
 
     const params = ref<any>({
@@ -75,26 +75,26 @@
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
-            title: t('商户名称'),
+            title: t('merchant_name'),
             key: 'merchantName',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('商户编码'),
+            title: t('merchant_code_'),
             key: 'merchantCode',
             align: 'center',
             width: 150,
         },
         {
-            title: t('商户初始账号'),
+            title: t('merchant_initial'),
             key: 'merchantAccount',
             align: 'center',
             width: 150,
         },
         {
-            title: t('下级商户'),
+            title: t('subordinate_merchant'),
             key: 'downMerchantNumber',
             align: 'center',
             width: 120,
@@ -114,31 +114,31 @@
             },
         },
         {
-            title: t('会员总人数'),
+            title: t('total_number_of'),
             key: 'numberMembers',
             align: 'center',
             width: 120,
         },
         {
-            title: t('直属会员人数 '),
+            title: t('number_of_direct_members'),
             key: 'directNumberMembers',
             align: 'center',
             width: 120,
         },
         {
-            title: t('代理总人数'),
+            title: t('total_number'),
             key: 'agentMembers',
             align: 'center',
             width: 120,
         },
         {
-            title: t('直属代理人数'),
+            title: t('number_of_direct'),
             key: 'directAgentMembers',
             align: 'center',
             width: 120,
         },
         {
-            title: t('商户角色'),
+            title: t('merchant_role'),
             key: 'merchantAccount',
             align: 'center',
             width: 120,
@@ -153,7 +153,7 @@
             },
         },
         {
-            title: t('支持语言'),
+            title: t('supported_languages'),
             key: 'languageList',
             align: 'center',
             resizable: true,
@@ -175,17 +175,17 @@
             },
         },
         {
-            title: t('短信通道'),
+            title: t('sms_channel'),
             key: 'smsChannels',
             align: 'center',
             width: 160,
             render(row: any) {
                 return row.smsChannels && row.smsChannels.length ? (
                     <NButton type="primary" size="small" loading={row.loading2} dashed onClick={() => smsConfig(row)}>
-                        {{ default: () => t('前往配置') }}
+                        {{ default: () => t('go_to') }}
                     </NButton>
                 ) : (
-                    t('暂无')
+                    t('no_data')
                 );
             },
         },
@@ -205,7 +205,7 @@
             },
         },
         {
-            title: t('币种'),
+            title: t('currency'),
             key: 'currency',
             align: 'center',
             width: 100,
@@ -221,53 +221,53 @@
             },
         },
         {
-            title: t('商户状态'),
+            title: t('merchant_status'),
             key: 'isEnabled',
             align: 'center',
             width: 120,
             render(row) {
                 return hasPermission('merchantList:merchantStatus') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('open'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                        {{ default: () => (row.isEnabled ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },
         },
         {
-            title: t('IP白名单'),
+            title: t('ip_whitelist'),
             key: 'isEnabled',
             align: 'center',
             width: 120,
             render(row) {
                 return hasPermission('merchantList:ipWhite') ? (
                     <NSwitch value={row.ipSwitch} onUpdateValue={() => handleMerchantIpSwitch(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('open'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.ipSwitch ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.ipSwitch ? t('开启') : t('禁用')) }}
+                        {{ default: () => (row.ipSwitch ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },
         },
         {
-            title: t('创建人'),
+            title: t('creator'),
             key: 'createdBy',
             align: 'center',
             width: 120,
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
             width: 170,
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 160,
@@ -276,7 +276,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             loading={row.loading}
@@ -285,16 +285,21 @@
                         />
                         <IconButton
                             auth="merchantList:details"
-                            text={t('查看详情')}
+                            text={t('view_details')}
                             icon="ant-design:profile"
                             type="warning"
                             loading={row.datailsLoading}
                             onClick={() => handleShowDetailsModal(row)}
                         />
-                        <IconButton text={t('重置密码')} icon="fluent:password-reset-48-regular" type="error" onClick={() => resetPasswword(row)} />
+                        <IconButton
+                            text={t('reset_password')}
+                            icon="fluent:password-reset-48-regular"
+                            type="error"
+                            onClick={() => resetPasswword(row)}
+                        />
                         <IconButton
                             auth="merchantList:delete"
-                            text={t('删除')}
+                            text={t('delete')}
                             icon="ant-design:delete-outlined"
                             type="error"
                             onClick={() => handleMap.delete({ params: { id: row.id, isEnabled: 2, merchantCode: row.merchantCode } })}
@@ -323,10 +328,10 @@
     //重置密码
     const resetPasswword = (row: any) => {
         dialog.value = window.$dialog?.error({
-            title: t('提示'),
-            content: t('确认重置该商户的登录密码') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: t('confirm_to') + '?',
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             maskClosable: false,
             onPositiveClick: async () => {
                 dialog.value.loading = true;
@@ -369,22 +374,22 @@
 
     //商户状态编辑
     const handleStatus = (row: Request_API.merchantListRes) => {
-        const text = row.isEnabled ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
+        const text = row.isEnabled ? t('are_you_sure_you_want_to_disable') + '?' : t('are_you_sure_you_want_to_enable') + '?';
 
         const type = row.isEnabled ? 'error' : 'success';
 
         const dialog = window.$dialog?.create({
             type,
-            title: t('提示'),
+            title: t('tip'),
             content: text,
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
                     await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) ? 1 : 0 } });
                     row.isEnabled = Boolean(!row.isEnabled);
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                     row.loading = false;
@@ -395,22 +400,22 @@
 
     //商户白名单开关
     const handleMerchantIpSwitch = (row: any) => {
-        const text = row.ipSwitch ? t('确定要禁用IP白名单吗') + '?' : t('确定要启用IP白名单吗') + '?';
+        const text = row.ipSwitch ? t('are_you_sure_you_want_to_disable_the') + '?' : t('are_you_sure_you_want_to_enable_the') + '?';
 
         const type = row.ipSwitch ? 'error' : 'success';
 
         const dialog = window.$dialog?.create({
             type,
-            title: t('提示'),
+            title: t('tip'),
             content: text,
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
                     await updateIpWhiteSwitch({ params: { allId: row.merchantId, ipSwitch: !row.ipSwitch } });
                     row.ipSwitch = !row.ipSwitch;
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                     row.loading = false;
@@ -515,41 +520,41 @@
 <template>
     <CommonPage>
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户名称')">
-                <n-input v-model:value="params.merchantName" :placeholder="$t('商户名称')" clearable class="!w-160"></n-input>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_name')">
+                <n-input v-model:value="params.merchantName" :placeholder="$t('merchant_name')" clearable class="!w-160"></n-input>
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户编码')">
-                <n-input v-model:value="params.merchantCode" :placeholder="$t('商户编码')" clearable class="!w-160"></n-input>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_code_')">
+                <n-input v-model:value="params.merchantCode" :placeholder="$t('merchant_code_')" clearable class="!w-160"></n-input>
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_status')">
                 <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />
             </n-form-item>
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'merchantList:add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增商户') }}
+                {{ $t('add_new_merchant') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>

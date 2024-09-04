@@ -53,7 +53,7 @@
 <template>
     <n-popover trigger="click" placement="bottom-start">
         <template #trigger>
-            <n-input v-model:value="iconValue" :placeholder="$t('请选择图标')">
+            <n-input v-model:value="iconValue" :placeholder="$t('please_select_an')">
                 <template #prefix v-if="iconValue">
                     <TheIcon color="#333639" :icon="`ant-design:${iconValue}`" :size="18" />
                 </template>
@@ -62,7 +62,7 @@
                 </template>
             </n-input>
         </template>
-        <n-input :placeholder="$t('请输入图标名称')" size="small" @update:value="debounceHandleSearchChange">
+        <n-input :placeholder="$t('please_enter_the_icon')" size="small" @update:value="debounceHandleSearchChange">
             <template #prefix>
                 <TheIcon :size="20" class="cursor-pointer" icon="ant-design:search-outlined" />
             </template>

@@ -52,37 +52,37 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberAccount',
             align: 'center',
         },
         {
-            title: t('VIP等级'),
+            title: t('vip_level'),
             key: 'vipLevel',
             align: 'center',
         },
         {
-            title: t('基层代理'),
+            title: t('grassroots_agent'),
             key: 'baseProxy',
             align: 'center',
         },
         {
-            title: t('投注次数'),
+            title: t('number_of'),
             key: 'betAmount',
             align: 'center',
         },
         {
-            title: t('投注金额'),
+            title: t('betting_amount'),
             key: 'betCount',
             align: 'center',
         },
         {
-            title: t('有效投注金额'),
+            title: t('valid_betting'),
             key: 'betEffectiveAmount',
             align: 'center',
         },
         {
-            title: t('用户输赢'),
+            title: t('user_wins'),
             key: 'userWinLossAmount',
             align: 'center',
         },
@@ -92,7 +92,7 @@
             align: 'center',
         },
         {
-            title: t('人人代佣金'),
+            title: t('commission_for'),
             key: 'p2PCommissionAmount',
             align: 'center',
         },
@@ -102,17 +102,17 @@
             align: 'center',
         },
         {
-            title: t('充值金额'),
+            title: t('recharge_amount'),
             key: 'rechargeAmount',
             align: 'center',
         },
         {
-            title: t('提款金额'),
+            title: t('withdrawal_amount'),
             key: 'withdrawalAmount',
             align: 'center',
         },
         {
-            title: t('红利'),
+            title: t('bonus_'),
             key: 'bonusAmount',
             align: 'center',
         },
@@ -121,7 +121,7 @@
     const summary = () => {
         return [
             {
-                memberAccount: { value: [h('span', t('小计'))] },
+                memberAccount: { value: [h('span', t('subtotal'))] },
                 vipLevel: { value: h('span', total.value.vipLevel) },
                 baseProxy: { value: h('span', total.value.baseProxy) },
                 betAmount: { value: h('span', total.value.betAmount) },
@@ -231,26 +231,26 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('member_account_')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.userId" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('VIP等级')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.userId" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('今日') }}
+                {{ $t('today') }}
             </n-button>
             <n-button
                 type="info"
@@ -261,13 +261,13 @@
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('昨日') }}
+                {{ $t('yesterday') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('本月') }}
+                {{ $t('this_month') }}
             </n-button>
             <n-button
                 type="info"
@@ -278,25 +278,25 @@
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('上月') }}
+                {{ $t('last_month') }}
             </n-button>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('会员总报表'))" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('total_member'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
-                {{ $t('导出') }}
+                {{ $t('export') }}
             </n-button>
         </n-space>
         <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

@@ -36,7 +36,7 @@
         setModalLoading(true);
         try {
             await updateMerchantGameCategory({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
 
             emit('getData');
@@ -95,10 +95,10 @@
     <n-drawer v-model:show="showModal" width="1400" placement="right">
         <n-drawer-content closable>
             <template #header>
-                {{ $t('编辑分类') }}
+                {{ $t('edit_category') }}
             </template>
             <CustomForm ref="formRef" :model="params" @handle="postData" require-mark-placement="left">
-                <n-card :title="$t('分类名称')" size="small" class="mb-25">
+                <n-card :title="$t('category_name')" size="small" class="mb-25">
                     <n-grid :cols="4">
                         <n-form-item-gi
                             :label="item.languageName"
@@ -107,7 +107,7 @@
                             :key="index"
                             :rule="{
                                 required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
-                                message: `${item.languageName}-${$t('分类名称不能为空')}`,
+                                message: `${item.languageName}-${$t('category_name_cannot')}`,
                                 trigger: ['input', 'blur'],
                             }">
                             <CustomInput v-model:value="item.categoryName" :placeholder="item.languageName" class="!w-200" />
@@ -115,24 +115,24 @@
                     </n-grid>
                 </n-card>
                 <n-grid :cols="3">
-                    <n-form-item-gi :label="$t('分类排序')" path="categorySort">
+                    <n-form-item-gi :label="$t('category_sorting')" path="categorySort">
                         <n-input-number class="w-200" v-model:value="params.categorySort" :min="1" />
                     </n-form-item-gi>
-                    <n-form-item-gi :label="$t('分类状态')">
+                    <n-form-item-gi :label="$t('category_status')">
                         <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :required="true" path="isEnabled">
                             <n-space>
-                                <n-radio :value="1">{{ $t('启用') }}</n-radio>
-                                <n-radio :value="2">{{ $t('禁用') }}</n-radio>
+                                <n-radio :value="1">{{ $t('enable') }}</n-radio>
+                                <n-radio :value="2">{{ $t('disable') }}</n-radio>
                             </n-space>
                         </n-radio-group>
                     </n-form-item-gi>
                 </n-grid>
-                <n-card :title="$t('分类图标')" size="small">
+                <n-card :title="$t('category_icon')" size="small">
                     <n-space vertical class="mb-20">
                         <div class="text-12 color-#d03030">
-                            <p>{{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}</p>
+                            <p>{{ $t('please_upload_an_image') }}</p>
                             <p>
-                                {{ $t('图片大小比例为1:1') }}
+                                {{ $t('image_size') }}
                             </p>
                             <n-button type="primary" @click="clearImg">{{ $t('一键清除') }}</n-button>
                         </div>
@@ -148,23 +148,23 @@
                                 <n-form-item
                                     class="w-40%"
                                     :path="`list[${index}].iconPc`"
-                                    :label="'PC' + $t('分类图标')"
+                                    :label="'PC' + $t('category_icon')"
                                     label-placement="top"
                                     label-align="left"
                                     :rule="{
                                         required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
-                                        message: `${item.languageName}-${$t('分类图标不能为空')}`,
+                                        message: `${item.languageName}-${$t('category_icon_cannot')}`,
                                         trigger: ['input', 'blur'],
                                     }">
                                     <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
-                                        <span class="mr-10">{{ 'PC' + $t('分类图标') }}</span>
+                                        <span class="mr-10">{{ 'PC' + $t('category_icon') }}</span>
                                         <n-tooltip>
                                             <template #trigger>
                                                 <n-button size="small" :disabled="!item.iconPc" type="info" @click="replaceIcon('pc', item)">
-                                                    {{ $t('填充') }}
+                                                    {{ $t('fill') }}
                                                 </n-button>
                                             </template>
-                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                            {{ $t('use_this') }}
                                         </n-tooltip>
                                     </template>
                                     <Customupload ref="CustomuploadRef" v-model:src="item.iconPc" @finish="validate" />
@@ -172,23 +172,23 @@
                                 <n-form-item
                                     class="w-40%"
                                     :path="`list[${index}].iconApp`"
-                                    :label="'APP' + $t('分类图标')"
+                                    :label="'APP' + $t('category_icon')"
                                     label-placement="top"
                                     label-align="left"
                                     :rule="{
                                         required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
-                                        message: `${item.languageName}-${$t('分类图标不能为空')}`,
+                                        message: `${item.languageName}-${$t('category_icon_cannot')}`,
                                         trigger: ['input', 'blur'],
                                     }">
                                     <template #label v-if="['zh-CN', 'en-US'].includes(item.languageCode)">
-                                        <span class="mr-10">{{ 'APP' + $t('分类图标') }}</span>
+                                        <span class="mr-10">{{ 'APP' + $t('category_icon') }}</span>
                                         <n-tooltip>
                                             <template #trigger>
                                                 <n-button size="small" :disabled="!item.iconApp" type="info" @click="replaceIcon('app', item)">
-                                                    {{ $t('填充') }}
+                                                    {{ $t('fill') }}
                                                 </n-button>
                                             </template>
-                                            {{ $t('其他语言未设置图片时，使用该图片') }}
+                                            {{ $t('use_this') }}
                                         </n-tooltip>
                                     </template>
                                     <Customupload ref="CustomuploadRef" v-model:src="item.iconApp" @finish="validate" />
@@ -200,7 +200,7 @@
             </CustomForm>
             <template #footer>
                 <div class="w-100% f-c-c">
-                    <n-button type="primary" @click="submit" :loading="modalLoading">{{ $t('保存') }}</n-button>
+                    <n-button type="primary" @click="submit" :loading="modalLoading">{{ $t('save') }}</n-button>
                 </div>
             </template>
         </n-drawer-content>

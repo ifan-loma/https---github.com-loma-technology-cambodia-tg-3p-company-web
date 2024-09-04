@@ -47,57 +47,57 @@
 
     const columns = [
         {
-            title: t('日期'),
+            title: t('date'),
             key: 'depositTakeTime',
             align: 'center',
         },
         {
-            title: t('存款人数'),
+            title: t('number_of_depositors'),
             key: 'depositMemberCount',
             align: 'center',
         },
         {
-            title: t('存款次数'),
+            title: t('number_of_deposits'),
             key: 'depositCount',
             align: 'center',
         },
         {
-            title: t('存款总额'),
+            title: t('total_deposit_amount'),
             key: 'depositTotalAmount',
             align: 'center',
         },
         {
-            title: t('取款人数'),
+            title: t('number_of_withdrawers'),
             key: 'takeMemberCount',
             align: 'center',
         },
         {
-            title: t('大额取款人数'),
+            title: t('number_of_large'),
             key: 'takeBigMemberCount',
             align: 'center',
         },
         {
-            title: t('取款次数'),
+            title: t('number_of_withdrawals'),
             key: 'takeCount',
             align: 'center',
         },
         {
-            title: t('大额取款次'),
+            title: t('large_withdrawal'),
             key: 'takeBigCount',
             align: 'center',
         },
         {
-            title: t('大额取款金额'),
+            title: t('large_withdrawal_amount'),
             key: 'takeBigAmount',
             align: 'center',
         },
         {
-            title: t('取款总额'),
+            title: t('total_withdrawal_amount'),
             key: 'takeTotalAmount',
             align: 'center',
         },
         {
-            title: t('存取差'),
+            title: t('deposit_and_withdrawal'),
             key: 'depositTakeDiffAmount',
             align: 'center',
         },
@@ -106,7 +106,7 @@
     const summary = () => {
         return [
             {
-                depositTakeTime: { value: [h('span', t('小计'))] },
+                depositTakeTime: { value: [h('span', t('subtotal'))] },
                 depositMemberCount: { value: h('span', subtotal.value.depositMemberCount) },
                 depositCount: { value: h('span', subtotal.value.depositCount) },
                 depositTotalAmount: { value: h('span', subtotal.value.depositTotalAmount) },
@@ -118,7 +118,7 @@
                 depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
             },
             {
-                depositTakeTime: { value: [h('span', t('总计'))] },
+                depositTakeTime: { value: [h('span', t('total_'))] },
                 depositMemberCount: { value: h('span', total.value.depositMemberCount) },
                 depositCount: { value: h('span', total.value.depositCount) },
                 depositTotalAmount: { value: h('span', total.value.depositTotalAmount) },
@@ -137,7 +137,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('日期')" path="date" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
                 <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
@@ -146,19 +146,19 @@
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
-                        {{ $t('查询') }}
+                        {{ $t('query') }}
                     </n-button>
                     <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
-                        {{ $t('重置') }}
+                        {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('存取报表'))" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('access_report'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
-                        {{ $t('导出') }}
+                        {{ $t('export') }}
                     </n-button>
                 </n-space>
             </n-form-item>

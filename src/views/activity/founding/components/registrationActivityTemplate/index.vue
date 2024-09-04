@@ -45,10 +45,10 @@
     });
 
     const tabs = [
-        { name: 'basic', label: t('基础配置'), content: basicConfig },
-        { name: 'rule', label: t('规则配置'), content: ruleConfig },
-        { name: 'frontend', label: t('前端配置'), content: frontendConfig },
-        { name: 'content', label: t('内容配置'), content: contentConfig },
+        { name: 'basic', label: t('basic_configuration'), content: basicConfig },
+        { name: 'rule', label: t('rules_configuration'), content: ruleConfig },
+        { name: 'frontend', label: t('frontend_configuration'), content: frontendConfig },
+        { name: 'content', label: t('content_configuration'), content: contentConfig },
     ];
 
     const updateData = (data, tabName) => {
@@ -76,7 +76,7 @@
                     return { ...acc, ...tab };
                 }, {});
                 await saveTemplate({ params: allData });
-                window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 router.push({ name: 'ActivityList' });
             } finally {
                 setLoading(false);
@@ -119,7 +119,7 @@
             <template #icon>
                 <TheIcon icon="ant-design:check-circle-outlined" />
             </template>
-            {{ $t('全部保存') }}
+            {{ $t('save_all') }}
         </n-button>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">

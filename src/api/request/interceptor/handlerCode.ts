@@ -43,7 +43,7 @@ const handleCode = {
             if (code !== 0) {
                 const { noNeedTip } = response.config as RequestConfig;
                 if (code === 401) {
-                    window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
+                    window.$message?.error((i18n.global as any).t('login_expired,'));
                     userStore.logout();
                 } else {
                     !noNeedTip && window.$message?.error(message);
@@ -57,7 +57,7 @@ const handleCode = {
             const { message, config, response } = error;
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
-                window.$message?.error((i18n.global as any).t('登录失效, 请重新登录'));
+                window.$message?.error((i18n.global as any).t('login_expired,'));
                 userStore.logout();
             } else if (error.response?.status === 502) {
                 const responseData = response?.data;
