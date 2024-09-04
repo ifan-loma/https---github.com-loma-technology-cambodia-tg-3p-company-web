@@ -1,19 +1,11 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-02-26 10:15:10
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-28 09:27:20
- * @FilePath: \kk-merchant-web-vue\src\api\request\interceptor\handlerCode.ts
- */
+import type { AxiosError, AxiosResponse } from 'axios';
 import type { AxiosError, AxiosResponse } from 'axios';
 import type { RequestConfig } from '~/types/axios';
 import type { responseType } from '../index';
-
 import { useUserStore } from '@/store';
-
+import { useUserStore } from '@/store';
 import { i18n } from '@/locales';
-
+import { i18n } from '@/locales';
 type ResponseConfig = Omit<AxiosResponse, 'config'> & { config: RequestConfig };
 
 let userStore: ReturnType<typeof useUserStore>;
