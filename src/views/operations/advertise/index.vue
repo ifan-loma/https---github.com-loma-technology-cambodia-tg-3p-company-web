@@ -116,7 +116,7 @@
             },
         },
         {
-            title: t('轮播图上架时间'),
+            title: t('carousel_start'),
             key: 'addedTime',
             align: 'center',
             sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),

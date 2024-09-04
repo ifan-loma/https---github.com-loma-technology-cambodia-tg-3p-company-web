@@ -65,7 +65,7 @@
             align: 'center',
         },
         {
-            title: t('投注笔数'),
+            title: t('number_of_bets'),
             key: 'betCount',
             align: 'center',
         },
@@ -92,7 +92,7 @@
             },
         },
         {
-            title: t('洗码金额'),
+            title: t('washing_amount'),
             key: 'washAmount',
             align: 'center',
         },

@@ -161,7 +161,7 @@
             align: 'center',
         },
         {
-            title: t('最近操作时间'),
+            title: t('last_operation'),
             key: 'lastOperationDate',
             width: 200,
             align: 'center',

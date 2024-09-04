@@ -126,7 +126,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('备注不能为空'),
+                message: t('remarks_cannot_empty'),
             },
         ],
     };

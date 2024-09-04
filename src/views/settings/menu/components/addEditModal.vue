@@ -43,7 +43,7 @@
         },
     ]);
 
-    const title = computed(() => (!isEdit.value ? t('add_new_menu') : props.curItemdetail.modeltype ? t('add_submenu') : t('编辑菜单')));
+    const title = computed(() => (!isEdit.value ? t('add_new_menu') : props.curItemdetail.modeltype ? t('add_submenu') : t('edit_menu')));
 
     const rules = computed<FormRules>(() => {
         return {

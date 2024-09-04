@@ -87,7 +87,7 @@
             align: 'center',
         },
         {
-            title: t('洗码金额'),
+            title: t('washing_amount'),
             key: 'washAmount',
             align: 'center',
         },
@@ -97,7 +97,7 @@
             align: 'center',
         },
         {
-            title: t('提款手续费'),
+            title: t('withdrawal_fee'),
             key: 'withdrawalHandlingFee',
             align: 'center',
         },

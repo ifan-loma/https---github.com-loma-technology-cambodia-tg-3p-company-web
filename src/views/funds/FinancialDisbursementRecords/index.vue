@@ -72,7 +72,7 @@
             width: 150,
         },
         {
-            title: t('开户名'),
+            title: t('account_holder'),
             key: 'accountName',
             align: 'center',
             width: 150,

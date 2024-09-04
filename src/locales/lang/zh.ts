@@ -1093,6 +1093,10 @@ const zhlang = {
     none: '暂无',
     payment_channel: '支付通道',
     payment_channel_conf: '支付通道配置',
+    remarks_cannot_empty: '备注不能为空',
+    please_sorting: '请输入排序',
+    'one-click_clear': '一键清除',
+    edit_menu: '编辑菜单',
 };
 
 export { zhlang };

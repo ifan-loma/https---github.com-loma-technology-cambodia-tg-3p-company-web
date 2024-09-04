@@ -134,7 +134,7 @@
                             <p>
                                 {{ $t('image_size') }}
                             </p>
-                            <n-button type="primary" @click="clearImg">{{ $t('一键清除') }}</n-button>
+                            <n-button type="primary" @click="clearImg">{{ $t('one-click_clear') }}</n-button>
                         </div>
                     </n-space>
                     <n-grid :cols="3">

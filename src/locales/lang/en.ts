@@ -1095,6 +1095,10 @@ const enlang = {
     none: 'none',
     payment_channel: 'Payment channel',
     payment_channel_conf: 'Payment channel configuration',
+    remarks_cannot_empty: 'Remarks cannot be empty',
+    please_sorting: 'Please enter sorting',
+    'one-click_clear': 'One-click clear',
+    edit_menu: 'Edit menu',
 };
 
 export { enlang };

@@ -57,7 +57,7 @@
             <span>{{ resData.directChargeNum ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('直属投注人数') }}:</span>
+            <span class="mr-8">{{ $t('direct_betting') }}:</span>
             <span>{{ resData.directBetNum ?? '-' }}</span>
         </n-gi>
 

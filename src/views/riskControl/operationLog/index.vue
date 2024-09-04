@@ -24,7 +24,7 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: t('操作页面'),
+            title: t('operation_page'),
             key: 'operationPageName',
             align: 'center',
             width: 250,
@@ -34,7 +34,7 @@
             },
         },
         {
-            title: t('操作类型'),
+            title: t('operation_type'),
             key: 'operationType',
             align: 'center',
             width: 150,
@@ -125,7 +125,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('操作页面')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('operation_page')">
                 <n-select
                     class="w-180"
                     v-model:value="params.operationPage"

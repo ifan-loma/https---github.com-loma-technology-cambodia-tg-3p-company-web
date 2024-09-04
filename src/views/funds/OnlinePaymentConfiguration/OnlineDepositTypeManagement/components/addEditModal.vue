@@ -126,7 +126,7 @@
                 <CustomInput v-model:value="params.displayName" :placeholder="$t('please_enter_display')" />
             </n-form-item>
             <n-form-item :label="$t('sort')" path="sort">
-                <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('请输入排序')" />
+                <n-input-number class="w-100%" v-model:value="params.sort" :showButton="false" :precision="0" :placeholder="$t('please_sorting')" />
             </n-form-item>
             <n-form-item :label="$t('status')" :required="true" path="isEnabled">
                 <n-radio-group v-model:value="params.isEnabled" name="isEnabled">

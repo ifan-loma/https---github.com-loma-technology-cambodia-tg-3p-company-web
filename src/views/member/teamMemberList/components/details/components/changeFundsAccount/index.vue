@@ -103,7 +103,7 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
                     <CustomInput v-model:value="params.orderNo" :placeholder="$t('order_number')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('账变类型')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('account_change')">
                     <n-select v-model:value="params.changeTypeCode" filterable :options="typeList" class="w-160!" />
                 </n-form-item>
                 <n-form-item :label="$t('change_time')" label-placement="left" :show-feedback="false">

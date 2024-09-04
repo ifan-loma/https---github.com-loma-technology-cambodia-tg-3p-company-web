@@ -85,7 +85,7 @@
             width: 150,
         },
         {
-            title: t('开户名'),
+            title: t('account_holder'),
             key: 'accountName',
             align: 'center',
             width: 150,
@@ -235,7 +235,7 @@
             <!-- <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.searchTimeType" :options="FILTER_TIME_TYPE" />
             </n-form-item> -->
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('订单创建时间')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_creation')">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"

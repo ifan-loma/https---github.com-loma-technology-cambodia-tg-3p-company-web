@@ -62,7 +62,7 @@
                 align: 'center',
             },
             {
-                title: t('个人有效投注'),
+                title: t('personal_valid'),
                 key: 'betAmount',
                 align: 'center',
             },

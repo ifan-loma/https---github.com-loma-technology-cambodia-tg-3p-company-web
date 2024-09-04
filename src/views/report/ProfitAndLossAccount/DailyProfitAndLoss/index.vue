@@ -70,7 +70,7 @@
             align: 'center',
         },
         {
-            title: t('投注量'),
+            title: t('betting_volume'),
             key: 'betVolume',
             align: 'center',
         },

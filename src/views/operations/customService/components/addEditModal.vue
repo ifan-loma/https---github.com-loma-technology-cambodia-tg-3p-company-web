@@ -44,7 +44,7 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请输入名称'),
+                message: t('please_enter_a'),
             },
         ],
 

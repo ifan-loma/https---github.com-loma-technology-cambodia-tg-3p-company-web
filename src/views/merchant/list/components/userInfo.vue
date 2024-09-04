@@ -43,7 +43,7 @@
             props.addInfoRes?.merchantCode
         }\n${t('merchant_initial')}: ${props.addInfoRes?.merchantAccount ?? '-'}    ${t('password')}: ${
             props.addInfoRes?.password ?? '**********'
-        }\n${t('货币种类')}: ${props.addInfoRes?.currency ?? '-'}    ${t('merchant_backend')}: ${props.addInfoRes?.adminLink ?? '-'}`;
+        }\n${t('currency_type_')}: ${props.addInfoRes?.currency ?? '-'}    ${t('merchant_backend')}: ${props.addInfoRes?.adminLink ?? '-'}`;
         copy(content, captureDiv.value as any);
     };
 </script>

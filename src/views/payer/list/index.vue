@@ -107,7 +107,7 @@
             },
         },
         {
-            title: t('存款状态'),
+            title: t('deposit_status'),
             key: 'depositStatus',
             align: 'center',
             render(row) {
@@ -192,7 +192,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('payment_provider_code')">
                 <n-input v-model:value="params.payerCode" :placeholder="$t('payment_provider_code')" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('存款状态')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('deposit_status')">
                 <n-select class="w-150" v-model:value="params.depositStatus" :options="STATUS" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('withdrawal_status')">

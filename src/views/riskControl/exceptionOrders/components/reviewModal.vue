@@ -27,7 +27,7 @@
             value: 2,
         },
         {
-            label: t('审核拒绝'),
+            label: t('audit_rejected'),
             value: 3,
         },
         {
