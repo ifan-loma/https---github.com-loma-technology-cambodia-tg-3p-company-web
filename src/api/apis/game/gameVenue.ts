@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-07-31 14:39:35
- * @LastEditors: your name
- * @LastEditTime: 2024-08-02 17:49:34
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\game\gameVenue.ts
- */
 import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
