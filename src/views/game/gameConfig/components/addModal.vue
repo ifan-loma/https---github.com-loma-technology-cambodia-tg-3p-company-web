@@ -37,12 +37,6 @@
     const submit = () => {};
     const formItem = ref<FormItemInst>();
 
-    const gameVenueOptions = computed(() =>
-        props.gameVenueList.filter(
-            item => !params.value.gameVenueMerchantList.some((v: any) => v.gameVenueCode === item.gameVenueCode && !v.isEditing),
-        ),
-    );
-
     const rule: FormItemRule = {
         trigger: ['blur', 'change'],
         validator() {
