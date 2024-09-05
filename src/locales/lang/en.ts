@@ -1129,6 +1129,8 @@ const enlang = {
     niu_niu: 'Niu Niu',
     valid_bet_: 'Valid bet',
     return_to_homepage: 'Return to homepage.',
+    login_page: 'Login page',
+    home_page: 'Home page',
 };
 
 export { enlang };

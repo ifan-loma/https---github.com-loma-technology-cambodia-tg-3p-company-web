@@ -1127,6 +1127,8 @@ const zhlang = {
     niu_niu: '牛牛',
     valid_bet_: '有效下注',
     return_to_homepage: '返回首页',
+    login_page: '登录页',
+    home_page: '首页',
 };
 
 export { zhlang };
