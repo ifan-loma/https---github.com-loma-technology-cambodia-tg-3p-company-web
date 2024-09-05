@@ -93,9 +93,9 @@
             });
         };
 
-        // await valiRatio();
+        await valiRatio();
 
-        return true;
+        return flag;
     };
 
     const clean = () => {
