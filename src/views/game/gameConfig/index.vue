@@ -17,12 +17,12 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('场馆编码'),
+            title: t('venue_code'),
             key: 'gameVenueCode',
             align: 'center',
         },
         {
-            title: t('游戏配置'),
+            title: t('game_requirements'),
             key: 'operator',
             align: 'center',
             fixed: 'right',
@@ -67,7 +67,7 @@
                     };
                     bindShow.value = true;
                 } else {
-                    window.$notification?.success({ title: t('暂无配置数据'), duration: 1000 });
+                    window.$notification?.success({ title: t('no_cof_data_available'), duration: 1000 });
                 }
                 row.loading = false;
             } finally {
