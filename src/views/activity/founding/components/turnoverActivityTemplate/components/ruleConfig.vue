@@ -21,9 +21,10 @@
         incentives: [] as any[],
     });
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevel: [{ required: true, message: t('VIP等级不能为空'), trigger: ['blur', 'input'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('活动场馆不能为空'), trigger: ['blur', 'input'], type: 'number' }],
     };
+
     const vipLevelList = [
         { value: 0, label: 'VIP0' },
         { value: 1, label: 'VIP1' },
@@ -45,37 +46,36 @@
             align: 'center',
         },
         {
-            title: t('限定本金（¥）'),
+            title: t('限定本金') + '(¥)',
             key: 'amount',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
-            title: t('赠送比例 （%）'),
+            title: t('赠送比例') + '(%)',
             key: 'ratio',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
-            title: t('奖金打码倍率 （倍数）'),
+            title: t('奖金打码倍率') + '(' + t('倍数') + ')',
             key: 'magnification',
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
         },
     ];
 
     const updateParentData = () => {
         const venue = props.gameVenueList.find(venue => venue.id === params.value.activeVenues);
-
         const activeVenues = [
             {
                 activityPlatformId: params.value.activeVenues,
@@ -103,12 +103,14 @@
     generateParamsArray();
 
     const addRow = () => {
-        params.value.incentives.push({
-            vipLevel: params.value.incentives.length + 1,
-            ratio: 10 * (params.value.incentives.length + 1),
-            magnification: 1 * (params.value.incentives.length + 1),
-            amount: 1000 * (params.value.incentives.length + 1),
-            entryFee: 10 * (params.value.incentives.length + 1),
+        validate().then(() => {
+            params.value.incentives.push({
+                vipLevel: params.value.incentives.length + 1,
+                ratio: 10 * (params.value.incentives.length + 1),
+                magnification: 1 * (params.value.incentives.length + 1),
+                amount: 1000 * (params.value.incentives.length + 1),
+                entryFee: 10 * (params.value.incentives.length + 1),
+            });
         });
     };
 
@@ -128,7 +130,7 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('VIP等级要求')" :required="true" path="vipLevel">
+                <n-form-item-gi :span="10" :label="$t('VIP等级')" :required="true" path="vipLevel">
                     <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
                 </n-form-item-gi>
             </n-grid>

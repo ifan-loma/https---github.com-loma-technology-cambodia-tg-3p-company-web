@@ -4,7 +4,6 @@
     import { useLangStore } from '@/store';
     import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
-    import { min } from 'lodash-es';
 
     interface Props {
         curItemdetail: any;
@@ -201,7 +200,7 @@
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('免费转奖金打码倍率')" :required="true" path="freeLotteryRatio">
                     <n-input-group>
-                        <n-input-number v-model:value="params.freeLotteryRatio" clearable />
+                        <n-input-number v-model:value="params.freeLotteryRatio" clearable min="0" />
                         <n-input-group-label>{{ $t('倍') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>

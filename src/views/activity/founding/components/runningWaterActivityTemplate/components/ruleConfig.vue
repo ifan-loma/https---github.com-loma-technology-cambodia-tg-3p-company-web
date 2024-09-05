@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
-    import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -59,7 +59,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -68,7 +68,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.entryFee} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.entryFee} show-button={false} min={0}></NInputNumber>;
             },
         },
         // {
@@ -86,7 +86,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -96,16 +96,16 @@
             align: 'center',
             render(row: any) {
                 row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
-                return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
-            title: t('赠送比例 （%）'),
+            title: t('赠送比例') + '(%)',
             key: 'bonusRatio',
             width: 200,
             align: 'center',
             render(row: any, index: number) {
-                return <NInput value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
+                return <NInputNumber v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)} min={0}></NInputNumber>;
             },
         },
     ];

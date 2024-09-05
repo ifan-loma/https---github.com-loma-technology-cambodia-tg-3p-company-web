@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
     import { type FormRules, type NDatePicker } from 'naive-ui';
-
+    import { queryLangeageList } from '~/src/api';
     interface Props {
         curItemdetail: any;
     }
@@ -10,12 +10,13 @@
         (e: 'update:data', val: any, val2: any): void;
     }
 
+    const languageList = ref<any[]>([]);
+
     const props = withDefaults(defineProps<Props>(), {
         curItemdetail: () => ({}),
         show: false,
     });
 
-    const { languageList } = useLangLabel();
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
     const showTime = ref<any>(null);
@@ -82,44 +83,13 @@
         emit('update:data', params.value, 'basic');
     };
 
-    const generateParams = () => {
-        for (const key in params.value) {
-            params.value[key] = props.curItemdetail[key];
-        }
-        if (params.value.periodType) {
-            showTime.value = params.value.showDatetimeStart ? params.value.showDatetimeStart : null;
-            activityTime.value = params.value.activityTimeStart ? params.value.activityTimeStart : null;
-            rangeShowtime.value = null;
-            rangeActivityTime.value = null;
-        } else {
-            rangeShowtime.value =
-                params.value.showDatetimeStart && params.value.showDatetimeEnd
-                    ? [params.value.showDatetimeStart.split(' ')[0], params.value.showDatetimeEnd.split(' ')[0]]
-                    : null;
-            rangeActivityTime.value =
-                params.value.activityTimeStart && params.value.activityTimeEnd
-                    ? [params.value.activityTimeStart.split(' ')[0], params.value.activityTimeEnd.split(' ')[0]]
-                    : null;
-        }
-
-        const showDevice = props.curItemdetail.showDevice;
-        if (props.curItemdetail.activeType === 2 && showDevice) {
-            if (typeof showDevice === 'string') {
-                params.value.showDevice = showDevice.split(',').map((item: string) => Number(item));
-            } else {
-                params.value.showDevice = showDevice;
-            }
-            selectAll.value = params.value.showDevice.length == deviceList.length;
-        }
-    };
-
     const updateActivityTimeRange = (v: string[] | string) => {
-        params.value.activityTimeStart = v[0] + ' 00:00:00';
-        params.value.activityTimeEnd = v[1] + ' 23:59:59';
+        params.value.activityTimeStart = v[0];
+        params.value.activityTimeEnd = v[1];
     };
     const updateShowtimeRange = (v: string[] | string) => {
-        params.value.showDatetimeStart = v[0] + ' 00:00:00';
-        params.value.showDatetimeEnd = v[1] + ' 23:59:59';
+        params.value.showDatetimeStart = v[0];
+        params.value.showDatetimeEnd = v[1];
     };
     const updateActivityTimeRange2 = (v: string) => {
         params.value.activityTimeStart = v;
@@ -135,18 +105,19 @@
         params.value.showDevice = selectAll.value ? deviceList.map(venue => venue.id) : [];
     };
 
-    const resetDate = () => {
-        rangeShowtime.value = null;
-        rangeActivityTime.value = null;
-        showTime.value = null;
-        activityTime.value = null;
+    const resetDate = (val: number) => {
+        if (val === 0) {
+            rangeShowtime.value = null;
+            rangeActivityTime.value = null;
+        } else {
+            showTime.value = null;
+            activityTime.value = null;
+        }
         params.value.activityTimeStart = '';
         params.value.activityTimeEnd = '';
         params.value.showDatetimeStart = '';
         params.value.showDatetimeEnd = '';
     };
-
-    watch(() => props.curItemdetail, generateParams, { immediate: true, deep: true });
 
     watch(() => params.value, updateParentData, { deep: true });
 
@@ -160,8 +131,39 @@
     const validateFile = async () => {
         await formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
     };
+    const generateParams = () => {
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail[key];
+        }
 
+        if (params.value.periodType.toString() === '0') {
+            showTime.value = params.value.showDatetimeStart || null;
+            activityTime.value = params.value.activityTimeStart || null;
+        } else {
+            rangeShowtime.value =
+                params.value.showDatetimeStart && params.value.showDatetimeEnd
+                    ? [params.value.showDatetimeStart, params.value.showDatetimeEnd]
+                    : null;
+            rangeActivityTime.value =
+                params.value.activityTimeStart && params.value.activityTimeEnd
+                    ? [params.value.activityTimeStart, params.value.activityTimeEnd]
+                    : null;
+        }
+
+        const showDevice = props.curItemdetail.showDevice;
+        if (props.curItemdetail.activeType === 2 && showDevice) {
+            if (typeof showDevice === 'string') {
+                params.value.showDevice = showDevice.split(',').map((item: string) => Number(item));
+            } else {
+                params.value.showDevice = showDevice;
+            }
+            selectAll.value = params.value.showDevice.length == deviceList.length;
+        }
+    };
+
+    //初始化数据
     const generateParamsArray = () => {
+        if (params.value.mainTitleCns.length && params.value.activityNames.length) return;
         if (props.curItemdetail.id) {
             params.value.mainTitleCns = languageList.value.map((item: any) => {
                 const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
@@ -200,27 +202,20 @@
         }
     };
 
-    watch(
-        () => props.curItemdetail.id,
-        () => {
-            if (languageList.value.length) {
-                generateParamsArray();
-            }
-        },
-        {
-            immediate: true,
-        },
-    );
-    watch(
-        () => languageList.value.length,
-        () => {
+    onMounted(async () => {
+        try {
+            const { datas } = await queryLangeageList({});
+            languageList.value = datas || [];
+            generateParams();
             generateParamsArray();
-        },
-    );
+        } catch (err) {
+            console.error(err);
+        }
+    });
 </script>
 
 <template>
-    <n-card class="flex-1 p-5">
+    <n-card class="flex-1 p-5 w-1000">
         <CustomForm ref="formRef" :model="params" :rules="rules" label-width="100">
             <n-card :title="$t('活动名称')" class="mb-15" v-if="languageList.length">
                 <n-grid :cols="24" :x-gap="12">
@@ -320,8 +315,8 @@
                 <n-form-item-gi :span="18" :label="$t('活动周期')">
                     <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
-                            <n-radio :value="1">{{ $t('指定时间') }}</n-radio>
                             <n-radio :value="0">{{ $t('永久') }}</n-radio>
+                            <n-radio :value="1">{{ $t('指定时间') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
@@ -336,8 +331,10 @@
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeShowtime"
-                        type="daterange"
-                        value-format="yyyy-MM-dd"
+                        type="datetimerange"
+                        :default-time="['00:00:00', '23:59:59']"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
@@ -349,13 +346,13 @@
                     <n-date-picker
                         v-else
                         v-model:formatted-value="rangeActivityTime"
-                        type="daterange"
-                        value-format="yyyy-MM-dd"
+                        type="datetimerange"
+                        :default-time="['00:00:00', '23:59:59']"
+                        :start-placeholder="$t('开始日期')"
+                        :end-placeholder="$t('结束日期')"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>

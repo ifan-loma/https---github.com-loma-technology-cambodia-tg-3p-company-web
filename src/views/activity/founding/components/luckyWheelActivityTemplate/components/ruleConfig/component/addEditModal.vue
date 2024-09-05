@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { type FormRules } from 'naive-ui';
-    import { useParams, useCustomForm, useCustomModal } from '@/hooks';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { useLangStore } from '@/store';
+    import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -153,17 +153,17 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="20" :label="$t('金额')" path="amount" :required="true">
-                    <n-input-number class="w-100%" v-model:value="params.amount" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.amount" :showButton="false" min="0" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24">
                 <n-form-item-gi :span="20" :label="$t('免费转中奖概率权重')" path="freeWinRatio">
-                    <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24">
                 <n-form-item-gi :span="20" :label="$t('超级转中奖概率权重')" path="superWinRatio" :required="true">
-                    <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" />
+                    <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

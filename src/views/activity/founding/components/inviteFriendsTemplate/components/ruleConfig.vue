@@ -21,7 +21,7 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        condition: '', //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
+        condition: 1, //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
         firstDepositAmount: null, //首存金额 Friends First Deposit Amount
         awardRules: [
             {
@@ -105,11 +105,11 @@
                 path="firstDepositAmount"
                 :rule="{
                     required: true,
-                    message: t('请输入'),
+                    message: t('首存金额不能为空'),
                     trigger: ['blur', 'input'],
                     type: 'number',
                 }">
-                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200">
+                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200" min="0">
                     <template #suffix>
                         {{ $t('元') }}
                     </template>
@@ -123,11 +123,11 @@
                     :path="`awardRules[${index}].invitationCstNum`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('邀请人数不能为空'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160"></n-input-number>
+                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160" min="0"></n-input-number>
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -136,11 +136,11 @@
                     :path="`awardRules[${index}].invitationAwardAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('邀请礼金不能为空'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -149,11 +149,11 @@
                     :path="`awardRules[${index}].invitedAwardAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('被邀请人礼金不能为空'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitedAwardAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.invitedAwardAmount" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
 
                 <n-form-item
@@ -163,11 +163,11 @@
                     :path="`awardRules[${index}].multiple`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('流水不能为空'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.multiple" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.multiple" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -176,11 +176,11 @@
                     :path="`awardRules[${index}].cellingReceiveAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('最高可领取彩金不能为空'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.cellingReceiveAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.cellingReceiveAmount" :showButton="false" class="w-160" min="0" />
                     <div class="ml-16">
                         <n-button @click="minusHandle(index)" v-if="params.awardRules.length > 1">
                             <template #icon>
