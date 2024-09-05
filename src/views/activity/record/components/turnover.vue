@@ -26,25 +26,25 @@
 
     const columns: DataTableColumns<Request_API.activityRecordsRes> = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberAccount',
             align: 'center',
             width: 200,
         },
         {
-            title: t('抽奖时间'),
+            title: t('lottery_time'),
             key: 'date',
             align: 'center',
             width: 200,
         },
         {
-            title: t('奖品类型'),
+            title: t('prize_type'),
             key: 'awardMatter',
             align: 'center',
             width: 200,
         },
         {
-            title: t('金额'),
+            title: t('amount'),
             key: 'awardAmount',
             align: 'center',
             width: 400,
@@ -54,29 +54,29 @@
 
 <template>
     <n-space inline class="mb-10">
-        <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
+        <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
             <CustomInput v-model:value="params.memberAccount" />
         </n-form-item>
 
-        <n-form-item :label="$t('抽奖时间')" label-placement="left" :show-feedback="false">
+        <n-form-item :label="$t('lottery_time')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
                 type="daterange"
-                :start-placeholder="$t('开始日期')"
-                :end-placeholder="$t('结束日期')"
+                :start-placeholder="$t('start_date')"
+                :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRangeWithoutTime" />
         </n-form-item>
         <n-button type="primary" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>
-            {{ $t('查询') }}
+            {{ $t('query') }}
         </n-button>
         <n-button @click="handleReset" type="warning" :loading="resetLoading">
             <template #icon>
                 <TheIcon icon="ant-design:reload-outlined" :size="16" />
             </template>
-            {{ $t('重置') }}
+            {{ $t('reset') }}
         </n-button>
     </n-space>
     <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />

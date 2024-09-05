@@ -53,26 +53,26 @@
     const { formRef, validate } = useCustomForm();
     const rules = computed<FormRules>(() => {
         return {
-            detailUrl: [{ required: true, message: t('请输入详情页路由地址'), trigger: ['blur', 'input'] }],
-            mainTitleCn: [{ required: true, message: t('请输入活动主标题'), trigger: ['blur', 'input'] }],
-            showDatetimeStart: [{ required: true, message: t('请输入展示时间'), trigger: ['blur', 'input'], type: 'date' }],
-            activityTimeStart: [{ required: true, message: t('请输入活动时间'), trigger: ['blur', 'input'], type: 'date' }],
-            fileKey: [{ required: params.value.target ? true : false, message: t('请上传excel文件'), trigger: ['blur', 'input'] }],
+            detailUrl: [{ required: true, message: t('please_enter_the_detail'), trigger: ['blur', 'input'] }],
+            mainTitleCn: [{ required: true, message: t('please_enter_the_main'), trigger: ['blur', 'input'] }],
+            showDatetimeStart: [{ required: true, message: t('please_enter_the_display'), trigger: ['blur', 'input'], type: 'date' }],
+            activityTimeStart: [{ required: true, message: t('please_enter_the_event'), trigger: ['blur', 'input'], type: 'date' }],
+            fileKey: [{ required: params.value.target ? true : false, message: t('please_upload_an_excel'), trigger: ['blur', 'input'] }],
         };
     });
 
     const activityObjects = [
-        { value: 0, label: t('全部会员') },
-        { value: 1, label: t('名单内会员') },
+        { value: 0, label: t('all_members') },
+        { value: 1, label: t('members_on') },
     ];
 
     const downloadTemplate = () => {
         jsonToSheetXlsx({
             data: [],
             header: {
-                name: t('会员账号（请逐行输入会员账号）'),
+                name: t('member_account_(please'),
             },
-            filename: `${t('活动会员模板')}`,
+            filename: `${t('event_member')}`,
             json2sheetOpts: {
                 header: ['name'],
             },
@@ -217,7 +217,7 @@
 <template>
     <n-card class="flex-1 p-5 w-1000">
         <CustomForm ref="formRef" :model="params" :rules="rules" label-width="100">
-            <n-card :title="$t('活动名称')" class="mb-15" v-if="languageList.length">
+            <n-card :title="$t('activity_name')" class="mb-15" v-if="languageList.length">
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi
                         label-width="80"
@@ -227,15 +227,15 @@
                         v-for="(item, index) in params.activityNames"
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                            message: `${item.languageName}${$t('活动名称不能为空')}`,
+                            message: `${item.languageName}${$t('event_name')}`,
                             trigger: ['input', 'blur'],
                         }"
                         :key="index">
-                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('不超过20个字')" />
+                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('not_exceeding')" />
                     </n-form-item-gi>
                 </n-grid>
             </n-card>
-            <n-card :title="$t('活动主标题')" class="mb-15" v-if="languageList.length">
+            <n-card :title="$t('activity_main')" class="mb-15" v-if="languageList.length">
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi
                         label-width="80"
@@ -246,22 +246,22 @@
                         :path="`mainTitleCns.${index}.detail`"
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                            message: `${item.languageName}${$t('活动主标题不能为空')}`,
+                            message: `${item.languageName}${$t('main_title')}`,
                             trigger: ['input', 'blur'],
                         }">
-                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('不超过20个字')" />
+                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('not_exceeding')" />
                     </n-form-item-gi>
                 </n-grid>
             </n-card>
 
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('详情页地址')" :required="true" path="detailUrl">
+                <n-form-item-gi :span="18" :label="$t('detail_page')" :required="true" path="detailUrl">
                     <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
-                <n-form-item-gi :span="18" :label="$t('展示设备')" :required="true" path="showDevice">
-                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('全选') }}</n-checkbox>
+                <n-form-item-gi :span="18" :label="$t('display_device')" :required="true" path="showDevice">
+                    <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('select_all') }}</n-checkbox>
                     <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="item in deviceList" :key="item.label" :value="item.id">
@@ -272,26 +272,26 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('活动对象')">
+                <n-form-item-gi :span="12" :label="$t('activity_target')">
                     <n-select :options="activityObjects" v-model:value="params.target" @update:value="handleSelect" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('活动id')" :required="true">
+                <n-form-item-gi :span="12" :label="$t('event_id')" :required="true">
                     <n-input disabled :value="params.activityNumber" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="10" :label="$t('活动开关')">
+                <n-form-item-gi :span="10" :label="$t('event_switch')">
                     <n-radio-group v-model:value="params.status">
                         <n-space>
-                            <n-radio :value="1">{{ $t('开启') }}</n-radio>
-                            <n-radio :value="0">{{ $t('关闭') }}</n-radio>
+                            <n-radio :value="1">{{ $t('open') }}</n-radio>
+                            <n-radio :value="0">{{ $t('close') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
             </n-grid>
             <div v-show="params.target">
                 <n-grid :cols="24" :x-gap="12">
-                    <n-form-item-gi :span="8" :label="$t('导入名单')">
+                    <n-form-item-gi :span="8" :label="$t('import_list')">
                         <n-button type="warning" class="mr-20" @click="downloadTemplate">
-                            {{ $t('下载模板') }}
+                            {{ $t('download_template') }}
                             <template #icon>
                                 <TheIcon icon="ant-design:download-outlined" :size="16" />
                             </template>
@@ -301,7 +301,7 @@
                         <CustomuploadFile v-model:value="params.fileKey" :target="params.target" @finish="validateFile">
                             <template #default>
                                 <n-button type="warning">
-                                    {{ $t('批量导入') }}
+                                    {{ $t('bulk_import') }}
                                     <template #icon>
                                         <TheIcon icon="ant-design:upload-outlined" :size="16" />
                                     </template>
@@ -312,17 +312,17 @@
                 </n-grid>
             </div>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('活动周期')">
+                <n-form-item-gi :span="18" :label="$t('activity_period')">
                     <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
-                            <n-radio :value="0">{{ $t('永久') }}</n-radio>
-                            <n-radio :value="1">{{ $t('指定时间') }}</n-radio>
+                            <n-radio :value="0">{{ $t('permanent') }}</n-radio>
+                            <n-radio :value="1">{{ $t('designated_time') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('展示时间')" :required="true" path="showDatetimeStart">
+                <n-form-item-gi :span="12" :label="$t('display_time')" :required="true" path="showDatetimeStart">
                     <n-date-picker
                         v-if="params.periodType.toString() === '0'"
                         v-model:formatted-value="showTime"
@@ -337,7 +337,7 @@
                         :end-placeholder="$t('结束日期')"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('活动时间')" :required="true" path="activityTimeStart">
+                <n-form-item-gi :span="12" :label="$t('activity_time')" :required="true" path="activityTimeStart">
                     <n-date-picker
                         v-if="params.periodType.toString() === '0'"
                         v-model:formatted-value="activityTime"

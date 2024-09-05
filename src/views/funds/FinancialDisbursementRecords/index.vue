@@ -21,20 +21,20 @@
     });
 
     const FILTER_TYPE = [
-        { value: 1, label: t('会员账户') },
-        { value: 2, label: t('银行卡号') },
+        { value: 1, label: t('member_account') },
+        { value: 2, label: t('bank_card_number') },
     ];
 
     const FILTER_TIME_TYPE = [
-        { value: 1, label: t('创建订单时间') },
-        { value: 2, label: t('出款时间') },
+        { value: 1, label: t('order_creation_time') },
+        { value: 2, label: t('withdrawal_time') },
     ];
 
     // const STATUS = [
-    //     { value: '', label: t('全部') },
-    //     { value: 1, label: t('待出款') },
-    //     { value: 2, label: t('出款成功') },
-    //     { value: 3, label: t('出款失败') },
+    //     { value: '', label: t('all') },
+    //     { value: 1, label: t('pending_withdrawal') },
+    //     { value: 2, label: t('withdrawal_successful') },
+    //     { value: 3, label: t('withdrawal_failed') },
     // ];
 
     const { loading: allLoading, setLoading: setAllLoading } = useLoading();
@@ -53,44 +53,44 @@
 
     const columns: DataTableColumns<Request_API.Disbursement> = [
         {
-            title: t('会员账户'),
+            title: t('member_account'),
             key: 'account',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'phoneNumber',
             align: 'center',
             width: 150,
         },
         {
-            title: t('银行卡号'),
+            title: t('bank_card_number'),
             key: 'cardNumber',
             align: 'center',
             width: 150,
         },
         {
-            title: t('开户名'),
+            title: t('account_holder'),
             key: 'accountName',
             align: 'center',
             width: 150,
         },
         {
-            title: t('银行名称'),
+            title: t('bank_name'),
             key: 'bankName',
             align: 'center',
             width: 150,
         },
         {
-            title: t('订单号'),
+            title: t('order_number'),
             key: 'orderNumber',
             align: 'center',
             width: 150,
         },
         {
-            title: t('提款金额'),
+            title: t('withdrawal_amount'),
             key: 'withdrawalAmount',
             align: 'center',
             width: 150,
@@ -99,7 +99,7 @@
             },
         },
         {
-            title: t('实际到账金额'),
+            title: t('actual_amount'),
             key: 'actualAmount',
             align: 'center',
             width: 150,
@@ -108,7 +108,7 @@
             },
         },
         {
-            title: t('手续费'),
+            title: t('transaction_fee'),
             key: 'commission',
             align: 'center',
             width: 150,
@@ -117,37 +117,37 @@
             },
         },
         {
-            title: t('创建订单时间'),
+            title: t('order_creation_time'),
             key: 'orderCreated',
             align: 'center',
             width: 150,
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'status',
             align: 'center',
             width: 150,
         },
         {
-            title: t('审核操作人'),
+            title: t('review_operator'),
             key: 'auditedBy',
             align: 'center',
             width: 150,
         },
         {
-            title: t('审核时间'),
+            title: t('audit_time'),
             key: 'auditedAt',
             align: 'center',
             width: 150,
         },
         {
-            title: t('出款操作人'),
+            title: t('withdrawal_operator'),
             key: 'operatedBy',
             align: 'center',
             width: 150,
         },
         {
-            title: t('出款备注'),
+            title: t('withdrawal_note'),
             key: 'remark',
             align: 'center',
             width: 400,
@@ -156,7 +156,7 @@
             },
         },
         {
-            title: t('出款时间'),
+            title: t('withdrawal_time'),
             key: 'payoutedAt',
             align: 'center',
             width: 150,
@@ -219,55 +219,55 @@
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('出款操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.operatedBy" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('withdrawal_operator')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.operatedBy" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('审核操作人')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.auditedBy" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('review_operator')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.auditedBy" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <n-space class="mb-10">
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
                 <n-space>
                     <n-button type="info" :secondary="params.status !== ''" @click="getDataList('')" :loading="allLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:appstore-outlined" :size="16" />
                         </template>
-                        {{ $t('全部') }}
+                        {{ $t('all') }}
                     </n-button>
                     <n-button type="info" :secondary="params.status !== 1" @click="getDataList(1)" :loading="pendingLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:clock-circle-outlined" :size="16" />
                         </template>
-                        {{ $t('待出款') }}
+                        {{ $t('pending_withdrawal') }}
                     </n-button>
                     <n-button type="info" :secondary="params.status !== 2" @click="getDataList(2)" :loading="successLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:check-outlined" :size="16" />
                         </template>
-                        {{ $t('出款成功') }}
+                        {{ $t('withdrawal_successful') }}
                     </n-button>
                     <n-button type="info" :secondary="params.status !== 3" @click="getDataList(3)" :loading="failLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:close-outlined" :size="16" />
                         </template>
-                        {{ $t('出款失败') }}
+                        {{ $t('withdrawal_failed') }}
                     </n-button>
                 </n-space>
             </n-form-item>

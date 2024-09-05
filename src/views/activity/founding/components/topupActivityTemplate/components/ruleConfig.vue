@@ -20,8 +20,8 @@
         awardProgramme: [],
     };
     const rules: FormRules = {
-        getAwardSingleRechargeAmount: [{ required: true, message: t('单笔充值不能为空'), trigger: ['blur', 'input'], type: 'number' }],
-        rechargeAmount: [{ required: true, message: t('单笔充值不能为空'), trigger: ['blur', 'input'], type: 'number' }],
+        getAwardSingleRechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
+        rechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
     const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
@@ -58,22 +58,22 @@
 <template>
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
-            <n-form-item :label="$t('参与条件')" :required="true" path="rechargeAmount">
+            <n-form-item :label="$t('participation_conditions')" :required="true" path="rechargeAmount">
                 <n-input-group>
-                    <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
+                    <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
                     <n-input-number v-model:value="params.rechargeAmount" :showButton="false" min="0" />
-                    <n-input-group-label>{{ $t('元') }}</n-input-group-label>
+                    <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('奖金方案')">
+            <n-form-item :label="$t('prize_scheme')">
                 <n-row class="w-1000">
                     <n-col :span="6" v-for="(item, index) in params.awardProgramme" :key="item">
                         <n-form-item
                             :required="true"
                             :path="`awardProgramme[${index}].amount`"
-                            :rule="{ required: true, message: `${$t('奖金方案不能为空')}`, trigger: ['input', 'blur'], type: 'number' }">
+                            :rule="{ required: true, message: `${$t('please_enter')}`, trigger: ['input', 'blur'], type: 'number' }">
                             <n-input-group>
-                                <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('天') }}</n-input-group-label>
+                                <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('days') }}</n-input-group-label>
                                 <n-input-number v-model:value="item.amount" :showButton="false" min="0" />
                             </n-input-group>
                         </n-form-item>
@@ -81,17 +81,17 @@
                 </n-row>
             </n-form-item>
             <n-space>
-                <n-form-item :label="$t('领取条件')" :required="true" path="getAwardSingleRechargeAmount">
+                <n-form-item :label="$t('receiving_conditions')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('单笔充值≥') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
                         <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" min="0" />
-                        <n-input-group-label>{{ $t('元') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
-                <span class="h-34 f-c-c">{{ $t('或') }}</span>
+                <span class="h-34 f-c-c">{{ $t('or') }}</span>
                 <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('当日累计有效流水≥') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('daily_cumulative') }}</n-input-group-label>
                         <n-input-number
                             v-model:value="params.getAwardDaySumRechargeAmount"
                             :showButton="false"

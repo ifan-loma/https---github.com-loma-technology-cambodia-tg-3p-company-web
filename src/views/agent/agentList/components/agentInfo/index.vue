@@ -40,7 +40,7 @@
     };
 
     const copyContent = () => {
-        const content = `${t('代理账号')}:${props.list.agentAccName}\n${t('密码')}: ${props.list.password}\n${t('登录地址')}: ${
+        const content = `${t('agent_account')}:${props.list.agentAccName}\n${t('password')}: ${props.list.password}\n${t('login_address')}: ${
             props.list.backendLink
         }`;
         copy(content, captureDiv.value as any);
@@ -49,13 +49,13 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-550" :title="$t('代理登录信息')" :hidenfooter="true">
+    <CustomModal v-model:show="showModal" class="w-550" :title="$t('agent_login')" :hidenfooter="true">
         <n-result status="success">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
-                    <div class="mb-8">{{ $t('代理账号') }}: &nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
-                    <div class="mb-8">{{ $t('密码') }}: &nbsp;{{ props.list.password ?? '**********' }}</div>
-                    <div>{{ $t('登录地址') }}: &nbsp;{{ props.list.backendLink ?? '**********' }}</div>
+                    <div class="mb-8">{{ $t('agent_account') }}: &nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
+                    <div class="mb-8">{{ $t('password') }}: &nbsp;{{ props.list.password ?? '**********' }}</div>
+                    <div>{{ $t('login_address') }}: &nbsp;{{ props.list.backendLink ?? '**********' }}</div>
                 </div>
                 <div class="mt-24">
                     <n-space justify="center">
@@ -63,13 +63,13 @@
                             <template #icon>
                                 <TheIcon icon="ant-design:copy-filled" />
                             </template>
-                            {{ $t('一键复制') }}
+                            {{ $t('one-click_copy') }}
                         </n-button>
                         <n-button @click="downloadImage" type="info">
                             <template #icon>
                                 <TheIcon icon="ant-design:save-filled" />
                             </template>
-                            {{ $t('保存图片') }}
+                            {{ $t('save_image') }}
                         </n-button>
                     </n-space>
                 </div>

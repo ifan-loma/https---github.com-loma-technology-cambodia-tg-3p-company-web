@@ -55,42 +55,42 @@
 
     const columns = [
         {
-            title: t('场馆名称'),
+            title: t('venue_name'),
             key: 'venueName',
             align: 'center',
         },
         {
-            title: t('场馆类型'),
+            title: t('venue_type'),
             key: 'gameCategoryNameCn',
             align: 'center',
         },
         {
-            title: t('注单量'),
+            title: t('bet_slip'),
             key: 'betCount',
             align: 'center',
         },
         {
-            title: t('投注人数'),
+            title: t('number_of_bettors'),
             key: 'bettorNumber',
             align: 'center',
         },
         {
-            title: t('投注金额'),
+            title: t('betting_amount'),
             key: 'betTotalAmount',
             align: 'center',
         },
         {
-            title: t('有效投注'),
+            title: t('valid_bet'),
             key: 'effectiveBetTotalAmount',
             align: 'center',
         },
         {
-            title: t('投注盈亏'),
+            title: t('betting_profit'),
             key: 'totalLossWinAmount',
             align: 'center',
         },
         {
-            title: t('场馆费'),
+            title: t('venue_fee'),
             key: 'venueFeeLossAmount',
             align: 'center',
         },
@@ -99,7 +99,7 @@
     const summary = () => {
         return [
             {
-                venueName: { value: [h('span', t('小计'))] },
+                venueName: { value: [h('span', t('subtotal'))] },
                 gameCategoryNameCn: { value: h('span', '-') },
                 betCount: { value: h('span', subtotal.value.betCount) },
                 bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
@@ -109,7 +109,7 @@
                 venueFeeLossAmount: { value: h('span', subtotal.value.venueFeeLossAmount) },
             },
             {
-                venueName: { value: [h('span', t('总计'))] },
+                venueName: { value: [h('span', t('total_'))] },
                 gameCategoryNameCn: { value: h('span', '-') },
                 betCount: { value: h('span', total.value.betCount) },
                 bettorNumber: { value: h('span', total.value.bettorNumber) },
@@ -136,7 +136,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('统计日期')" path="date" :show-feedback="false" label-placement="left">
+            <n-form-item :label="$t('statistical_date')" path="date" :show-feedback="false" label-placement="left">
                 <n-date-picker
                     :default-time="[undefined, '23:59:59']"
                     class="w-320"
@@ -145,10 +145,10 @@
                     clearable
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('场馆类型')" path="type" :show-feedback="false" label-placement="left">
+            <n-form-item :label="$t('venue_type')" path="type" :show-feedback="false" label-placement="left">
                 <n-select v-model:value="params.gameCategoryId" class="w-180" :options="gameCategory" />
             </n-form-item>
-            <n-form-item :label="$t('场馆名称')" path="name" :show-feedback="false" label-placement="left">
+            <n-form-item :label="$t('venue_name')" path="name" :show-feedback="false" label-placement="left">
                 <n-select
                     v-model:value="params.venueId"
                     class="w-180"
@@ -162,19 +162,19 @@
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
-                        {{ $t('查询') }}
+                        {{ $t('query') }}
                     </n-button>
                     <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
-                        {{ $t('重置') }}
+                        {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('场馆盈亏'))" v-auth="'export'">
+                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('venue_profit'))" v-auth="'export'">
                         <template #icon>
                             <TheIcon icon="ant-design:export-outlined" :size="16" />
                         </template>
-                        {{ $t('导出') }}
+                        {{ $t('export') }}
                     </n-button>
                 </n-space>
             </n-form-item>

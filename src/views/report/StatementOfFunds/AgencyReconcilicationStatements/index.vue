@@ -19,11 +19,11 @@
     });
     const dataType = ref('today');
 
-    const timeList = ['美东时间查询', '北京时间查询'].map(v => ({
+    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
         label: v,
         value: v,
     }));
-    const timeIndex = ref('美东时间查询');
+    const timeIndex = ref(t('eastern_query'));
 
     const {
         range,
@@ -60,27 +60,27 @@
 
     const columns: DataTableColumns<RowData> = [
         {
-            title: t('代理账号'),
+            title: t('agent_account'),
             key: 'agentAccount',
             align: 'center',
         },
         {
-            title: t('投注笔数'),
+            title: t('number_of_bets'),
             key: 'betCount',
             align: 'center',
         },
         {
-            title: t('投注额'),
+            title: t('bet_amount_'),
             key: 'betAmount',
             align: 'center',
         },
         {
-            title: t('有效投注额'),
+            title: t('valid_bet_amount'),
             key: 'betEffectiveAmount',
             align: 'center',
         },
         {
-            title: t('用户输赢'),
+            title: t('user_wins'),
             key: 'userWinLossAmount',
             align: 'center',
             render(row) {
@@ -92,17 +92,17 @@
             },
         },
         {
-            title: t('洗码金额'),
+            title: t('washing_amount'),
             key: 'washAmount',
             align: 'center',
         },
         {
-            title: t('红利'),
+            title: t('bonus_'),
             key: 'bonusAmount',
             align: 'center',
         },
         {
-            title: t('会员利润'),
+            title: t('member_profit'),
             key: 'profitAmount',
             align: 'center',
             render(row) {
@@ -118,7 +118,7 @@
     const summary = () => {
         return [
             {
-                agentAccount: { value: [h('span', t('总计'))] },
+                agentAccount: { value: [h('span', t('total_'))] },
                 betCount: { value: h('span', total.value.betCount) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
@@ -187,7 +187,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('代理账号')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.agentId" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
@@ -195,39 +195,39 @@
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('今日') }}
+                {{ $t('today') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('昨日') }}
+                {{ $t('yesterday') }}
             </n-button>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
-            <n-button type="default" @click="handleExporttable($t('代理对账报表'))" v-auth="'export'">
+            <n-button type="default" @click="handleExporttable($t('agent_reconciliation'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
-                {{ $t('导出') }}
+                {{ $t('export') }}
             </n-button>
         </n-space>
         <CustomdataTable

@@ -22,15 +22,15 @@
 
     const { t } = useI18n();
     const { title, showModal } = useCustomModal(props, emit, {
-        title: [t('下级商户列表')],
+        title: [t('subordinate_merchant_list')],
     });
 
     const { hasPermission } = usePermission();
 
     const status = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('enable') },
+        { value: 0, label: t('disable') },
     ];
 
     const params = ref<any>({
@@ -56,22 +56,22 @@
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
-            title: t('商户名称'),
+            title: t('merchant_name'),
             key: 'merchantName',
             align: 'center',
         },
         {
-            title: t('商户编码'),
+            title: t('merchant_code_'),
             key: 'merchantCode',
             align: 'center',
         },
         {
-            title: t('商户初始账号'),
+            title: t('merchant_initial'),
             key: 'merchantAccount',
             align: 'center',
         },
         {
-            title: t('下级商户'),
+            title: t('subordinate_merchant'),
             key: 'downMerchantNumber',
             align: 'center',
             width: 120,
@@ -80,7 +80,7 @@
             },
         },
         {
-            title: t('商户角色'),
+            title: t('merchant_role'),
             key: 'merchantAccount',
             align: 'center',
             render(row) {
@@ -94,7 +94,7 @@
             },
         },
         {
-            title: t('支持语言'),
+            title: t('supported_languages'),
             key: 'languageList',
             align: 'center',
             ellipsis: {
@@ -111,7 +111,7 @@
             },
         },
         {
-            title: t('币种'),
+            title: t('currency'),
             key: 'currency',
             align: 'center',
             render(row) {
@@ -126,28 +126,28 @@
             },
         },
         {
-            title: t('商户状态'),
+            title: t('merchant_status'),
             key: 'isEnabled',
             align: 'center',
             render(row) {
                 return hasPermission('merchantList:merchantStatus') ? (
                     <NSwitch value={Boolean(row.isEnabled)} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('开启'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('open'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={row.isEnabled ? '#18A058' : '#d03050'}>
-                        {{ default: () => (row.isEnabled ? t('开启') : t('禁用')) }}
+                        {{ default: () => (row.isEnabled ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },
         },
         {
-            title: t('会员人数'),
+            title: t('number_of_members'),
             key: 'noOfMember',
             align: 'center',
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
             fixed: 'right',
@@ -156,22 +156,22 @@
 
     //商户状态编辑
     const handleStatus = (row: Request_API.merchantListRes) => {
-        const text = row.isEnabled ? t('确定要禁用该商户吗') + '?' : t('确定要启用该商户吗') + '?';
+        const text = row.isEnabled ? t('are_you_sure_you_want_to_disable') + '?' : t('are_you_sure_you_want_to_enable') + '?';
 
         const type = row.isEnabled ? 'error' : 'success';
 
         const dialog = window.$dialog?.create({
             type,
-            title: t('提示'),
+            title: t('tip'),
             content: text,
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
                     await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) ? 1 : 0 } });
                     row.isEnabled = Boolean(!row.isEnabled);
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
                     row.loading = false;
@@ -193,34 +193,34 @@
     <CustomModal v-model:show="showModal" class="w-90% h-90vh" :title="title" :hidenfooter="true">
         <n-space vertical class="mb-10">
             <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户名称')">
-                    <n-input v-model:value="params.merchantName" :placeholder="$t('商户名称')" clearable class="!w-160"></n-input>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_name')">
+                    <n-input v-model:value="params.merchantName" :placeholder="$t('merchant_name')" clearable class="!w-160"></n-input>
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户编码')">
-                    <n-input v-model:value="params.merchantCode" :placeholder="$t('商户编码')" clearable class="!w-160"></n-input>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_code_')">
+                    <n-input v-model:value="params.merchantCode" :placeholder="$t('merchant_code_')" clearable class="!w-160"></n-input>
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('商户状态')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_status')">
                     <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />
                 </n-form-item>
-                <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"
                         type="daterange"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
             </n-space>
         </n-space>

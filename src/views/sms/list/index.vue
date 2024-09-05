@@ -28,7 +28,7 @@
         rowData.loading = true;
         try {
             await postupdateSmsChannelStatus({ params: { smsChannelId: rowData.smsChannelId, isEnable: rowData.isEnabled ? 0 : 1 } });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.isEnabled = rowData.isEnabled ? 0 : 1;
             getData();
         } finally {
@@ -38,39 +38,39 @@
 
     const columns: DataTableColumns<Request_API.smsChannelListRes> = [
         {
-            title: t('短信渠道'),
+            title: t('sms_channel_'),
             key: 'name',
             align: 'center',
         },
         {
-            title: t('Code编码'),
+            title: t('code_encoding'),
             key: 'encodingCode',
             align: 'center',
         },
         {
-            title: t('参数配置'),
+            title: t('parameter_configuration'),
             key: '',
             align: 'center',
             render(row: any) {
                 return (
                     <NButton type="primary" dashed loading={row.loading1} size="small" onClick={() => smsConfig(row)}>
-                        {{ default: () => t('配置'), icon: () => <TheIcon icon="ant-design:setting-outlined" /> }}
+                        {{ default: () => t('configuration'), icon: () => <TheIcon icon="ant-design:setting-outlined" /> }}
                     </NButton>
                 );
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             render(row) {
                 return hasPermission('smsChannel:status') ? (
                     <NSwitch value={Boolean(row.isEnabled)} loading={row.loading} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                        {{ checked: () => t('enable'), unchecked: () => t('disable') }}
                     </NSwitch>
                 ) : (
                     <NButton text color={Boolean(row.isEnabled) ? '#18A058' : '#d03050'}>
-                        {{ default: () => (Boolean(row.isEnabled) ? t('开启') : t('禁用')) }}
+                        {{ default: () => (Boolean(row.isEnabled) ? t('open') : t('disable')) }}
                     </NButton>
                 );
             },

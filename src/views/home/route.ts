@@ -16,7 +16,7 @@ export default {
     component: Layout,
     redirect: '/home',
     meta: {
-        title: '首页',
+        title: 'home_page',
         order: 0,
     },
     children: [
@@ -25,7 +25,7 @@ export default {
             path: 'home',
             component: () => import('./index.vue'),
             meta: {
-                title: '首页',
+                title: 'home_page',
             },
         },
     ],

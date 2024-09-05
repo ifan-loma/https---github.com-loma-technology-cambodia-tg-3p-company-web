@@ -21,8 +21,8 @@
         incentives: [] as any[],
     });
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('VIP等级不能为空'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('活动场馆不能为空'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevel: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const vipLevelList = [
@@ -40,13 +40,13 @@
     ];
     const columns: DataTableColumns<any> = [
         {
-            title: t('等级'),
+            title: t('level'),
             key: 'vipLevel',
             width: 100,
             align: 'center',
         },
         {
-            title: t('限定本金') + '(¥)',
+            title: t('limited_principal'),
             key: 'amount',
             width: 200,
             align: 'center',
@@ -55,7 +55,7 @@
             },
         },
         {
-            title: t('赠送比例') + '(%)',
+            title: t('gift_ratio'),
             key: 'ratio',
             width: 200,
             align: 'center',
@@ -64,7 +64,7 @@
             },
         },
         {
-            title: t('奖金打码倍率') + '(' + t('倍数') + ')',
+            title: t('bonus_coding'),
             key: 'magnification',
             width: 200,
             align: 'center',
@@ -125,12 +125,12 @@
     <n-card class="flex-1 p-5 max-w-1000 h-100%">
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('活动场馆')" :required="true" path="activeVenues">
+                <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">
                     <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('VIP等级')" :required="true" path="vipLevel">
+                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
                     <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
                 </n-form-item-gi>
             </n-grid>
@@ -139,7 +139,7 @@
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('添加') }}
+                    {{ $t('add') }}
                 </n-button>
                 <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />
             </n-space>

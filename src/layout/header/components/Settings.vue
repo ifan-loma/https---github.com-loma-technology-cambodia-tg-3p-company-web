@@ -27,7 +27,7 @@
         display-directive="show"
         @mask-click="themeStore.setCollapsedSetting(false)">
         <n-drawer-content closable>
-            <template #header>{{ $t('项目配置') }}</template>
+            <template #header>{{ $t('project_configuration') }}</template>
             <SettingBar />
         </n-drawer-content>
     </n-drawer>

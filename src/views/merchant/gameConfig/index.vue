@@ -32,7 +32,7 @@
     const { loading: researchLoading, setLoading: setResarchLoading } = useLoading();
 
     const merchantNameOptions = computed(() => {
-        return [{ merchantName: t('全部'), merchantCode: '' }, ...merchantList.value];
+        return [{ merchantName: t('all'), merchantCode: '' }, ...merchantList.value];
     });
 
     const { curItemdetail, showModel, tableLoading, dataList, pagination, handleQuery, getData, handleShowModal } = useList<
@@ -46,7 +46,7 @@
 
     const columns: DataTableColumns<Request_API.MerchantConfiguration> = [
         {
-            title: t('商户名称'),
+            title: t('merchant_name'),
             key: 'merchantName',
             fixed: 'left',
             align: 'center',
@@ -55,17 +55,17 @@
             },
         },
         {
-            title: t('费率'),
+            title: t('rate'),
             key: 'rate',
             align: 'center',
         },
         {
-            title: t('洗码比例'),
+            title: t('wash_code'),
             key: 'gameRebate',
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             fixed: 'right',
@@ -73,10 +73,10 @@
                 return (
                     <NSpace justify="center">
                         <NButton loading={row.loading} type="primary" size="small" onClick={() => showRateModal(row)}>
-                            {{ default: () => t('游戏配置'), icon: () => <TheIcon icon="file-icons:binder" /> }}
+                            {{ default: () => t('game_requirements'), icon: () => <TheIcon icon="file-icons:binder" /> }}
                         </NButton>
                         <NButton type="success" size="small" v-auth="game:gameConfig:edit" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('场馆设置'), icon: () => <TheIcon icon="uil:setting" /> }}
+                            {{ default: () => t('venue_settings'), icon: () => <TheIcon icon="uil:setting" /> }}
                         </NButton>
                     </NSpace>
                 );
@@ -131,7 +131,7 @@
             <n-layout-content>
                 <div class="cus-scroll-y wh-full pl-15 flex-col">
                     <n-space inline class="mb-10">
-                        <n-form-item :label="$t('商户名称')" label-placement="left" :show-feedback="false">
+                        <n-form-item :label="$t('merchant_name')" label-placement="left" :show-feedback="false">
                             <n-select
                                 class="w-180"
                                 filterable
@@ -144,13 +144,13 @@
                             <template #icon>
                                 <TheIcon icon="ant-design:search-outlined" />
                             </template>
-                            {{ $t('查询') }}
+                            {{ $t('query') }}
                         </n-button>
                         <n-button @click="onReset" v-auth="'game:gameConfig:query'" type="warning" :loading="researchLoading">
                             <template #icon>
                                 <TheIcon icon="ant-design:reload-outlined" />
                             </template>
-                            {{ $t('重置') }}
+                            {{ $t('reset') }}
                         </n-button>
                     </n-space>
                     <CustomdataTable :loading="tableLoading" :pagination="pagination" :columns="columns" :data="dataList" />

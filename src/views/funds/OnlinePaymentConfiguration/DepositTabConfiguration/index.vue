@@ -25,21 +25,21 @@
 
     const handleStatus = (row: any) => {
         if (!hasPermission('isEnabled')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
             return;
         }
         if (row.status) {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('您确定要禁用吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you_sure') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -47,16 +47,16 @@
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('您确定要启用吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateDepositTabStatus({ params: { id: row.id, isEnabled: row.isEnabled.toString() === 'true' ? 0 : 1 } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -67,20 +67,20 @@
 
     const columns: DataTableColumns<any> = [
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'sort',
             width: 80,
             align: 'center',
         },
         {
-            title: t('页签名称'),
+            title: t('tab_name'),
             key: 'pageSignature',
             align: 'center',
             width: 200,
             fixed: 'left',
         },
         {
-            title: t('角标图片'),
+            title: t('badge_image'),
             key: 'pictures',
             width: 150,
             align: 'center',
@@ -89,7 +89,7 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             width: 100,
@@ -97,26 +97,26 @@
                 return (
                     <NSpace justify="center">
                         <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
-                            {{ checked: () => t('启用'), unchecked: () => t('禁用') }}
+                            {{ checked: () => t('enable'), unchecked: () => t('disable') }}
                         </NSwitch>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('最后更新时间'),
+            title: t('last_update'),
             key: 'lastOperationTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('操作人'),
+            title: t('operator'),
             key: 'lastOperation',
             align: 'center',
             width: 200,
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 80,
@@ -125,7 +125,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleShowModal(row)}

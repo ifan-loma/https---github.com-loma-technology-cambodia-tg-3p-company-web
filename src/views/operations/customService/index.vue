@@ -12,15 +12,15 @@
 
     const status = [
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('正常'),
+            label: t('normal'),
             value: 1,
         },
         {
-            label: t('禁用'),
+            label: t('disable'),
             value: 0,
         },
     ];
@@ -54,20 +54,20 @@
             {
                 event: 'delete',
                 asyncFunction: postDeleteCustomerservice,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
+                text: t('are_you_sure_you_want'),
+                successText: t('operation_successful'),
             },
         ],
     });
     const handleStatus = async (rowData: Request_API.customerServiceRes) => {
         if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+            window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
             return;
         }
         rowData.loading = true;
         try {
             await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.isEnabled) } });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.isEnabled = !rowData.isEnabled;
         } finally {
             rowData.loading = false;
@@ -75,7 +75,7 @@
     };
     const columns: DataTableColumns<Request_API.customerServiceRes> = [
         {
-            title: t('名称'),
+            title: t('name'),
             key: 'serviceName',
             width: 150,
             align: 'center',
@@ -83,13 +83,13 @@
         },
 
         {
-            title: t('账号'),
+            title: t('account'),
             key: 'serviceAccount',
             width: 150,
             align: 'center',
         },
         {
-            title: t('链接'),
+            title: t('link'),
             key: 'serviceLink',
             width: 200,
             align: 'center',
@@ -98,7 +98,7 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             width: 100,
@@ -110,13 +110,13 @@
                         onUpdateValue={() => {
                             handleStatus(row);
                         }}>
-                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                        {{ checked: () => t('open'), unchecked: () => t('close') }}
                     </NSwitch>
                 );
             },
         },
         {
-            title: t('Logo'),
+            title: t('logo'),
             key: 'logo',
             width: 150,
             align: 'center',
@@ -126,26 +126,26 @@
         },
 
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('最近操作人'),
+            title: t('last_operator'),
             key: 'updatedBy',
             align: 'center',
             width: 150,
         },
 
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'operate',
             align: 'center',
             width: 100,
@@ -154,14 +154,14 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleShowModal(row)}
                             auth="edit"
                         />
                         <IconButton
-                            text={t('删除')}
+                            text={t('delete')}
                             icon="ant-design:delete-outlined"
                             type="error"
                             auth="delete"
@@ -178,35 +178,35 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space vertical class="mb-10">
             <n-space>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('名称')">
-                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceName" :placeholder="$t('请输入')" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('name')">
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceName" :placeholder="$t('please_enter')" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('账号')">
-                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('请输入')" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('account')">
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceAccount" :placeholder="$t('please_enter')" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                     <n-select class="!w-120" v-model:value="params.isEnabled" :options="status" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('链接')">
-                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('请输入')" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('link')">
+                    <CustomInput class="!w-150" type="text" v-model:value="params.serviceLink" :placeholder="$t('please_enter')" />
                 </n-form-item>
                 <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ion:ios-search" :size="20" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
                 <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('新增用户') }}
+                    {{ $t('add_user') }}
                 </n-button>
             </n-space>
         </n-space>

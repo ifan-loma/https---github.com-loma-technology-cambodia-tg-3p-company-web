@@ -31,18 +31,18 @@
 
     const { t } = useI18n();
     const { title, showModal, modalLoading, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增用户'), t('编辑用户')],
+        title: [t('add_user'), t('edit_user')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams, generateParams } = useParams<Request_API.saveUserParams>(PARAMS, props);
 
     const accountStatus = [
         {
-            label: t('启用'),
+            label: t('enable'),
             value: true,
         },
         {
-            label: t('禁用'),
+            label: t('disable'),
             value: false,
         },
     ];
@@ -50,30 +50,30 @@
     const rules = computed<FormRules>(() => {
         return {
             userName: [
-                { required: true, message: t('请输入账号'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_enter_account'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
-                    message: t('用户名必须包含5至10个字母和数字的组合'),
+                    message: t('username_must'),
                     trigger: 'blur',
                 },
             ],
             password: [
-                { required: true, message: t('请输入密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_enter_password'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
-                    message: t('新密码必须包含5至10位字母和数字的组合'),
+                    message: t('new_password_must'),
                     trigger: 'blur',
                 },
             ],
             confirmPassword: [
-                { required: true, message: t('请确认密码'), trigger: ['blur', 'input'] },
-                { validator: validatePasswordSame, message: t('确认密码必须与新密码保持一致'), trigger: 'input' },
+                { required: true, message: t('please_confirm'), trigger: ['blur', 'input'] },
+                { validator: validatePasswordSame, message: t('the_confirmation'), trigger: 'input' },
             ],
             roleId: {
                 required: true,
                 type: 'number',
                 trigger: ['blur', 'change'],
-                message: t('请选择角色'),
+                message: t('please_select_a'),
             },
         };
     });
@@ -84,7 +84,7 @@
         setModalLoading(true);
         try {
             await postsaveUpdateUser({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
@@ -106,25 +106,21 @@
 <template>
     <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
-            <n-form-item :label="$t('用户账号')" path="userName">
-                <CustomInput
-                    v-model:value="params.userName"
-                    :placeholder="$t('5-15个字母和数字组合')"
-                    :disabled="isEdit ? true : false"
-                    :maxlength="15" />
+            <n-form-item :label="$t('user_account')" path="userName">
+                <CustomInput v-model:value="params.userName" :placeholder="$t('5-15_letter')" :disabled="isEdit ? true : false" :maxlength="15" />
             </n-form-item>
             <template v-if="!isEdit">
-                <n-form-item :label="$t('密码')" path="password">
-                    <CustomInput v-model:value="params.password" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
+                <n-form-item :label="$t('password')" path="password">
+                    <CustomInput v-model:value="params.password" type="password" :placeholder="$t('5-15_letter')" :maxlength="15" />
                 </n-form-item>
-                <n-form-item :label="$t('确认密码')" path="confirmPassword">
-                    <CustomInput v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15个字母和数字组合')" :maxlength="15" />
+                <n-form-item :label="$t('confirmation_password')" path="confirmPassword">
+                    <CustomInput v-model:value="params.confirmPassword" type="password" :placeholder="$t('5-15_letter')" :maxlength="15" />
                 </n-form-item>
             </template>
-            <n-form-item :label="$t('角色')" path="roleId">
+            <n-form-item :label="$t('role')" path="roleId">
                 <n-select v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="id" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" path="isEnabled">
+            <n-form-item :label="$t('status')" path="isEnabled">
                 <n-radio-group v-model:value="params.isEnabled">
                     <n-space>
                         <n-radio v-for="(option, index) in accountStatus" :key="index" :value="option.value">
@@ -133,11 +129,11 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('remarks_')">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
-                    :placeholder="$t('100字以内')"
+                    :placeholder="$t('within_100')"
                     :maxlength="100"
                     :autosize="{
                         minRows: 4,

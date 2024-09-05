@@ -60,37 +60,37 @@
 
     const options = computed<Option[]>(() => [
         {
-            label: t('重新加载'),
+            label: t('reload'),
             key: 'reload-current',
             disabled: props.currentPath !== tab.activeTab,
             icon: renderIcon('ant-design:reload-outlined', { size: 18 }),
         },
         {
-            label: t('关闭'),
+            label: t('close'),
             key: 'close-current',
             disabled: props.currentPath === tab.homeTab.fullPath || Boolean(props.affix),
             icon: renderIcon('ant-design:close-circle-outlined', { size: 18 }),
         },
         {
-            label: t('关闭其他'),
+            label: t('close_others'),
             key: 'close-other',
             disabled: !(tab.tabs.length > 1),
             icon: renderIcon('ant-design:vertical-align-top-outlined', { size: 18 }),
         },
         {
-            label: t('关闭左侧'),
+            label: t('close_left'),
             key: 'close-left',
             disabled: !(tab.tabs.length > 1),
             icon: renderIcon('ant-design:swap-left-outlined', { size: 18 }),
         },
         {
-            label: t('关闭右侧'),
+            label: t('close_right'),
             key: 'close-right',
             disabled: !(tab.tabs.length > 1),
             icon: renderIcon('ant-design:swap-right-outlined', { size: 18 }),
         },
         {
-            label: t('关闭所有'),
+            label: t('close_all'),
             key: 'close-all',
             disabled: !(tab.tabs.length > 1),
             icon: renderIcon('ant-design:swap-outlined', { size: 18 }),

@@ -22,15 +22,15 @@
 
     const { t } = useI18n();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增黑名单'), t('编辑黑名单')],
+        title: [t('add_to'), t('edit_blacklist')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, handleInit } = useParams(PARAMS, props);
 
     const rules: FormRules = {
         ip: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
+            { required: true, message: t('please_enter_ip'), trigger: ['blur', 'input'] },
+            { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('ip_format'), trigger: 'blur' },
         ],
     };
 
@@ -38,7 +38,7 @@
         setModalLoading(true);
         try {
             isEdit.value ? await updateBlackList({ params: params.value }) : await addBlackList({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -49,15 +49,15 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('IP')" :required="true" path="ip">
-                <CustomInput v-model:value="params.ip" :placeholder="$t('IP')" />
+            <n-form-item :label="$t('ip')" :required="true" path="ip">
+                <CustomInput v-model:value="params.ip" :placeholder="$t('ip')" />
             </n-form-item>
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('remarks_')">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="100"
-                    :placeholder="$t('100字以内')"
+                    :placeholder="$t('within_100')"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,

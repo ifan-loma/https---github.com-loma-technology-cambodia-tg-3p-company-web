@@ -16,16 +16,16 @@
     const { t } = useI18n();
 
     const tabs = [
-        { name: 'baseInfo', label: t('用户详情'), content: baseInfo },
-        { name: 'bank', label: t('银行卡'), content: bank },
-        { name: 'cryptoCurrency', label: t('虚拟币地址'), content: cryptoCurrency },
-        { name: 'thirdPartyFundDetails', label: t('三方资金明细'), content: thirdPartyFundDetails },
-        { name: 'changeFundsAccount', label: t('资金帐变'), content: changeFundsAccount },
-        { name: 'loginLog', label: t('登录日志'), content: loginLog },
-        { name: 'vipLevelRecord', label: t('vip等级记录'), content: vipLevelRecord },
+        { name: 'baseInfo', label: t('user_details'), content: baseInfo },
+        { name: 'bank', label: t('bank_card'), content: bank },
+        { name: 'cryptoCurrency', label: t('virtual_currency_address'), content: cryptoCurrency },
+        { name: 'thirdPartyFundDetails', label: t('third_party_fund'), content: thirdPartyFundDetails },
+        { name: 'changeFundsAccount', label: t('fund_account'), content: changeFundsAccount },
+        { name: 'loginLog', label: t('login_log'), content: loginLog },
+        { name: 'vipLevelRecord', label: t('vip_level_record'), content: vipLevelRecord },
     ];
 
-    const title = ref('用户详情');
+    const title = ref(t('user_details'));
     const updateTabs = (val: string) => {
         title.value = tabs.filter(i => val === i.name)[0].label;
     };

@@ -25,7 +25,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('IP_WHITELIST_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -55,7 +55,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('IP白名单开关')">
+                <n-form-item :label="$t('ip_whitelist_switch')">
                     <n-switch v-model:value="params.ipWhitelistConfigurationSwitch" />
                 </n-form-item>
                 <n-space justify="center">
@@ -63,7 +63,7 @@
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-space>
             </CustomForm>

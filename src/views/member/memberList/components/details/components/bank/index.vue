@@ -18,22 +18,22 @@
     });
 
     const BINDSTATUS = {
-        0: t('未绑定'),
-        1: t('已绑定'),
+        0: t('unbound'),
+        1: t('bound'),
     };
     const columns: DataTableColumns = [
         {
-            title: t('会员名称'),
+            title: t('member_name_'),
             key: 'memberName',
             align: 'center',
         },
         {
-            title: t('持卡人姓名'),
+            title: t('cardholder_name'),
             key: 'realName',
             align: 'center',
         },
         {
-            title: t('银行名称'),
+            title: t('bank_name'),
             key: 'bankName',
             align: 'center',
             render(row: any) {
@@ -46,12 +46,12 @@
             },
         },
         {
-            title: t('银行卡号'),
+            title: t('bank_card_number'),
             key: 'bankAccount',
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'bindStatus',
             align: 'center',
             render(row: any) {
@@ -59,14 +59,14 @@
                     <div class="flex items-center justify-center">
                         <span class="mr-8">{{ default: () => BINDSTATUS[row.bindStatus] }}</span>
                         <NButton text type="info" onClick={() => unbind(row)}>
-                            {{ default: () => t('解绑'), icon: () => <TheIcon icon="ant-design:disconnect-outlined" size={14} /> }}
+                            {{ default: () => t('unbind'), icon: () => <TheIcon icon="ant-design:disconnect-outlined" size={14} /> }}
                         </NButton>
                     </div>
                 );
             },
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'lastUpdateTime',
             align: 'center',
         },
@@ -74,10 +74,10 @@
 
     const unbind = (row: any) => {
         const dialog = window.$dialog?.error({
-            title: t('提示'),
-            content: t('该操作将解绑银行卡，是否继续') + '?',
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            title: t('tip'),
+            content: t('this_operation_will') + '?',
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             zIndex: 100000,
             onPositiveClick: async () => {
                 dialog.loading = true;
@@ -89,7 +89,7 @@
                             bankType: 1,
                         },
                     });
-                    window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     getData();
                 } finally {
                     dialog.loading = false;

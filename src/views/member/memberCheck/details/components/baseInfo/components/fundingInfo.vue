@@ -32,19 +32,19 @@
     </div>
     <n-grid x-gap="12" y-gap="20" cols="1 400:2 600:3 800:4" v-else>
         <n-gi>
-            <span class="mr-8">{{ $t('中心余额') }}:</span>
+            <span class="mr-8">{{ $t('center_balance') }}:</span>
             <span>{{ resData.centerBalance ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('待领取洗码') }}:</span>
+            <span class="mr-8">{{ $t('pending_wash') }}:</span>
             <span>{{ resData.pendingCashbackAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('剩余打码量') }}:</span>
+            <span class="mr-8">{{ $t('remaining_betting') }}:</span>
             <span>{{ resData.remainingTurnover ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('可提款金额') }}:</span>
+            <span class="mr-8">{{ $t('withdrawable_amount') }}:</span>
             <span>{{ resData.withdrawalAmount ?? '-' }}</span>
         </n-gi>
         <!-- <n-gi v-for="(item, index) in resData.walletMap" :key="index">

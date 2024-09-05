@@ -33,48 +33,48 @@
     </div>
     <n-grid x-gap="12" y-gap="20" cols="1 400:2 600:3 800:4" v-else>
         <n-gi>
-            <span class="mr-8">{{ $t('全部分润/佣金收入') }}:</span>
+            <span class="mr-8">{{ $t('total_profit') }}:</span>
             <span>{{ resData.allProfitAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('全部有效投注/总业绩') }}:</span>
+            <span class="mr-8">{{ $t('total_valid') }}:</span>
             <span>{{ resData.allBetAmount ?? '-' }}</span>
         </n-gi>
         <n-gi :span="2">
-            <span class="mr-8">{{ $t('全部充值人数') }}:</span>
+            <span class="mr-8">{{ $t('total_number_of_recharge') }}:</span>
             <span>{{ resData.allChargeNum ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('直属分润/佣金收入') }}:</span>
+            <span class="mr-8">{{ $t('direct_profit') }}:</span>
             <span>{{ resData.directProfitAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('直属有效投注/总业绩') }}:</span>
+            <span class="mr-8">{{ $t('direct_valid') }}:</span>
             <span>{{ resData.directBetAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('直属充值人数') }}:</span>
+            <span class="mr-8">{{ $t('direct_recharge') }}:</span>
             <span>{{ resData.directChargeNum ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('直属投注人数') }}:</span>
+            <span class="mr-8">{{ $t('direct_betting') }}:</span>
             <span>{{ resData.directBetNum ?? '-' }}</span>
         </n-gi>
 
         <n-gi>
-            <span class="mr-8">{{ $t('附属分润/佣金收入') }}:</span>
+            <span class="mr-8">{{ $t('subsidiary_profit') }}:</span>
             <span>{{ resData.otherProfitAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('附属有效投注/总业绩') }}:</span>
+            <span class="mr-8">{{ $t('subsidiary_valid') }}:</span>
             <span>{{ resData.otherBetAmount ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('附属充值人数') }}:</span>
+            <span class="mr-8">{{ $t('subsidiary_recharge') }}:</span>
             <span>{{ resData.otherChargeNum ?? '-' }}</span>
         </n-gi>
         <n-gi>
-            <span class="mr-8">{{ $t('附属投注人数') }}:</span>
+            <span class="mr-8">{{ $t('subsidiary_betting') }}:</span>
             <span>{{ resData.otherBetNum ?? '-' }}</span>
         </n-gi>
     </n-grid>

@@ -128,7 +128,6 @@
         <n-drawer-content :title="props.propsData.type === 1 ? $t('add_operators') : $t('edit_operators')" closable>
             <n-form ref="formRef" :model="params" label-placement="top" label-width="160" label-align="left">
                 <div class="text-#ed1324 font-500 text-12 mb-15">* {{ $t('tips_third_info') }}</div>
-
                 <n-form-item
                     :label="item.label"
                     v-for="(item, index) in params.json"

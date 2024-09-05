@@ -23,43 +23,43 @@
     });
 
     const STATUS = ref({
-        0: t('成功'),
-        1: t('失败'),
+        0: t('success'),
+        1: t('failure'),
     });
 
     const StatusOptions = ref([
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('成功'),
+            label: t('success'),
             value: 1,
         },
         {
-            label: t('失败'),
+            label: t('failure'),
             value: 0,
         },
     ]);
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'phoneNumber',
             align: 'center',
         },
         {
-            title: t('通道名称'),
+            title: t('channel_name'),
             key: 'smsChannelName',
             align: 'center',
         },
         {
-            title: t('短信内容'),
+            title: t('text_message'),
             key: 'content',
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'sendStatus',
             align: 'center',
             render(row: any) {
@@ -75,7 +75,7 @@
             },
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'errorMsg',
             align: 'center',
             render(row: any) {
@@ -83,7 +83,7 @@
             },
         },
         {
-            title: t('发送时间'),
+            title: t('sending_tim'),
             key: 'createdTime',
             align: 'center',
         },
@@ -101,7 +101,7 @@
                     });
                 });
             smsChannelOptions.value.unshift({
-                label: t('全部'),
+                label: t('all'),
                 value: '',
             });
         } catch (err) {
@@ -116,35 +116,35 @@
 <template>
     <CommonPage>
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('手机号码')">
-                <n-input v-model:value="params.phoneNumber" :placeholder="$t('手机号码')" clearable></n-input>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('phone_number_')">
+                <n-input v-model:value="params.phoneNumber" :placeholder="$t('phone_number_')" clearable></n-input>
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('通道名称')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('channel_name')">
                 <n-select v-model:value="params.smsChannelId" filterable :options="smsChannelOptions" class="w-160" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                 <n-select v-model:value="params.sendStatus" :options="StatusOptions" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('发送时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('sending_tim')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>

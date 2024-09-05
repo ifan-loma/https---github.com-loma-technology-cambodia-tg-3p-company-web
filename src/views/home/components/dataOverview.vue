@@ -27,22 +27,22 @@
     const dateOptions = ref<DateType[]>([
         {
             value: 1,
-            label: t('今天'),
+            label: t('today_'),
             loading: false,
         },
         {
             value: 2,
-            label: t('昨天'),
+            label: t('yesterday_'),
             loading: false,
         },
         {
             value: 5,
-            label: t('本月'),
+            label: t('this_month'),
             loading: false,
         },
         {
             value: 6,
-            label: t('总计'),
+            label: t('total_'),
             loading: false,
         },
     ]);
@@ -60,8 +60,8 @@
     const cardData = ref<CardData[]>([
         {
             id: 'addMemberCount',
-            title: t('新增代理会员数量'),
-            text: t('统计时间内新增代理会员数量'),
+            title: t('number_of_new'),
+            text: t('number_of_new_agent'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -69,8 +69,8 @@
         },
         {
             id: 'addUnderMemberCount',
-            title: t('新增直属会员数量'),
-            text: t('统计时间内新增直属会员数量'),
+            title: t('number_of_new_direct'),
+            text: t('number_of_new_direct_members'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -78,8 +78,8 @@
         },
         {
             id: 'activeMemberCount',
-            title: t('下级代理活跃会员数量'),
-            text: t('统计时间内下级代理活跃会员数量'),
+            title: t('number_of_active_lower-level'),
+            text: t('number_of_active_lower-level_agent'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -87,8 +87,8 @@
         },
         {
             id: 'activeUnderMemberCount',
-            title: t('活跃直属会员数量'),
-            text: t('统计时间内活跃直属会员数量'),
+            title: t('number_of_active'),
+            text: t('number_of_active_direct'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -96,8 +96,8 @@
         },
         {
             id: 'rechargeOrderCount',
-            title: t('下级代理充值单数'),
-            text: t('统计时间内下级代理充值单数'),
+            title: t('number_of_lower-level_agent'),
+            text: t('number_of_lower-level_agent_recharge'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -105,16 +105,16 @@
         },
         {
             id: 'rechargeOrderAmount',
-            title: t('下级代理充值金额'),
-            text: t('统计时间内下级代理充值金额'),
+            title: t('lower-level_agent'),
+            text: t('lower-level_agent_recharge'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
         },
         {
             id: 'rechargeUnderOrderCount',
-            title: t('下级直属充值单数'),
-            text: t('统计时间内下级直属充值单数'),
+            title: t('number_of_lower-level_direct'),
+            text: t('number_of_lower-level_direct_recharge'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -122,8 +122,8 @@
         },
         {
             id: 'rechargeUnderOrderAmount',
-            title: t('下级直属充值金额'),
-            text: t('统计时间内下级直属充值金额'),
+            title: t('lower-level_direct'),
+            text: t('lower-level_direct_recharge'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -131,8 +131,8 @@
 
         {
             id: 'drawOrderCount',
-            title: t('下级代理提款单数'),
-            text: t('统计时间内下级代理提款单数'),
+            title: t('number_of_lower-level_agent_withdrawal'),
+            text: t('number_of_lower-level_agent_withdrawal_orders'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -140,8 +140,8 @@
         },
         {
             id: 'drawOrderAmount',
-            title: t('下级代理提款金额'),
-            text: t('统计时间内下级代理提款金额'),
+            title: t('sub-agent_withdrawal'),
+            text: t('sub-agent_withdrawal_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -149,8 +149,8 @@
 
         {
             id: 'drawUnderOrderCount',
-            title: t('直属会员提款单数'),
-            text: t('统计时间内直属会员提款单数'),
+            title: t('direct_member_withdrawal'),
+            text: t('direct_member_withdrawal_count'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -158,8 +158,8 @@
         },
         {
             id: 'drawUnderOrderAmount',
-            title: t('直属会员提款金额'),
-            text: t('统计时间内直属会员提款金额'),
+            title: t('direct_member_withdrawal_amount'),
+            text: t('direct_member_withdrawal_amount_during'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -167,8 +167,8 @@
 
         {
             id: 'betAmount',
-            title: t('下级代理投注金额'),
-            text: t('统计时间内下级代理投注金额'),
+            title: t('sub-agent_betting'),
+            text: t('sub-agent_betting_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -176,8 +176,8 @@
 
         {
             id: 'betUnderAmount',
-            title: t('直属会员投注金额'),
-            text: t('统计时间内直属会员投注金额'),
+            title: t('direct_member'),
+            text: t('direct_member_betting'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -185,8 +185,8 @@
 
         {
             id: 'memberWinLossAmount',
-            title: t('下级代理输赢金额'),
-            text: t('统计时间内下级代理输赢金额'),
+            title: t('sub-agent_win/loss'),
+            text: t('sub-agent_win/loss_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -194,8 +194,8 @@
 
         {
             id: 'memberUnderWinLossAmount',
-            title: t('直属会员输赢金额'),
-            text: t('统计时间内直属会员输赢金额'),
+            title: t('direct_member_win/loss'),
+            text: t('direct_member_win/loss_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -203,8 +203,8 @@
 
         {
             id: 'sendGameBetAmount',
-            title: t('下级代理派发戏码(已领取状态)'),
-            text: t('统计时间内下级代理派发戏码(已领取状态)'),
+            title: t('sub-agent_status'),
+            text: t('sub-agent_distributed'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -212,16 +212,16 @@
 
         {
             id: 'sendUnderGameBetAmount',
-            title: t('直属会员派发戏码(已领取状态)'),
-            text: t('统计时间内直属会员派发戏码(已领取状态)'),
+            title: t('direct_member_distributed'),
+            text: t('direct_member_distributed_tickets'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
         },
         {
             id: 'settleAmount',
-            title: t('直属会员结算总额'),
-            text: t('统计时间内直属会员结算总额'),
+            title: t('direct_member_total'),
+            text: t('direct_member_total_settlement'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -229,8 +229,8 @@
 
         {
             id: 'grossProfitAmount',
-            title: t('直属今日毛利1'),
-            text: t('统计时间内直属今日毛利1'),
+            title: t("direct_today's"),
+            text: t("direct_today's_gross"),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -238,8 +238,8 @@
 
         {
             id: 'firstRechargeCount',
-            title: t('直属会员日期首存人数'),
-            text: t('统计时间内直属会员日期首存人数'),
+            title: t('direct_member_first'),
+            text: t('direct_member_first_deposit_count'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -247,16 +247,16 @@
         },
         {
             id: 'firstRechargeAmount',
-            title: t('直属会员日期首存金额'),
-            text: t('统计时间内直属会员日期首存金额'),
+            title: t('direct_member_first_deposit'),
+            text: t('direct_member_first_deposit_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
         },
         {
             id: 'onlineCount',
-            title: t('下级代理实时在线人数'),
-            text: t('统计时间内下级代理实时在线人数'),
+            title: t('sub-agent_real-time'),
+            text: t('sub-agent_real-time_online'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -264,8 +264,8 @@
         },
         {
             id: 'onlineUnderCount',
-            title: t('直属实时在线人数'),
-            text: t('统计时间内直属实时在线人数'),
+            title: t('direct_real-time'),
+            text: t('direct_real-time_online'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -332,8 +332,8 @@
         <n-card class="rounded-10">
             <n-space justify="space-between">
                 <div class="flex items-center h-100%">
-                    <span class="text-16 font-bold">{{ $t('运营数据') }}</span>
-                    <span class="ml-10 text-12 text-#aaaaaa">({{ $t('最后更新时间') }}：{{ now }})</span>
+                    <span class="text-16 font-bold">{{ $t('operational_data') }}</span>
+                    <span class="ml-10 text-12 text-#aaaaaa">({{ $t('last_update') }}：{{ now }})</span>
                 </div>
                 <div class="flex flex-wrap">
                     <n-button-group>

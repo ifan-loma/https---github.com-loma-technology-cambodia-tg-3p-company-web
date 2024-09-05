@@ -23,7 +23,7 @@
         setLoading(true);
         try {
             await updateMerchantGameVenueRateAndGameRate({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
         } finally {
             setLoading(false);
         }
@@ -70,7 +70,7 @@
                                 :path="`gameVenueConfigurationList[${index}].gameRebate`"
                                 :rule="{
                                     required: true,
-                                    message: `${$t('请输入')}`,
+                                    message: `${$t('please_enter')}`,
                                     trigger: ['input', 'blur'],
                                     type: 'number',
                                 }">
@@ -86,7 +86,7 @@
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-space>
             </CustomForm>

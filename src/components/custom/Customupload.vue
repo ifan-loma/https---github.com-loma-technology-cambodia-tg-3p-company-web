@@ -54,7 +54,7 @@
         if (props.type && !!props.type) {
             if (file.file?.size > 500 * 1024) {
                 window.$notification?.error({
-                    title: t('请上传大小不超过500KB,格式为webp/jpg/jpeg的图片'),
+                    title: t('please_upload_an_image_not_exceeding'),
                     duration: 1000,
                 });
                 flag = false;
@@ -62,7 +62,7 @@
         } else {
             if (file.file?.size > 1024 * 1024) {
                 window.$notification?.error({
-                    title: t('请上传大小不超过1MB格式为png/jpg/jpeg的图片'),
+                    title: t('please_upload_an_image'),
                     duration: 1000,
                 });
                 flag = false;
@@ -80,11 +80,11 @@
                             flag = true;
                         } else {
                             window.$notification?.error({
-                                title: t('图片宽高比不符合要求'),
+                                title: t('the_image'),
                                 duration: 2000,
                             });
                             flag = false;
-                            reject(new Error('图片宽高比不符合要求'));
+                            reject(new Error(t('the_image')));
                         }
                     };
                     img.src = e.target?.result as string;
@@ -93,9 +93,9 @@
             });
         };
 
-        // await valiRatio();
+        await valiRatio();
 
-        return true;
+        return flag;
     };
 
     const clean = () => {

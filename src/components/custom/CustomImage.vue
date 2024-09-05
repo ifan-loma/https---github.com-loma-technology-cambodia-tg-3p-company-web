@@ -14,14 +14,14 @@
 <template>
     <NImage v-if="src" v-bind="$attrs" :width="width" :height="height" :src="src">
         <template #placeholder>
-            <n-empty :description="$t('图片加载失败')">
+            <n-empty :description="$t('image_loading')">
                 <template #icon>
                     <TheIcon icon="ant-design:warning-outlined" :size="30"></TheIcon>
                 </template>
             </n-empty>
         </template>
     </NImage>
-    <n-empty v-else :description="$t('暂无图片')">
+    <n-empty v-else :description="$t('no_images')">
         <template #icon>
             <TheIcon icon="ant-design:file-image-outlined" :size="30"></TheIcon>
         </template>

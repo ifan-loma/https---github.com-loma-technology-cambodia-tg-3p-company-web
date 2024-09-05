@@ -116,111 +116,111 @@
         <CustomForm ref="formRef" :model="params" label-width="140">
             <n-space>
                 <n-form-item
-                    :label="$t('开始前提示时间')"
+                    :label="$t('prompt_time')"
                     :required="true"
                     path="beginTipTime"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.beginTipTime" :showButton="false" class="w-160" min="0">
                         <template #suffix>
-                            {{ $t('分钟') }}
+                            {{ $t('minutes') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
                 <n-form-item
-                    :label="$t('红包雨延迟时长')"
+                    :label="$t('red_envelope_rain_delay')"
                     :required="true"
                     path="delayTime"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.delayTime" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('分钟') }}
+                            {{ $t('minutes') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
                 <n-form-item
-                    :label="$t('每次可抢红包上限')"
+                    :label="$t('maximum_limit')"
                     :required="true"
                     path="perRedPackCeilings"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.perRedPackCeilings" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('个') }}
+                            {{ $t('pieces') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
                 <n-form-item
-                    :label="$t('下发红包雨倒计时')"
+                    :label="$t('countdown_for')"
                     :required="true"
                     path="countDownSecond"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.countDownSecond" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('秒') }}
+                            {{ $t('seconds') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
                 <n-form-item
-                    :label="$t('红包奖池上限')"
+                    :label="$t('red_envelope_prize')"
                     :required="true"
                     path="redPackCeilings"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.redPackCeilings" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('元') }}
+                            {{ $t('yuan') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
                 <n-form-item
-                    :label="$t('红包稽核倍数')"
+                    :label="$t('red_envelope_audit')"
                     :required="true"
                     path="auditMultiplier"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
                     <n-input-number v-model:value="params.auditMultiplier" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('倍') }}
+                            {{ $t('times') }}
                         </template>
                     </n-input-number>
                 </n-form-item>
             </n-space>
 
-            <n-form-item :label="$t('红包雨时间设置')" :show-feedback="false" required>
+            <n-form-item :label="$t('red_envelope_rain')" :show-feedback="false" required>
                 <n-space justify="vertical">
                     <n-input-group v-for="(item, index) in params.redPackRainTimes" :key="index">
                         <n-form-item
                             :path="`redPackRainTimes.${index}.dataStr`"
                             :rule="{
                                 required: true,
-                                message: $t('请输入'),
+                                message: $t('please_enter'),
                                 trigger: ['change', 'blur'],
                             }">
                             <n-date-picker v-model:formatted-value="item.dataStr" value-format="yyyy-MM-dd" type="date" class="w-160" />
@@ -230,7 +230,7 @@
                             :rule="{
                                 type: 'array',
                                 required: true,
-                                message: $t('请输入'),
+                                message: $t('please_enter'),
                                 trigger: ['change', 'blur'],
                             }">
                             <n-select v-model:value="item.times" multiple :options="timeOptions" class="w-490" @update:value="changeValue" />
@@ -248,16 +248,16 @@
                     </n-input-group>
                 </n-space>
             </n-form-item>
-            <n-divider title-placement="left">{{ $t('红包金额奖项设置') }}</n-divider>
+            <n-divider title-placement="left">{{ $t('red_envelope_amount') }}</n-divider>
             <n-table :single-column="false" :single-line="false">
                 <thead>
                     <tr>
-                        <th style="text-align: center" class="w-60">{{ $t('序号') }}</th>
-                        <th style="text-align: center" class="w-180">{{ $t('抢红包等级') }}</th>
-                        <th style="text-align: center">{{ $t('最小金额') }}</th>
-                        <th style="text-align: center">{{ $t('最大金额') }}</th>
-                        <th style="text-align: center">{{ $t('最大数量') }}</th>
-                        <th style="text-align: center">{{ $t('中奖概率') }}</th>
+                        <th style="text-align: center" class="w-60">{{ $t('serial_number') }}</th>
+                        <th style="text-align: center" class="w-180">{{ $t('red_envelope') }}</th>
+                        <th style="text-align: center">{{ $t('minimum_amount') }}</th>
+                        <th style="text-align: center">{{ $t('maximum_amount') }}</th>
+                        <th style="text-align: center">{{ $t('maximum_quantity') }}</th>
+                        <th style="text-align: center">{{ $t('winning_probability') }}</th>
                     </tr>
                 </thead>
                 <tbody>
