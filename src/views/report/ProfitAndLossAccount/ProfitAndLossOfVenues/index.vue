@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-    import { useList, useAllGameVenueList } from '@/hooks';
-    import { postVenueProfitLossReport, exportVenueProfitLossReport } from '@/api';
+    import { exportVenueProfitLossReport, postVenueProfitLossReport } from '@/api';
+    import { useAllGameVenueList, useList } from '@/hooks';
+    import { getToday } from '~/src/utils';
     const { t } = useI18n();
-    const { gameCategory, gameVenueList } = useAllGameVenueList();
+    const { gameVenueList } = useAllGameVenueList();
 
     interface paramsType {
         pageNum: number;
@@ -19,15 +20,15 @@
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        dateStart: '',
-        dateEnd: '',
         venueId: null,
         gameCategoryId: null,
+        dateStart: getToday().startDate,
+        dateEnd: getToday().endDate,
     });
 
     const {
         tableLoading,
-        showModel,
+        getData,
         searchLoading,
         range,
         resetLoading,
@@ -120,17 +121,31 @@
             },
         ];
     };
-
-    const handleShowModal = () => {
-        showModel.value = true;
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.dateStart = getToday().startDate;
+        params.value.dateEnd = getToday().endDate;
+        dateType.value = 1;
     };
 
-    watch(
-        () => params.value.gameCategoryId,
-        () => {
-            params.value.venueId = null;
-        },
-    );
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.dateStart = timeData[0];
+        params.value.dateEnd = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
@@ -138,15 +153,12 @@
         <n-space inline class="mb-10">
             <n-form-item :label="$t('statistical_date')" path="date" :show-feedback="false" label-placement="left">
                 <n-date-picker
-                    :default-time="[undefined, '23:59:59']"
-                    class="w-320"
                     v-model:value="range"
-                    type="daterange"
-                    clearable
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
-            </n-form-item>
-            <n-form-item :label="$t('venue_type')" path="type" :show-feedback="false" label-placement="left">
-                <n-select v-model:value="params.gameCategoryId" class="w-180" :options="gameCategory" />
             </n-form-item>
             <n-form-item :label="$t('venue_name')" path="name" :show-feedback="false" label-placement="left">
                 <n-select
@@ -158,30 +170,32 @@
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
+                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
                         {{ $t('query') }}
                     </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
+                    <n-button type="warning" :loading="resetLoading" @click="_handleReset">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
                         {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('venue_profit'))" v-auth="'export'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:export-outlined" :size="16" />
-                        </template>
-                        {{ $t('export') }}
-                    </n-button>
                 </n-space>
             </n-form-item>
         </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
+            <n-button-group>
+                <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('venue_profit'))">
+                    <template #icon>
+                        <TheIcon icon="ant-design:export-outlined" :size="16" />
+                    </template>
+                    {{ $t('export') }}
+                </n-button>
+            </n-button-group>
+        </n-space>
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
-        <!-- <Edit v-model:show="showModel" :curItemdetail="curItemdetail" /> -->
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

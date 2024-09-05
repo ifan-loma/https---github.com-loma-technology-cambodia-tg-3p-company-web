@@ -1,28 +1,17 @@
 <script lang="tsx" setup>
-    import { postActivityReportPage, exportActivityReportExport } from '@/api';
-    import { useList, useLoading } from '@/hooks';
-    import { getLastMonth, getMonth, getToday, getYesterday } from '@/utils';
-    import { NTag, type DataTableColumns } from 'naive-ui';
+    import { exportActivityReportExport, postActivityReportPage } from '@/api';
+    import { useList } from '@/hooks';
+    import { type DataTableColumns } from 'naive-ui';
+    import { getToday } from '~/src/utils';
 
     const { t } = useI18n();
-    const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
-    const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
-    const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
-    const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        betDateStart: '',
-        betDateEnd: '',
+        betDateStart: getToday().startDate,
+        betDateEnd: getToday().endDate,
     });
-    const dataType = ref('today');
-
-    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const timeIndex = ref(null);
 
     const {
         range,
@@ -33,7 +22,6 @@
         resetLoading,
         pagination,
         total,
-        subtotal,
         handleQuery,
         handleupdateRange,
         handleReset,
@@ -105,94 +93,31 @@
         ];
     };
 
-    const getDataList = (type: string) => {
-        switch (type) {
-            case 'today':
-                getTodayDate();
-                break;
-            case 'yesterday':
-                getYesterdayDate();
-                break;
-            case 'month':
-                getMonthDate();
-                break;
-            case 'lastMonth':
-                getLastMonthDate();
-                break;
-        }
-    };
-
-    const getTodayDate = async () => {
-        params.value.operationStartDate = getToday().startDate;
-        params.value.operationEndDate = getToday().endDate;
-        range.value = [];
-        range.value[0] = getToday().startTime;
-        range.value[1] = getToday().endTime;
-        setTodayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'today';
-        } finally {
-            setTodayLoading(false);
-        }
-    };
-
-    const getYesterdayDate = async () => {
-        params.value.operationStartDate = getYesterday().startDate;
-        params.value.operationEndDate = getYesterday().endDate;
-        range.value = [];
-        range.value[0] = getYesterday().startTime;
-        range.value[1] = getYesterday().endTime;
-        setYesterdayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'yesterday';
-        } finally {
-            setYesterdayLoading(false);
-        }
-    };
-
-    const getMonthDate = async () => {
-        params.value.operationStartDate = getMonth().startDate;
-        params.value.operationEndDate = getMonth().endDate;
-        range.value = [];
-        range.value[0] = getMonth().startTime;
-        range.value[1] = getMonth().endTime;
-        setMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'month';
-        } finally {
-            setMonthLoading(false);
-        }
-    };
-
-    const getLastMonthDate = async () => {
-        params.value.operationStartDate = getLastMonth().startDate;
-        params.value.operationEndDate = getLastMonth().endDate;
-        range.value = [];
-        range.value[0] = getLastMonth().startTime;
-        range.value[1] = getLastMonth().endTime;
-        setLastMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'lastMonth';
-        } finally {
-            setLastMonthLoading(false);
-        }
-    };
-
+    //重置恢复初始化
     const _handleReset = () => {
-        handleReset;
-        initRange();
-        dataType.value = 'today';
-    };
-
-    const initRange = () => {
+        handleReset();
         range.value = [getToday().startTime, getToday().endTime];
+        params.value.betDateStart = getToday().startDate;
+        params.value.betDateEnd = getToday().endDate;
+        dateType.value = 1;
     };
 
-    initRange();
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.betDateStart = timeData[0];
+        params.value.betDateEnd = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
@@ -201,35 +126,12 @@
             <n-form-item :label="$t('statistical_period')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('today') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('yesterday') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('this_month') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('last_month') }}
-            </n-button>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -242,7 +144,10 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('activity_report'))" v-auth="'export'">
+        </n-space>
+        <n-space justify="space-between">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
+            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('activity_report'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

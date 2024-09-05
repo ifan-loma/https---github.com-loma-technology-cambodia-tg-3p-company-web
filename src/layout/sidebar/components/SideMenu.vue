@@ -47,7 +47,6 @@
 
     function getMenuItem(routes: any, menuItem: any): MenuItem {
         routes.forEach((route: any, index: number) => {
-            console.log(route);
             if (route.menuType === 'P') {
                 menuItem.push({
                     label: t(route.meta?.title as string),

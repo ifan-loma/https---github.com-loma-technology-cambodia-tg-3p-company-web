@@ -2,6 +2,7 @@
     import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
+    import { getToday } from '~/src/utils';
     const { t } = useI18n();
 
     interface paramsType {
@@ -26,8 +27,6 @@
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        betDateStart: '',
-        betDateEnd: '',
         betCountMin: null,
         betCountMax: null,
         betWinAmountMin: null,
@@ -38,6 +37,8 @@
         betAmountMax: null,
         netWinAmountMin: null,
         netWinAmountMax: null,
+        betDateStart: getToday().startDate,
+        betDateEnd: getToday().endDate,
     });
 
     function onlyAllowNumber(value: string) {
@@ -50,6 +51,7 @@
         total,
         dataList,
         range,
+        getData,
         searchLoading,
         resetLoading,
         pagination,
@@ -165,67 +167,104 @@
             },
         ];
     };
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.dateStart = getToday().startDate;
+        params.value.dateEnd = getToday().endDate;
+        dateType.value = 1;
+    };
+
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.dateStart = timeData[0];
+        params.value.dateEnd = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space class="mb-10" :model="params" label-placement="left" inline>
-            <n-form-item :label="$t('statistical_date')" path="date" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
-            </n-form-item>
             <n-form-item :label="$t('bet_slip')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" v-model:value="params.betCountMin" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betCountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" v-model:value="params.betCountMax" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betCountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('betting_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" v-model:value="params.betWinAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('member_account_')" path="type" label-placement="left" :show-feedback="false">
-                <n-input class="!w-160" v-model:value="params.memberAccount" />
-            </n-form-item>
+
             <n-form-item :label="$t('betting_amount')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" v-model:value="params.betAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.betAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('net_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-160" v-model:value="params.netWinAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.netWinAmountMin" :allow-input="onlyAllowNumber" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-160" v-model:value="params.netWinAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input class="!w-140" v-model:value="params.netWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
+            </n-form-item>
+            <n-form-item :label="$t('member_account_')" path="type" label-placement="left" :show-feedback="false">
+                <n-input class="!w-140" v-model:value="params.memberAccount" />
+            </n-form-item>
+            <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
+                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
                         {{ $t('query') }}
                     </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
+                    <n-button type="warning" :loading="resetLoading" @click="_handleReset">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
                         {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('member_profit_and'))" v-auth="'export'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:export-outlined" :size="16" />
-                        </template>
-                        {{ $t('export') }}
-                    </n-button>
                 </n-space>
             </n-form-item>
+        </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
+            <n-button-group>
+                <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('member_profit_and'))">
+                    <template #icon>
+                        <TheIcon icon="ant-design:export-outlined" :size="16" />
+                    </template>
+                    {{ $t('export') }}
+                </n-button>
+            </n-button-group>
         </n-space>
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
