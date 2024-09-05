@@ -24,28 +24,28 @@
     });
 
     const TYPE = ref<any>({
-        1: t('升级'),
-        2: t('降级'),
+        1: t('upgrade'),
+        2: t('downgrade'),
     });
 
     const typeOptions = ref<any>([
         {
-            label: t('全部'),
+            label: t('all'),
             value: '',
         },
         {
-            label: t('升级'),
+            label: t('upgrade'),
             value: 1,
         },
         {
-            label: t('降级'),
+            label: t('downgrade'),
             value: 2,
         },
     ]);
 
     const columns: DataTableColumns = [
         {
-            title: t('类型'),
+            title: t('type'),
             key: 'type',
             align: 'center',
             render(row: any) {
@@ -57,27 +57,27 @@
             },
         },
         {
-            title: t('累计存款'),
+            title: t('cumulative_deposit'),
             key: 'cumulativeDeposits',
             align: 'center',
         },
         {
-            title: t('累计流水'),
+            title: t('cumulative_turnover'),
             key: 'cumulativeTurnover',
             align: 'center',
         },
         {
-            title: t('调整前等级'),
+            title: t('level_before'),
             key: 'levelBefore',
             align: 'center',
         },
         {
-            title: t('调整后等级'),
+            title: t('level_after'),
             key: 'levelAfter',
             align: 'center',
         },
         {
-            title: t('变化时间'),
+            title: t('change_time_'),
             key: 'date',
             align: 'center',
         },
@@ -87,29 +87,29 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('类型')">
-                <n-select v-model:value="params.type" :options="typeOptions" :placeholder="$t('类型')" clearable class="!w-160"></n-select>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('type')">
+                <n-select v-model:value="params.type" :options="typeOptions" :placeholder="$t('type')" clearable class="!w-160"></n-select>
             </n-form-item>
-            <n-form-item :label="$t('变化时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('change_time_')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />

@@ -40,18 +40,18 @@
     };
 
     const copyContent = () => {
-        const content = `${t('新密码')}: ${props.password}`;
+        const content = `${t('new_password')}: ${props.password}`;
         copy(content, captureDiv.value as any);
         showModal.value = false;
     };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-350" :title="$t('密码重置成功')" :hidenfooter="true">
+    <CustomModal v-model:show="showModal" class="w-350" :title="$t('password_reset')" :hidenfooter="true">
         <n-result status="success">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
-                    <div>{{ $t('新密码') }}:&nbsp;{{ props.password ?? '**********' }}</div>
+                    <div>{{ $t('new_password') }}:&nbsp;{{ props.password ?? '**********' }}</div>
                 </div>
                 <div class="mt-24">
                     <n-space justify="center">
@@ -59,13 +59,13 @@
                             <template #icon>
                                 <TheIcon icon="ant-design:copy-filled" />
                             </template>
-                            {{ $t('一键复制') }}
+                            {{ $t('one-click_copy') }}
                         </n-button>
                         <n-button @click="downloadImage" type="info">
                             <template #icon>
                                 <TheIcon icon="ant-design:save-filled" />
                             </template>
-                            {{ $t('保存图片') }}
+                            {{ $t('save_image') }}
                         </n-button>
                     </n-space>
                 </div>

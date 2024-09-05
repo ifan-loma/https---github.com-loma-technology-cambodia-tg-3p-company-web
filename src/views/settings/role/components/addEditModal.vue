@@ -29,7 +29,7 @@
 
     const { t } = useI18n();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增角色'), t('编辑角色')],
+        title: [t('add_new_role'), t('edit_role')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams, generateParams } = useParams<Partial<Request_API.saveRoleParams>>(PARAMS, props);
@@ -43,7 +43,7 @@
         roleName: {
             required: true,
             trigger: ['blur', 'change'],
-            message: t('请输入角色名称'),
+            message: t('please_enter_role'),
         },
     };
 
@@ -62,7 +62,7 @@
                 : await postupdateRole({
                       params: reqParams,
                   });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -108,22 +108,22 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :rules="rules" :model="params" @handle="handleConfirm">
-            <n-form-item path="roleName" :label="$t('角色名称')">
-                <CustomInput v-model:value="params.roleName" :placeholder="$t('请输入角色名称')" />
+            <n-form-item path="roleName" :label="$t('role_name')">
+                <CustomInput v-model:value="params.roleName" :placeholder="$t('please_enter_role')" />
             </n-form-item>
-            <n-form-item :label="$t('角色描述')" path="remarks">
+            <n-form-item :label="$t('role_description')" path="remarks">
                 <CustomInput
                     type="textarea"
                     show-count
                     v-model:value="params.remarks"
-                    :placeholder="$t('请输入角色描述')"
+                    :placeholder="$t('please_enter_role_description')"
                     :maxlength="100"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,
                     }" />
             </n-form-item>
-            <n-form-item :label="$t('菜单')" :show-feedback="false">
+            <n-form-item :label="$t('menu')" :show-feedback="false">
                 <n-card size="small">
                     <n-scrollbar class="max-h-300">
                         <n-tree

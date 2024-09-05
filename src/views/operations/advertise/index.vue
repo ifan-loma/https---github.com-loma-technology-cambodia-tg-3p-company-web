@@ -26,27 +26,27 @@
     const { redirectList } = useRedirectList();
 
     const tabs = [
-        { name: 'APP端', label: t('APP端'), id: 1 },
-        { name: 'H5端', label: t('H5端'), id: 2 },
-        { name: 'PC端', label: t('PC端'), id: 3 },
+        { name: t('app_side'), label: t('app_side'), id: 1 },
+        { name: t('h5_side'), label: t('h5_side'), id: 2 },
+        { name: t('pc_side'), label: t('pc_side'), id: 3 },
     ];
 
     const jumpTargetList = [
-        { label: t('全部'), value: '' },
-        { label: t('跳转'), value: 1 },
-        { label: t('不跳转'), value: 0 },
+        { label: t('all'), value: '' },
+        { label: t('redirect'), value: 1 },
+        { label: t('do_not'), value: 0 },
     ];
 
     const timeTypeList = [
-        { label: t('全部'), value: '' },
-        { label: t('限时'), value: 1 },
-        { label: t('永久'), value: 2 },
+        { label: t('all'), value: '' },
+        { label: t('limited_time'), value: 1 },
+        { label: t('permanent'), value: 2 },
     ];
 
     const status = [
-        { label: t('全部'), value: '' },
-        { label: t('启用'), value: 1 },
-        { label: t('禁用'), value: 0 },
+        { label: t('all'), value: '' },
+        { label: t('enable'), value: 1 },
+        { label: t('disable'), value: 0 },
     ];
 
     const {
@@ -69,8 +69,8 @@
             {
                 event: 'delete',
                 asyncFunction: postDeleteAd,
-                text: t('确定要删除数据吗'),
-                successText: t('操作成功'),
+                text: t('are_you_sure_you_want'),
+                successText: t('operation_successful'),
             },
         ],
     });
@@ -86,7 +86,7 @@
     };
     const columns: DataTableColumns<Request_API.advertisementRes> = [
         {
-            title: t('轮播图区域'),
+            title: t('carousel_area'),
             key: 'carouselAreaId',
             align: 'center',
             render(row) {
@@ -95,56 +95,56 @@
             },
         },
         {
-            title: t('轮播图名称'),
+            title: t('carousel_name'),
             key: 'carouselName',
             align: 'center',
         },
         {
-            title: t('轮播图时效'),
+            title: t('carousel_validity'),
             key: 'timeLimitType',
             align: 'center',
             render(row) {
                 return row.timeLimitType === 1 ? (
                     <NTag round type="info">
-                        {t('限时')}
+                        {t('limited_time')}
                     </NTag>
                 ) : row.timeLimitType === 2 ? (
                     <NTag round type="success">
-                        {t('永久')}
+                        {t('permanent')}
                     </NTag>
                 ) : null;
             },
         },
         {
-            title: t('轮播图上架时间'),
+            title: t('carousel_start'),
             key: 'addedTime',
             align: 'center',
             sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),
         },
         {
-            title: t('轮播图下架时间'),
+            title: t('carousel_end'),
             key: 'removedTime',
             align: 'center',
             sorter: (a, b) => (a.removedTime < b.removedTime ? -1 : 1),
         },
         {
-            title: t('是否跳转'),
+            title: t('is_there'),
             key: 'isRedirect',
             align: 'center',
             render(row) {
                 return row.isRedirect ? (
                     <NTag round type="success">
-                        {t('是')}
+                        {t('yes')}
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('否')}
+                        {t('no')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('跳转目标'),
+            title: t('redirect_target'),
             key: 'redirectTypeId',
             align: 'center',
             render(row) {
@@ -152,7 +152,7 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'status',
             align: 'center',
             render(row) {
@@ -163,13 +163,13 @@
                         onUpdateValue={() => {
                             handleStatus(row);
                         }}>
-                        {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                        {{ checked: () => t('open'), unchecked: () => t('close') }}
                     </NSwitch>
                 );
             },
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             fixed: 'right',
@@ -177,10 +177,10 @@
                 return (
                     <NSpace justify="center">
                         <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('详情'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                            {{ default: () => t('details'), icon: () => <TheIcon icon="clarity:details-line" /> }}
                         </NButton>
                         <NButton size="small" type="error" onClick={() => handleMap.delete(row.id)}>
-                            {{ default: () => t('删除'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
                         </NButton>
                     </NSpace>
                 );
@@ -189,11 +189,11 @@
     ];
 
     const redirectListOptions = computed(() => {
-        return [{ redirectTypeName: t('全部'), id: '' }, ...redirectList.value];
+        return [{ redirectTypeName: t('all'), id: '' }, ...redirectList.value];
     });
 
     const crouselListOptions = computed(() => {
-        return [{ areaName: t('全部'), id: '' }, ...crouselList.value];
+        return [{ areaName: t('all'), id: '' }, ...crouselList.value];
     });
 
     const _getCarouselArea = async () => {
@@ -218,7 +218,7 @@
             </n-tabs>
         </n-space>
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('轮播图区域')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('carousel_area')" label-placement="left" :show-feedback="false">
                 <n-select
                     class="w-180"
                     type="text"
@@ -227,16 +227,16 @@
                     value-field="id"
                     label-field="areaName" />
             </n-form-item>
-            <n-form-item :label="$t('轮播图名称')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('carousel_name')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('轮播图时效')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('carousel_validity')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.timeLimitType" :options="timeTypeList" />
             </n-form-item>
-            <n-form-item :label="$t('是否跳转')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('is_there')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.isRedirect" :options="jumpTargetList" />
             </n-form-item>
-            <n-form-item :label="$t('跳转目标')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('redirect_target')" label-placement="left" :show-feedback="false">
                 <n-select
                     class="w-180"
                     type="text"
@@ -245,32 +245,32 @@
                     value-field="id"
                     label-field="redirectTypeName" />
             </n-form-item>
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" type="text" v-model:value="params.status" :options="status" />
             </n-form-item>
-            <n-form-item :label="$t('创建人')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.createdBy" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('creator')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.createdBy" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('最近操作人')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.updatedBy" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('last_operator')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.updatedBy" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" v-auth="'query'" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增') }}
+                {{ $t('add_new') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

@@ -47,7 +47,7 @@
     <div class="h-560">
         <div class="flex items-center gap-16">
             <TheIcon icon="carbon:calculator"></TheIcon>
-            <h4 class="text-16">{{ $t('公式列表') }}</h4>
+            <h4 class="text-16">{{ $t('formula_list') }}</h4>
         </div>
         <div v-if="!props.sideMenu.length" class="text-center mt-60">
             <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>

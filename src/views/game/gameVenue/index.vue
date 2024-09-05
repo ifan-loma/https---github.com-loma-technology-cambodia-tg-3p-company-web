@@ -33,25 +33,25 @@
     });
 
     const GAMEMODE = {
-        false: t('大厅'),
-        true: t('子游戏'),
+        false: t('lobby'),
+        true: t('subgame'),
     };
 
     const columns: DataTableColumns<any> = [
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'sort',
             width: 80,
             align: 'center',
         },
         {
-            title: t('热门排序'),
+            title: t('popular_sorting'),
             key: 'popularSort',
             width: 80,
             align: 'center',
         },
         {
-            title: t('游戏') + 'Logo',
+            title: t('game') + 'Logo',
             key: 'gameLog',
             width: 120,
             align: 'center',
@@ -66,7 +66,7 @@
             },
         },
         {
-            title: t('游戏模式'),
+            title: t('game_mode'),
             key: 'gameMode',
             width: 140,
             align: 'center',
@@ -75,7 +75,7 @@
             },
         },
         {
-            title: t('游戏场馆'),
+            title: t('game_venue'),
             key: 'gameVenueName',
             width: 140,
             align: 'center',
@@ -85,19 +85,19 @@
             },
         },
         {
-            title: t('所属分类'),
+            title: t('category'),
             key: 'gameCategory',
             width: 140,
             align: 'center',
         },
         {
-            title: t('费率') + '%',
+            title: t('rate') + '%',
             key: 'rate',
             width: 100,
             align: 'center',
         },
         {
-            title: 'PC' + t('游戏图标'),
+            title: 'PC' + t('game_icon'),
             key: 'gameImgPc',
             width: 150,
             align: 'center',
@@ -112,7 +112,7 @@
             },
         },
         {
-            title: 'APP' + t('游戏图标'),
+            title: 'APP' + t('game_icon'),
             key: 'gameImgApp',
             width: 150,
             align: 'center',
@@ -127,28 +127,28 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             width: 120,
             align: 'center',
             render(row) {
                 return row.isEnabled === 0 ? (
                     <NTag round type="success">
-                        {t('启用')}
+                        {t('enable')}
                     </NTag>
                 ) : row.isEnabled === 1 ? (
                     <NTag round type="warning">
-                        {t('维护')}
+                        {t('maintenance')}
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('下架')}
+                        {t('off_the')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             width: 200,
             align: 'center',
@@ -157,11 +157,11 @@
                 return (
                     <NSpace inline>
                         <NButton type="primary" size="small" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
                         </NButton>
                         {row.isSubGame ? (
                             <NButton type="primary" size="small" onClick={() => detailsHandle(row)}>
-                                {{ default: () => t('详情'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                                {{ default: () => t('details'), icon: () => <TheIcon icon="clarity:details-line" /> }}
                             </NButton>
                         ) : (
                             ''
@@ -197,20 +197,20 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('场馆名称')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" :placeholder="$t('请输入')" v-model:value="params.gameVenueName" />
+            <n-form-item :label="$t('venue_name')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" :placeholder="$t('please_enter')" v-model:value="params.gameVenueName" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

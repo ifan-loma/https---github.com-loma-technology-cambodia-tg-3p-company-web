@@ -38,7 +38,7 @@
     });
     const columns: DataTableColumns = [
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'gameSort',
             align: 'center',
             render(row: any) {
@@ -46,42 +46,42 @@
             },
         },
         {
-            title: t('中文名称'),
+            title: t('chinese_name'),
             key: 'gameNameCn',
             align: 'center',
         },
         {
-            title: t('英文名称'),
+            title: t('english_name'),
             key: 'gameNameEn',
             align: 'center',
         },
         {
-            title: t('游戏分类'),
+            title: t('game_category'),
             key: 'gameTypeName',
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'gameEnable',
             align: 'center',
             render(row) {
                 return row.gameEnable === 0 ? (
                     <NTag round type="success">
-                        {t('启用')}
+                        {t('enable')}
                     </NTag>
                 ) : row.gameEnable === 1 ? (
                     <NTag round type="warning">
-                        {t('维护')}
+                        {t('maintenance')}
                     </NTag>
                 ) : (
                     <NTag round type="error">
-                        {t('下架')}
+                        {t('off_the')}
                     </NTag>
                 );
             },
         },
         {
-            title: t('中文图标'),
+            title: t('chinese_icon'),
             key: 'gameIconCn',
             width: 150,
             align: 'center',
@@ -90,7 +90,7 @@
             },
         },
         {
-            title: t('英文图标'),
+            title: t('english_icon'),
             key: 'gameIconEn',
             align: 'center',
             render(row) {
@@ -118,7 +118,7 @@
                 });
             gameClassificationList.value.unshift({
                 gameType: '',
-                gameTypeName: t('全部'),
+                gameTypeName: t('all'),
             });
         } catch (err) {
             console.error(err);
@@ -154,12 +154,12 @@
 </script>
 <template>
     <n-drawer v-model:show="gameShow" width="1200" placement="right" @update-show="closeHandle">
-        <n-drawer-content title="详情" closable>
+        <n-drawer-content :title="t('details')" closable>
             <n-space inline class="mb-10">
-                <n-form-item :label="$t('游戏名称')" label-placement="left" :show-feedback="false">
-                    <CustomInput type="text" v-model:value="params.gameName" :placeholder="$t('请输入')" />
+                <n-form-item :label="$t('game_name')" label-placement="left" :show-feedback="false">
+                    <CustomInput type="text" v-model:value="params.gameName" :placeholder="$t('please_enter')" />
                 </n-form-item>
-                <n-form-item :label="$t('游戏分类')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('game_category')" label-placement="left" :show-feedback="false">
                     <n-select
                         v-model:value="gameTypes"
                         :options="gameClassificationList"
@@ -171,13 +171,13 @@
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
             </n-space>
             <CustomdataTable :loading="tableLoading" :columns="columns" class="h-90%" :data="dataList" :pagination="pagination" />

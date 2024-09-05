@@ -40,24 +40,24 @@
 
     const copyContent = () => {
         const content = `
-            ${t('用户账号')}: ${props.infoRes?.memberAccount ?? '-'}\n  
-            ${t('用户密码')}: ${props.infoRes?.password ?? '-'}
+            ${t('user_account')}: ${props.infoRes?.memberAccount ?? '-'}\n  
+            ${t('user_password')}: ${props.infoRes?.password ?? '-'}
         `;
         copy(content, captureDiv.value as any);
     };
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-350" :title="$t('用户信息')" :hidenfooter="true">
+    <CustomModal v-model:show="showModal" class="w-350" :title="$t('user_information')" :hidenfooter="true">
         <n-result status="info">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
                     <div class="mb-4 flex justify-between">
-                        <span>{{ $t('用户账号') }}</span>
+                        <span>{{ $t('user_account') }}</span>
                         <span>{{ props.infoRes.memberAccount ?? '-' }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>{{ $t('用户密码') }}</span>
+                        <span>{{ $t('user_password') }}</span>
                         <span>{{ props.infoRes.password ?? '-' }}</span>
                     </div>
                 </div>
@@ -67,13 +67,13 @@
                             <template #icon>
                                 <TheIcon icon="ant-design:copy-filled" />
                             </template>
-                            {{ $t('一键复制') }}
+                            {{ $t('one-click_copy') }}
                         </n-button>
                         <n-button @click="downloadImage" type="info">
                             <template #icon>
                                 <TheIcon icon="ant-design:save-filled" />
                             </template>
-                            {{ $t('保存图片') }}
+                            {{ $t('save_image') }}
                         </n-button>
                     </n-space>
                 </div>

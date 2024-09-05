@@ -18,7 +18,7 @@
     });
     const dataType = ref('today');
 
-    const timeList = ['美东时间查询', '北京时间查询'].map(v => ({
+    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
         label: v,
         value: v,
     }));
@@ -49,42 +49,42 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: t('时间'),
+            title: t('time'),
             key: 'updatedTime',
             align: 'center',
         },
         {
-            title: t('总优惠'),
+            title: t('total_discounts'),
             key: 'totalDiscountAmount',
             align: 'center',
         },
         {
-            title: t('会员vip权益优惠'),
+            title: t('vip_member'),
             key: 'vipBenefitsDiscountsAmount',
             align: 'center',
         },
         {
-            title: t('会员vip晋级优惠领取人数'),
+            title: t('number_of_vip'),
             key: 'vipPromotionDiscountsAmount',
             align: 'center',
         },
         {
-            title: t('注册送活动优惠领取人数'),
+            title: t('number_of_new_user'),
             key: 'registerDiscountsAmount',
             align: 'center',
         },
         {
-            title: t('充值送活动优惠领取人数'),
+            title: t('number_of_recharge'),
             key: 'rechargeDiscountsAmount',
             align: 'center',
         },
         {
-            title: t('免费转盘活动优惠领取人数'),
+            title: t('number_of_free_spin'),
             key: 'freeMemberCount',
             align: 'center',
         },
         {
-            title: t('超级转盘活动优惠领取人数'),
+            title: t('number_of_super_spin'),
             key: 'supperMemberCount',
             align: 'center',
         },
@@ -93,7 +93,7 @@
     const summary = () => {
         return [
             {
-                updatedTime: { value: [h('span', t('总计'))] },
+                updatedTime: { value: [h('span', t('total_'))] },
                 totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
                 vipBenefitsDiscountsAmount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
                 vipPromotionDiscountsAmount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
@@ -198,55 +198,55 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('统计时段')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('statistical_period')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('今日') }}
+                {{ $t('today') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('昨日') }}
+                {{ $t('yesterday') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('本月') }}
+                {{ $t('this_month') }}
             </n-button>
             <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>
-                {{ $t('上月') }}
+                {{ $t('last_month') }}
             </n-button>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('活动报表'))" v-auth="'export'">
+            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('activity_report'))" v-auth="'export'">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
-                {{ $t('导出') }}
+                {{ $t('export') }}
             </n-button>
         </n-space>
         <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

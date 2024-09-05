@@ -36,7 +36,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增收款银行卡'), t('编辑收款银行卡')],
+        title: [t('add_new_receiving'), t('edit_receiving')],
     });
 
     const { formRef, submit } = useCustomForm();
@@ -49,21 +49,21 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('银行名称不能为空'),
+                message: t('bank_name_cannot'),
             },
         ],
         cardholdersName: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('持卡人姓名不能为空'),
+                message: t('cardholder_name_cannot'),
             },
         ],
         bankCardnumber: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('银行卡号不能为空'),
+                message: t('bank_card_number_cannot'),
             },
         ],
         sort: [
@@ -71,7 +71,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('排序不能为空'),
+                message: t('sorting_cannot'),
             },
         ],
         singleMinPayout: [
@@ -79,7 +79,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('单笔最小出款金额不能为空'),
+                message: t('single_transaction_minimum_withdrawal_amount'),
             },
         ],
         singleMaxPayout: [
@@ -87,7 +87,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('单笔最大出款金额不能为空'),
+                message: t('single_transaction_maximum_withdrawal_amount'),
             },
         ],
         singleMinReceive: [
@@ -95,7 +95,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('单笔最小收款金额不能为空'),
+                message: t('single_transaction_minimum_receiving'),
             },
         ],
         singleMaxReceive: [
@@ -103,7 +103,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('单笔最大收款金额不能为空'),
+                message: t('single_transaction_maximum_receiving'),
             },
         ],
         maxMonthlyDeposit: [
@@ -111,7 +111,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('每月最大收款额度不能为空'),
+                message: t('monthly_maximum_receiving'),
             },
         ],
         paymentWarningAmount: [
@@ -119,14 +119,14 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('收款预警额度不能为空'),
+                message: t('receiving_warning_limit'),
             },
         ],
         remarks: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('备注不能为空'),
+                message: t('remarks_cannot_empty'),
             },
         ],
     };
@@ -135,7 +135,7 @@
         setModalLoading(true);
         try {
             isEdit.value ? await updateBankChannelManagement({ params: params.value }) : await createBankCardManagement({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('编辑收款银行卡') : t('新增收款银行卡'), duration: 1000 });
+            window.$notification?.success({ title: isEdit.value ? t('edit_receiving') : t('add_new_receiving'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -154,62 +154,62 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-600" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item label-placement="left" :label="$t('银行名称')" path="bankId">
+            <n-form-item label-placement="left" :label="$t('bank_name')" path="bankId">
                 <n-select
                     v-model:value="params.bankId"
                     :options="validBankChannelSettings"
                     label-field="bankName"
                     value-field="id"
-                    :placeholder="$t('5~10位字母和数字组合')" />
+                    :placeholder="$t('5~10_character')" />
             </n-form-item>
-            <n-form-item :label="$t('持卡人姓名')" :required="true" path="cardholdersName">
-                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('cardholder_name')" :required="true" path="cardholdersName">
+                <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('银行卡号')" :required="true" path="bankCardnumber">
-                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('bank_card_number')" :required="true" path="bankCardnumber">
+                <CustomInput v-model:value="params.bankCardnumber" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('排序')" path="sort">
+            <n-form-item :label="$t('sort')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最小出款金额')" path="singleMinPayout">
+            <n-form-item :label="$t('single_transaction_minimum_withdrawal')" path="singleMinPayout">
                 <n-input-number class="w-100%" v-model:value="params.singleMinPayout" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最大出款金额')" path="singleMaxPayout">
+            <n-form-item :label="$t('single_transaction_maximum_withdrawal')" path="singleMaxPayout">
                 <n-input-number class="w-100%" v-model:value="params.singleMaxPayout" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最小收款金额')" path="singleMinReceive">
+            <n-form-item :label="$t('single_transaction_minimum')" path="singleMinReceive">
                 <n-input-number class="w-100%" v-model:value="params.singleMinReceive" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('单笔最大收款金额')" path="singleMaxReceive">
+            <n-form-item :label="$t('single_transaction_maximum')" path="singleMaxReceive">
                 <n-input-number class="w-100%" v-model:value="params.singleMaxReceive" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('每月最大收款额度')" path="maxMonthlyDeposit">
+            <n-form-item :label="$t('monthly_maximum')" path="maxMonthlyDeposit">
                 <n-input-number class="w-100%" v-model:value="params.maxMonthlyDeposit" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('收款预警额度')" path="paymentWarningAmount">
+            <n-form-item :label="$t('receiving_warning')" path="paymentWarningAmount">
                 <n-input-number class="w-100%" v-model:value="params.paymentWarningAmount" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <!-- <n-form-item :label="$t('当前收款金额')" path="currentCollection">
+            <!-- <n-form-item :label="$t('current_receiving')" path="currentCollection">
                 <n-input-number class="w-100%" v-model:value="params.currentCollection" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
 
-            <n-form-item :label="$t('剩余可用额度')" path="remainingCredit">
+            <n-form-item :label="$t('remaining_available')" path="remainingCredit">
                 <n-input-number class="w-100%" v-model:value="params.remainingCredit" :min="0" :showButton="false" :precision="2" />
             </n-form-item> -->
 
-            <n-form-item :label="$t('备注')" path="remarks">
+            <n-form-item :label="$t('remarks_')" path="remarks">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remarks"
                     :maxlength="100"
-                    :placeholder="$t('100字以内')"
+                    :placeholder="$t('within_100')"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,

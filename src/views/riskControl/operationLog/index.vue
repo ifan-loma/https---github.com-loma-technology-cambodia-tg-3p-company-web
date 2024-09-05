@@ -24,7 +24,7 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: t('操作页面'),
+            title: t('operation_page'),
             key: 'operationPageName',
             align: 'center',
             width: 250,
@@ -34,26 +34,26 @@
             },
         },
         {
-            title: t('操作类型'),
+            title: t('operation_type'),
             key: 'operationType',
             align: 'center',
             width: 150,
             render(row) {
                 return row.operationType === 1 ? (
                     <NTag round type="success">
-                        {t('新增')}
+                        {t('add_new')}
                     </NTag>
                 ) : row.operationType === 2 ? (
                     <NTag round type="warning">
-                        {t('修改')}
+                        {t('modify')}
                     </NTag>
                 ) : row.operationType === 3 ? (
                     <NTag round type="error">
-                        {t('删除')}
+                        {t('delete')}
                     </NTag>
                 ) : row.operationType === 4 ? (
                     <NTag round type="info">
-                        {t('查询')}
+                        {t('query')}
                     </NTag>
                 ) : (
                     ''
@@ -61,7 +61,7 @@
             },
         },
         {
-            title: t('操作对象'),
+            title: t('operation_object'),
             key: 'operateDescription',
             align: 'center',
             width: 200,
@@ -71,7 +71,7 @@
         },
 
         {
-            title: t('操作前'),
+            title: t('before_operation'),
             key: 'operationBefore',
             align: 'center',
             width: 200,
@@ -80,7 +80,7 @@
             },
         },
         {
-            title: t('操作后'),
+            title: t('after_operation'),
             key: 'operationAfter',
             align: 'center',
             width: 200,
@@ -89,19 +89,19 @@
             },
         },
         {
-            title: t('操作人'),
+            title: t('operator'),
             key: 'updatedBy',
             align: 'center',
             width: 200,
         },
         {
-            title: t('操作IP'),
+            title: t('operation_ip'),
             key: 'operateIp',
             align: 'center',
             width: 200,
         },
         {
-            title: t('操作时间'),
+            title: t('operation_time'),
             key: 'operationTime',
             align: 'center',
             width: 200,
@@ -110,8 +110,8 @@
     ];
 
     const optionList = [
-        { value: 1, label: t('操作人') },
-        { value: 2, label: t(' 操作IP') },
+        { value: 1, label: t('operator') },
+        { value: 2, label: t(' operation_ip') },
     ];
     const operationLogDropDown = ref([]);
 
@@ -125,7 +125,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('操作页面')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('operation_page')">
                 <n-select
                     class="w-180"
                     v-model:value="params.operationPage"
@@ -143,13 +143,13 @@
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

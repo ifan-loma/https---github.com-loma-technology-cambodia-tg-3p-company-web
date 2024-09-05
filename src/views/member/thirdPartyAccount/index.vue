@@ -42,22 +42,22 @@
     const createColumns = (): DataTableColumns<Request_API.operationLogResult> => {
         return [
             {
-                title: t('会员用户名'),
+                title: t('member_username'),
                 key: 'kkUserName',
                 align: 'center',
             },
             {
-                title: t('三方用户名'),
+                title: t('third_party'),
                 key: 'providerUserName',
                 align: 'center',
             },
             {
-                title: t('三方游戏商代码'),
+                title: t('third_party_game'),
                 key: 'providerCode',
                 align: 'center',
             },
             {
-                title: t('商户编码/盘口'),
+                title: t('merchant_code/market'),
                 key: 'handicap',
                 align: 'center',
             },
@@ -105,26 +105,26 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('会员用户名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.kkUserName" :placeholder="$t('会员用户名')" />
+            <n-form-item :label="$t('member_username')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.kkUserName" :placeholder="$t('member_username')" />
             </n-form-item>
-            <n-form-item :label="$t('三方用户名')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.providerUserName" :placeholder="$t('三方用户名')" />
+            <n-form-item :label="$t('third_party')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.providerUserName" :placeholder="$t('third_party')" />
             </n-form-item>
-            <n-form-item :label="$t('游戏平台')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('gaming_platform')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.gameVenueCode" :options="gameVenueOptions" filterable class="w-160" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

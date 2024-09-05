@@ -12,9 +12,9 @@
     const { hasPermission } = usePermission();
 
     const rules = {
-        dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入每日奖励打码倍率') }],
-        degradeDuePeriod: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入保级天数') }],
-        upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('请输入升级奖励打码倍率') }],
+        dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_daily') }],
+        degradeDuePeriod: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_retention') }],
+        upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_upgrade') }],
     };
 
     const searchFrom = ref({
@@ -33,14 +33,14 @@
         return [
             {
                 key: 'vipLevelName',
-                title: t('VIP等级'),
+                title: t('vip_level'),
                 align: 'center',
                 width: 80,
                 fixed: 'left',
             },
             {
                 key: 'turnoverPromotion',
-                title: t('晋级有效流水'),
+                title: t('promotion_valid'),
                 align: 'center',
                 width: 120,
                 render(row: any) {
@@ -49,7 +49,7 @@
             },
             {
                 key: 'turnoverPromotionVisibility',
-                title: t('显示开关'),
+                title: t('display_switch'),
                 align: 'center',
                 width: 100,
                 render(rowData: any) {
@@ -61,7 +61,7 @@
                                 value={rowData.turnoverPromotionVisibility}
                                 loading={rowData.loading1}
                                 onUpdateValue={() => handleUpdateValue(rowData, 'turnoverPromotionVisibility', 1)}>
-                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                                {{ checked: () => t('open'), unchecked: () => t('close') }}
                             </NSwitch>
                         </NSpace>
                     );
@@ -69,7 +69,7 @@
             },
             {
                 key: 'depositsPromotion',
-                title: t('晋级累计存款'),
+                title: t('promotion_cumulative'),
                 align: 'center',
                 width: 120,
                 render(row: any) {
@@ -78,7 +78,7 @@
             },
             {
                 key: 'depositsPromotionVisibility',
-                title: t('显示开关'),
+                title: t('display_switch'),
                 align: 'center',
                 width: 100,
                 render(rowData: any) {
@@ -90,7 +90,7 @@
                                 value={rowData.depositsPromotionVisibility}
                                 loading={rowData.loading2}
                                 onUpdateValue={() => handleUpdateValue(rowData, 'depositsPromotionVisibility', 2)}>
-                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                                {{ checked: () => t('open'), unchecked: () => t('close') }}
                             </NSwitch>
                         </NSpace>
                     );
@@ -98,7 +98,7 @@
             },
             {
                 key: 'flowRelegation',
-                title: t('保级有效流水'),
+                title: t('retention_valid'),
                 align: 'center',
                 width: 120,
                 render(row: any) {
@@ -107,7 +107,7 @@
             },
             {
                 key: 'flowRelegationVisibility',
-                title: t('显示开关'),
+                title: t('display_switch'),
                 align: 'center',
                 width: 100,
                 render(rowData: any) {
@@ -119,7 +119,7 @@
                                 value={rowData.flowRelegationVisibility}
                                 loading={rowData.loading3}
                                 onUpdateValue={() => handleUpdateValue(rowData, 'flowRelegationVisibility', 3)}>
-                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                                {{ checked: () => t('open'), unchecked: () => t('close') }}
                             </NSwitch>
                         </NSpace>
                     );
@@ -128,7 +128,7 @@
 
             {
                 key: 'dailyRewards',
-                title: t('每日奖励'),
+                title: t('daily_reward'),
                 align: 'center',
                 width: 120,
                 render(row: any) {
@@ -137,7 +137,7 @@
             },
             {
                 key: 'dailyRewardsVisibility',
-                title: t('显示开关'),
+                title: t('display_switch'),
                 align: 'center',
                 width: 100,
                 render(rowData: any) {
@@ -149,7 +149,7 @@
                                 value={rowData.dailyRewardsVisibility}
                                 loading={rowData.loading4}
                                 onUpdateValue={() => handleUpdateValue(rowData, 'dailyRewardsVisibility', 4)}>
-                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                                {{ checked: () => t('open'), unchecked: () => t('close') }}
                             </NSwitch>
                         </NSpace>
                     );
@@ -157,7 +157,7 @@
             },
             {
                 key: 'promotionRewards',
-                title: t('晋级奖励'),
+                title: t('promotion_reward'),
                 align: 'center',
                 width: 120,
                 render(row: any) {
@@ -166,7 +166,7 @@
             },
             {
                 key: 'promotionRewardsVisibility',
-                title: t('显示开关'),
+                title: t('display_switch'),
                 align: 'center',
                 width: 100,
                 render(rowData: any) {
@@ -178,7 +178,7 @@
                                 value={rowData.promotionRewardsVisibility}
                                 loading={rowData.loading5}
                                 onUpdateValue={() => handleUpdateValue(rowData, 'promotionRewardsVisibility', 5)}>
-                                {{ checked: () => t('开启'), unchecked: () => t('关闭') }}
+                                {{ checked: () => t('open'), unchecked: () => t('close') }}
                             </NSwitch>
                         </NSpace>
                     );
@@ -190,14 +190,14 @@
     const columns = createColumns({
         handleUpdateValue: async (rowData: Request_API.configurations, key: string, index: number) => {
             if (!hasPermission('displaySwitch')) {
-                window.$notification?.warning({ title: t('您没有权限。'), duration: 1500 });
+                window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
                 return;
             }
             rowData[`loading${index}`] = true;
             try {
                 rowData[key] = rowData[key] === 1 ? 0 : 1;
                 await vipManagementConfigPut({ params: rowData });
-                window.$notification?.success({ title: t('操作成功'), duration: 1500 });
+                window.$notification?.success({ title: t('operation_successful'), duration: 1500 });
             } finally {
                 rowData[`loading${index}`] = false;
             }
@@ -248,7 +248,7 @@
                     displayToggle: searchFrom.value.displayToggle,
                 },
             });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             getData();
         } finally {
             btnLoading.value = false;
@@ -276,35 +276,35 @@
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
         <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
             <n-space>
-                <n-form-item :label="$t('保级天数')" path="degradeDuePeriod" require-mark-placement="left">
+                <n-form-item :label="$t('retention_days')" path="degradeDuePeriod" require-mark-placement="left">
                     <n-space vertical>
                         <n-input-number
                             v-model:value="searchFrom.degradeDuePeriod"
                             min="0"
                             :precision="0"
                             :show-button="false"
-                            :placeholder="$t('请输入保级天数')"
+                            :placeholder="$t('please_enter_retention')"
                             class="!w-160">
                             <template #suffix>
-                                {{ $t('天') }}
+                                {{ $t('days') }}
                             </template>
                         </n-input-number>
-                        <div class="text-red-500 text-12">{{ $t('*温馨提示：玩家需要在设定的天数内完成指定的流水指标') }}</div>
+                        <div class="text-red-500 text-12">{{ $t('*friendly_reminder:') }}</div>
                     </n-space>
                 </n-form-item>
-                <n-form-item :label="$t('每日奖励打码倍率')" path="dailyRewardMultiplier" require-mark-placement="left">
+                <n-form-item :label="$t('daily_reward_betting')" path="dailyRewardMultiplier" require-mark-placement="left">
                     <n-input-number
                         v-model:value="searchFrom.dailyRewardMultiplier"
-                        :placeholder="$t('请输入每日奖励打码倍率')"
+                        :placeholder="$t('please_enter_daily')"
                         min="0"
                         :show-button="false"
                         :precision="3"
                         class="!w-160"></n-input-number>
                 </n-form-item>
-                <n-form-item :label="$t('升级奖励打码倍率')" path="upgradeRewardMultiplier" require-mark-placement="left">
+                <n-form-item :label="$t('upgrade_reward')" path="upgradeRewardMultiplier" require-mark-placement="left">
                     <n-input-number
                         v-model:value="searchFrom.upgradeRewardMultiplier"
-                        :placeholder="$t('请输入升级奖励打码倍率')"
+                        :placeholder="$t('please_enter_upgrade')"
                         min="0"
                         :show-button="false"
                         :precision="3"
@@ -313,13 +313,13 @@
             </n-space>
             <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
             <n-space justify="space-between" class="mb-10">
-                <span class="font-bold text-14">{{ $t('说明（配置前端vip页面的说明信息，支持多种语言）：') }}</span>
+                <span class="font-bold text-14">{{ $t('description_(configuration') }}</span>
                 <div class="flex items-center">
-                    <span>{{ $t('显示开关') }}：</span>
+                    <span>{{ $t('display_switch') }}：</span>
                     <n-switch v-model:value="searchFrom.displayToggle" :checked-value="1" :unchecked-value="0" :loading="switchLoading">
-                        <template #checked>{{ $t('开启') }}</template>
+                        <template #checked>{{ $t('open') }}</template>
                         <template #unchecked>
-                            <span class="text-gray-500">{{ $t('关闭') }}</span>
+                            <span class="text-gray-500">{{ $t('close') }}</span>
                         </template>
                     </n-switch>
                 </div>
@@ -348,7 +348,7 @@
                     <template #icon>
                         <TheIcon icon="ant-design:save-outlined" :size="16" />
                     </template>
-                    {{ $t('保存配置') }}
+                    {{ $t('save_configuration') }}
                 </n-button>
             </div>
         </n-form>

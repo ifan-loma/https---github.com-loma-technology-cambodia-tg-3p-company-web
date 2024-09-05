@@ -76,11 +76,11 @@
                     </div>
                 </template>
                 <n-form-item
-                    :label="$t('活动详情')"
+                    :label="$t('activity_details')"
                     :path="`activeDetails[${index}].detail`"
                     :rule="{
                         required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
-                        message: `${item.languageName}${$t('活动详情不能为空')}`,
+                        message: `${item.languageName}${$t('activity_details_cannot')}`,
                         trigger: ['input', 'blur'],
                     }">
                     <CustomEditor :richData="item.detail" @getData="value => getEditorData(value, index)" :readonly="readonly" />

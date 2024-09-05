@@ -29,77 +29,77 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     });
 
     const betOrderStatus = [
-        { value: '', label: t('全部 ') },
-        { value: 0, label: t('已取消') },
-        { value: 1, label: t('未结算') },
-        { value: 2, label: t('已结算') },
+        { value: '', label: t('all_') },
+        { value: 0, label: t('cancelled') },
+        { value: 1, label: t('unsettled') },
+        { value: 2, label: t('settled') },
     ];
     const searchDateType = [
-        { value: 1, label: t('下注时间') },
-        { value: 2, label: t('结算时间') },
+        { value: 1, label: t('betting_time') },
+        { value: 2, label: t('settlement_time') },
     ];
 
     const columns: DataTableColumns<Request_API.betRecords> = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberName',
             width: 200,
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'memberPhone',
             width: 200,
             align: 'center',
         },
         {
-            title: t('第三方会员账号'),
+            title: t('third-party_member'),
             key: 'memberNameThird',
             width: 200,
             align: 'center',
         },
         {
-            title: t('注单号'),
+            title: t('bet_number'),
             key: 'betNo',
             width: 200,
             align: 'center',
         },
         {
-            title: t('游戏场馆'),
+            title: t('game_venue'),
             key: 'venueName',
             width: 150,
             align: 'center',
         },
 
         {
-            title: t('游戏名称'),
+            title: t('game_name'),
             key: 'gameName',
             width: 150,
             align: 'center',
         },
         {
-            title: t('下注内容'),
+            title: t('betting_content'),
             key: 'betContent',
             width: 150,
             align: 'center',
         },
         {
-            title: t('下注金额'),
+            title: t('bet_amount'),
             key: 'betAmount',
             width: 150,
             align: 'center',
             sorter: (row1, row2) => row1.betAmount - row2.betAmount,
         },
         {
-            title: t('有效投注'),
+            title: t('valid_bet'),
             key: 'effectiveBetAmount',
             width: 150,
             align: 'center',
             sorter: (row1, row2) => row1.effectiveBetAmount - row2.effectiveBetAmount,
         },
         {
-            title: t('输赢'),
+            title: t('win/loss'),
             key: 'lossWinAmount',
             width: 150,
             align: 'center',
@@ -113,34 +113,34 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'betOrderStatus',
             width: 150,
             align: 'center',
             render(row) {
                 return row.betOrderStatus === 1 ? (
                     <NTag round type="success">
-                        {t('已结算')}
+                        {t('settled')}
                     </NTag>
                 ) : row.betOrderStatus === 2 ? (
                     <NTag round type="warning">
-                        {t('未结算')}
+                        {t('unsettled')}
                     </NTag>
                 ) : row.betOrderStatus === 3 ? (
                     <NTag round type="error">
-                        {t('已取消')}
+                        {t('cancelled')}
                     </NTag>
                 ) : null;
             },
         },
         {
-            title: t('下注时间'),
+            title: t('betting_time'),
             key: 'betDate',
             width: 200,
             align: 'center',
         },
         {
-            title: t('结算时间'),
+            title: t('settlement_time'),
             key: 'settleDate',
             width: 200,
             align: 'center',
@@ -150,7 +150,7 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     const summary = () => {
         return [
             {
-                memberName: { value: [h('span', t('总计'))] },
+                memberName: { value: [h('span', t('total_'))] },
                 memberPhone: { value: h('span', '') },
                 memberNameThird: { value: h('span', '') },
                 betNo: { value: h('span', '') },
@@ -202,22 +202,22 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                <n-input v-model:value="params.memberName" :placeholder="$t('会员账号')" class="w-140" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
+                <n-input v-model:value="params.memberName" :placeholder="$t('member_account_')" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('第三方会员账号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberNameThird" :placeholder="$t('第三方会员账号')" class="w-140" />
+            <n-form-item :label="$t('third-party_member')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberNameThird" :placeholder="$t('third-party_member')" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('注单号')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.betNo" :placeholder="$t('注单号')" class="w-140" />
+            <n-form-item :label="$t('bet_number')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.betNo" :placeholder="$t('bet_number')" class="w-140" />
             </n-form-item>
 
-            <n-form-item :label="$t('游戏')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('game')" label-placement="left" :show-feedback="false">
                 <n-input-group class="w-280">
                     <n-select
                         :style="{ width: '40%' }"
                         v-model:value="params.venueCode"
-                        :placeholder="$t('游戏场馆')"
+                        :placeholder="$t('game_venue')"
                         :options="gameVenueList"
                         filterable
                         label-field="gameVenueNameCn"
@@ -226,7 +226,7 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
                     <n-select
                         :style="{ width: '60%' }"
                         v-model:value="params.gameId"
-                        :placeholder="$t('请选择')"
+                        :placeholder="$t('please_select')"
                         :options="gamesList"
                         value-field="id"
                         label-field="gameNameCn" />
@@ -234,32 +234,37 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-input-group>
-                    <n-select class="w-120" type="text" v-model:value="params.searchDateType" :placeholder="$t('请选择')" :options="searchDateType" />
+                    <n-select
+                        class="w-120"
+                        type="text"
+                        v-model:value="params.searchDateType"
+                        :placeholder="$t('please_select')"
+                        :options="searchDateType" />
                     <n-date-picker
                         class="w-380"
                         v-model:value="range"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('状态')" label-placement="left" :show-feedback="false">
-                <n-select class="w-140" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('状态')" :options="betOrderStatus" />
+            <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
+                <n-select class="w-140" type="text" v-model:value="params.betOrderStatus" :placeholder="$t('status')" :options="betOrderStatus" />
             </n-form-item>
 
             <n-button v-auth="'query'" type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button v-auth="'query'" type="warning" @click="handleReset" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" :summary="summary" />

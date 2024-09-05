@@ -22,9 +22,9 @@
     });
 
     const LOCKED_STATUS = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('已锁') },
-        { value: 1, label: t('未锁') },
+        { value: '', label: t('all') },
+        { value: 0, label: t('locked') },
+        { value: 1, label: t('unlocked') },
     ];
 
     const { loading: firstLoading, setLoading: setFirstLoading } = useLoading();
@@ -52,16 +52,16 @@
     const handleLockedStatus = (row: Request_API.Fund) => {
         if (!row.lockedStatus) {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('您确定要锁定该订单吗') + '?(' + t('锁定后，他人不能进行操作') + ')',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you_sure_you') + '?(' + t('once_locked,') + ')',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                         // row.loading = false;
@@ -70,16 +70,16 @@
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('确定要解锁该订单吗') + '?(' + t('解锁后，他人可操作该订单') + ')',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you_sure_you_want_to_unlock') + '?(' + t('once_unlocked,') + ')',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         // await putMerchantupdateStatus({ params: { merchantId: row.id, status: Boolean(!row.status) } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                         // row.loading = false;
@@ -91,7 +91,7 @@
 
     const columns: DataTableColumns<Request_API.Fund> = [
         {
-            title: t('锁单'),
+            title: t('lock_order'),
             key: 'lockedStatus',
             align: 'center',
             width: 50,
@@ -104,7 +104,7 @@
             },
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 150,
@@ -118,38 +118,42 @@
                             type={row.lockedStatus ? (row.lockedBy === userStore.username ? 'info' : 'default') : 'success'}
                             icon="ant-design:edit-outlined"
                             onClick={() => router.push('/fundsManagement/FundingReview/MemberWithdrawalAudit/' + 1)}>
-                            {row.lockedStatus ? (row.lockedBy === userStore.username ? t('一审审核') : t('他人已锁单')) : t('一审审核')}
+                            {row.lockedStatus
+                                ? row.lockedBy === userStore.username
+                                    ? t('first_review_audit')
+                                    : t('order_locked')
+                                : t('first_review_audit')}
                         </NButton>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('审核员'),
+            title: t('reviewer'),
             key: 'auditedBy',
             align: 'center',
             width: 150,
         },
         {
-            title: t('订单号'),
+            title: t('order_number'),
             key: 'orderNumber',
             align: 'center',
             width: 150,
         },
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'account',
             align: 'center',
             width: 150,
         },
         {
-            title: t('会员姓名'),
+            title: t('member_name'),
             key: 'name',
             align: 'center',
             width: 150,
         },
         {
-            title: t('提款金额'),
+            title: t('withdrawal_amount'),
             key: 'withdrawalAmount',
             align: 'center',
             width: 150,
@@ -158,13 +162,13 @@
             },
         },
         {
-            title: t('申请时间'),
+            title: t('application_time'),
             key: 'createdAt',
             align: 'center',
             width: 150,
         },
         {
-            title: t('审核状态'),
+            title: t('review_status'),
             key: 'status',
             align: 'center',
             width: 150,
@@ -200,34 +204,34 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('application_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('order_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.orderNumber" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.lockedStatus" :options="LOCKED_STATUS" />
             </n-form-item>
-            <n-form-item :label="$t('审核员')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('reviewer')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.auditedBy" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <n-space class="mb-10">
@@ -236,13 +240,13 @@
                     <!-- <template #icon>
                         <TheIcon icon="ant-design:appstore-outlined" :size="16" />
                     </template> -->
-                    {{ $t('第一审') }}
+                    {{ $t('first_audit') }}
                 </n-button>
                 <n-button type="info" :secondary="params.auditInstance !== 2" @click="getDataList(2)" :loading="secondLoading">
                     <!-- <template #icon>
                         <TheIcon icon="ant-design:clock-circle-outlined" :size="16" />
                     </template> -->
-                    {{ $t('第二审') }}
+                    {{ $t('second_audit') }}
                 </n-button>
             </n-space>
         </n-space>

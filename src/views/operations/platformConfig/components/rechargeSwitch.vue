@@ -32,7 +32,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('RECHARGE_VOUCHER_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('新增白名单'), duration: 1000 });
+            window.$notification?.success({ title: t('add_whitelist'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -57,15 +57,15 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('上传充值凭证开关')" :required="true" path="ip">
-                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('站点名称')" />
+                <n-form-item :label="$t('upload_recharge')" :required="true" path="ip">
+                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('site_name')" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'rechargeSwitch'">
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-space>
             </CustomForm>

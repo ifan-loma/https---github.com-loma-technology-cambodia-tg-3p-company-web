@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { postfindBlackListIps } from '@/api';
-import { IconButton, TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
-import { addEditModal } from './components';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -22,22 +22,14 @@ import { addEditModal } from './components';
     });
 
     const STATUS = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 0, label: t('禁用') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('enable') },
+        { value: 0, label: t('disable') },
     ];
 
-    const PAYMENT_METHOD = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('paymentMethod0') },
-        { value: 1, label: t('paymentMethod1') },
-    ];
+    const PAYMENT_METHOD = [{ value: '', label: t('all') }];
 
-    const SUPPORT_CURRENCY = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('currency0') },
-        { value: 1, label: t('currency1') },
-    ];
+    const SUPPORT_CURRENCY = [{ value: '', label: t('all') }];
 
     const {
         range,
@@ -61,15 +53,15 @@ import { addEditModal } from './components';
     const handleStatus = (row: any) => {
         if (row.status) {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('您确定要禁用吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you_sure') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -77,15 +69,15 @@ import { addEditModal } from './components';
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('您确定要启用吗') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('are_you') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -96,64 +88,64 @@ import { addEditModal } from './components';
 
     const columns: DataTableColumns<Request_API.PaymentType> = [
         {
-            title: t('支付类型'),
+            title: t('payment_type'),
             key: 'paymentTypeId',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('支付厂商'),
+            title: t('payment_vendor'),
             key: 'paymentCompany',
             width: 150,
             align: 'center',
         },
         {
-            title: t('厂商编码'),
+            title: t('vendor_code'),
             key: 'vendorId',
             width: 150,
             align: 'center',
         },
         {
-            title: t('支持币种'),
+            title: t('supported_currencies'),
             key: 'currencyId',
             width: 150,
             align: 'center',
         },
         {
-            title: t('单笔限额'),
+            title: t('single_transaction'),
             key: 'individualLimit',
             width: 150,
             align: 'center',
         },
         // {
-        //     title: t('固定金额'),
+        //     title: t('fixed_amount'),
         //     key: 'fixedAmount',
         //     width: 150,
         //     align: 'center',
         // },
         {
-            title: t('备注信息'),
+            title: t('remarks'),
             key: 'remark',
             width: 400,
             align: 'center',
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'status',
             align: 'center',
             width: 100,
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <div>{!!row.status ? t('启用') : t('禁用')}</div>
+                        <div>{!!row.status ? t('enable') : t('disable')}</div>
                         <NSwitch value={!!row.status} onUpdateValue={() => handleStatus(row)} />
                     </NSpace>
                 );
             },
         },
         {
-            title: t('操作人'),
+            title: t('operator'),
             key: 'createdBy',
             align: 'center',
             width: 200,
@@ -162,29 +154,29 @@ import { addEditModal } from './components';
             },
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('最后操作人'),
+            title: t('last_operator_'),
             key: 'updatedBy',
             align: 'center',
             width: 200,
-            render(row:any) {
+            render(row: any) {
                 return row.updatedBy ?? '-';
             },
         },
 
         {
-            title: t('最后更新时间'),
+            title: t('last_update'),
             key: 'updatedTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 150,
@@ -193,7 +185,7 @@ import { addEditModal } from './components';
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleShowModal(row)}
@@ -209,46 +201,46 @@ import { addEditModal } from './components';
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                 <n-select class="w-150" v-model:value="params.status" :options="STATUS" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('出款类型')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('withdrawal_type')">
                 <n-select class="w-150" v-model:value="params.paymentMethodId" :options="PAYMENT_METHOD" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支持币种')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('supported_currencies')">
                 <n-select class="w-150" v-model:value="params.currencyId" :options="SUPPORT_CURRENCY" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('支付厂商')">
-                <n-input v-model:value="params.paymentCompany" :placeholder="$t('请输入')" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('payment_vendor')">
+                <n-input v-model:value="params.paymentCompany" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('厂商编码')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.vendorId" :placeholder="$t('请输入')" />
+            <n-form-item :label="$t('vendor_code')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.vendorId" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-form-item :label="$t('更新时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('update_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('线上出款通道') }}
+                {{ $t('online_withdrawal') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" />

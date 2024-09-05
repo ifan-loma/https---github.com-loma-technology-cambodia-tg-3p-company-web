@@ -20,18 +20,18 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-550" :title="$t('查看订单')">
+    <CustomModal v-model:show="showModal" class="w-550" :title="$t('view_orders')">
         <CustomForm ref="formRef">
-            <n-form-item :label="$t('订单号')">
+            <n-form-item :label="$t('order_number')">
                 {{ props.curItemdetail.betNo }}
             </n-form-item>
-            <n-form-item :label="$t('会员账号')">
+            <n-form-item :label="$t('member_account_')">
                 {{ props.curItemdetail.memberName }}
             </n-form-item>
-            <n-form-item :label="$t('金额')">
+            <n-form-item :label="$t('amount')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-            <n-form-item :label="$t('备注')" :required="true" path="remarks">
+            <n-form-item :label="$t('remarks_')" :required="true" path="remarks">
                 {{ props.curItemdetail.recordRemark }}
             </n-form-item>
         </CustomForm>
@@ -41,7 +41,7 @@
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
-                    {{ $t('关闭') }}
+                    {{ $t('close') }}
                 </n-button>
             </n-space>
         </template>

@@ -38,7 +38,7 @@
     const rules: FormRules = {
         cashBackRatio: {
             required: true,
-            message: t('请输入'),
+            message: t('please_enter'),
             trigger: ['input', 'blur'],
             type: 'number',
         },
@@ -48,7 +48,7 @@
         setModalLoading(true);
         try {
             await postupdateGameCashback('cashback')({ params: { cashBackRatio: params.value.cashBackRatio, id: Number(params.value.id) } });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
@@ -63,16 +63,16 @@
 </script>
 
 <template>
-    <CustomModal class="w-500" v-model:show="showModal" :title="$t('洗码配置编辑')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal class="w-500" v-model:show="showModal" :title="$t('washing_code')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
-            <n-form-item :label="$t('场馆名称')">
-                <n-input v-model:value="params.gameNameCn" :placeholder="$t('请输入')" :disabled="true" />
+            <n-form-item :label="$t('venue_name')">
+                <n-input v-model:value="params.gameNameCn" :placeholder="$t('please_enter')" :disabled="true" />
             </n-form-item>
-            <n-form-item :label="$t('游戏名称')">
-                <n-input v-model:value="params.gameVenueName" :placeholder="$t('请输入')" :disabled="true" />
+            <n-form-item :label="$t('game_name')">
+                <n-input v-model:value="params.gameVenueName" :placeholder="$t('please_enter')" :disabled="true" />
             </n-form-item>
-            <n-form-item :label="$t('洗码比例')" path="cashBackRatio">
-                <n-input-number v-model:value="params.cashBackRatio" :placeholder="$t('请输入')" :precision="2" :max="100" :showButton="false">
+            <n-form-item :label="$t('wash_code')" path="cashBackRatio">
+                <n-input-number v-model:value="params.cashBackRatio" :placeholder="$t('please_enter')" :precision="2" :max="100" :showButton="false">
                     <template #suffix>%</template>
                 </n-input-number>
             </n-form-item>

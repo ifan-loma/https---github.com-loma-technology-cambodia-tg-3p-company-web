@@ -69,23 +69,29 @@
 </script>
 
 <template>
-    <CustomModal v-model:show="showModal" class="w-550" :title="$t('审核订单')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <CustomModal
+        v-model:show="showModal"
+        class="w-550"
+        :title="$t('review_orders')"
+        :loading="modalLoading"
+        :handleInit="handleInit"
+        @submit="submit">
         <CustomForm ref="formRef" :model="params" @handle="postData">
-            <n-form-item :label="$t('订单号')">
+            <n-form-item :label="$t('order_number')">
                 {{ props.curItemdetail.betNo }}
             </n-form-item>
-            <n-form-item :label="$t('会员账号')">
+            <n-form-item :label="$t('member_account_')">
                 {{ props.curItemdetail.memberName }}
             </n-form-item>
-            <n-form-item :label="$t('金额')">
+            <n-form-item :label="$t('amount')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-            <n-form-item :label="$t('备注')" :required="true" path="remarks">
+            <n-form-item :label="$t('remarks_')" :required="true" path="remarks">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.recordRemark"
                     :maxlength="200"
-                    :placeholder="$t('200字以内')"
+                    :placeholder="$t('within_200')"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,
@@ -99,25 +105,25 @@
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
-                    {{ $t('拒绝') }}
+                    {{ $t('reject') }}
                 </n-button>
                 <n-button type="success" @click="handleButtonClick(2, '2')" :loading="button2">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('审核通过') }}
+                    {{ $t('audit_approved') }}
                 </n-button>
                 <n-button type="success" @click="handleButtonClick(4, '3')" :loading="button3">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('审核通过上分') }}
+                    {{ $t('audit_approved_for') }}
                 </n-button>
                 <n-button type="warning" @click="showModal = false">
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
-                    {{ $t('取消') }}
+                    {{ $t('cancel') }}
                 </n-button>
             </n-space>
         </template>

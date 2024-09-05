@@ -35,7 +35,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增存款类型'), t('编辑存款类型')],
+        title: [t('add_new_deposit_type'), t('edit_deposit_type')],
     });
 
     const { formRef, submit } = useCustomForm();
@@ -47,21 +47,21 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付类型不能为空'),
+                message: t('payment_type_cannot'),
             },
         ],
         currencyId: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付币种不能为空'),
+                message: t('payment_currency_cannot'),
             },
         ],
         vendorId: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('支付厂商不能为空'),
+                message: t('payment_vendor_cannot'),
             },
         ],
     };
@@ -70,7 +70,7 @@
         setModalLoading(true);
         try {
             // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('编辑支付类型') : t('新增支付类型'), duration: 1000 });
+            window.$notification?.success({ title: isEdit.value ? t('edit_payment') : t('add_new_payment'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -91,46 +91,46 @@
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-grid :x-gap="12" :cols="2">
                 <n-grid-item>
-                    <n-form-item :label="$t('出款类型')" path="paymentTypeId">
+                    <n-form-item :label="$t('withdrawal_type')" path="paymentTypeId">
                         <n-select v-model:value="params.paymentTypeId" :options="[]" label-field="paymentTypeName" value-field="id" />
                     </n-form-item>
-                    <n-form-item :label="$t('支付厂商')" path="vendorId">
+                    <n-form-item :label="$t('payment_vendor')" path="vendorId">
                         <n-select v-model:value="params.vendorId" :options="[]" label-field="paymentTypeName" value-field="id" />
                     </n-form-item>
-                    <n-form-item :label="$t('支付币种')" path="currencyId">
+                    <n-form-item :label="$t('payment_currency')" path="currencyId">
                         <n-select v-model:value="params.currencyId" :options="[]" label-field="paymentTypeName" value-field="id" />
                     </n-form-item>
-                    <n-form-item :label="$t('单笔限额')" path="individualLimit">
+                    <n-form-item :label="$t('single_transaction')" path="individualLimit">
                         <n-input-number class="w-45%" v-model:value="params.individualLimitMin" :min="0" :showButton="false" :precision="2" />
                         <span class="w-10% text-center">~</span>
                         <n-input-number class="w-45%" v-model:value="params.individualLimitMax" :min="0" :showButton="false" :precision="2" />
                     </n-form-item>
-                    <n-form-item :label="$t('权重')" path="weighting">
+                    <n-form-item :label="$t('weight')" path="weighting">
                         <n-input-number class="w-100%" v-model:value="params.weighting" :min="0" :showButton="false" :precision="0" />
                     </n-form-item>
                 </n-grid-item>
                 <n-grid-item>
-                    <n-form-item :label="$t('公钥')" path="publicKey">
-                        <n-input v-model:value="params.publicKey" :placeholder="$t('请输入')" />
+                    <n-form-item :label="$t('public_key')" path="publicKey">
+                        <n-input v-model:value="params.publicKey" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('私钥')" path="privateKey">
-                        <n-input v-model:value="params.privateKey" :placeholder="$t('请输入')" />
+                    <n-form-item :label="$t('private_key')" path="privateKey">
+                        <n-input v-model:value="params.privateKey" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('请求url')" path="requestUrl">
-                        <n-input v-model:value="params.requestUrl" :placeholder="$t('请输入')" />
+                    <n-form-item :label="$t('request_url')" path="requestUrl">
+                        <n-input v-model:value="params.requestUrl" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('回调url')" path="fallbackUrl">
-                        <n-input v-model:value="params.fallbackUrl" :placeholder="$t('请输入')" />
+                    <n-form-item :label="$t('callback_url')" path="fallbackUrl">
+                        <n-input v-model:value="params.fallbackUrl" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('结果url')" path="resultUrl">
-                        <n-input v-model:value="params.resultUrl" :placeholder="$t('请输入')" />
+                    <n-form-item :label="$t('result_url')" path="resultUrl">
+                        <n-input v-model:value="params.resultUrl" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('备注')">
+                    <n-form-item :label="$t('remarks_')">
                         <n-input
                             type="textarea"
                             v-model:value="params.remark"
                             :maxlength="200"
-                            :placeholder="$t('200字以内')"
+                            :placeholder="$t('within_200')"
                             :autosize="{
                                 minRows: 4,
                                 maxRows: 6,

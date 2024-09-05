@@ -38,7 +38,7 @@
     <div class="h-560">
         <n-space>
             <TheIcon icon="carbon:game-wireless"></TheIcon>
-            {{ $t('游戏列表') }}
+            {{ $t('game_list') }}
         </n-space>
         <div v-if="!props.gameVenueList.length" class="text-center mt-60">
             <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>

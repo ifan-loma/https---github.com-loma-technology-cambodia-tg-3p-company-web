@@ -9,6 +9,8 @@
         name: 'picUpload',
     });
 
+    const { t } = useI18n();
+
     const props = defineProps<{
         richData: string | null;
         readonly: boolean;
@@ -59,7 +61,7 @@
                   //表格功能分组
                   {
                       key: 'table-style',
-                      title: '表格',
+                      title: t('table'),
                       menuKeys: [
                           'insertTable',
                           'deleteTable',
@@ -74,13 +76,13 @@
                   //上传图片分组
                   {
                       key: 'img-style',
-                      title: '图片',
+                      title: t('image'),
                       menuKeys: ['uploadImage', 'insertImage', 'deleteImage', 'editImage', 'imageWidth30', 'imageWidth50', 'imageWidth100'],
                   },
                   //视频图片分组
                   {
                       key: 'video-style',
-                      title: '视频',
+                      title: t('video'),
                       menuKeys: ['insertVideo', 'uploadVideo', 'editVideoSize'],
                   },
                   'fullScreen',
@@ -88,7 +90,7 @@
         excludeKeys: [], //隐藏指定菜单项
     };
     const editorConfig = {
-        placeholder: '请输入内容...',
+        placeholder: t('enter_content'),
         readonly: props.readonly, //是否只读，默认false
         autoFocus: false, //是否自动focus,默认false
         scroll: true, //配置编辑器是否支持滚动，默认true。注意：此时不要固定
