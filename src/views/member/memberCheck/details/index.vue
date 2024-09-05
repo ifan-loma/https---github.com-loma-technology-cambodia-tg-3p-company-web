@@ -19,7 +19,7 @@
         { name: 'baseInfo', label: t('user_details'), content: baseInfo },
         { name: 'bank', label: t('bank_card'), content: bank },
         { name: 'cryptoCurrency', label: t('virtual_currency_address'), content: cryptoCurrency },
-        { name: 'thirdPartyFundDetails', label: t('third-party_fun'), content: thirdPartyFundDetails },
+        { name: 'thirdPartyFundDetails', label: t('third_party_fund'), content: thirdPartyFundDetails },
         { name: 'changeFundsAccount', label: t('fund_account'), content: changeFundsAccount },
         { name: 'loginLog', label: t('login_log'), content: loginLog },
         { name: 'vipLevelRecord', label: t('vip_level_record'), content: vipLevelRecord },
