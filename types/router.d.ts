@@ -14,6 +14,7 @@ interface Meta {
 interface RouteItem {
     name: string;
     path: string;
+    menuType?: string;
     redirect?: string;
     isHidden?: boolean;
     meta?: Meta;

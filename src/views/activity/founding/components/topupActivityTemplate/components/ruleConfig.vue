@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
     import { useCustomForm, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -61,7 +61,7 @@
             <n-form-item :label="$t('participation_conditions')" :required="true" path="rechargeAmount">
                 <n-input-group>
                     <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
-                    <n-input-number v-model:value="params.rechargeAmount" :showButton="false" />
+                    <n-input-number v-model:value="params.rechargeAmount" :showButton="false" min="0" />
                     <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
                 </n-input-group>
             </n-form-item>
@@ -74,7 +74,7 @@
                             :rule="{ required: true, message: `${$t('please_enter')}`, trigger: ['input', 'blur'], type: 'number' }">
                             <n-input-group>
                                 <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('days') }}</n-input-group-label>
-                                <n-input-number v-model:value="item.amount" :showButton="false" />
+                                <n-input-number v-model:value="item.amount" :showButton="false" min="0" />
                             </n-input-group>
                         </n-form-item>
                     </n-col>
@@ -84,7 +84,7 @@
                 <n-form-item :label="$t('receiving_conditions')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" />
+                        <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" min="0" />
                         <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
@@ -92,7 +92,11 @@
                 <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('daily_cumulative') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.getAwardDaySumRechargeAmount" :showButton="false" @change:value="updateParentData" />
+                        <n-input-number
+                            v-model:value="params.getAwardDaySumRechargeAmount"
+                            :showButton="false"
+                            min="0"
+                            @change:value="updateParentData" />
                     </n-input-group>
                 </n-form-item>
             </n-space>

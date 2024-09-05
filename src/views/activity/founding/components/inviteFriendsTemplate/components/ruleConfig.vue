@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-08-06 19:46:53
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 16:56:14
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\inviteFriendsTemplate\components\ruleConfig.vue
--->
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
 
@@ -21,7 +13,7 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        condition: '', //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
+        condition: 1, //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
         firstDepositAmount: null, //首存金额 Friends First Deposit Amount
         awardRules: [
             {
@@ -109,7 +101,7 @@
                     trigger: ['blur', 'input'],
                     type: 'number',
                 }">
-                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200">
+                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200" min="0">
                     <template #suffix>
                         {{ $t('yuan') }}
                     </template>
@@ -127,7 +119,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160"></n-input-number>
+                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160" min="0"></n-input-number>
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -140,7 +132,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -153,7 +145,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitedAwardAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.invitedAwardAmount" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
 
                 <n-form-item
@@ -167,7 +159,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.multiple" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.multiple" :showButton="false" class="w-160" min="0" />
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -180,7 +172,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.cellingReceiveAmount" :showButton="false" class="w-160" />
+                    <n-input-number v-model:value="item.cellingReceiveAmount" :showButton="false" class="w-160" min="0" />
                     <div class="ml-16">
                         <n-button @click="minusHandle(index)" v-if="params.awardRules.length > 1">
                             <template #icon>

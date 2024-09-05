@@ -125,7 +125,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.beginTipTime" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.beginTipTime" :showButton="false" class="w-160" min="0">
                         <template #suffix>
                             {{ $t('minutes') }}
                         </template>
@@ -141,7 +141,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.delayTime" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.delayTime" :showButton="false" min="0" class="w-160">
                         <template #suffix>
                             {{ $t('minutes') }}
                         </template>
@@ -157,7 +157,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.perRedPackCeilings" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.perRedPackCeilings" :showButton="false" min="0" class="w-160">
                         <template #suffix>
                             {{ $t('pieces') }}
                         </template>
@@ -173,7 +173,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.countDownSecond" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.countDownSecond" :showButton="false" min="0" class="w-160">
                         <template #suffix>
                             {{ $t('seconds') }}
                         </template>
@@ -189,7 +189,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.redPackCeilings" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.redPackCeilings" :showButton="false" min="0" class="w-160">
                         <template #suffix>
                             {{ $t('yuan') }}
                         </template>
@@ -205,7 +205,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="params.auditMultiplier" :showButton="false" class="w-160">
+                    <n-input-number v-model:value="params.auditMultiplier" :showButton="false" min="0" class="w-160">
                         <template #suffix>
                             {{ $t('times') }}
                         </template>

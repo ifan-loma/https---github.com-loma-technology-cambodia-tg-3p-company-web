@@ -42,6 +42,8 @@ const initPageLang = () => {
         fallbackLocale: 'zh-CN',
         globalInjection: true,
         warnHtmlMessage: false,
+        fallbackWarn: false,
+        missingWarn: false,
         messages: {
             'zh-CN': zhlang,
             'en-US': enlang,

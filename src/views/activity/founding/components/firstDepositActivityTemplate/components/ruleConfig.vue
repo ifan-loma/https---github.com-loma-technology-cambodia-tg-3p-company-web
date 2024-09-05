@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NInputNumber, NSelect, FormRules } from 'naive-ui';
     import { useCustomForm } from '@/hooks';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
@@ -57,7 +57,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -66,7 +66,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -75,7 +75,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
         },
     ];
@@ -93,7 +93,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.amount} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -102,7 +102,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.ratio} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
             },
         },
         {
@@ -111,7 +111,7 @@
             width: 200,
             align: 'center',
             render(row: any) {
-                return <NInputNumber v-model:value={row.magnification} show-button={false}></NInputNumber>;
+                return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
         },
     ];

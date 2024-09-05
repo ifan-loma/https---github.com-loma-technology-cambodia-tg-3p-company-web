@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLangStore } from '@/store';
-    import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
-    import addEditModal from './component/addEditModal.vue';
+import { useCustomForm, useParams } from '@/hooks';
+import { useLangStore } from '@/store';
+import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
+import addEditModal from './component/addEditModal.vue';
 
     interface Props {
         curItemdetail: any;
@@ -202,7 +202,7 @@
             <n-grid :cols="24" :x-gap="12" class="mt-20">
                 <n-form-item-gi :span="10" :label="$t('free_spin_bonus')" :required="true" path="freeLotteryRatio">
                     <n-input-group>
-                        <n-input-number v-model:value="params.freeLotteryRatio" clearable />
+                        <n-input-number v-model:value="params.freeLotteryRatio" clearable min="0"/>
                         <n-input-group-label>{{ $t('times') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>

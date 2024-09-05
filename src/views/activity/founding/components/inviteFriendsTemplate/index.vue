@@ -58,7 +58,7 @@
         { name: 'content', label: t('content_configuration'), content: contentConfig },
     ];
 
-    const updateData = (data, tabName) => {
+    const updateData = (data: any, tabName: any) => {
         tabData.value[tabName] = data;
     };
 
