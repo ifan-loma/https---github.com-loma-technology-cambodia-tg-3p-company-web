@@ -57,14 +57,14 @@
         const dynamicColumns = langStore.getlanguageLabel?.map((item: any) => {
             return {
                 title: t(item.languageName) + ' ' + t('title'),
-                key: item.langCode,
+                key: item.language,
                 align: 'center',
                 width: 150,
                 ellipsis: {
                     tooltip: true,
                 },
                 render(row: any) {
-                    const languageDetails = row.awardNames.find(detail => detail.language === item.langCode);
+                    const languageDetails = row.awardNames.find(detail => detail.language === item.languageCode);
                     return <NSpace justify="center">{languageDetails ? languageDetails.detail : '-'}</NSpace>;
                 },
             };
