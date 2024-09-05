@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postBetRecordPage, exportBetRecordReportExport } from '@/api';
+    import { exportBetRecordReportExport, postBetRecordPage } from '@/api';
     import { useList } from '@/hooks';
     import { type DataTableColumns } from 'naive-ui';
 
@@ -38,7 +38,7 @@
         handleupdateRange,
         handleReset,
         handleExporttable,
-    } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
+    } = useList({
         params,
         queryMethod: postBetRecordPage,
         rangeOptions: ['dateStart', 'dateEnd'],
@@ -46,7 +46,7 @@
         exportMethod: exportBetRecordReportExport,
     });
 
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const columns: DataTableColumns = [
         {
             title: t('member_account_'),
             key: 'memberId',
@@ -61,11 +61,13 @@
             title: t('third-party_member'),
             key: 'memberIdThird',
             align: 'center',
+            width: 200,
         },
         {
             title: t('bet_number'),
             key: 'betNo',
             align: 'center',
+            width: 200,
         },
         {
             title: t('game'),
@@ -133,49 +135,52 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="t('member_account_')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberName" />
+                <n-input v-model:value="params.memberName" :placeholder="t('member_account_')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="t('third-party_member')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberNameThird" />
+                <n-input v-model:value="params.memberNameThird" :placeholder="t('third-party_member')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.betNo" />
+                <n-input v-model:value="params.betNo" :placeholder="t('bet_number')" class="!w-160" />
             </n-form-item>
-            <n-form-item :label="t('game')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.gameId" :options="timeList" class="w-160" />
-            </n-form-item>
-            <n-form-item :label="t('status')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.betOrderStatus" :options="timeList" class="w-160" />
-            </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
+
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('date')">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-form-item :label="t('game')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.gameId" :options="timeList" class="w-140" />
+            </n-form-item>
+            <n-form-item :label="t('status')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.betOrderStatus" :options="timeList" class="w-140" />
+            </n-form-item>
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('betting_records'))" v-auth="'export'">
+        </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate />
+            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('betting_records'))">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
                 {{ $t('export') }}
             </n-button>
         </n-space>
+
         <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
