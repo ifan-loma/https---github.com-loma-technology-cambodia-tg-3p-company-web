@@ -33,7 +33,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增存款页签'), t('编辑存款页签')],
+        title: [t('add_new_deposit'), t('edit_deposit')],
     });
 
     const { formRef, submit, validate } = useCustomForm();
@@ -45,14 +45,14 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('页签名称不能为空'),
+                message: t('tab_name_cannot'),
             },
         ],
         pictures: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('请上传正确图片'),
+                message: t('please_upload_a'),
             },
         ],
         sort: [
@@ -60,7 +60,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('排序不能为空'),
+                message: t('sorting_cannot'),
             },
         ],
     };
@@ -69,7 +69,7 @@
         setModalLoading(true);
         try {
             isEdit.value ? await updateDepositTab({ params: params.value }) : await updateDepositTab({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('已保存修改') : t('新增存款页签'), duration: 1000 });
+            window.$notification?.success({ title: isEdit.value ? t('changes_saved') : t('add_new_deposit'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -88,19 +88,19 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('排序')" path="sort">
+            <n-form-item :label="$t('sort')" path="sort">
                 <n-input-number class="w-100%" v-model:value="params.sort" :min="1" :showButton="false" :precision="0" />
             </n-form-item>
-            <n-form-item :label="$t('页签名称')" :required="true" path="pageSignature">
-                <CustomInput v-model:value="params.pageSignature" :placeholder="$t('5~10位字母和数字组合')" />
+            <n-form-item :label="$t('tab_name')" :required="true" path="pageSignature">
+                <CustomInput v-model:value="params.pageSignature" :placeholder="$t('5~10_character')" />
             </n-form-item>
-            <n-form-item :label="$t('角标图片')" path="pictures">
+            <n-form-item :label="$t('badge_image')" path="pictures">
                 <Customupload v-model:src="params.pictures" @finish="validate" :type="1" />
             </n-form-item>
         </CustomForm>
         <n-space vertical align="center">
             <div class="text-12 color-#d03030">
-                {{ $t('支持格式：jpeg/jpg/webp, 且不能超过500kb, 图片建议尺寸：w150 x h150') }}
+                {{ $t('supported_formats:') }}
             </div>
         </n-space>
     </CustomModal>

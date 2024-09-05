@@ -19,9 +19,9 @@
 
     const detailMode = ref(false);
     const STATUS = [
-        { value: '', label: t('全部') },
-        { value: 1, label: t('启用') },
-        { value: 2, label: t('禁用') },
+        { value: '', label: t('all') },
+        { value: 1, label: t('enable') },
+        { value: 2, label: t('disable') },
     ];
     const {
         range,
@@ -45,8 +45,8 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchantAnnouncementConfig,
-                text: '此操作将删除该公告，是否继续',
-                successText: '操作成功',
+                text: t('delete_announcement'),
+                successText: t('operation_successful'),
             },
         ],
         rangeOptions: ['startTime', 'endTime'],
@@ -55,15 +55,15 @@
     const _updateMerchantAnnouncementConfigStatus = async (id: number, status: number) => {
         if (status) {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('此操作将上架该公告，是否继续') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('this_action_will_publish') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                         getData();
                     } finally {
                         dialog.loading = false;
@@ -72,15 +72,15 @@
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('此操作将下架该公告，是否继续') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('this_action_will_unpublish') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                         getData();
                     } finally {
                         dialog.loading = false;
@@ -93,7 +93,7 @@
     const columns = computed(() => {
         const actions = [
             {
-                title: t('语种'),
+                title: t('language'),
                 key: 'title',
                 align: 'center',
                 width: 100,
@@ -102,49 +102,49 @@
                 },
             },
             {
-                title: t('标题'),
+                title: t('title'),
                 key: 'title',
                 align: 'center',
                 width: 200,
             },
             {
-                title: t('状态'),
+                title: t('status'),
                 key: 'status',
                 width: 150,
                 align: 'center',
                 render(row) {
                     return row.isEnabled ? (
                         <NTag round type="success">
-                            {t('上架')}
+                            {t('publish')}
                         </NTag>
                     ) : (
                         <NTag round type="error">
-                            {t('下架')}
+                            {t('off_the')}
                         </NTag>
                     );
                 },
             },
             {
-                title: t('创建时间'),
+                title: t('creation_time'),
                 key: 'createdTime',
                 align: 'center',
                 width: 200,
             },
 
             {
-                title: t('更新时间'),
+                title: t('update_time'),
                 key: 'updatedTime',
                 width: 200,
                 align: 'center',
             },
             {
-                title: t('更新人'),
+                title: t('updater'),
                 key: 'updatedBy',
                 width: 150,
                 align: 'center',
             },
             {
-                title: t('排序'),
+                title: t('sort'),
                 key: 'sort',
                 width: 100,
                 align: 'center',
@@ -153,7 +153,7 @@
                 },
             },
             {
-                title: t('操作'),
+                title: t('operation'),
                 key: 'index',
                 align: 'center',
                 width: 200,
@@ -162,7 +162,7 @@
                     return (
                         <NSpace justify="center">
                             <IconButton
-                                text={t('编辑')}
+                                text={t('edit')}
                                 icon="ant-design:edit-outlined"
                                 type="info"
                                 onClick={() => {
@@ -173,21 +173,21 @@
                             />
                             {row.isEnabled ? (
                                 <IconButton
-                                    text={t('下架')}
+                                    text={t('off_the')}
                                     icon="ant-design:close-circle-filled"
                                     type="error"
                                     onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 0)}
                                 />
                             ) : (
                                 <IconButton
-                                    text={t('上架')}
+                                    text={t('publish')}
                                     icon="ant-design:check-circle-filled"
                                     type="success"
                                     onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 1)}
                                 />
                             )}
                             <IconButton
-                                text={t('删除')}
+                                text={t('delete')}
                                 icon="ant-design:delete-outlined"
                                 type="error"
                                 onClick={() => handleMap.delete(row.id)}
@@ -205,19 +205,19 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('标题')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('title')">
                 <CustomInput v-model:value="params.title" />
             </n-form-item>
 
-            <n-form-item :label="$t('创建时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                 <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
 
@@ -225,13 +225,13 @@
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" v-auth="'query'" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button
                 type="info"
@@ -244,7 +244,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('新增') }}
+                {{ $t('add_new') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

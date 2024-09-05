@@ -11,19 +11,19 @@
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <div class="font-700 mb-15 flex items-center">
             <TheIcon icon="ic:outline-info" class="mr-4"></TheIcon>
-            <div>{{ $t('基本信息') }}</div>
+            <div>{{ $t('basic_information') }}</div>
         </div>
         <baseInfo :curItemdetail="curItemdetail" />
         <n-divider />
         <div class="font-700 mb-15 flex items-center">
             <TheIcon icon="icon-park-outline:funds" class="mr-4"></TheIcon>
-            <div>{{ $t('资金信息') }}</div>
+            <div>{{ $t('fund_information') }}</div>
         </div>
         <fundingInfo :curItemdetail="curItemdetail" />
         <n-divider />
         <div class="font-700 mb-15 flex items-center">
             <TheIcon icon="ep:promotion" class="mr-4"></TheIcon>
-            <div>{{ $t('推广数据') }}</div>
+            <div>{{ $t('promotion_data') }}</div>
         </div>
         <promotionData :curItemdetail="curItemdetail" />
     </CommonPage>

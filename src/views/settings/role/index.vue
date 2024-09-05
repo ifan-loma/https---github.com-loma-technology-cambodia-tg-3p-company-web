@@ -19,46 +19,46 @@
 
     const columns: DataTableColumns<Request_API.roleResult> = [
         {
-            title: t('角色名称'),
+            title: t('role_name'),
             key: 'roleName',
             align: 'center',
             width: 150,
             fixed: 'left',
         },
         {
-            title: t('角色描述'),
+            title: t('role_description'),
             key: 'remarks',
             align: 'center',
             width: 350,
             ellipsis: { tooltip: true },
         },
         {
-            title: t('创建人'),
+            title: t('creator'),
             key: 'createdBy',
             align: 'center',
             width: 150,
         },
         {
-            title: t('创建时间'),
+            title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
             width: 200,
         },
         {
-            title: t('最后操作人'),
+            title: t('last_operator_'),
             key: 'updatedBy',
             align: 'center',
             width: 150,
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
             width: 200,
         },
 
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'operate',
             align: 'center',
             width: 100,
@@ -67,14 +67,14 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('编辑')}
+                            text={t('edit')}
                             icon="ant-design:edit-outlined"
                             type="primary"
                             onClick={() => handleShowModal(rowData)}
                             auth="edit"
                         />
                         <IconButton
-                            text={t('删除')}
+                            text={t('delete')}
                             icon="ant-design:delete-outlined"
                             type="error"
                             onClick={() => handleMap.delete(rowData.id)}
@@ -106,8 +106,8 @@
             {
                 event: 'delete',
                 asyncFunction: deleteRoleById,
-                text: '确定要删除数据吗',
-                successText: '操作成功',
+                text: t('are_you_sure_you_want'),
+                successText: t('operation_successful'),
             },
         ],
     });
@@ -123,26 +123,26 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('角色名称')">
-                <CustomInput type="text" v-model:value="params.name" :placeholder="$t('请输入角色名称')" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('role_name')">
+                <CustomInput type="text" v-model:value="params.name" :placeholder="$t('please_enter_role')" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增角色') }}
+                {{ $t('add_new_role') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />

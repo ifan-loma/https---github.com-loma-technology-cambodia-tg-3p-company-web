@@ -43,7 +43,7 @@
                             smsChannelConfig: item.config,
                         },
                     });
-                    window.$notification?.success({ title: t('保存成功'), duration: 1000 });
+                    window.$notification?.success({ title: t('save_successful'), duration: 1000 });
                     showModal.value = false;
                 } finally {
                     props.dataList[index].loading = false;
@@ -55,7 +55,7 @@
 
 <template>
     <n-drawer v-model:show="showModal" :width="502" placement="right">
-        <n-drawer-content :title="$t('短信通道配置')" closable>
+        <n-drawer-content :title="$t('sms_channel_configuration')" closable>
             <n-card :title="item.name" v-for="(item, index) in dataList" :key="index" class="mb-25">
                 <n-form :ref="(el:any)=>setFormRef(el,index)" :model="dataList[index]">
                     <n-form-item
@@ -65,7 +65,7 @@
                         :path="`config[${i}].paramValue`"
                         :rule="{
                             required: it.isRequire,
-                            message: `${$t('请输入')}${it.paramName}`,
+                            message: `${$t('please_enter')}${it.paramName}`,
                             trigger: ['input', 'blur'],
                         }">
                         <n-input v-model:value="it.paramValue" />
@@ -74,7 +74,7 @@
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-form>
             </n-card>

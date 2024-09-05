@@ -21,27 +21,27 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('金额'),
+            title: t('amount'),
             key: 'amount',
             align: 'center',
         },
         {
-            title: t('最少需要打码量'),
+            title: t('minimum_required'),
             key: 'requiredBetAmount',
             align: 'center',
         },
         {
-            title: t('剩余需要打码量'),
+            title: t('remaining_turnover_required'),
             key: 'remainingBetAmount',
             align: 'center',
         },
         {
-            title: t('已完成打码量'),
+            title: t('completed_turnover'),
             key: 'completeBetAmount',
             align: 'center',
         },
         {
-            title: t('打码倍率'),
+            title: t('turnover_multiplier_'),
             key: 'codingMultiplier',
             align: 'center',
         },

@@ -30,8 +30,8 @@
 
     const rules: FormRules = {
         remark: [
-            { required: true, message: t('请输入IP'), trigger: ['blur', 'input'] },
-            // { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('IP格式不正确'), trigger: 'blur' },
+            { required: true, message: t('please_enter_ip'), trigger: ['blur', 'input'] },
+            // { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('ip_format'), trigger: 'blur' },
         ],
     };
 
@@ -48,7 +48,7 @@
         setModalLoading(true);
         try {
             // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveLoginIp({ params: params.value });
-            // window.$notification?.success({ title: isEdit.value ? t('编辑黑名单') : t('新增黑名单'), duration: 1000 });
+            // window.$notification?.success({ title: isEdit.value ? t('edit_blacklist') : t('add_to'), duration: 1000 });
             // showModal.value = false;
             emit('getData');
         } finally {
@@ -61,14 +61,14 @@
     };
 </script>
 <template>
-    <Modal v-model:show="showModal" class="w-500" :title="t('提交确认')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+    <Modal v-model:show="showModal" class="w-500" :title="t('submit_confirmation')" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('提交审核信息')" path="remark">
+            <n-form-item :label="$t('submit_review')" path="remark">
                 <n-input
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="50"
-                    :placeholder="$t('50字以内')"
+                    :placeholder="$t('within_50')"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,

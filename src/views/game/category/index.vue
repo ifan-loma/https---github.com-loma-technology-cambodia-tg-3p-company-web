@@ -31,8 +31,8 @@
     });
 
     const ISENABLED = {
-        1: t('启用'),
-        2: t('禁用'),
+        1: t('enable'),
+        2: t('disable'),
     };
 
     const ISENABLEDCOLOR = {
@@ -42,14 +42,14 @@
 
     const columns: DataTableColumns<any> = [
         {
-            title: t('排序'),
+            title: t('sort'),
             key: 'categorySort',
             align: 'center',
             width: 60,
             fixed: 'left',
         },
         {
-            title: t('名称'),
+            title: t('name'),
             key: 'categoryName',
             align: 'center',
             render(row) {
@@ -57,7 +57,7 @@
             },
         },
         {
-            title: 'PC' + t('分类图标'),
+            title: 'PC' + t('category_icon'),
             key: 'iconPc',
             align: 'center',
             render(row) {
@@ -71,7 +71,7 @@
             },
         },
         {
-            title: 'APP' + t('分类图标'),
+            title: 'APP' + t('category_icon'),
             key: 'iconApp',
             align: 'center',
             render(row) {
@@ -85,7 +85,7 @@
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             render(row) {
@@ -97,18 +97,18 @@
             },
         },
         {
-            title: t('更新人'),
+            title: t('updater'),
             key: 'updatedBy',
             align: 'center',
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
             width: 170,
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 160,
@@ -117,7 +117,7 @@
                 return (
                     <NSpace justify="center">
                         <NButton type="primary" size="small" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('编辑'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
                         </NButton>
                     </NSpace>
                 );
@@ -129,20 +129,20 @@
 <template>
     <CommonPage>
         <n-space class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('分类名称')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('category_name')">
                 <CustomInput v-model:value="params.categoryName" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'game:gameCategory:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'game:gameCategory:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

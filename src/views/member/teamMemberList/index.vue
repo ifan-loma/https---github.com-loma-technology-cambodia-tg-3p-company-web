@@ -16,9 +16,9 @@
     const { t } = useI18n();
 
     const ACCOUNTSTATUS = [
-        { value: '', label: t('全部') },
-        { value: '1', label: t('正常') },
-        { value: '0', label: t('冻结') },
+        { value: '', label: t('all') },
+        { value: '1', label: t('normal') },
+        { value: '0', label: t('frozen') },
     ];
 
     const params = ref<Request_API.memberListParams>({
@@ -57,38 +57,38 @@
 
     const columns: DataTableColumns<Request_API.memberListRes> = [
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'memberAccount',
             align: 'center',
             width: 180,
         },
         {
-            title: t('推荐人账号'),
+            title: t('referrer_account'),
             key: 'referrer',
             align: 'center',
             width: 140,
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'status',
             align: 'center',
             width: 140,
             render(row: any) {
                 return (
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
-                        {{ checked: () => t('正常'), unchecked: () => t('冻结') }}
+                        {{ checked: () => t('normal'), unchecked: () => t('frozen') }}
                     </NSwitch>
                 );
             },
         },
         {
-            title: t('VIP等级'),
+            title: t('vip_level'),
             key: 'vipLevel',
             align: 'center',
             width: 140,
         },
         {
-            title: t('手机号'),
+            title: t('phone_number'),
             key: 'phoneNumber',
             align: 'center',
             width: 170,
@@ -98,37 +98,37 @@
         },
 
         {
-            title: t('邀请码'),
+            title: t('invitation_code'),
             key: 'inviteCode',
             align: 'center',
             width: 140,
         },
         {
-            title: t('会员余额'),
+            title: t('member_balance'),
             key: 'centerBalance',
             align: 'center',
             width: 140,
         },
         {
-            title: t('可提款金额'),
+            title: t('withdrawable_amount'),
             key: 'withdrawalAmount',
             align: 'center',
             width: 140,
         },
         {
-            title: t('待领取洗码'),
+            title: t('pending_wash'),
             key: 'pendingCashbackAmount',
             align: 'center',
             width: 140,
         },
         {
-            title: t('剩余打码量'),
+            title: t('remaining_betting'),
             key: 'remainingTurnover',
             align: 'center',
             width: 140,
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'operate',
             align: 'center',
             width: 140,
@@ -137,7 +137,7 @@
                 return (
                     <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
                         <NButton size="small" type="primary">
-                            {{ default: () => t('操作'), icon: () => <TheIcon icon="icon-park-solid:down-one" /> }}
+                            {{ default: () => t('operation'), icon: () => <TheIcon icon="icon-park-solid:down-one" /> }}
                         </NButton>
                     </NDropdown>
                 );
@@ -147,37 +147,37 @@
 
     const options = [
         {
-            label: '编辑',
+            label: t('edit'),
             key: 'editOrAdd',
             icon: renderIcon('ep:edit'),
         },
         {
-            label: '查看详情',
+            label: t('view_details'),
             key: 'details',
             icon: renderIcon('clarity:details-line'),
         },
         {
-            label: '打码详情',
+            label: t('betting_details'),
             key: 'coding',
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
-            label: '洗码详情',
+            label: t('turnover_details'),
             key: 'codeClear',
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
-            label: '转移会员',
+            label: t('transfer_member'),
             key: 'transfer',
             icon: renderIcon('solar:square-transfer-horizontal-linear'),
         },
         {
-            label: '重置登录密码',
+            label: t('reset_login'),
             key: 'loginPassword',
             icon: renderIcon('ic:outline-lock-reset'),
         },
         {
-            label: '重置提现密码',
+            label: t('reset_withdrawal_password'),
             key: 'withdrawPassword',
             icon: renderIcon('material-symbols:lock-reset-sharp'),
         },
@@ -211,7 +211,7 @@
     //总计
     const createSummary: DataTableCreateSummary = () => {
         return {
-            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, '总计') },
+            memberAccount: { value: h('span', { style: { fontWeight: 'bold' } }, t('total_')) },
             centerBalance: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.centerBalance) },
             withdrawalAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.withdrawalAmount) },
             pendingCashbackAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.pendingCashbackAmount) },
@@ -223,16 +223,16 @@
     const handleStatus = (row: Request_API.memberListRes) => {
         if (row.status) {
             const dialog = window.$dialog?.error({
-                title: t('提示'),
-                content: t('是否冻结该会员账号') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('is_this_member') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateMemberStatus({ params: { memberId: row.memberId, status: 0 } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -240,16 +240,16 @@
             }) as DialogReactive;
         } else {
             const dialog = window.$dialog?.success({
-                title: t('提示'),
-                content: t('是否启用该会员账号') + '?',
-                positiveText: t('确定'),
-                negativeText: t('取消'),
+                title: t('tip'),
+                content: t('is_this_member_account') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
                 onPositiveClick: async () => {
                     dialog.loading = true;
                     try {
                         await updateMemberStatus({ params: { memberId: row.memberId, status: 1 } });
                         getData();
-                        window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
                     }
@@ -259,9 +259,9 @@
     };
 
     const content = {
-        loginPassword: t('确定重置该账号登录密码') + ' ?',
-        withdrawPassword: t('确定重置此用户提现密码吗') + ' ?',
-        unbindBankCard: t('确定解除该用户银行卡实名') + ' ?',
+        loginPassword: t('are_you_sure_you_want_to_reset') + ' ?',
+        withdrawPassword: t('are_you_sure_you_want_to_reset_this') + ' ?',
+        unbindBankCard: t('are_you_sure_you_want_to_unbind') + ' ?',
     };
 
     const loginPasswordShow = ref(false);
@@ -270,10 +270,10 @@
 
     const handleDialog = (type: string) => {
         const dialog = window.$dialog?.error({
-            title: t('提示'),
+            title: t('tip'),
             content: content[type],
-            positiveText: t('确定'),
-            negativeText: t('取消'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
                 return new Promise(async resolve => {
@@ -313,25 +313,25 @@
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space vertical class="mb-10">
             <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('会员账号')">
-                    <CustomInput v-model:value="params.memberAccount" :placeholder="$t('会员账号')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
+                    <CustomInput v-model:value="params.memberAccount" :placeholder="$t('member_account_')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('状态')">
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                     <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('VIP等级')">
-                    <CustomInput v-model:value="params.vipLevel" :placeholder="$t('VIP等级')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('vip_level')">
+                    <CustomInput v-model:value="params.vipLevel" :placeholder="$t('vip_level')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('推荐人账号')">
-                    <CustomInput v-model:value="params.recommender" :placeholder="$t('推荐人账号')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('referrer_account')">
+                    <CustomInput v-model:value="params.recommender" :placeholder="$t('referrer_account')" class="w-160!" />
                 </n-form-item>
-                <n-form-item :label="$t('注册时间')" label-placement="left" :show-feedback="false">
+                <n-form-item :label="$t('registration_time')" label-placement="left" :show-feedback="false">
                     <n-date-picker
                         v-model:value="range"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
             </n-space>
@@ -342,13 +342,13 @@
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
-                    {{ $t('查询') }}
+                    {{ $t('query') }}
                 </n-button>
                 <n-button @click="handleReset" type="warning" :loading="resetLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:reload-outlined" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
             </n-space>
             <n-space>
@@ -356,13 +356,13 @@
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
-                    {{ $t('新增会员') }}
+                    {{ $t('new_members') }}
                 </n-button>
-                <n-button @click="handleExporttable($t('会员列表'))" type="info" :loading="exportLoading">
+                <n-button @click="handleExporttable($t('member_list'))" type="info" :loading="exportLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" />
                     </template>
-                    {{ $t('导出') }}
+                    {{ $t('export') }}
                 </n-button>
             </n-space>
         </n-space>

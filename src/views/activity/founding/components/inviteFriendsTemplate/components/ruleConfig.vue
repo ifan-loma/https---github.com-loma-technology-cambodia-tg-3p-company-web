@@ -38,11 +38,11 @@
 
     const conditionOptions = ref([
         {
-            label: t('绑定手机号和银行卡'),
+            label: t('bind_mobile'),
             value: 1,
         },
         {
-            label: t('无条件'),
+            label: t('unconditional'),
             value: 2,
         },
     ]);
@@ -89,29 +89,29 @@
     <n-card class="flex-1 p-5 max-w-100% h-100%">
         <CustomForm ref="formRef" :model="params">
             <n-form-item
-                :label="$t('领奖条件')"
+                :label="$t('prize_claim')"
                 path="condition"
                 :rule="{
                     required: true,
-                    message: t('请输入'),
+                    message: t('please_enter'),
                     trigger: ['blur', 'input'],
                     type: 'number',
                 }">
                 <n-select v-model:value="params.condition" :options="conditionOptions" class="w-200"></n-select>
             </n-form-item>
             <n-form-item
-                :label="$t('首存金额')"
+                :label="$t('first_deposit')"
                 :required="true"
                 path="firstDepositAmount"
                 :rule="{
                     required: true,
-                    message: t('请输入'),
+                    message: t('please_enter'),
                     trigger: ['blur', 'input'],
                     type: 'number',
                 }">
                 <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200">
                     <template #suffix>
-                        {{ $t('元') }}
+                        {{ $t('yuan') }}
                     </template>
                 </n-input-number>
             </n-form-item>
@@ -119,11 +119,11 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('邀请人数≥')"
+                    :label="$t('number_of_invitations')"
                     :path="`awardRules[${index}].invitationCstNum`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
@@ -132,11 +132,11 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('邀请礼金(元)')"
+                    :label="$t('invitation_bonus')"
                     :path="`awardRules[${index}].invitationAwardAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
@@ -145,11 +145,11 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('被邀请人礼金(元)')"
+                    :label="$t('invited_person')"
                     :path="`awardRules[${index}].invitedAwardAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
@@ -159,11 +159,11 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('流水(倍)')"
+                    :label="$t('wagering_(times)')"
                     :path="`awardRules[${index}].multiple`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
@@ -172,11 +172,11 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('最高可领取彩金')"
+                    :label="$t('maximum_bonus')"
                     :path="`awardRules[${index}].cellingReceiveAmount`"
                     :rule="{
                         required: true,
-                        message: t('请输入'),
+                        message: t('please_enter'),
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">

@@ -11,7 +11,6 @@ import { basicRoutes } from '@/router/routes';
 import { getIcon, resolvePath } from '@/utils';
 import { cloneDeep } from 'lodash-es';
 import { defineStore } from 'pinia';
-import { i18n } from '~/src/locales';
 import type { RoutesType } from '~/types/router';
 const Layout = () => import('@/layout/index.vue');
 const modulesRoutes = import.meta.glob('/src/views/**/index.vue');
@@ -62,13 +61,13 @@ export const usePermissionStore = defineStore('permissionStore', {
                         const i = modulesRoutesKeys.findIndex(ev => ev.includes((resolvePath('', cur.url) + '/index.vue') as any));
                         obj.component = modulesRoutes[modulesRoutesKeys[i]];
                     }
-                    obj.label = (i18n.global.t as unknown as (key: string) => string)(cur.name);
+                    obj.label = cur.name;
                     obj.key = cur.authorizationId;
                     obj.menuType = cur.menuType;
                     obj.show = cur.visible;
                     obj.icon = getIcon(`ant-design:${cur.iconurl}`);
                     obj.meta.order = cur.sort;
-                    obj.meta.title = (i18n.global.t as unknown as (key: string) => string)(cur.name);
+                    obj.meta.title = cur.name;
                     if (cur.subMenus) {
                         if (cur.menuType === 'P') {
                             obj.meta.permission = cur.subMenus.filter((i: any) => i.menuType === 'B').map((i: any) => i.authorizationId);

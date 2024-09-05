@@ -27,22 +27,27 @@
     const showanchor = ref(false);
 
     const tabs = [
-        { name: 'platform', label: t('平台配置'), content: platformConfig, id: 'platformConfig' },
-        { name: 'memberCard', label: t('会员银行卡配置'), content: memberBankCard, id: 'memberBankCard' },
-        { name: 'codeConfig', label: t('平台打码配置'), content: codeConfig, id: 'codeConfig' },
-        { name: 'promotionConfig', label: t('玩家推广返佣配置'), content: promotionConfig, id: 'promotionConfig' },
-        { name: 'ipWhitelistSwitch', label: t('IP白名单开关'), content: ipWhitelistSwitch, id: 'ipWhitelistSwitch' },
-        { name: 'registrationSwitch', label: t('平台注册开关'), content: registrationSwitch, id: 'registrationSwitch' },
-        { name: 'risk', label: t('平台风险配置'), content: risk, id: 'risk' },
-        { name: 'subordinates', label: t('人人代直属下级最大个数'), content: subordinates, id: 'subordinates' },
-        { name: 'allSwitch', label: t('人人代开关'), content: allSwitch, id: 'allSwitch' },
-        { name: 'bankCardSwitch', label: t('银行卡账户校验开关'), content: bankCardSwitch, id: 'bankCardSwitch' },
-        { name: 'siteSwitch', label: t('站点维护'), content: siteSwitch, id: 'siteSwitch' },
-        { name: 'rechargeSwitch', label: t('上传充值凭证开关'), content: rechargeSwitch, id: 'rechargeSwitch' },
-        { name: 'googleSwitch', label: t('后台登录谷歌验证码开关'), content: googleSwitch, id: 'googleSwitch' },
-        { name: 'frontendRegistrationConfig', label: t('前端注册配置'), content: frontendRegistrationConfig, id: 'frontendRegistrationConfig' },
-        { name: 'frontendLoginConfig', label: t('前端登录配置'), content: frontendLoginConfig, id: 'frontendLoginConfig' },
-        { name: 'venuConfig', label: t('场馆返利比例配置'), content: venueConfig, id: 'venuConfig' },
+        { name: 'platform', label: t('platform_configuration'), content: platformConfig, id: 'platformConfig' },
+        { name: 'memberCard', label: t('member_bank'), content: memberBankCard, id: 'memberBankCard' },
+        { name: 'codeConfig', label: t('platform_betting'), content: codeConfig, id: 'codeConfig' },
+        { name: 'promotionConfig', label: t('player_promotion'), content: promotionConfig, id: 'promotionConfig' },
+        { name: 'ipWhitelistSwitch', label: t('ip_whitelist_switch'), content: ipWhitelistSwitch, id: 'ipWhitelistSwitch' },
+        { name: 'registrationSwitch', label: t('platform_registration'), content: registrationSwitch, id: 'registrationSwitch' },
+        { name: 'risk', label: t('platform_risk'), content: risk, id: 'risk' },
+        { name: 'subordinates', label: t('maximum_number'), content: subordinates, id: 'subordinates' },
+        { name: 'allSwitch', label: t('agent_switch'), content: allSwitch, id: 'allSwitch' },
+        { name: 'bankCardSwitch', label: t('bank_card_account'), content: bankCardSwitch, id: 'bankCardSwitch' },
+        { name: 'siteSwitch', label: t('site_maintenance'), content: siteSwitch, id: 'siteSwitch' },
+        { name: 'rechargeSwitch', label: t('upload_recharge'), content: rechargeSwitch, id: 'rechargeSwitch' },
+        { name: 'googleSwitch', label: t('backend_login'), content: googleSwitch, id: 'googleSwitch' },
+        {
+            name: 'frontendRegistrationConfig',
+            label: t('frontend_registration'),
+            content: frontendRegistrationConfig,
+            id: 'frontendRegistrationConfig',
+        },
+        { name: 'frontendLoginConfig', label: t('frontend_login'), content: frontendLoginConfig, id: 'frontendLoginConfig' },
+        { name: 'venuConfig', label: t('venue_rebate'), content: venueConfig, id: 'venuConfig' },
     ];
 
     const scrollToDiv = id => {

@@ -1,15 +1,16 @@
 <script setup lang="ts">
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
-    import { isUrl } from '@/utils';
+    import { isUrl, renderIcon } from '@/utils';
     import type { GlobalThemeOverrides, MenuInst, MenuOption } from 'naive-ui';
     import { darkTheme } from 'naive-ui';
+    import type { Meta, RouteType } from '~/types/router';
 
+    const { t } = useI18n();
     const router = useRouter();
     const currentRoute = useRoute();
     const permissionStore = usePermissionStore();
     const themeStore = useThemeStore();
     const appStore = useAppStore();
-    const { t } = useI18n();
 
     const themeOverrides: GlobalThemeOverrides = {
         common: {
@@ -31,8 +32,16 @@
     });
 
     const menuOptions = computed(() => {
-        return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.meta.order - b.meta.order);
+        return permissionStore.menus.map(item => getMenuItem(item)).sort((a: any, b: any) => a.order - b.order);
     });
+
+    function resolvePath(basePath: string, path: string) {
+        if (isUrl(path)) return path;
+        return `/${[basePath, path]
+            .filter(path => !!path && path !== '/')
+            .map(path => path.replace(/(^\/)|(\/$)/g, ''))
+            .join('/')}`;
+    }
 
     interface MenuItem {
         label: string;
@@ -40,28 +49,43 @@
         path: string;
         show?: boolean;
         icon: (() => import('vue').VNodeChild) | null;
+        order: number;
         children?: Array<MenuItem>;
-        meta: {};
     }
 
-    function getMenuItem(route: any) {
+    function getMenuItem(route: RouteType, basePath = ''): MenuItem {
         let menuItem: MenuItem = {
-            label: t(route.label),
+            label: t(route.meta?.title as string),
             key: route.name,
-            show: route.show,
-            path: route.path,
-            icon: route.icon,
-            meta: {
-                order: route.meta.order,
-                title: t(route.label),
-            },
+            show: route.isHidden,
+            path: resolvePath(basePath, route.path),
+            icon: getIcon(route.meta),
+            order: route.meta?.order || 0,
         };
 
-        if (route.menuType === 'P') {
+        if (route.name === 'home' || route.name === 'operation') {
             return menuItem;
-        } else {
-            return route;
         }
+        if (route.children && route.children.length >= 1) {
+            menuItem.children = [];
+            route.children.map((item: any) => {
+                menuItem.children?.push({
+                    label: t(item.meta?.title as string),
+                    show: item.isHidden,
+                    key: item.name,
+                    path: item.path,
+                    icon: getIcon(item.meta),
+                    order: item.meta?.order || 0,
+                });
+            });
+            menuItem.children.sort((a, b) => a.order - b.order);
+        }
+        return menuItem;
+    }
+
+    function getIcon(meta?: Meta): (() => import('vue').VNodeChild) | null {
+        if (meta?.icon) return renderIcon(meta.icon, { size: 18 });
+        return renderIcon('ant-design:account-book-filled', { size: 18 });
     }
 
     function handleMenuSelect(key: string, item: MenuOption) {

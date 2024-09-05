@@ -24,38 +24,38 @@
     });
 
     const LOGINTYPE = ref<any>({
-        0: t('注册'),
-        1: t('常规登录'),
+        0: t('register'),
+        1: t('regular_login'),
     });
 
     const columns: DataTableColumns = [
         {
-            title: t('用户名称'),
+            title: t('username_'),
             key: 'userName',
             align: 'center',
         },
         {
-            title: t('设备号'),
+            title: t('device_number'),
             key: 'deviceNumber',
             align: 'center',
         },
         {
-            title: t('IP地址'),
+            title: t('ip_address'),
             key: 'ipAddress',
             align: 'center',
         },
         {
-            title: t('IP地区'),
+            title: t('ip_region'),
             key: 'ipLocation',
             align: 'center',
         },
         {
-            title: t('首次IP登录'),
+            title: t('first_ip'),
             key: 'firstByIp',
             align: 'center',
         },
         {
-            title: t('登录类型'),
+            title: t('login_type'),
             key: 'loginType',
             align: 'center',
             render(row: any) {
@@ -63,12 +63,12 @@
             },
         },
         {
-            title: t('登录时间'),
+            title: t('login_time'),
             key: 'loginTime',
             align: 'center',
         },
         {
-            title: t('注册时间'),
+            title: t('registration_time'),
             key: 'registrationTime',
             align: 'center',
         },
@@ -78,29 +78,29 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('IP地址')">
-                <n-input v-model:value="params.ipAddress" :placeholder="$t('IP地址')" clearable class="!w-160"></n-input>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('ip_address')">
+                <n-input v-model:value="params.ipAddress" :placeholder="$t('ip_address')" clearable class="!w-160"></n-input>
             </n-form-item>
-            <n-form-item :label="$t('登录时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />

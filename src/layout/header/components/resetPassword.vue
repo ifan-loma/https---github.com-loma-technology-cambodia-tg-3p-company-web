@@ -31,34 +31,34 @@
     const rules = computed<any>(() => {
         return {
             oldPassword: [
-                { required: true, message: t('请输入旧密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_enter_the_old'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
-                    message: t('旧密码必须包含 5 至 15 个字母和数字的组合'),
+                    message: t('the_old'),
                     trigger: 'blur',
                 },
             ],
             newPassword: [
-                { required: true, message: t('请输入新密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_enter_a_new'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
-                    message: t('新密码必须包含5至15位字母和数字的组合'),
+                    message: t('the_new_password'),
                     trigger: 'blur',
                 },
                 {
                     validator: (rule: FormItemRule, value: string) => value && value !== params.value.oldPassword,
-                    message: t('新密码与旧密码不能相同'),
+                    message: t('the_new'),
                     trigger: 'input',
                 },
             ],
             confirmPassword: [
-                { required: true, message: t('请确认密码'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_confirm'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
-                    message: t('新密码必须包含5至15位字母和数字的组合'),
+                    message: t('the_new_password'),
                     trigger: 'blur',
                 },
-                { validator: validatePasswordSame, message: t('确认密码必须与新密码保持一致'), trigger: 'input' },
+                { validator: validatePasswordSame, message: t('the_confirmation'), trigger: 'input' },
             ],
         };
     });
@@ -67,7 +67,7 @@
         setModalLoading(true);
         try {
             await putchangePassword({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
         } finally {
             setModalLoading(false);
@@ -81,14 +81,14 @@
 </script>
 
 <template>
-    <CustomModal class="w-500" v-model:show="showModal" :on-after-leave="close" :title="$t('修改密码')" @submit="submit">
+    <CustomModal class="w-500" v-model:show="showModal" :on-after-leave="close" :title="$t('change_password')" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="resetPassword">
-            <n-form-item :label="$t('旧密码')" path="oldPassword">
+            <n-form-item :label="$t('old_password')" path="oldPassword">
                 <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.oldPassword"
-                    :placeholder="$t('请输入旧密码')"
+                    :placeholder="$t('please_enter_the_old')"
                     @keydown.enter="submit"
                     :maxlength="15">
                     <template #prefix>
@@ -96,12 +96,12 @@
                     </template>
                 </CustomInput>
             </n-form-item>
-            <n-form-item :label="$t('新密码')" path="newPassword">
+            <n-form-item :label="$t('new_password')" path="newPassword">
                 <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.newPassword"
-                    :placeholder="$t('5-15个字母和数字')"
+                    :placeholder="$t('5-15_letters')"
                     @keydown.enter="submit"
                     :maxlength="15">
                     <template #prefix>
@@ -109,12 +109,12 @@
                     </template>
                 </CustomInput>
             </n-form-item>
-            <n-form-item :label="$t('确认密码')" path="confirmPassword">
+            <n-form-item :label="$t('confirmation_password')" path="confirmPassword">
                 <CustomInput
                     type="password"
                     show-password-on="click"
                     v-model:value="params.confirmPassword"
-                    :placeholder="$t('5-15个字母和数字')"
+                    :placeholder="$t('5-15_letters')"
                     @keydown.enter="submit"
                     :maxlength="15">
                     <template #prefix>
@@ -129,13 +129,13 @@
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" />
                     </template>
-                    {{ $t('确定') }}
+                    {{ $t('confirm_') }}
                 </n-button>
                 <n-button @click="close" type="warning">
                     <template #icon>
                         <TheIcon icon="ion:ios-close-circle-outline" />
                     </template>
-                    {{ $t('重置') }}
+                    {{ $t('reset') }}
                 </n-button>
             </n-space>
         </template>

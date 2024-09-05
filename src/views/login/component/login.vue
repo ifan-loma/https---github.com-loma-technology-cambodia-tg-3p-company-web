@@ -38,23 +38,23 @@
     const formRef = ref<FormInst | null>(null);
 
     const rules = {
-        username: [{ required: true, message: t('请输入账号'), trigger: ['blur', 'input'] }],
+        username: [{ required: true, message: t('please_enter_account'), trigger: ['blur', 'input'] }],
         merchantCode: [
             {
                 required: true,
-                message: t('请输入商户代码'),
+                message: t('please_enter_merchant'),
                 trigger: ['blur', 'input'],
             },
             {
                 pattern: /^.{6}$/,
-                message: t('商户代码应为6位数字'),
+                message: t('merchant_code_should'),
                 trigger: 'input',
             },
         ],
         password: [
-            { required: true, message: t('请输入密码'), trigger: ['blur', 'input'] },
-            { min: 5, message: t('密码长度不能小于5'), trigger: 'blur' },
-            { max: 15, message: t('密码长度不能大于15'), trigger: 'blur' },
+            { required: true, message: t('please_enter_password'), trigger: ['blur', 'input'] },
+            { min: 5, message: t('password_length'), trigger: 'blur' },
+            { max: 15, message: t('password_length_cannot'), trigger: 'blur' },
         ],
     };
 
@@ -64,7 +64,7 @@
             const res = await userStore.login(loginInfo.value);
             if (!res) {
                 await addDynamicRoutes();
-                window.$notification?.success({ title: t('登录成功'), duration: 1000 });
+                window.$notification?.success({ title: t('login_successful'), duration: 1000 });
                 if (query.redirect) {
                     const path = query.redirect as string;
                     Reflect.deleteProperty(query, 'redirect');
@@ -97,7 +97,7 @@
             <img src="@/assets/images/logo.png" class="w-75" alt="logo" />
             <Motion>
                 <h2 class="text-#999 font-700 my-15">
-                    <TypeIt :options="{ strings: [$t('KK商户管理后台')], cursor: false, speed: 100 }" />
+                    <TypeIt :options="{ strings: [$t('kk_merchant')], cursor: false, speed: 100 }" />
                 </h2>
             </Motion>
         </div>
@@ -107,7 +107,7 @@
                     <n-input
                         v-model:value="loginInfo.username"
                         autofocus
-                        :placeholder="$t('账号')"
+                        :placeholder="$t('account')"
                         :minlength="5"
                         :maxlength="15"
                         @keydown.enter="handleLogin">
@@ -123,7 +123,7 @@
                         v-model:value="loginInfo.password"
                         type="password"
                         show-password-on="click"
-                        :placeholder="$t('密码')"
+                        :placeholder="$t('password')"
                         :minlength="5"
                         :maxlength="15"
                         @keydown.enter="handleLogin">
@@ -138,7 +138,7 @@
                     <n-input
                         v-model:value="loginInfo.merchantCode"
                         autofocus
-                        :placeholder="$t('商户代码')"
+                        :placeholder="$t('merchant_code')"
                         :maxlength="6"
                         @keydown.enter="handleLogin">
                         <template #prefix>
@@ -149,7 +149,7 @@
             </Motion>
             <Motion :delay="250">
                 <n-button class="w-full dark:text-#fff" size="large" type="info" :loading="loading" @click="handleLogin">
-                    {{ $t('登录') }}
+                    {{ $t('login') }}
                 </n-button>
             </Motion>
         </n-form>

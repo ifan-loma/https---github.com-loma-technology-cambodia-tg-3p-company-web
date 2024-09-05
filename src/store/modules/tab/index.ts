@@ -20,7 +20,7 @@ export const useTabStore = defineStore('tab-store', {
             name: 'home',
             fullPath: '/home',
             meta: {
-                title: '首页',
+                title: 'home_page',
                 icon: 'mdi:home',
             },
             scrollPosition: {

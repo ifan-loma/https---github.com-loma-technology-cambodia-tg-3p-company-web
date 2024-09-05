@@ -33,13 +33,13 @@
 
     const columns: DataTableColumns<Request_API.WheelofFortuneStatsRes> = [
         {
-            title: t('日期'),
+            title: t('date'),
             key: 'date',
             align: 'center',
             width: 100,
         },
         {
-            title: t('抽奖人数/次数'),
+            title: t('number_of_lottery'),
             key: 'lotteryPeopleNum',
             align: 'center',
             width: 150,
@@ -48,7 +48,7 @@
             },
         },
         {
-            title: t('免费转人数/次数'),
+            title: t('number_of_free'),
             key: 'freeRotorPeopleNum',
             align: 'center',
             width: 150,
@@ -57,7 +57,7 @@
             },
         },
         {
-            title: t('超级转人数/次数'),
+            title: t('number_of_super'),
             key: 'operated',
             align: 'center',
             width: 150,
@@ -66,31 +66,31 @@
             },
         },
         {
-            title: t('免费转奖金金额'),
+            title: t('amount_of_free'),
             key: 'freeRotorAwardAmount',
             align: 'center',
             width: 150,
         },
         {
-            title: t('超级转会员花费金额'),
+            title: t('amount_spent'),
             key: 'superRotorSpendAmount',
             align: 'center',
             width: 150,
         },
         {
-            title: t('超级转奖金金额'),
+            title: t('amount_of_super'),
             key: 'superRotorAwardAmount',
             align: 'center',
             width: 150,
         },
         {
-            title: t('免费转VIP流水'),
+            title: t('free_transfer'),
             key: 'freeVipAmount',
             align: 'center',
             width: 150,
         },
         {
-            title: t('超级转VIP流水'),
+            title: t('super_transfer'),
             key: 'superVipAmount',
             align: 'center',
             width: 150,
@@ -223,12 +223,12 @@
 
 <template>
     <n-space inline class="my-10">
-        <n-form-item :label="$t('统计时段')" label-placement="left" :show-feedback="false">
+        <n-form-item :label="$t('statistical_period')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
                 type="daterange"
-                :start-placeholder="$t('开始日期')"
-                :end-placeholder="$t('结束日期')"
+                :start-placeholder="$t('start_date')"
+                :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRange" />
         </n-form-item>
 
@@ -236,49 +236,49 @@
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>
-            {{ $t('查询') }}
+            {{ $t('query') }}
         </n-button>
         <n-button @click="_handleReset" type="warning" :loading="resetLoading">
             <template #icon>
                 <TheIcon icon="ant-design:reload-outlined" :size="16" />
             </template>
-            {{ $t('重置') }}
+            {{ $t('reset') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('今日') }}
+            {{ $t('today') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('昨日') }}
+            {{ $t('yesterday') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('本周') }}
+            {{ $t('this_week') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('上周') }}
+            {{ $t('last_week') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('本月') }}
+            {{ $t('this_month') }}
         </n-button>
         <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
             <template #icon>
                 <TheIcon icon="ant-design:contacts-outlined" :size="16" />
             </template>
-            {{ $t('上月') }}
+            {{ $t('last_month') }}
         </n-button>
     </n-space>
     <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />

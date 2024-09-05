@@ -15,9 +15,9 @@
 </script>
 
 <template>
-    <n-divider title-placement="center">{{ $t('主题') }}</n-divider>
+    <n-divider title-placement="center">{{ $t('theme') }}</n-divider>
     <ToggleTheme />
-    <n-divider title-placement="center">{{ $t('菜单主题') }}</n-divider>
+    <n-divider title-placement="center">{{ $t('menu_theme') }}</n-divider>
     <div class="flex justify-between">
         <div
             v-for="color in SIDE_BAR_BG_COLOR_LIST"

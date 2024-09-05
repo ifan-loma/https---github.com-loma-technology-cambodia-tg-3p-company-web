@@ -26,13 +26,13 @@
     });
 
     const BINDSTATUS = ref({
-        0: t('未绑定'),
-        1: t('已绑定'),
+        0: t('unbound'),
+        1: t('bound'),
     });
 
     const DEFAULTOPTION = ref({
-        0: t('否'),
-        1: t('是'),
+        0: t('no'),
+        1: t('yes'),
     });
 
     const STATUSCOLOR = {
@@ -41,22 +41,22 @@
     };
     const columns: DataTableColumns = [
         {
-            title: t('币种'),
+            title: t('currency'),
             key: 'currency',
             align: 'center',
         },
         {
-            title: t('协议'),
+            title: t('protocol'),
             key: 'protocols',
             align: 'center',
         },
         {
-            title: t('虚拟币地址'),
+            title: t('virtual_currency_address'),
             key: 'virtualCoinAddress',
             align: 'center',
         },
         {
-            title: t('绑定状态'),
+            title: t('binding_status'),
             key: 'bindStatus',
             align: 'center',
             render(row: any) {
@@ -68,7 +68,7 @@
             },
         },
         {
-            title: t('是否默认'),
+            title: t('is_default'),
             key: 'defaultOption',
             align: 'center',
             render(row: any) {
@@ -80,7 +80,7 @@
             },
         },
         {
-            title: t('更新时间'),
+            title: t('update_time'),
             key: 'lastUpdateTime',
             align: 'center',
         },

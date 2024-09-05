@@ -30,7 +30,7 @@
 
     const langStore = useLangStore();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增公告'), t('编辑公告')],
+        title: [t('add_announcement'), t('edit_announcement')],
     });
 
     const { formRef, submit } = useCustomForm();
@@ -42,7 +42,7 @@
                 required: true,
                 type: 'number',
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('请输入自然数'),
+                message: t('please_enter_a_natural'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -50,7 +50,7 @@
             {
                 required: true,
                 type: 'number',
-                message: t('请选择发送对象'),
+                message: t('please_select_the_recipient'),
                 trigger: ['change'],
             },
         ],
@@ -58,7 +58,7 @@
             {
                 type: 'number',
                 required: true,
-                message: t('请选择状态'),
+                message: t('please_select_the'),
                 trigger: ['change'],
             },
         ],
@@ -72,7 +72,7 @@
             } else {
                 await createMerchantAnnouncementConfig({ params: params.value });
             }
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -114,9 +114,9 @@
     };
 
     const recipientType = [
-        { value: 0, label: t('全部') },
-        { value: 1, label: t('会员') },
-        { value: 2, label: t('代理') },
+        { value: 0, label: t('all') },
+        { value: 1, label: t('member') },
+        { value: 2, label: t('agent') },
     ];
 
     const readonly = ref(false);
@@ -136,23 +136,23 @@
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-grid>
-                    <n-form-item-gi :span="6" :label="$t('排序')" path="sort">
+                    <n-form-item-gi :span="6" :label="$t('sort')" path="sort">
                         <n-input-number class="w-50%" v-model:value="params.sort" :min="1" :showButton="false" :disabled="detailMode" />
-                        <span class="ml-10 text-#ed1324 text-12">*{{ $t('数值越大越靠前') }}</span>
+                        <span class="ml-10 text-#ed1324 text-12">*{{ $t('the_larger') }}</span>
                     </n-form-item-gi>
-                    <n-form-item-gi :span="6" :label="$t('状态')" path="isEnabled">
+                    <n-form-item-gi :span="6" :label="$t('status')" path="isEnabled">
                         <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :disabled="detailMode">
                             <n-space>
                                 <n-radio :value="1" :checked="Boolean(props.curItemdetail.isEnabled)">
-                                    {{ $t('上架') }}
+                                    {{ $t('publish') }}
                                 </n-radio>
                                 <n-radio :value="0" :checked="Boolean(props.curItemdetail.isEnabled)">
-                                    {{ $t('下架') }}
+                                    {{ $t('off_the') }}
                                 </n-radio>
                             </n-space>
                         </n-radio-group>
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('发送对象')" path="recipientType">
+                    <n-form-item-gi :span="8" :label="$t('recipient')" path="recipientType">
                         <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
                     </n-form-item-gi>
                 </n-grid>
@@ -166,28 +166,28 @@
                             </div>
                         </template>
                         <n-form-item
-                            :label="$t('标题')"
+                            :label="$t('title')"
                             label-placement="top"
                             label-align="left"
                             :required="true"
                             :path="`detailsList[${index}].title`"
                             :rule="{
                                 required: true,
-                                message: `${$t('请输入标题')}`,
+                                message: `${$t('please_enter_the')}`,
                                 trigger: ['input', 'blur'],
                                 type: 'string',
                             }">
-                            <CustomInput v-model:value="item.title" :placeholder="$t('请输入标题')" :disabled="detailMode" />
+                            <CustomInput v-model:value="item.title" :placeholder="$t('please_enter_the')" :disabled="detailMode" />
                         </n-form-item>
                         <n-form-item
-                            :label="$t('内容')"
+                            :label="$t('content')"
                             label-placement="top"
                             label-align="left"
                             :required="true"
                             :path="`detailsList[${index}].content`"
                             :rule="{
                                 required: true,
-                                message: `${$t('请输入内容')}`,
+                                message: `${$t('please_enter_content')}`,
                             }">
                             <CustomEditor :richData="item.content" @getData="value => getEditorData(value, index)" :readonly="readonly" />
                         </n-form-item>

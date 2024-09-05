@@ -21,11 +21,11 @@
     });
 
     const ORDER_STATUS = [
-        { value: '', label: t('全部') },
-        { value: 0, label: t('已出款') },
-        { value: 1, label: t('一审拒绝') },
-        { value: 2, label: t('二审拒绝') },
-        { value: 3, label: t('出款拒绝') },
+        { value: '', label: t('all') },
+        { value: 0, label: t('withdrawn') },
+        { value: 1, label: t('first_review_rejected') },
+        { value: 2, label: t('second_review_rejected') },
+        { value: 3, label: t('withdrawal_rejected') },
     ];
 
     const { loading: firstLoading, setLoading: setFirstLoading } = useLoading();
@@ -43,7 +43,7 @@
 
     const columns: DataTableColumns<Request_API.Fund> = [
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'index',
             align: 'center',
             width: 100,
@@ -51,7 +51,7 @@
                 return (
                     <NSpace justify="center">
                         <IconButton
-                            text={t('查看')}
+                            text={t('view')}
                             auth="details"
                             icon="ant-design:folder-view-outlined"
                             type="warning"
@@ -62,37 +62,37 @@
             },
         },
         {
-            title: t('订单号'),
+            title: t('order_number'),
             key: 'orderNumber',
             align: 'center',
             width: 150,
         },
         {
-            title: t('会员账号'),
+            title: t('member_account_'),
             key: 'account',
             align: 'center',
             width: 150,
         },
         {
-            title: t('会员姓名'),
+            title: t('member_name'),
             key: 'name',
             align: 'center',
             width: 150,
         },
         {
-            title: t('订单状态'),
+            title: t('order_status'),
             key: 'orderStatus',
             align: 'center',
             width: 150,
         },
         {
-            title: t('是否为首提'),
+            title: t('is_this'),
             key: 'isFirstWithdrawal',
             align: 'center',
             width: 150,
         },
         {
-            title: t('提款金额'),
+            title: t('withdrawal_amount'),
             key: 'withdrawalAmount',
             align: 'center',
             width: 150,
@@ -101,7 +101,7 @@
             },
         },
         {
-            title: t('提款金额'),
+            title: t('withdrawal_amount'),
             key: 'withdrawalFee',
             align: 'center',
             width: 150,
@@ -110,69 +110,69 @@
             },
         },
         {
-            title: t('出款渠道'),
+            title: t('withdrawal_channel'),
             key: 'disbursementChannel',
             align: 'center',
             width: 150,
         },
         {
-            title: t('申请时间'),
+            title: t('application_time'),
             key: 'createdAt',
             align: 'center',
             width: 150,
         },
         {
-            title: t('审核人'),
+            title: t('auditor'),
             key: 'auditedBy',
             align: 'center',
             width: 150,
             render(row) {
                 return (
                     <NSpace vertical>
-                        <NText>{t('一审')}:</NText>
-                        <NText>{t('二审')}:</NText>
+                        <NText>{t('first_review')}:</NText>
+                        <NText>{t('second_review')}:</NText>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('审核时间'),
+            title: t('audit_time'),
             key: 'auditedTime',
             align: 'center',
             width: 150,
             render(row) {
                 return (
                     <NSpace vertical>
-                        <NText>{t('一审')}:</NText>
-                        <NText>{t('二审')}:</NText>
+                        <NText>{t('first_review')}:</NText>
+                        <NText>{t('second_review')}:</NText>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('审核用时'),
+            title: t('review_duration'),
             key: 'timeConsumption',
             align: 'center',
             width: 150,
             render(row) {
                 return (
                     <NSpace vertical>
-                        <NText>{t('一审')}:</NText>
-                        <NText>{t('二审')}:</NText>
+                        <NText>{t('first_review')}:</NText>
+                        <NText>{t('second_review')}:</NText>
                     </NSpace>
                 );
             },
         },
         {
-            title: t('备注'),
+            title: t('remarks_'),
             key: 'remark',
             align: 'center',
             width: 150,
             render(row) {
                 return (
                     <NSpace vertical>
-                        <NText>{t('一审')}:</NText>
-                        <NText>{t('二审')}:</NText>
+                        <NText>{t('first_review')}:</NText>
+                        <NText>{t('second_review')}:</NText>
                     </NSpace>
                 );
             },
@@ -208,18 +208,18 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('申请时间')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('application_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="daterange"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('订单号')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('order_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.orderNumber" />
             </n-form-item>
-            <n-form-item :label="$t('会员账号')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('member_account_')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberAccount" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
@@ -229,22 +229,22 @@
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
-                {{ $t('查询') }}
+                {{ $t('query') }}
             </n-button>
             <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
-                {{ $t('重置') }}
+                {{ $t('reset') }}
             </n-button>
         </n-space>
         <n-space class="mb-10">
             <n-space>
                 <n-button type="info" :secondary="params.auditInstance !== 1" @click="getDataList(1)" :loading="firstLoading">
-                    {{ $t('第一审') }}
+                    {{ $t('first_audit') }}
                 </n-button>
                 <n-button type="info" :secondary="params.auditInstance !== 2" @click="getDataList(2)" :loading="secondLoading">
-                    {{ $t('第二审') }}
+                    {{ $t('second_audit') }}
                 </n-button>
             </n-space>
         </n-space>

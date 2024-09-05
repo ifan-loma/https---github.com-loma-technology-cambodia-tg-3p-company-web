@@ -42,19 +42,19 @@
     const { gameVenueList } = useAllGameVenueList();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增'), t('编辑')],
+        title: [t('add_new'), t('edit')],
     });
     const { formRef, submit, validate } = useCustomForm();
     const { params, generateParams, initParams } = useParams<Request_API.saveUpdateadvertisementParans>(initialParams, props);
 
     const jumpTargetList = [
-        { label: t('跳转'), value: true },
-        { label: t('不跳转'), value: false },
+        { label: t('redirect'), value: true },
+        { label: t('do_not'), value: false },
     ];
 
     const timeTypeList = [
-        { label: t('限时'), value: 1 },
-        { label: t('永久'), value: 2 },
+        { label: t('limited_time'), value: 1 },
+        { label: t('permanent'), value: 2 },
     ];
 
     const rules = computed(() => {
@@ -63,21 +63,21 @@
                 {
                     required: true,
                     trigger: ['blur', 'input'],
-                    message: t('请上传图片'),
+                    message: t('please_upload_an'),
                 },
             ],
             carouselName: [
                 {
                     required: true,
                     trigger: ['blur', 'input'],
-                    message: t('请输入轮播图名称'),
+                    message: t('please_enter_the_carousel'),
                 },
             ],
             addedTime: [
                 {
                     required: true,
                     trigger: ['blur', 'input'],
-                    message: t('请输入'),
+                    message: t('please_enter'),
                 },
             ],
             redirectUrl: [
@@ -85,21 +85,21 @@
                     type: [1, 2].includes(params.value.redirectTypeId) ? 'number' : null,
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
-                    message: t('请选择'),
+                    message: t('please_select'),
                 },
             ],
             removedTime: [
                 {
                     required: true,
                     trigger: ['blur', 'input'],
-                    message: t('请输入'),
+                    message: t('please_enter'),
                 },
             ],
             carouselAreaId: [
                 {
                     required: true,
                     trigger: ['blur', 'input'],
-                    message: t('请选择轮播图区域'),
+                    message: t('please_select_the_carousel'),
                     type: 'number',
                 },
             ],
@@ -110,7 +110,7 @@
         setModalLoading(true);
         try {
             await postSaveUpdateAd({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -228,31 +228,31 @@
         @submit="submit"
         @after-leave="afterLeave">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
-            <n-form-item :label="$t('轮播图区域')" path="carouselAreaId">
+            <n-form-item :label="$t('carousel_area')" path="carouselAreaId">
                 <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
             </n-form-item>
-            <n-form-item :label="$t('轮播图名称')" path="carouselName">
-                <CustomInput v-model:value="params.carouselName" :placeholder="$t('请输入')" :maxlength="20" />
+            <n-form-item :label="$t('carousel_name')" path="carouselName">
+                <CustomInput v-model:value="params.carouselName" :placeholder="$t('please_enter')" :maxlength="20" />
             </n-form-item>
-            <n-form-item :label="$t('轮播图时效')" path="timeLimitType">
+            <n-form-item :label="$t('carousel_validity')" path="timeLimitType">
                 <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
                     <n-space>
                         <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('时间')" path="addedTime">
+            <n-form-item :label="$t('time')" path="addedTime">
                 <n-date-picker
                     v-if="params.timeLimitType === 1"
                     v-model:formatted-value="range"
                     type="datetimerange"
                     value-format="yyyy-MM-dd HH:mm:ss"
-                    :start-placeholder="$t('开始日期')"
-                    :end-placeholder="$t('结束日期')"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
                     @update:formatted-value="updaterange" />
                 <n-date-picker v-else v-model:formattedValue="range_addedTime" type="datetime" @update:formatted-value="updaterange2" />
             </n-form-item>
-            <n-form-item :label="$t('是否跳转')" path="isRedirect">
+            <n-form-item :label="$t('is_there')" path="isRedirect">
                 <n-radio-group v-model:value="params.isRedirect" name="isRedirect">
                     <n-space>
                         <n-radio :value="item.value" v-for="item in jumpTargetList" :key="item.value">{{ item.label }}</n-radio>
@@ -260,7 +260,7 @@
                 </n-radio-group>
             </n-form-item>
             <div v-show="params.isRedirect">
-                <n-form-item :label="$t('跳转目标')" path="redirectTypeId">
+                <n-form-item :label="$t('redirect_target')" path="redirectTypeId">
                     <n-select
                         v-model:value="params.redirectTypeId"
                         :options="redirectList"
@@ -269,7 +269,7 @@
                         @update:value="handleRedirectType" />
                 </n-form-item>
                 <n-form-item
-                    :label="params.redirectTypeId === 1 ? $t('游戏') : params.redirectTypeId === 2 ? $t('活动') : $t('URL链接')"
+                    :label="params.redirectTypeId === 1 ? $t('game') : params.redirectTypeId === 2 ? $t('event') : $t('url_link')"
                     path="redirectUrl">
                     <n-select
                         v-if="[1, 2].includes(params.redirectTypeId)"
@@ -288,7 +288,7 @@
                     v-for="(item, index) in params.imageInfos"
                     :rule="{
                         required: true,
-                        message: $t('请上传图片'),
+                        message: $t('please_upload_an'),
                         trigger: ['change'],
                     }"
                     :key="index">
@@ -298,8 +298,8 @@
         </CustomForm>
         <n-space vertical align="center">
             <div class="text-12 color-#d03030">
-                {{ $t('请上传大小不超过1MB格式为png/jpg/jpeg的图片') }}
-                {{ $t('图片大小比例为3:1') }}
+                {{ $t('please_upload_an_image') }}
+                {{ $t('image_size_ratio') }}
             </div>
         </n-space>
     </CustomModal>

@@ -40,47 +40,47 @@
 
     const sideMenu = ref<{ label: string; value: string; countType?: string }[]>([
         {
-            label: t('洗码返水金额计算'),
+            label: t('rebate_amount_calculation'),
             value: 'washbackCalculationOptionsList',
             countType: 'rebateAmountCalculation',
         },
         {
-            label: t('VIP等级流水和金额计算'),
+            label: t('vip_level_flow'),
             value: 'vipLevelTurnoverAmountCalculationOptionsList',
             countType: 'vipLevelCalculation',
         },
         {
-            label: t('洗码金额计算'),
+            label: t('rebate_amount_calculation_'),
             value: 'washAmountCalculationOptionsList',
             countType: 'washAmountCalculation',
         },
         {
-            label: t('人人贷返利计算'),
+            label: t('renren_loan'),
             value: 'renrendaiRebateCalculationOptionsList',
             countType: 'lendingRebateCalculation',
         },
         {
-            label: t('代理返利金额计算'),
+            label: t('agent_rebate'),
             value: 'agentRebateAmountCalculationOptionsList',
             countType: 'agentRebateCalculation',
         },
         {
-            label: t('VIP活动流水计算'),
+            label: t('vip_activity'),
             value: 'vipActivityTurnoverCalculationOptionsList',
             countType: 'vipActivityTurnoverCalculation',
         },
         {
-            label: t('平台盈亏结算计算'),
+            label: t('platform_profit'),
             value: 'platformProfitLossSettlementOptionsList',
             countType: 'platformProfitLossCalculation',
         },
         {
-            label: t('总结算毛利2计算'),
+            label: t('gross_profit'),
             value: 'grossProfitSummary2CalculationOptionsList',
             countType: 'grossProfit2Calculation',
         },
         {
-            label: t('平台返利金额计算'),
+            label: t('platform_rebate'),
             value: 'platformRebateAmountCalculationOptionsList',
             countType: 'platformRebateCalculation',
         },
@@ -136,7 +136,7 @@
                 }
             });
             if (isValid) {
-                window.$message?.error(t('请确认为每个公式选择好计算类型和计算类型'), { duration: 3000 });
+                window.$message?.error(t('please_confirm_to'), { duration: 3000 });
                 return;
             }
 
@@ -150,7 +150,7 @@
             );
             await addCalculationFormulaTable({ params });
             calculationFormula.value[activeMenu.value] = params;
-            window.$message?.success(t('操作成功'), { duration: 1000 });
+            window.$message?.success(t('operation_successful'), { duration: 1000 });
             return;
         } finally {
             setSaveLoading(false);
@@ -188,19 +188,19 @@
                             <template #icon>
                                 <TheIcon icon="ant-design:plus-circle-outlined" />
                             </template>
-                            {{ $t('新增') }}
+                            {{ $t('add_new') }}
                         </n-button>
                         <n-button type="success" @click="saveFormula" :loading="saveLoading" v-auth="'merchantConfig:formulaConfig:confirm'">
                             <template #icon>
                                 <TheIcon icon="ant-design:check-circle-outlined" />
                             </template>
-                            {{ $t('确认') }}
+                            {{ $t('confirm') }}
                         </n-button>
                         <n-button type="warning" @click="resetFormula" v-auth="'merchantConfig:formulaConfig:cancel'">
                             <template #icon>
                                 <TheIcon icon="ant-design:reload-outlined" />
                             </template>
-                            {{ $t('重置') }}
+                            {{ $t('reset') }}
                         </n-button>
                     </n-space>
                     <template v-if="loading">
@@ -208,7 +208,7 @@
                     </template>
                     <template v-else>
                         <div class="flex flex-col gap-20 b-b-s p-20 rounded-20">
-                            <h1 class="text-16">{{ t('计算公式') }}</h1>
+                            <h1 class="text-16">{{ t('calculation_formula') }}</h1>
                             <div v-if="currentFormula.length > 0" class="flex gap-10 items-start flex-wrap">
                                 <div v-for="(formula, index) in currentFormula" class="flex gap-10">
                                     <div class="flex justify-start items-center">
@@ -219,7 +219,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div v-if="currentFormula.length === 0">{{ t('您尚未添加计算公式, 请添加计算公式') }}</div>
+                            <div v-if="currentFormula.length === 0">{{ t('you_have_not') }}</div>
                         </div>
                         <div class="flex items-center gap-x-40 gap-y-20 flex-wrap p-20">
                             <n-space v-for="(item, index) in currentFormula">
@@ -229,14 +229,14 @@
                                         class="w-150"
                                         v-model:value="item.countCode"
                                         :options="calculationFormula.calculationTypeList || []"
-                                        :placeholder="t('请选择计算类型')"
+                                        :placeholder="t('please_select_calculation')"
                                         value-field="countCode"
                                         label-field="countName" />
                                     <n-select
                                         class="w-150"
                                         v-model:value="item.countMethod"
                                         :disabled="currentFormula.length === index + 1"
-                                        :placeholder="t('请选择操作符号')"
+                                        :placeholder="t('please_select_operator')"
                                         :options="calculationFormula.calculationMethodList || []"
                                         value-field="countCode"
                                         label-field="countName" />
@@ -246,7 +246,7 @@
                                         @click="() => removeFormula(index)"
                                         :disabled="currentFormula.length === 1"
                                         v-auth="'merchantConfig:formulaConfig:delete'">
-                                        {{ t('删除') }}
+                                        {{ t('delete') }}
                                     </n-button>
                                 </div>
                             </n-space>

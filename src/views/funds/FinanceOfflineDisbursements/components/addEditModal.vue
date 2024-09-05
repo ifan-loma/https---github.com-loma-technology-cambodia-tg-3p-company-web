@@ -23,7 +23,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('审核'), t('审核')],
+        title: [t('review'), t('review')],
     });
 
     const { formRef, submit } = useCustomForm();
@@ -36,7 +36,7 @@
         setModalLoading(true);
         try {
             // isEdit.value ? await putupdateIP({ params: params.value }) : await postSaveIp({ params: params.value });
-            window.$notification?.success({ title: '操作成功', duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -55,27 +55,27 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('状态')">
+            <n-form-item :label="$t('status')">
                 <n-radio-group v-model:value="params.status" name="status">
                     <n-space>
                         <n-radio :value="1" :checked="props.curItemdetail.id && props.curItemdetail.status == 1 ? true : false">
-                            {{ $t('待出款') }}
+                            {{ $t('pending_withdrawal') }}
                         </n-radio>
                         <n-radio :value="2" :checked="props.curItemdetail.id && props.curItemdetail.status == 2 ? true : false">
-                            {{ $t('出款成功') }}
+                            {{ $t('withdrawal_successful') }}
                         </n-radio>
                         <n-radio :value="3" :checked="props.curItemdetail.id && props.curItemdetail.status == 3 ? true : false">
-                            {{ $t('出款失败') }}
+                            {{ $t('withdrawal_failed') }}
                         </n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('备注')">
+            <n-form-item :label="$t('remarks_')">
                 <n-input
                     type="textarea"
                     v-model:value="params.remark"
                     :maxlength="200"
-                    :placeholder="$t('200字以内')"
+                    :placeholder="$t('within_200')"
                     :autosize="{
                         minRows: 4,
                         maxRows: 6,

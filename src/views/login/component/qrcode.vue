@@ -36,8 +36,8 @@
     const rules = computed<FormRules>(() => {
         return {
             googleCode: [
-                { required: true, message: t('请输入验证码'), trigger: ['blur', 'input'] },
-                { pattern: /^\d{6}$/, message: t('验证码应为 6 位数字'), trigger: 'blur' },
+                { required: true, message: t('please_enter_verification'), trigger: ['blur', 'input'] },
+                { pattern: /^\d{6}$/, message: t('verification_code'), trigger: 'blur' },
             ],
         };
     });
@@ -47,7 +47,7 @@
         try {
             await userStore.twoWayLogin(params.value);
             await addDynamicRoutes();
-            window.$notification?.success({ title: t('登录成功'), duration: 1000 });
+            window.$notification?.success({ title: t('login_successful'), duration: 1000 });
             if (query.redirect) {
                 const path = query.redirect as string;
                 Reflect.deleteProperty(query, 'redirect');
@@ -75,7 +75,7 @@
 <template>
     <div>
         <h2 class="mb-12 text-20 font-bold text-center xl:text-28 enter-x dark:text-#fff">
-            {{ $t('谷歌验证码登录') }}
+            {{ $t('google_verification_code') }}
         </h2>
         <n-form ref="formRef" label-placement="left" :rules="rules" :model="params" class="px-16 enter-x w-full">
             <n-form-item class="f-c-c mb-30" v-show="userStore.qrUrl">
@@ -85,7 +85,7 @@
                 <CustomInput
                     v-model:value="params.googleCode"
                     class="text-16 h-44 f-c-c rounded-8"
-                    :placeholder="$t('请输入6位谷歌验证码')"
+                    :placeholder="$t('please_enter_the_6-digit')"
                     :maxlength="6"
                     @keydown.enter="handleLogin">
                     <template #prefix>
@@ -95,10 +95,10 @@
             </n-form-item>
             <div class="flex justify-between">
                 <n-button class="w-48% rounded-8 text-16 h-44 f-c-c" @click="handleBack">
-                    {{ $t('返回登录') }}
+                    {{ $t('return_to') }}
                 </n-button>
                 <n-button class="w-48% rounded-8 text-16 h-44 f-c-c dark:text-#fff" :loading="loading" type="info" @click="handleLogin">
-                    {{ $t('登录') }}
+                    {{ $t('login') }}
                 </n-button>
             </div>
         </n-form>

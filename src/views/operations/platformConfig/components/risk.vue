@@ -30,14 +30,14 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        registrationMaxNumberAllowed: [{ required: true, message: t('请输入'), trigger: ['blur', 'input'], type: 'number' }],
+        registrationMaxNumberAllowed: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {
         setLoading(true);
         try {
             await postsaveapplicationSetting('PLATFORM_RISK_ALLOCATION')({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
@@ -62,7 +62,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="'IP' + $t('最大注册量')" :required="true" path="registrationMaxNumberAllowed">
+                <n-form-item :label="'IP' + $t('maximum_registration')" :required="true" path="registrationMaxNumberAllowed">
                     <n-input-number v-model:value="params.registrationMaxNumberAllowed" :showButton="false" />
                 </n-form-item>
                 <n-space justify="center">
@@ -70,7 +70,7 @@
                         <template #icon>
                             <TheIcon icon="ant-design:save-outlined" />
                         </template>
-                        {{ $t('保存') }}
+                        {{ $t('save') }}
                     </n-button>
                 </n-space>
             </CustomForm>

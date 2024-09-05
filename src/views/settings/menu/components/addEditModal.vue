@@ -37,40 +37,40 @@
 
     const MENU_OPTIONS = computed(() => [
         {
-            name: t('主类目'),
+            name: t('main_category'),
             id: 0,
             subMenus: props.dataList,
         },
     ]);
 
-    const title = computed(() => (!isEdit.value ? t('新增菜单') : props.curItemdetail.modeltype ? t('添加下级') : t('编辑菜单')));
+    const title = computed(() => (!isEdit.value ? t('add_new_menu') : props.curItemdetail.modeltype ? t('add_submenu') : t('edit_menu')));
 
     const rules = computed<FormRules>(() => {
         return {
             name: {
                 required: true,
                 trigger: ['input', 'blur'],
-                message: t('请输入菜单名称'),
+                message: t('please_enter_menu'),
             },
             authorizationId: {
                 required: true,
                 trigger: ['input', 'blur'],
-                message: t('请输入授权标识'),
+                message: t('please_enter_authorization'),
             },
             url: {
                 required: params.value.menuType !== 'B',
                 trigger: ['input', 'blur'],
-                message: t('请输入链接URL'),
+                message: t('please_enter_link'),
             },
             sort: {
                 type: 'number',
                 required: true,
                 trigger: ['input', 'blur'],
-                message: t('请输入排序数字'),
+                message: t('please_enter_sorting'),
             },
             iconurl: {
                 required: params.value.menuType !== 'B',
-                message: t('请选择图标'),
+                message: t('please_select_an'),
             },
         };
     });
@@ -83,7 +83,7 @@
                 params.value.iconurl = '';
             }
             await postmenuSaveOrUpdate({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
         } finally {
@@ -108,48 +108,48 @@
 <template>
     <CustomModal class="w-600" v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
-            <n-form-item :label="$t('上级菜单名称')">
+            <n-form-item :label="$t('parent_menu')">
                 <n-tree-select v-model:value="params.parentId" :options="MENU_OPTIONS" children-field="subMenus" key-field="id" label-field="name" />
             </n-form-item>
-            <n-form-item :label="$t('菜单类型')">
+            <n-form-item :label="$t('menu_type')">
                 <n-radio-group v-model:value="params.menuType" name="menuType">
                     <n-space>
-                        <n-radio value="C">{{ $t('栏目') }}</n-radio>
-                        <n-radio value="P">{{ $t('页面') }}</n-radio>
-                        <n-radio value="B">{{ $t('按钮') }}</n-radio>
+                        <n-radio value="C">{{ $t('column') }}</n-radio>
+                        <n-radio value="P">{{ $t('page') }}</n-radio>
+                        <n-radio value="B">{{ $t('button') }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('菜单名称')" path="name">
+            <n-form-item :label="$t('menu_name')" path="name">
                 <CustomInput v-model:value="params.name" />
             </n-form-item>
-            <n-form-item :label="$t('链接URL')" path="url" v-show="params.menuType !== 'B'">
+            <n-form-item :label="$t('link_url')" path="url" v-show="params.menuType !== 'B'">
                 <CustomInput v-model:value="params.url" />
             </n-form-item>
-            <n-form-item :label="$t('授权标识')" path="authorizationId">
+            <n-form-item :label="$t('authorization_identifier')" path="authorizationId">
                 <CustomInput v-model:value="params.authorizationId" />
             </n-form-item>
             <n-grid :cols="24" :x-gap="24">
-                <n-form-item-gi :span="12" :label="$t('显示排序')" path="sort">
+                <n-form-item-gi :span="12" :label="$t('display_order')" path="sort">
                     <n-input-number v-model:value="params.sort" :max="99" :min="1" :showButton="false" placeholder="1~99" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('是否显示')" path="visible" v-show="params.menuType !== 'B'">
+                <n-form-item-gi :span="12" :label="$t('is_displayed')" path="visible" v-show="params.menuType !== 'B'">
                     <n-radio-group v-model:value="params.visible" name="visible">
                         <n-space>
-                            <n-radio :value="true">{{ $t('是') }}</n-radio>
-                            <n-radio :value="false">{{ $t('否') }}</n-radio>
+                            <n-radio :value="true">{{ $t('yes') }}</n-radio>
+                            <n-radio :value="false">{{ $t('no') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item-gi>
             </n-grid>
-            <n-form-item :label="$t('菜单图标')" path="iconurl" v-show="params.menuType !== 'B'">
+            <n-form-item :label="$t('menu_icon')" path="iconurl" v-show="params.menuType !== 'B'">
                 <IconPicker v-model:value="params.iconurl" />
             </n-form-item>
-            <n-form-item :label="$t('菜单状态')" path="enabled">
+            <n-form-item :label="$t('menu_status')" path="enabled">
                 <n-radio-group v-model:value="params.isEnabled" name="enabled">
                     <n-space>
-                        <n-radio :value="true">{{ $t('正常') }}</n-radio>
-                        <n-radio :value="false">{{ $t('禁用') }}</n-radio>
+                        <n-radio :value="true">{{ $t('normal') }}</n-radio>
+                        <n-radio :value="false">{{ $t('disable') }}</n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>

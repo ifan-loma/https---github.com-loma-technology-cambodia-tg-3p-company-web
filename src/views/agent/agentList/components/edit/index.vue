@@ -32,17 +32,17 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        proxyModeType: [{ required: true, message: t('代理模型不能为空'), trigger: ['blur', 'input'], type: 'number' }],
-        commissionRatio: [{ required: true, message: t('佣金比例或占成比例不能为空'), trigger: ['blur', 'input'], type: 'number' }],
-        depositAmount: [{ required: true, message: t('押金不能为空'), trigger: ['blur', 'change'], type: 'number' }],
-        proxyRestrictionTiers: [{ required: true, message: t('代理层级不能为空'), trigger: ['blur', 'change'], type: 'number' }],
+        proxyModeType: [{ required: true, message: t('agent_model_cannot'), trigger: ['blur', 'input'], type: 'number' }],
+        commissionRatio: [{ required: true, message: t('commission_rate'), trigger: ['blur', 'input'], type: 'number' }],
+        depositAmount: [{ required: true, message: t('deposit_cannot'), trigger: ['blur', 'change'], type: 'number' }],
+        proxyRestrictionTiers: [{ required: true, message: t('agent_level_cannot'), trigger: ['blur', 'change'], type: 'number' }],
     };
 
     const postData = async () => {
         setModalLoading(true);
         try {
             const { datas } = await addAgent({ params: params.value });
-            window.$notification?.success({ title: t('操作成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
             emit('agentList', datas);
@@ -83,13 +83,13 @@
     <CustomModal
         v-model:show="showModal"
         class="w-450"
-        :title="params.id ? $t('编辑代理') : $t('新增代理')"
+        :title="params.id ? $t('edit_agent') : $t('add_new_agent')"
         :loading="modalLoading"
         :handleInit="handleInit"
         @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item path="agentAccName" :label="t('代理账号')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
-            <n-form-item path="proxyModeType" :label="t('代理模型')">
+            <n-form-item path="agentAccName" :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
+            <n-form-item path="proxyModeType" :label="t('agent_model')">
                 <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
             </n-form-item>
             <n-form-item path="commissionRatio" :label="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
@@ -102,19 +102,19 @@
                     <template #suffix>%</template>
                 </n-input-number>
             </n-form-item>
-            <n-form-item path="proxyRestrictionTiers" :label="t('代理层级')">
-                <n-input-number class="w-100%" :min="0" v-model:value="params.proxyRestrictionTiers" :placeholder="t('代理层级')" clearable />
+            <n-form-item path="proxyRestrictionTiers" :label="t('agent_level')">
+                <n-input-number class="w-100%" :min="0" v-model:value="params.proxyRestrictionTiers" :placeholder="t('agent_level')" clearable />
             </n-form-item>
-            <n-form-item path="depositAmount" :label="t('押金')">
+            <n-form-item path="depositAmount" :label="t('deposit')">
                 <n-input-number
                     class="w-100%"
                     :min="0"
                     v-model:value="params.depositAmount"
-                    :placeholder="t('押金')"
+                    :placeholder="t('deposit')"
                     clearable
                     :show-button="false" />
             </n-form-item>
-            <span class="text-12 color-#ed1324">{{ $t('代理层级：0表示无限级，数字代表层级数') }}</span>
+            <span class="text-12 color-#ed1324">{{ $t('agent_level') }}</span>
         </CustomForm>
     </CustomModal>
 </template>
