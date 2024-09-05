@@ -4,7 +4,6 @@
     import { useLangStore } from '@/store';
     import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
-    import { min } from 'lodash-es';
 
     interface Props {
         curItemdetail: any;
@@ -145,6 +144,8 @@
         } else {
             awardData.value.push(childData);
         }
+        updateParentData();
+        console.log(childData);
     };
     const updateParentData = () => {
         const ruleData = {
