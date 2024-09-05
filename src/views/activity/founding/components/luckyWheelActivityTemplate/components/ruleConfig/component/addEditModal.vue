@@ -92,14 +92,14 @@
         initParams();
         params.value.awardNames = langStore.getlanguageLabel.map(item => {
             return {
-                language: item.languageName,
+                language: item.languageCode,
                 detail: '',
             };
         });
     };
 
     const handleInit = () => {
-        props.curItemdetail.awardType ? generateParams() : handleInitParams();
+        props.curItemdetail.awardType ? handleInitParams() : handleInitParams();
     };
     const prizeType = [
         {
