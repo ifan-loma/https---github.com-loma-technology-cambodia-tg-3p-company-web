@@ -1,19 +1,9 @@
 <script lang="ts" setup>
     import { exportDepositTakePageExport, postDepositTakePage } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
-    import { getToday } from '~/src/utils';
     const { t } = useI18n();
-
-    interface paramsType {
-        date: null;
-        type: number;
-        name: string;
-        min: string;
-        max: string;
-    }
-
-    interface responseType {}
 
     const params = ref<any>({
         pageNum: 1,
@@ -38,7 +28,7 @@
         handleReset,
         handleExporttable,
         handleupdateRange,
-    } = useList<paramsType, responseType>({
+    } = useList({
         params,
         queryMethod: postDepositTakePage,
         totalKey: 'merchantDepositTakeAnyVo',
@@ -204,5 +194,3 @@
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

@@ -360,7 +360,7 @@ const zhlang = {
     user_account: '用户账号',
     formula_list: '公式列表',
     ip_whitelist: 'IP白名单',
-    view_details: '查看详情',
+    view_details: '详情',
     access_games: '接入游戏',
     agent_switch: '人人代开关',
     device_model: '设备型号',

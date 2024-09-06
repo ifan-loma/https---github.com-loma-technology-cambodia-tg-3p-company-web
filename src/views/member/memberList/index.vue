@@ -132,31 +132,29 @@
             title: t('operation'),
             key: 'operate',
             align: 'center',
-            width: 140,
+            width: 220,
             fixed: 'right',
             render(row) {
                 return (
-                    <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
-                        <NButton size="small" type="primary">
-                            {{ default: () => t('operation'), icon: () => <TheIcon icon="icon-park-solid:down-one" /> }}
+                    <NSpace items-center justify="center">
+                        <NButton size="small" text type="primary" onClick={() => handleSelect('editOrAdd', row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
                         </NButton>
-                    </NDropdown>
+                        <NButton size="small" text type="primary" onClick={() => handleSelect('details', row)}>
+                            {{ default: () => t('view_details'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                        </NButton>
+                        <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
+                            <NButton size="small" text type="primary" class="ml-3 mt-[2px]">
+                                {{ default: () => '', icon: () => <TheIcon icon="ep:more-filled" /> }}
+                            </NButton>
+                        </NDropdown>
+                    </NSpace>
                 );
             },
         },
     ];
 
     const options = [
-        {
-            label: t('edit'),
-            key: 'editOrAdd',
-            icon: renderIcon('ep:edit'),
-        },
-        {
-            label: t('view_details'),
-            key: 'details',
-            icon: renderIcon('clarity:details-line'),
-        },
         {
             label: t('betting_details'),
             key: 'coding',

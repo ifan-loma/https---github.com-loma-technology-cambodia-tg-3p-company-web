@@ -103,7 +103,7 @@
                 :pagination="pagination"
                 :data="dataList"
                 @update:checked-row-keys="handleCheck"
-                class="h-[calc(100%-180px)]" />
+                class="h-[calc(100%-200px)]" />
         </n-drawer-content>
     </n-drawer>
 </template>
