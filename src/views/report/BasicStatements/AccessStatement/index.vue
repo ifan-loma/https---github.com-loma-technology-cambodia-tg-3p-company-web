@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+    import { exportDepositTakePageExport, postDepositTakePage } from '@/api';
     import { useList } from '@/hooks';
     import { NButton } from 'naive-ui';
-    import { postDepositTakePage, exportDepositTakePageExport } from '@/api';
+    import { getToday } from '~/src/utils';
     const { t } = useI18n();
 
     interface paramsType {
@@ -17,9 +18,9 @@
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        searchDateStart: '',
-        searchDateEnd: '',
         userType: 0,
+        searchDateStart: getToday().startDate,
+        searchDateEnd: getToday().endDate,
     });
 
     const {
@@ -28,6 +29,7 @@
         total,
         subtotal,
         range,
+        getData,
         searchLoading,
         resetLoading,
         pagination,
@@ -132,38 +134,73 @@
             },
         ];
     };
+
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.searchDateStart = getToday().startDate;
+        params.value.searchDateEnd = getToday().endDate;
+        dateType.value = 1;
+    };
+
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.searchDateStart = timeData[0];
+        params.value.searchDateEnd = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
-                <n-date-picker class="w-320" type="daterange" v-model:value="range" clearable @update:formatted-value="handleupdateRange" />
+                <n-date-picker
+                    v-model:value="range"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery" v-auth="'query'">
+                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
                         {{ $t('query') }}
                     </n-button>
-                    <n-button type="warning" :loading="resetLoading" @click="handleReset" v-auth="'query'">
+                    <n-button type="warning" :loading="resetLoading" @click="_handleReset">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
                         {{ $t('reset') }}
                     </n-button>
-                    <n-button type="default" :loading="exportLoading" @click="handleExporttable($t('access_report'))" v-auth="'export'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:export-outlined" :size="16" />
-                        </template>
-                        {{ $t('export') }}
-                    </n-button>
                 </n-space>
             </n-form-item>
         </n-space>
 
+        <n-space justify="space-between">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
+            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('access_report'))">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" :size="16" />
+                </template>
+                {{ $t('export') }}
+            </n-button>
+        </n-space>
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>

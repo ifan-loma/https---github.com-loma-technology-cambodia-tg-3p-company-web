@@ -1,11 +1,8 @@
-import type { AxiosError, AxiosResponse } from 'axios';
+import { i18n } from '@/locales';
+import { useUserStore } from '@/store';
 import type { AxiosError, AxiosResponse } from 'axios';
 import type { RequestConfig } from '~/types/axios';
 import type { responseType } from '../index';
-import { useUserStore } from '@/store';
-import { useUserStore } from '@/store';
-import { i18n } from '@/locales';
-import { i18n } from '@/locales';
 type ResponseConfig = Omit<AxiosResponse, 'config'> & { config: RequestConfig };
 
 let userStore: ReturnType<typeof useUserStore>;
