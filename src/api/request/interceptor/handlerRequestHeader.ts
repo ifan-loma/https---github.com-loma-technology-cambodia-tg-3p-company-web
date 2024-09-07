@@ -1,13 +1,11 @@
 import type { RequestConfig } from '~/types/axios';
 
-import { useLangStore, useUserStore } from '@/store';
+import { useUserStore, useLangStore } from '@/store';
 
-import { getLocal, stringify } from '@/utils';
+import { getLocal, stringify, encryptLargeData } from '@/utils';
 
 let userStore: ReturnType<typeof useUserStore>;
 let langStore: ReturnType<typeof useLangStore>;
-
-const LOGIN_URL = ['/api-uaa/oauth/validate/2FAValidate', '/api-uaa/oauth/validate/prelogin'];
 
 const handlerRequestHeader = {
     request: {
@@ -24,17 +22,17 @@ const handlerRequestHeader = {
                 config.params = null;
             }
 
-            if (LOGIN_URL.includes(config.url as string)) {
-                config.params = config.data;
-                config.data = null;
+            if (config.encrypt) {
+                config.data = {
+                    data: encryptLargeData(JSON.stringify(config.data)),
+                };
             }
 
             if (config.headers) {
                 config.headers.authorization = userStore.getJWT ? `${userStore.getJWT}` : 'basic d2ViQXBwOndlYkFwcA==';
-                config.headers['accept-language'] = getLocal('language');
+                config.headers['accept-language'] = langStore.getLanguage || getLocal('language');
+                config.headers.Encryption = config.encrypt ? 'Y' : '';
             }
-
-            if (config.isExport) config.responseType = 'blob';
 
             return config;
         },
