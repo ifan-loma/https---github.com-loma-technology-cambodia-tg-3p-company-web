@@ -184,10 +184,7 @@
         try {
             const { datas } = await queryGameVenueCode();
             gameVenueList.value = datas;
-            gameVenueList.value.unshift({
-                gameVenueName: t('all'),
-                gameVenueCode: '',
-            });
+            params.value.venueCode = datas && datas[0].gameVenueCode;
         } catch (err) {
             console.error(err);
         }
