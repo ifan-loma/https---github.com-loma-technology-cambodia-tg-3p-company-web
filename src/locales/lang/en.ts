@@ -360,7 +360,7 @@ const enlang = {
     user_account: 'User Account',
     formula_list: 'Formula List',
     ip_whitelist: 'IP whitelist',
-    view_details: 'View details',
+    view_details: 'Details',
     access_games: 'Access games',
     agent_switch: 'Agent switch',
     device_model: 'Device model',
