@@ -3,7 +3,6 @@
     import { useList } from '@/hooks';
     import { type DataTableColumns } from 'naive-ui';
     import { getToday } from '~/src/utils';
-
     const { t } = useI18n();
 
     const params = ref<any>({
@@ -13,8 +12,6 @@
         memberNameThird: '', //	第三方会员账号
         betNo: '', //注单号
         venueCode: '', //场馆code
-        gameCategoryId: null, //游戏分类id
-        gameId: null, //游戏id
         betOrderStatus: '', //注单状态 0:已取消,1未结算,2已结算
         searchDateType: '', //1-下注时间 2-结算时间
         dateStart: getToday().startDate,
@@ -214,7 +211,6 @@
             <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.betNo" :placeholder="t('bet_number')" class="!w-160" />
             </n-form-item>
-
             <n-form-item :label="t('场馆code')" label-placement="left" :show-feedback="false">
                 <n-select
                     v-model:value="params.venueCode"
