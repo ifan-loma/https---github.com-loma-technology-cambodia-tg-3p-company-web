@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
 -->
 <script lang="tsx" setup>
-    import { getfindAllGameVenue, queryMemberThirdAccountList } from '@/api';
+    import { queryMerchantGameCode, queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { useLangStore } from '@/store';
@@ -70,10 +70,10 @@
     const getGameList = async () => {
         gameVenueOptions.value = [];
         try {
-            const { datas } = await getfindAllGameVenue({ params: { fixedParams: 1 } });
+            const { datas } = await queryMerchantGameCode();
             datas.forEach((item: any) => {
                 gameVenueOptions.value.push({
-                    label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
+                    label: item.gameVenueName,
                     value: item.gameVenueCode,
                 });
             });
