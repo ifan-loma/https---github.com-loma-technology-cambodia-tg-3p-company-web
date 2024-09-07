@@ -75,7 +75,9 @@ export const usePermissionStore = defineStore('permissionStore', {
                             obj.children = generateRoutes(cur.subMenus).sort((a: any, b: any) => a.meta.order - b.meta.order);
                         }
                     }
-                    pre.push(obj);
+                    if (cur.isEnabled) {
+                        pre.push(obj);
+                    }
                     return pre;
                 }, []);
             };
