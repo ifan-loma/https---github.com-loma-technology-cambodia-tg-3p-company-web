@@ -211,7 +211,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline>
             <n-tabs type="line" animated :on-update:value="change">
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.id" :tab="tab.label"></n-tab-pane>

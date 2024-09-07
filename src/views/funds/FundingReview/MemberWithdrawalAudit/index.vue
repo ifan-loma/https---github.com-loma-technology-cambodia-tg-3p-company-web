@@ -202,7 +202,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('application_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker

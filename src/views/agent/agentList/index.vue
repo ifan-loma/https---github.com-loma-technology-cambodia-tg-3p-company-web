@@ -292,7 +292,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false">
                 <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('agent_account')" />

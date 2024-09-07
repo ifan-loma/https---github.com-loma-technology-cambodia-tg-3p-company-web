@@ -103,7 +103,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('member_username')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.kkUserName" :placeholder="$t('member_username')" />

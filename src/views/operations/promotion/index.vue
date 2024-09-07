@@ -103,7 +103,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-form inline :model="params">
             <n-form-item :label="$t('promotion_link')" path="inviteLink" label-placement="left">
                 <n-input v-model:value="params.inviteLink" />
