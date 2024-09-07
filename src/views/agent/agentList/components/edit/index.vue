@@ -114,7 +114,6 @@
                     clearable
                     :show-button="false" />
             </n-form-item>
-            <span class="text-12 color-#ed1324">{{ $t('agent_level') }}</span>
         </CustomForm>
     </CustomModal>
 </template>
