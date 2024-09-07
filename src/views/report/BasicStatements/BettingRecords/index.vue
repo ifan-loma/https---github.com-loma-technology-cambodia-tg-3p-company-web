@@ -13,7 +13,7 @@
         betNo: '', //注单号
         venueCode: '', //场馆code
         betOrderStatus: '', //注单状态 0:已取消,1未结算,2已结算
-        searchDateType: '', //1-下注时间 2-结算时间
+        searchDateType: 1, //1-下注时间 2-结算时间
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
     });
@@ -60,10 +60,6 @@
     ]);
 
     const dateTypeOption = ref([
-        {
-            label: t('all'),
-            value: '',
-        },
         {
             label: t('下注时间'),
             value: 1,
