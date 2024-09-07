@@ -81,7 +81,7 @@
     };
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
         <bindModel v-model:show="bindShow" :propsData="propsData" @getData="getData" />
     </CommonPage>

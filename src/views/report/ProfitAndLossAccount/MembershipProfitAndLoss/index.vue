@@ -195,7 +195,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space class="mb-10" :model="params" label-placement="left" inline>
             <n-form-item :label="$t('bet_slip')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">

@@ -71,7 +71,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex">
         <div class="flex">
             <div class="flex-1">
                 <n-space inline ref="target">
