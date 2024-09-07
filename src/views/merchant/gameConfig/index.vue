@@ -117,7 +117,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-layout has-sider>
             <n-layout-sider
                 :collapsed-width="0"

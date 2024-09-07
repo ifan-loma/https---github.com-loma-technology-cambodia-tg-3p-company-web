@@ -33,7 +33,7 @@
     );
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10" v-if="acitvitiesList.length">
             <n-tabs type="line" animated>
                 <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">

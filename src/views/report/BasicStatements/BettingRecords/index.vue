@@ -203,7 +203,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="t('member_account_')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberName" :placeholder="t('member_account_')" class="!w-160" />

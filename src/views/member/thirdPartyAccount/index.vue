@@ -7,7 +7,7 @@
  * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
 -->
 <script lang="tsx" setup>
-    import { getfindAllGameVenue, queryMemberThirdAccountList } from '@/api';
+    import { queryMerchantGameCode, queryMemberThirdAccountList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { useLangStore } from '@/store';
@@ -70,10 +70,10 @@
     const getGameList = async () => {
         gameVenueOptions.value = [];
         try {
-            const { datas } = await getfindAllGameVenue({ params: { fixedParams: 1 } });
+            const { datas } = await queryMerchantGameCode();
             datas.forEach((item: any) => {
                 gameVenueOptions.value.push({
-                    label: lang === 'zh' ? item.gameVenueNameCn : item.gameVenueNameEn,
+                    label: item.gameVenueCode,
                     value: item.gameVenueCode,
                 });
             });
@@ -103,7 +103,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('member_username')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.kkUserName" :placeholder="$t('member_username')" />

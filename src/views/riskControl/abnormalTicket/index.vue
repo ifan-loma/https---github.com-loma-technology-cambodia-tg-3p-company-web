@@ -207,7 +207,7 @@
     ];
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
                 <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('please_enter')" />

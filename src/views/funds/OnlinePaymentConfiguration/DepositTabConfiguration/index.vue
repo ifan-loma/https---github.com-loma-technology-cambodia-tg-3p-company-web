@@ -139,7 +139,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
     </CommonPage>
