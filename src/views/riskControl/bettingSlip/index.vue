@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { getfindAllMerchant, postqueryGameListBasedonVenue, reportBetRecordPage } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -19,7 +19,7 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
         searchDateType: 1, //1-下注时间 2-结算时间
         dateStart: '', //时间-起始
         dateEnd: '', //时间-结束
-        venueId:""
+        venueId: '',
     });
 
     const { tableLoading, dataList, searchLoading, resetLoading, total, range, pagination, handleQuery, handleReset, handleupdateRange } = useList({
@@ -200,7 +200,7 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     });
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
                 <n-input v-model:value="params.memberName" :placeholder="$t('member_account_')" class="w-140" />

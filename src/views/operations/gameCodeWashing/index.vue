@@ -108,7 +108,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space vertical class="mb-10">
             <n-space>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('game_venue')">

@@ -153,7 +153,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -182,7 +182,7 @@
             </n-form-item>
         </n-space>
 
-        <n-space justify="space-between">
+        <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('access_report'))">
                 <template #icon>

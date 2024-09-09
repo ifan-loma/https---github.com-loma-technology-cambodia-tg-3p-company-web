@@ -141,7 +141,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space justify="space-between" align="center" class="mb-10">
             <n-h2 class="font-bold m-0">{{ t('member_manual_adjustment') }}</n-h2>
             <n-space>

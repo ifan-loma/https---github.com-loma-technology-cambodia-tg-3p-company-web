@@ -1,30 +1,22 @@
 <script lang="tsx" setup>
-    import { exportBetRecordReportExport, postBetRecordPage } from '@/api';
+    import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
     import { useList } from '@/hooks';
     import { type DataTableColumns } from 'naive-ui';
     import { getToday } from '~/src/utils';
-
     const { t } = useI18n();
 
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
-        memberName: '',
-        memberNameThird: '',
-        betNo: '',
-        venueCode: 'AG',
-        gameCategoryId: null,
-        gameId: null,
-        betOrderStatus: null,
-        searchDateType: null,
+        memberName: '', //会员账号
+        memberNameThird: '', //	第三方会员账号
+        betNo: '', //注单号
+        venueCode: '', //场馆code
+        betOrderStatus: '', //注单状态 0:已取消,1未结算,2已结算
+        searchDateType: 1, //1-下注时间 2-结算时间
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
     });
-
-    const timeList = [t('all'), t('baccarat'), t('dragon_tiger'), t('niu_niu')].map(v => ({
-        label: v,
-        value: v,
-    }));
 
     const {
         range,
@@ -47,6 +39,36 @@
         totalKey: 'gameBetStatisticsVo',
         exportMethod: exportBetRecordReportExport,
     });
+
+    const statusOption = ref([
+        {
+            label: t('all'),
+            value: '',
+        },
+        {
+            label: t('已取消'),
+            value: 0,
+        },
+        {
+            label: t('未结算'),
+            value: 1,
+        },
+        {
+            label: t('已结算'),
+            value: 2,
+        },
+    ]);
+
+    const dateTypeOption = ref([
+        {
+            label: t('下注时间'),
+            value: 1,
+        },
+        {
+            label: t('结算时间'),
+            value: 2,
+        },
+    ]);
 
     const columns: DataTableColumns = [
         {
@@ -153,14 +175,25 @@
         getData();
     };
 
+    const gameVenueList = ref<any[]>([]);
+    const getGameVenueCodeList = async () => {
+        try {
+            const { datas } = await queryGameVenueCode();
+            gameVenueList.value = datas;
+            params.value.venueCode = datas && datas[0].gameVenueCode;
+        } catch (err) {
+            console.error(err);
+        }
+    };
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
+        getGameVenueCodeList();
     });
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="t('member_account_')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberName" :placeholder="t('member_account_')" class="!w-160" />
@@ -171,6 +204,20 @@
             <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.betNo" :placeholder="t('bet_number')" class="!w-160" />
             </n-form-item>
+            <n-form-item :label="t('场馆code')" label-placement="left" :show-feedback="false">
+                <n-select
+                    v-model:value="params.venueCode"
+                    label-field="gameVenueCode"
+                    value-field="gameVenueCode"
+                    :options="gameVenueList"
+                    class="w-160" />
+            </n-form-item>
+            <n-form-item :label="t('注单状态')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.betOrderStatus" :options="statusOption" class="w-160" />
+            </n-form-item>
+            <n-form-item :label="t('日期类型')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.searchDateType" :options="dateTypeOption" class="w-160" />
+            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('date')">
                 <n-date-picker
                     v-model:value="range"
@@ -179,12 +226,6 @@
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
-            </n-form-item>
-            <n-form-item :label="t('game')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.gameId" :options="timeList" class="w-140" />
-            </n-form-item>
-            <n-form-item :label="t('status')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.betOrderStatus" :options="timeList" class="w-140" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
