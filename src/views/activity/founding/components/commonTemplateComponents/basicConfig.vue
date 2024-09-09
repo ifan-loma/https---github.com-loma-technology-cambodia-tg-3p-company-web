@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-    import { useCustomForm } from '@/hooks';
+    import { useCustomForm, useLangLabel } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
-    import { type FormRules, type NDatePicker } from 'naive-ui';
+    import { type FormRules } from 'naive-ui';
     import { queryLangeageList } from '~/src/api';
     interface Props {
         curItemdetail: any;
@@ -10,7 +10,7 @@
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const languageList = ref<any[]>([]);
+    const { languageList } = useLangLabel();
 
     const props = withDefaults(defineProps<Props>(), {
         curItemdetail: () => ({}),
@@ -202,16 +202,16 @@
         }
     };
 
-    onMounted(async () => {
-        try {
-            const { datas } = await queryLangeageList({});
-            languageList.value = datas || [];
+    watch(
+        () => languageList.value,
+        () => {
             generateParams();
             generateParamsArray();
-        } catch (err) {
-            console.error(err);
-        }
-    });
+        },
+        {
+            immediate: true,
+        },
+    );
 </script>
 
 <template>

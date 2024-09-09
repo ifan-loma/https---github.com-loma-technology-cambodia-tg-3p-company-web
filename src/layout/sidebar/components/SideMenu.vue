@@ -1,8 +1,7 @@
-<script setup lang="ts">
+<script setup lang="tsx">
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
     import { isUrl } from '@/utils';
-    import type { GlobalThemeOverrides, MenuInst, MenuOption } from 'naive-ui';
-    import { darkTheme } from 'naive-ui';
+    import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -11,20 +10,9 @@
     const themeStore = useThemeStore();
     const appStore = useAppStore();
 
-    const themeOverrides: GlobalThemeOverrides = {
-        common: {
-            primaryColor: '#fff',
-        },
-    };
-
-    const whitethemeOverrides: GlobalThemeOverrides = {
-        common: {
-            primaryColor: '#0960bd',
-        },
-    };
-
     const menu = ref<MenuInst>();
 
+    const theme = ref(true);
     watch(currentRoute, async () => {
         await nextTick();
         menu.value?.showOption();
@@ -32,8 +20,18 @@
 
     let menuItem = ref<any[]>([]);
     const menuOptions = computed(() => {
-        return getMenuItem(permissionStore.menus, menuItem.value);
+        return getMenuItem(permissionStore.menus || [], menuItem.value);
     });
+
+    interface MenuItem {
+        label: string;
+        key: string;
+        path: string;
+        show?: boolean;
+        icon: (() => import('vue').VNodeChild) | null;
+        order: number;
+        children?: Array<MenuItem>;
+    }
 
     interface MenuItem {
         label: string;
@@ -49,7 +47,7 @@
         routes.forEach((route: any, index: number) => {
             if (route.menuType === 'P') {
                 menuItem.push({
-                    label: t(route.meta?.title as string),
+                    label: () => <NEllipsis>{{ default: () => t(route.meta?.title as string) }}</NEllipsis>,
                     key: route.name,
                     show: route.show,
                     path: route.path,
@@ -58,7 +56,7 @@
                 });
             } else {
                 menuItem.push({
-                    label: t(route.meta?.title as string),
+                    label: () => <NEllipsis>{{ default: () => t(route.meta?.title as string) }}</NEllipsis>,
                     key: route.name,
                     show: route.show,
                     path: route.path,
@@ -66,7 +64,7 @@
                     order: route.meta?.order,
                     children: [],
                 });
-                getMenuItem(route.children, menuItem[index].children);
+                getMenuItem(route.children || [], menuItem[index].children);
             }
         });
         return menuItem.sort((a: any, b: any) => a.order - b.order);
@@ -87,15 +85,11 @@
 </script>
 
 <template>
-    <n-config-provider
-        :theme-overrides="themeStore.menuBgColor !== '#ffffff' ? themeOverrides : whitethemeOverrides"
-        :theme="themeStore.darkMode ? darkTheme : themeStore.menuBgColor !== '#ffffff' ? darkTheme : null">
+    <n-config-provider :theme="theme ? darkTheme : null">
         <n-menu
             ref="menu"
-            class="side-menu"
             accordion
             :indent="18"
-            :class="{ menuBgColor: themeStore.menuBgColor !== '#ffffff' }"
             :collapsed-icon-size="22"
             :collapsed-width="64"
             :options="(menuOptions as any)"
@@ -103,49 +97,23 @@
             @update:value="handleMenuSelect" />
     </n-config-provider>
 </template>
-
-<style lang="scss">
-    .side-menu:not(.n-menu--collapsed) {
-        .n-menu-item-content {
-            &::before {
-                left: 5px;
-                right: 5px;
-            }
-            &.n-menu-item-content--selected,
-            &:hover {
-                &::before {
-                    border-left: 4px solid #0960bd;
-                }
-            }
-        }
+<style lang="scss" scoped>
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected::before) {
+        background-color: var(--n-item-text-color-active) !important;
     }
-
-    .menuBgColor {
-        .n-menu-item-content {
-            &::before {
-                left: 5px;
-                right: 5px;
-            }
-
-            .n-menu-item-content__icon,
-            .n-menu-item-content-header {
-                color: #ffffffb3;
-            }
-
-            .n-menu-item-content-header {
-                transition: none !important;
-            }
-            &.n-menu-item-content--selected {
-                &::before {
-                    transition: none !important;
-                    background-color: #0960bd !important;
-                }
-            }
-            &:hover {
-                &::before {
-                    border-left: none !important;
-                }
-            }
-        }
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected .n-menu-item-content-header) {
+        color: #ffffff !important;
+    }
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected .n-menu-item-content__icon) {
+        color: #ffffff !important;
+    }
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content-header) {
+        color: #ffffff !important;
+    }
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content__icon) {
+        color: #ffffff !important;
+    }
+    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content__arrow) {
+        color: #ffffff !important;
     }
 </style>
