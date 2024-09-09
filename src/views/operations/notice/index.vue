@@ -208,7 +208,6 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('title')">
                 <CustomInput v-model:value="params.title" />
             </n-form-item>
-
             <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"

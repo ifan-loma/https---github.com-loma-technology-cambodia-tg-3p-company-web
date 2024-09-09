@@ -558,7 +558,7 @@ const zhlang = {
     number_of_free: '免费转人数/次数',
     disable_google: '关闭谷歌验证码',
     bonus_wagering: '奖金打码倍率 （倍）',
-    upgrade_reward: '升级奖励打码倍率',
+    Upgrade_bonus_turnover_multiplier: '增加奖金营业额乘数',
     'login_expired,': '登录失效, 请重新登录',
     vip_level_flow: 'VIP等级流水和金额计算',
     recent_deposit: '近期存提款信息',
@@ -1193,6 +1193,8 @@ const zhlang = {
     菜单管理: '菜单管理',
     角色管理: '角色管理',
     账户管理: '账户管理',
+    VIP_level_name: 'VIP等级名称',
+    This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续?',
 };
 
 export { zhlang };
