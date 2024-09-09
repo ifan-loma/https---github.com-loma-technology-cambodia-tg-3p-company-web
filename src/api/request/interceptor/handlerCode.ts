@@ -33,7 +33,10 @@ const handleCode = {
             if (code !== 0) {
                 const { noNeedTip } = response.config as RequestConfig;
                 if (code === 401) {
-                    useModal().destroyAll();
+                    if (useModal()) {
+                        useModal().destroyAll();
+                    }
+
                     window.$message?.error((i18n.global as any).t('login_expired,'));
                     userStore.logout();
                 } else {
@@ -48,7 +51,10 @@ const handleCode = {
             const { message, config, response } = error;
             const { noNeedTip } = config as RequestConfig;
             if (error.response?.status === 401) {
-                useModal().destroyAll();
+                if (useModal()) {
+                    useModal().destroyAll();
+                }
+
                 window.$message?.error((i18n.global as any).t('login_expired,'));
                 userStore.logout();
             } else if (error.response?.status === 502) {
