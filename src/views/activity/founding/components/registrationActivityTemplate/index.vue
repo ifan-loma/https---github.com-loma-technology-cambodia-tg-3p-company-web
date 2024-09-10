@@ -5,13 +5,14 @@
     import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
     const { loading, setLoading } = useLoading();
     const { t } = useI18n();
-    const router = useRouter();
-    const route = useRoute();
-    defineProps<{
-        languageList: any;
-    }>();
 
-    const id = ref(route.query.id || '');
+    const props = defineProps<{
+        languageList: any;
+        activeType: string;
+        activeId: string;
+    }>();
+    const id = ref(props.activeId || '');
+
     const tabRef = ref<any>();
     const activityNo = ref('');
     const tabData = ref({
@@ -81,7 +82,6 @@
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
-                router.push({ name: 'ActivityList' });
             } finally {
                 setLoading(false);
             }
