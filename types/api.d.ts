@@ -2145,16 +2145,12 @@ declare namespace Request_API {
     interface FormulaRes {
         calculationMethodList: Formula[];
         calculationTypeList: Formula[];
+        calculateTitleList: Formula[];
         validAmountOptionsList: Formula[];
         formulaFieldMappingVo: Formula[];
-        washbackCalculationOptionsList: Formula[];
-        vipLevelTurnoverAmountCalculationOptionsList: Formula[];
-        renrendaiRebateCalculationOptionsList: Formula[];
-        agentRebateAmountCalculationOptionsList: Formula[];
-        vipActivityTurnoverCalculationOptionsList: Formula[];
-        platformProfitLossSettlementOptionsList: Formula[];
-        grossProfitSummary2CalculationOptionsList: Formula[];
-        platformRebateAmountCalculationOptionsList: Formula[];
+        stringListMap: {
+            [key: string]: Formula[];
+        };
     }
 
     interface viewLanguageMappingParams {
