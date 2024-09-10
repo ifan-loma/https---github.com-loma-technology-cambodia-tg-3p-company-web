@@ -1,10 +1,9 @@
 <script lang="ts" setup>
     import { getActivityNumber, getactiveDetail, saveTemplate } from '@/api';
-    import { useAllGameVenueList, useLoading } from '@/hooks';
+    import { useAllGameVenueList } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
     const { gameVenueList } = useAllGameVenueList();
-    const { loading, setLoading } = useLoading();
     const { t } = useI18n();
 
     const props = defineProps<{
@@ -12,6 +11,7 @@
         activeType: string;
         activeId: string;
     }>();
+    const $emit = defineEmits(['updateLoading']);
 
     const id = ref(props.activeId || '');
     const activityNo = ref('');
@@ -79,7 +79,8 @@
     const saveAll = async () => {
         const isVali = await vali();
         if (isVali) {
-            setLoading(true);
+            $emit('updateLoading', true);
+
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
                     return { ...acc, ...tab };
@@ -87,7 +88,7 @@
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             } finally {
-                setLoading(false);
+                $emit('updateLoading', false);
             }
         }
     };
@@ -118,16 +119,14 @@
     };
 
     getData();
+
+    defineExpose({
+        saveAll,
+    });
 </script>
 
 <template>
     <n-space vertical class="mb-10">
-        <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
-            <template #icon>
-                <TheIcon icon="ant-design:check-circle-outlined" />
-            </template>
-            {{ $t('save_all') }}
-        </n-button>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
