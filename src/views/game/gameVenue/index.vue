@@ -65,15 +65,15 @@
                 );
             },
         },
-        {
-            title: t('game_mode'),
-            key: 'gameMode',
-            width: 140,
-            align: 'center',
-            render(row: any) {
-                return GAMEMODE[row.gameMode];
-            },
-        },
+        // {
+        //     title: t('game_mode'),
+        //     key: 'gameMode',
+        //     width: 140,
+        //     align: 'center',
+        //     render(row: any) {
+        //         return GAMEMODE[row.gameMode];
+        //     },
+        // },
         {
             title: t('game_name'),
             key: 'gameVenueName',
