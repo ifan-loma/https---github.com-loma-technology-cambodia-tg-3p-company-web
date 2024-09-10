@@ -89,7 +89,6 @@
             key: 'gameVenueName',
             width: 140,
             align: 'center',
-            fixed: 'left',
             render(row) {
                 return row.list.find(item => item.languageCode === locale.value)?.gameVenueCode;
             },
