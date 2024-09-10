@@ -10,9 +10,10 @@
         turnoverActivityTemplate,
     } from './components';
 
-    import { useAcitvityList } from '@/hooks';
+    import { useAcitvityList, useLangLabel } from '@/hooks';
 
     const { acitvitiesList } = useAcitvityList();
+    const { languageList } = useLangLabel();
 
     const router = useRoute();
     const activityType = ref(Number(router.query.activityType) || '');
@@ -41,7 +42,7 @@
         <n-space inline class="mb-10" v-if="acitvitiesList.length">
             <n-tabs type="line" animated>
                 <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">
-                    <component :is="COMPONENTS[tab.activityId]"></component>
+                    <component :is="COMPONENTS[tab.activityId]" :languageList="languageList"></component>
                 </n-tab-pane>
             </n-tabs>
         </n-space>

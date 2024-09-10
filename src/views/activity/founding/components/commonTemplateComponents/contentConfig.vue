@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
-    import { queryLangeageList } from '~/src/api';
 
     interface Props {
         curItemdetail: any;
+        languageList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -18,11 +18,9 @@
         emit('update:data', params.value, 'content');
     };
 
-    const languageList = ref<any[]>([]);
-
     const generateParamsArray = () => {
         if (props.curItemdetail?.activeDetails.length > 0) {
-            params.value.activeDetails = languageList.value.map((item: any) => {
+            params.value.activeDetails = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activeDetails.find((curItem: any) => curItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -33,7 +31,7 @@
                 };
             });
         } else {
-            params.value.activeDetails = languageList.value.map((item: any) => {
+            params.value.activeDetails = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
@@ -50,20 +48,14 @@
         validate,
     });
 
-    onMounted(async () => {
-        try {
-            const { datas } = await queryLangeageList({});
-            languageList.value = datas || [];
-            generateParamsArray();
-        } catch (err) {
-            console.error(err);
-        }
-    });
-
     const readonly = ref(false);
     const getEditorData = (val: string, index: number) => {
         params.value.activeDetails[index].detail = val;
     };
+
+    watchEffect(() => {
+        generateParamsArray();
+    });
 </script>
 
 <template>

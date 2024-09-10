@@ -7,6 +7,11 @@
     const { t } = useI18n();
     const router = useRouter();
     const route = useRoute();
+
+    defineProps<{
+        languageList: any;
+    }>();
+
     const id = ref(route.query.id || '');
     const tabRef = ref<any>();
     const activityNo = ref('');
@@ -123,7 +128,12 @@
         </n-button>
         <n-tabs type="line" animated>
             <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
-                <component ref="tabRef" :is="tab.content" :curItemdetail="tabData[tab.name]" @update:data="updateData"></component>
+                <component
+                    ref="tabRef"
+                    :is="tab.content"
+                    :curItemdetail="tabData[tab.name]"
+                    :languageList="languageList"
+                    @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>

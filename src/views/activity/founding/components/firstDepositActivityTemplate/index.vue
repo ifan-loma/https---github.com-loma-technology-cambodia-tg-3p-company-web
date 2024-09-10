@@ -8,8 +8,14 @@
     const { t } = useI18n();
     const router = useRouter();
     const route = useRoute();
+
+    defineProps<{
+        languageList: any;
+    }>();
+
     const id = ref(route.query.id || '');
     const activityNo = ref('');
+
     const PARAMS = {
         basic: {
             activityNumber: '',
@@ -134,6 +140,7 @@
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
+                    :languageList="languageList"
                     :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>

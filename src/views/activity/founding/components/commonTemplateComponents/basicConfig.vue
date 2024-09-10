@@ -1,21 +1,16 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
     import { type FormRules } from 'naive-ui';
-    import { queryLangeageList } from '~/src/api';
-    interface Props {
-        curItemdetail: any;
-    }
+
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const { languageList } = useLangLabel();
-
-    const props = withDefaults(defineProps<Props>(), {
-        curItemdetail: () => ({}),
-        show: false,
-    });
+    const props = defineProps<{
+        curItemdetail: any;
+        languageList: any;
+    }>();
 
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
@@ -163,9 +158,8 @@
 
     //初始化数据
     const generateParamsArray = () => {
-        if (params.value.mainTitleCns.length && params.value.activityNames.length) return;
         if (props.curItemdetail.id) {
-            params.value.mainTitleCns = languageList.value.map((item: any) => {
+            params.value.mainTitleCns = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -175,7 +169,7 @@
                 };
             });
 
-            params.value.activityNames = languageList.value.map((item: any) => {
+            params.value.activityNames = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activityNames?.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -185,14 +179,14 @@
                 };
             });
         } else {
-            params.value.mainTitleCns = languageList.value.map((item: any) => {
+            params.value.mainTitleCns = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
                     detail: '',
                 };
             });
-            params.value.activityNames = languageList.value.map((item: any) => {
+            params.value.activityNames = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
@@ -201,17 +195,10 @@
             });
         }
     };
-
-    watch(
-        () => languageList.value,
-        () => {
-            generateParams();
-            generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
+    watchEffect(() => {
+        generateParams();
+        generateParamsArray();
+    });
 </script>
 
 <template>
