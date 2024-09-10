@@ -555,6 +555,8 @@ const zhlang = {
     is_this_member: '是否冻结该会员账号',
     app_main_image: 'APP主图不能为空',
     app_list_image: 'APP列表图不能为空',
+    pc_main_image: 'PC主图不能为空',
+    pc_list_image: 'PC列表图不能为空',
     number_of_free: '免费转人数/次数',
     disable_google: '关闭谷歌验证码',
     bonus_wagering: '奖金打码倍率 （倍）',

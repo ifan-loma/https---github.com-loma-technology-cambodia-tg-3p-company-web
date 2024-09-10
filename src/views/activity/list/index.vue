@@ -77,7 +77,7 @@
             align: 'center',
             fixed: 'left',
             render(row: any) {
-                return row.activityNames.filter(o => o.language === locale.value)[0].detail;
+                return row.activityNames?.filter(o => o.language === locale.value)[0].detail;
             },
         },
         {
@@ -95,7 +95,7 @@
             width: 150,
             align: 'center',
             render(row: any) {
-                return row.mainTitleCns.filter((o: any) => o.language === locale.value)[0].detail;
+                return row.mainTitleCns?.filter((o: any) => o.language === locale.value)[0].detail;
             },
         },
         {

@@ -151,7 +151,7 @@
                 const { datas } = await postqueryactivitiesList({ params: {} });
                 optionList.value = datas ? datas.data : [];
                 optionList.value.forEach((item: any) => {
-                    item.activeName = item.activityNames.find(i => i.language === locale.value).detail;
+                    item.activeName = item.activityNames?.find(i => i.language === locale.value).detail;
                 });
             } finally {
                 setLoading(false);
@@ -199,6 +199,7 @@
                 });
             }
         });
+        console.log(params.value.imageInfos);
     };
 
     watch(
