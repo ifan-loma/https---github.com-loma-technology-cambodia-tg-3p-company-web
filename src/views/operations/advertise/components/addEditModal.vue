@@ -135,7 +135,6 @@
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
-        getimageInfos();
     };
 
     const handleRedirectType = async (val: number) => {
@@ -170,6 +169,7 @@
 
     const handleInit = () => {
         props.curItemdetail.id ? _generateParams() : handleInitParams();
+        getimageInfos();
     };
 
     const afterLeave = () => {
