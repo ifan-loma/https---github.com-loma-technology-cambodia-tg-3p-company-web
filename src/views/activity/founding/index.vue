@@ -10,13 +10,24 @@
         turnoverActivityTemplate,
     } from './components';
 
-    import { useAcitvityList, useLangLabel } from '@/hooks';
+    import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
 
     const { acitvitiesList } = useAcitvityList();
     const { languageList } = useLangLabel();
 
-    const router = useRoute();
-    const activityType = ref(Number(router.query.activityType) || '');
+    interface Emits {
+        (e: 'update:show', val: boolean): void;
+    }
+
+    const props = defineProps<{
+        show: boolean;
+        activeId: string;
+        activeType: string;
+    }>();
+
+    const emit = defineEmits<Emits>();
+
+    const { showModal } = useCustomModal(props, emit);
 
     const COMPONENTS = ref({
         1: shallowRef(firstDepositActivityTemplate),
@@ -30,21 +41,27 @@
     });
 
     const computedTabs = computed(() => {
-        if (activityType.value) {
-            return acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value));
+        if (props.activeType) {
+            return acitvitiesList.value.filter(tab => tab.activityId === Number(props.activeType));
         } else {
             return acitvitiesList.value;
         }
     });
 </script>
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
-        <n-space inline class="mb-10" v-if="acitvitiesList.length">
-            <n-tabs type="line" animated>
-                <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">
-                    <component :is="COMPONENTS[tab.activityId]" :languageList="languageList"></component>
-                </n-tab-pane>
-            </n-tabs>
-        </n-space>
-    </CommonPage>
+    <n-drawer v-model:show="showModal" :width="1200" placement="right">
+        <n-drawer-content closable :title="$t('merchant_details')">
+            <n-space inline class="mb-10" v-if="acitvitiesList.length">
+                <n-tabs type="line" animated>
+                    <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">
+                        <component
+                            :is="COMPONENTS[tab.activityId]"
+                            :languageList="languageList"
+                            :activeId="activeId"
+                            :activeType="activeType"></component>
+                    </n-tab-pane>
+                </n-tabs>
+            </n-space>
+        </n-drawer-content>
+    </n-drawer>
 </template>
