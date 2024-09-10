@@ -558,7 +558,7 @@ const enlang = {
     number_of_free: 'Number of Free Transfers/Times',
     disable_google: 'Disable Google Verification Code',
     bonus_wagering: 'Bonus Wagering Multiplier (times)',
-    upgrade_reward: 'Upgrade reward betting multiplier',
+    upgrade_reward: 'Upgrade bonus turnover multiplier',
     'login_expired,': 'Login expired, please log in again',
     vip_level_flow: 'VIP Level Flow and Amount Calculation',
     recent_deposit: 'Recent Deposit and Withdrawal Information',
@@ -1195,6 +1195,8 @@ const enlang = {
     菜单管理: 'Menu Management',
     角色管理: 'Role Management',
     账户管理: 'Account Management',
+    VIP_level_name: 'VIP level name',
+    This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue ?',
 };
 
 export { enlang };

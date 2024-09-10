@@ -1,7 +1,8 @@
 <script lang="tsx" setup>
-    import { getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
+    import { deleteVipConfig, getVipManageconfig, updateVipManagementConfig, vipManagementConfigPut } from '@/api';
     import usePermission from '@/hooks/usePermission';
-    import { FormInst, NButton, NInputNumber, NSpace, NSwitch } from 'naive-ui';
+    import { DialogReactive, FormInst, NButton, NInput, NInputNumber, NSpace, NSwitch } from 'naive-ui';
+    import TheIcon from '~/src/components/custom/TheIcon.vue';
 
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
@@ -32,12 +33,25 @@
     }) => {
         return [
             {
-                key: 'vipLevelName',
+                key: 'vipLevel',
                 title: t('vip_level'),
                 align: 'center',
-                width: 80,
+                width: 100,
                 fixed: 'left',
             },
+            {
+                key: 'vipLevelName',
+                title: t('VIP_level_name'),
+                align: 'center',
+                width: 140,
+                ellipsis: {
+                    tooltip: true,
+                },
+                render(row: any) {
+                    return <NInput v-model:value={row.vipLevelName} placeholder={t('等级名称')}></NInput>;
+                },
+            },
+
             {
                 key: 'turnoverPromotion',
                 title: t('promotion_valid'),
@@ -51,7 +65,7 @@
                 key: 'turnoverPromotionVisibility',
                 title: t('display_switch'),
                 align: 'center',
-                width: 100,
+                width: 120,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -80,7 +94,7 @@
                 key: 'depositsPromotionVisibility',
                 title: t('display_switch'),
                 align: 'center',
-                width: 100,
+                width: 120,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -109,7 +123,7 @@
                 key: 'flowRelegationVisibility',
                 title: t('display_switch'),
                 align: 'center',
-                width: 100,
+                width: 120,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -139,7 +153,7 @@
                 key: 'dailyRewardsVisibility',
                 title: t('display_switch'),
                 align: 'center',
-                width: 100,
+                width: 120,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -168,7 +182,7 @@
                 key: 'promotionRewardsVisibility',
                 title: t('display_switch'),
                 align: 'center',
-                width: 100,
+                width: 120,
                 render(rowData: any) {
                     return (
                         <NSpace justify="center">
@@ -184,9 +198,112 @@
                     );
                 },
             },
+            {
+                title: t('operation'),
+                key: 'index',
+                align: 'center',
+                fixed: 'right',
+                width: 140,
+                render(row: any) {
+                    return (
+                        <NSpace justify="center">
+                            <NButton text type="success" loading={row.loading} onClick={() => saveVipCOnfig(row)}>
+                                {{ default: () => t('save'), icon: () => <TheIcon icon="ant-design:save-outlined"></TheIcon> }}
+                            </NButton>
+                            <NButton text type="error" onClick={() => deleteVipCOnfig(row)}>
+                                {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                            </NButton>
+                        </NSpace>
+                    );
+                },
+            },
         ];
     };
 
+    //删除VIP等级
+    const deleteVipCOnfig = (row: any) => {
+        const dialog = window.$dialog?.error({
+            title: t('tip'),
+            content: t('This_operation_will_delete_the_VIP_level_whether_to_continue'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await deleteVipConfig({ params: { vipLevel: row.vipLevel } });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
+    };
+
+    const saveVipCOnfig = async (row: any) => {
+        row.loading = true;
+        try {
+            await vipManagementConfigPut({
+                params: row,
+            });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1500 });
+        } finally {
+            row.loading = false;
+        }
+    };
+
+    //新增VIP等级
+    const createLoading = ref(false);
+    const createVip = () => {
+        createLoading.value = true;
+        tableData.value.push({
+            vipLevelName: '',
+            turnoverPromotion: 0,
+            depositsPromotion: 0,
+            flowRelegation: 0,
+            dailyRewards: 0,
+            promotionRewards: 0,
+            turnoverPromotionVisibility: 0,
+            depositsPromotionVisibility: 0,
+            flowRelegationVisibility: 0,
+            dailyRewardsVisibility: 0,
+            promotionRewardsVisibility: 0,
+        });
+        saveConfig();
+    };
+
+    //全部开启
+    const allOpenLoading = ref(false);
+    const allOpen = () => {
+        allOpenLoading.value = true;
+        tableData.value.map(item => {
+            item.dailyRewardsVisibility = 1;
+            item.depositsPromotionVisibility = 1;
+            item.flowRelegationVisibility = 1;
+            item.promotionRewardsVisibility = 1;
+            item.turnoverPromotionVisibility = 1;
+        });
+        saveConfig();
+    };
+
+    //全部关闭
+    const allCloseLoading = ref(false);
+    const allClose = () => {
+        allCloseLoading.value = true;
+        tableData.value.map(item => {
+            item.dailyRewardsVisibility = 0;
+            item.depositsPromotionVisibility = 0;
+            item.flowRelegationVisibility = 0;
+            item.promotionRewardsVisibility = 0;
+            item.turnoverPromotionVisibility = 0;
+        });
+        saveConfig();
+    };
+
+    const handleUpdateValue = () => {
+        switchLoading.value = true;
+        saveConfig();
+    };
     const columns = createColumns({
         handleUpdateValue: async (rowData: Request_API.configurations, key: string, index: number) => {
             if (!hasPermission('displaySwitch')) {
@@ -204,8 +321,8 @@
         },
     });
 
-    const tableData = ref<Request_API.configurations[]>([]);
-
+    //获取数据
+    const tableData = ref<any[]>([]);
     const getData = async () => {
         loading.value = true;
         try {
@@ -216,25 +333,25 @@
             tableData.value = res.datas.configurations;
             searchFrom.value.rules = res.datas.rules;
             searchFrom.value.displayToggle = res.datas.displayToggle;
-
-            console.log(searchFrom.value);
-        } catch (error) {
-            console.error(error);
         } finally {
             loading.value = false;
+            createLoading.value = false;
+            allCloseLoading.value = false;
+            allOpenLoading.value = false;
+            switchLoading.value = false;
         }
     };
 
+    //批量保存
     const saveConfig = () => {
         formRef.value?.validate(errors => {
             if (!errors) {
                 updateData();
-            } else {
-                console.log(errors);
             }
         });
     };
 
+    //编辑
     const updateData = async () => {
         btnLoading.value = true;
         try {
@@ -267,14 +384,35 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
+        <n-space justify="end" class="mb-2">
+            <n-button type="primary" @click="createVip" :loading="createLoading">
+                <template #icon>
+                    <TheIcon icon="ep:plus" />
+                </template>
+                {{ $t('add') + 'VIP' }}
+            </n-button>
+            <n-button type="primary" @click="allOpen" :loading="allOpenLoading">
+                <template #icon>
+                    <TheIcon icon="ep:open" />
+                </template>
+                {{ $t('全部开启') }}
+            </n-button>
+            <n-button type="error" @click="allClose" :loading="allCloseLoading">
+                <template #icon>
+                    <TheIcon icon="ep:close" />
+                </template>
+                {{ $t('全部关闭') }}
+            </n-button>
+        </n-space>
         <n-data-table
             :single-line="false"
             :row-key="(rowData:any) => rowData.id"
             :columns="columns"
             :data="tableData"
+            :scroll-x="1800"
             :loading="loading"></n-data-table>
         <div class="w-100% h-5 bg-light-500 mt-20 mb-20"></div>
-        <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25">
+        <n-form ref="formRef" :model="searchFrom" :rules="rules" label-placement="left" class="mt-25 mb-2">
             <n-space>
                 <n-form-item :label="$t('retention_days')" path="degradeDuePeriod" require-mark-placement="left">
                     <n-space vertical>
@@ -301,7 +439,7 @@
                         :precision="3"
                         class="!w-160"></n-input-number>
                 </n-form-item>
-                <n-form-item :label="$t('upgrade_reward')" path="upgradeRewardMultiplier" require-mark-placement="left">
+                <n-form-item :label="$t('Upgrade_bonus_turnover_multiplier')" path="upgradeRewardMultiplier" require-mark-placement="left">
                     <n-input-number
                         v-model:value="searchFrom.upgradeRewardMultiplier"
                         :placeholder="$t('please_enter_upgrade')"
@@ -316,7 +454,12 @@
                 <span class="font-bold text-14">{{ $t('description_(configuration') }}</span>
                 <div class="flex items-center">
                     <span>{{ $t('display_switch') }}：</span>
-                    <n-switch v-model:value="searchFrom.displayToggle" :checked-value="1" :unchecked-value="0" :loading="switchLoading">
+                    <n-switch
+                        v-model:value="searchFrom.displayToggle"
+                        :checked-value="1"
+                        :unchecked-value="0"
+                        :loading="switchLoading"
+                        @update:value="handleUpdateValue">
                         <template #checked>{{ $t('open') }}</template>
                         <template #unchecked>
                             <span class="text-gray-500">{{ $t('close') }}</span>
@@ -338,20 +481,22 @@
                         <span class="ml-8 font-700">{{ item.languageName }}</span>
                     </div>
                 </template>
-                <div class="flex-col">
+                <div class="flex-col w-100%">
                     <CustomEditor :richData="item.content" @getData="value => getEditorData(value, index)" :readonly="readonly" />
                     <n-divider class="!mb-0" v-if="index < searchFrom.rules.length - 1"></n-divider>
                 </div>
             </n-form-item>
-            <div class="w-100% flex justify-center my-30">
-                <n-button type="info" @click="saveConfig" :loading="btnLoading" v-auth="'save'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:save-outlined" :size="16" />
-                    </template>
-                    {{ $t('save_configuration') }}
-                </n-button>
-            </div>
+            <n-back-top :bottom="100" :visibility-height="450"></n-back-top>
         </n-form>
+        <div
+            class="w-100% flex justify-center sticky left-0 right-0 -bottom-10 bg-#ffffff h-60 items-center z-1000 border-t-#f2f2f2 border-t-solid border-t-1">
+            <n-button type="info" @click="saveConfig" :loading="btnLoading" v-auth="'save'">
+                <template #icon>
+                    <TheIcon icon="ant-design:save-outlined" :size="16" />
+                </template>
+                {{ $t('save_configuration') }}
+            </n-button>
+        </div>
     </CommonPage>
 </template>
 
