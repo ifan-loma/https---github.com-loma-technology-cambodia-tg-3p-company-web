@@ -116,10 +116,6 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    defineExpose({
-        validate,
-    });
-
     const handleSelect = (v: number) => {
         if (!v) params.value.fileKey = '';
     };
@@ -158,9 +154,9 @@
 
     //初始化数据
     const generateParamsArray = () => {
-        if (props.curItemdetail.id) {
-            params.value.mainTitleCns = props.languageList.map((item: any) => {
-                const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
+        if (props.curItemdetail?.activityNames.length > 0) {
+            params.value.activityNames = props.languageList.map((item: any) => {
+                const curItemDetail = props.curItemdetail.activityNames?.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
                     language: item.languageCode,
@@ -168,9 +164,19 @@
                     detail: detailsValue,
                 };
             });
-
+        } else {
             params.value.activityNames = props.languageList.map((item: any) => {
-                const curItemDetail = props.curItemdetail.activityNames?.find(cuurItem => cuurItem.language === item.languageCode);
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: '',
+                };
+            });
+        }
+
+        if (props.curItemdetail?.mainTitleCns.length > 0) {
+            params.value.mainTitleCns = props.languageList.map((item: any) => {
+                const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
                     language: item.languageCode,
@@ -186,15 +192,12 @@
                     detail: '',
                 };
             });
-            params.value.activityNames = props.languageList.map((item: any) => {
-                return {
-                    language: item.languageCode,
-                    languageName: item.languageName,
-                    detail: '',
-                };
-            });
         }
     };
+    defineExpose({
+        validate,
+    });
+
     watchEffect(() => {
         generateParams();
         generateParamsArray();
