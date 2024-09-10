@@ -1,8 +1,9 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
 
     interface Props {
         curItemdetail: any;
+        languageList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -17,11 +18,9 @@
         emit('update:data', params.value, 'content');
     };
 
-    const { languageList } = useLangLabel();
-
     const generateParamsArray = () => {
         if (props.curItemdetail?.activeDetails.length > 0) {
-            params.value.activeDetails = languageList.value.map((item: any) => {
+            params.value.activeDetails = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activeDetails.find((curItem: any) => curItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -32,7 +31,7 @@
                 };
             });
         } else {
-            params.value.activeDetails = languageList.value.map((item: any) => {
+            params.value.activeDetails = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
@@ -49,20 +48,14 @@
         validate,
     });
 
-    watch(
-        () => props.curItemdetail,
-        () => {
-            generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
-
     const readonly = ref(false);
     const getEditorData = (val: string, index: number) => {
         params.value.activeDetails[index].detail = val;
     };
+
+    watchEffect(() => {
+        generateParamsArray();
+    });
 </script>
 
 <template>

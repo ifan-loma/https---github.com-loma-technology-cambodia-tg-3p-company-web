@@ -173,14 +173,14 @@
                         <span>{{ params.gameVenueCode }}</span>
                         <!-- <n-input disabled v-model:value="" /> -->
                     </n-form-item-gi>
-                    <n-form-item-gi :span="6" :label="$t('game_mode')" path="gameMode">
+                    <!-- <n-form-item-gi :span="6" :label="$t('game_mode')" path="gameMode">
                         <n-radio-group v-model:value="params.gameMode" :disabled="!curItemdetail.isSubGame">
                             <n-space>
                                 <n-radio :value="false">{{ $t('lobby') }}</n-radio>
                                 <n-radio :value="true">{{ $t('subgame') }}</n-radio>
                             </n-space>
                         </n-radio-group>
-                    </n-form-item-gi>
+                    </n-form-item-gi> -->
                 </n-grid>
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi :span="8" :label="$t('popular_sorting')" path="popularSort">

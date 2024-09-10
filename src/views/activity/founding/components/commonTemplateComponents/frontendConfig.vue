@@ -1,16 +1,15 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
 
-    interface Props {
-        curItemdetail: any;
-    }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const { languageList } = useLangLabel();
+    const props = defineProps<{
+        curItemdetail: any;
+        languageList: any;
+    }>();
 
-    const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
     const params = ref({
@@ -26,7 +25,7 @@
 
     const generateParamsArray = () => {
         if (props.curItemdetail?.activityImages.length > 0) {
-            params.value.activityImages = languageList.value.map((item: any) => {
+            params.value.activityImages = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activityImages.find((curItem: any) => curItem.language === item.languageCode);
                 const appMainPic = curItemDetail ? curItemDetail.appMainPic : '';
                 const appListPic = curItemDetail ? curItemDetail.appListPic : '';
@@ -42,7 +41,7 @@
                 };
             });
         } else {
-            params.value.activityImages = languageList.value.map((item: any) => {
+            params.value.activityImages = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
@@ -84,19 +83,13 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    watch(
-        () => props.curItemdetail?.id,
-        () => {
-            generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
-
     const finish = () => {
         formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
     };
+
+    watchEffect(() => {
+        generateParamsArray();
+    });
 </script>
 
 <template>
