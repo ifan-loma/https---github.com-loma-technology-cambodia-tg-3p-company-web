@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-    import { findLanguageBoxList, postSaveUpdateAd, postqueryactivitiesList } from '@/api';
-    import { useAllGameVenueList, useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
+    import { postSaveUpdateAd, postqueryactivitiesList } from '@/api';
+    import { useAllGameVenueList, useCustomForm, useCustomModal, useLoading, useParams, useLangLabel } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -37,9 +37,10 @@
         carouselCategory: 1,
     };
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
     const { loading, setLoading } = useLoading();
     const { gameVenueList } = useAllGameVenueList();
+    const { languageList } = useLangLabel();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
         title: [t('add_new'), t('edit')],
@@ -134,7 +135,6 @@
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
-        params.value.imageInfos = [];
     };
 
     const handleRedirectType = async (val: number) => {
@@ -150,6 +150,9 @@
             try {
                 const { datas } = await postqueryactivitiesList({ params: {} });
                 optionList.value = datas ? datas.data : [];
+                optionList.value.forEach((item: any) => {
+                    item.activeName = item.activityNames.find(i => i.language === locale.value).detail;
+                });
             } finally {
                 setLoading(false);
             }
@@ -166,6 +169,7 @@
 
     const handleInit = () => {
         props.curItemdetail.id ? _generateParams() : handleInitParams();
+        getimageInfos();
     };
 
     const afterLeave = () => {
@@ -174,33 +178,27 @@
     };
 
     //获取语言列表
-    const getLanguageList = async () => {
+    const getimageInfos = async () => {
         params.value.imageInfos = [];
-        try {
-            const { datas } = await findLanguageBoxList();
-            datas &&
-                datas.forEach((item: any) => {
-                    if (props.curItemdetail.id) {
-                        props.curItemdetail.imageInfo.forEach((i: any) => {
-                            if (item.languageCode === i.languageCode) {
-                                params.value.imageInfos.push({
-                                    imagePath: i.imagePath,
-                                    languageCode: item.languageCode,
-                                    languageName: item.languageName,
-                                });
-                            }
-                        });
-                    } else {
+        languageList.value.forEach((item: any) => {
+            if (props.curItemdetail.id) {
+                props.curItemdetail.imageInfo.forEach((i: any) => {
+                    if (item.languageCode === i.languageCode) {
                         params.value.imageInfos.push({
-                            imagePath: '',
+                            imagePath: i.imagePath,
                             languageCode: item.languageCode,
                             languageName: item.languageName,
                         });
                     }
                 });
-        } catch (err) {
-            console.error(err);
-        }
+            } else {
+                params.value.imageInfos.push({
+                    imagePath: '',
+                    languageCode: item.languageCode,
+                    languageName: item.languageName,
+                });
+            }
+        });
     };
 
     watch(
@@ -209,12 +207,6 @@
             if (n) {
                 params.value.carouselCategory = n;
             }
-        },
-    );
-    watch(
-        () => props.show,
-        o => {
-            if (o) getLanguageList();
         },
     );
 </script>
@@ -276,9 +268,9 @@
                         v-model:value="params.redirectUrl"
                         :options="optionList"
                         :loading="loading"
-                        :label-field="params.redirectTypeId === 1 ? 'gameVenueNameCn' : 'activeName'"
-                        :value-field="params.redirectTypeId === 1 ? 'gameVenueId' : 'activeType'" />
-                    <CustomInput v-else v-model:value="params.redirectUrl as string" />
+                        :label-field="params.redirectTypeId === 1 ? 'gameVenueName' : 'activeName'"
+                        :value-field="params.redirectTypeId === 1 ? 'gameVenueId' : 'activeId'" />
+                    <CustomInput v-else v-model:value="(params.redirectUrl as string)" />
                 </n-form-item>
             </div>
             <n-grid x-gap="12" :cols="2">
@@ -292,7 +284,7 @@
                         trigger: ['change'],
                     }"
                     :key="index">
-                    <Customupload v-model:src="item.imagePath" @finish="validate" showPreview class="w-120" />
+                    <Customupload v-model:src="item.imagePath" :aspectRatio="3 / 1" @finish="validate" showPreview class="w-120" />
                 </n-form-item-gi>
             </n-grid>
         </CustomForm>

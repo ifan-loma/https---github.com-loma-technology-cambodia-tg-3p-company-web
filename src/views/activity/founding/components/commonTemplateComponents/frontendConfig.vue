@@ -129,7 +129,7 @@
                         message: `${item.languageName}${$t('app_list_image')}`,
                         trigger: ['change'],
                     }">
-                    <Customupload v-model:src="item.pcListPic" @finish="finish" />
+                    <Customupload v-model:src="item.pcListPic" :aspectRatio="3 / 1" @finish="finish" />
                 </n-form-item-gi>
             </n-grid>
         </n-card>
