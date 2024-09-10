@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
+    import { queryLangeageList } from '~/src/api';
 
     interface Props {
         curItemdetail: any;
@@ -8,7 +9,7 @@
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const { languageList } = useLangLabel();
+    const languageList = ref<any[]>([]);
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -58,19 +59,19 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    watch(
-        () => props.curItemdetail?.id,
-        () => {
-            generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
-
     const finish = () => {
         formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
     };
+
+    onMounted(async () => {
+        try {
+            const { datas } = await queryLangeageList({});
+            languageList.value = datas || [];
+            generateParamsArray();
+        } catch (err) {
+            console.error(err);
+        }
+    });
 </script>
 
 <template>

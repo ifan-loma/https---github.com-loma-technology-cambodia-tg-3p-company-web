@@ -28,9 +28,13 @@
         8: shallowRef(inviteFriendsTemplate),
     });
 
-    const computedTabs = computed(() =>
-        activityType.value ? acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value)) : acitvitiesList.value,
-    );
+    const computedTabs = computed(() => {
+        if (activityType.value) {
+            return acitvitiesList.value.filter(tab => tab.activityId === Number(activityType.value));
+        } else {
+            return acitvitiesList.value;
+        }
+    });
 </script>
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">

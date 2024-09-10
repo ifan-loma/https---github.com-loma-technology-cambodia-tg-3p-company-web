@@ -1,5 +1,6 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
+    import { queryLangeageList } from '~/src/api';
 
     interface Props {
         curItemdetail: any;
@@ -17,7 +18,7 @@
         emit('update:data', params.value, 'content');
     };
 
-    const { languageList } = useLangLabel();
+    const languageList = ref<any[]>([]);
 
     const generateParamsArray = () => {
         if (props.curItemdetail?.activeDetails.length > 0) {
@@ -49,15 +50,15 @@
         validate,
     });
 
-    watch(
-        () => props.curItemdetail,
-        () => {
+    onMounted(async () => {
+        try {
+            const { datas } = await queryLangeageList({});
+            languageList.value = datas || [];
             generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
+        } catch (err) {
+            console.error(err);
+        }
+    });
 
     const readonly = ref(false);
     const getEditorData = (val: string, index: number) => {
