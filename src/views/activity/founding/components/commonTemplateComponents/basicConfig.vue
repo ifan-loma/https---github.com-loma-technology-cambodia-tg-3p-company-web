@@ -1,21 +1,16 @@
 <script lang="ts" setup>
-    import { useCustomForm, useLangLabel } from '@/hooks';
+    import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
     import { type FormRules } from 'naive-ui';
-    import { queryLangeageList } from '~/src/api';
-    interface Props {
-        curItemdetail: any;
-    }
+
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
     }
 
-    const { languageList } = useLangLabel();
-
-    const props = withDefaults(defineProps<Props>(), {
-        curItemdetail: () => ({}),
-        show: false,
-    });
+    const props = defineProps<{
+        curItemdetail: any;
+        languageList: any;
+    }>();
 
     const rangeShowtime = ref<any>();
     const rangeActivityTime = ref<any>();
@@ -121,10 +116,6 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    defineExpose({
-        validate,
-    });
-
     const handleSelect = (v: number) => {
         if (!v) params.value.fileKey = '';
     };
@@ -163,19 +154,8 @@
 
     //初始化数据
     const generateParamsArray = () => {
-        if (params.value.mainTitleCns.length && params.value.activityNames.length) return;
-        if (props.curItemdetail.id) {
-            params.value.mainTitleCns = languageList.value.map((item: any) => {
-                const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
-                const detailsValue = curItemDetail ? curItemDetail.detail : '';
-                return {
-                    language: item.languageCode,
-                    languageName: item.languageName,
-                    detail: detailsValue,
-                };
-            });
-
-            params.value.activityNames = languageList.value.map((item: any) => {
+        if (props.curItemdetail?.activityNames.length > 0) {
+            params.value.activityNames = props.languageList.map((item: any) => {
                 const curItemDetail = props.curItemdetail.activityNames?.find(cuurItem => cuurItem.language === item.languageCode);
                 const detailsValue = curItemDetail ? curItemDetail.detail : '';
                 return {
@@ -185,14 +165,27 @@
                 };
             });
         } else {
-            params.value.mainTitleCns = languageList.value.map((item: any) => {
+            params.value.activityNames = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
                     detail: '',
                 };
             });
-            params.value.activityNames = languageList.value.map((item: any) => {
+        }
+
+        if (props.curItemdetail?.mainTitleCns.length > 0) {
+            params.value.mainTitleCns = props.languageList.map((item: any) => {
+                const curItemDetail = props.curItemdetail.mainTitleCns?.find((curItem: any) => curItem.language === item.languageCode);
+                const detailsValue = curItemDetail ? curItemDetail.detail : '';
+                return {
+                    language: item.languageCode,
+                    languageName: item.languageName,
+                    detail: detailsValue,
+                };
+            });
+        } else {
+            params.value.mainTitleCns = props.languageList.map((item: any) => {
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
@@ -201,17 +194,14 @@
             });
         }
     };
+    defineExpose({
+        validate,
+    });
 
-    watch(
-        () => languageList.value,
-        () => {
-            generateParams();
-            generateParamsArray();
-        },
-        {
-            immediate: true,
-        },
-    );
+    watchEffect(() => {
+        generateParams();
+        generateParamsArray();
+    });
 </script>
 
 <template>

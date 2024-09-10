@@ -11,7 +11,7 @@ interface pageType {
 
 interface handleOptions {
     event: string;
-    asyncFunction: Function;
+    asyncFunction: (params) => Promise<any>;
     text: string;
     successText: string;
 }
@@ -157,9 +157,10 @@ export default function useList<T, k, U = any>({
                             onPositiveClick: async () => {
                                 dialog.loading = true;
                                 try {
-                                    await item.asyncFunction(params);
-                                    window.$notification?.success({ title: t(item.successText), duration: 1000 });
-                                    getData();
+                                    item.asyncFunction(params).then(() => {
+                                        window.$notification?.success({ title: t(item.successText), duration: 1000 });
+                                        getData();
+                                    });
                                 } finally {
                                     dialog.loading = false;
                                 }

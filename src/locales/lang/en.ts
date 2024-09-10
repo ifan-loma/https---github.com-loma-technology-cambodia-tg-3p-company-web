@@ -555,6 +555,8 @@ const enlang = {
     is_this_member: 'Is this member account frozen',
     app_main_image: 'APP Main Image cannot be empty',
     app_list_image: 'APP List Image cannot be empty',
+    pc_main_image: 'PC Main Image cannot be empty',
+    pc_list_image: 'PC List Image cannot be empty',
     number_of_free: 'Number of Free Transfers/Times',
     disable_google: 'Disable Google Verification Code',
     bonus_wagering: 'Bonus Wagering Multiplier (times)',

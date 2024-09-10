@@ -3,12 +3,12 @@
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useAcitvityList, useList } from '@/hooks';
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
+    import founding from '../founding/index.vue';
 
     import usePermission from '@/hooks/usePermission';
 
     const { hasPermission } = usePermission();
     const { acitvitiesList } = useAcitvityList();
-    const router = useRouter();
 
     const { t, locale } = useI18n();
 
@@ -51,12 +51,22 @@
         }
     };
 
+    //新增活动
+    const handleAdd = () => {
+        foundingShow.value = true;
+        activeId.value = '';
+        activeType.value = '';
+    };
+
+    //编辑活动
+    const foundingShow = ref(false);
+    const activeId = ref('');
+    const activeType = ref('');
     const handleEdit = (row: Request_API.activityListResult) => {
         if (!row.activeType) return;
-        router.push({
-            path: '/activity/founding',
-            query: { id: row.activeId, activityType: row.activeType },
-        });
+        foundingShow.value = true;
+        activeId.value = row.activeId.toString();
+        activeType.value = row.activeType.toString();
     };
 
     const columns: DataTableColumns<Request_API.activityListResult> = [
@@ -67,7 +77,7 @@
             align: 'center',
             fixed: 'left',
             render(row: any) {
-                return row.activityNames.filter(o => o.language === locale.value)[0].detail;
+                return row.activityNames?.filter(o => o.language === locale.value)[0].detail;
             },
         },
         {
@@ -85,7 +95,7 @@
             width: 150,
             align: 'center',
             render(row: any) {
-                return row.mainTitleCns.filter((o: any) => o.language === locale.value)[0].detail;
+                return row.mainTitleCns?.filter((o: any) => o.language === locale.value)[0].detail;
             },
         },
         {
@@ -239,7 +249,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" v-auth="'add'" @click="router.push('/activity/founding')">
+            <n-button type="info" v-auth="'add'" @click="handleAdd">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -247,6 +257,7 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
+        <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" />
     </CommonPage>
 </template>
 
