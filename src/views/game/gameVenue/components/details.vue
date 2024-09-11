@@ -9,6 +9,7 @@
     const props = defineProps<{
         show: boolean;
         gameVenueCode: string;
+        gameVenueId: string;
     }>();
 
     const emit = defineEmits<{
@@ -22,6 +23,7 @@
         gameVenueCode: '',
         gameTypes: [],
         gameEnable: 0,
+        gameVenueId: '',
     });
 
     const gameShow = ref(false);
@@ -145,6 +147,8 @@
             if (o) {
                 dataList.value = [];
                 params.value.gameVenueCode = props.gameVenueCode;
+                params.value.gameVenueId = props.gameVenueId;
+                console.log(params.value.gameVenueId);
                 gameShow.value = props.show;
                 getGameClassificationList();
                 getData();

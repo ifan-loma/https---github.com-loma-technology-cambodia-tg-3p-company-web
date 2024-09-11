@@ -32,10 +32,10 @@
         rangeOptions: ['startsCreationTime', 'endCreationTime'],
     });
 
-    const GAMEMODE = {
-        false: t('lobby'),
-        true: t('subgame'),
-    };
+    // const GAMEMODE = {
+    //     false: t('lobby'),
+    //     true: t('subgame'),
+    // };
 
     const columns: DataTableColumns<any> = [
         {
@@ -184,9 +184,11 @@
     //查询子游戏
     const showDetails = ref(false);
     const gameVenueCode = ref('');
+    const gameVenueId = ref('');
     const allGameCategoryList = ref<Request_API.GameCategory[]>([]);
     const detailsHandle = (row: any) => {
         gameVenueCode.value = row.gameVenueCode;
+        gameVenueId.value = row.gameVenueId;
         showDetails.value = true;
     };
 
@@ -200,6 +202,7 @@
     const close = () => {
         showDetails.value = false;
         gameVenueCode.value = '';
+        gameVenueId.value = '';
     };
 </script>
 
@@ -224,7 +227,7 @@
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
         <Edit v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" :allGameCategoryList="allGameCategoryList" />
-        <Details v-model:show="showDetails" @getData="getData" @close="close" :gameVenueCode="gameVenueCode" />
+        <Details v-model:show="showDetails" @getData="getData" @close="close" :gameVenueCode="gameVenueCode" :gameVenueId="gameVenueId" />
     </CommonPage>
 </template>
 
