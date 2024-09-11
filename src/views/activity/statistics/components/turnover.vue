@@ -1,179 +1,68 @@
 <script lang="tsx" setup>
     import { postregisterOrRechargeActiveStatistics } from '@/api';
-    import { useList, useLoading } from '@/hooks';
-    import { getLastMonth, getLastWeek, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
-    const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
-    const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
-    const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
-    const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
-    const { loading: lastWeekLoading, setLoading: setLastWeekLoading } = useLoading();
-
-    const params = ref<Request_API.activityStatsParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
-        startDate: '',
-        endDate: '',
         activeType: 3,
+        startDate: getToday().startDate,
+        endDate: getToday().endDate,
     });
-    const dataType = ref('');
 
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList<
-        Request_API.activityStatsParams,
-        Request_API.activityStatsRes
-    >({
+    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList({
         params,
         queryMethod: postregisterOrRechargeActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
     });
 
-    const columns: DataTableColumns<Request_API.activityStatsRes> = [
+    const columns: DataTableColumns = [
         {
             title: t('date'),
             key: 'date',
             align: 'center',
-            width: 400,
         },
         {
             title: t('claim_prize'),
             key: 'award',
             align: 'center',
-            width: 400,
         },
         {
             title: t('number_of_claimants'),
             key: 'quorum',
             align: 'center',
-            width: 400,
         },
     ];
 
-    const getDataList = (type: string) => {
-        switch (type) {
-            case 'today':
-                getTodayDate();
-                break;
-            case 'yesterday':
-                getYesterdayDate();
-                break;
-            case 'week':
-                getWeekDate();
-                break;
-            case 'lastWeek':
-                getLastWeekDate();
-                break;
-            case 'month':
-                getMonthDate();
-                break;
-            case 'lastMonth':
-                getLastMonthDate();
-                break;
-        }
-    };
-
-    const getTodayDate = async () => {
-        params.value.startDate = getToday().curdate;
-        params.value.endDate = getToday().curdate;
-        range.value = [];
-        range.value[0] = getToday().startTime;
-        range.value[1] = getToday().endTime;
-        setTodayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'today';
-        } finally {
-            setTodayLoading(false);
-        }
-    };
-
-    const getYesterdayDate = async () => {
-        params.value.startDate = getYesterday().curdate;
-        params.value.endDate = getYesterday().curdate;
-        range.value = [];
-        range.value[0] = getYesterday().startTime;
-        range.value[1] = getYesterday().endTime;
-        setYesterdayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'yesterday';
-        } finally {
-            setYesterdayLoading(false);
-        }
-    };
-
-    const getWeekDate = async () => {
-        params.value.startDate = getWeek().curWeekDate;
-        params.value.endDate = getWeek().curdate;
-        range.value = [];
-        range.value[0] = getWeek().startTime;
-        range.value[1] = getWeek().endTime;
-        setWeekLoading(true);
-        try {
-            await getData();
-            dataType.value = 'week';
-        } finally {
-            setWeekLoading(false);
-        }
-    };
-
-    const getLastWeekDate = async () => {
-        params.value.startDate = getLastWeek().startDateWithoutTime;
-        params.value.endDate = getLastWeek().endDateWithoutTime;
-        range.value = [];
-        range.value[0] = getLastWeek().startTime;
-        range.value[1] = getLastWeek().endTime;
-        setLastWeekLoading(true);
-        try {
-            await getData();
-            dataType.value = 'lastWeek';
-        } finally {
-            setLastWeekLoading(false);
-        }
-    };
-
-    const getMonthDate = async () => {
-        params.value.startDate = getMonth().curMonthDate;
-        params.value.endDate = getMonth().curdate;
-        range.value = [];
-        range.value[0] = getMonth().startTime;
-        range.value[1] = getMonth().endTime;
-        setMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'month';
-        } finally {
-            setMonthLoading(false);
-        }
-    };
-
-    const getLastMonthDate = async () => {
-        params.value.startDate = getLastMonth().startDateWithoutTime;
-        params.value.endDate = getLastMonth().endDateWithoutTime;
-        range.value = [];
-        range.value[0] = getLastMonth().startTime;
-        range.value[1] = getLastMonth().endTime;
-        setLastMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'lastMonth';
-        } finally {
-            setLastMonthLoading(false);
-        }
-    };
-
+    //重置恢复初始化
     const _handleReset = () => {
-        handleReset;
-        initRange();
-        dataType.value = '';
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.startDate = getToday().startDate;
+        params.value.endDate = getToday().endDate;
+        dateType.value = 1;
     };
 
-    const initRange = () => {
-        range.value = null;
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.startDate = timeData[0];
+        params.value.endDate = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
     };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
@@ -181,7 +70,8 @@
         <n-form-item :label="$t('statistical_period')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
-                type="daterange"
+                type="datetimerange"
+                :default-time="['00:00:00', '23:59:59']"
                 :start-placeholder="$t('start_date')"
                 :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRange" />
@@ -199,45 +89,9 @@
             </template>
             {{ $t('reset') }}
         </n-button>
-
-        <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('today') }}
-        </n-button>
-        <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('yesterday') }}
-        </n-button>
-        <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('this_week') }}
-        </n-button>
-        <n-button type="info" :secondary="dataType !== 'lastWeek'" @click="getDataList('lastWeek')" :loading="lastWeekLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('last_week') }}
-        </n-button>
-        <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('this_month') }}
-        </n-button>
-        <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
-            <template #icon>
-                <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-            </template>
-            {{ $t('last_month') }}
-        </n-button>
+    </n-space>
+    <n-space justify="space-between" class="mb-2">
+        <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
     </n-space>
     <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
 </template>
-
-<style lang="scss" scoped></style>
