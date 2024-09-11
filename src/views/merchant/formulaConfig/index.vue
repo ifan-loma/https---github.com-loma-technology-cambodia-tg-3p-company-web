@@ -26,67 +26,15 @@
     const calculationFormula = ref<Request_API.FormulaRes>({
         calculationMethodList: [],
         calculationTypeList: [],
+        calculateTitleList: [],
         validAmountOptionsList: [],
         formulaFieldMappingVo: [],
-        washbackCalculationOptionsList: [],
-        vipLevelTurnoverAmountCalculationOptionsList: [],
-        renrendaiRebateCalculationOptionsList: [],
-        agentRebateAmountCalculationOptionsList: [],
-        vipActivityTurnoverCalculationOptionsList: [],
-        platformProfitLossSettlementOptionsList: [],
-        grossProfitSummary2CalculationOptionsList: [],
-        platformRebateAmountCalculationOptionsList: [],
+        stringListMap: {},
     });
 
-    const sideMenu = ref<{ label: string; value: string; countType?: string }[]>([
-        {
-            label: t('rebate_amount_calculation'),
-            value: 'washbackCalculationOptionsList',
-            countType: 'rebateAmountCalculation',
-        },
-        {
-            label: t('vip_level_flow'),
-            value: 'vipLevelTurnoverAmountCalculationOptionsList',
-            countType: 'vipLevelCalculation',
-        },
-        {
-            label: t('rebate_amount_calculation_'),
-            value: 'washAmountCalculationOptionsList',
-            countType: 'washAmountCalculation',
-        },
-        {
-            label: t('renren_loan'),
-            value: 'renrendaiRebateCalculationOptionsList',
-            countType: 'lendingRebateCalculation',
-        },
-        {
-            label: t('agent_rebate'),
-            value: 'agentRebateAmountCalculationOptionsList',
-            countType: 'agentRebateCalculation',
-        },
-        {
-            label: t('vip_activity'),
-            value: 'vipActivityTurnoverCalculationOptionsList',
-            countType: 'vipActivityTurnoverCalculation',
-        },
-        {
-            label: t('platform_profit'),
-            value: 'platformProfitLossSettlementOptionsList',
-            countType: 'platformProfitLossCalculation',
-        },
-        {
-            label: t('gross_profit'),
-            value: 'grossProfitSummary2CalculationOptionsList',
-            countType: 'grossProfit2Calculation',
-        },
-        {
-            label: t('platform_rebate'),
-            value: 'platformRebateAmountCalculationOptionsList',
-            countType: 'platformRebateCalculation',
-        },
-    ]);
+    const sideMenu = ref<{ label: string; value: string; countType?: string }[]>([]);
 
-    const activeMenu = ref<string>('washbackCalculationOptionsList');
+    const activeMenu = ref<string>('');
 
     const NEW = {
         countCode: undefined,
@@ -103,6 +51,14 @@
             setLoading(true);
             const { datas } = await getCalculationFormulaTableMapper({ params: null });
             calculationFormula.value = datas;
+            sideMenu.value = calculationFormula.value.calculateTitleList.map(item => ({
+                label: item.countName ?? '',
+                value: item.countCode ?? '',
+                countType: item.countType ?? '',
+            }));
+            if (sideMenu.value.length > 0) {
+                activeMenu.value = sideMenu.value[0].value;
+            }
         } finally {
             setLoading(false);
         }
@@ -112,7 +68,7 @@
 
     const onQuery = async value => {
         activeMenu.value = value;
-        currentFormula.value = cloneDeep(calculationFormula.value[value]);
+        currentFormula.value = cloneDeep(calculationFormula.value.stringListMap[value] ?? []);
     };
 
     const addNew = () => {
@@ -124,7 +80,7 @@
     };
 
     const resetFormula = () => {
-        currentFormula.value = cloneDeep(calculationFormula.value[activeMenu.value]);
+        currentFormula.value = cloneDeep(calculationFormula.value.stringListMap[activeMenu.value] ?? []);
     };
 
     const saveFormula = async () => {
@@ -145,11 +101,11 @@
                     ...item,
                     merchantId: 0,
                     calculationOrder: `${index + 1}`,
-                    countType: sideMenu.value.find(item => item.value === activeMenu.value)?.countType,
+                    countType: sideMenu.value.find(item => item.value === activeMenu.value)?.value,
                 })),
             );
             await addCalculationFormulaTable({ params });
-            calculationFormula.value[activeMenu.value] = params;
+            calculationFormula.value.stringListMap[activeMenu.value] = params;
             window.$message?.success(t('operation_successful'), { duration: 1000 });
             return;
         } finally {
@@ -158,14 +114,14 @@
     };
 
     watch(
-        () => calculationFormula.value[activeMenu.value],
+        () => calculationFormula.value.stringListMap[activeMenu.value],
         val => (currentFormula.value = cloneDeep(val || [])),
         { immediate: true, deep: true },
     );
 
     onMounted(() => {
         _getCalculationFormulaTableMapper();
-        currentFormula.value = cloneDeep(calculationFormula.value[activeMenu.value]);
+        currentFormula.value = cloneDeep(calculationFormula.value.stringListMap[activeMenu.value]);
     });
 </script>
 
@@ -259,4 +215,3 @@
 </template>
 
 <style lang="scss" scoped></style>
-~/src/api/apis/merchant/calculationFormula

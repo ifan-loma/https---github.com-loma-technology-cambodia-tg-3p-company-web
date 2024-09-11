@@ -28,6 +28,7 @@
 
     const rules: FormRules = {
         domainName: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'] }],
+        logoPath: [{ required: true, message: t('LOGO_cannot_be_empty'), trigger: ['change'] }],
         siteAddressPc: [
             {
                 required: true,
@@ -135,7 +136,7 @@
                     <n-input v-model:value="params.domainName" />
                 </n-form-item>
                 <n-grid :cols="24">
-                    <n-form-item-gi :span="8" label="Logo" path="logoPath" :required="true">
+                    <n-form-item-gi :span="8" label="LOGO" path="logoPath">
                         <Customupload v-model:src="params.logoPath" @finish="validate" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="16">

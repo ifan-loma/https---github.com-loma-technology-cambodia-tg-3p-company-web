@@ -1,12 +1,11 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
-
     import { postactivityRecordsList } from '@/api';
     import { useList } from '@/hooks';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.activityRecordsParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
         activeType: 6,
@@ -16,38 +15,32 @@
         endDate: '',
     });
 
-    const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRangeWithoutTime, range } =
-        useList<Request_API.activityRecordsParams, Request_API.activityRecordsRes>({
-            params,
-            queryMethod: postactivityRecordsList,
+    const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, range } = useList({
+        params,
+        queryMethod: postactivityRecordsList,
+        rangeOptions: ['startDate', 'endDate'],
+    });
 
-            rangeOptions: ['startDate', 'endDate'],
-        });
-
-    const columns: DataTableColumns<Request_API.activityRecordsRes> = [
+    const columns: DataTableColumns = [
         {
             title: t('member_account_'),
             key: 'memberAccount',
             align: 'center',
-            width: 200,
         },
         {
             title: t('lottery_time'),
             key: 'date',
             align: 'center',
-            width: 200,
         },
         {
             title: t('prize_type'),
             key: 'awardMatter',
             align: 'center',
-            width: 200,
         },
         {
             title: t('amount'),
             key: 'awardAmount',
             align: 'center',
-            width: 400,
         },
     ];
 </script>
@@ -61,10 +54,11 @@
         <n-form-item :label="$t('lottery_time')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
-                type="daterange"
+                type="datetimerange"
+                :default-time="['00:00:00', '23:59:59']"
                 :start-placeholder="$t('start_date')"
                 :end-placeholder="$t('end_date')"
-                @update:formatted-value="handleupdateRangeWithoutTime" />
+                @update:formatted-value="handleupdateRange" />
         </n-form-item>
         <n-button type="primary" @click="handleQuery" :loading="searchLoading">
             <template #icon>
@@ -81,5 +75,3 @@
     </n-space>
     <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
 </template>
-
-<style lang="scss" scoped></style>

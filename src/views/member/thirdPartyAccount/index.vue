@@ -1,18 +1,8 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-07 10:19:48
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 16:07:36
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
--->
 <script lang="tsx" setup>
-    import { queryMerchantGameCode, queryMemberThirdAccountList } from '@/api';
+    import { queryMemberThirdAccountList, queryMerchantGameCode } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { useLangStore } from '@/store';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
-    const lang = useLangStore().getLanguage;
     const { t } = useI18n();
 
     interface paramsType {

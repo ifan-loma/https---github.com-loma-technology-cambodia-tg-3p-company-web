@@ -62,7 +62,7 @@
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="$t('maximum_number')" :required="true" path="subordinatesMaxNumber">
-                    <n-input-number v-model:value="params.subordinatesMaxNumber" :showButton="false" />
+                    <n-input-number v-model:value="params.subordinatesMaxNumber" :min="0" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'subordinates'">

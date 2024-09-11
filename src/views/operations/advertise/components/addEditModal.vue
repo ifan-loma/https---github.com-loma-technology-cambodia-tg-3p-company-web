@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postSaveUpdateAd, postqueryactivitiesList } from '@/api';
-    import { useAllGameVenueList, useCustomForm, useCustomModal, useLoading, useParams, useLangLabel } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -8,6 +8,7 @@
         redirectList: any;
         crouselList: any;
         carouselCategory: number;
+        gameVenueList: any;
     }
 
     interface Emits {
@@ -39,7 +40,7 @@
 
     const { t, locale } = useI18n();
     const { loading, setLoading } = useLoading();
-    const { gameVenueList } = useAllGameVenueList();
+
     const { languageList } = useLangLabel();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
@@ -83,7 +84,7 @@
             ],
             redirectUrl: [
                 {
-                    type: [1, 2].includes(params.value.redirectTypeId) ? 'number' : null,
+                    type: [2].includes(params.value.redirectTypeId) ? 'number' : null,
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
                     message: t('please_select'),
@@ -138,13 +139,9 @@
     };
 
     const handleRedirectType = async (val: number) => {
+        params.value.redirectUrl = '';
         if (val === 1) {
-            setLoading(true);
-            try {
-                optionList.value = gameVenueList.value;
-            } finally {
-                setLoading(false);
-            }
+            optionList.value = props.gameVenueList;
         } else if (val === 2) {
             setLoading(true);
             try {
@@ -172,11 +169,6 @@
         getimageInfos();
     };
 
-    const afterLeave = () => {
-        range_addedTime.value = null;
-        range.value = null;
-    };
-
     //获取语言列表
     const getimageInfos = async () => {
         params.value.imageInfos = [];
@@ -199,61 +191,54 @@
                 });
             }
         });
-        console.log(params.value.imageInfos);
     };
 
     watch(
-        () => props.carouselCategory,
-        n => {
-            if (n) {
-                params.value.carouselCategory = n;
+        () => props.show,
+        o => {
+            if (o) {
+                handleInit();
             }
         },
     );
 </script>
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        class="w-600"
-        :title="title"
-        :loading="modalLoading"
-        :handleInit="handleInit"
-        @submit="submit"
-        @after-leave="afterLeave">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
-            <n-form-item :label="$t('carousel_area')" path="carouselAreaId">
-                <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
-            </n-form-item>
-            <n-form-item :label="$t('carousel_name')" path="carouselName">
-                <CustomInput v-model:value="params.carouselName" :placeholder="$t('please_enter')" :maxlength="20" />
-            </n-form-item>
-            <n-form-item :label="$t('carousel_validity')" path="timeLimitType">
-                <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
-                    <n-space>
-                        <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <n-form-item :label="$t('time')" path="addedTime">
-                <n-date-picker
-                    v-if="params.timeLimitType === 1"
-                    v-model:formatted-value="range"
-                    type="datetimerange"
-                    value-format="yyyy-MM-dd HH:mm:ss"
-                    :start-placeholder="$t('start_date')"
-                    :end-placeholder="$t('end_date')"
-                    @update:formatted-value="updaterange" />
-                <n-date-picker v-else v-model:formattedValue="range_addedTime" type="datetime" @update:formatted-value="updaterange2" />
-            </n-form-item>
-            <n-form-item :label="$t('is_there')" path="isRedirect">
-                <n-radio-group v-model:value="params.isRedirect" name="isRedirect">
-                    <n-space>
-                        <n-radio :value="item.value" v-for="item in jumpTargetList" :key="item.value">{{ item.label }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item>
-            <div v-show="params.isRedirect">
-                <n-form-item :label="$t('redirect_target')" path="redirectTypeId">
+    <n-drawer v-model:show="showModal" width="1000">
+        <n-drawer-content :title="title" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
+                <n-form-item :label="$t('carousel_name')" path="carouselName">
+                    <CustomInput v-model:value="params.carouselName" :placeholder="$t('carousel_name')" :maxlength="20" />
+                </n-form-item>
+                <n-form-item :label="$t('Display_area')" path="carouselAreaId">
+                    <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
+                </n-form-item>
+
+                <n-form-item :label="$t('Display_timeliness')" path="timeLimitType" required>
+                    <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
+                        <n-space>
+                            <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
+                        </n-space>
+                    </n-radio-group>
+                </n-form-item>
+                <n-form-item :label="$t('Display_cycle')" path="addedTime">
+                    <n-date-picker
+                        v-if="params.timeLimitType === 1"
+                        v-model:formatted-value="range"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
+                        @update:formatted-value="updaterange" />
+                    <n-date-picker v-else v-model:formattedValue="range_addedTime" type="datetime" @update:formatted-value="updaterange2" />
+                </n-form-item>
+                <n-form-item :label="$t('is_there')" path="isRedirect" required>
+                    <n-radio-group v-model:value="params.isRedirect" name="isRedirect">
+                        <n-space>
+                            <n-radio :value="item.value" v-for="item in jumpTargetList" :key="item.value">{{ item.label }}</n-radio>
+                        </n-space>
+                    </n-radio-group>
+                </n-form-item>
+                <n-form-item :label="$t('redirect_target')" path="redirectTypeId" required v-show="params.isRedirect">
                     <n-select
                         v-model:value="params.redirectTypeId"
                         :options="redirectList"
@@ -263,37 +248,53 @@
                 </n-form-item>
                 <n-form-item
                     :label="params.redirectTypeId === 1 ? $t('game') : params.redirectTypeId === 2 ? $t('event') : $t('url_link')"
-                    path="redirectUrl">
+                    path="redirectUrl"
+                    v-show="params.isRedirect">
                     <n-select
                         v-if="[1, 2].includes(params.redirectTypeId)"
                         v-model:value="params.redirectUrl"
                         :options="optionList"
                         :loading="loading"
-                        :label-field="params.redirectTypeId === 1 ? 'gameVenueName' : 'activeName'"
-                        :value-field="params.redirectTypeId === 1 ? 'gameVenueId' : 'activeId'" />
+                        :label-field="params.redirectTypeId === 1 ? 'label' : 'activeName'"
+                        :value-field="params.redirectTypeId === 1 ? 'value' : 'activeId'" />
+
                     <CustomInput v-else v-model:value="(params.redirectUrl as string)" />
                 </n-form-item>
-            </div>
-            <n-grid x-gap="12" :cols="2">
-                <n-form-item-gi
-                    :label="item.languageName"
-                    :path="`imageInfos[${index}].imagePath`"
-                    v-for="(item, index) in params.imageInfos"
-                    :rule="{
-                        required: true,
-                        message: $t('please_upload_an'),
-                        trigger: ['change'],
-                    }"
-                    :key="index">
-                    <Customupload v-model:src="item.imagePath" :aspectRatio="3 / 1" @finish="validate" showPreview class="w-120" />
-                </n-form-item-gi>
-            </n-grid>
-        </CustomForm>
-        <n-space vertical align="center">
-            <div class="text-12 color-#d03030">
-                {{ $t('please_upload_an_image') }}
-                {{ $t('image_size_ratio') }}
-            </div>
-        </n-space>
-    </CustomModal>
+                <n-card :title="$t('Carousel')">
+                    <template #header-extra>
+                        <div class="text-12 color-#ed1324">
+                            <div>*&nbsp;{{ $t('please_upload_an_image') }}</div>
+                            <div>*&nbsp;{{ $t('image_size_ratio') }}</div>
+                        </div>
+                    </template>
+                    <n-grid x-gap="12" :cols="6">
+                        <n-form-item-gi
+                            label-placement="top"
+                            label-align="left"
+                            :label="item.languageName"
+                            :path="`imageInfos[${index}].imagePath`"
+                            v-for="(item, index) in params.imageInfos"
+                            :rule="{
+                                required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
+                                message: $t('please_upload_an'),
+                                trigger: ['change'],
+                            }"
+                            :key="index">
+                            <Customupload v-model:src="item.imagePath" :aspectRatio="3 / 1" @finish="validate" showPreview class="w-120" />
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

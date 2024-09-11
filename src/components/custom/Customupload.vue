@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-02 16:15:00
- * @LastEditors: your name
- * @LastEditTime: 2024-06-06 16:21:13
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\components\custom\Customupload.vue
--->
 <script lang="ts" setup>
     import { useUserStore } from '@/store';
     import { type UploadFileInfo } from 'naive-ui';

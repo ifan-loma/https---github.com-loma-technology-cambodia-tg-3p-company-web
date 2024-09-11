@@ -1,18 +1,29 @@
 <script lang="tsx" setup>
-    import { wheelofFortune, competition, firstDeposit, recharge, turnover, freeRegister } from './components';
+    import {
+        competitions,
+        firstDeposit,
+        inviteFriends,
+        redEnvelopeRain,
+        registrationActivity,
+        topupActivity,
+        turnover,
+        wheelofFortune,
+    } from './components';
 
     import { useAcitvityList } from '@/hooks';
 
     const { acitvitiesList } = useAcitvityList();
-    const activeComponet = ref(1);
+    const activeComponet = ref(8);
 
     const COMPONENTS = ref({
         1: shallowRef(firstDeposit),
-        2: shallowRef(competition),
+        2: shallowRef(competitions),
         3: shallowRef(turnover),
         4: shallowRef(wheelofFortune),
-        5: shallowRef(recharge),
-        6: shallowRef(freeRegister),
+        5: shallowRef(topupActivity),
+        6: shallowRef(registrationActivity),
+        7: shallowRef(redEnvelopeRain),
+        8: shallowRef(inviteFriends),
     });
 
     const change = (val: number) => {
@@ -23,7 +34,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline>
-            <n-tabs type="line" animated :on-update:value="change">
+            <n-tabs type="line" animated :on-update:value="change" :value="activeComponet">
                 <n-tab-pane v-for="(tab, index) in acitvitiesList" :key="index" :name="tab.activityId" :tab="tab.activityName"></n-tab-pane>
             </n-tabs>
         </n-space>
@@ -32,5 +43,3 @@
         </template>
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

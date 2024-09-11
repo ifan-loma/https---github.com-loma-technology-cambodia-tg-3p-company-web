@@ -1199,6 +1199,11 @@ const enlang = {
     账户管理: 'Account Management',
     VIP_level_name: 'VIP level name',
     This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue ?',
+    Display_area: 'Display area',
+    Display_timeliness: 'Display timeliness',
+    Display_cycle: 'Display cycle',
+    Carousel: 'Carousel',
+    LOGO_cannot_be_empty: 'LOGO cannot be empty',
 };
 
 export { enlang };

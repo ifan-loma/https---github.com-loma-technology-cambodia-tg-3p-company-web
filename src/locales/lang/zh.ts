@@ -374,7 +374,7 @@ const zhlang = {
     edit_deposit: '编辑存款页签',
     edit_payment: '编辑支付类型',
     pending_wash: '待领取洗码',
-    carousel_end: '轮播图下架时间',
+    carousel_end: '下架时间',
     promotion_qr: '推广二维码',
     beijing_time: '北京时间查询',
     amount_after: '账变后金额',
@@ -532,7 +532,7 @@ const zhlang = {
     account_holder: '开户名',
     account_change: '账变类型',
     personal_valid: '个人有效投注',
-    carousel_start: '轮播图上架时间',
+    carousel_start: '上架时间',
     please_enter_a: '请输入名称',
     direct_betting: '直属投注人数',
     number_of_team: '团队代理数',
@@ -968,7 +968,7 @@ const zhlang = {
     password_length_cannot: '密码长度不能大于15',
     deposit_amount_between: '上次提款至本次提款间存款金额',
     'member_account_(please': '会员账号（请逐行输入会员账号）',
-    please_upload_an_image: '请上传大小不超过1MB格式为png/jpg/jpeg的图片',
+    please_upload_an_image: '请上传大小不超过1MB，格式为【png、jpg、jpeg】的图片',
     '[account_registration]': '【账号注册】或者【手机号注册】必须选择其中一项或2项都开启',
     cancellation_successful: '取消成功',
     commission_contribution: '贡献佣金',
@@ -1197,6 +1197,11 @@ const zhlang = {
     账户管理: '账户管理',
     VIP_level_name: 'VIP等级名称',
     This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续?',
+    Display_area: '展示区域',
+    Display_timeliness: '展示时效',
+    Display_cycle: '展示周期',
+    Carousel: '轮播图',
+    LOGO_cannot_be_empty: 'LOGO不能为空',
 };
 
 export { zhlang };

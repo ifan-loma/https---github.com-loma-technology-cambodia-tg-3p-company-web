@@ -1,18 +1,19 @@
 <script setup lang="ts">
-    import { useThemeStore, useUserStore } from '@/store';
+    import { useThemeStore, useUserStore, useLangStore } from '@/store';
     import FingerprintJS from '@fingerprintjs/fingerprintjs';
     import { useCssVar } from '@vueuse/core';
     import { kebabCase } from 'lodash-es';
     import type { GlobalThemeOverrides } from 'naive-ui';
     import { dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui';
-    import { getLocal } from '~/src/utils';
+
     type ThemeVars = Exclude<GlobalThemeOverrides['common'], undefined>;
     type ThemeVarsKeys = keyof ThemeVars;
     const themeStore = useThemeStore();
     const userStore = useUserStore();
+    const langStore = useLangStore();
 
-    const localeMode = getLocal('language') === 'zh-CN' ? zhCN : enUS;
-    const dateTimelocaleMode = getLocal('language') === 'zh-CN' ? dateZhCN : dateEnUS;
+    const localeMode = langStore.getLanguage === 'zh-CN' ? zhCN : enUS;
+    const dateTimelocaleMode = langStore.getLanguage === 'zh-CN' ? dateZhCN : dateEnUS;
 
     watch(
         () => themeStore.naiveThemeOverrides.common,

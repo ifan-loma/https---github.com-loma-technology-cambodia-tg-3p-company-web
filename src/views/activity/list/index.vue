@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { postqueryactivitiesList, postupdateActivityStatus } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useAcitvityList, useList } from '@/hooks';
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
     import founding from '../founding/index.vue';
@@ -79,6 +79,9 @@
             render(row: any) {
                 return row.activityNames?.filter(o => o.language === locale.value)[0].detail;
             },
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('activity_template'),
@@ -101,15 +104,15 @@
         {
             title: t('activity_target'),
             key: 'target',
-            width: 140,
+            width: 120,
             align: 'center',
             render(row) {
                 return row.target ? (
-                    <NTag round type="info">
+                    <NTag size="small" round type="info">
                         {t('members_on')}
                     </NTag>
                 ) : (
-                    <NTag round type="primary">
+                    <NTag size="small" round type="primary">
                         {t('all_members')}
                     </NTag>
                 );
@@ -118,15 +121,15 @@
         {
             title: t('activity_validity'),
             key: 'periodType',
-            width: 140,
+            width: 120,
             align: 'center',
             render(row) {
                 return row.periodType ? (
-                    <NTag round type="success">
+                    <NTag size="small" round type="success">
                         {t('permanent')}
                     </NTag>
                 ) : (
-                    <NTag round type="info">
+                    <NTag size="small" round type="info">
                         {t('limited_time')}
                     </NTag>
                 );
@@ -165,34 +168,33 @@
         },
 
         {
-            title: t('last_operator'),
+            title: t('updater'),
             key: 'lastOperation',
-            width: 150,
+            width: 120,
             align: 'center',
         },
         {
-            title: t('last_operation'),
+            title: t('update_time'),
             key: 'lastOperationDate',
-            width: 200,
+            width: 170,
             align: 'center',
         },
         {
             title: t('operation'),
             key: 'index',
             align: 'center',
-            width: 100,
+            width: 120,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            disabled={!acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName}
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
+                        <NButton
+                            text
                             type="primary"
-                            onClick={() => handleEdit(row)}
-                            auth="edit"
-                        />
+                            disabled={!acitvitiesList.value.find(item => item.activityId === row.activeType)?.activityName}
+                            onClick={() => handleEdit(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -215,28 +217,29 @@
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('activity_name')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('please_enter')" />
+                <CustomInput type="text" v-model:value="params.activeName" :placeholder="$t('please_enter')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="$t('activity_template')" label-placement="left" :show-feedback="false">
                 <n-select
-                    class="w-180"
+                    class="w-140"
                     v-model:value="params.activeType"
                     :options="activityActiveListOption"
                     value-field="activityId"
                     label-field="activityName" />
             </n-form-item>
             <n-form-item :label="$t('activity_main')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('please_enter')" />
+                <CustomInput type="text" v-model:value="params.mainTitle" :placeholder="$t('please_enter')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.status" :options="status" />
-            </n-form-item>
-            <n-form-item :label="$t('last_operator')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('please_enter')" />
+                <n-select v-model:value="params.status" :options="status" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('activity_validity')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.periodType" :options="periodType" />
+                <n-select class="w-140" v-model:value="params.periodType" :options="periodType" />
             </n-form-item>
+            <n-form-item :label="$t('updater')" label-placement="left" :show-feedback="false">
+                <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('please_enter')" class="!w-140" />
+            </n-form-item>
+
             <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
@@ -260,5 +263,3 @@
         <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

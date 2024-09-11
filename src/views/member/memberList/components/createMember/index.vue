@@ -130,8 +130,8 @@
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item v-if="curItemdetail.memberId" :label="$t('member_account_')" path="recommender">
-                    <n-input v-bind="props" v-model:value="props.curItemdetail.memberAccount" readonly></n-input>
+                <n-form-item v-if="curItemdetail.memberId" :label="$t('member_account_')">
+                    <span>{{ props.curItemdetail.memberAccount }}</span>
                 </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false" required>
                     <n-input-group>
