@@ -1,25 +1,19 @@
-/*
- * @Author: your name
- * @Date: 2024-05-28 10:18:58
- * @LastEditors: your name
- * @LastEditTime: 2024-05-29 15:16:04
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\api\apis\oprations\advertisementMapConfig.ts
- */
 import makeRequest from '@/api/request';
 
 const PREFIX = '/merchant-backend-center/';
-//根据商户查询语言下拉框 Query language drop-down box based on merchant
-export const findLanguageBoxList = makeRequest({
-    url: PREFIX + 'language/findLanguageBoxList',
-    method: 'get',
-});
 
-//获取轮播图区域列表
-export const getCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({
+//轮播图区域列表
+export const queryCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({
     url: PREFIX + '/advertisement/area/listing',
     method: 'get',
 });
+
+//轮播图跳转类型列表 List of slideshow jump types
+export const queryRedirectListing = makeRequest<Request_API.redirectListRes[]>({
+    url: PREFIX + 'advertisement/redirect/listing',
+    method: 'get',
+});
+
 //广轮播图配置列表查询
 export const postqueryfindAllAds = makeRequest<Request_API.merchantListRes, Request_API.advertisementParams>({
     url: PREFIX + 'advertisement/findAll',
@@ -53,9 +47,4 @@ export const postqueryactivitiesList = makeRequest<any, any>({
 export const postquerygameCategoryDropDown = makeRequest<any, any>({
     url: PREFIX + 'game/queryGameCategoryList',
     method: 'post',
-});
-
-export const getRedirectListing = makeRequest<Request_API.redirectListRes[]>({
-    url: PREFIX + 'advertisement/redirect/listing',
-    method: 'get',
 });

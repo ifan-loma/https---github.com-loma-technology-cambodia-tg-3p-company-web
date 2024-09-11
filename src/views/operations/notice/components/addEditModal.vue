@@ -132,7 +132,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%">
+    <n-drawer v-model:show="showModal" width="1000">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-grid>

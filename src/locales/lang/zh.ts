@@ -968,7 +968,7 @@ const zhlang = {
     password_length_cannot: '密码长度不能大于15',
     deposit_amount_between: '上次提款至本次提款间存款金额',
     'member_account_(please': '会员账号（请逐行输入会员账号）',
-    please_upload_an_image: '请上传大小不超过1MB格式为png/jpg/jpeg的图片',
+    please_upload_an_image: '请上传大小不超过1MB，格式为【png、jpg、jpeg】的图片',
     '[account_registration]': '【账号注册】或者【手机号注册】必须选择其中一项或2项都开启',
     cancellation_successful: '取消成功',
     commission_contribution: '贡献佣金',

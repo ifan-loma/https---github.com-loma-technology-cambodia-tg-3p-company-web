@@ -1,17 +1,16 @@
 <script lang="tsx" setup>
-    import { getCarouselAreaList, postDeleteAd, postqueryfindAllAds, postupdateStatusAd } from '@/api';
+    import { postDeleteAd, postqueryfindAllAds, postupdateStatusAd, queryCarouselAreaList, queryMerchantGameCode, queryRedirectListing } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList, useRedirectList } from '@/hooks';
-    import { NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { DialogReactive, NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.advertisementParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
-        merchantId: '',
-        carouselCategory: 1, //1-APP,2-H5,3-PC (category defined for frontend panel)
+        carouselCategory: 1, //展示区域 1-APP,2-H5,3-PC (category defined for frontend panel)
         carouselAreaId: '',
         carouselName: '',
         timeLimitType: '', //1-Limited Time, 2-Permanent Time
@@ -21,29 +20,23 @@
         createdBy: '',
         updatedBy: '',
     });
-    const crouselList = ref<Request_API.carouselAreaRes[]>([]);
 
-    const { redirectList } = useRedirectList();
-
-    const tabs = [
-        { name: t('app_side'), label: t('app_side'), id: 1 },
-        { name: t('h5_side'), label: t('h5_side'), id: 2 },
-        { name: t('pc_side'), label: t('pc_side'), id: 3 },
-    ];
-
-    const jumpTargetList = [
+    //是否跳转
+    const isJumpOptions = [
         { label: t('all'), value: '' },
         { label: t('redirect'), value: 1 },
         { label: t('do_not'), value: 0 },
     ];
 
-    const timeTypeList = [
+    //展示时效
+    const ageingOptions = [
         { label: t('all'), value: '' },
         { label: t('limited_time'), value: 1 },
         { label: t('permanent'), value: 2 },
     ];
 
-    const status = [
+    //轮播图状态
+    const statusOptions = [
         { label: t('all'), value: '' },
         { label: t('enable'), value: 1 },
         { label: t('disable'), value: 0 },
@@ -61,20 +54,13 @@
         handleQuery,
         handleReset,
         getData,
-        handleMap,
-    } = useList<Request_API.advertisementParams, Request_API.advertisementRes>({
+    } = useList({
         params,
         queryMethod: postqueryfindAllAds,
-        handleOptions: [
-            {
-                event: 'delete',
-                asyncFunction: postDeleteAd,
-                text: t('are_you_sure_you_want'),
-                successText: t('operation_successful'),
-            },
-        ],
     });
-    const handleStatus = async (rowData: Request_API.advertisementRes) => {
+
+    //修改轮播图状态
+    const handleStatus = async (rowData: any) => {
         rowData.loading = true;
         try {
             const res = await postupdateStatusAd({ params: { id: rowData.id, status: !rowData.status } });
@@ -84,9 +70,14 @@
             rowData.loading = false;
         }
     };
-    const columns: DataTableColumns<Request_API.advertisementRes> = [
+    const columns: DataTableColumns = [
         {
-            title: t('carousel_area'),
+            title: t('carousel_name'),
+            key: 'carouselName',
+            align: 'center',
+        },
+        {
+            title: t('展示区域'),
             key: 'carouselAreaId',
             align: 'center',
             render(row) {
@@ -95,12 +86,7 @@
             },
         },
         {
-            title: t('carousel_name'),
-            key: 'carouselName',
-            align: 'center',
-        },
-        {
-            title: t('carousel_validity'),
+            title: t('展示时效'),
             key: 'timeLimitType',
             align: 'center',
             render(row) {
@@ -119,13 +105,11 @@
             title: t('carousel_start'),
             key: 'addedTime',
             align: 'center',
-            sorter: (a, b) => (a.addedTime > b.addedTime ? 1 : -1),
         },
         {
             title: t('carousel_end'),
             key: 'removedTime',
             align: 'center',
-            sorter: (a, b) => (a.removedTime < b.removedTime ? -1 : 1),
         },
         {
             title: t('is_there'),
@@ -179,7 +163,7 @@
                         <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('details'), icon: () => <TheIcon icon="clarity:details-line" /> }}
                         </NButton>
-                        <NButton size="small" type="error" onClick={() => handleMap.delete(row.id)}>
+                        <NButton size="small" type="error" onClick={() => deleteCarouse(row.id)}>
                             {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
                         </NButton>
                     </NSpace>
@@ -188,85 +172,127 @@
         },
     ];
 
-    const redirectListOptions = computed(() => {
-        return [{ redirectTypeName: t('all'), id: '' }, ...redirectList.value];
-    });
-
-    const crouselListOptions = computed(() => {
-        return [{ areaName: t('all'), id: '' }, ...crouselList.value];
-    });
-
-    const _getCarouselArea = async () => {
-        const { datas } = await getCarouselAreaList();
-        crouselList.value = datas ? datas : [];
+    //删除轮播图
+    const deleteCarouse = (id: any) => {
+        const dialog = window.$dialog?.error({
+            title: t('tip'),
+            content: t('after_disabling,_this'),
+            positiveText: t('confirm_'),
+            negativeText: t('cancel'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await postDeleteAd(id);
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                }
+            },
+        }) as DialogReactive;
     };
 
-    const change = (val: number) => {
-        params.value.carouselCategory = val;
-        getData();
+    //获取轮播图区域
+    const crouselList = ref<any[]>([]);
+    const carouselAreaOptions = ref<any>([]);
+    const getCarouselAreaList = async () => {
+        crouselList.value = [];
+        carouselAreaOptions.value = [];
+        try {
+            const { datas } = await queryCarouselAreaList();
+            crouselList.value = datas;
+            datas.length &&
+                datas.forEach(item => {
+                    carouselAreaOptions.value.push({
+                        label: item.areaName,
+                        value: item.id,
+                    });
+                });
+            carouselAreaOptions.value.unshift({
+                value: '',
+                label: t('all'),
+            });
+        } catch (error) {}
     };
+
+    //跳转类型
+    const redirectList = ref<any[]>([]);
+    const jumpTypeOptions = ref<any[]>([]);
+    const getJumpType = async () => {
+        try {
+            const { datas } = await queryRedirectListing();
+            redirectList.value = datas;
+            datas.length &&
+                datas.forEach(item => {
+                    jumpTypeOptions.value.push({
+                        label: item.redirectTypeName,
+                        value: item.id,
+                    });
+                });
+            jumpTypeOptions.value.unshift({
+                value: '',
+                label: t('all'),
+            });
+        } catch (error) {}
+    };
+
+    //获取游戏
+    const gameVenueOptions = ref<any[]>([]);
+    const getGameList = async () => {
+        gameVenueOptions.value = [];
+        try {
+            const { datas } = await queryMerchantGameCode();
+            datas.forEach((item: any) => {
+                gameVenueOptions.value.push({
+                    label: item.gameVenueCode,
+                    value: item.gameVenueCode,
+                });
+            });
+        } catch (err) {}
+    };
+
     onMounted(() => {
-        _getCarouselArea();
+        getCarouselAreaList();
+        getJumpType();
+        getGameList();
     });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
-        <n-space inline>
-            <n-tabs type="line" animated :on-update:value="change">
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.id" :tab="tab.label"></n-tab-pane>
-            </n-tabs>
-        </n-space>
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('carousel_area')" label-placement="left" :show-feedback="false">
-                <n-select
-                    class="w-180"
-                    type="text"
-                    v-model:value="params.carouselAreaId"
-                    :options="crouselListOptions"
-                    value-field="id"
-                    label-field="areaName" />
-            </n-form-item>
             <n-form-item :label="$t('carousel_name')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('please_enter')" />
+                <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('carousel_name')" class="!w-160" />
             </n-form-item>
-            <n-form-item :label="$t('carousel_validity')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.timeLimitType" :options="timeTypeList" />
+            <n-form-item :label="$t('展示区域')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.carouselAreaId" :options="carouselAreaOptions" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('is_there')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.isRedirect" :options="jumpTargetList" />
+            <n-form-item :label="$t('展示时效')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.timeLimitType" :options="ageingOptions" class="w-140" />
+            </n-form-item>
+            <n-form-item :label="$t('是否跳转')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.isRedirect" :options="isJumpOptions" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('redirect_target')" label-placement="left" :show-feedback="false">
-                <n-select
-                    class="w-180"
-                    type="text"
-                    v-model:value="params.redirectTypeId"
-                    :options="redirectListOptions"
-                    value-field="id"
-                    label-field="redirectTypeName" />
+                <n-select v-model:value="params.redirectTypeId" :options="jumpTypeOptions" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" type="text" v-model:value="params.status" :options="status" />
+                <n-select class="w-140" type="text" v-model:value="params.status" :options="statusOptions" />
             </n-form-item>
-            <n-form-item :label="$t('creator')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.createdBy" :placeholder="$t('please_enter')" />
-            </n-form-item>
-            <n-form-item :label="$t('last_operator')" label-placement="left" :show-feedback="false">
-                <CustomInput type="text" v-model:value="params.updatedBy" :placeholder="$t('please_enter')" />
-            </n-form-item>
-            <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
+
+            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" v-auth="'query'" type="warning" :loading="resetLoading">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="info" @click="handleShowModal()">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
@@ -281,8 +307,7 @@
             :curItemdetail="curItemdetail"
             :crouselList="crouselList"
             :redirectList="redirectList"
+            :gameVenueList="gameVenueOptions"
             :carouselCategory="params.carouselCategory" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
