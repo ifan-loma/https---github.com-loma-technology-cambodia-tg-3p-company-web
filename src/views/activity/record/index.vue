@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { useAcitvityList } from '@/hooks';
-    import { firstDeposit, freeRegister, inviteFriends, recharge, redEnvelopeRain, turnover, wheelofFortune } from './components';
+    import { competitions, firstDeposit, freeRegister, inviteFriends, recharge, redEnvelopeRain, turnover, wheelofFortune } from './components';
 
     const { acitvitiesList } = useAcitvityList();
 
@@ -8,6 +8,7 @@
 
     const COMPONENTS = ref({
         1: shallowRef(firstDeposit),
+        2: shallowRef(competitions),
         3: shallowRef(turnover),
         4: shallowRef(wheelofFortune),
         5: shallowRef(recharge),
