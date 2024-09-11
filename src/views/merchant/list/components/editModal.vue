@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-09 10:52:14
- * @LastEditors: your name
- * @LastEditTime: 2024-08-08 20:13:05
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\merchant\list\components\editModal.vue
--->
 <script lang="tsx" setup>
     import { getgenerateMerchantSerialNumber, postaddMerchant, putupdateMerchant } from '@/api';
     import { useAllGameVenueList, useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
