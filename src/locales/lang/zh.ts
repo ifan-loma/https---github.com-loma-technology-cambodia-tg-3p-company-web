@@ -1201,6 +1201,7 @@ const zhlang = {
     Display_timeliness: '展示时效',
     Display_cycle: '展示周期',
     Carousel: '轮播图',
+    LOGO_cannot_be_empty: 'LOGO不能为空',
 };
 
 export { zhlang };

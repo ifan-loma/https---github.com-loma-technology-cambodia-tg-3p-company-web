@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -65,10 +64,10 @@
             <p class="color-#ef9f1d">{{ $t('friendly_reminder:_when') }}</p>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="$t('betting_clearing')" :required="true" path="codingZeroPointSetting">
-                    <n-input-number v-model:value="params.codingZeroPointSetting" :showButton="false" />
+                    <n-input-number v-model:value="params.codingZeroPointSetting" :min="0" />
                 </n-form-item>
                 <n-form-item :label="$t('turnover_multiplier_')" :required="true" path="codingRatio">
-                    <n-input-number v-model:value="params.codingRatio" :showButton="false" />
+                    <n-input-number v-model:value="params.codingRatio" :min="0" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">

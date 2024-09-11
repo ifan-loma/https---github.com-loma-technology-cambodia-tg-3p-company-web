@@ -1203,6 +1203,7 @@ const enlang = {
     Display_timeliness: 'Display timeliness',
     Display_cycle: 'Display cycle',
     Carousel: 'Carousel',
+    LOGO_cannot_be_empty: 'LOGO cannot be empty',
 };
 
 export { enlang };

@@ -63,7 +63,7 @@
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="'IP' + $t('maximum_registration')" :required="true" path="registrationMaxNumberAllowed">
-                    <n-input-number v-model:value="params.registrationMaxNumberAllowed" :showButton="false" />
+                    <n-input-number v-model:value="params.registrationMaxNumberAllowed" :min="0" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'risk'">
