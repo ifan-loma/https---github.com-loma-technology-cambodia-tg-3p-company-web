@@ -374,7 +374,7 @@ const zhlang = {
     edit_deposit: '编辑存款页签',
     edit_payment: '编辑支付类型',
     pending_wash: '待领取洗码',
-    carousel_end: '轮播图下架时间',
+    carousel_end: '下架时间',
     promotion_qr: '推广二维码',
     beijing_time: '北京时间查询',
     amount_after: '账变后金额',
@@ -532,7 +532,7 @@ const zhlang = {
     account_holder: '开户名',
     account_change: '账变类型',
     personal_valid: '个人有效投注',
-    carousel_start: '轮播图上架时间',
+    carousel_start: '上架时间',
     please_enter_a: '请输入名称',
     direct_betting: '直属投注人数',
     number_of_team: '团队代理数',
@@ -1197,6 +1197,10 @@ const zhlang = {
     账户管理: '账户管理',
     VIP_level_name: 'VIP等级名称',
     This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续?',
+    Display_area: '展示区域',
+    Display_timeliness: '展示时效',
+    Display_cycle: '展示周期',
+    Carousel: '轮播图',
 };
 
 export { zhlang };

@@ -77,7 +77,7 @@
             align: 'center',
         },
         {
-            title: t('展示区域'),
+            title: t('Exhibition_area'),
             key: 'carouselAreaId',
             align: 'center',
             render(row) {
@@ -86,7 +86,7 @@
             },
         },
         {
-            title: t('展示时效'),
+            title: t('Display_timeliness'),
             key: 'timeLimitType',
             align: 'center',
             render(row) {
@@ -151,6 +151,16 @@
                     </NSwitch>
                 );
             },
+        },
+        {
+            title: t('creator'),
+            key: 'updatedBy',
+            align: 'center',
+        },
+        {
+            title: t('creation_time'),
+            key: 'updatedTime',
+            align: 'center',
         },
         {
             title: t('operation'),
@@ -264,13 +274,13 @@
             <n-form-item :label="$t('carousel_name')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('carousel_name')" class="!w-160" />
             </n-form-item>
-            <n-form-item :label="$t('展示区域')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('Display_area')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.carouselAreaId" :options="carouselAreaOptions" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('展示时效')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('Display_timeliness')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.timeLimitType" :options="ageingOptions" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('是否跳转')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('is_there')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.isRedirect" :options="isJumpOptions" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('redirect_target')" label-placement="left" :show-feedback="false">

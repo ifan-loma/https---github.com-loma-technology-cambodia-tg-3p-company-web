@@ -209,18 +209,18 @@
                 <n-form-item :label="$t('carousel_name')" path="carouselName">
                     <CustomInput v-model:value="params.carouselName" :placeholder="$t('carousel_name')" :maxlength="20" />
                 </n-form-item>
-                <n-form-item :label="$t('展示区域')" path="carouselAreaId">
+                <n-form-item :label="$t('Display_area')" path="carouselAreaId">
                     <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
                 </n-form-item>
 
-                <n-form-item :label="$t('展示失效')" path="timeLimitType" required>
+                <n-form-item :label="$t('Display_timeliness')" path="timeLimitType" required>
                     <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
                         <n-space>
                             <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item>
-                <n-form-item :label="$t('展示周期')" path="addedTime">
+                <n-form-item :label="$t('Display_cycle')" path="addedTime">
                     <n-date-picker
                         v-if="params.timeLimitType === 1"
                         v-model:formatted-value="range"
@@ -260,7 +260,7 @@
 
                     <CustomInput v-else v-model:value="(params.redirectUrl as string)" />
                 </n-form-item>
-                <n-card :title="$t('轮播图')">
+                <n-card :title="$t('Carousel')">
                     <template #header-extra>
                         <div class="text-12 color-#ed1324">
                             <div>*&nbsp;{{ $t('please_upload_an_image') }}</div>
