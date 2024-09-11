@@ -77,7 +77,7 @@
             align: 'center',
         },
         {
-            title: t('Exhibition_area'),
+            title: t('Display_area'),
             key: 'carouselAreaId',
             align: 'center',
             render(row) {
