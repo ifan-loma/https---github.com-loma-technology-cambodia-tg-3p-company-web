@@ -124,13 +124,9 @@
             width: 120,
             align: 'center',
             render(row) {
-                return row.periodType ? (
-                    <NTag size="small" round type="success">
-                        {t('permanent')}
-                    </NTag>
-                ) : (
-                    <NTag size="small" round type="info">
-                        {t('limited_time')}
+                return (
+                    <NTag size="small" round type={row.periodType.toString() === '0' ? 'success' : 'info'}>
+                        {{ default: () => (row.periodType.toString() === '0' ? t('permanent') : t('limited_time')) }}
                     </NTag>
                 );
             },
@@ -208,8 +204,8 @@
     ];
     const periodType = [
         { value: '', label: t('all') },
-        { value: 1, label: t('permanent') },
-        { value: 0, label: t('limited_time') },
+        { value: 0, label: t('permanent') },
+        { value: 1, label: t('limited_time') },
     ];
 </script>
 

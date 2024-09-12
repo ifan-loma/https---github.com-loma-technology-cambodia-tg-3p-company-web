@@ -17,8 +17,6 @@
         isRedirect: '', //1-redirect to URL,0-not redirect
         redirectTypeId: '',
         status: '',
-        createdBy: '',
-        updatedBy: '',
     });
 
     //是否跳转
@@ -42,6 +40,11 @@
         { label: t('disable'), value: 0 },
     ];
 
+    const displayPlatformOptions = [
+        { label: 'APP', value: 1 },
+        { label: 'H5', value: 2 },
+        { label: 'PC', value: 3 },
+    ];
     const {
         tableLoading,
         curItemdetail,
@@ -77,9 +80,19 @@
             align: 'center',
         },
         {
+            title: t('Display_platform'),
+            key: 'carouselCategory',
+            align: 'center',
+            width: 140,
+            render(row: any) {
+                return displayPlatformOptions.filter(i => i.value === row.carouselCategory)[0].label;
+            },
+        },
+        {
             title: t('Display_area'),
             key: 'carouselAreaId',
             align: 'center',
+            width: 140,
             render(row) {
                 const item = crouselList.value?.find(item => item.id === row.carouselAreaId);
                 return item ? item.areaName : '-';
@@ -90,39 +103,34 @@
             key: 'timeLimitType',
             align: 'center',
             render(row) {
-                return row.timeLimitType === 1 ? (
-                    <NTag round type="info">
-                        {t('limited_time')}
+                return (
+                    <NTag round type={row.timeLimitType === 1 ? 'info' : 'success'}>
+                        {{ default: () => (row.timeLimitType === 1 ? t('limited_time') : t('permanent')) }}
                     </NTag>
-                ) : row.timeLimitType === 2 ? (
-                    <NTag round type="success">
-                        {t('permanent')}
-                    </NTag>
-                ) : null;
+                );
             },
         },
         {
             title: t('carousel_start'),
             key: 'addedTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('carousel_end'),
             key: 'removedTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('is_there'),
             key: 'isRedirect',
             align: 'center',
+            width: 160,
             render(row) {
-                return row.isRedirect ? (
-                    <NTag round type="success">
-                        {t('yes')}
-                    </NTag>
-                ) : (
-                    <NTag round type="error">
-                        {t('no')}
+                return (
+                    <NTag round type={row.isRedirect ? 'success' : 'error'}>
+                        {{ default: () => (row.isRedirect ? t('yes') : t('no')) }}
                     </NTag>
                 );
             },
@@ -161,20 +169,22 @@
             title: t('creation_time'),
             key: 'updatedTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('operation'),
             key: 'index',
             align: 'center',
             fixed: 'right',
+            width: 160,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NButton size="small" type="primary" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('details'), icon: () => <TheIcon icon="clarity:details-line" /> }}
+                        <NButton text size="small" type="primary" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
                         </NButton>
-                        <NButton size="small" type="error" onClick={() => deleteCarouse(row.id)}>
-                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
+                        <NButton text size="small" type="error" onClick={() => deleteCarouse(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete" /> }}
                         </NButton>
                     </NSpace>
                 );
@@ -186,7 +196,7 @@
     const deleteCarouse = (id: any) => {
         const dialog = window.$dialog?.error({
             title: t('tip'),
-            content: t('after_disabling,_this'),
+            content: t('This_operation_will_delete_the_broadcast_of_the_round_whether_to_continue') + '?',
             positiveText: t('confirm_'),
             negativeText: t('cancel'),
             onPositiveClick: async () => {
@@ -254,7 +264,7 @@
             const { datas } = await queryMerchantGameCode();
             datas.forEach((item: any) => {
                 gameVenueOptions.value.push({
-                    label: item.gameVenueCode,
+                    label: item.gameVenueName,
                     value: item.gameVenueCode,
                 });
             });
@@ -273,6 +283,9 @@
         <n-space inline class="mb-10">
             <n-form-item :label="$t('carousel_name')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" v-model:value="params.carouselName" :placeholder="$t('carousel_name')" class="!w-160" />
+            </n-form-item>
+            <n-form-item :label="$t('Display_platform')" label-placement="left" :show-feedback="false">
+                <n-select v-model:value="params.carouselCategory" :options="displayPlatformOptions" class="w-140" />
             </n-form-item>
             <n-form-item :label="$t('Display_area')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.carouselAreaId" :options="carouselAreaOptions" class="w-140" />
@@ -318,6 +331,7 @@
             :crouselList="crouselList"
             :redirectList="redirectList"
             :gameVenueList="gameVenueOptions"
+            :displayPlatformOptions="displayPlatformOptions"
             :carouselCategory="params.carouselCategory" />
     </CommonPage>
 </template>

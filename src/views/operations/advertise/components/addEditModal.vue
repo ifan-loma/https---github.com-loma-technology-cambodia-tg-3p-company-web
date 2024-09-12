@@ -8,6 +8,7 @@
         redirectList: any;
         crouselList: any;
         carouselCategory: number;
+        displayPlatformOptions: any;
         gameVenueList: any;
     }
 
@@ -130,9 +131,8 @@
     const _generateParams = async () => {
         generateParams();
         await handleRedirectType(params.value.redirectTypeId);
-
         params.value.isRedirect = props.curItemdetail.isRedirect;
-        params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId) ? Number(params.value.redirectUrl) : params.value.redirectUrl;
+        params.value.redirectUrl = [2].includes(params.value.redirectTypeId) ? Number(params.value.redirectUrl) : props.curItemdetail.redirectUrl;
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
@@ -209,10 +209,12 @@
                 <n-form-item :label="$t('carousel_name')" path="carouselName">
                     <CustomInput v-model:value="params.carouselName" :placeholder="$t('carousel_name')" :maxlength="20" />
                 </n-form-item>
-                <n-form-item :label="$t('Display_area')" path="carouselAreaId">
-                    <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" />
+                <n-form-item :label="$t('Display_platform')" label-placement="left" required>
+                    <n-select v-model:value="params.carouselCategory" :options="displayPlatformOptions" class="w-200" />
                 </n-form-item>
-
+                <n-form-item :label="$t('Display_area')" path="carouselAreaId">
+                    <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" class="w-200" />
+                </n-form-item>
                 <n-form-item :label="$t('Display_timeliness')" path="timeLimitType" required>
                     <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
                         <n-space>
@@ -244,7 +246,8 @@
                         :options="redirectList"
                         value-field="id"
                         label-field="redirectTypeName"
-                        @update:value="handleRedirectType" />
+                        @update:value="handleRedirectType"
+                        class="w-200" />
                 </n-form-item>
                 <n-form-item
                     :label="params.redirectTypeId === 1 ? $t('game') : params.redirectTypeId === 2 ? $t('event') : $t('url_link')"
@@ -256,7 +259,8 @@
                         :options="optionList"
                         :loading="loading"
                         :label-field="params.redirectTypeId === 1 ? 'label' : 'activeName'"
-                        :value-field="params.redirectTypeId === 1 ? 'value' : 'activeId'" />
+                        :value-field="params.redirectTypeId === 1 ? 'value' : 'activeId'"
+                        class="w-200" />
 
                     <CustomInput v-else v-model:value="(params.redirectUrl as string)" />
                 </n-form-item>

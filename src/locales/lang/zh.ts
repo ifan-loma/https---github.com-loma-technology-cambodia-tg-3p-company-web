@@ -1141,7 +1141,7 @@ const zhlang = {
     游戏配置: '游戏配置',
     游戏分类: '游戏分类',
     公告消息配置: '公告消息配置',
-    广告图配置: '广告图配置',
+    轮播图配置: '轮播图配置',
     用户设备记录: '用户设备记录',
     平台配置: '平台配置',
     语言配置: '语言配置',
@@ -1202,6 +1202,8 @@ const zhlang = {
     Display_cycle: '展示周期',
     Carousel: '轮播图',
     LOGO_cannot_be_empty: 'LOGO不能为空',
+    This_operation_will_delete_the_broadcast_of_the_round_whether_to_continue: '此操作将删除该轮播图，是否继续',
+    Display_platform: '展示平台',
 };
 
 export { zhlang };
