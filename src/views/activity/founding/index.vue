@@ -66,7 +66,7 @@
 <template>
     <n-drawer v-model:show="showModal" :width="1200" placement="right">
         <n-drawer-content closable :title="activeId ? $t('编辑活动') : $t('新增活动')">
-            <n-space inline class="mb-10" v-if="acitvitiesList.length">
+            <div class="mb-10" v-if="acitvitiesList.length">
                 <n-tabs type="line" animated>
                     <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">
                         <component
@@ -80,12 +80,12 @@
                             @getData="getData"></component>
                     </n-tab-pane>
                 </n-tabs>
-            </n-space>
+            </div>
             <template #footer>
                 <div class="flex justify-center w-100%">
-                    <n-button class="mr-2" type="success" @click="saveAll" :loading="loading">
+                    <n-button class="mr-2" type="info" @click="saveAll" :loading="loading">
                         <template #icon>
-                            <TheIcon icon="ant-design:check-circle-outlined" />
+                            <TheIcon icon="ant-design:save-outlined" />
                         </template>
                         {{ $t('save_all') }}
                     </n-button>

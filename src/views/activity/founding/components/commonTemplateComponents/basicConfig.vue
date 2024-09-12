@@ -205,7 +205,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 w-1000">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules" label-width="100">
             <n-card :title="$t('activity_name')" class="mb-15" v-if="languageList.length">
                 <n-grid :cols="24" :x-gap="12">

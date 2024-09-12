@@ -34,6 +34,7 @@
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
+                    languageIcon: item.languageIcon,
                     appMainPic: appMainPic,
                     appListPic: appListPic,
                     pcMainPic: pcMainPic,
@@ -45,6 +46,7 @@
                 return {
                     language: item.languageCode,
                     languageName: item.languageName,
+                    languageIcon: item.languageIcon,
                     appMainPic: '',
                     appListPic: '',
                     pcMainPic: '',
@@ -94,123 +96,141 @@
 
 <template>
     <CustomForm ref="formRef" :model="params">
-        <div>
-            <p class="text-12 color-#d03030">*{{ $t('please_upload_an_image!') }}</p>
-            <p class="text-12 color-#d03030">*{{ $t('the_aspect') }}</p>
-            <p class="text-12 color-#d03030">*{{ $t('the_aspect_ratio') }}</p>
-            <n-button class="mb-10" type="primary" @click="clearImg">{{ $t('one-click_clear') }}</n-button>
+        <div class="flex justify-between items-center mb-10">
+            <div class="text-12 text-#ed1324">
+                <p>*&nbsp;{{ $t('please_upload_an_image!') }}</p>
+                <p>*&nbsp;{{ $t('the_aspect') }}</p>
+                <p>*&nbsp;{{ $t('the_aspect_ratio') }}</p>
+            </div>
+            <n-button type="error" @click="clearImg">
+                <template #icon>
+                    <TheIcon icon="icon-park-outline:clear" />
+                </template>
+                {{ $t('one-click_clear') }}
+            </n-button>
         </div>
-        <n-card v-for="(item, index) in params.activityImages" :key="index" class="mb-25 w-1000">
-            <h1 class="mb-20 flex-y-center text-16">{{ item.languageName }}</h1>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12">
-                    <n-form-item
+        <n-card>
+            <div v-for="(item, index) in params.activityImages" :key="index">
+                <div class="flex items-center mb-15">
+                    <n-avatar :src="item.languageIcon" round size="small" />
+                    <div class="font-700 text-16 ml-8">{{ item.languageName }}</div>
+                </div>
+                <n-grid :cols="4" :x-gap="12">
+                    <n-form-item-gi
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
                             message: `${item.languageName}${$t('app_main_image')}`,
                             trigger: ['input', 'blur'],
                         }"
-                        class="w-33%"
                         :path="`activityImages.${index}.appMainPic`"
                         :label="$t('app_main')"
                         label-placement="top"
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
-                            <span class="mr-10">{{ $t('app_main') }}</span>
-                            <n-tooltip>
-                                <template #trigger>
-                                    <n-button size="small" :disabled="!item.appMainPic" type="info" @click="replaceIcon('app', 'main', item)">
-                                        {{ $t('fill') }}
-                                    </n-button>
-                                </template>
-                                {{ $t('use_this') }}
-                            </n-tooltip>
+                            <div class="flex items-center">
+                                <span class="mr-10">{{ $t('app_main') }}</span>
+                                <n-tooltip>
+                                    <template #trigger>
+                                        <n-button size="small" :disabled="!item.appMainPic" type="info" @click="replaceIcon('app', 'main', item)">
+                                            <template #icon>
+                                                <TheIcon icon="icon-park-outline:fill" />
+                                            </template>
+                                            {{ $t('fill') }}
+                                        </n-button>
+                                    </template>
+                                    {{ $t('use_this') }}
+                                </n-tooltip>
+                            </div>
                         </template>
                         <Customupload ref="CustomuploadRef" v-model:src="item.appMainPic" @finish="finish" />
-                    </n-form-item>
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :path="`activityImages.${index}.appListPic`">
-                    <n-form-item
+                    </n-form-item-gi>
+                    <n-form-item-gi
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
                             message: `${item.languageName}${$t('app_list_image')}`,
                             trigger: ['input', 'blur'],
                         }"
-                        class="w-33%"
                         :path="`activityImages.${index}.appListPic`"
                         :label="$t('app_main')"
                         label-placement="top"
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
-                            <span class="mr-10">{{ $t('app_list') }}</span>
-                            <n-tooltip>
-                                <template #trigger>
-                                    <n-button size="small" :disabled="!item.appListPic" type="info" @click="replaceIcon('app', 'list', item)">
-                                        {{ $t('fill') }}
-                                    </n-button>
-                                </template>
-                                {{ $t('use_this') }}
-                            </n-tooltip>
+                            <div class="flex items-center">
+                                <span class="mr-10">{{ $t('app_list') }}</span>
+                                <n-tooltip>
+                                    <template #trigger>
+                                        <n-button size="small" :disabled="!item.appListPic" type="info" @click="replaceIcon('app', 'list', item)">
+                                            <template #icon>
+                                                <TheIcon icon="icon-park-outline:fill" />
+                                            </template>
+                                            {{ $t('fill') }}
+                                        </n-button>
+                                    </template>
+                                    {{ $t('use_this') }}
+                                </n-tooltip>
+                            </div>
                         </template>
                         <Customupload ref="CustomuploadRef" v-model:src="item.appListPic" :aspectRatio="3 / 1" @finish="finish" />
-                    </n-form-item>
-                </n-form-item-gi>
-            </n-grid>
-            <!-- <h1 class="mb-20 flex-y-center text-16 mt-15">{{ 'PC--' + item.languageName }}</h1> -->
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12">
-                    <n-form-item
+                    </n-form-item-gi>
+                    <n-form-item-gi
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
                             message: `${item.languageName}${$t('pc_main_image')}`,
                             trigger: ['input', 'blur'],
                         }"
-                        class="w-33%"
                         :path="`activityImages.${index}.pcMainPic`"
                         :label="$t('pc_main')"
                         label-placement="top"
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
-                            <span class="mr-10">{{ $t('pc_main') }}</span>
-                            <n-tooltip>
-                                <template #trigger>
-                                    <n-button size="small" :disabled="!item.pcMainPic" type="info" @click="replaceIcon('pc', 'main', item)">
-                                        {{ $t('fill') }}
-                                    </n-button>
-                                </template>
-                                {{ $t('use_this') }}
-                            </n-tooltip>
+                            <div class="flex items-center">
+                                <span class="mr-10">{{ $t('pc_main') }}</span>
+                                <n-tooltip>
+                                    <template #trigger>
+                                        <n-button size="small" :disabled="!item.pcMainPic" type="info" @click="replaceIcon('pc', 'main', item)">
+                                            <template #icon>
+                                                <TheIcon icon="icon-park-outline:fill" />
+                                            </template>
+                                            {{ $t('fill') }}
+                                        </n-button>
+                                    </template>
+                                    {{ $t('use_this') }}
+                                </n-tooltip>
+                            </div>
                         </template>
                         <Customupload ref="CustomuploadRef" v-model:src="item.pcMainPic" @finish="finish" />
-                    </n-form-item>
-                </n-form-item-gi>
-                <n-form-item-gi :span="12">
-                    <n-form-item
+                    </n-form-item-gi>
+                    <n-form-item-gi
                         :rule="{
                             required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
                             message: `${item.languageName}${$t('pc_list_image')}`,
                             trigger: ['input', 'blur'],
                         }"
-                        class="w-33%"
                         :path="`activityImages.${index}.pcListPic`"
                         :label="$t('pc_main')"
                         label-placement="top"
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
-                            <span class="mr-10">{{ $t('pc_list') }}</span>
-                            <n-tooltip>
-                                <template #trigger>
-                                    <n-button size="small" :disabled="!item.pcListPic" type="info" @click="replaceIcon('pc', 'list', item)">
-                                        {{ $t('fill') }}
-                                    </n-button>
-                                </template>
-                                {{ $t('use_this') }}
-                            </n-tooltip>
+                            <div class="flex items-center">
+                                <span class="mr-10">{{ $t('pc_list') }}</span>
+                                <n-tooltip>
+                                    <template #trigger>
+                                        <n-button size="small" :disabled="!item.pcListPic" type="info" @click="replaceIcon('pc', 'list', item)">
+                                            <template #icon>
+                                                <TheIcon icon="icon-park-outline:fill" />
+                                            </template>
+                                            {{ $t('fill') }}
+                                        </n-button>
+                                    </template>
+                                    {{ $t('use_this') }}
+                                </n-tooltip>
+                            </div>
                         </template>
                         <Customupload ref="CustomuploadRef" v-model:src="item.pcListPic" :aspectRatio="3 / 1" @finish="finish" />
-                    </n-form-item>
-                </n-form-item-gi>
-            </n-grid>
+                    </n-form-item-gi>
+                </n-grid>
+                <n-divider v-if="params.activityImages.length - 1 !== index" />
+            </div>
         </n-card>
     </CustomForm>
 </template>

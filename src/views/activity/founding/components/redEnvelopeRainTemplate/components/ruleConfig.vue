@@ -112,7 +112,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-100% h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" label-width="140">
             <n-space>
                 <n-form-item
