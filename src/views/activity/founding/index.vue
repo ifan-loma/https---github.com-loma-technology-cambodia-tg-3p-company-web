@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+    import { getVipManageconfig } from '@/api';
     import {
         firstDepositActivityTemplate,
         inviteFriendsTemplate,
@@ -62,6 +63,19 @@
         emit('getData');
         showModal.value = false;
     };
+
+    //获取vip等级列表
+    const levelList = ref<any[]>([]);
+    const getVipLevelList = async () => {
+        try {
+            const { datas } = await getVipManageconfig();
+            levelList.value = datas.configurations;
+        } catch (error) {}
+    };
+
+    onMounted(() => {
+        getVipLevelList();
+    });
 </script>
 <template>
     <n-drawer v-model:show="showModal" :width="1200" placement="right">
@@ -73,6 +87,7 @@
                             ref="tabsRef"
                             :is="COMPONENTS[tab.activityId]"
                             :languageList="languageList"
+                            :levelList="levelList"
                             :activeId="activeId"
                             :activeType="activeType"
                             :loading="loading"

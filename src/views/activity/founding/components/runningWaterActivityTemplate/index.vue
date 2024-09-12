@@ -8,10 +8,11 @@
 
     const props = defineProps<{
         languageList: any;
+        levelList: any;
         activeType: string;
         activeId: string;
     }>();
-    const $emit = defineEmits(['updateLoading', 'getData']);
+    const $emit = defineEmits(['updateLoading']);
     const id = ref(props.activeId || '');
     const activityNo = ref('');
     const tabData = ref({
@@ -36,14 +37,13 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                 ],
                 vipLevel: null,
-                // incentiveMethods: 0,
                 openConditionType: 1,
-                openConditionValue: '',
+                openConditionValue: undefined,
             },
         },
         frontend: {
@@ -89,7 +89,6 @@
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
-                $emit('getData');
             } finally {
                 $emit('updateLoading', false);
             }
@@ -129,15 +128,16 @@
 </script>
 
 <template>
-    <n-space vertical>
+    <n-space vertical class="mb-10">
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
                 <component
                     ref="tabRef"
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
                     :languageList="languageList"
+                    :levelList="levelList"
                     :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>
