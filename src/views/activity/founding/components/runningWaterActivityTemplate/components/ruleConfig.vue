@@ -38,13 +38,12 @@
         {
             title: t('level'),
             key: 'level',
-            width: 100,
+            width: 80,
             align: 'center',
         },
         {
             title: t('limited_principal'),
             key: 'amount',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
@@ -53,7 +52,6 @@
         {
             title: t('registration_fee'),
             key: 'entryFee',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.entryFee} show-button={false} min={0}></NInputNumber>;
@@ -62,7 +60,6 @@
         {
             title: t('bonus_coding'),
             key: 'magnification',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
@@ -71,7 +68,6 @@
         {
             title: t('number_of_prize'),
             key: 'numberOfPrizewinners',
-            width: 200,
             align: 'center',
             render(row: any) {
                 row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
@@ -81,7 +77,6 @@
         {
             title: t('gift_ratio'),
             key: 'bonusRatio',
-            width: 200,
             align: 'center',
             render(row: any, index: number) {
                 return <NInput v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
