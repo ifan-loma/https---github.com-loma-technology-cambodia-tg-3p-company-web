@@ -17,6 +17,7 @@
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }
 
     const props = defineProps<{
@@ -56,6 +57,11 @@
     const updateLoading = (show: boolean) => {
         loading.value = show;
     };
+
+    const getData = () => {
+        emit('getData');
+        showModal.value = false;
+    };
 </script>
 <template>
     <n-drawer v-model:show="showModal" :width="1200" placement="right">
@@ -70,7 +76,8 @@
                             :activeId="activeId"
                             :activeType="activeType"
                             :loading="loading"
-                            @updateLoading="updateLoading"></component>
+                            @updateLoading="updateLoading"
+                            @getData="getData"></component>
                     </n-tab-pane>
                 </n-tabs>
             </n-space>

@@ -23,7 +23,7 @@
         periodType: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList<
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, getData } = useList<
         Request_API.activityListParams,
         Request_API.activityListResult
     >({
@@ -260,6 +260,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" />
+        <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" @getData="getData" />
     </CommonPage>
 </template>
