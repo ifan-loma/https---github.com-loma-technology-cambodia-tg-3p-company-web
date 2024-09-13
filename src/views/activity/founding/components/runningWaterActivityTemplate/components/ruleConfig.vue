@@ -36,7 +36,7 @@
     }
     const columns: DataTableColumns<any> = [
         {
-            title: t('level'),
+            title: t('serial_number'),
             key: 'level',
             width: 80,
             align: 'center',
