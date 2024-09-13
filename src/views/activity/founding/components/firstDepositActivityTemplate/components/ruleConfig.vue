@@ -78,6 +78,7 @@
             title: t('deposit_amount'),
             key: 'amount',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
@@ -86,6 +87,7 @@
             title: t('gift_ratio'),
             key: 'ratio',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
             },
@@ -94,6 +96,7 @@
             title: t('bonus_coding'),
             key: 'magnification',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
