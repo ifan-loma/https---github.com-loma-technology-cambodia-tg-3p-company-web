@@ -38,12 +38,24 @@
                 params.value[key] = props.curItemdetail.rechargeAndRegisterRule[key] || null;
             }
         }
-        for (let i = 0; params.value.awardProgramme.length < 30; i++) {
+    };
+
+    //新增资金方案
+    const addHandle = () => {
+        if (params.value.awardProgramme.length < 30) {
             params.value.awardProgramme.push({
-                day: i + 1,
-                amount: null,
+                day: params.value.awardProgramme.length + 1,
+                amount: 0,
             });
         }
+    };
+
+    //删除资金方案
+    const minusHandle = (index: number) => {
+        params.value.awardProgramme.splice(index, 1);
+        params.value.awardProgramme.map((item: any, index: number) => {
+            item.day = index + 1;
+        });
     };
 
     watch(() => params.value, updateParentData, { deep: true });
@@ -65,21 +77,6 @@
                     <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
                 </n-input-group>
             </n-form-item>
-            <n-form-item :label="$t('prize_scheme')">
-                <n-row class="w-1000">
-                    <n-col :span="6" v-for="(item, index) in params.awardProgramme" :key="item">
-                        <n-form-item
-                            :required="true"
-                            :path="`awardProgramme[${index}].amount`"
-                            :rule="{ required: true, message: `${$t('please_enter')}`, trigger: ['input', 'blur'], type: 'number' }">
-                            <n-input-group>
-                                <n-input-group-label>{{ index + 1 }} {{ '' }}{{ $t('days') }}</n-input-group-label>
-                                <n-input-number v-model:value="item.amount" :showButton="false" min="0" />
-                            </n-input-group>
-                        </n-form-item>
-                    </n-col>
-                </n-row>
-            </n-form-item>
             <n-space>
                 <n-form-item :label="$t('receiving_conditions')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
@@ -100,6 +97,31 @@
                     </n-input-group>
                 </n-form-item>
             </n-space>
+            <n-card :title="$t('prize_scheme')">
+                <n-grid :cols="4">
+                    <n-form-item-gi
+                        v-for="(item, index) in params.awardProgramme"
+                        :key="index"
+                        :path="`awardProgramme[${index}].amount`"
+                        :rule="{ required: true, message: `${$t('Cant_be_empty')}`, trigger: ['input', 'blur'], type: 'number' }">
+                        <n-input-group class="w-210">
+                            <n-input-group-label class="w-60">{{ item.day }}{{ $t('days') }}</n-input-group-label>
+                            <n-input-number v-model:value="item.amount" :showButton="false" :min="0" class="w-140" />
+                        </n-input-group>
+                        <n-button type="error" ghost circle size="small" @click="minusHandle(index)">
+                            <template #default>
+                                <TheIcon icon="ep:delete"></TheIcon>
+                            </template>
+                        </n-button>
+                    </n-form-item-gi>
+                </n-grid>
+
+                <n-button type="primary" circle ghost size="small" @click="addHandle">
+                    <template #default>
+                        <TheIcon icon="ep:plus"></TheIcon>
+                    </template>
+                </n-button>
+            </n-card>
         </CustomForm>
     </n-card>
 </template>
