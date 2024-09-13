@@ -8,6 +8,7 @@
 
     const props = defineProps<{
         languageList: any;
+        levelList: any;
         activeType: string;
         activeId: string;
     }>();
@@ -135,6 +136,7 @@
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
                     :languageList="languageList"
+                    :levelList="levelList"
                     :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>

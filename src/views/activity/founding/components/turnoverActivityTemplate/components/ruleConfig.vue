@@ -6,6 +6,7 @@
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
+        levelList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -25,19 +26,6 @@
         activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
-    const vipLevelList = [
-        { value: 0, label: 'VIP0' },
-        { value: 1, label: 'VIP1' },
-        { value: 2, label: 'VIP2' },
-        { value: 3, label: 'VIP3' },
-        { value: 4, label: 'VIP4' },
-        { value: 5, label: 'VIP5' },
-        { value: 6, label: 'VIP6' },
-        { value: 7, label: 'VIP7' },
-        { value: 8, label: 'VIP8' },
-        { value: 9, label: 'VIP9' },
-        { value: 10, label: 'VIP10' },
-    ];
     const columns: DataTableColumns<any> = [
         {
             title: t('level'),
@@ -131,7 +119,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
+                    <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-space class="mb-10">
