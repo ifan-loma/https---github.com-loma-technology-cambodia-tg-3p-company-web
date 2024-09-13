@@ -65,7 +65,7 @@
                     <n-grid x-gap="12" :cols="3">
                         <n-gi v-for="(item, index) in params.gameVenueConfigurationList" :key="item">
                             <n-form-item
-                                :label="gameVenueList[index].gameVenueName"
+                                :label="gameVenueList[index]?.gameVenueName"
                                 :required="true"
                                 :path="`gameVenueConfigurationList[${index}].gameRebate`"
                                 :rule="{
