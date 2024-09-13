@@ -34,7 +34,7 @@
     const columns: DataTableColumns<any> = [
         {
             title: t('level'),
-            key: 'vipLevel',
+            key: 'level',
             width: 100,
             align: 'center',
         },
@@ -57,7 +57,7 @@
             },
         },
         {
-            title: t('bonus_wagering'),
+            title: t('bonus_coding'),
             key: 'magnification',
             width: 200,
             align: 'center',

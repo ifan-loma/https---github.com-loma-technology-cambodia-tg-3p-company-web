@@ -37,10 +37,11 @@
         rule: {
             activeTemplateRule: {
                 activeVenues: [],
+                incentiveMethods: 0,
                 incentives: [
-                    { vipLevel: 1, ratio: 10, magnification: 1, amount: 1000, entryFee: 10 },
-                    { vipLevel: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
-                    { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
+                    { level: 1, ratio: 10, magnification: 1, amount: 1000, entryFee: 10 },
+                    { level: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
+                    { level: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 vipLevel: null,
             },
