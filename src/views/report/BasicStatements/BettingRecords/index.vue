@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
     import { useList } from '@/hooks';
-    import { type DataTableColumns } from 'naive-ui';
+    import { NButton, type DataTableColumns } from 'naive-ui';
     import { getToday } from '~/src/utils';
     const { t } = useI18n();
 
@@ -46,26 +46,26 @@
             value: '',
         },
         {
-            label: t('已取消'),
+            label: t('settled'),
             value: 0,
         },
         {
-            label: t('未结算'),
+            label: t('unsettled'),
             value: 1,
         },
         {
-            label: t('已结算'),
+            label: t('cancelled'),
             value: 2,
         },
     ]);
 
     const dateTypeOption = ref([
         {
-            label: t('下注时间'),
+            label: t('betting_time'),
             value: 1,
         },
         {
-            label: t('结算时间'),
+            label: t('settlement_time'),
             value: 2,
         },
     ]);
@@ -75,81 +75,150 @@
             title: t('member_account_'),
             key: 'memberId',
             align: 'center',
+            fixed: 'left',
+            width: 140,
         },
         {
             title: t('phone_number'),
             key: 'memberPhone',
             align: 'center',
+            width: 140,
         },
         {
             title: t('third-party_member'),
             key: 'memberIdThird',
             align: 'center',
-            width: 200,
+            width: 160,
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('bet_number'),
             key: 'betNo',
             align: 'center',
-            width: 200,
+            width: 160,
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('game'),
-            key: 'gameId',
+            key: 'gameName',
             align: 'center',
+            width: 120,
+        },
+        {
+            title: t('venue_name'),
+            key: 'platformCode',
+            align: 'center',
+            width: 120,
         },
         {
             title: t('betting_content'),
             key: 'betContent',
             align: 'center',
+            width: 160,
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('bet_amount'),
             key: 'betAmount',
             align: 'center',
+            width: 140,
         },
         {
             title: t('valid_bet_'),
             key: 'effectiveBetAmount',
             align: 'center',
+            width: 140,
         },
         {
             title: t('win/loss'),
             key: 'lossWinAmount',
             align: 'center',
+            width: 140,
         },
         {
             title: t('status'),
-            key: 'betOrderStatus',
+            key: 'state',
             align: 'center',
+            width: 120,
         },
         {
             title: t('betting_time'),
             key: 'betDate',
             align: 'center',
+            width: 170,
         },
         {
             title: t('settlement_time'),
             key: 'settleDate',
             align: 'center',
+            width: 170,
         },
     ];
 
     const summary = () => {
         return [
             {
-                memberId: { value: [h('span', t('total_'))] },
-                memberPhone: { value: h('span', total.value.memberPhone) },
-                memberIdThird: { value: h('span', total.value.memberIdThird) },
-                betNo: { value: h('span', total.value.betNo) },
-                gameId: { value: h('span', total.value.gameId) },
-                betContent: { value: h('span', total.value.betContent) },
-                betAmount: { value: h('span', total.value.betAmount) },
-                effectiveBetAmount: { value: h('span', total.value.effectiveBetAmount) },
-                lossWinAmount: { value: h('span', total.value.lossWinAmount) },
-                betOrderStatus: { value: h('span', total.value.betOrderStatus) },
-                betDate: { value: h('span', total.value.betDate) },
-                settleDate: { value: h('span', total.value.settleDate) },
+                memberId: {
+                    value: [
+                        h(
+                            'span',
+                            {
+                                style: {
+                                    height: '80px',
+                                    color: '#ed1324',
+                                    fontWeight: 'bold',
+                                    fontSize: '16px',
+                                },
+                            },
+                            t('total_'),
+                        ),
+                    ],
+                },
+                betAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: total.value.totalBetAmount > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                                fontSize: '16px',
+                            },
+                        },
+                        total.value.totalBetAmount,
+                    ),
+                },
+                effectiveBetAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: total.value.totalEffectiveBetAmount > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                                fontSize: '16px',
+                            },
+                        },
+                        total.value.totalEffectiveBetAmount,
+                    ),
+                },
+                lossWinAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: total.value.totalLossWinAmount > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                                fontSize: '16px',
+                            },
+                        },
+                        total.value.totalLossWinAmount,
+                    ),
+                },
             },
         ];
     };
@@ -204,7 +273,7 @@
             <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.betNo" :placeholder="t('bet_number')" class="!w-160" />
             </n-form-item>
-            <n-form-item :label="t('场馆code')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('venue_name')" label-placement="left" :show-feedback="false">
                 <n-select
                     v-model:value="params.venueCode"
                     label-field="gameVenueCode"
@@ -212,10 +281,10 @@
                     :options="gameVenueList"
                     class="w-160" />
             </n-form-item>
-            <n-form-item :label="t('注单状态')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('bet_status')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.betOrderStatus" :options="statusOption" class="w-160" />
             </n-form-item>
-            <n-form-item :label="t('日期类型')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="t('DateType')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.searchDateType" :options="dateTypeOption" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('date')">

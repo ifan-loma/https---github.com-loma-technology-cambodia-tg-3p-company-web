@@ -1205,6 +1205,7 @@ const zhlang = {
     This_operation_will_delete_the_broadcast_of_the_round_whether_to_continue: '此操作将删除该轮播图，是否继续',
     Display_platform: '展示平台',
     Cant_be_empty: '不能为空',
+    DateType: '日期类型',
 };
 
 export { zhlang };
