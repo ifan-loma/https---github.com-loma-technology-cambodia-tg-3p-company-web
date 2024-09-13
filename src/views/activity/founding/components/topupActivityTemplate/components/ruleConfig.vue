@@ -56,7 +56,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-100% h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-form-item :label="$t('participation_conditions')" :required="true" path="rechargeAmount">
                 <n-input-group>

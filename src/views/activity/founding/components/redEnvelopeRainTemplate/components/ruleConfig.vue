@@ -112,7 +112,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-100% h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" label-width="140">
             <n-space>
                 <n-form-item
@@ -265,13 +265,13 @@
                         <td style="text-align: center" class="w-60">{{ item.index }}</td>
                         <td style="text-align: center" class="w-180">L{{ item.vipLevel }}</td>
                         <td style="text-align: center">
-                            <n-input v-model:value="item.minAmount" />
+                            <n-input-number v-model:value="item.minAmount" :min="0" :show-button="false" />
                         </td>
                         <td style="text-align: center">
                             <n-input v-model:value="item.maxAmount" />
                         </td>
-                        <td style="text-align: center"><n-input v-model:value="item.maxCount" /></td>
-                        <td style="text-align: center"><n-input v-model:value="item.winRatio" /></td>
+                        <td style="text-align: center"><n-input-number v-model:value="item.maxCount" :min="0" :show-button="false" /></td>
+                        <td style="text-align: center"><n-input-number v-model:value="item.winRatio" :min="0" :show-button="false" /></td>
                     </tr>
                 </tbody>
             </n-table>

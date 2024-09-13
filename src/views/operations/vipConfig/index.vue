@@ -207,7 +207,7 @@
                 render(row: any) {
                     return (
                         <NSpace justify="center">
-                            <NButton text type="success" loading={row.loading} onClick={() => saveVipCOnfig(row)}>
+                            <NButton text type="info" loading={row.loading} onClick={() => saveVipCOnfig(row)}>
                                 {{ default: () => t('save'), icon: () => <TheIcon icon="ant-design:save-outlined"></TheIcon> }}
                             </NButton>
                             <NButton text type="error" onClick={() => deleteVipCOnfig(row)}>

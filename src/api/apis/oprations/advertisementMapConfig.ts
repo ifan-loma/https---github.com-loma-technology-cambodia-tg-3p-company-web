@@ -27,12 +27,11 @@ export const postupdateStatusAd = makeRequest<any>({
 });
 
 //删除轮播图
-export const postDeleteAd = (id: number) => {
+export const postDeleteAd = (id: number) =>
     makeRequest<any>({
         url: PREFIX + `advertisement/del/${id}`,
         method: 'post',
     })();
-};
 
 export const postSaveUpdateAd = makeRequest<null, any>({
     url: PREFIX + 'advertisement/saveOrUpdate',

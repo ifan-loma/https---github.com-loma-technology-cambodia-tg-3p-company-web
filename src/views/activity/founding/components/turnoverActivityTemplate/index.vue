@@ -11,7 +11,7 @@
         activeType: string;
         activeId: string;
     }>();
-    const $emit = defineEmits(['updateLoading']);
+    const $emit = defineEmits(['updateLoading', 'getData']);
 
     const id = ref(props.activeId || '');
     const activityNo = ref('');
@@ -80,13 +80,13 @@
         const isVali = await vali();
         if (isVali) {
             $emit('updateLoading', true);
-
             try {
                 const allData = Object.values(tabData.value).reduce((acc, tab) => {
                     return { ...acc, ...tab };
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                $emit('getData');
             } finally {
                 $emit('updateLoading', false);
             }
@@ -126,9 +126,9 @@
 </script>
 
 <template>
-    <n-space vertical class="mb-10">
+    <n-space vertical>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label">
                 <component
                     ref="tabRef"
                     :is="tab.content"

@@ -8,6 +8,7 @@
 
     const props = defineProps<{
         languageList: any;
+        levelList: any;
         activeType: string;
         activeId: string;
     }>();
@@ -36,14 +37,13 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
-                    { vipLevel: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                 ],
                 vipLevel: null,
-                // incentiveMethods: 0,
                 openConditionType: 1,
-                openConditionValue: '',
+                openConditionValue: undefined,
             },
         },
         frontend: {
@@ -137,6 +137,7 @@
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
                     :languageList="languageList"
+                    :levelList="levelList"
                     :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>

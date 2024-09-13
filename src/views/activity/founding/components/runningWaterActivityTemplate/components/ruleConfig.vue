@@ -1,10 +1,11 @@
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
-    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
+        levelList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -25,19 +26,6 @@
         vipLevel: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
-    const vipLevelList = [
-        { value: 0, label: 'VIP0' },
-        { value: 1, label: 'VIP1' },
-        { value: 2, label: 'VIP2' },
-        { value: 3, label: 'VIP3' },
-        { value: 4, label: 'VIP4' },
-        { value: 5, label: 'VIP5' },
-        { value: 6, label: 'VIP6' },
-        { value: 7, label: 'VIP7' },
-        { value: 8, label: 'VIP8' },
-        { value: 9, label: 'VIP9' },
-        { value: 10, label: 'VIP10' },
-    ];
     function generateOutputString(n: number): string {
         const outputArray = Array(n).fill(10);
         return outputArray.join(',');
@@ -49,14 +37,13 @@
     const columns: DataTableColumns<any> = [
         {
             title: t('level'),
-            key: 'vipLevel',
-            width: 100,
+            key: 'level',
+            width: 80,
             align: 'center',
         },
         {
             title: t('limited_principal'),
             key: 'amount',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
@@ -65,25 +52,14 @@
         {
             title: t('registration_fee'),
             key: 'entryFee',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.entryFee} show-button={false} min={0}></NInputNumber>;
             },
         },
-        // {
-        //     title: t('registration_reward'),
-        //     key: 'enrolmentRewards',
-        //     width: 200,
-        //     align: 'center',
-        //     render(row: any) {
-        //         return <NInputNumber v-model:value={row.enrolmentRewards} show-button={false}></NInputNumber>;
-        //     },
-        // },
         {
             title: t('bonus_coding'),
             key: 'magnification',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
@@ -92,7 +68,6 @@
         {
             title: t('number_of_prize'),
             key: 'numberOfPrizewinners',
-            width: 200,
             align: 'center',
             render(row: any) {
                 row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
@@ -102,31 +77,30 @@
         {
             title: t('gift_ratio'),
             key: 'bonusRatio',
-            width: 200,
             align: 'center',
             render(row: any, index: number) {
-                return <NInputNumber v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)} min={0}></NInputNumber>;
+                return <NInput v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
             },
         },
     ];
 
     const updateParentData = () => {
         const venue = props.gameVenueList.find(venue => venue.id === params.value.activeVenues);
-
-        const activeVenues = [
-            {
-                activityPlatformId: params.value.activeVenues,
-                gameVenueName: venue.gameVenueName,
-                gameVenueCode: venue.gameVenueCode,
-                categoryId: venue.gameCategoryId,
-                categoryName: venue.gameCategory,
-            },
-        ];
-        const data = {
-            activeTemplateRule: { ...params.value, activeVenues: activeVenues },
-        };
-
-        emit('update:data', data, 'rule');
+        if (venue) {
+            const activeVenues = [
+                {
+                    activityPlatformId: params.value.activeVenues,
+                    gameVenueName: venue.gameVenueName,
+                    gameVenueCode: venue.gameVenueCode,
+                    categoryId: venue.gameCategoryId,
+                    categoryName: venue.gameCategory,
+                },
+            ];
+            const data = {
+                activeTemplateRule: { ...params.value, activeVenues: activeVenues },
+            };
+            emit('update:data', data, 'rule');
+        }
     };
     const generateParamsArray = () => {
         if (props) {
@@ -141,7 +115,7 @@
 
     const addRow = () => {
         params.value.incentives.push({
-            vipLevel: params.value.incentives.length + 1,
+            level: params.value.incentives.length + 1,
             magnification: 1 * (params.value.incentives.length + 1),
             amount: 1000 * (params.value.incentives.length + 1),
             entryFee: 10 * (params.value.incentives.length + 1),
@@ -160,7 +134,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1400 h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">
@@ -169,7 +143,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
+                    <n-select v-model:value="params.vipLevel" :options="levelList" value-field="id" label-field="vipLevelName" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

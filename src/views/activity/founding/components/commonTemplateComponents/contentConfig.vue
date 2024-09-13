@@ -61,9 +61,9 @@
 <template>
     <CustomForm :model="params" ref="formRef">
         <template v-for="(item, index) in params.activeDetails" :key="index">
-            <n-card class="mb-15">
+            <n-card>
                 <template #header>
-                    <div class="flex items-center my-15">
+                    <div class="flex items-center mN-10">
                         <n-avatar :src="item.languageIcon" size="small" round />
                         <span class="ml-8 font-700">{{ item.languageName }}</span>
                     </div>

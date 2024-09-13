@@ -11,7 +11,7 @@
         activeType: string;
         activeId: string;
     }>();
-    const $emit = defineEmits(['updateLoading']);
+    const $emit = defineEmits(['updateLoading', 'getData']);
 
     const id = ref(props.activeId || '');
     const activityNo = ref('');
@@ -37,9 +37,9 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { vipLevel: 1, ratio: 10, magnification: 1, amount: 1000, entryFee: 10 },
-                    { vipLevel: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
-                    { vipLevel: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
+                    { level: 1, ratio: 10, magnification: 1, amount: 1000, entryFee: 10 },
+                    { level: 2, ratio: 20, magnification: 2, amount: 2000, entryFee: 20 },
+                    { level: 3, ratio: 30, magnification: 3, amount: 3000, entryFee: 30 },
                 ],
                 incentiveMethods: 0,
                 vipLevel: null,
@@ -89,6 +89,7 @@
                 }, {});
                 await saveTemplate({ params: allData });
                 window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                $emit('getData');
             } finally {
                 $emit('updateLoading', false);
             }
@@ -129,9 +130,9 @@
 </script>
 
 <template>
-    <n-space vertical class="mb-10">
+    <n-space vertical>
         <n-tabs type="line" animated>
-            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label" class="mb-80">
+            <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="index" :tab="tab.label">
                 <component
                     ref="tabRef"
                     :is="tab.content"

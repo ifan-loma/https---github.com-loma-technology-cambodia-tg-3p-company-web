@@ -83,14 +83,13 @@
     const columns0: DataTableColumns<any> = [
         {
             title: t('level'),
-            key: 'vipLevel',
+            key: 'level',
             width: 100,
             align: 'center',
         },
         {
             title: t('deposit_amount'),
             key: 'amount',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
@@ -99,7 +98,6 @@
         {
             title: t('gift_ratio'),
             key: 'ratio',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
@@ -108,7 +106,6 @@
         {
             title: t('bonus_coding'),
             key: 'magnification',
-            width: 200,
             align: 'center',
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
@@ -157,7 +154,7 @@
     const addRow = () => {
         // params.value.incentives.length < 10
         params.value.incentives.push({
-            vipLevel: params.value.incentives.length + 1,
+            level: params.value.incentives.length + 1,
             ratio: 10 * (params.value.incentives.length + 1),
             magnification: 1 * (params.value.incentives.length + 1),
             amount: 1000 * (params.value.incentives.length + 1),
@@ -174,7 +171,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="20" :label="$t('event_venue')" :required="true">

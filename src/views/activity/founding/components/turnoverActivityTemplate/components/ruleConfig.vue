@@ -122,7 +122,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000 h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">

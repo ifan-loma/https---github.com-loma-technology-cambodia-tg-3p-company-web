@@ -23,7 +23,7 @@
         periodType: '',
     });
 
-    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset } = useList<
+    const { dataList, searchLoading, resetLoading, pagination, tableLoading, handleQuery, handleReset, getData } = useList<
         Request_API.activityListParams,
         Request_API.activityListResult
     >({
@@ -124,13 +124,9 @@
             width: 120,
             align: 'center',
             render(row) {
-                return row.periodType ? (
-                    <NTag size="small" round type="success">
-                        {t('permanent')}
-                    </NTag>
-                ) : (
-                    <NTag size="small" round type="info">
-                        {t('limited_time')}
+                return (
+                    <NTag size="small" round type={row.periodType.toString() === '0' ? 'success' : 'info'}>
+                        {{ default: () => (row.periodType.toString() === '0' ? t('permanent') : t('limited_time')) }}
                     </NTag>
                 );
             },
@@ -208,8 +204,8 @@
     ];
     const periodType = [
         { value: '', label: t('all') },
-        { value: 1, label: t('permanent') },
-        { value: 0, label: t('limited_time') },
+        { value: 0, label: t('permanent') },
+        { value: 1, label: t('limited_time') },
     ];
 </script>
 
@@ -260,6 +256,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" />
+        <founding v-model:show="foundingShow" :activeId="activeId" :activeType="activeType" @getData="getData" />
     </CommonPage>
 </template>

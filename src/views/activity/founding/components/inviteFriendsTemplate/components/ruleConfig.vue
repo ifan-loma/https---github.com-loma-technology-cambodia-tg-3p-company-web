@@ -78,7 +78,7 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-100% h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params">
             <n-form-item
                 :label="$t('prize_claim')"
@@ -101,7 +101,7 @@
                     trigger: ['blur', 'input'],
                     type: 'number',
                 }">
-                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200" min="0">
+                <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200" :min="0">
                     <template #suffix>
                         {{ $t('yuan') }}
                     </template>
@@ -119,7 +119,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160" min="0"></n-input-number>
+                    <n-input-number v-model:value="item.invitationCstNum" :showButton="false" class="w-160" :min="0"></n-input-number>
                 </n-form-item>
                 <n-form-item
                     label-placement="top"
@@ -132,7 +132,7 @@
                         trigger: ['blur', 'input'],
                         type: 'number',
                     }">
-                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" min="0" />
+                    <n-input-number v-model:value="item.invitationAwardAmount" :showButton="false" class="w-160" :min="0" />
                 </n-form-item>
                 <n-form-item
                     label-placement="top"

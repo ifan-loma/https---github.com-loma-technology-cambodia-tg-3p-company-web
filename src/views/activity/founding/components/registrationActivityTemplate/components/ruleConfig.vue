@@ -55,10 +55,10 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-100% h-100%">
+    <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
             <n-form-item :label="$t('prize_scheme')">
-                <n-row class="w-1000">
+                <n-row>
                     <n-col :span="6" v-for="(item, index) in params.awardProgramme" :key="item">
                         <n-form-item
                             :required="true"

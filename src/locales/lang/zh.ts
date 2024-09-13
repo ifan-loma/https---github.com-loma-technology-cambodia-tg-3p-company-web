@@ -261,7 +261,7 @@ const zhlang = {
     you_do_not: '您没有权限。',
     vip_member: '会员vip权益优惠',
     main_title: '活动主标题不能为空',
-    the_aspect: 'APP主图的比例为1:1',
+    the_aspect: '主图的比例为1:1',
     the_larger: '数值越大越靠前',
     confirm_to: '确认重置该商户的登录密码',
     bet_amount_: '投注额',
@@ -705,7 +705,7 @@ const zhlang = {
     subsidiary_valid: '附属有效投注/总业绩',
     android_download: 'Android下载地址不能为空',
     are_you_sure_you: '您确定要锁定该订单吗',
-    the_aspect_ratio: 'APP列表图的比例为3:1',
+    the_aspect_ratio: '列表图的比例为3:1',
     the_confirmation: '确认密码必须与新密码保持一致',
     this_action_will: '此操作将禁用该代理, 是否继续',
     'after_disabling,': '禁用后，该银行不可使用(维护状态)',
@@ -1141,7 +1141,7 @@ const zhlang = {
     游戏配置: '游戏配置',
     游戏分类: '游戏分类',
     公告消息配置: '公告消息配置',
-    广告图配置: '广告图配置',
+    轮播图配置: '轮播图配置',
     用户设备记录: '用户设备记录',
     平台配置: '平台配置',
     语言配置: '语言配置',
@@ -1202,6 +1202,8 @@ const zhlang = {
     Display_cycle: '展示周期',
     Carousel: '轮播图',
     LOGO_cannot_be_empty: 'LOGO不能为空',
+    This_operation_will_delete_the_broadcast_of_the_round_whether_to_continue: '此操作将删除该轮播图，是否继续',
+    Display_platform: '展示平台',
 };
 
 export { zhlang };

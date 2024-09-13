@@ -63,7 +63,7 @@
             const { datas } = await queryMerchantGameCode();
             datas.forEach((item: any) => {
                 gameVenueOptions.value.push({
-                    label: item.gameVenueCode,
+                    label: item.gameVenueName,
                     value: item.gameVenueCode,
                 });
             });
