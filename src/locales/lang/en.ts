@@ -1207,6 +1207,8 @@ const enlang = {
     This_operation_will_delete_the_broadcast_of_the_round_whether_to_continue:
         'This operation will delete the broadcast of the round, whether to continue',
     Display_platform: 'Display platform',
+    Cant_be_empty: "Can't be empty",
+    DateType: 'Date type',
 };
 
 export { enlang };

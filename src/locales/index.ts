@@ -21,15 +21,13 @@ import { zhlang } from './lang/zh';
 // import { getTanslateMessages } from '@/api';
 
 const getInitLanguage = () => {
-    const Nav_Lang = navigator.language as string;
-
     const lang = getLocal('language') as string;
 
     if (lang) {
         return lang;
     }
 
-    return Nav_Lang || 'zh-CN';
+    return 'zh-CN';
 };
 
 const initLang = getInitLanguage();

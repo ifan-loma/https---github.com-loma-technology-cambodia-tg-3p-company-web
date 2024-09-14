@@ -10,6 +10,7 @@
         languageList: any;
         activeType: string;
         activeId: string;
+        levelList: any;
     }>();
     const $emit = defineEmits(['updateLoading', 'getData']);
 
@@ -139,6 +140,7 @@
                     :curItemdetail="tabData[tab.name]"
                     @update:data="updateData"
                     :languageList="languageList"
+                    :levelList="levelList"
                     :gameVenueList="gameVenueList"></component>
             </n-tab-pane>
         </n-tabs>

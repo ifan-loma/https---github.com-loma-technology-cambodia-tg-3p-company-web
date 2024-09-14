@@ -135,12 +135,12 @@
     <n-drawer v-model:show="showModal" width="1000">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-grid>
-                    <n-form-item-gi :span="6" :label="$t('sort')" path="sort">
-                        <n-input-number class="w-50%" v-model:value="params.sort" :min="1" :showButton="false" :disabled="detailMode" />
+                <n-grid :cols="3">
+                    <n-form-item-gi :label="$t('sort')" path="sort">
+                        <n-input-number class="w-120" v-model:value="params.sort" :min="1" :disabled="detailMode" />
                         <span class="ml-10 text-#ed1324 text-12">*{{ $t('the_larger') }}</span>
                     </n-form-item-gi>
-                    <n-form-item-gi :span="6" :label="$t('status')" path="isEnabled">
+                    <n-form-item-gi :label="$t('status')" path="isEnabled">
                         <n-radio-group v-model:value="params.isEnabled" name="isEnabled" :disabled="detailMode">
                             <n-space>
                                 <n-radio :value="1" :checked="Boolean(props.curItemdetail.isEnabled)">
@@ -152,8 +152,8 @@
                             </n-space>
                         </n-radio-group>
                     </n-form-item-gi>
-                    <n-form-item-gi :span="8" :label="$t('recipient')" path="recipientType">
-                        <n-select class="w-50%" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
+                    <n-form-item-gi :label="$t('recipient')" path="recipientType">
+                        <n-select class="w-140" v-model:value="params.recipientType" :options="recipientType" :disabled="detailMode" />
                     </n-form-item-gi>
                 </n-grid>
 

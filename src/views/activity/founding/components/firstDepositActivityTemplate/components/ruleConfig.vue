@@ -5,6 +5,7 @@
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
+        levelList: any;
     }
 
     interface Emits {
@@ -30,24 +31,10 @@
         activeVenues: [{ required: true, message: t('please_select_activity'), trigger: ['blur', 'input'], type: 'array' }],
     };
 
-    const vipLevelList = [
-        { value: 0, label: 'VIP0' },
-        { value: 1, label: 'VIP1' },
-        { value: 2, label: 'VIP2' },
-        { value: 3, label: 'VIP3' },
-        { value: 4, label: 'VIP4' },
-        { value: 5, label: 'VIP5' },
-        { value: 6, label: 'VIP6' },
-        { value: 7, label: 'VIP7' },
-        { value: 8, label: 'VIP8' },
-        { value: 9, label: 'VIP9' },
-        { value: 10, label: 'VIP10' },
-    ];
-
     const columns: DataTableColumns<any> = [
         {
             title: t('level'),
-            key: 'vipLevel',
+            key: 'level',
             width: 100,
             align: 'center',
         },
@@ -70,7 +57,7 @@
             },
         },
         {
-            title: t('bonus_wagering'),
+            title: t('bonus_coding'),
             key: 'magnification',
             width: 200,
             align: 'center',
@@ -91,6 +78,7 @@
             title: t('deposit_amount'),
             key: 'amount',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.amount} show-button={false} min={0}></NInputNumber>;
             },
@@ -99,6 +87,7 @@
             title: t('gift_ratio'),
             key: 'ratio',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.ratio} show-button={false} min={0}></NInputNumber>;
             },
@@ -107,6 +96,7 @@
             title: t('bonus_coding'),
             key: 'magnification',
             align: 'center',
+            width: 200,
             render(row: any) {
                 return <NInputNumber v-model:value={row.magnification} show-button={false} min={0}></NInputNumber>;
             },
@@ -152,7 +142,6 @@
     };
 
     const addRow = () => {
-        // params.value.incentives.length < 10
         params.value.incentives.push({
             level: params.value.incentives.length + 1,
             ratio: 10 * (params.value.incentives.length + 1),
@@ -160,7 +149,6 @@
             amount: 1000 * (params.value.incentives.length + 1),
             entryFee: 10 * (params.value.incentives.length + 1),
         });
-        // : window.$message?.error('Cant add more than 10 rows');
     };
 
     watch(() => params.value, updateParentData, { deep: true });
@@ -191,7 +179,7 @@
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="vipLevelList" />
+                    <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

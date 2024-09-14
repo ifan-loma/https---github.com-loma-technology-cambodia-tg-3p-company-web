@@ -36,7 +36,7 @@
     }
     const columns: DataTableColumns<any> = [
         {
-            title: t('level'),
+            title: t('serial_number'),
             key: 'level',
             width: 80,
             align: 'center',
@@ -136,18 +136,19 @@
 <template>
     <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">
-                    <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueName" value-field="id" />
+            <n-grid :cols="3">
+                <n-form-item-gi :label="$t('event_venue')" :required="true" path="activeVenues">
+                    <n-select
+                        v-model:value="params.activeVenues"
+                        :options="gameVenueList"
+                        label-field="gameVenueName"
+                        value-field="id"
+                        class="w-180" />
                 </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="levelList" value-field="id" label-field="vipLevelName" />
+                <n-form-item-gi :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
+                    <n-select v-model:value="params.vipLevel" :options="levelList" value-field="id" label-field="vipLevelName" class="w-180" />
                 </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('activation_conditions')" :required="true">
+                <n-form-item-gi :label="$t('activation_conditions')" :required="true">
                     <n-radio-group v-model:value="params.openConditionType">
                         <n-space>
                             <n-radio :value="1">{{ $t('open_upon') }}</n-radio>
