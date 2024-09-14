@@ -174,22 +174,31 @@
 <template>
     <n-card>
         <CustomForm ref="formRef" :model="params" :rules="rules">
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('free_spin')" :required="true" path="loginCnt">
+            <n-grid :cols="2">
+                <n-form-item-gi :label="$t('free_spin')" path="loginCnt">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('login_bonus') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.loginCnt" clearable :min="0" />
-                        <n-input-group-label>{{ $t('next_draw') }}</n-input-group-label>
+                        <n-input-number v-model:value="params.loginCnt" :min="0" :show-button="false" class="text-center">
+                            <template #prefix>{{ $t('login_bonus') }}</template>
+                            <template #suffix>{{ $t('next_draw') }}</template>
+                        </n-input-number>
                     </n-input-group>
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('super_spin')" :required="true" path="costAmount">
+                <n-form-item-gi :label="$t('free_spin_bonus')" path="freeLotteryRatio">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('for_every') }}</n-input-group-label>
-                        <n-input-number v-model:value="params.costAmount" clearable :min="0" />
-                        <n-input-group-label>{{ $t('yuan_gives') }}</n-input-group-label>
+                        <n-input-number v-model:value="params.freeLotteryRatio" clearable min="0" />
+                        <n-input-group-label>{{ $t('times') }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item-gi>
             </n-grid>
+
+            <n-form-item :label="$t('super_spin')" path="costAmount">
+                <n-input-group>
+                    <n-input-number v-model:value="params.costAmount" clearable :min="0" class="text-center">
+                        <template #prefix>{{ $t('for_every') }}</template>
+                        <template #suffix>{{ $t('yuan_gives') }}</template>
+                    </n-input-number>
+                </n-input-group>
+            </n-form-item>
             <n-space class="mb-10">
                 <n-button @click="handleShowModal()" type="info">
                     <template #icon>
@@ -199,17 +208,7 @@
                 </n-button>
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
-            <n-grid :cols="24" :x-gap="12" class="mt-20">
-                <n-form-item-gi :span="10" :label="$t('free_spin_bonus')" :required="true" path="freeLotteryRatio">
-                    <n-input-group>
-                        <n-input-number v-model:value="params.freeLotteryRatio" clearable min="0" />
-                        <n-input-group-label>{{ $t('times') }}</n-input-group-label>
-                    </n-input-group>
-                </n-form-item-gi>
-            </n-grid>
         </CustomForm>
         <addEditModal v-model:show="showModel" :curItemdetail="curItemAwardDetail" @update:data="updateAwardCos" />
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>

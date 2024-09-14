@@ -247,7 +247,7 @@ const zhlang = {
     phone_area: '手机区号',
     team_valid: '团队有效投注',
     member_vip: '会员VIP等级',
-    yuan_gives: '元 送1次抽奖',
+    yuan_gives: '元送1次抽奖',
     members_on: '名单内会员',
     net_profit: '净盈亏',
     within_100: '100字以内',
