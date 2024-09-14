@@ -49,7 +49,7 @@
     const { copy } = useClipboard();
 
     const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('reset_login')],
+        title: [t('reset_withdrawal_password')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
