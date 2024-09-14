@@ -1,11 +1,3 @@
-<!--
- * @Description: 
- * @Author: hydra
- * @Date: 2024-07-22 14:07:31
- * @LastEditors: your name
- * @LastEditTime: 2024-07-27 17:24:56
- * @FilePath: \kk-company-web-vue\src\views\merchantConfig\formulaConfig\index.vue
--->
 <script lang="tsx" setup>
     import { addCalculationFormulaTable, getCalculationFormulaTableMapper } from '@/api';
     import { useLangStore } from '@/store';
@@ -213,5 +205,3 @@
         </n-layout>
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

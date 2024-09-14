@@ -34,9 +34,9 @@
         rule: {
             hotWheelRule: {
                 awardCos: [],
-                loginCnt: '',
-                costAmount: '',
-                freeLotteryRatio: '',
+                loginCnt: 0,
+                costAmount: 0,
+                freeLotteryRatio: 0,
             },
         },
         frontend: {

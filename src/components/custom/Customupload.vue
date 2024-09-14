@@ -7,6 +7,7 @@
         showPreview?: boolean;
         type?: number | undefined;
         aspectRatio?: number;
+        closevaliRatio?: boolean;
     }
 
     interface Emits {
@@ -59,6 +60,10 @@
                 });
                 flag = false;
             }
+        }
+
+        if (props.closevaliRatio) {
+            return flag;
         }
         const valiRatio = () => {
             return new Promise((resolve, reject) => {

@@ -137,7 +137,7 @@
                 </n-form-item>
                 <n-grid :cols="24">
                     <n-form-item-gi :span="8" label="LOGO" path="logoPath">
-                        <Customupload v-model:src="params.logoPath" @finish="validate" />
+                        <Customupload :closevaliRatio="true" v-model:src="params.logoPath" @finish="validate" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="16">
                         <n-space vertical class="text-12 color-#d03030">

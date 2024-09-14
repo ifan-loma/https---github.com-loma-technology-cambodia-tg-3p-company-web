@@ -68,11 +68,11 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NButton type="info" size="small" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ant-design:edit-outlined" /> }}
+                        <NButton text type="info" size="small" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
                         </NButton>
-                        <NButton type="error" size="small" onClick={() => deleteHandle(row)}>
-                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined" /> }}
+                        <NButton text type="error" size="small" onClick={() => deleteHandle(row)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete" /> }}
                         </NButton>
                     </NSpace>
                 );
