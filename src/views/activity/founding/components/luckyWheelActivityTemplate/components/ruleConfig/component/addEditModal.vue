@@ -32,7 +32,7 @@
         title: [t('add_prize'), t('edit_prize')],
     });
     const { formRef, validate, submit } = useCustomForm();
-    const { params, generateParams, initParams } = useParams<any>(Params, props);
+    const { params, initParams } = useParams<any>(Params, props);
 
     const rules: FormRules = {
         freeWinRatio: [
