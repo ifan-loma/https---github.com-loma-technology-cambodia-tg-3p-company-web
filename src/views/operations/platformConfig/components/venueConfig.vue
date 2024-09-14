@@ -1,7 +1,6 @@
 <script lang="ts" setup>
     import { queryMerchantGameCode, updateMerchantGameVenueRateAndGameRate } from '@/api';
-    import { useAllGameVenueList, useCustomForm, useLoading } from '@/hooks';
-    const { gameVenueList } = useAllGameVenueList();
+    import { useCustomForm, useLoading } from '@/hooks';
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
@@ -37,6 +36,7 @@
                 datas.map((item: any) => {
                     return {
                         gameVenueCode: item.gameVenueCode,
+                        gameVenueName: item.gameVenueName,
                         gameRebate: item.gameRebate ?? 0,
                     };
                 });
@@ -44,13 +44,6 @@
     };
 
     generateParams();
-
-    watch(
-        () => gameVenueList.value.length,
-        () => {
-            generateParams();
-        },
-    );
 </script>
 
 <template>
@@ -63,22 +56,22 @@
             <CustomForm ref="formRef" :model="params" @handle="postData">
                 <template v-if="params.gameVenueConfigurationList.length">
                     <n-grid x-gap="12" :cols="3">
-                        <n-gi v-for="(item, index) in params.gameVenueConfigurationList" :key="item">
-                            <n-form-item
-                                :label="gameVenueList[index]?.gameVenueName"
-                                :required="true"
-                                :path="`gameVenueConfigurationList[${index}].gameRebate`"
-                                :rule="{
-                                    required: true,
-                                    message: `${$t('please_enter')}`,
-                                    trigger: ['input', 'blur'],
-                                    type: 'number',
-                                }">
-                                <n-input-number v-model:value="item.gameRebate" :precision="2" :max="100" :min="0" :showButton="false" class="!w-140">
-                                    <template #suffix>%</template>
-                                </n-input-number>
-                            </n-form-item>
-                        </n-gi>
+                        <n-form-item-gi
+                            v-for="(item, index) in params.gameVenueConfigurationList"
+                            :key="item"
+                            :label="item.gameVenueName"
+                            :required="true"
+                            :path="`gameVenueConfigurationList[${index}].gameRebate`"
+                            :rule="{
+                                required: true,
+                                message: `${$t('please_enter')}`,
+                                trigger: ['input', 'blur'],
+                                type: 'number',
+                            }">
+                            <n-input-number v-model:value="item.gameRebate" :precision="2" :max="100" :min="0" :showButton="false" class="!w-140">
+                                <template #suffix>%</template>
+                            </n-input-number>
+                        </n-form-item-gi>
                     </n-grid>
                 </template>
                 <n-space justify="center">
