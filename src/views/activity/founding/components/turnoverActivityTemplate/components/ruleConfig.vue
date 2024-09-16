@@ -17,13 +17,13 @@
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
     const params = ref({
-        vipLevel: null,
+        vipLevelId: null,
         activeVenues: [] as any[],
         incentives: [] as any[],
         incentiveMethods: 0,
     });
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevelId: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
@@ -155,8 +155,8 @@
                 <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">
                     <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueName" value-field="id" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" />
+                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevelId">
+                    <n-select v-model:value="params.vipLevelId" :options="levelList" label-field="vipLevelName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

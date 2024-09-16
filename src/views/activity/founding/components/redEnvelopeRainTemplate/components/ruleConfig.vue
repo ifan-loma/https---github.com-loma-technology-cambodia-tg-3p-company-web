@@ -1,15 +1,8 @@
-<!--
- * @Author: your name
- * @Date: 2024-08-06 19:46:53
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 14:05:56
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\activity\founding\components\redEnvelopeRainTemplate\components\ruleConfig.vue
--->
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
 
     interface Props {
+        levelList: any;
         curItemdetail: any;
     }
     interface Emits {
@@ -21,12 +14,12 @@
     const { t } = useI18n();
 
     const PARAMS = {
-        beginTipTime: '', //开始前时间提示 Pre-Start Time Alert
-        delayTime: '', //红包雨延迟时长 Red Packet Rain Delay
-        perRedPackCeilings: '', //每次可抢红包上限 Maximum number of red packets you can grab each time
-        countDownSecond: '', //下发红包雨倒计时 Countdown to the next red packet rain
-        redPackCeilings: '', //红包奖池上限 Red Packet Jackpot Limit
-        auditMultiplier: '', //红包稽核倍数 Red Packet Audit Multiplier
+        beginTipTime: undefined, //开始前时间提示 Pre-Start Time Alert
+        delayTime: undefined, //红包雨延迟时长 Red Packet Rain Delay
+        perRedPackCeilings: undefined, //每次可抢红包上限 Maximum number of red packets you can grab each time
+        countDownSecond: undefined, //下发红包雨倒计时 Countdown to the next red packet rain
+        redPackCeilings: undefined, //红包奖池上限 Red Packet Jackpot Limit
+        auditMultiplier: undefined, //红包稽核倍数 Red Packet Audit Multiplier
         redPackRainTimes: [],
         vipConfigs: [],
     };
@@ -62,6 +55,7 @@
             label: v + ':00',
         };
     });
+
     const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
 
@@ -72,14 +66,12 @@
         emit('update:data', ruleData, 'rule');
     };
     const generateParamsArray = () => {
-        if (props) {
-            for (const key in params.value) {
-                params.value[key] = props.curItemdetail.redPackRain[key] || null;
-            }
-
-            params.value.redPackRainTimes = props.curItemdetail.redPackRain.redPackRainTimes;
-            params.value.vipConfigs = props.curItemdetail.redPackRain.vipConfigs;
+        for (const key in params.value) {
+            params.value[key] = props.curItemdetail.redPackRain[key] || null;
         }
+
+        params.value.redPackRainTimes = props.curItemdetail.redPackRain.redPackRainTimes;
+        params.value.vipConfigs = props.curItemdetail.redPackRain.vipConfigs;
     };
 
     watch(() => params.value, updateParentData, { deep: true });
@@ -87,8 +79,6 @@
     defineExpose({
         validate,
     });
-
-    generateParamsArray();
 
     const plusHandle = () => {
         params.value.redPackRainTimes.push({
@@ -109,6 +99,9 @@
             }
         });
     };
+    onMounted(() => {
+        generateParamsArray();
+    });
 </script>
 
 <template>
@@ -263,7 +256,7 @@
                 <tbody>
                     <tr v-for="(item, index) in params.vipConfigs" :key="index">
                         <td style="text-align: center" class="w-60">{{ item.index }}</td>
-                        <td style="text-align: center" class="w-180">L{{ item.vipLevel }}</td>
+                        <td style="text-align: center" class="w-180">L{{ item.vipLevelName }}</td>
                         <td style="text-align: center">
                             <n-input-number v-model:value="item.minAmount" :min="0" :show-button="false" />
                         </td>
