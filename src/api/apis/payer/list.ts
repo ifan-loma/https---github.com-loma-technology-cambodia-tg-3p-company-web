@@ -31,3 +31,9 @@ export const savePayerConfig = makeRequest({
     url: PREFIX + 'merchant/payment/provider/save',
     method: 'post',
 });
+
+//修改 支付商 - Modify Payment Provider
+export const saveMinMaxAmount = makeRequest({
+    url: PREFIX + 'provider/minMaxAmount/update',
+    method: 'post',
+});

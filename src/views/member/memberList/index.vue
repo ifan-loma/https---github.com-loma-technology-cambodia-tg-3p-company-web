@@ -94,7 +94,7 @@
             align: 'center',
             width: 170,
             render(row: any) {
-                return '+(' + row.phoneCode + ')' + row.phoneNumber;
+                return row.phoneCode && row.phoneNumber ? '+(' + row.phoneCode + ')' + row.phoneNumber : '-';
             },
         },
 

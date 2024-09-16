@@ -6,6 +6,7 @@
 
     const props = defineProps<{
         languageList: any;
+        levelList: any;
         activeType: string;
         activeId: string;
     }>();
@@ -35,100 +36,19 @@
 
         rule: {
             redPackRain: {
-                beginTipTime: '', //开始前时间提示 Pre-Start Time Alert
-                delayTime: '', //红包雨延迟时长 Red Packet Rain Delay
-                perRedPackCeilings: '', //每次可抢红包上限 Maximum number of red packets you can grab each time
-                countDownSecond: '', //下发红包雨倒计时 Countdown to the next red packet rain
-                redPackCeilings: '', //红包奖池上限 Red Packet Jackpot Limit
-                auditMultiplier: '', //auditMultiplier
+                beginTipTime: undefined, //开始前时间提示 Pre-Start Time Alert
+                delayTime: undefined, //红包雨延迟时长 Red Packet Rain Delay
+                perRedPackCeilings: undefined, //每次可抢红包上限 Maximum number of red packets you can grab each time
+                countDownSecond: undefined, //下发红包雨倒计时 Countdown to the next red packet rain
+                redPackCeilings: undefined, //红包奖池上限 Red Packet Jackpot Limit
+                auditMultiplier: undefined, //auditMultiplier
                 redPackRainTimes: [
                     {
                         dataStr: null, //日期 date
                         times: null, //时间 times
                     },
                 ],
-                vipConfigs: [
-                    {
-                        index: 1, //	序号 index
-                        vipLevel: 1, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 2, //	序号 index
-                        vipLevel: 2, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 3, //	序号 index
-                        vipLevel: 3, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 4, //	序号 index
-                        vipLevel: 4, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 5, //	序号 index
-                        vipLevel: 5, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 6, //	序号 index
-                        vipLevel: 6, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 7, //	序号 index
-                        vipLevel: 7, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 8, //	序号 index
-                        vipLevel: 8, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 9, //	序号 index
-                        vipLevel: 9, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                    {
-                        index: 10, //	序号 index
-                        vipLevel: 10, //抢红包等级 vip level
-                        minAmount: '', //最小金额 minimum amount
-                        maxAmount: '', //最大金额 maximum amount
-                        maxCount: '', //最大数量 maximum number
-                        winRatio: '', //中奖概率 probability of winning a prize
-                    },
-                ],
+                vipConfigs: [] as any,
             },
         },
         frontend: {
@@ -201,10 +121,23 @@
             }
         } else {
             _getActivityNumber();
+            props.levelList.forEach((item: any) => {
+                tabData.value.rule.redPackRain.vipConfigs.push({
+                    index: item.vipLevel, //	序号 index
+                    vipLevelId: item.id, //vip等级ID
+                    vipLevelName: item.vipLevelName, //抢红包等级 vip level
+                    minAmount: undefined, //最小金额 minimum amount
+                    maxAmount: undefined, //最大金额 maximum amount
+                    maxCount: undefined, //最大数量 maximum number
+                    winRatio: undefined, //中奖概率 probability of winning a prize
+                });
+            });
         }
     };
 
-    getData();
+    onMounted(() => {
+        getData();
+    });
 
     defineExpose({
         saveAll,
@@ -220,6 +153,7 @@
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     :languageList="languageList"
+                    :levelList="levelList"
                     @update:data="updateData"></component>
             </n-tab-pane>
         </n-tabs>

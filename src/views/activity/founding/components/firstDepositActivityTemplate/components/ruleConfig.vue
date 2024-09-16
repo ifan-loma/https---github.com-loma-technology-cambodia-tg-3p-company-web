@@ -20,14 +20,14 @@
     const selectAllGameVenues = ref(false);
 
     const params = ref({
-        vipLevel: null,
+        vipLevelId: null,
         incentiveMethods: 0,
         activeVenues: [] as any[],
         incentives: [] as any[],
     });
 
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('please_select_vip'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevelId: [{ required: true, message: t('please_select_vip'), trigger: ['blur', 'input'], type: 'number' }],
         activeVenues: [{ required: true, message: t('please_select_activity'), trigger: ['blur', 'input'], type: 'array' }],
     };
 
@@ -178,8 +178,8 @@
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" />
+                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevelId">
+                    <n-select v-model:value="params.vipLevelId" :options="levelList" label-field="vipLevelName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">

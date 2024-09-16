@@ -116,7 +116,18 @@
                 bettorNumber: { value: h('span', total.value.bettorNumber) },
                 betTotalAmount: { value: h('span', total.value.betTotalAmount) },
                 effectiveBetTotalAmount: { value: h('span', total.value.effectiveBetTotalAmount) },
-                totalLossWinAmount: { value: h('span', total.value.totalLossWinAmount) },
+                totalLossWinAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.totalLossWinAmount) > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.totalLossWinAmount,
+                    ),
+                },
                 venueFeeLossAmount: { value: h('span', total.value.venueFeeLossAmount) },
             },
         ];

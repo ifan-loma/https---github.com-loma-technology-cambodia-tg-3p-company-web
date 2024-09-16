@@ -81,9 +81,9 @@
                         {
                             text: true,
                             type: 'primary',
-                            onClick: () => viewdetail(row.name),
+                            onClick: () => viewdetail(row.memberName),
                         },
-                        { default: () => row.name },
+                        { default: () => row.memberName },
                     ),
                 ];
             },
@@ -100,7 +100,7 @@
         },
         {
             title: t('bet_slip'),
-            key: 'discountAmount',
+            key: 'betCount',
             align: 'center',
         },
         {

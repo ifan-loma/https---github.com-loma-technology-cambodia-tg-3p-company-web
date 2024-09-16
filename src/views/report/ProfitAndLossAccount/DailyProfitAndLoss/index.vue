@@ -44,7 +44,7 @@
         },
         {
             title: t('total_discounts'),
-            key: 'betAmount',
+            key: 'discountAmount',
             align: 'center',
         },
         {
@@ -54,12 +54,12 @@
         },
         {
             title: t('other_adjustments'),
-            key: 'betCount',
+            key: 'otherAmount',
             align: 'center',
         },
         {
             title: t('number_of_bettors'),
-            key: 'betEffectiveAmount',
+            key: 'betCount',
             align: 'center',
         },
         {
@@ -69,17 +69,22 @@
         },
         {
             title: t('betting_amount'),
-            key: 'betWinLossAmount',
+            key: 'betAmount',
             align: 'center',
         },
         {
             title: t('valid_bet'),
-            key: 'discountAmount',
+            key: 'betEffectiveAmount',
+            align: 'center',
+        },
+        {
+            title: t('投注盈亏'),
+            key: 'betWinLossAmount',
             align: 'center',
         },
         {
             title: t('net_profit'),
-            key: 'otherAmount',
+            key: 'netAmount',
             align: 'center',
         },
     ];
@@ -88,25 +93,49 @@
         return [
             {
                 dateTimeDay: { value: [h('span', t('subtotal'))] },
-                betAmount: { value: h('span', subtotal.value.betAmount) },
-                backAmount: { value: h('span', subtotal.value.backAmount) },
-                betCount: { value: h('span', subtotal.value.betCount) },
-                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
-                betVolume: { value: h('span', subtotal.value.betVolume) },
-                betWinLossAmount: { value: h('span', subtotal.value.betWinLossAmount) },
                 discountAmount: { value: h('span', subtotal.value.discountAmount) },
+                backAmount: { value: h('span', subtotal.value.backAmount) },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
                 otherAmount: { value: h('span', subtotal.value.otherAmount) },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                betVolume: { value: h('span', subtotal.value.betVolume) },
+                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
+                betWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(subtotal.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        subtotal.value.betWinLossAmount,
+                    ),
+                },
+                netAmount: { value: h('span', subtotal.value.netAmount) },
             },
             {
                 dateTimeDay: { value: [h('span', t('total_'))] },
-                betAmount: { value: h('span', total.value.betAmount) },
-                backAmount: { value: h('span', total.value.backAmount) },
-                betCount: { value: h('span', total.value.betCount) },
-                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
-                betVolume: { value: h('span', total.value.betVolume) },
-                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
                 discountAmount: { value: h('span', total.value.discountAmount) },
+                backAmount: { value: h('span', total.value.backAmount) },
+                betAmount: { value: h('span', total.value.betAmount) },
                 otherAmount: { value: h('span', total.value.otherAmount) },
+                betCount: { value: h('span', total.value.betCount) },
+                betVolume: { value: h('span', total.value.betVolume) },
+                betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
+                betWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.betWinLossAmount,
+                    ),
+                },
+                netAmount: { value: h('span', total.value.netAmount) },
             },
         ];
     };

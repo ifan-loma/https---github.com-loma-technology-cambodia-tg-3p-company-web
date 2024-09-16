@@ -36,6 +36,7 @@
                             merchantProviderConfigCoList: item.config,
                         },
                     });
+                    emit('update:show', false);
                     window.$notification?.success({ title: t('save_successful'), duration: 1000 });
                 } finally {
                     props.dataList[index].loading = false;
@@ -79,5 +80,3 @@
         </n-drawer-content>
     </n-drawer>
 </template>
-
-<style scoped></style>

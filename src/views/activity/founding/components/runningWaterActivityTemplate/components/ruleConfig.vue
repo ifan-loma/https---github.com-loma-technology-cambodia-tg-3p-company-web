@@ -1,3 +1,4 @@
+/** 流水活动 */
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
     import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
@@ -16,14 +17,14 @@
     const emit = defineEmits<Emits>();
     const { formRef, validate } = useCustomForm();
     const params = ref({
-        vipLevel: null,
+        vipLevelId: null,
         activeVenues: [] as any[],
         incentives: [] as any[],
         openConditionType: 1,
         openConditionValue: '',
     });
     const rules: FormRules = {
-        vipLevel: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
+        vipLevelId: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
     function generateOutputString(n: number): string {
@@ -145,8 +146,8 @@
                         value-field="id"
                         class="w-180" />
                 </n-form-item-gi>
-                <n-form-item-gi :label="$t('vip_level_requirements')" :required="true" path="vipLevel">
-                    <n-select v-model:value="params.vipLevel" :options="levelList" value-field="id" label-field="vipLevelName" class="w-180" />
+                <n-form-item-gi :label="$t('vip_level_requirements')" :required="true" path="vipLevelId">
+                    <n-select v-model:value="params.vipLevelId" :options="levelList" value-field="id" label-field="vipLevelName" class="w-180" />
                 </n-form-item-gi>
                 <n-form-item-gi :label="$t('activation_conditions')" :required="true">
                     <n-radio-group v-model:value="params.openConditionType">
@@ -171,5 +172,3 @@
         </CustomForm>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>
