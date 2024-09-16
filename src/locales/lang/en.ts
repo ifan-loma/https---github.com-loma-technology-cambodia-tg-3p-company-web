@@ -1209,6 +1209,14 @@ const enlang = {
     Display_platform: 'Display platform',
     Cant_be_empty: "Can't be empty",
     DateType: 'Date type',
+    Channel_configuration: 'Channel config',
+    Deposit_and_Withdrawal_Configuration: 'Deposit and Withdrawal Config',
+    Single_payment_amount_range: 'Single payment amount range',
+    Single_withdrawal_amount_range: 'Single withdrawal amount range',
+    Minimum_single_payment_amount: 'Minimum single payment amount',
+    Maximum_single_payment_amount: 'Maximum single payment amount',
+    Minimum_single_withdrawal_amount: 'Minimum single withdrawal amount',
+    Maximum_single_withdrawal_amount: 'Maximum single withdrawal amount',
 };
 
 export { enlang };

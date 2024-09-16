@@ -1206,6 +1206,14 @@ const zhlang = {
     Display_platform: '展示平台',
     Cant_be_empty: '不能为空',
     DateType: '日期类型',
+    Channel_configuration: '通道配置',
+    Deposit_and_Withdrawal_Configuration: '出入款配置',
+    Single_payment_amount_range: '单笔收款金额区间',
+    Single_withdrawal_amount_range: '单笔出款金额区间',
+    Minimum_single_payment_amount: '单笔最小收款金额',
+    Maximum_single_payment_amount: '单笔最大收款金额',
+    Minimum_single_withdrawal_amount: '单笔最小出款金额',
+    Maximum_single_withdrawal_amount: '单笔最大出款金额',
 };
 
 export { zhlang };

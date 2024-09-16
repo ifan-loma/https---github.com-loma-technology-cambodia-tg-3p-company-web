@@ -3,6 +3,7 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList, usePayerList } from '@/hooks';
     import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import DepositandWithdrawal from './component/DepositandWithdrawal/index.vue';
     import payerConfigModel from './component/payerConfig/index.vue';
 
     const { t } = useI18n();
@@ -74,12 +75,6 @@
 
     const columns: DataTableColumns<Request_API.Payer> = [
         {
-            title: t('serial_number'),
-            key: 'orderSort',
-            align: 'center',
-            width: 60,
-        },
-        {
             title: t('icon'),
             key: 'payerIcon',
             align: 'center',
@@ -99,6 +94,22 @@
             align: 'center',
         },
         {
+            title: t('Single_payment_amount_range'),
+            key: 'payerCode',
+            align: 'center',
+            render(row: any) {
+                return row.singleMinReceive + ' - ' + row.singleMaxReceive;
+            },
+        },
+        {
+            title: t('Single_withdrawal_amount_range'),
+            key: 'payerCode',
+            align: 'center',
+            render(row: any) {
+                return row.singleMinPayout + ' - ' + row.singleMaxPayout;
+            },
+        },
+        {
             title: t('supported_types'),
             key: 'paymentType',
             align: 'center',
@@ -110,6 +121,7 @@
             title: t('deposit_status'),
             key: 'depositStatus',
             align: 'center',
+            width: 140,
             render(row) {
                 return (
                     <NSpace justify="center">
@@ -124,6 +136,7 @@
             title: t('withdrawal_status'),
             key: 'withdrawalStatus',
             align: 'center',
+            width: 140,
             render(row) {
                 return (
                     <NSpace justify="center">
@@ -138,17 +151,26 @@
             title: t('configuration'),
             key: 'smsChannels',
             align: 'center',
+            width: 280,
             render(row: any) {
                 return (
-                    <NButton type="primary" size="small" loading={row.loading3} dashed onClick={() => payerConfig(row)}>
-                        {{ default: () => t('go_to'), icon: () => <TheIcon icon="icon-park-outline:config" /> }}
-                    </NButton>
+                    <NSpace justify="center">
+                        <NButton text type="primary" size="small" loading={row.loading3} dashed onClick={() => payerConfig(row)}>
+                            {{ default: () => t('Channel_configuration'), icon: () => <TheIcon icon="fluent:data-usage-settings-16-regular" /> }}
+                        </NButton>
+                        <NButton text type="primary" size="small" loading={row.loading4} dashed onClick={() => depositandWithdrawalConfig(row)}>
+                            {{
+                                default: () => t('Deposit_and_Withdrawal_Configuration'),
+                                icon: () => <TheIcon icon="icon-park-outline:setting-web" />,
+                            }}
+                        </NButton>
+                    </NSpace>
                 );
             },
         },
     ];
 
-    //支付商配置
+    //支付商通道配置
     const payerShow = ref(false);
     const payerDataList = ref<any[]>([]);
     const providerIds = ref<any[]>([]);
@@ -180,6 +202,14 @@
                     row.loading3 = false;
                 }
             });
+    };
+
+    //出入款配置
+    const depositandWithdrawalShow = ref(false);
+    const detailsData = ref({});
+    const depositandWithdrawalConfig = (row: any) => {
+        detailsData.value = row;
+        depositandWithdrawalShow.value = true;
     };
 </script>
 
@@ -213,5 +243,6 @@
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
         <payerConfigModel v-model:show="payerShow" :dataList="payerDataList" />
+        <DepositandWithdrawal v-model:show="depositandWithdrawalShow" :dataList="detailsData" @getData="getData" />
     </CommonPage>
 </template>
