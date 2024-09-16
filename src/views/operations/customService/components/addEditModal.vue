@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-    import { type FormRules, NFormItem, NInput } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { postSaveUpdateCustomerService } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { NFormItem, NInput, type FormRules } from 'naive-ui';
 
     interface Props {
-        curItemdetail: Partial<Request_API.customerServiceRes>;
+        curItemdetail: any;
         show: boolean;
     }
     interface Emits {
@@ -23,16 +23,17 @@
         serviceAccount: '',
         serviceLink: '',
         isEnabled: true,
+        status: 0,
         logo: '',
         id: null,
     };
 
     const { t } = useI18n();
-    const { title, showModal, modalLoading, isEdit, setModalLoading } = useCustomModal(props, emit, {
+    const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
         title: [t('add_new'), t('edit')],
     });
     const { formRef, validate, submit } = useCustomForm();
-    const { params, initParams, generateParams } = useParams<Request_API.customerServiceParams>(PARAMS, props);
+    const { params, initParams, generateParams } = useParams(PARAMS, props);
 
     const status = [
         { value: true, label: t('enable') },
@@ -75,7 +76,7 @@
         setModalLoading(true);
         try {
             await postSaveUpdateCustomerService({ params: params.value });
-            window.$notification?.success({ title: isEdit.value ? t('review') : t('add_to'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
             showModal.value = false;
         } finally {
