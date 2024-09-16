@@ -23,7 +23,7 @@
                     newList.map(game => ({
                         label: game.gameVenueName,
                         key: game.gameVenueId?.toString(),
-                        icon: () => (game.gameImgApp ? <img src={game.gameImgApp} class="max-w-30 h-30 pt-2" /> : null),
+                        icon: () => (game.gameImgApp ? <img src={game.gameImgApp} class="border-rd-50% max-w-30 h-30 pt-2 bg-#f2f2f2" /> : null),
                     }));
             }
         },
