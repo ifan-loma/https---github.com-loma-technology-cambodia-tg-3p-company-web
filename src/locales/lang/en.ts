@@ -1227,6 +1227,7 @@ const enlang = {
     Operation_Page_Name: 'Operation Page Name',
     Operation_Description: 'Operation Description',
     Operating_log: 'Operating log',
+    User_type: 'User type',
 };
 
 export { enlang };

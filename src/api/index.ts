@@ -15,6 +15,8 @@ export * from './apis/report';
 
 export * from './apis/riskControl/blackList';
 export * from './apis/riskControl/exceptionOrders';
+export * from './apis/riskControl/loginLog';
+export * from './apis/riskControl/operationLog';
 export * from './apis/riskControl/whiteList';
 
 export * from './apis/settings';
@@ -42,5 +44,4 @@ export * from './apis/member/renrenAgent';
 export * from './apis/member/thirdPartyAccount';
 
 export * from './apis/oprations/customService';
-export * from './apis/oprations/operationLog';
 export * from './apis/oprations/promotion';

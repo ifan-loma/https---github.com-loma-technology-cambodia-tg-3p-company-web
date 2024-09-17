@@ -1224,6 +1224,7 @@ const zhlang = {
     Operation_Page_Name: '操作页名称',
     Operation_Description: '操作描述',
     Operating_log: '操作日志',
+    User_type: '用户类型',
 };
 
 export { zhlang };
