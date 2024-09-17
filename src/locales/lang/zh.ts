@@ -1214,6 +1214,9 @@ const zhlang = {
     Maximum_single_payment_amount: '单笔最大收款金额',
     Minimum_single_withdrawal_amount: '单笔最小出款金额',
     Maximum_single_withdrawal_amount: '单笔最大出款金额',
+    check_details: '查看详情',
+    delete_merchant: '此操作将删除该商户,是否继续',
+    reset_password_merchant: '此操作将重置该商户密码,是否继续？',
 };
 
 export { zhlang };

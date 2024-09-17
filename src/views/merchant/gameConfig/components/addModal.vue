@@ -34,7 +34,6 @@
         title: [t('merchant_access'), t('merchant_access_game')],
     });
     const { params, generateParams, initParams } = useParams<Request_API.MerchantConfiguration>(PARAMS, props);
-    const submit = () => {};
     const formItem = ref<FormItemInst>();
 
     const rule: FormItemRule = {
@@ -80,17 +79,17 @@
                 return (
                     <NSpace justify="center">
                         {rowData.isEditing ? (
-                            <NButton type="success" size="small" onClick={() => handleUpdate(rowData)}>
+                            <NButton text type="success" onClick={() => handleUpdate(rowData)}>
                                 {{
                                     default: () => t('confirm_'),
                                     icon: () => <TheIcon icon="ant-design:save-outlined"></TheIcon>,
                                 }}
                             </NButton>
                         ) : (
-                            <NButton type="info" size="small" onClick={() => setEditing(rowData)}>
+                            <NButton text type="info" onClick={() => setEditing(rowData)}>
                                 {{
                                     default: () => t('edit'),
-                                    icon: () => <TheIcon icon="ant-design:edit-outlined"></TheIcon>,
+                                    icon: () => <TheIcon icon="ep:edit"></TheIcon>,
                                 }}
                             </NButton>
                         )}
@@ -184,41 +183,43 @@
         }
     };
 
-    const closeModal = () => {
-        params.value.gameVenueMerchantList = [];
-    };
-
     const handleInit = () => (props.curItemdetail.merchantCode ? handleParams() : initParams());
+
+    watch(
+        () => props.show,
+        o => {
+            if (o) handleInit();
+        },
+    );
 </script>
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        class="w-1200"
-        :title="title"
-        :handleInit="handleInit"
-        @submit="submit"
-        :hidenfooter="true"
-        @after-leave="closeModal">
-        <n-space class="mb-10">
-            <template v-if="!isEdit">
-                <n-form-item ref="formItem" :show-feedback="false" :label="$t('select_merchant')" label-placement="left" :rule="rule">
-                    <n-select
-                        filterable
-                        class="w-180"
-                        v-model:value="params.id"
-                        label-field="merchantName"
-                        value-field="id"
-                        :options="(merchantList as [])"
-                        :on-update:value="_getfindMerchantCompleteData" />
-                </n-form-item>
-            </template>
-            <n-button @click="handleSave" type="success" :loading="modalLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:plus-circle-outlined" />
+    <n-drawer v-model:show="showModal" width="1200">
+        <n-drawer-content :title="title" closable>
+            <n-space class="mb-10">
+                <template v-if="!isEdit">
+                    <n-form-item ref="formItem" :show-feedback="false" :label="$t('select_merchant')" label-placement="left" :rule="rule">
+                        <n-select
+                            filterable
+                            class="w-180"
+                            v-model:value="params.id"
+                            label-field="merchantName"
+                            value-field="id"
+                            :options="(merchantList as [])"
+                            :on-update:value="_getfindMerchantCompleteData" />
+                    </n-form-item>
                 </template>
-                {{ $t('save') }}
-            </n-button>
-        </n-space>
-        <CustomdataTable class="h-75vh" :columns="columns" :loading="loading" :data="params.gameVenueMerchantList" />
-    </CustomModal>
+            </n-space>
+            <CustomdataTable class="h-75vh" :columns="columns" :loading="loading" :data="params.gameVenueMerchantList" />
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button @click="handleSave" type="info" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

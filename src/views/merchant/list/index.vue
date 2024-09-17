@@ -12,10 +12,11 @@
         resetPassword,
         updateIpWhiteSwitch,
     } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+    import { renderIcon } from '@/utils';
     import payerConfigModel from '@/views/payer/list/component/payerConfig/index.vue';
-    import { NAvatar, NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { NAvatar, NButton, NDropdown, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
@@ -67,7 +68,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchant,
-                text: t('are_you_sure_you_want') + '?',
+                text: t('delete_merchant') + '?',
                 successText: t('operation_successful'),
             },
         ],
@@ -270,48 +271,57 @@
             title: t('operation'),
             key: 'index',
             align: 'center',
-            width: 160,
+            width: 200,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => handleShowModal(row)}
-                            auth="merchantList:edit"
-                        />
-                        <IconButton
-                            auth="merchantList:details"
-                            text={t('view_details')}
-                            icon="ant-design:profile"
-                            type="warning"
-                            loading={row.datailsLoading}
-                            onClick={() => handleShowDetailsModal(row)}
-                        />
-                        <IconButton
-                            text={t('reset_password')}
-                            icon="fluent:password-reset-48-regular"
-                            type="error"
-                            onClick={() => resetPasswword(row)}
-                        />
-                        <IconButton
-                            auth="merchantList:delete"
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
+                        <NButton text type="primary" loading={row.loading} onClick={() => handleShowModal(row)} v-auth="merchantList:edit">
+                            {{ default: () => t('edit'), icon: <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton
+                            text
                             type="error"
                             onClick={() => handleMap.delete({ params: { id: row.id, isEnabled: 2, merchantCode: row.merchantCode } })}
-                        />
+                            v-auth="merchantList:delete">
+                            {{ default: () => t('delete'), icon: <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
+
+                        <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
+                            <NButton size="small" text type="primary" class="ml-3 mt-[2px]">
+                                {{ default: () => '', icon: () => <TheIcon icon="ep:more-filled" /> }}
+                            </NButton>
+                        </NDropdown>
                     </NSpace>
                 );
             },
         },
     ];
 
+    const options = [
+        {
+            label: t('reset_password'),
+            key: 'password',
+            icon: renderIcon('fluent:password-reset-48-regular'),
+        },
+        {
+            label: t('check_details'),
+            key: 'details',
+            icon: renderIcon('ant-design:profile'),
+        },
+    ];
+
+    const handleSelect = (key: string | number, item?: any) => {
+        if (key === 'password') {
+            resetPasswword(item);
+        } else if (key === 'details') {
+            handleShowDetailsModal(item);
+        }
+    };
+
     const handleShowModal = async (row?: Request_API.merchantListRes) => {
         if (row) {
+            row.loading = true;
             try {
                 const { datas } = await getfindMerchantCompleteData(row.id);
                 curItemdetail.value = datas;
@@ -329,7 +339,7 @@
     const resetPasswword = (row: any) => {
         dialog.value = window.$dialog?.error({
             title: t('tip'),
-            content: t('confirm_to') + '?',
+            content: t('reset_password_merchant'),
             positiveText: t('confirm_'),
             negativeText: t('cancel'),
             maskClosable: false,
