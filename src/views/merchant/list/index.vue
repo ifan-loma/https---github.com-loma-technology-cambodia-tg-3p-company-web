@@ -68,7 +68,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMerchant,
-                text: t('delete_merchant'),
+                text: t('delete_merchant') + '?',
                 successText: t('operation_successful'),
             },
         ],
