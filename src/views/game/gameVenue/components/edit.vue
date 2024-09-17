@@ -32,6 +32,7 @@
         gameImgPc: '',
         gameImgApp: '',
         gameVenueCode: '',
+        gameVenueId: '',
         iconApp: '',
         languageCode: '',
         oneClickModification: 1,

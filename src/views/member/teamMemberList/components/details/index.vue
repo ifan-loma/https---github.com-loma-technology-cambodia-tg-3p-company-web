@@ -33,7 +33,7 @@
 
 <template>
     <n-drawer v-model:show="showModal" width="80%" placement="right" :z-index="10000" resizable>
-        <n-drawer-content :title="title" closable>
+        <n-drawer-content :title="title + '---' + curItemdetail.memberAccount" closable>
             <n-tabs type="line" animated placement="right" @update:value="updateTabs" class="h-full">
                 <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100% !w-[calc(100%-117px)]">
                     <component :is="tab.content" :curItemdetail="curItemdetail"></component>
