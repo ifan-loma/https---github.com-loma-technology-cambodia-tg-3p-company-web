@@ -34,11 +34,11 @@
         let type = '';
         let isEnabled = false;
         if (paymentType === 2) {
-            content = row.withdrawalStatus ? t('are_you_sure') : t('are_you');
+            content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
             type = row.withdrawalStatus ? 'error' : 'success';
             isEnabled = row.withdrawalStatus ? false : true;
         } else {
-            content = row.depositStatus ? t('are_you_sure') : t('are_you');
+            content = row.depositStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
             type = row.depositStatus ? 'error' : 'success';
             isEnabled = row.depositStatus ? false : true;
         }

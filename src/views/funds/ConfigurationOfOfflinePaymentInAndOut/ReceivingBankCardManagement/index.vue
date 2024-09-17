@@ -56,7 +56,7 @@
         if (row.isEnabled) {
             const dialog = window.$dialog?.error({
                 title: t('tip'),
-                content: t('after_disabling,_this'),
+                content: t('after_disabling,_this') + '?',
                 positiveText: t('confirm_'),
                 negativeText: t('cancel'),
                 onPositiveClick: async () => {

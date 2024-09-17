@@ -212,7 +212,7 @@
             {
                 event: 'delete',
                 asyncFunction: deleteMenu,
-                text: t('are_you_sure_you_want'),
+                text: t('are_you_sure_you_want') + '?',
                 successText: t('operation_successful'),
             },
         ],
