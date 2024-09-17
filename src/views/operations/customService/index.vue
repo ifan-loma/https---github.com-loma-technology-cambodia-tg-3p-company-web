@@ -1,12 +1,9 @@
 <script lang="tsx" setup>
     import { getfindCustomerService, postDeleteCustomerservice, postupdateStatusCustomerservice } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import usePermission from '@/hooks/usePermission';
-    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { addEditModal } from './components';
-
-    const { hasPermission } = usePermission();
+import { TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -25,7 +22,7 @@
         },
     ];
 
-    const params = ref<Partial<Request_API.customerServiceParams>>({
+    const params = ref({
         serviceLink: '',
         serviceName: '',
         serviceAccount: '',
@@ -46,7 +43,7 @@
         handleShowModal,
         handleReset,
         getData,
-    } = useList<Partial<Request_API.UsersListParams>, Request_API.customerServiceRes>({
+    } = useList({
         params,
         queryMethod: getfindCustomerService,
         rangeOptions: ['creationTimeFrom', 'creationTimeTo'],
@@ -60,13 +57,9 @@
         ],
     });
     const handleStatus = async (rowData: Request_API.customerServiceRes) => {
-        if (!hasPermission('status')) {
-            window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
-            return;
-        }
         rowData.loading = true;
         try {
-            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: Number(!rowData.isEnabled) } });
+            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: rowData.isEnabled ? false: true } });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.isEnabled = !rowData.isEnabled;
         } finally {
@@ -148,25 +141,17 @@
             title: t('operation'),
             key: 'operate',
             align: 'center',
-            width: 100,
+            width: 160,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(row)}
-                            auth="edit"
-                        />
-                        <IconButton
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            auth="delete"
-                            onClick={() => handleMap.delete({ params: { id: row.id } })}
-                        />
+                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete({ params: { id: row.id } })}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },

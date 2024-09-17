@@ -1,13 +1,13 @@
 <script lang="ts" setup>
     import { createMerchantAnnouncementConfig, updateMerchantAnnouncementConfig } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { useLangStore } from '@/store';
     import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
         detailMode: boolean;
         curItemdetail: any;
+        languageList: any;
     }
 
     interface Emits {
@@ -28,7 +28,6 @@
 
     const { t } = useI18n();
 
-    const langStore = useLangStore();
     const { title, modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit, {
         title: [t('add_announcement'), t('edit_announcement')],
     });
@@ -41,7 +40,6 @@
             {
                 required: true,
                 type: 'number',
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
                 message: t('please_enter_a_natural'),
                 trigger: ['blur', 'input'],
             },
@@ -82,20 +80,20 @@
 
     const handleInitParams = () => {
         initParams();
-        params.value.detailsList = langStore.getlanguageLabel.map(item => {
-            return {
+        props.languageList.forEach((item: any) => {
+            params.value.detailsList.push({
                 languageName: item.languageName,
                 languageCode: item.languageCode,
                 languageIcon: item.languageIcon,
                 title: '',
                 content: '',
-            };
+            });
         });
     };
     const _generateParams = () => {
         generateParams();
         params.value.detailsList = [];
-        langStore.getlanguageLabel.forEach(item => {
+        props.languageList.forEach((item: any) => {
             if (item.languageCode === props.curItemdetail.languageCode) {
                 params.value.detailsList.push({
                     id: props.curItemdetail.id as number,

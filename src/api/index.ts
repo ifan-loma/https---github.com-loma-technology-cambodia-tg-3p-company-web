@@ -41,4 +41,5 @@ export * from './apis/member/memberList/transferMember';
 export * from './apis/member/renrenAgent';
 export * from './apis/member/thirdPartyAccount';
 
+export * from './apis/oprations/customService';
 export * from './apis/oprations/promotion';
