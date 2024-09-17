@@ -1217,6 +1217,9 @@ const enlang = {
     Maximum_single_payment_amount: 'Maximum single payment amount',
     Minimum_single_withdrawal_amount: 'Minimum single withdrawal amount',
     Maximum_single_withdrawal_amount: 'Maximum single withdrawal amount',
+    check_details: 'check the details',
+    delete_merchant: 'This operation will delete the merchant, do you want to continue',
+    reset_password_merchant: 'This operation will reset the merchant password, will it continue?',
 };
 
 export { enlang };

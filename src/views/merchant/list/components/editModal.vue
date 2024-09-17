@@ -95,6 +95,7 @@
                     merchantName: cloneParams.merchantName,
                     merchantCode: cloneParams.merchantCode,
                     merchantAccount: datas.merchantAccount,
+                    merchantBackendDomain: datas.merchantBackendDomain,
                     password: datas.merchantPassword,
                     currency: props.currencyList.find((item: any) => item.currencyId === cloneParams.currency)?.currencyName,
                 };
@@ -183,97 +184,121 @@
             </div>
         );
     };
+
+    watch(
+        () => showModal.value,
+        o => {
+            if (o) handleInit();
+        },
+    );
 </script>
 
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        class="w-850"
-        :title="isEdit ? $t('edit_merchant') : $t('add_new_merchant')"
-        :loading="modalLoading"
-        :handleInit="handleInit"
-        @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('merchant_name')" path="merchantName">
-                    <CustomInput :disabled="isEdit" v-model:value="params.merchantName" clearable :maxlength="15" :allow-input="noSideSpace" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('merchant_code_')" path="merchantCode">
-                    <n-spin v-if="loading" size="small" />
-                    <span v-else>{{ params.merchantCode }}</span>
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="20">
-                <n-form-item-gi :span="12" :label="$t('currency_type_')" path="currency">
-                    <n-select
-                        :disabled="isEdit"
-                        class="w-300"
-                        clearable
-                        filterable
-                        v-model:value="params.currency"
-                        :options="currencyList"
-                        :render-label="renderLabel"
-                        value-field="currencyId" />
-                </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('merchant_role')" path="roleId">
-                    <n-select clearable filterable v-model:value="params.roleId" :options="roleList" value-field="roleId" label-field="roleName" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-form-item :label="$t('supported_languages')" path="languages" label-placement="top" label-align="left">
-                <n-checkbox-group v-model:value="params.languages">
-                    <n-grid x-gap="30" y-gap="15" :cols="5">
-                        <n-gi v-for="(item, index) in languageList" :key="index">
-                            <n-checkbox :value="item.langId">
-                                <div class="flex items-center">
-                                    <n-avatar :src="item.languageIcon" round :size="18"></n-avatar>
-                                    <span class="ml-4">{{ item.languageName }}</span>
-                                </div>
-                            </n-checkbox>
-                        </n-gi>
-                    </n-grid>
-                </n-checkbox-group>
-            </n-form-item>
-            <n-form-item :label="$t('access_games')" path="gameVenueCodeList" label-placement="top" label-align="left">
-                <n-card size="small">
-                    <n-scrollbar class="h-160">
-                        <n-tree
-                            ref="tree"
-                            cascade
-                            :checked-keys="params.gameVenueCodeList"
-                            check-on-click
-                            expand-on-click
-                            show-line
-                            block-line
-                            checkable
-                            :data="groupedByCategory"
-                            @update:checked-keys="updateCheckedKeys" />
-                    </n-scrollbar>
-                </n-card>
-            </n-form-item>
-            <n-form-item :label="$t('third-party_payment')" label-placement="top" label-align="left">
-                <n-checkbox-group v-model:value="params.providerIds">
-                    <n-space item-style="display: flex;">
-                        <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />
-                    </n-space>
-                </n-checkbox-group>
-            </n-form-item>
-            <n-form-item :label="$t('sms_channel_configuration')" path="smsChannels" label-placement="top" label-align="left">
-                <n-checkbox-group v-model:value="params.smsChannels">
-                    <n-space item-style="display: flex;">
-                        <n-checkbox :value="item.smsChannelId" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
-                    </n-space>
-                </n-checkbox-group>
-            </n-form-item>
-            <n-form-item :label="$t('activity_configuration')" path="activities" label-placement="top" label-align="left">
-                <n-checkbox-group v-model:value="params.activities">
-                    <n-space item-style="display: flex;">
-                        <n-checkbox :value="item.activityId" :label="item.activityName" v-for="(item, index) in activityList" :key="index" />
-                    </n-space>
-                </n-checkbox-group>
-            </n-form-item>
-            <n-form-item :label="$t('remarks_')" path="applicationNotes" label-placement="top" label-align="left">
-                <CustomInput type="textarea" v-model:value="params.applicationNotes" :maxlength="100" :placeholder="$t('within_100')" show-count />
-            </n-form-item>
-        </CustomForm>
-    </CustomModal>
+    <n-drawer v-model:show="showModal" :width="850">
+        <n-drawer-content :title="isEdit ? $t('edit_merchant') : $t('add_new_merchant')" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-grid :cols="24" :x-gap="20">
+                    <n-form-item-gi :span="12" :label="$t('merchant_name')" path="merchantName">
+                        <CustomInput :disabled="isEdit" v-model:value="params.merchantName" clearable :maxlength="15" :allow-input="noSideSpace" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="12" :label="$t('merchant_code_')" path="merchantCode">
+                        <n-spin v-if="loading" size="small" />
+                        <span v-else>{{ params.merchantCode }}</span>
+                    </n-form-item-gi>
+                </n-grid>
+                <n-grid :cols="24" :x-gap="20">
+                    <n-form-item-gi :span="12" :label="$t('currency_type_')" path="currency">
+                        <n-select
+                            :disabled="isEdit"
+                            class="w-300"
+                            clearable
+                            filterable
+                            v-model:value="params.currency"
+                            :options="currencyList"
+                            :render-label="renderLabel"
+                            value-field="currencyId" />
+                    </n-form-item-gi>
+                    <n-form-item-gi :span="12" :label="$t('merchant_role')" path="roleId">
+                        <n-select
+                            clearable
+                            filterable
+                            v-model:value="params.roleId"
+                            :options="roleList"
+                            value-field="roleId"
+                            label-field="roleName" />
+                    </n-form-item-gi>
+                </n-grid>
+                <n-form-item :label="$t('supported_languages')" path="languages" label-placement="top" label-align="left">
+                    <n-checkbox-group v-model:value="params.languages">
+                        <n-grid x-gap="30" y-gap="15" :cols="5">
+                            <n-gi v-for="(item, index) in languageList" :key="index">
+                                <n-checkbox :value="item.langId">
+                                    <div class="flex items-center">
+                                        <n-avatar :src="item.languageIcon" round :size="18"></n-avatar>
+                                        <span class="ml-4">{{ item.languageName }}</span>
+                                    </div>
+                                </n-checkbox>
+                            </n-gi>
+                        </n-grid>
+                    </n-checkbox-group>
+                </n-form-item>
+                <n-form-item :label="$t('access_games')" path="gameVenueCodeList" label-placement="top" label-align="left">
+                    <n-card size="small">
+                        <n-scrollbar class="h-160">
+                            <n-tree
+                                ref="tree"
+                                cascade
+                                :checked-keys="params.gameVenueCodeList"
+                                check-on-click
+                                expand-on-click
+                                show-line
+                                block-line
+                                checkable
+                                :data="groupedByCategory"
+                                @update:checked-keys="updateCheckedKeys" />
+                        </n-scrollbar>
+                    </n-card>
+                </n-form-item>
+                <n-form-item :label="$t('third-party_payment')" label-placement="top" label-align="left">
+                    <n-checkbox-group v-model:value="params.providerIds">
+                        <n-space item-style="display: flex;">
+                            <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />
+                        </n-space>
+                    </n-checkbox-group>
+                </n-form-item>
+                <n-form-item :label="$t('sms_channel_configuration')" path="smsChannels" label-placement="top" label-align="left">
+                    <n-checkbox-group v-model:value="params.smsChannels">
+                        <n-space item-style="display: flex;">
+                            <n-checkbox :value="item.smsChannelId" :label="item.name" v-for="(item, index) in smsChannelList" :key="index" />
+                        </n-space>
+                    </n-checkbox-group>
+                </n-form-item>
+                <n-form-item :label="$t('activity_configuration')" path="activities" label-placement="top" label-align="left">
+                    <n-checkbox-group v-model:value="params.activities">
+                        <n-space item-style="display: flex;">
+                            <n-checkbox :value="item.activityId" :label="item.activityName" v-for="(item, index) in activityList" :key="index" />
+                        </n-space>
+                    </n-checkbox-group>
+                </n-form-item>
+                <n-form-item :label="$t('remarks_')" path="applicationNotes" label-placement="top" label-align="left">
+                    <CustomInput
+                        type="textarea"
+                        v-model:value="params.applicationNotes"
+                        :maxlength="100"
+                        :placeholder="$t('within_100')"
+                        show-count />
+                </n-form-item>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

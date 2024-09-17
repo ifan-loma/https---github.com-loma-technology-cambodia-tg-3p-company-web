@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { getfindAllMerchant, putMerchantupdateStatus } from '@/api';
     import { useCustomModal, useList, usePermission } from '@/hooks';
-    import { DialogReactive, NButton, NSwitch, NTag, NText, type DataTableColumns } from 'naive-ui';
+    import { DialogReactive, NAvatar, NButton, NSwitch, NTag, NText, type DataTableColumns } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -114,14 +114,15 @@
             title: t('currency'),
             key: 'currency',
             align: 'center',
-            render(row) {
+            width: 100,
+            render(row: any) {
                 const item = props.currencyList.filter((item: any) => item.currencyId === row.currencyId)[0];
                 return item ? (
-                    <NTag round size="small" type="success" class="mr-6 mb-6">
-                        {item.currencyName}
-                    </NTag>
+                    <NButton text>
+                        {{ default: () => item.currencyName, icon: () => <NAvatar src={item.currencyIcon} size={16} round></NAvatar> }}
+                    </NButton>
                 ) : (
-                    '-'
+                    '--'
                 );
             },
         },
@@ -190,40 +191,44 @@
     );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-90% h-90vh" :title="title" :hidenfooter="true">
-        <n-space vertical class="mb-10">
-            <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_name')">
-                    <n-input v-model:value="params.merchantName" :placeholder="$t('merchant_name')" clearable class="!w-160"></n-input>
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_code_')">
-                    <n-input v-model:value="params.merchantCode" :placeholder="$t('merchant_code_')" clearable class="!w-160"></n-input>
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_status')">
-                    <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />
-                </n-form-item>
-                <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
-                    <n-date-picker
-                        v-model:value="range"
-                        type="daterange"
-                        :start-placeholder="$t('start_date')"
-                        :end-placeholder="$t('end_date')"
-                        @update:formatted-value="handleupdateRange" />
-                </n-form-item>
-                <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:search-outlined" />
-                    </template>
-                    {{ $t('query') }}
-                </n-button>
-                <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
-                    <template #icon>
-                        <TheIcon icon="ant-design:reload-outlined" />
-                    </template>
-                    {{ $t('reset') }}
-                </n-button>
+    <n-drawer v-model:show="showModal" width="80%">
+        <n-drawer-content :title="title" closable>
+            <n-space vertical class="mb-10">
+                <n-space inline>
+                    <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
+                        <n-date-picker
+                            v-model:value="range"
+                            type="datetimerange"
+                            :default-time="['00:00:00', '23:59:59']"
+                            :start-placeholder="$t('start_date')"
+                            :end-placeholder="$t('end_date')"
+                            @update:formatted-value="handleupdateRange" />
+                    </n-form-item>
+                    <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_name')">
+                        <n-input v-model:value="params.merchantName" :placeholder="$t('merchant_name')" clearable class="!w-160"></n-input>
+                    </n-form-item>
+                    <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_code_')">
+                        <n-input v-model:value="params.merchantCode" :placeholder="$t('merchant_code_')" clearable class="!w-160"></n-input>
+                    </n-form-item>
+                    <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_status')">
+                        <n-select class="w-150" v-model:value="params.isEnabled" :options="status" />
+                    </n-form-item>
+
+                    <n-button type="info" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:search-outlined" />
+                        </template>
+                        {{ $t('query') }}
+                    </n-button>
+                    <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" />
+                        </template>
+                        {{ $t('reset') }}
+                    </n-button>
+                </n-space>
             </n-space>
-        </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" class="h-85%" :columns="columns" :data="dataList"></CustomdataTable>
-    </CustomModal>
+            <CustomdataTable :pagination="pagination" :loading="tableLoading" class="h-85%" :columns="columns" :data="dataList"></CustomdataTable>
+        </n-drawer-content>
+    </n-drawer>
 </template>

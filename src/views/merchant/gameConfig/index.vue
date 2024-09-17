@@ -72,10 +72,10 @@
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <NButton loading={row.loading} type="primary" size="small" onClick={() => showRateModal(row)}>
+                        <NButton text loading={row.loading} type="primary" size="small" onClick={() => showRateModal(row)}>
                             {{ default: () => t('game_requirements'), icon: () => <TheIcon icon="file-icons:binder" /> }}
                         </NButton>
-                        <NButton type="success" size="small" v-auth="game:gameConfig:edit" onClick={() => handleShowModal(row)}>
+                        <NButton text type="info" size="small" v-auth="game:gameConfig:edit" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('venue_settings'), icon: () => <TheIcon icon="uil:setting" /> }}
                         </NButton>
                     </NSpace>

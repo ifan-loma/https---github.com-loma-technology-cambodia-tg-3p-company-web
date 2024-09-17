@@ -43,7 +43,9 @@
             props.addInfoRes?.merchantCode
         }\n${t('merchant_initial')}: ${props.addInfoRes?.merchantAccount ?? '-'}    ${t('password')}: ${
             props.addInfoRes?.password ?? '**********'
-        }\n${t('currency_type_')}: ${props.addInfoRes?.currency ?? '-'}    ${t('merchant_backend')}: ${props.addInfoRes?.adminLink ?? '-'}`;
+        }\n${t('currency_type_')}: ${props.addInfoRes?.currency ?? '-'}    ${t('merchant_backend')}: ${
+            props.addInfoRes?.merchantBackendDomain ?? '-'
+        }`;
         copy(content, captureDiv.value as any);
     };
 </script>
@@ -62,7 +64,7 @@
                         <n-col :span="12">
                             <div>{{ $t('merchant_code_') }}:&nbsp;{{ props.addInfoRes.merchantCode ?? '-' }}</div>
                             <div>{{ $t('password') }}:&nbsp;{{ props.addInfoRes.password ?? '**********' }}</div>
-                            <div>{{ $t('merchant_backend') }}:&nbsp;{{ props.addInfoRes.adminLink ?? '-' }}</div>
+                            <div>{{ $t('merchant_backend') }}:&nbsp;{{ props.addInfoRes.merchantBackendDomain ?? '-' }}</div>
                         </n-col>
                     </n-row>
                 </div>
