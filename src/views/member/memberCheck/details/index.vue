@@ -13,7 +13,7 @@
     const emit = defineEmits<Emits>();
     const { showModal } = useCustomModal(props, emit);
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const tabs = [
         { name: 'baseInfo', label: t('user_details'), content: baseInfo },
@@ -35,7 +35,13 @@
     <n-drawer v-model:show="showModal" width="80%" placement="right" :z-index="10000" resizable>
         <n-drawer-content :title="title" closable>
             <n-tabs type="line" animated placement="right" @update:value="updateTabs" class="h-full">
-                <n-tab-pane v-for="(tab, index) in tabs" :key="index" :name="tab.name" :tab="tab.label" class="h-100% !w-[calc(100%-117px)]">
+                <n-tab-pane
+                    v-for="(tab, index) in tabs"
+                    :key="index"
+                    :name="tab.name"
+                    :tab="tab.label"
+                    class="h-100% !w-[calc(100%-117px)]"
+                    :class="{ '!w-[calc(100%-170px)]': locale !== 'zh-CN' }">
                     <component :is="tab.content" :curItemdetail="curItemdetail"></component>
                 </n-tab-pane>
             </n-tabs>

@@ -205,7 +205,7 @@
 <template>
     <n-drawer v-model:show="showModal" width="1000">
         <n-drawer-content :title="title" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" :label-width="locale === 'zh_CN' ? '' : 150">
                 <n-form-item :label="$t('carousel_name')" path="carouselName">
                     <CustomInput v-model:value="params.carouselName" :placeholder="$t('carousel_name')" :maxlength="20" />
                 </n-form-item>

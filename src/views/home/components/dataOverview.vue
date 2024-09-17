@@ -358,7 +358,9 @@
                 <n-grid-item v-for="item in cardData" :key="item.id">
                     <n-card class="rounded-10" size="small">
                         <div class="flex justify-between">
-                            <n-tag :bordered="false" type="success">{{ item.title }}</n-tag>
+                            <n-ellipsis style="max-width: 90%" :tooltip="false">
+                                <n-tag :bordered="false" type="success">{{ item.title }}</n-tag>
+                            </n-ellipsis>
                             <IconButton type="warning" icon="ant-design:exclamation-circle-outlined" :text="(item.text as string)" />
                         </div>
                         <div class="flex justify-between pt-12px">
