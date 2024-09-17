@@ -66,6 +66,12 @@
             },
         },
         {
+            title: t('status'),
+            key: 'status',
+            align: 'center',
+            width: 160,
+        },
+        {
             title: t('login_time'),
             key: 'loginTime',
             align: 'center',
