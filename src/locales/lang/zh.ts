@@ -1217,6 +1217,13 @@ const zhlang = {
     check_details: '查看详情',
     delete_merchant: '此操作将删除该商户,是否继续',
     reset_password_merchant: '此操作将重置该商户密码,是否继续？',
+    Operator: '操作人',
+    Operator_Type: '操作人类型',
+    Operational_Status: '操作状态',
+    merchant: '商户',
+    Operation_Page_Name: '操作页名称',
+    Operation_Description: '操作描述',
+    Operating_log: '操作日志',
 };
 
 export { zhlang };

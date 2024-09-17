@@ -42,4 +42,5 @@ export * from './apis/member/renrenAgent';
 export * from './apis/member/thirdPartyAccount';
 
 export * from './apis/oprations/customService';
+export * from './apis/oprations/operationLog';
 export * from './apis/oprations/promotion';

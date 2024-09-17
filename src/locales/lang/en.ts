@@ -1220,6 +1220,13 @@ const enlang = {
     check_details: 'check the details',
     delete_merchant: 'This operation will delete the merchant, do you want to continue',
     reset_password_merchant: 'This operation will reset the merchant password, will it continue?',
+    Operator: 'Operator',
+    Operator_Type: 'Operator Type',
+    Operational_Status: 'Operational Status',
+    merchant: 'Merchant',
+    Operation_Page_Name: 'Operation Page Name',
+    Operation_Description: 'Operation Description',
+    Operating_log: 'Operating log',
 };
 
 export { enlang };
