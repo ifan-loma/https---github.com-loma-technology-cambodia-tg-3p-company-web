@@ -131,7 +131,7 @@
             </n-form-item>
             <n-grid :cols="24" :x-gap="24">
                 <n-form-item-gi :span="12" :label="$t('display_order')" path="sort">
-                    <n-input-number v-model:value="params.sort" :max="99" :min="1" :showButton="false" placeholder="1~99" />
+                    <n-input-number v-model:value="params.sort" :max="99" :min="1" placeholder="1~99" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('is_displayed')" path="visible" v-show="params.menuType !== 'B'" label-width="121px">
                     <n-radio-group v-model:value="params.visible" name="visible">

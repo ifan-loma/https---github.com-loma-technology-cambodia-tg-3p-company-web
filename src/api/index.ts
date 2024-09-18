@@ -48,3 +48,6 @@ export * from './apis/oprations/promotion';
 
 export * from './apis/bank/bankCardList';
 export * from './apis/bank/list';
+
+export * from './apis/cryptoCurrency/list';
+export * from './apis/cryptoCurrency/walletAddress';
