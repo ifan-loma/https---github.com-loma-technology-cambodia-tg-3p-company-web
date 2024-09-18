@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { getfindCustomerService, postDeleteCustomerservice, postupdateStatusCustomerservice } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-import { addEditModal } from './components';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -59,7 +59,7 @@ import { addEditModal } from './components';
     const handleStatus = async (rowData: Request_API.customerServiceRes) => {
         rowData.loading = true;
         try {
-            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: rowData.isEnabled ? false: true } });
+            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: rowData.isEnabled ? false : true } });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.isEnabled = !rowData.isEnabled;
         } finally {
@@ -149,7 +149,7 @@ import { addEditModal } from './components';
                         <NButton text type="info" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
                         </NButton>
-                        <NButton text type="error" onClick={() => handleMap.delete({ params: { id: row.id } })}>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
                             {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
                         </NButton>
                     </NSpace>
