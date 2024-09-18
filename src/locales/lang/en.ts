@@ -1228,6 +1228,7 @@ const enlang = {
     Operation_Description: 'Operation Description',
     Operating_log: 'Operating log',
     User_type: 'User type',
+    Proxy_Tier: 'Proxy Tier',
 };
 
 export { enlang };

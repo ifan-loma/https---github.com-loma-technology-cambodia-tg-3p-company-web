@@ -1225,6 +1225,7 @@ const zhlang = {
     Operation_Description: '操作描述',
     Operating_log: '操作日志',
     User_type: '用户类型',
+    Proxy_Tier: '代理层级',
 };
 
 export { zhlang };
