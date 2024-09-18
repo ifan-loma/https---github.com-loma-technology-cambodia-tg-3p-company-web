@@ -241,10 +241,10 @@
             title: t('tip'),
             content:
                 type === 'open'
-                    ? t('enable_google_verification')
+                    ? t('enable_google_verification') + '?'
                     : type === 'close'
-                    ? t('disable_google_verification')
-                    : t('reset_google_verification'),
+                    ? t('disable_google_verification') + '?'
+                    : t('reset_google_verification') + '?',
             positiveText: t('confirm_'),
             negativeText: t('cancel'),
             onPositiveClick: async () => {

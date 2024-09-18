@@ -1,14 +1,14 @@
 <script lang="tsx" setup>
-    import { deleteMerchantAnnouncementConfig, getMerchantAnnouncementConfigByCriteria, updateMerchantAnnouncementConfigStatus } from '@/api';
-    import { CustomInput, IconButton, TheIcon } from '@/components/custom/index';
+    import { deleteMerchantAnnouncementConfig, getMerchantAnnouncementConfigByCriteria } from '@/api';
+    import { CustomInput, TheIcon } from '@/components/custom/index';
     import { useLangLabel, useList } from '@/hooks';
-    import { NButton, NSpace, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { NButton, NSpace } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
 
     const { languageList } = useLangLabel();
-    const params = ref<Request_API.merchantAnnouncementConfigParams>({
+    const params = ref({
         title: '',
         isEnabled: '',
         startTime: '',
@@ -20,9 +20,15 @@
     const detailMode = ref(false);
     const STATUS = [
         { value: '', label: t('all') },
-        { value: 1, label: t('enable') },
-        { value: 2, label: t('disable') },
+        { value: 1, label: t('publish') },
+        { value: 0, label: t('off_the') },
     ];
+
+    const RECIPIENTTYPE = {
+        0: t('all'),
+        1: t('member'),
+        2: t('agent'),
+    };
     const {
         range,
         handleupdateRange,
@@ -38,7 +44,7 @@
         handleQuery,
         handleReset,
         getData,
-    } = useList<Request_API.merchantAnnouncementConfigParams, Request_API.merchantAnnouncementConfigRes>({
+    } = useList({
         params,
         queryMethod: getMerchantAnnouncementConfigByCriteria,
         handleOptions: [
@@ -52,154 +58,94 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const _updateMerchantAnnouncementConfigStatus = async (id: number, status: number) => {
-        if (status) {
-            const dialog = window.$dialog?.success({
-                title: t('tip'),
-                content: t('this_action_will_publish') + '?',
-                positiveText: t('confirm_'),
-                negativeText: t('cancel'),
-                onPositiveClick: async () => {
-                    dialog.loading = true;
-                    try {
-                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
-                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
-                        getData();
-                    } finally {
-                        dialog.loading = false;
-                    }
-                },
-            }) as DialogReactive;
-        } else {
-            const dialog = window.$dialog?.error({
-                title: t('tip'),
-                content: t('this_action_will_unpublish') + '?',
-                positiveText: t('confirm_'),
-                negativeText: t('cancel'),
-                onPositiveClick: async () => {
-                    dialog.loading = true;
-                    try {
-                        await updateMerchantAnnouncementConfigStatus({ params: { id: id, status: status } });
-                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
-                        getData();
-                    } finally {
-                        dialog.loading = false;
-                    }
-                },
-            }) as DialogReactive;
-        }
-    };
-
-    const columns = computed(() => {
-        const actions = [
-            {
-                title: t('language'),
-                key: 'title',
-                align: 'center',
-                width: 100,
-                render(row) {
-                    return languageList.value.find(item => item.languageCode === row.languageCode)?.languageName;
-                },
+    const columns = [
+        {
+            title: t('sort'),
+            key: 'sort',
+            width: 80,
+            align: 'center',
+        },
+        {
+            title: t('language'),
+            key: 'title',
+            align: 'center',
+            width: 140,
+            render(row: any) {
+                return languageList.value.find(item => item.languageCode === row.languageCode)?.languageName;
             },
-            {
-                title: t('title'),
-                key: 'title',
-                align: 'center',
-                width: 200,
+        },
+        {
+            title: t('title'),
+            key: 'title',
+            align: 'center',
+            minWidth: 200,
+        },
+        {
+            title: t('recipient'),
+            key: 'recipientType',
+            align: 'center',
+            width: 120,
+            render(row: any) {
+                return RECIPIENTTYPE[row.recipientType];
             },
-            {
-                title: t('status'),
-                key: 'status',
-                width: 150,
-                align: 'center',
-                render(row) {
-                    return row.isEnabled ? (
-                        <NTag round type="success">
-                            {t('publish')}
-                        </NTag>
-                    ) : (
-                        <NTag round type="error">
-                            {t('off_the')}
-                        </NTag>
-                    );
-                },
+        },
+        {
+            title: t('status'),
+            key: 'status',
+            width: 150,
+            align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.isEnabled ? 'success' : 'error'}>
+                        {{ default: () => (row.isEnabled ? t('publish') : t('off_the')) }}
+                    </NButton>
+                );
             },
-            {
-                title: t('creation_time'),
-                key: 'createdTime',
-                align: 'center',
-                width: 200,
+        },
+        {
+            title: t('creation_time'),
+            key: 'createdTime',
+            align: 'center',
+            width: 200,
+        },
+        {
+            title: t('updater'),
+            key: 'updatedBy',
+            width: 150,
+            align: 'center',
+        },
+        {
+            title: t('update_time'),
+            key: 'updatedTime',
+            width: 170,
+            align: 'center',
+        },
+        {
+            title: t('operation'),
+            key: 'index',
+            align: 'center',
+            width: 200,
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NSpace justify="center">
+                        <NButton
+                            text
+                            type="info"
+                            onClick={() => {
+                                detailMode.value = false;
+                                handleShowModal(row);
+                            }}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
+                    </NSpace>
+                );
             },
-
-            {
-                title: t('update_time'),
-                key: 'updatedTime',
-                width: 200,
-                align: 'center',
-            },
-            {
-                title: t('updater'),
-                key: 'updatedBy',
-                width: 150,
-                align: 'center',
-            },
-            {
-                title: t('sort'),
-                key: 'sort',
-                width: 100,
-                align: 'center',
-                render(row) {
-                    return row.sort;
-                },
-            },
-            {
-                title: t('operation'),
-                key: 'index',
-                align: 'center',
-                width: 200,
-                fixed: 'right',
-                render(row) {
-                    return (
-                        <NSpace justify="center">
-                            <IconButton
-                                text={t('edit')}
-                                icon="ant-design:edit-outlined"
-                                type="info"
-                                onClick={() => {
-                                    detailMode.value = false;
-                                    handleShowModal(row);
-                                }}
-                                auth="edit"
-                            />
-                            {row.isEnabled ? (
-                                <IconButton
-                                    text={t('off_the')}
-                                    icon="ant-design:close-circle-filled"
-                                    type="error"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 0)}
-                                />
-                            ) : (
-                                <IconButton
-                                    text={t('publish')}
-                                    icon="ant-design:check-circle-filled"
-                                    type="success"
-                                    onClick={() => _updateMerchantAnnouncementConfigStatus(row.id, 1)}
-                                />
-                            )}
-                            <IconButton
-                                text={t('delete')}
-                                icon="ant-design:delete-outlined"
-                                type="error"
-                                onClick={() => handleMap.delete(row.id)}
-                                auth="delete"
-                            />
-                        </NSpace>
-                    );
-                },
-            },
-        ];
-        return [...actions] as DataTableColumns<Request_API.merchantAnnouncementConfigRes>;
-    });
+        },
+    ];
 </script>
 
 <template>
@@ -211,7 +157,8 @@
             <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
-                    type="daterange"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
@@ -247,6 +194,12 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" :pagination="pagination" />
-        <addEditModal v-model:show="showModel" @getData="getData" :dataList="dataList" :curItemdetail="curItemdetail" :detailMode="detailMode" />
+        <addEditModal
+            v-model:show="showModel"
+            @getData="getData"
+            :dataList="dataList"
+            :languageList="languageList"
+            :curItemdetail="curItemdetail"
+            :detailMode="detailMode" />
     </CommonPage>
 </template>

@@ -137,7 +137,7 @@ export default function useList<T, k, U = any>({
 
         exportLoading.value = true;
         try {
-            const { datas } = await exportMethod({ params: params.value });
+            const { datas } = await exportMethod({ params: params.value, responseType: 'blob' });
             handleExport(datas, fileName);
         } finally {
             exportLoading.value = false;

@@ -60,7 +60,7 @@
         if (!row.lockedStatus) {
             const dialog = window.$dialog?.error({
                 title: t('tip'),
-                content: t('are_you_sure_you') + '?(' + t('once_locked,') + ')',
+                content: t('are_you_sure_you') + '?(' + t('once_locked,') + ')' + '?',
                 positiveText: t('confirm_'),
                 negativeText: t('cancel'),
                 onPositiveClick: async () => {
@@ -78,7 +78,7 @@
         } else {
             const dialog = window.$dialog?.success({
                 title: t('tip'),
-                content: t('are_you_sure_you_want_to_unlock') + '?(' + t('once_unlocked,') + ')',
+                content: t('are_you_sure_you_want_to_unlock') + '?(' + t('once_unlocked,') + ')' + '?',
                 positiveText: t('confirm_'),
                 negativeText: t('cancel'),
                 onPositiveClick: async () => {

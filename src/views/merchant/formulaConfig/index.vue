@@ -132,7 +132,7 @@
             <n-layout-content>
                 <div class="cus-scroll-y wh-full pl-15 flex-col gap-20 relative">
                     <n-space>
-                        <n-button type="info" @click="addNew" class="w-80" v-auth="'merchantConfig:formulaConfig:add'">
+                        <n-button type="info" @click="addNew" v-auth="'merchantConfig:formulaConfig:add'">
                             <template #icon>
                                 <TheIcon icon="ant-design:plus-circle-outlined" />
                             </template>

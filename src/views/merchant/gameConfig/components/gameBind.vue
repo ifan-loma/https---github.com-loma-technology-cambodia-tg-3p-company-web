@@ -99,10 +99,18 @@
             bindShow.value = true;
         }
     };
+    watch(
+        () => props.show,
+        o => {
+            if (o) init();
+        },
+    );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" :title="$t('game_requirements')" :hidenfooter="true" :handle-init="init" class="w-80%">
-        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" class="h-75vh" />
-        <bindModel v-model:show="bindShow" :propsData="propsData" @getData="getData" />
-    </CustomModal>
+    <n-drawer v-model:show="showModal" width="550">
+        <n-drawer-content :title="$t('game_requirements')" closable>
+            <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" class="h-100%" />
+            <bindModel v-model:show="bindShow" :propsData="propsData" @getData="getData" />
+        </n-drawer-content>
+    </n-drawer>
 </template>

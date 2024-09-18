@@ -2,9 +2,9 @@
     // import { findSysPlatformConfig, postSaveSysPlatformConfig } from '@/api';
 
     import { useCustomForm, useLoading, useParams } from '@/hooks';
-import type { FormItemRule, FormRules } from 'naive-ui';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     const { loading, setLoading } = useLoading();
 
@@ -161,8 +161,8 @@ import type { FormItemRule, FormRules } from 'naive-ui';
                             </n-form-item>
                             <n-form-item :label="$t('account_balance')" path="balance">
                                 <n-input-number class="w-100%" v-model:value="params.balance" :min="0" :showButton="false" :precision="2" />
-                                <span class="ml-10">{{ $t('yuan') }}</span>
-                                <n-button type="info" @click="validate" class="ml-20">
+                                <span class="mx-8" :class="{ 'w-60': locale !== 'zh-CN' }">{{ $t('yuan') }}</span>
+                                <n-button type="info" @click="validate">
                                     <template #icon>
                                         <TheIcon icon="ant-design:search-outlined" :size="16" />
                                     </template>

@@ -9,9 +9,9 @@
 <script lang="tsx" setup>
     import { memberCheckByIp } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import Details from './details/index.vue';
     import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import Details from './details/index.vue';
 
     const { t } = useI18n();
 
@@ -45,7 +45,7 @@
             title: t('username'),
             key: 'memberAccount',
             align: 'center',
-            width: 140,
+            width: 160,
             render(row) {
                 return (
                     <n-button text type="info" ghost size="small" class={row.memberAccount ? 'underline' : ''} onClick={() => showdetailsShow(row)}>
@@ -54,28 +54,24 @@
                 );
             },
         },
-        // {
-        //     title: t('source'),
-        //     key: 'deviceNumber',
-        //     align: 'center',
-        // },
         {
             title: t('ip_address'),
             key: 'ipAddress',
             align: 'center',
-            width: 200,
+            width: 160,
         },
         {
             title: t('ip_location'),
             key: 'ipLocation',
             align: 'center',
-            width: 200,
+            width: 240,
+            ellipsis: { tooltip: true },
         },
         {
             title: t('usage_behavior'),
             key: 'operationDescription',
             align: 'center',
-            width: 300,
+            minWidth: 200,
             ellipsis: { tooltip: true },
         },
         {

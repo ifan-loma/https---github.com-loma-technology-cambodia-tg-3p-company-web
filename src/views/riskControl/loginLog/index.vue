@@ -1,55 +1,87 @@
 <script lang="ts" setup>
-    import { postLoginLogs } from '@/api';
-    import { useList, useLoading } from '@/hooks';
-    import { getLastMonth, getMonth, getToday, getWeek, getYesterday } from '@/utils';
+    import { loginLogList, loginLogListExport } from '@/api';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
-    const { loading: todayLoading, setLoading: setTodayLoading } = useLoading();
-    const { loading: yesterdayLoading, setLoading: setYesterdayLoading } = useLoading();
-    const { loading: monthLoading, setLoading: setMonthLoading } = useLoading();
-    const { loading: lastMonthLoading, setLoading: setLastMonthLoading } = useLoading();
-    const { loading: weekLoading, setLoading: setWeekLoading } = useLoading();
 
-    const dataType = ref('today');
-
-    const params = ref<Request_API.loginLogParams>({
-        pageNum: 1,
-        pageSize: 20,
-        userName: '',
-        ipAddress: '',
+    const params = ref({
+        pageNum: 1, //Current page | 当前页
+        pageSize: 20, //Quantity per page | 每页条数
+        userId: '', //User id. 用户id
+        userName: '', //User account, 用户账号
+        ipAddress: '', //	ipAddress. ip
+        userType: 2, //	User type (1: Company, 2: Merchant, 6: Agent, 7: Member). 用户类型 (1: 总控、2: 商户、 6: 代理、 7: 会员)
         loginStartDate: getToday().startDate,
         loginEndDate: getToday().endDate,
     });
 
-    const { range, dataList, tableLoading, searchLoading, resetLoading, handleQuery, handleupdateRange, handleReset, getData, pagination } = useList<
-        Request_API.loginLogParams,
-        Request_API.loginLogResult
-    >({
+    const {
+        range,
+        dataList,
+        exportLoading,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        handleExporttable,
+        getData,
+        pagination,
+    } = useList({
         params,
-        queryMethod: postLoginLogs,
+        queryMethod: loginLogList,
         rangeOptions: ['loginStartDate', 'loginEndDate'],
+        exportMethod: loginLogListExport,
     });
 
-    const columns: DataTableColumns<Request_API.loginLogResult> = [
+    const USERTYPE = ref({
+        2: t('merchant'),
+        6: t('agent'),
+        7: t('member'),
+    });
+
+    const columns: DataTableColumns = [
+        {
+            title: t('user_id'),
+            key: 'userId',
+            align: 'center',
+            width: 140,
+        },
         {
             title: t('user_account'),
             key: 'userName',
             align: 'center',
-            width: 200,
-            fixed: 'left',
+            width: 160,
+        },
+        {
+            title: t('User_type'),
+            key: 'userType',
+            align: 'center',
+            width: 160,
+            render(row: any) {
+                return USERTYPE.value[row.userType];
+            },
+        },
+        {
+            title: t('status'),
+            key: 'status',
+            align: 'center',
+            width: 160,
         },
         {
             title: t('login_time'),
             key: 'loginTime',
             align: 'center',
-            width: 200,
+            width: 170,
         },
         {
             title: t('login_ip'),
             key: 'ipAddress',
             align: 'center',
-            width: 200,
+            width: 170,
         },
 
         {
@@ -63,126 +95,48 @@
             title: t('login_area'),
             key: 'ipLocation',
             align: 'center',
-            width: 200,
-            fixed: 'right',
+            minWidth: 170,
         },
     ];
 
-    const getDataList = (type: string) => {
-        switch (type) {
-            case 'today':
-                getTodayDate();
-                break;
-            case 'yesterday':
-                getYesterdayDate();
-                break;
-            case 'week':
-                getWeekDate();
-                break;
-            case 'month':
-                getMonthDate();
-                break;
-            case 'lastMonth':
-                getLastMonthDate();
-                break;
-        }
-    };
-    const getTodayDate = async () => {
-        params.value.loginStartDate = getToday().startDate;
-        params.value.loginEndDate = getToday().endDate;
-        range.value = [];
-        range.value[0] = getToday().startTime;
-        range.value[1] = getToday().endTime;
-        setTodayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'today';
-        } finally {
-            setTodayLoading(false);
-        }
-    };
-
-    const getYesterdayDate = async () => {
-        params.value.loginStartDate = getYesterday().startDate;
-        params.value.loginEndDate = getYesterday().endDate;
-        range.value = [];
-        range.value[0] = getYesterday().startTime;
-        range.value[1] = getYesterday().endTime;
-        setYesterdayLoading(true);
-        try {
-            await getData();
-            dataType.value = 'yesterday';
-        } finally {
-            setYesterdayLoading(false);
-        }
-    };
-
-    const getWeekDate = async () => {
-        params.value.loginStartDate = getWeek().startDate;
-        params.value.loginEndDate = getWeek().endDate;
-        range.value = [];
-        range.value[0] = getWeek().startTime;
-        range.value[1] = getWeek().endTime;
-        setWeekLoading(true);
-        try {
-            await getData();
-            dataType.value = 'week';
-        } finally {
-            setWeekLoading(false);
-        }
-    };
-
-    const getMonthDate = async () => {
-        params.value.loginStartDate = getMonth().startDate;
-        params.value.loginEndDate = getMonth().endDate;
-        range.value = [];
-        range.value[0] = getMonth().startTime;
-        range.value[1] = getMonth().endTime;
-        setMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'month';
-        } finally {
-            setMonthLoading(false);
-        }
-    };
-
-    const getLastMonthDate = async () => {
-        params.value.loginStartDate = getLastMonth().startDate;
-        params.value.loginEndDate = getLastMonth().endDate;
-        range.value = [];
-        range.value[0] = getLastMonth().startTime;
-        range.value[1] = getLastMonth().endTime;
-        setLastMonthLoading(true);
-        try {
-            await getData();
-            dataType.value = 'lastMonth';
-        } finally {
-            setLastMonthLoading(false);
-        }
-    };
-
+    //重置恢复初始化
     const _handleReset = () => {
         handleReset();
-        initRange();
-        dataType.value = 'today';
-    };
-
-    const initRange = () => {
         range.value = [getToday().startTime, getToday().endTime];
+        params.value.loginStartDate = getToday().startDate;
+        params.value.loginEndDate = getToday().endDate;
+        dateType.value = 1;
     };
 
-    initRange();
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.loginStartDate = timeData[0];
+        params.value.loginEndDate = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('user_account')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.userName" />
+            <n-form-item :label="$t('user_id')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.userId" :placeholder="$t('user_id')" />
             </n-form-item>
-            <n-form-item :label="$t('ip')" label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.ipAddress" />
+            <n-form-item :label="$t('user_account')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.userName" :placeholder="$t('user_account')" />
+            </n-form-item>
+            <n-form-item :label="$t('login_ip')" label-placement="left" :show-feedback="false">
+                <CustomInput v-model:value="params.ipAddress" :placeholder="$t('login_ip')" />
             </n-form-item>
             <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -193,48 +147,27 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button type="info" :secondary="dataType !== 'today'" @click="getDataList('today')" :loading="todayLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('today') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'yesterday'" @click="getDataList('yesterday')" :loading="yesterdayLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('yesterday') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'week'" @click="getDataList('week')" :loading="weekLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('this_week') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'month'" @click="getDataList('month')" :loading="monthLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('this_month') }}
-            </n-button>
-            <n-button type="info" :secondary="dataType !== 'lastMonth'" @click="getDataList('lastMonth')" :loading="lastMonthLoading">
-                <template #icon>
-                    <TheIcon icon="ant-design:contacts-outlined" :size="16" />
-                </template>
-                {{ $t('last_month') }}
-            </n-button>
+
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-
             <n-button @click="_handleReset" color="#ef9f1d" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('reset') }}
+            </n-button>
+        </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
+            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('login_log'))">
+                <template #icon>
+                    <TheIcon icon="ant-design:export-outlined" :size="16" />
+                </template>
+                {{ $t('export') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

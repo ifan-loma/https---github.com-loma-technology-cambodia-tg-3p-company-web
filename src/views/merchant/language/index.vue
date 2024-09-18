@@ -95,7 +95,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('language_name')">
                 <CustomInput v-model:value="params.languageName" />
             </n-form-item>
-            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'language:query'">
+            <n-button type="info" @click="handleQuery" :loading="searchLoading" v-auth="'language:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>

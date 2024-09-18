@@ -133,7 +133,7 @@
                 <n-form-item-gi :span="12" :label="$t('display_order')" path="sort">
                     <n-input-number v-model:value="params.sort" :max="99" :min="1" :showButton="false" placeholder="1~99" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="12" :label="$t('is_displayed')" path="visible" v-show="params.menuType !== 'B'">
+                <n-form-item-gi :span="12" :label="$t('is_displayed')" path="visible" v-show="params.menuType !== 'B'" label-width="121px">
                     <n-radio-group v-model:value="params.visible" name="visible">
                         <n-space>
                             <n-radio :value="true">{{ $t('yes') }}</n-radio>
