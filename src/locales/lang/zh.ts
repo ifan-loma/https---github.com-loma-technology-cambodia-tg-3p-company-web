@@ -1226,6 +1226,14 @@ const zhlang = {
     Operating_log: '操作日志',
     User_type: '用户类型',
     Proxy_Tier: '代理层级',
+    delete_tips: '此操作将删除该条记录，是否继续',
+    Virtual_currency_name: '虚拟币名称',
+    Wallet_address: '钱包地址',
+    New_wallet: '新增钱包',
+    Edit_wallet: '编辑钱包',
+    wallet_address_cannot_empty: '钱包地址不能为空',
+    protocol_cannot_empty: '协议不能为空',
+    sort_value_cannot_empty: '排序值不能为空',
 };
 
 export { zhlang };

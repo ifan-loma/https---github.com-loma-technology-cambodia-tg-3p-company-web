@@ -1229,6 +1229,14 @@ const enlang = {
     Operating_log: 'Operating log',
     User_type: 'User type',
     Proxy_Tier: 'Proxy Tier',
+    delete_tips: 'This operation will delete the record, whether to continue',
+    Virtual_currency_name: 'Virtual currency name',
+    Wallet_address: 'Wallet address',
+    New_wallet: 'New wallet',
+    Edit_wallet: 'Edit wallet',
+    wallet_address_cannot_empty: 'The wallet address cannot be empty',
+    protocol_cannot_empty: 'The agreement cannot be empty',
+    sort_value_cannot_empty: 'The sort value cannot be empty',
 };
 
 export { enlang };

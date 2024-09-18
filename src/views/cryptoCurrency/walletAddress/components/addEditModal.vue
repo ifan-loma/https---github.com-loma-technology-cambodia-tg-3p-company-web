@@ -27,7 +27,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增钱包'), t('编辑钱包')],
+        title: [t('New_wallet'), t('Edit_wallet')],
     });
 
     const { formRef, submit } = useCustomForm();
@@ -39,21 +39,21 @@
             {
                 required: true,
                 trigger: ['blur', 'change'],
-                message: t('币种不能为空'),
+                message: t('currency_cannot'),
             },
         ],
         walletAddress: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('钱包地址不能为空'),
+                message: t('wallet_address_cannot_empty'),
             },
         ],
         protocols: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('协议不能为空'),
+                message: t('protocol_cannot_empty'),
             },
         ],
         sort: [
@@ -61,7 +61,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('排序值不能为空'),
+                message: t('sort_value_cannot_empty'),
             },
         ],
     };
@@ -86,25 +86,25 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('币种')" path="virtualCoinId">
+            <n-form-item :label="$t('currency')" path="virtualCoinId">
                 <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" />
             </n-form-item>
-            <n-form-item :label="$t('地址')" path="walletAddress">
-                <CustomInput v-model:value="params.walletAddress" :placeholder="$t('地址')" />
+            <n-form-item :label="$t('Wallet_address')" path="walletAddress">
+                <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
             </n-form-item>
-            <n-form-item :label="$t('协议')" path="protocols">
-                <CustomInput v-model:value="params.protocols" :placeholder="$t('协议')" />
+            <n-form-item :label="$t('protocol')" path="protocols">
+                <CustomInput v-model:value="params.protocols" :placeholder="$t('protocol')" />
             </n-form-item>
             <n-form-item :label="$t('status')" path="isEnabled" required>
                 <n-radio-group v-model:value="params.isEnabled">
                     <n-space>
-                        <n-radio :value="1" :label="$t('启用')"></n-radio>
-                        <n-radio :value="0" :label="$t('禁用')"></n-radio>
+                        <n-radio :value="1" :label="$t('enable')"></n-radio>
+                        <n-radio :value="0" :label="$t('disable')"></n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('排序')" path="sort">
-                <n-input-number v-model:value="params.sort" :min="1" :placeholder="$t('排序')" />
+            <n-form-item :label="$t('sort')" path="sort">
+                <n-input-number v-model:value="params.sort" :min="1" :placeholder="$t('sort')" />
             </n-form-item>
             <n-form-item :label="$t('remarks_')">
                 <CustomInput

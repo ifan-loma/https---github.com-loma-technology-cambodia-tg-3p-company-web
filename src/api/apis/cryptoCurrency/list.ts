@@ -13,3 +13,10 @@ export const updateVitrtualCoin = makeRequest({
     url: PREFIX + 'VirtualCoin/addOrUpdate',
     method: 'post',
 });
+
+//删除虚拟币钱包设置数据
+export const deleteVitrtualCoin = (id: number) =>
+    makeRequest({
+        url: PREFIX + `VirtualCoin/delVirtualCoin/${id}`,
+        method: 'get',
+    })();

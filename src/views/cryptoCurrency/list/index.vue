@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { getVirtualCoinList } from '@/api';
+    import { deleteVitrtualCoin, getVirtualCoinList } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
-    import { NAvatar, NButton, NSpace, NSwitch } from 'naive-ui';
+    import { NAvatar, NButton, NSpace } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
@@ -15,31 +15,43 @@
     const { showModel, dataList, tableLoading, pagination, curItemdetail, handleMap, handleShowModal, getData } = useList({
         params,
         queryMethod: getVirtualCoinList,
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteVitrtualCoin,
+                text: t('delete_tips'),
+                successText: t('operation_successful'),
+            },
+        ],
     });
 
+    const ISENABLED = ref({
+        0: t('disable'),
+        1: t('enable'),
+    });
     const columns = [
         {
-            title: t('虚拟币名称'),
+            title: t('Virtual_currency_name'),
             key: 'coinName',
             align: 'center',
         },
         {
-            title: t('图标'),
+            title: t('icon'),
             key: 'virtualCoinIcon',
             align: 'center',
             render(row) {
-                return <NAvatar src={row.bankIcon} round class="bg-#ffffff" />;
+                return <NAvatar src={row.virtualCoinIcon} round class="bg-#ffffff" />;
             },
         },
         {
-            title: t('状态'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
             render(row: any) {
                 return (
-                    <NSpace justify="center">
-                        <NSwitch value={!!row.isEnabled}>{{ checked: () => t('enable'), unchecked: () => t('disable') }}</NSwitch>
-                    </NSpace>
+                    <NButton secondary size="small" round type={row.isEnabled.toString() === '0' ? 'error' : 'success'}>
+                        {{ default: () => ISENABLED.value[row.isEnabled] }}
+                    </NButton>
                 );
             },
         },
@@ -49,7 +61,7 @@
             align: 'center',
         },
         {
-            title: t('更新人'),
+            title: t('updater'),
             key: 'updatedBy',
             align: 'center',
         },
