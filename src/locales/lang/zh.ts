@@ -397,7 +397,7 @@ const zhlang = {
     bonus_coding: '奖金打码倍率 （倍数）',
     agent_rebate: '代理返利金额计算',
     washing_code: '洗码配置编辑',
-    venue_rebate: '场馆返利比例配置',
+    venue_rebate: '场馆洗码比例配置',
     are_you_sure: '您确定要禁用吗',
     direct_valid: '直属有效投注/总业绩',
     ios_download: 'IOS下载地址不能为空',
@@ -1225,6 +1225,7 @@ const zhlang = {
     Operation_Description: '操作描述',
     Operating_log: '操作日志',
     User_type: '用户类型',
+    Proxy_Tier: '代理层级',
 };
 
 export { zhlang };

@@ -40,9 +40,9 @@
     };
 
     const copyContent = () => {
-        const content = `${t('agent_account')}:${props.list.agentAccName}\n${t('password')}: ${props.list.password}\n${t('login_address')}: ${
-            props.list.backendLink
-        }`;
+        const content = `${t('merchant_code_')}:${props.list.merchantCode} ${t('agent_account')}:${props.list.agentAccName}\n${t('password')}: ${
+            props.list.password
+        } ${t('Proxy_Tier')}: ${props.list.proxyTiers}\n${t('login_address')}: ${props.list.backendLink}`;
         copy(content, captureDiv.value as any);
         showModal.value = false;
     };
@@ -53,8 +53,14 @@
         <n-result status="success">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
-                    <div class="mb-8">{{ $t('agent_account') }}: &nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
-                    <div class="mb-8">{{ $t('password') }}: &nbsp;{{ props.list.password ?? '**********' }}</div>
+                    <div class="mb-8 flex justify-between">
+                        <div class="flex-1">{{ $t('merchant_code_') }}: &nbsp;{{ props.list.merchantCode ?? '**********' }}</div>
+                        <div class="flex-1">{{ $t('agent_account') }}: &nbsp;{{ props.list.agentAccName ?? '**********' }}</div>
+                    </div>
+                    <div class="mb-8 flex justify-between">
+                        <div class="flex-1">{{ $t('password') }}: &nbsp;{{ props.list.password ?? '**********' }}</div>
+                        <div class="flex-1">{{ $t('Proxy_Tier') }}: &nbsp;{{ props.list.proxyTiers ?? '**********' }}</div>
+                    </div>
                     <div>{{ $t('login_address') }}: &nbsp;{{ props.list.backendLink ?? '**********' }}</div>
                 </div>
                 <div class="mt-24">

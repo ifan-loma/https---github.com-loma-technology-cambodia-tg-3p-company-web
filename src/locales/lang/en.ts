@@ -397,7 +397,7 @@ const enlang = {
     bonus_coding: 'Bonus coding multiplier (times)',
     agent_rebate: 'Agent Rebate Amount Calculation',
     washing_code: 'Washing code configuration edit',
-    venue_rebate: 'Venue rebate ratio configuration',
+    venue_rebate: 'Venue code washing ratio configuration',
     are_you_sure: 'Are you sure you want to disable',
     direct_valid: 'Direct valid bets/total performance',
     ios_download: 'IOS download address cannot be empty',
@@ -1228,6 +1228,7 @@ const enlang = {
     Operation_Description: 'Operation Description',
     Operating_log: 'Operating log',
     User_type: 'User type',
+    Proxy_Tier: 'Proxy Tier',
 };
 
 export { enlang };
