@@ -45,3 +45,6 @@ export * from './apis/member/thirdPartyAccount';
 
 export * from './apis/oprations/customService';
 export * from './apis/oprations/promotion';
+
+export * from './apis/bank/bankCardList';
+export * from './apis/bank/list';

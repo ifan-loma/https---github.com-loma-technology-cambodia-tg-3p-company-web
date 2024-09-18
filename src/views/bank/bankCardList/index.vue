@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { deleteBankCardManagement, getBankCardManagement, updateBankChannelManagement } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, useValidBankChannelSettings } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
@@ -95,15 +95,7 @@
             title: t('sort'),
             key: 'sort',
             align: 'center',
-            width: 50,
-            fixed: 'left',
-        },
-        {
-            title: t('bank_name'),
-            key: 'bankName',
-            align: 'center',
-            width: 150,
-            fixed: 'left',
+            width: 80,
         },
         {
             title: t('cardholder_name'),
@@ -113,16 +105,22 @@
             fixed: 'left',
         },
         {
+            title: t('bank_name'),
+            key: 'bankName',
+            align: 'center',
+            width: 150,
+        },
+        {
             title: t('bank_card_number'),
             key: 'bankCardnumber',
             align: 'center',
             width: 200,
         },
         {
-            title: t('listing_status'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
-            width: 100,
+            width: 120,
             render(row) {
                 return (
                     <NSpace justify="center">
@@ -134,39 +132,29 @@
             },
         },
         {
-            title: t('single_transaction_minimum_withdrawal'),
-            key: 'singleMinPayout',
+            title: t('Single_withdrawal_amount_range'),
+            key: '',
             align: 'center',
             width: 200,
-            render(row) {
-                return row?.singleMinPayout !== undefined ? row.singleMinPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+            render(row: any) {
+                return (
+                    row.singleMinPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') +
+                    ' - ' +
+                    row.singleMaxPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
+                );
             },
         },
         {
-            title: t('single_transaction_maximum_withdrawal'),
-            key: 'singleMaxPayout',
+            title: t('Single_payment_amount_range'),
+            key: '',
             align: 'center',
             width: 200,
-            render(row) {
-                return row?.singleMaxPayout !== undefined ? row.singleMaxPayout.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
-            },
-        },
-        {
-            title: t('single_transaction_minimum'),
-            key: 'singleMinReceive',
-            align: 'center',
-            width: 200,
-            render(row) {
-                return row?.singleMinReceive !== undefined ? row.singleMinReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
-            },
-        },
-        {
-            title: t('single_transaction_maximum'),
-            key: 'singleMaxReceive',
-            align: 'center',
-            width: 200,
-            render(row) {
-                return row?.singleMaxReceive !== undefined ? row.singleMaxReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') : '-';
+            render(row: any) {
+                return (
+                    row.singleMinReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') +
+                    ' - ' +
+                    row.singleMaxReceive.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
+                );
             },
         },
         {
@@ -211,7 +199,7 @@
             title: t('last_operator_'),
             key: 'updatedBy',
             align: 'center',
-            width: 100,
+            width: 140,
             render(row) {
                 return row.updatedBy === null ? row.createdBy : row.updatedBy;
             },
@@ -226,7 +214,7 @@
             title: t('remarks_'),
             key: 'remarks',
             align: 'center',
-            width: 300,
+            width: 160,
             ellipsis: {
                 tooltip: true,
             },
@@ -236,25 +224,17 @@
             title: t('operation'),
             key: 'index',
             align: 'center',
-            width: 100,
+            width: 160,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(row)}
-                            auth="edit"
-                        />
-                        <IconButton
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete(row.id)}
-                            auth="delete"
-                        />
+                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -274,8 +254,6 @@
             <n-form-item :label="$t('cardholder_name')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('please_enter')" />
             </n-form-item>
-        </n-space>
-        <n-space inline class="mb-10">
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
@@ -303,5 +281,3 @@
             :validBankChannelSettings="validBankChannelSettings" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
