@@ -3,10 +3,10 @@
 </template>
 
 <script setup lang="ts">
-    import { computed } from 'vue';
-    import type { DropdownOption } from 'naive-ui';
     import { useAppStore, useTabStore } from '@/store';
     import { renderIcon } from '@/utils';
+    import type { DropdownOption } from 'naive-ui';
+    import { computed } from 'vue';
 
     defineOptions({ name: 'ContextMenu' });
 

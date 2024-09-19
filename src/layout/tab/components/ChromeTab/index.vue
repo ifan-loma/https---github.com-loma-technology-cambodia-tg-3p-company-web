@@ -9,17 +9,17 @@
                 :dark-mode="theme.darkMode"
                 :is-active="isActive"
                 :is-hover="isHover"
-                :primary-color="primaryColor"
-                :bg-color="bgColor"
-                :hover-bg-color="hoverBgColor"
-                :mix-color="mixColor"
+                :primary-color="themeVars.bodyColor"
+                :bg-color="[themeVars.bodyColor, themeVars.bodyColor]"
+                :hover-bg-color="[themeVars.hoverColor, themeVars.hoverColor]"
+                :mix-color="[themeVars.hoverColor, themeVars.hoverColor]"
                 :mix-ratio="mixRatio" />
         </div>
         <span class="admin-tab__chrome-tab__slot">
             <slot></slot>
         </span>
         <div v-if="closable" class="admin-tab__chrome-tab__icon">
-            <icon-close :is-active="isActive" :active-color="primaryColor" @click="handleClose" />
+            <icon-close :is-active="isActive" :active-color="themeVars.primaryColor" @click="handleClose" />
         </div>
         <div
             class="admin-tab__chrome-tab__divider"
@@ -31,12 +31,16 @@
 </template>
 
 <script setup lang="ts">
-    import { CssRender } from 'css-render';
-    import { IconClose, SvgRadiusBg } from './components';
     import { useBoolean } from '@/hooks';
     import { useThemeStore } from '@/store';
+    import { CssRender } from 'css-render';
+    import { useThemeVars } from 'naive-ui';
+    import { IconClose, SvgRadiusBg } from './components';
+    const theme = useThemeStore();
 
     defineOptions({ name: 'ChromeTab' });
+
+    const themeVars = useThemeVars();
 
     /** 填充颜色： [默认颜色, 暗黑主题颜色] */
     type FillColor = [string, string];
@@ -66,20 +70,18 @@
     withDefaults(defineProps<Props>(), {
         darkMode: false,
         isActive: false,
-        primaryColor: '#1890ff',
+        primaryColor: '',
         closable: true,
-        bgColor: () => ['#ffffff', '#18181c'],
-        hoverBgColor: () => ['#dee1e6', '#3f3c37'],
-        mixColor: () => ['#ffffff', '#000'],
-        mixRatio: () => [0.13, 0.35],
+        bgColor: () => ['', ''],
+        hoverBgColor: () => ['', ''],
+        mixColor: () => ['', ''],
+        mixRatio: () => [0.5, 0.5],
     });
 
     interface Emits {
         /** 点击关闭图标 */
         (e: 'close'): void;
     }
-
-    const theme = useThemeStore();
 
     const emit = defineEmits<Emits>();
 
@@ -99,7 +101,7 @@
             alignItems: 'center',
             height: '34px',
             paddingLeft: '24px',
-            paddingRight: '24px',
+            paddingRight: '18px',
             marginRight: '-18px',
             cursor: 'pointer',
         },
@@ -124,7 +126,7 @@
                 whiteSpace: 'nowrap',
             }),
             c('&__icon', {
-                paddingLeft: '18px',
+                paddingLeft: '10px',
             }),
             c(
                 '&__divider',

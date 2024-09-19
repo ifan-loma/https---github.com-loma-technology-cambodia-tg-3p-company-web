@@ -8,8 +8,8 @@
 </template>
 
 <script lang="ts" setup>
-    import { CssRender } from 'css-render';
     import { useBoolean } from '@/hooks';
+    import { CssRender } from 'css-render';
     import SvgClose from './SvgClose.vue';
     import SvgCloseCircle from './SvgCloseCircle.vue';
 

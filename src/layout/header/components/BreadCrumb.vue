@@ -1,7 +1,4 @@
 <script setup lang="ts">
-    import type { Meta } from '~/types/router';
-    import { renderCustomIcon, renderIcon } from '@/utils';
-
     const router = useRouter();
     const route = useRoute();
 
@@ -9,19 +6,13 @@
         if (path === route.path) return;
         router.push(path);
     }
-
-    function getIcon(meta?: Meta, size = 16) {
-        if (meta?.customIcon) return renderCustomIcon(meta.customIcon, { size });
-        if (meta?.icon) return renderIcon(meta.icon, { size });
-        return null;
-    }
 </script>
 
 <template>
     <n-breadcrumb>
         <n-breadcrumb-item v-for="item in route.matched.filter(item => !!item.meta?.title)" :key="item.path" @click="handleBreadClick(item.path)">
-            <component :is="getIcon(item.meta)" />
-            {{ $t(item.meta.title as string) }}
+            <TheIcon :icon="`ant-design:${(item.meta.icon as string)}`" class="inline-block align-text-bottom mr-4px text-16px" />
+            <span>{{ $t(item.meta.title as string) }}</span>
         </n-breadcrumb-item>
     </n-breadcrumb>
 </template>

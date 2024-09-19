@@ -7,19 +7,23 @@
         "collapsed": false
     },
     "settingSlider": {
-        "width": 350,
+        "width": 3500000,
         "collapsedWidth": 120,
         "collapsed": false
+    },
+    "tab": {
+        "visible": true,
+        "height": 50
     },
     "header": {
         "visible": true,
         "height": 48
     },
-    "primaryColor": "#18a058",
+    "primaryColor": "#409EFF",
     "otherColor": {
         "info": "#2080f0",
-        "success": "#18A058",
-        "warning": "#F0A020",
-        "error": "#D03050"
+        "success": "#2080f0",
+        "warning": "#2080f0",
+        "error": "#2080f0"
     }
 }

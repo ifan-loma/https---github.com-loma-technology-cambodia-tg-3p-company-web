@@ -1,23 +1,14 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-06-26 15:47:36
- * @LastEditors: Disha
- * @LastEditTime: 2024-06-26 15:50:17
- * @FilePath: \kk-merchant-web-vue\src\layout\setting\index.vue
--->
-
 <script lang="ts" setup>
-    import { ToggleTheme } from '@/views/login/component';
-    import { useThemeStore } from '@/store';
     import { SIDE_BAR_BG_COLOR_LIST } from '@/constant';
+    import { useThemeStore } from '@/store';
+    import { ToggleTheme } from '@/views/login/component';
     const themeStore = useThemeStore();
 </script>
 
 <template>
-    <n-divider title-placement="center">{{ $t('theme') }}</n-divider>
+    <n-divider title-placement="center">{{ $t('Overall_style') }}</n-divider>
     <ToggleTheme />
-    <n-divider title-placement="center">{{ $t('menu_theme') }}</n-divider>
+    <n-divider title-placement="center">{{ $t('Menu_background_color') }}</n-divider>
     <div class="flex justify-between">
         <div
             v-for="color in SIDE_BAR_BG_COLOR_LIST"

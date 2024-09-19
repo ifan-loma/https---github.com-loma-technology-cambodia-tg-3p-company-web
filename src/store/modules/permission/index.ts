@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-03-01 14:05:50
- * @LastEditors: your name
- * @LastEditTime: 2024-07-29 18:47:55
- * @Description:
- * @FilePath: \kk-merchant-web-vue\src\store\modules\permission\index.ts
- */
 import { getUserMenus } from '@/api';
 import { basicRoutes } from '@/router/routes';
 import { getIcon, resolvePath } from '@/utils';
@@ -68,6 +60,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                     obj.icon = getIcon(`ant-design:${cur.iconurl}`);
                     obj.meta.order = cur.sort;
                     obj.meta.title = cur.name;
+                    obj.meta.icon = cur.iconurl;
                     if (cur.subMenus) {
                         if (cur.menuType === 'P') {
                             obj.meta.permission = cur.subMenus.filter((i: any) => i.menuType === 'B').map((i: any) => i.authorizationId);

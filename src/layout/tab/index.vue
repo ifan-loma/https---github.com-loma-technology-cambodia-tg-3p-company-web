@@ -10,11 +10,11 @@
 </template>
 
 <script setup lang="ts">
+    import { useDeviceInfo } from '@/hooks';
+    import { useTabStore } from '@/store';
+    import { useElementBounding } from '@vueuse/core';
     import { ref, watch } from 'vue';
     import { useRoute } from 'vue-router';
-    import { useElementBounding } from '@vueuse/core';
-    import { useTabStore } from '@/store';
-    import { useDeviceInfo } from '@/hooks';
     import { ReloadButton, TabDetail } from './components';
 
     const route = useRoute();
