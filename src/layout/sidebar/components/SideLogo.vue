@@ -10,7 +10,7 @@
             v-show="!themeStore.sider.collapsed"
             class="ml-4 color-primary text-16 font-bold max-w-150 flex-shrink-0 line-clamp-1"
             :class="{ 'color-#ffffff': themeStore.menuBgColor !== '#ffffff' }">
-            {{ $t('kk_management') }}
+            {{ $t('kk_merchant') }}
         </h2>
     </router-link>
 </template>
