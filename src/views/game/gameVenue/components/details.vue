@@ -109,6 +109,7 @@
             const { datas } = await queryGameClassificationList({
                 params: {
                     gameVenueCode: params.value.gameVenueCode,
+                    gameVenueId: params.value.gameVenueId,
                 },
             });
             datas &&
@@ -148,7 +149,6 @@
                 dataList.value = [];
                 params.value.gameVenueCode = props.gameVenueCode;
                 params.value.gameVenueId = props.gameVenueId;
-                console.log(params.value.gameVenueId);
                 gameShow.value = props.show;
                 getGameClassificationList();
                 getData();
