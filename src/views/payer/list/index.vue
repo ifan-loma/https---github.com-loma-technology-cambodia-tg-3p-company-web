@@ -29,19 +29,21 @@
         queryMethod: queryPayerList,
     });
 
-    const handleStatus = (row: any, paymentType: number) => {
+    const handleStatus = (row: any) => {
         let content = '';
         let type = '';
-        let isEnabled = false;
-        if (paymentType === 2) {
-            content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
-            type = row.withdrawalStatus ? 'error' : 'success';
-            isEnabled = row.withdrawalStatus ? false : true;
-        } else {
-            content = row.depositStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
-            type = row.depositStatus ? 'error' : 'success';
-            isEnabled = row.depositStatus ? false : true;
-        }
+        type = row.isEnabled ? 'error' : 'success';
+        content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
+        // let isEnabled = false;
+        // if (paymentType === 2) {
+        //     content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
+        //     type = row.withdrawalStatus ? 'error' : 'success';
+        //     isEnabled = row.withdrawalStatus ? false : true;
+        // } else {
+        //     content = row.depositStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
+        //     type = row.depositStatus ? 'error' : 'success';
+        //     isEnabled = row.depositStatus ? false : true;
+        // }
 
         const dialog = window.$dialog?.[type]({
             title: t('tip'),
@@ -54,8 +56,7 @@
                     await updatePayerStatus({
                         params: {
                             id: row.id,
-                            isEnabled: isEnabled,
-                            paymentType: paymentType,
+                            isEnabled: !row.isEnabled,
                         },
                     });
                     getData();
@@ -67,11 +68,11 @@
         }) as DialogReactive;
     };
 
-    const PAYMENTTYPE = ref({
-        1: t('deposit_'),
-        2: t('withdrawal'),
-        3: t('deposit_and'),
-    });
+    // const PAYMENTTYPE = ref({
+    //     1: t('deposit_'),
+    //     2: t('withdrawal'),
+    //     3: t('deposit_and'),
+    // });
 
     const columns: DataTableColumns<Request_API.Payer> = [
         {
@@ -110,43 +111,58 @@
             },
         },
         {
-            title: t('supported_types'),
-            key: 'paymentType',
-            align: 'center',
-            render(row: any) {
-                return PAYMENTTYPE.value[row.paymentType];
-            },
-        },
-        {
-            title: t('deposit_status'),
+            title: t('显示状态'),
             key: 'depositStatus',
             align: 'center',
             width: 140,
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 1)}>
+                        <NSwitch value={!!row.isEnabled} onUpdateValue={() => handleStatus(row)}>
                             {{ checked: () => t('enable'), unchecked: () => t('disable') }}
                         </NSwitch>
                     </NSpace>
                 );
             },
         },
-        {
-            title: t('withdrawal_status'),
-            key: 'withdrawalStatus',
-            align: 'center',
-            width: 140,
-            render(row) {
-                return (
-                    <NSpace justify="center">
-                        <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 2)}>
-                            {{ checked: () => t('enable'), unchecked: () => t('disable') }}
-                        </NSwitch>
-                    </NSpace>
-                );
-            },
-        },
+        // {
+        //     title: t('supported_types'),
+        //     key: 'paymentType',
+        //     align: 'center',
+        //     render(row: any) {
+        //         return PAYMENTTYPE.value[row.paymentType];
+        //     },
+        // },
+        // {
+        //     title: t('deposit_status'),
+        //     key: 'depositStatus',
+        //     align: 'center',
+        //     width: 140,
+        //     render(row) {
+        //         return (
+        //             <NSpace justify="center">
+        //                 <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 1)}>
+        //                     {{ checked: () => t('enable'), unchecked: () => t('disable') }}
+        //                 </NSwitch>
+        //             </NSpace>
+        //         );
+        //     },
+        // },
+        // {
+        //     title: t('withdrawal_status'),
+        //     key: 'withdrawalStatus',
+        //     align: 'center',
+        //     width: 140,
+        //     render(row) {
+        //         return (
+        //             <NSpace justify="center">
+        //                 <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 2)}>
+        //                     {{ checked: () => t('enable'), unchecked: () => t('disable') }}
+        //                 </NSwitch>
+        //             </NSpace>
+        //         );
+        //     },
+        // },
         {
             title: t('configuration'),
             key: 'smsChannels',
