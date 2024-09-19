@@ -2,6 +2,11 @@
     import { useThemeStore } from '@/store';
     import { ToggleTheme } from '@/views/login/component';
     const themeStore = useThemeStore();
+
+    const changeColor = (color: string) => {
+        themeStore.toggleMenuBgColor(color);
+        window.location.reload();
+    };
 </script>
 
 <template>
@@ -9,7 +14,7 @@
     <ToggleTheme />
     <n-divider title-placement="center">{{ $t('Menu_background_color') }}</n-divider>
     <div class="flex justify-between">
-        <n-color-picker show-preview :actions="['confirm']" @confirm="(color:any)=>themeStore.toggleMenuBgColor(color)" />
+        <n-color-picker show-preview :actions="['confirm']" @confirm="(color:any)=>changeColor(color)" />
     </div>
 </template>
 
