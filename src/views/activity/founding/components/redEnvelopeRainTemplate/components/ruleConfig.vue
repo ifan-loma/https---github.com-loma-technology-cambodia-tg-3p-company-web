@@ -1,5 +1,6 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
 
     interface Props {
         levelList: any;
@@ -161,10 +162,24 @@
         for (const key in params.value) {
             params.value[key] = props.curItemdetail.redPackRain[key] || null;
         }
+        props.curItemdetail.redPackRain.redPackRainTimes.length &&
+            props.curItemdetail.redPackRain.redPackRainTimes.forEach((item: any) => {
+                if (item.times !== null) {
+                    timeOptions.map((i: any) => {
+                        if (item.times?.includes(i.value)) {
+                            i.disabled = false;
+                        } else {
+                            i.disabled = true;
+                        }
+                    });
+                    timeOptionsArray.push(cloneDeep(timeOptions));
+                } else {
+                    timeOptionsArray.push(cloneDeep(timeOptions));
+                }
+            });
 
         params.value.redPackRainTimes = props.curItemdetail.redPackRain.redPackRainTimes;
         params.value.vipConfigs = props.curItemdetail.redPackRain.vipConfigs;
-        timeOptionsArray.push(timeOptions);
     };
 
     watch(() => params.value, updateParentData, { deep: true });
@@ -380,7 +395,7 @@
                             <n-input-number v-model:value="item.minAmount" :min="0" :show-button="false" />
                         </td>
                         <td style="text-align: center">
-                            <n-input v-model:value="item.maxAmount" />
+                            <n-input-number v-model:value="item.maxAmount" :min="0" :show-button="false" />
                         </td>
                         <td style="text-align: center"><n-input-number v-model:value="item.maxCount" :min="0" :show-button="false" /></td>
                         <td style="text-align: center"><n-input-number v-model:value="item.winRatio" :min="0" :show-button="false" /></td>
