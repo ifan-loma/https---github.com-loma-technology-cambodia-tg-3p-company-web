@@ -1,11 +1,3 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-06-21 12:23:33
- * @LastEditors: your name
- * @LastEditTime: 2024-07-18 16:05:14
- * @FilePath: \kk-company-web-vue\src\store\modules\theme\helpers.ts
- */
 import { addColorAlpha, getColorPalette } from '@/utils';
 import type { GlobalThemeOverrides } from 'naive-ui';
 import themeSetting from '~/settings/theme.json';
@@ -27,13 +19,8 @@ export function initThemeSettings(): Theme.Setting {
     const settingSlider = themeSetting.settingSlider || { width: 300, collapsedWidth: 100, collapsed: false };
     const header = themeSetting.header || { visible: true, height: 60 };
     const tab = themeSetting.tab || { visible: true, height: 50 };
-    const primaryColor = themeSetting.primaryColor;
-    const otherColor = themeSetting.otherColor || {
-        info: '#ed1324',
-        success: '#52c41a',
-        warning: '#faad14',
-        error: '#f5222d',
-    };
+    const otherColor = themeSetting.otherColor;
+    const primaryColor = '#409EFF';
     const menuBgColor = '#041527';
     return { isMobile, darkMode, sider, header, tab, primaryColor, otherColor, settingSlider, menuBgColor };
 }
@@ -42,6 +29,7 @@ export function initThemeSettings(): Theme.Setting {
 export function getNaiveThemeOverrides(colors: Record<ColorType, string>): GlobalThemeOverrides {
     const { primary, info, success, warning, error } = colors;
 
+    console.log(colors);
     const themeColors = getThemeColors([
         ['primary', primary],
         ['info', info],

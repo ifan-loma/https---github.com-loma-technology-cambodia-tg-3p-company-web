@@ -1237,6 +1237,9 @@ const enlang = {
     wallet_address_cannot_empty: 'The wallet address cannot be empty',
     protocol_cannot_empty: 'The agreement cannot be empty',
     sort_value_cannot_empty: 'The sort value cannot be empty',
+    System_Configs: 'System configuration',
+    Overall_style: 'Overall style',
+    Menu_background_color: 'Menu background color',
 };
 
 export { enlang };

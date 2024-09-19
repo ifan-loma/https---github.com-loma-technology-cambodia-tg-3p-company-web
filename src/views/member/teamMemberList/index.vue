@@ -350,13 +350,13 @@
                 </n-button>
             </n-space>
             <n-space>
-                <n-button @click="handleSelect('editOrAdd')" type="info">
+                <n-button @click="handleSelect('editOrAdd')" type="primary">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('new_members') }}
                 </n-button>
-                <n-button @click="handleExporttable($t('member_list'))" type="info" :loading="exportLoading">
+                <n-button @click="handleExporttable($t('member_list'))" type="primary" :loading="exportLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" />
                     </template>

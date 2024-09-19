@@ -99,7 +99,7 @@
 </template>
 <style lang="scss" scoped>
     :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected::before) {
-        background-color: var(--n-item-text-color-active) !important;
+        background-color: rgba(255, 255, 255, 0.2) !important;
     }
     :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected .n-menu-item-content-header) {
         color: #ffffff !important;

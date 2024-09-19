@@ -1234,6 +1234,9 @@ const zhlang = {
     wallet_address_cannot_empty: '钱包地址不能为空',
     protocol_cannot_empty: '协议不能为空',
     sort_value_cannot_empty: '排序值不能为空',
+    System_Configs: '系统配置',
+    Overall_style: '整体风格',
+    Menu_background_color: '菜单背景色',
 };
 
 export { zhlang };

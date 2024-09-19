@@ -3,6 +3,10 @@
     import SettingBar from '../setting/index.vue';
 
     const themeStore = useThemeStore();
+    const clearCache = () => {
+        localStorage.clear();
+        window.location.reload();
+    };
 </script>
 
 <template>
@@ -19,6 +23,21 @@
         <n-drawer-content closable>
             <template #header>{{ $t('System_Configs') }}</template>
             <SettingBar />
+            <template #footer>
+                <div class="flex justify-center w-100%">
+                    <n-tooltip>
+                        <template #trigger>
+                            <n-button type="primary" @click="clearCache">
+                                <template #icon>
+                                    <TheIcon icon="ant-design:clear-outlined" />
+                                </template>
+                                {{ $t('清空缓存') }}
+                            </n-button>
+                        </template>
+                        {{ $t('清空缓存并返回登录页') }}
+                    </n-tooltip>
+                </div>
+            </template>
         </n-drawer-content>
     </n-drawer>
 </template>

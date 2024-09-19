@@ -1,7 +1,7 @@
-import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
-import { defineStore } from 'pinia';
 import { useRouterPush } from '@/hooks';
 import { setLocal } from '@/utils';
+import { defineStore } from 'pinia';
+import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import { clearTabRoutes, getIndexInTabRoutes, getIndexInTabRoutesByRouteName, getTabRouteByVueRoute, getTabRoutes, isInTabRoutes } from './helpers';
 
 interface TabState {
@@ -17,16 +17,13 @@ export const useTabStore = defineStore('tab-store', {
     state: (): TabState => ({
         tabs: [],
         homeTab: {
-            name: 'home',
-            fullPath: '/home',
-            meta: {
-                title: 'home_page',
-                icon: 'mdi:home',
-            },
             scrollPosition: {
                 left: 0,
                 top: 0,
             },
+            name: undefined,
+            fullPath: '',
+            meta: {},
         },
         activeTab: '',
     }),

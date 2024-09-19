@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-03-01 12:02:38
- * @LastEditors: your name
- * @LastEditTime: 2024-06-12 18:52:32
- * @Description:
- * @FilePath: \kk-h5-vue\src\locales\index.ts
- */
 import type { App } from 'vue';
 
 import type { Composer } from 'vue-i18n';

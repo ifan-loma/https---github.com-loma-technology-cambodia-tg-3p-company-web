@@ -17,7 +17,7 @@ export const useThemeStore = defineStore('themeStore', {
         },
     },
     persist: {
-        paths: ['darkMode', 'menuBgColor'],
+        paths: ['darkMode', 'menuBgColor', 'primaryColor'],
     },
     actions: {
         setIsMobile(isMobile: boolean) {
@@ -44,6 +44,7 @@ export const useThemeStore = defineStore('themeStore', {
 
         toggleMenuBgColor(color: string) {
             this.menuBgColor = color;
+            this.primaryColor = color;
         },
     },
 });

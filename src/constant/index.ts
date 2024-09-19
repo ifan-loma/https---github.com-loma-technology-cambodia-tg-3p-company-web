@@ -9,7 +9,7 @@ export const SIDE_BAR_BG_COLOR_LIST: string[] = [
     '#041527',
     '#212121',
     '#273352',
-    '#ffffff',
+    '#ed1324',
     '#191b24',
     '#191a23',
     '#304156',
