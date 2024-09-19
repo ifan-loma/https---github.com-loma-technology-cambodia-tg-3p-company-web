@@ -32,8 +32,6 @@ async function setupApp() {
 
     setupGlobDirectives(app);
 
-    app.mount('#app');
-
     await loadLocaleMessages().then(() => {
         app.mount('#app');
     });
