@@ -1,0 +1,107 @@
+<script lang="tsx" setup>
+    import { deleteVitrtualCoin, getVirtualCoinList } from '@/api';
+    import { TheIcon } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { NAvatar, NButton, NSpace } from 'naive-ui';
+    import { addEditModal } from './components';
+
+    const { t } = useI18n();
+
+    const params = ref({
+        pageNum: 1,
+        pageSize: 20,
+    });
+
+    const { showModel, dataList, tableLoading, pagination, curItemdetail, handleMap, handleShowModal, getData } = useList({
+        params,
+        queryMethod: getVirtualCoinList,
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteVitrtualCoin,
+                text: t('delete_tips'),
+                successText: t('operation_successful'),
+            },
+        ],
+    });
+
+    const ISENABLED = ref({
+        0: t('disable'),
+        1: t('enable'),
+    });
+    const columns = [
+        {
+            title: t('Virtual_currency_name'),
+            key: 'coinName',
+            align: 'center',
+        },
+        {
+            title: t('icon'),
+            key: 'virtualCoinIcon',
+            align: 'center',
+            render(row) {
+                return <NAvatar src={row.virtualCoinIcon} round class="bg-#ffffff" />;
+            },
+        },
+        {
+            title: t('status'),
+            key: 'isEnabled',
+            align: 'center',
+            render(row: any) {
+                return (
+                    <NButton secondary size="small" round type={row.isEnabled.toString() === '0' ? 'error' : 'success'}>
+                        {{ default: () => ISENABLED.value[row.isEnabled] }}
+                    </NButton>
+                );
+            },
+        },
+        {
+            title: t('remarks_'),
+            key: 'remarks',
+            align: 'center',
+        },
+        {
+            title: t('updater'),
+            key: 'updatedBy',
+            align: 'center',
+        },
+        {
+            title: t('update_time'),
+            key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('operation'),
+            key: 'index',
+            align: 'center',
+            fixed: 'right',
+            render(row: any) {
+                return (
+                    <NSpace justify="center">
+                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
+                    </NSpace>
+                );
+            },
+        },
+    ];
+</script>
+
+<template>
+    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
+        <n-space inline class="mb-10">
+            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+                <template #icon>
+                    <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
+                </template>
+                {{ $t('新增虚拟币') }}
+            </n-button>
+        </n-space>
+        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+    </CommonPage>
+</template>

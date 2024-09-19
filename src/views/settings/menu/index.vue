@@ -8,21 +8,6 @@
 
     const { t } = useI18n();
 
-    // const TYPE_OPTIONS = [
-    //     {
-    //         label: t('all'),
-    //         value: '',
-    //     },
-    //     {
-    //         label: t('column'),
-    //         value: 'C',
-    //     },
-    //     {
-    //         label: t('page'),
-    //         value: 'P',
-    //     },
-    // ];
-
     const STATUS_OPTIONS = [
         {
             label: t('all'),
@@ -225,9 +210,6 @@
             <n-form-item :label="$t('menu_name')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.name" :allow-input="noSideSpace" />
             </n-form-item>
-            <!-- <n-form-item :label="$t('menu_type')" label-placement="left" :show-feedback="false">
-                <n-select class="w-180" v-model:value="params.type" :options="TYPE_OPTIONS" />
-            </n-form-item> -->
             <n-form-item :label="$t('menu_status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS_OPTIONS" />
             </n-form-item>
@@ -254,5 +236,3 @@
         <addEditModal v-model:show="showModel" :dataList="dataList" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

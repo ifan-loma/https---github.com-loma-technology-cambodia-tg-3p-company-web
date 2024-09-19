@@ -1,16 +1,16 @@
 <script lang="tsx" setup>
     import { deleteBankChannelSettings, getBankChannelSettings, updateBankChannelSetting } from '@/api';
-    import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import usePermission from '@/hooks/usePermission';
-    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { NAvatar, NButton, NSpace, NSwitch, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();
 
-    const params = ref<Request_API.BankSearchParams>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
         bankName: '',
@@ -18,28 +18,7 @@
         endTime: '',
     });
 
-    // const STATUS = [
-    //     { value: '', label: t('all') },
-    //     { value: 1, label: t('enable') },
-    //     { value: 0, label: t('disable') },
-    // ];
-
-    const {
-        // range,
-        showModel,
-        dataList,
-        tableLoading,
-        // searchLoading,
-        // resetLoading,
-        pagination,
-        curItemdetail,
-        handleMap,
-        // handleQuery,
-        // handleReset,
-        handleShowModal,
-        // handleupdateRange,
-        getData,
-    } = useList<Request_API.BankSearchParams, Request_API.Bank>({
+    const { showModel, dataList, tableLoading, pagination, curItemdetail, handleMap, handleShowModal, getData } = useList({
         params,
         queryMethod: getBankChannelSettings,
         handleOptions: [
@@ -53,7 +32,7 @@
         rangeOptions: ['startTime', 'endTime'],
     });
 
-    const handleStatus = (row: Request_API.Bank) => {
+    const handleStatus = (row: any) => {
         if (!hasPermission('isEnabled')) {
             window.$notification?.warning({ title: t('you_do_not'), duration: 1500 });
             return;
@@ -68,12 +47,10 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelSetting({ params: { ...row, isEnabled: Boolean(!row.isEnabled) } });
-                        // row.status = Boolean(!row.status);
                         getData();
                         window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
@@ -87,40 +64,34 @@
                     dialog.loading = true;
                     try {
                         await updateBankChannelSetting({ params: { ...row, isEnabled: Boolean(!row.isEnabled) } });
-                        // row.status = Boolean(!row.status);
                         getData();
                         window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     } finally {
                         dialog.loading = false;
-                        // row.loading = false;
                     }
                 },
             }) as DialogReactive;
         }
     };
 
-    const columns: DataTableColumns<Request_API.Bank> = [
+    const columns = [
         {
             title: t('bank_name'),
             key: 'bankName',
             align: 'center',
-            width: 200,
-            fixed: 'left',
         },
         {
             title: t('bank_logo'),
             key: 'bankIcon',
-            width: 150,
             align: 'center',
             render(row) {
-                return <CustomImage src={row.bankIcon}></CustomImage>;
+                return <NAvatar src={row.bankIcon} round class="bg-#ffffff" />;
             },
         },
         {
-            title: t('listing_status'),
+            title: t('status'),
             key: 'isEnabled',
             align: 'center',
-            width: 100,
             render(row) {
                 return (
                     <NSpace justify="center">
@@ -132,25 +103,19 @@
             },
         },
         {
-            title: t('last_update'),
+            title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
-            width: 200,
         },
         {
             title: t('remarks_'),
             key: 'bankRemarks',
             align: 'center',
-            width: 400,
-            ellipsis: {
-                tooltip: true,
-            },
         },
         {
             title: t('operator'),
             key: 'updatedBy',
             align: 'center',
-            width: 200,
             render(row) {
                 return row.updatedBy === null ? row.createdBy : row.updatedBy;
             },
@@ -159,25 +124,16 @@
             title: t('operation'),
             key: 'index',
             align: 'center',
-            width: 100,
             fixed: 'right',
-            render(row) {
+            render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(row)}
-                            auth="edit"
-                        />
-                        <IconButton
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete(row.id)}
-                            auth="delete"
-                        />
+                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -188,32 +144,9 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <!-- <n-form-item :label="$t('bank_name')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.bankName" :placeholder="$t('please_enter')" />
-            </n-form-item>
-            <n-form-item :label="$t('update_time')" label-placement="left" :show-feedback="false">
-                <n-date-picker
-                    v-model:value="range"
-                    type="daterange"
-                    :start-placeholder="$t('start_date')"
-                    :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
-            </n-form-item>
-            <n-button class="mr-2" color="#149f63" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
-                <template #icon>
-                    <TheIcon icon="ant-design:search-outlined" :size="16" />
-                </template>
-                {{ $t('query') }}
-            </n-button>
-            <n-button @click="handleReset" color="#ef9f1d" :loading="resetLoading" v-auth="'query'">
-                <template #icon>
-                    <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                </template>
-                {{ $t('reset') }}
-            </n-button> -->
             <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
-                    <TheIcon icon="ant-design:search-outlined" :size="16" />
+                    <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
                 {{ $t('add_new_bank') }}
             </n-button>
@@ -222,5 +155,3 @@
         <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

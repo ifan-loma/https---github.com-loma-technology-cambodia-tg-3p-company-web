@@ -11,11 +11,11 @@
                 <rect width="100%" height="100%" x="0"></rect>
             </clipPath>
         </defs>
-        <svg width="52%" height="100%">
+        <svg width="50%" height="100%">
             <use xlink:href="#geometry-left" width="214" height="36" :fill="fill"></use>
         </svg>
         <g transform="scale(-1, 1)">
-            <svg width="52%" height="100%" x="-100%" y="0">
+            <svg width="50%" height="100%" x="-100%" y="0">
                 <use xlink:href="#geometry-right" width="214" height="36" :fill="fill"></use>
             </svg>
         </g>
@@ -75,4 +75,3 @@
         return color;
     });
 </script>
-<style scoped></style>

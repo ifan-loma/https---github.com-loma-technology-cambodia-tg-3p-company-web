@@ -22,7 +22,7 @@
                 <slot name="action" />
             </template>
         </header>
-        <n-card class="rounded-10 flex-1">
+        <n-card class="rounded-10 flex-1 shadow-xl border-none">
             <slot />
         </n-card>
     </AppPage>

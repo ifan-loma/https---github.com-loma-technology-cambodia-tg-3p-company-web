@@ -1,14 +1,5 @@
-<!--
- * @Description: 
- * @Author: Disha
- * @Date: 2024-02-26 10:15:10
- * @LastEditors: your name
- * @LastEditTime: 2024-07-29 19:43:59
- * @FilePath: \kk-merchant-web-vue\src\layout\sidebar\components\SideLogo.vue
--->
 <script setup lang="ts">
     import { useThemeStore } from '@/store';
-
     const themeStore = useThemeStore();
 </script>
 

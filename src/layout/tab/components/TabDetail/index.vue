@@ -1,10 +1,11 @@
 <script setup lang="ts">
     import { useTabStore } from '@/store';
+    import { useThemeVars } from 'naive-ui';
     import ChromeTab from '../ChromeTab/index.vue';
     import { ContextMenu } from './components';
 
     defineOptions({ name: 'TabDetail' });
-
+    const themeVars = useThemeVars();
     interface Emits {
         (e: 'scroll', clientX: number): void;
     }
@@ -96,10 +97,10 @@
             :class="[{ '!mr-0': index === tab.tabs.length - 1 }]"
             @click="tab.handleClickTab(item.fullPath)"
             @close="tab.removeTab(item.fullPath)"
-            :closable="tab.tabs.length !== 1"
+            :closable="tab.tabs.length !== 1 && item.name !== 'home'"
             @contextmenu="handleContextMenu($event, item.fullPath)">
-            <div class="flex items-center">
-                <TheIcon :icon="(item.meta.icon as string)" class="inline-block align-text-bottom mr-4px text-16px" />
+            <div class="flex items-center" :style="{ color: tab.activeTab === item.fullPath ? themeVars.primaryColor : '' }">
+                <TheIcon :icon="`ant-design:${(item.meta.icon as string)}`" class="inline-block align-text-bottom mr-4px text-16px" />
                 {{ $t(item.meta.title as string) }}
             </div>
         </ChromeTab>
@@ -113,4 +114,8 @@
         @update:visible="handleDropdownVisible" />
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+    :deep(.admin-tab__chrome-tab--active) {
+        color: var(--n-item-text-color-active) !important;
+    }
+</style>

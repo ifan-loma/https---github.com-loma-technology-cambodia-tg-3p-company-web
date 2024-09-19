@@ -20,7 +20,9 @@ export const postSaveUpdateCustomerService = makeRequest<null, any>({
     method: 'post',
 });
 
-export const postDeleteCustomerservice = makeRequest<Request_API.GameVenueWallet[]>({
-    url: PREFIX + 'customer/service/action/delete',
-    method: 'post',
-});
+//删除客服 delete Customer Service
+export const postDeleteCustomerservice = (id: number) =>
+    makeRequest({
+        url: PREFIX + `customer/service/delete/${id}`,
+        method: 'delete',
+    })();

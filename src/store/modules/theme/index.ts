@@ -1,4 +1,3 @@
-
 import type { GlobalThemeOverrides } from 'naive-ui';
 import { darkTheme } from 'naive-ui';
 import type { BuiltInGlobalTheme } from 'naive-ui/es/themes/interface';
