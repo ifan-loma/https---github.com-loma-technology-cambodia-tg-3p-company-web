@@ -25,39 +25,131 @@
     };
 
     const timeOptions = [
-        '00',
-        '01',
-        '02',
-        '03',
-        '04',
-        '05',
-        '06',
-        '07',
-        '08',
-        '09',
-        '10',
-        '11',
-        '12',
-        '13',
-        '14',
-        '15',
-        '16',
-        '17',
-        '18',
-        '19',
-        '20',
-        '21',
-        '22',
-        '23',
-    ].map(v => {
-        return {
-            value: v + ':00',
-            label: v + ':00',
-        };
-    });
+        {
+            label: '00:00',
+            value: '00:00',
+            disabled: false,
+        },
+        {
+            label: '01:00',
+            value: '01:00',
+            disabled: false,
+        },
+        {
+            label: '02:00',
+            value: '02:00',
+            disabled: false,
+        },
+        {
+            label: '03:00',
+            value: '03:00',
+            disabled: false,
+        },
+        {
+            label: '04:00',
+            value: '04:00',
+            disabled: false,
+        },
+        {
+            label: '05:00',
+            value: '05:00',
+            disabled: false,
+        },
+        {
+            label: '06:00',
+            value: '06:00',
+            disabled: false,
+        },
+        {
+            label: '07:00',
+            value: '07:00',
+            disabled: false,
+        },
+        {
+            label: '08:00',
+            value: '08:00',
+            disabled: false,
+        },
+        {
+            label: '09:00',
+            value: '09:00',
+            disabled: false,
+        },
+        {
+            label: '10:00',
+            value: '10:00',
+            disabled: false,
+        },
+        {
+            label: '11:00',
+            value: '11:00',
+            disabled: false,
+        },
+        {
+            label: '12:00',
+            value: '12:00',
+            disabled: false,
+        },
+        {
+            label: '13:00',
+            value: '13:00',
+            disabled: false,
+        },
+        {
+            label: '14:00',
+            value: '14:00',
+            disabled: false,
+        },
+        {
+            label: '15:00',
+            value: '15:00',
+            disabled: false,
+        },
+        {
+            label: '16:00',
+            value: '16:00',
+            disabled: false,
+        },
+        {
+            label: '17:00',
+            value: '17:00',
+            disabled: false,
+        },
+        {
+            label: '18:00',
+            value: '18:00',
+            disabled: false,
+        },
+        {
+            label: '19:00',
+            value: '19:00',
+            disabled: false,
+        },
+        {
+            label: '20:00',
+            value: '20:00',
+            disabled: false,
+        },
+        {
+            label: '21:00',
+            value: '21:00',
+            disabled: false,
+        },
+        {
+            label: '22:00',
+            value: '22:00',
+            disabled: false,
+        },
+        {
+            label: '23:00',
+            value: '23:00',
+            disabled: false,
+        },
+    ];
 
     const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
+    const timeOptionsArray = reactive<any[]>([]);
 
     const updateParentData = () => {
         const ruleData = {
@@ -72,6 +164,7 @@
 
         params.value.redPackRainTimes = props.curItemdetail.redPackRain.redPackRainTimes;
         params.value.vipConfigs = props.curItemdetail.redPackRain.vipConfigs;
+        timeOptionsArray.push(timeOptions);
     };
 
     watch(() => params.value, updateParentData, { deep: true });
@@ -79,25 +172,41 @@
     defineExpose({
         validate,
     });
-
     const plusHandle = () => {
+        timeOptionsArray.push(
+            timeOptions.map((item: any) => {
+                return {
+                    disabled: false,
+                    label: item.label,
+                    value: item.value,
+                };
+            }),
+        );
         params.value.redPackRainTimes.push({
             dataStr: null, //日期 date
             times: null, //时间 times
         });
     };
     const minusHandle = (index: number) => {
+        timeOptionsArray.splice(index, 1);
         params.value.redPackRainTimes.splice(index, 1);
     };
 
-    const changeValue = (val: any) => {
-        timeOptions.filter((item: any) => {
+    const changeValue = (val: any, index: number) => {
+        params.value.redPackRainTimes[index].times.sort((a: any, b: any) => Number(a.split(':')[0]) - Number(b.split(':')[0]));
+        timeOptionsArray[index].map((item: any) => {
             if (!val.includes(item.value) && val.length > 5) {
                 item.disabled = true;
             } else {
                 item.disabled = false;
             }
         });
+    };
+
+    const dateDisabled = (ts: number, de: any, index: number) => {
+        const date = de.year + '-' + (de.month + 1 < 10 ? '0' + (de.month + 1) : de.month + 1) + '-' + (de.date < 10 ? '0' + de.date : de.date);
+        const date2 = params.value.redPackRainTimes && params.value.redPackRainTimes.filter((v: any) => v.dataStr === date)[0]?.dataStr;
+        return date === date2 && params.value.redPackRainTimes[index].dataStr !== date;
     };
     onMounted(() => {
         generateParamsArray();
@@ -216,7 +325,12 @@
                                 message: $t('please_enter'),
                                 trigger: ['change', 'blur'],
                             }">
-                            <n-date-picker v-model:formatted-value="item.dataStr" value-format="yyyy-MM-dd" type="date" class="w-160" />
+                            <n-date-picker
+                                v-model:formatted-value="item.dataStr"
+                                :is-date-disabled="(ts:any, de:any) => dateDisabled(ts, de, index)"
+                                value-format="yyyy-MM-dd"
+                                type="date"
+                                class="w-160" />
                         </n-form-item>
                         <n-form-item
                             :path="`redPackRainTimes.${index}.times`"
@@ -226,7 +340,12 @@
                                 message: $t('please_enter'),
                                 trigger: ['change', 'blur'],
                             }">
-                            <n-select v-model:value="item.times" multiple :options="timeOptions" class="w-490" @update:value="changeValue" />
+                            <n-select
+                                v-model:value="item.times"
+                                multiple
+                                :options="timeOptionsArray[index]"
+                                class="w-490"
+                                @update:value="(val:any)=>{changeValue(val,index)}" />
                             <n-button v-if="params.redPackRainTimes.length > 1" @click="minusHandle(index)">
                                 <template #icon>
                                     <TheIcon icon="ant-design:delete-outlined" class="text-red" />
