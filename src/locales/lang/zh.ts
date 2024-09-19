@@ -560,7 +560,7 @@ const zhlang = {
     number_of_free: '免费转人数/次数',
     disable_google: '关闭谷歌验证码',
     bonus_wagering: '奖金打码倍率 （倍）',
-    Upgrade_bonus_turnover_multiplier: '增加奖金营业额乘数',
+    Upgrade_bonus_turnover_multiplier: '晋级奖励打码倍率',
     'login_expired,': '登录失效, 请重新登录',
     vip_level_flow: 'VIP等级流水和金额计算',
     recent_deposit: '近期存提款信息',

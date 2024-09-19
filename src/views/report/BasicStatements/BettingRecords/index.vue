@@ -73,7 +73,7 @@
     const columns: DataTableColumns = [
         {
             title: t('member_account_'),
-            key: 'memberId',
+            key: 'memberAccount',
             align: 'center',
             fixed: 'left',
             width: 140,
