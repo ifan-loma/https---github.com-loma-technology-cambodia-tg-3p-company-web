@@ -23,8 +23,8 @@
     });
 
     const STATUS = ref({
-        0: t('success'),
-        1: t('failure'),
+        0: t('failure'),
+        1: t('success'),
     });
 
     const StatusOptions = ref([
@@ -42,7 +42,7 @@
         },
     ]);
 
-    const columns: DataTableColumns<Request_API.merchantListRes> = [
+    const columns: DataTableColumns = [
         {
             title: t('phone_number'),
             key: 'phoneNumber',
@@ -64,11 +64,9 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text color={row.status.toString() === '0' ? '#d03050' : '#18a058'}>
+                    <NButton text color={row.sendStatus.toString() === '0' ? '#d03050' : '#18a058'}>
                         {{
-                            default: () => {
-                                STATUS[row.status];
-                            },
+                            default: () => STATUS.value[row.sendStatus],
                         }}
                     </NButton>
                 );
