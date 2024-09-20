@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { deleteVirtualCoinWallet, getVirtualCoinWalletList } from '@/api';
+    import { deleteVirtualCoinWallet, getVirtualCoinWalletList, queryCoinList } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { NAvatar, NButton, NSpace } from 'naive-ui';
@@ -39,7 +39,7 @@
             title: t('icon'),
             key: 'virtualCoinIcon',
             align: 'center',
-            render(row) {
+            render(row: any) {
                 return <NAvatar src={row.virtualCoinIcon} round class="bg-#ffffff" />;
             },
         },
@@ -99,6 +99,17 @@
             },
         },
     ];
+
+    const virtualCoinList = ref<any[]>([]);
+    const getCoinList = async () => {
+        try {
+            const { datas } = await queryCoinList();
+            virtualCoinList.value = datas;
+        } catch (err) {}
+    };
+    onMounted(() => {
+        getCoinList();
+    });
 </script>
 
 <template>
@@ -112,6 +123,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
-        <addEditModal v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" />
+        <addEditModal v-model:show="showModel" @getData="getData" :virtualCoinList="virtualCoinList" :curItemdetail="curItemdetail" />
     </CommonPage>
 </template>
