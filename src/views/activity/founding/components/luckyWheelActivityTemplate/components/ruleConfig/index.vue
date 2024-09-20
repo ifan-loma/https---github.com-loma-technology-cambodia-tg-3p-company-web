@@ -1,12 +1,13 @@
 <script lang="tsx" setup>
     import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
     import { useCustomForm, useParams } from '@/hooks';
-    import { useLangStore } from '@/store';
-    import { NButton, NSpace, NTag, type DataTableColumns, type FormRules } from 'naive-ui';
+    import { cloneDeep } from 'lodash-es';
+    import { NButton, NSpace, NTag, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
 
     interface Props {
         curItemdetail: any;
+        languageList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
@@ -16,12 +17,12 @@
     const emit = defineEmits<Emits>();
 
     const { t } = useI18n();
-    const langStore = useLangStore();
 
     const PARAMS = {
         loginCnt: 0,
         costAmount: 0,
         freeLotteryRatio: 0,
+        awardCos: [],
     };
 
     const { formRef, validate } = useCustomForm();
@@ -30,10 +31,7 @@
     const showModel = ref(false);
     const curItemAwardDetail = ref({});
 
-    const index = ref<any>(null);
-
-    const handleShowModal = (row = {}, currIndex = null) => {
-        index.value = currIndex;
+    const handleShowModal = (row: any) => {
         curItemAwardDetail.value = row;
         showModel.value = true;
     };
@@ -45,27 +43,20 @@
     const columns = computed(() => {
         const index = [
             {
-                title: t('location'),
-                key: '',
+                title: t('sort'),
+                key: 'id',
                 width: 60,
                 align: 'center',
-                render(row, index) {
-                    return <NSpace justify="center">{index + 1}</NSpace>;
-                },
             },
         ];
-        const dynamicColumns = langStore.getlanguageLabel?.map((item: any) => {
+        const dynamicColumns = props.languageList.map((item: any) => {
             return {
-                title: t(item.languageName) + ' ' + t('title'),
-                key: item.language,
+                title: item.languageName + ' ' + t('title'),
+                key: item.languageCode,
                 align: 'center',
                 width: 150,
-                ellipsis: {
-                    tooltip: true,
-                },
                 render(row: any) {
-                    const languageDetails = row.awardNames.find(detail => detail.language === item.languageCode);
-                    return <NSpace justify="center">{languageDetails ? languageDetails.detail : '-'}</NSpace>;
+                    return <NSpace justify="center">{row.awardNames.find((v: any) => v.language === item.languageCode)?.detail}</NSpace>;
                 },
             };
         });
@@ -120,14 +111,14 @@
                 align: 'center',
                 width: 100,
                 fixed: 'right',
-                render(row, index) {
+                render(row: any) {
                     return (
                         <NSpace justify="center">
                             <IconButton
                                 text={t('edit')}
                                 icon="ant-design:edit-outlined"
                                 type="info"
-                                onClick={() => handleShowModal(row, index)}
+                                onClick={() => handleShowModal(row)}
                                 auth="edit"
                             />
                         </NSpace>
@@ -135,30 +126,36 @@
                 },
             },
         ];
-        return [...index, ...dynamicColumns, ...actions] as DataTableColumns<any>;
+        return [...index, ...dynamicColumns, ...actions] as any;
     });
 
-    const updateAwardCos = (childData: any) => {
-        if (index.value !== null) {
-            awardData.value[index] = childData;
+    const updateAwardCos = (row: any) => {
+        if (row.id) {
+            awardData.value[row.id - 1] = cloneDeep(row);
         } else {
-            awardData.value.push(childData);
+            row.id = awardData.value.length + 1;
+            awardData.value.push(cloneDeep(row));
         }
         updateParentData();
-        console.log(childData);
     };
+
     const updateParentData = () => {
         const ruleData = {
             hotWheelRule: { ...params.value, awardCos: [...awardData.value] },
         };
         emit('update:data', ruleData, 'rule');
     };
+
     const generateParamsArray = () => {
         if (props) {
             for (const key in params.value) {
                 params.value[key] = props.curItemdetail.hotWheelRule[key] || null;
             }
+            props.curItemdetail.hotWheelRule.awardCos.map((v: any, index: number) => {
+                v.id = index + 1;
+            });
             awardData.value = props.curItemdetail.hotWheelRule.awardCos.length ? [...props.curItemdetail.hotWheelRule.awardCos] : [];
+            console.log(awardData.value);
         }
     };
 
@@ -200,7 +197,7 @@
                 </n-input-group>
             </n-form-item>
             <n-space class="mb-10">
-                <n-button @click="handleShowModal()" type="info">
+                <n-button @click="handleShowModal({})" type="info">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
@@ -209,6 +206,6 @@
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
         </CustomForm>
-        <addEditModal v-model:show="showModel" :curItemdetail="curItemAwardDetail" @update:data="updateAwardCos" />
+        <addEditModal v-model:show="showModel" :languageList="languageList" :curItemdetail="curItemAwardDetail" @update:data="updateAwardCos" />
     </n-card>
 </template>
