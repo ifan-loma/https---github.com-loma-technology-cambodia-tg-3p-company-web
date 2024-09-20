@@ -15,8 +15,14 @@ export const updatePayChannel = makeRequest({
 });
 
 //商户支付商 启用-禁用 - Merchant Payment Provider Enable-Disable
+// export const updatePayerStatus = makeRequest({
+//     url: PREFIX + 'merchant/online/paymentType/update',
+//     method: 'post',
+// });
+
+//商户支付商 启用-禁用 - Merchant Payment Provider Enable-Disable
 export const updatePayerStatus = makeRequest({
-    url: PREFIX + 'merchant/online/paymentType/update',
+    url: PREFIX + 'merchant/online/status/update',
     method: 'post',
 });
 
