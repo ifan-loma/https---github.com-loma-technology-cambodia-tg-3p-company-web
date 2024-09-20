@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-02 16:15:00
- * @LastEditors: your name
- * @LastEditTime: 2024-06-06 14:17:32
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\components\custom\CustomForm.vue
--->
 <script lang="ts" setup>
     import { type FormInst } from 'naive-ui';
 
@@ -39,7 +31,7 @@
 </script>
 
 <template>
-    <n-form v-bind="$attrs" ref="formRef" label-placement="left" require-mark-placement="left" label-align="right" label-width="auto">
+    <n-form v-bind="$attrs" ref="formRef" label-placement="left" require-mark-placement="left" label-align="right">
         <slot></slot>
     </n-form>
 </template>

@@ -1,11 +1,12 @@
 <script lang="ts" setup>
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { useLangStore } from '@/store';
     import { type FormRules } from 'naive-ui';
+    const { t } = useI18n();
 
     interface Props {
         show: boolean;
         curItemdetail: any;
+        languageList: any;
     }
 
     interface Emits {
@@ -13,11 +14,11 @@
         (e: 'getData'): void;
         (e: 'update:data', val: any): void;
     }
-    const langStore = useLangStore();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
     const Params: any = {
+        id: null,
         awardNames: [],
         awardType: null,
         amount: null,
@@ -26,20 +27,17 @@
         image: '',
     };
 
-    const { t } = useI18n();
-
-    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('add_prize'), t('edit_prize')],
-    });
-    const { formRef, validate, submit } = useCustomForm();
-    const { params, initParams } = useParams<any>(Params, props);
+    const title = ref('');
+    const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
+    const { formRef, submit } = useCustomForm();
+    const { params } = useParams<any>(Params, props);
 
     const rules: FormRules = {
         freeWinRatio: [
             {
                 required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('please_enter_a_natural'),
+                message: t('免费转中奖概率权重不能为空'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -47,7 +45,7 @@
             {
                 required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('please_enter_a_natural'),
+                message: t('超级转中奖概率权重不能为空'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -55,7 +53,7 @@
             {
                 required: true,
                 pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('please_enter_a_natural'),
+                message: t('金额不能为空'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -65,13 +63,13 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('please_select_prize'),
+                message: t('奖品类型不能为空'),
             },
         ],
         image: [
             {
                 required: true,
-                trigger: ['blur', 'input'],
+                trigger: ['change'],
                 message: t('please_upload_an'),
             },
         ],
@@ -88,18 +86,43 @@
         }
     };
 
-    const handleInitParams = () => {
-        initParams();
-        params.value.awardNames = langStore.getlanguageLabel.map(item => {
-            return {
-                language: item.languageCode,
-                detail: '',
-            };
-        });
-    };
-
     const handleInit = () => {
-        props.curItemdetail.awardType ? handleInitParams() : handleInitParams();
+        if (props.curItemdetail?.id) {
+            title.value = t('edit_prize');
+            params.value.awardNames = [];
+            props.languageList.forEach((item: any) => {
+                params.value.awardNames.push({
+                    languageName: item.languageName,
+                    language: item.languageCode,
+                    languageIcon: item.languageIcon,
+                    detail: props.curItemdetail.awardNames.find((v: any) => item.languageCode === v.language)?.detail,
+                });
+            });
+            params.value.awardType = props.curItemdetail.awardType;
+            params.value.amount = props.curItemdetail.amount;
+            params.value.freeWinRatio = props.curItemdetail.freeWinRatio;
+            params.value.superWinRatio = props.curItemdetail.superWinRatio;
+            params.value.image = props.curItemdetail.image;
+            params.value.id = props.curItemdetail.id;
+            console.log(params.value);
+        } else {
+            title.value = t('add_prize');
+            params.value.awardNames = [];
+            props.languageList.forEach((item: any) => {
+                params.value.awardNames.push({
+                    languageName: item.languageName,
+                    language: item.languageCode,
+                    languageIcon: item.languageIcon,
+                    detail: '',
+                });
+            });
+            params.value.id = null;
+            params.value.awardType = undefined;
+            params.value.amount = undefined;
+            params.value.freeWinRatio = undefined;
+            params.value.superWinRatio = undefined;
+            params.value.image = '';
+        }
     };
     const prizeType = [
         {
@@ -111,61 +134,77 @@
             label: t('vip_wagering'),
         },
     ];
+
+    watch(
+        () => props.show,
+        o => {
+            if (o) handleInit();
+        },
+    );
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-700" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi
-                    v-for="(item, index) in params.awardNames"
-                    :key="index"
-                    :span="20"
-                    :label="item.language + ' ' + $t('prize_name')"
-                    :required="true"
-                    :path="`awardNames[${index}].detail`"
-                    :rule="{
-                        required: true,
-                        message: `${$t('please_enter_the_prize')}`,
-                        trigger: ['input', 'blur'],
-                        type: 'string',
-                    }">
-                    <CustomInput v-model:value="item.detail" :placeholder="$t('please_enter_the')" />
-                </n-form-item-gi>
-            </n-grid>
+    <n-drawer v-model:show="showModal" width="750">
+        <n-drawer-content :title="title" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-card :title="$t('prize_name')" class="mb-25">
+                    <n-grid :cols="2" x-gap="24">
+                        <n-form-item-gi
+                            v-for="(item, index) in params.awardNames"
+                            label-placement="top"
+                            label-align="left"
+                            :key="index"
+                            :label="item.languageName"
+                            :path="`awardNames[${index}].detail`"
+                            :rule="{
+                                required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
+                                message: `${$t('please_enter_the_prize')}`,
+                                trigger: ['input', 'blur'],
+                            }">
+                            <CustomInput v-model:value="item.detail" :placeholder="$t('please_enter_the')" />
+                        </n-form-item-gi>
+                    </n-grid>
+                </n-card>
 
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="20" :label="$t('prize_type')" path="awardType">
-                    <n-select class="w-100%" v-model:value="params.awardType" :options="prizeType" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="18" :label="$t('prize_image')" path="image" :required="true">
-                    <Customupload v-model:src="params.image" @finish="validate" />
-                    <n-form-item-gi :span="4">
-                        <n-space vertical class="text-12 color-#d03030">
-                            <div>
-                                {{ $t('please_upload_an_image!_supported') }}
-                                {{ $t('image_size') }}
-                            </div>
-                        </n-space>
+                <n-form-item :label="$t('prize_image')" path="image" label-placement="top" label-align="left">
+                    <div class="flex items-center w-100%">
+                        <Customupload v-model:src="params.image" />
+                        <div class="text-12 color-#d03030 flex-col w-100%">
+                            <div>{{ $t('please_upload_an_image!_supported') }}</div>
+                            <div>{{ $t('image_size') }}</div>
+                        </div>
+                    </div>
+                </n-form-item>
+
+                <n-grid :cols="2" :x-gap="24">
+                    <n-form-item-gi :label="$t('prize_type')" path="awardType">
+                        <n-select class="w-160" v-model:value="params.awardType" :options="prizeType" />
                     </n-form-item-gi>
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="20" :label="$t('amount')" path="amount" :required="true">
-                    <n-input-number class="w-100%" v-model:value="params.amount" :showButton="false" min="0" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24">
-                <n-form-item-gi :span="20" :label="$t('free_transfer_winning')" path="freeWinRatio">
-                    <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
-                </n-form-item-gi>
-            </n-grid>
-            <n-grid :cols="24">
-                <n-form-item-gi :span="20" :label="$t('super_transfer_winning')" path="superWinRatio" :required="true">
-                    <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
-                </n-form-item-gi>
-            </n-grid>
-        </CustomForm>
-    </CustomModal>
+                    <n-form-item-gi :label="$t('amount')" path="amount" :required="true">
+                        <n-input-number class="w-160" v-model:value="params.amount" :showButton="false" min="0" />
+                    </n-form-item-gi>
+                </n-grid>
+                <n-grid :cols="1">
+                    <n-form-item-gi :label="$t('free_transfer_winning')" path="freeWinRatio">
+                        <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
+                    </n-form-item-gi>
+                </n-grid>
+                <n-grid :cols="1">
+                    <n-form-item-gi :label="$t('super_transfer_winning')" path="superWinRatio" :required="true">
+                        <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
+                    </n-form-item-gi>
+                </n-grid>
+            </CustomForm>
+
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

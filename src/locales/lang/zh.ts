@@ -1237,6 +1237,7 @@ const zhlang = {
     System_Configs: '系统配置',
     Overall_style: '整体风格',
     Menu_background_color: '菜单背景色',
+    Flowing_water: '活动流水',
 };
 
 export { zhlang };

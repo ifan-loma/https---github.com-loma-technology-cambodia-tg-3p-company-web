@@ -1240,6 +1240,7 @@ const enlang = {
     System_Configs: 'System configuration',
     Overall_style: 'Overall style',
     Menu_background_color: 'Menu background color',
+    Flowing_water: 'Flowing water',
 };
 
 export { enlang };
