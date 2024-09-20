@@ -71,7 +71,7 @@
             align: 'center',
         },
         {
-            title: t('deposit_amount'),
+            title: t('Flowing_water'),
             key: 'amount',
             width: 200,
             align: 'center',

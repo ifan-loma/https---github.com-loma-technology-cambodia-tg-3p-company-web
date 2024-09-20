@@ -20,7 +20,6 @@ import useDepositTypeSelectList from './useDepositTypeSelectList';
 import useDevice from './useDevice';
 import useDeviceInfo from './useDeviceInfo';
 import useGameCategoryList from './useGameCategoryList';
-import useGameVenue from './useGameVenue';
 import useGlobalEvents from './useGlobalEvents';
 import useLangLabel from './useLangLabel';
 import useList from './useList';
@@ -52,7 +51,6 @@ export {
     useDevice,
     useDeviceInfo,
     useGameCategoryList,
-    useGameVenue,
     useGlobalEvents,
     useLangLabel,
     useList,
