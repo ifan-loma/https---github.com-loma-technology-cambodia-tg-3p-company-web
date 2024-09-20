@@ -265,7 +265,7 @@
             datas.forEach((item: any) => {
                 gameVenueOptions.value.push({
                     label: item.gameVenueName,
-                    value: item.gameVenueCode,
+                    value: item.gameVenueId,
                 });
             });
         } catch (err) {}
