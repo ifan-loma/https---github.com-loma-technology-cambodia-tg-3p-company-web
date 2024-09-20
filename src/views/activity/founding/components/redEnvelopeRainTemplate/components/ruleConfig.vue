@@ -165,13 +165,20 @@
         props.curItemdetail.redPackRain.redPackRainTimes.length &&
             props.curItemdetail.redPackRain.redPackRainTimes.forEach((item: any) => {
                 if (item.times !== null) {
-                    timeOptions.map((i: any) => {
-                        if (item.times?.includes(i.value)) {
+                    if (item.times.length > 5) {
+                        timeOptions.map((i: any) => {
+                            if (item.times?.includes(i.value)) {
+                                i.disabled = false;
+                            } else {
+                                i.disabled = true;
+                            }
+                        });
+                    } else {
+                        timeOptions.map((i: any) => {
                             i.disabled = false;
-                        } else {
-                            i.disabled = true;
-                        }
-                    });
+                        });
+                    }
+
                     timeOptionsArray.push(cloneDeep(timeOptions));
                 } else {
                     timeOptionsArray.push(cloneDeep(timeOptions));
