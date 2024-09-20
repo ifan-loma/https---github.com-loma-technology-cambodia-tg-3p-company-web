@@ -1,11 +1,12 @@
 <script lang="tsx" setup>
-    import { postDeleteAd, postqueryfindAllAds, postupdateStatusAd, queryCarouselAreaList, queryMerchantGameCode, queryRedirectListing } from '@/api';
+    import { postDeleteAd, postqueryfindAllAds, postupdateStatusAd, queryCarouselAreaList, queryRedirectListing } from '@/api';
     import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
+    import { useList, useAllGameVenueList } from '@/hooks';
     import { DialogReactive, NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
     const { t } = useI18n();
+    const { gameVenueList } = useAllGameVenueList();
 
     const params = ref({
         pageNum: 1,
@@ -257,24 +258,18 @@
     };
 
     //获取游戏
-    const gameVenueOptions = ref<any[]>([]);
-    const getGameList = async () => {
-        gameVenueOptions.value = [];
-        try {
-            const { datas } = await queryMerchantGameCode();
-            datas.forEach((item: any) => {
-                gameVenueOptions.value.push({
-                    label: item.gameVenueName,
-                    value: item.gameVenueId,
-                });
-            });
-        } catch (err) {}
-    };
+    const gameVenueOptions = computed(() => {
+        return gameVenueList.value.map((item: any) => {
+            return {
+                label: item.gameVenueName,
+                value: item.gameVenueId,
+            };
+        });
+    });
 
     onMounted(() => {
         getCarouselAreaList();
         getJumpType();
-        getGameList();
     });
 </script>
 
@@ -302,7 +297,6 @@
             <n-form-item :label="$t('status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-140" type="text" v-model:value="params.status" :options="statusOptions" />
             </n-form-item>
-
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
