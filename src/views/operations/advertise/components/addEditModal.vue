@@ -85,7 +85,7 @@
             ],
             redirectUrl: [
                 {
-                    type: 'number',
+                    type: [1, 2].includes(params.value.redirectTypeId) ? 'number' : null,
                     required: params.value.isRedirect ? true : false,
                     trigger: ['blur', 'input'],
                     message: t('please_select'),
@@ -132,7 +132,7 @@
         generateParams();
         await handleRedirectType(params.value.redirectTypeId);
         params.value.isRedirect = props.curItemdetail.isRedirect;
-        params.value.redirectUrl = Number(props.curItemdetail.redirectUrl);
+        params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId) ? Number(params.value.redirectUrl) : props.curItemdetail.redirectUrl;
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
