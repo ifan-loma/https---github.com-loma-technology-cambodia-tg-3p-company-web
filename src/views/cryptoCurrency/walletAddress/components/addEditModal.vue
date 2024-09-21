@@ -95,16 +95,16 @@
     <n-drawer v-model:show="showModal" width="550">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('currency')" path="virtualCoinId" label-width="80">
+                <n-form-item :label="$t('currency')" path="virtualCoinId">
                     <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" value-field="id" label-field="coinName" />
                 </n-form-item>
-                <n-form-item :label="$t('Wallet_address')" path="walletAddress" label-width="80">
+                <n-form-item :label="$t('Wallet_address')" path="walletAddress">
                     <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
                 </n-form-item>
-                <n-form-item :label="$t('protocol')" path="protocols" label-width="80">
+                <n-form-item :label="$t('protocol')" path="protocols">
                     <CustomInput v-model:value="params.protocols" :placeholder="$t('protocol')" />
                 </n-form-item>
-                <n-form-item :label="$t('status')" path="isEnabled" required label-width="80">
+                <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">
                         <n-space>
                             <n-radio :value="1" :label="$t('enable')"></n-radio>
@@ -112,10 +112,10 @@
                         </n-space>
                     </n-radio-group>
                 </n-form-item>
-                <n-form-item :label="$t('sort')" path="sort" label-width="80">
+                <n-form-item :label="$t('sort')" path="sort">
                     <n-input-number v-model:value="params.sort" :min="1" :placeholder="$t('sort')" />
                 </n-form-item>
-                <n-form-item :label="$t('remarks_')" label-width="80">
+                <n-form-item :label="$t('remarks_')">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remarks"

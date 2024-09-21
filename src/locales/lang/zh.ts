@@ -2,7 +2,7 @@ const zhlang = {
     or: '或',
     no: '否',
     ip: 'IP',
-    add: '添加',
+    add: '新增',
     tip: '提示',
     all: '全部',
     day: '日',
@@ -1241,6 +1241,7 @@ const zhlang = {
     Invitation_time: '邀请时间',
     Award_mount: '领奖金额',
     usertype: '用户类型',
+    you_sure_want: '确定解除IP白名单',
 };
 
 export { zhlang };

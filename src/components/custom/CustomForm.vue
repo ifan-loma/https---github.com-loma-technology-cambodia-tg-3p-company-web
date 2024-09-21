@@ -2,7 +2,7 @@
     import { type FormInst } from 'naive-ui';
 
     interface Props {
-        labelWidth: string;
+        labelWidth?: string;
     }
     const props = withDefaults(defineProps<Props>(), {
         labelWidth: 'auto',

@@ -4,8 +4,8 @@
     };
 </script>
 <script lang="ts" setup>
-    import { getMonth, getToday, getYesterday } from '@/utils';
     import { queryMerchantHomePage } from '@/api';
+    import { getMonth, getToday, getYesterday } from '@/utils';
     import dayjs from 'dayjs';
 
     interface DateType {
@@ -104,7 +104,7 @@
             decimals: 0,
         },
         {
-            id: 'rechargeOrderAmount',
+            id: 'rechargeUnderOrderAmount',
             title: t('lower-level_agent'),
             text: t('lower-level_agent_recharge'),
             value: 0,

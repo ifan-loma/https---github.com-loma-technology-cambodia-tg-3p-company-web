@@ -19,26 +19,26 @@
         id: undefined,
         ip: '', //IP地址
         isEnabled: 0, //状态
-        userType: 1, //用户类型
+        userType: 2, //用户类型
         merchantId: undefined, //商户ID
         remark: '', //备注
     };
 
     const { t } = useI18n();
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('new_whitelist'), t('edit_whitelist')],
+        title: [t('add'), t('edit')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, handleInit } = useParams(PARAMS, props);
 
     const usertypeoptions = [
         {
-            label: t('master'),
-            value: 1,
-        },
-        {
             label: t('merchant'),
             value: 2,
+        },
+        {
+            label: t('agent'),
+            value: 3,
         },
     ];
 

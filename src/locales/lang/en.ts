@@ -1244,6 +1244,7 @@ const enlang = {
     Invitation_time: 'Invitation time',
     Award_mount: 'Award amount',
     usertype: 'User Type',
+    you_sure_want: 'Determine the lifting list of IP',
 };
 
 export { enlang };
