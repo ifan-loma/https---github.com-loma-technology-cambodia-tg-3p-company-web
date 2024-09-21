@@ -25,7 +25,7 @@
             <n-form-item :label="$t('order_number')">
                 {{ props.curItemdetail.betNo }}
             </n-form-item>
-            <n-form-item :label="$t('member_account_')">
+            <n-form-item :label="$t('member_account')">
                 {{ props.curItemdetail.memberName }}
             </n-form-item>
             <n-form-item :label="$t('amount')">

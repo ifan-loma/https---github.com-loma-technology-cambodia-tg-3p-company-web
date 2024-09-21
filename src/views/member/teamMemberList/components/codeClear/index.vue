@@ -71,7 +71,7 @@
 <template>
     <n-drawer v-model:show="showModal" width="80%" placement="right">
         <n-drawer-content :title="$t('turnover_details')" closable>
-            <div class="mb-10">{{ $t('member_account_') }}: {{ props.curItemdetail.memberAccount }}</div>
+            <div class="mb-10">{{ $t('member_account') }}: {{ props.curItemdetail.memberAccount }}</div>
             <n-space v-if="total" class="mb-15">
                 <n-card hoverable class="w-240 text-red">
                     <n-statistic :label="t('wash_code_received')" tabular-nums :value="total.receivedCodeWashAmount">

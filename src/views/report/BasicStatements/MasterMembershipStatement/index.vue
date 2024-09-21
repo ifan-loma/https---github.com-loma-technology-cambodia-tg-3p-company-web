@@ -46,7 +46,7 @@
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
         },
@@ -161,7 +161,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('member_account_')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('member_account')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.userId" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">

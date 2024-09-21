@@ -95,7 +95,7 @@
         @submit="submit"
         :handleInit="handleInit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
-            <n-form-item :label="$t('member_account_')">
+            <n-form-item :label="$t('member_account')">
                 <span>{{ curItemdetail.memberAccount }}</span>
             </n-form-item>
             <n-form-item :label="$t('new_agent')" path="newAgentId">

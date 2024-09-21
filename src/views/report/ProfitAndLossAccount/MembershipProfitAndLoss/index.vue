@@ -71,7 +71,7 @@
 
     const columns = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberName',
             align: 'center',
             render(row: any) {
@@ -226,7 +226,7 @@
                     <n-input class="!w-140" v-model:value="params.netWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('member_account_')" path="type" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('member_account')" path="type" label-placement="left" :show-feedback="false">
                 <n-input class="!w-140" v-model:value="params.memberAccount" />
             </n-form-item>
             <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">

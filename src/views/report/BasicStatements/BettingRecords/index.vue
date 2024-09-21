@@ -72,7 +72,7 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
             fixed: 'left',
@@ -264,8 +264,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="t('member_account_')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberName" :placeholder="t('member_account_')" class="!w-160" />
+            <n-form-item :label="t('member_account')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberName" :placeholder="t('member_account')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="t('third-party_member')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberNameThird" :placeholder="t('third-party_member')" class="!w-160" />
