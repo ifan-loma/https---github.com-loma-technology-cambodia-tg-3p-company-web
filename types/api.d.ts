@@ -802,6 +802,7 @@ declare namespace Request_API {
         gameVenueMerchantList: GameVenueMerchant[];
         merchantCode?: string;
         merchantName?: string;
+        gameVenueId?: string;
         rate?: number;
     }
     interface MerchantConfigurationListRes {
