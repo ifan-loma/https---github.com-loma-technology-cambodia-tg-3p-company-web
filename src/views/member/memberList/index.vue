@@ -65,7 +65,7 @@
         },
         {
             title: t('referrer_account'),
-            key: 'referrer',
+            key: 'recommender',
             align: 'center',
             width: 140,
         },
