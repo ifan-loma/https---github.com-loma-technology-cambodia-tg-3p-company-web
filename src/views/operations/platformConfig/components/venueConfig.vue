@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-    import { queryMerchantGameCode, updateMerchantGameVenueRateAndGameRate } from '@/api';
-    import { useCustomForm, useLoading } from '@/hooks';
+    import { updateMerchantGameVenueRateAndGameRate } from '@/api';
+    import { useCustomForm, useLoading, useAllGameVenueList } from '@/hooks';
     const { loading, setLoading } = useLoading();
+    const { gameVenueList } = useAllGameVenueList();
     interface Props {
         label: string;
     }
@@ -9,7 +10,7 @@
         (e: 'getData'): void;
     }
     const params = ref({
-        gameVenueConfigurationList: [] as { gameVenueCode: string; gameRebate: number }[],
+        gameVenueConfigurationList: [] as { gameVenueCode: string; gameRebate: number; gameVenueName: string }[],
     });
 
     const { t } = useI18n();
@@ -30,20 +31,23 @@
 
     const generateParams = async () => {
         try {
-            const { datas } = await queryMerchantGameCode();
-            params.value.gameVenueConfigurationList =
-                datas &&
-                datas.map((item: any) => {
-                    return {
-                        gameVenueCode: item.gameVenueCode,
-                        gameVenueName: item.gameVenueName,
-                        gameRebate: item.gameRebate ?? 0,
-                    };
-                });
+            params.value.gameVenueConfigurationList = gameVenueList.value.map((item: any) => {
+                return {
+                    gameVenueCode: item.gameVenueCode,
+                    gameVenueName: item.gameVenueName,
+                    gameVenueId: item.gameVenueId,
+                    gameRebate: item.gameRebate ?? 0,
+                };
+            });
         } catch (err) {}
     };
 
-    generateParams();
+    watch(
+        () => gameVenueList.value,
+        () => {
+            generateParams();
+        },
+    );
 </script>
 
 <template>
