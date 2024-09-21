@@ -26,7 +26,6 @@
         merchantCode: undefined,
         gameVenueManagementId: undefined,
         gameVenueMerchantList: [],
-        gameVenueId: undefined,
     };
 
     const { t } = useI18n();
@@ -123,7 +122,7 @@
                         gameVenueCode: item.gameVenueCode,
                         rate: item.rate,
                         gameRebate: item.gameRebate,
-                        gameVenueId: params.value.gameVenueId,
+                        gameVenueId: item.gameVenueId,
                     })),
                 },
             });
