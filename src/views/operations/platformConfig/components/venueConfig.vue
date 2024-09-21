@@ -47,6 +47,7 @@
         () => {
             generateParams();
         },
+        { immediate: true },
     );
 </script>
 
