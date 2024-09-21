@@ -64,7 +64,7 @@
         },
         {
             title: t('referrer_account'),
-            key: 'referrer',
+            key: 'recommender',
             align: 'center',
             width: 140,
         },
@@ -380,5 +380,3 @@
         <codeClear v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
