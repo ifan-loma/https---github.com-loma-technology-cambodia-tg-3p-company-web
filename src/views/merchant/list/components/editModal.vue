@@ -61,8 +61,8 @@
         roleId: [{ required: true, message: t('merchant_role_cannot'), trigger: ['blur', 'change'], type: 'number' }],
         languages: [{ required: true, message: t('please_select_at_least'), trigger: ['blur', 'change'], type: 'array' }],
         gameVenueCodeList: [{ required: true, message: t('please_select_at'), trigger: ['blur', 'change'], type: 'array' }],
-        smsChannels: [{ required: true, message: t('please_select_at_least_one_sms'), trigger: ['blur', 'change'], type: 'array' }],
-        activities: [{ required: true, message: t('please_select_at_least_one'), trigger: ['blur', 'change'], type: 'array' }],
+        // smsChannels: [{ required: true, message: t('please_select_at_least_one_sms'), trigger: ['blur', 'change'], type: 'array' }],
+        // activities: [{ required: true, message: t('please_select_at_least_one'), trigger: ['blur', 'change'], type: 'array' }],
     };
 
     const postData = async () => {
