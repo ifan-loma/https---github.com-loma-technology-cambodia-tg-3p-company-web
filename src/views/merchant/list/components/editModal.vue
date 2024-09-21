@@ -195,10 +195,10 @@
 
 <template>
     <n-drawer v-model:show="showModal" :width="850">
-        <n-drawer-content :title="isEdit ? $t('edit_merchant') : $t('add_new_merchant')" closable>
+        <n-drawer-content :title="isEdit ? $t('Edit_Sub_merchant') : $t('Add_Sub_merchant')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-grid :cols="24" :x-gap="20">
-                    <n-form-item-gi :span="12" :label="$t('merchant_name')" path="merchantName">
+                    <n-form-item-gi :span="12" :label="$t('Sub_merchant_name')" path="merchantName">
                         <CustomInput :disabled="isEdit" v-model:value="params.merchantName" clearable :maxlength="15" :allow-input="noSideSpace" />
                     </n-form-item-gi>
                     <n-form-item-gi :span="12" :label="$t('merchant_code_')" path="merchantCode">

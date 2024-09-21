@@ -1242,6 +1242,9 @@ const zhlang = {
     Award_mount: '领奖金额',
     usertype: '用户类型',
     you_sure_want: '确定解除IP白名单',
+    Sub_merchant_name: '子商户名称',
+    Add_Sub_merchant: '新增子商户',
+    Edit_Sub_merchant: '编辑子商户',
 };
 
 export { zhlang };

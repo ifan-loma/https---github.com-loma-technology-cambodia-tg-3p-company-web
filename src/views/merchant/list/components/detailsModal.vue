@@ -79,7 +79,7 @@
                 </div>
                 <n-row class="!mb-20">
                     <n-col :span="24">
-                        <span class="font-700">{{ $t('merchant_name') }}：</span>
+                        <span class="font-700">{{ $t('Sub_merchant_name') }}：</span>
                         <span>
                             {{ curItemdetail.merchantName }}
                         </span>

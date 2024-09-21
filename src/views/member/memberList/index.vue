@@ -166,6 +166,11 @@
             icon: renderIcon('ant-design:clear-outlined'),
         },
         {
+            label: t('上下分'),
+            key: 'UpDownPoints',
+            icon: renderIcon('ant-design:clear-outlined'),
+        },
+        {
             label: t('transfer_member'),
             key: 'transfer',
             icon: renderIcon('solar:square-transfer-horizontal-linear'),

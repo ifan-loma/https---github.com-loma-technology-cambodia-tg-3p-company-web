@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-07 10:19:48
- * @LastEditors: your name
- * @LastEditTime: 2024-08-07 16:07:36
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\member\thirdPartyAccount\index.vue
--->
 <script lang="tsx" setup>
     import { memberCheckByIp } from '@/api';
     import { TheIcon } from '@/components/custom/index';

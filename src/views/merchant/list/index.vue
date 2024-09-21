@@ -76,7 +76,7 @@
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
-            title: t('merchant_name'),
+            title: t('Sub_merchant_name'),
             key: 'merchantName',
             align: 'center',
             width: 150,
@@ -277,14 +277,14 @@
                 return (
                     <NSpace justify="center">
                         <NButton text type="primary" loading={row.loading} onClick={() => handleShowModal(row)} v-auth="merchantList:edit">
-                            {{ default: () => t('edit'), icon: <TheIcon icon="ep:edit"></TheIcon> }}
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
                         </NButton>
                         <NButton
                             text
                             type="error"
                             onClick={() => handleMap.delete({ params: { id: row.id, isEnabled: 2, merchantCode: row.merchantCode } })}
                             v-auth="merchantList:delete">
-                            {{ default: () => t('delete'), icon: <TheIcon icon="ep:delete"></TheIcon> }}
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
                         </NButton>
 
                         <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
@@ -353,7 +353,7 @@
                         currency: currencyList.value.find((i: any) => i.currencyId === row.currencyId)?.currencyName,
                         merchantCode: row.merchantCode,
                         password: datas.merchantPassword,
-                        adminLink: datas.merchantBackendDomain,
+                        merchantBackendDomain: datas.merchantBackendDomain,
                     };
                     showInfoModal.value = true;
                 } finally {
@@ -564,7 +564,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('add_new_merchant') }}
+                {{ $t('Add_Sub_merchant') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>

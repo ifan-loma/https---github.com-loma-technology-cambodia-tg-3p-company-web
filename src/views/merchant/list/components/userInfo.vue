@@ -39,7 +39,7 @@
     };
 
     const copyContent = () => {
-        const content = `${t('merchant_name')}: ${props.addInfoRes?.merchantName ?? '-'}    ${t('merchant_code_')}: ${
+        const content = `${t('Sub_merchant_name')}: ${props.addInfoRes?.merchantName ?? '-'}    ${t('merchant_code_')}: ${
             props.addInfoRes?.merchantCode
         }\n${t('merchant_initial')}: ${props.addInfoRes?.merchantAccount ?? '-'}    ${t('password')}: ${
             props.addInfoRes?.password ?? '**********'
@@ -57,7 +57,7 @@
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
                     <n-row>
                         <n-col :span="12">
-                            <div>{{ $t('merchant_name') }}:&nbsp;{{ props.addInfoRes.merchantName ?? '-' }}</div>
+                            <div>{{ $t('Sub_merchant_name') }}:&nbsp;{{ props.addInfoRes.merchantName ?? '-' }}</div>
                             <div>{{ $t('merchant_initial') }}:&nbsp;{{ props.addInfoRes.merchantAccount ?? '-' }}</div>
                             <div>{{ $t('currency_type_') }}:&nbsp;{{ props.addInfoRes.currency ?? '-' }}</div>
                         </n-col>
@@ -81,12 +81,6 @@
                                 <TheIcon icon="ant-design:save-filled" />
                             </template>
                             {{ $t('save_image') }}
-                        </n-button>
-                        <n-button @click="showModal = false" type="warning">
-                            <template #icon>
-                                <TheIcon icon="ant-design:close-circle-outlined" />
-                            </template>
-                            {{ $t('confirm_') }}
                         </n-button>
                     </n-space>
                 </div>

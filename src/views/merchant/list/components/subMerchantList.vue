@@ -56,7 +56,7 @@
 
     const columns: DataTableColumns<Request_API.merchantListRes> = [
         {
-            title: t('merchant_name'),
+            title: t('Sub_merchant_name'),
             key: 'merchantName',
             align: 'center',
         },
@@ -204,8 +204,8 @@
                             :end-placeholder="$t('end_date')"
                             @update:formatted-value="handleupdateRange" />
                     </n-form-item>
-                    <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_name')">
-                        <n-input v-model:value="params.merchantName" :placeholder="$t('merchant_name')" clearable class="!w-160"></n-input>
+                    <n-form-item label-placement="left" :show-feedback="false" :label="$t('Sub_merchant_name')">
+                        <n-input v-model:value="params.merchantName" :placeholder="$t('Sub_merchant_name')" clearable class="!w-160"></n-input>
                     </n-form-item>
                     <n-form-item label-placement="left" :show-feedback="false" :label="$t('merchant_code_')">
                         <n-input v-model:value="params.merchantCode" :placeholder="$t('merchant_code_')" clearable class="!w-160"></n-input>

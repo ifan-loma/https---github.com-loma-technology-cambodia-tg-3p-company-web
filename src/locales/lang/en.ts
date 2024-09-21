@@ -1245,6 +1245,9 @@ const enlang = {
     Award_mount: 'Award amount',
     usertype: 'User Type',
     you_sure_want: 'Determine the lifting list of IP',
+    Sub_merchant_name: 'Sub-merchant name',
+    Add_Sub_merchant: 'Add Sub-merchant',
+    Edit_Sub_merchant: 'Edit Sub-merchant',
 };
 
 export { enlang };
