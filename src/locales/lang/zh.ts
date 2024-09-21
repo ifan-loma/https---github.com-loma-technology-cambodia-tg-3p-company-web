@@ -1245,6 +1245,7 @@ const zhlang = {
     Sub_merchant_name: '子商户名称',
     Add_Sub_merchant: '新增子商户',
     Edit_Sub_merchant: '编辑子商户',
+    Restricted_level: '限制层级',
 };
 
 export { zhlang };

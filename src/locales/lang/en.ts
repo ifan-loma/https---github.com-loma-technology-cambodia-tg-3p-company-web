@@ -1248,6 +1248,7 @@ const enlang = {
     Sub_merchant_name: 'Sub-merchant name',
     Add_Sub_merchant: 'Add Sub-merchant',
     Edit_Sub_merchant: 'Edit Sub-merchant',
+    Restricted_level: 'Restricted level',
 };
 
 export { enlang };
