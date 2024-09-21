@@ -84,7 +84,7 @@
 
     const memberAccountCols: DataTableColumns<Request_API.MemberAccount> = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
             width: 100,

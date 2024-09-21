@@ -60,7 +60,7 @@
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" @handle="postData">
             <n-form-item :label="$t('order_number')">{{ props.curItemdetail.betNo ?? '--' }}</n-form-item>
-            <n-form-item :label="$t('member_account_')">{{ props.curItemdetail.memberName ?? '--' }}</n-form-item>
+            <n-form-item :label="$t('member_account')">{{ props.curItemdetail.memberName ?? '--' }}</n-form-item>
             <n-form-item :label="$t('amount')">{{ props.curItemdetail.changeAmount ?? '--' }}</n-form-item>
             <n-form-item :label="$t('review_status')">
                 <n-select v-model:value="params.auditStatus" :options="statusList" />

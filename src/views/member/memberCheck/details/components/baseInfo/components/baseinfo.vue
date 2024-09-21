@@ -42,7 +42,7 @@
     </div>
     <n-grid x-gap="12" y-gap="20" cols="1 400:2 600:3 800:4" v-else>
         <n-gi>
-            <span class="mr-8">{{ $t('member_account_') }}:</span>
+            <span class="mr-8">{{ $t('member_account') }}:</span>
             <span>{{ resData.memberAccount ?? '-' }}</span>
         </n-gi>
         <n-gi>

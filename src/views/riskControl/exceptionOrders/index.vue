@@ -78,7 +78,7 @@
             fixed: 'left',
         },
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberName',
             width: 150,
             align: 'center',
@@ -199,7 +199,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
                 <CustomInput type="text" v-model:value="params.memberName" :placeholder="$t('please_enter_the_member')" />
             </n-form-item>
             <n-form-item :label="$t('phone_number')" label-placement="left" :show-feedback="false">

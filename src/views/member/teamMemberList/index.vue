@@ -57,7 +57,7 @@
 
     const columns: DataTableColumns<Request_API.memberListRes> = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
             width: 180,
@@ -311,8 +311,8 @@
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space vertical class="mb-10">
             <n-space inline>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
-                    <CustomInput v-model:value="params.memberAccount" :placeholder="$t('member_account_')" class="w-160!" />
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
+                    <CustomInput v-model:value="params.memberAccount" :placeholder="$t('member_account')" class="w-160!" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                     <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-160!" />

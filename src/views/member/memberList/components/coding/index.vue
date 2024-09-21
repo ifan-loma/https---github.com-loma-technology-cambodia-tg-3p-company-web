@@ -134,7 +134,7 @@
                     {{ $t('betting_clearance') }}
                 </n-button>
             </template>
-            <div class="mb-10">{{ $t('member_account_') }}: {{ props.curItemdetail.memberAccount }}</div>
+            <div class="mb-10">{{ $t('member_account') }}: {{ props.curItemdetail.memberAccount }}</div>
             <CustomdataTable
                 v-model:checked-row-keys="codeClearIds"
                 :loading="tableLoading"

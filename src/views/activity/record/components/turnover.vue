@@ -23,7 +23,7 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
         },
@@ -47,7 +47,7 @@
 
 <template>
     <n-space inline class="mb-10">
-        <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
+        <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
             <CustomInput v-model:value="params.memberAccount" />
         </n-form-item>
 

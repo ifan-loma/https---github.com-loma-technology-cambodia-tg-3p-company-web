@@ -141,7 +141,7 @@
             width: 150,
         },
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'account',
             align: 'center',
             width: 150,
