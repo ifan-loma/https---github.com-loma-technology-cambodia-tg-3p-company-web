@@ -111,7 +111,7 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('number_of_invitations')"
+                    :label="$t('number_of_invitations') + '≥'"
                     :path="`awardRules[${index}].invitationCstNum`"
                     :rule="{
                         required: true,
