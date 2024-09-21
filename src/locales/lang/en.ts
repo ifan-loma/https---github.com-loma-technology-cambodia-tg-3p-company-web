@@ -1243,6 +1243,7 @@ const enlang = {
     Invited_person_account: 'Invited person account',
     Invitation_time: 'Invitation time',
     Award_mount: 'Award amount',
+    usertype: 'User Type',
 };
 
 export { enlang };

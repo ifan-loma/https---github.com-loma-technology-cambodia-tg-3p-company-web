@@ -203,9 +203,9 @@ export const useTabStore = defineStore('tab-store', {
         /** 初始化Tab状态 */
         iniTabStore(currentRoute: RouteLocationNormalizedLoaded) {
             const tabs: App.GlobalTabRoute[] = getTabRoutes() || [];
-
             const isHome = currentRoute.fullPath === this.homeTab.fullPath;
 
+            console.log(this.homeTab);
             const index = getIndexInTabRoutesByRouteName(tabs, currentRoute.name as string);
             if (!isHome) {
                 const currentTab = getTabRouteByVueRoute(currentRoute);
