@@ -1240,6 +1240,7 @@ const zhlang = {
     Invited_person_account: '被邀请人账号',
     Invitation_time: '邀请时间',
     Award_mount: '领奖金额',
+    usertype: '用户类型',
 };
 
 export { zhlang };

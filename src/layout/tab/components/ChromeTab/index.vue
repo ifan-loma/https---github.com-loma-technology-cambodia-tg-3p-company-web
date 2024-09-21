@@ -154,4 +154,3 @@
     style.render();
     style.mount();
 </script>
-<style scoped></style>
