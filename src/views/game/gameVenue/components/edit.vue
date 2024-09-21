@@ -297,7 +297,12 @@
             </CustomForm>
             <template #footer>
                 <div class="w-100% f-c-c">
-                    <n-button type="primary" @click="submit" :loading="modalLoading">{{ $t('save') }}</n-button>
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
                 </div>
             </template>
         </n-drawer-content>
