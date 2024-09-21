@@ -7,6 +7,8 @@ export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
 export * from './apis/merchant/merchantLanguageConfig';
 
+export * from './apis/activity';
+
 export * from './apis/oprations';
 export * from './apis/oprations/venueConfig';
 export * from './apis/oprations/vipConfig';
