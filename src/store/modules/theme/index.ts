@@ -41,9 +41,12 @@ export const useThemeStore = defineStore('themeStore', {
         setCollapsedSetting(collapsed: boolean) {
             this.settingSlider.collapsed = collapsed;
         },
-
+        /** 切换Menu背景色 */
         toggleMenuBgColor(color: string) {
             this.menuBgColor = color;
+        },
+        /** 切换主题色 */
+        togglePrimaryColor(color: string) {
             this.primaryColor = color;
         },
     },

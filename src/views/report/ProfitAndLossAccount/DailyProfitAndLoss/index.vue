@@ -1,8 +1,12 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { exportMemberDailyProfitLossExport, postMemberDailyProfitLossPage } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
+    defineOptions({
+        name: 'DailyProfitAndLoss',
+    });
+
     const { t } = useI18n();
 
     const params = ref({
@@ -78,14 +82,36 @@
             align: 'center',
         },
         {
-            title: t('投注盈亏'),
+            title: t('betting_profit'),
             key: 'betWinLossAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : 'error'}>
+                        {{
+                            default: () => row.betWinLossAmount,
+                            icon: () => (
+                                <TheIcon icon={row.betWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('net_profit'),
             key: 'netAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.netAmount > 0 ? 'success' : 'error'}>
+                        {{
+                            default: () => row.netAmount,
+                            icon: () => <TheIcon icon={row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />,
+                        }}
+                    </NButton>
+                );
+            },
         },
     ];
 
@@ -105,11 +131,11 @@
                         'span',
                         {
                             style: {
-                                color: Number(subtotal.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
                             },
                         },
-                        subtotal.value.betWinLossAmount,
+                        total.value.betWinLossAmount,
                     ),
                 },
                 netAmount: { value: h('span', subtotal.value.netAmount) },
@@ -128,7 +154,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
                             },
                         },

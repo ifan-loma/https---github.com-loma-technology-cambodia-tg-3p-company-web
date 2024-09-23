@@ -151,7 +151,7 @@
                     </n-input-group>
                 </n-form-item>
                 <n-form-item :label="$t('referrer_account')" path="recommender">
-                    <CustomInput v-model:value="params.recommender" :placeholder="$t('referrer_account')" />
+                    <CustomInput v-model:value="params.recommender" :disabled="params.id" :placeholder="$t('referrer_account')" />
                 </n-form-item>
             </CustomForm>
         </CustomModal>

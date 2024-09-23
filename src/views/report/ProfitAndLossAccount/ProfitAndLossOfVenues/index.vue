@@ -1,7 +1,11 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { exportVenueProfitLossReport, postVenueProfitLossReport } from '@/api';
     import { useAllGameVenueList, useList } from '@/hooks';
-    import { getToday } from '~/src/utils';
+    import { getToday } from '@/utils';
+    defineOptions({
+        name: 'MembershipProfitAndLoss',
+    });
+
     const { t } = useI18n();
     const { gameVenueList } = useAllGameVenueList();
 
@@ -89,6 +93,18 @@
             title: t('betting_profit'),
             key: 'totalLossWinAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.totalLossWinAmount > 0 ? 'success' : 'error'}>
+                        {{
+                            default: () => row.totalLossWinAmount,
+                            icon: () => (
+                                <TheIcon icon={row.totalLossWinAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('venue_fee'),
@@ -106,7 +122,18 @@
                 bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
                 betTotalAmount: { value: h('span', subtotal.value.betTotalAmount) },
                 effectiveBetTotalAmount: { value: h('span', subtotal.value.effectiveBetTotalAmount) },
-                totalLossWinAmount: { value: h('span', subtotal.value.totalLossWinAmount) },
+                totalLossWinAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.totalLossWinAmount,
+                    ),
+                },
                 venueFeeLossAmount: { value: h('span', subtotal.value.venueFeeLossAmount) },
             },
             {
@@ -121,7 +148,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.totalLossWinAmount) > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
                             },
                         },

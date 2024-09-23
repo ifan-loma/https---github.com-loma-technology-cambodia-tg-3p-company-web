@@ -1,5 +1,5 @@
+import { getLocal, setLocal } from '@/utils';
 import type { RouteLocationNormalizedLoaded, RouteRecordNormalized } from 'vue-router';
-import { setLocal, getLocal } from '@/utils';
 
 /**
  * 根据vue路由获取tab路由

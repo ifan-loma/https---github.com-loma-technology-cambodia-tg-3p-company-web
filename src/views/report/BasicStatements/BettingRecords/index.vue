@@ -1,8 +1,13 @@
 <script lang="tsx" setup>
     import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+
+    defineOptions({
+        name: 'BettingRecords',
+    });
+
     const { t } = useI18n();
 
     const params = ref<any>({
@@ -76,12 +81,6 @@
             key: 'memberAccount',
             align: 'center',
             fixed: 'left',
-            width: 140,
-        },
-        {
-            title: t('phone_number'),
-            key: 'memberPhone',
-            align: 'center',
             width: 140,
         },
         {
@@ -181,42 +180,19 @@
                     ],
                 },
                 betAmount: {
-                    value: h(
-                        'span',
-                        {
-                            style: {
-                                color: total.value.totalBetAmount > 0 ? '#ed1324' : 'green',
-                                fontWeight: 'bold',
-                                fontSize: '16px',
-                            },
-                        },
-                        total.value.totalBetAmount,
-                    ),
+                    value: h('span', total.value.betAmount),
                 },
-                effectiveBetAmount: {
-                    value: h(
-                        'span',
-                        {
-                            style: {
-                                color: total.value.totalEffectiveBetAmount > 0 ? '#ed1324' : 'green',
-                                fontWeight: 'bold',
-                                fontSize: '16px',
-                            },
-                        },
-                        total.value.totalEffectiveBetAmount,
-                    ),
-                },
+                effectiveBetAmount: { value: h('span', total.value.totalEffectiveBetAmount) },
                 lossWinAmount: {
                     value: h(
                         'span',
                         {
                             style: {
-                                color: total.value.totalLossWinAmount > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.lossWinAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
-                                fontSize: '16px',
                             },
                         },
-                        total.value.totalLossWinAmount,
+                        total.value.lossWinAmount,
                     ),
                 },
             },
