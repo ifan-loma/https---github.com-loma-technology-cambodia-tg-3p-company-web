@@ -96,6 +96,11 @@
                     countType: sideMenu.value.find(item => item.value === activeMenu.value)?.value,
                 })),
             );
+
+            if (!params.length) {
+                window.$message?.error(t('you_have_not'), { duration: 3000 });
+                return;
+            }
             await addCalculationFormulaTable({ params });
             calculationFormula.value.stringListMap[activeMenu.value] = params;
             window.$message?.success(t('operation_successful'), { duration: 1000 });
@@ -118,7 +123,7 @@
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
+    <CommonPage class="cus-scroll-y wh-full p-15 flex-col">
         <n-layout has-sider>
             <n-layout-sider
                 :collapsed-width="0"
@@ -132,12 +137,6 @@
             <n-layout-content>
                 <div class="cus-scroll-y wh-full pl-15 flex-col gap-20 relative">
                     <n-space>
-                        <n-button type="info" @click="addNew" v-auth="'merchantConfig:formulaConfig:add'">
-                            <template #icon>
-                                <TheIcon icon="ant-design:plus-circle-outlined" />
-                            </template>
-                            {{ $t('add_new') }}
-                        </n-button>
                         <n-button type="success" @click="saveFormula" :loading="saveLoading" v-auth="'merchantConfig:formulaConfig:confirm'">
                             <template #icon>
                                 <TheIcon icon="ant-design:check-circle-outlined" />
@@ -169,8 +168,8 @@
                             </div>
                             <div v-if="currentFormula.length === 0">{{ t('you_have_not') }}</div>
                         </div>
-                        <div class="flex items-center gap-x-40 gap-y-20 flex-wrap p-20">
-                            <n-space v-for="(item, index) in currentFormula">
+                        <div>
+                            <n-space v-for="(item, index) in currentFormula" class="mb-20">
                                 <div class="flex items-center gap-10">
                                     <div class="h-full w-20 flex justify-start items-center">{{ index + 1 }}</div>
                                     <n-select
@@ -188,15 +187,26 @@
                                         :options="calculationFormula.calculationMethodList || []"
                                         value-field="countCode"
                                         label-field="countName" />
+
                                     <n-button
                                         class="ml-10"
+                                        circle
                                         type="error"
+                                        size="small"
                                         @click="() => removeFormula(index)"
-                                        :disabled="currentFormula.length === 1"
                                         v-auth="'merchantConfig:formulaConfig:delete'">
-                                        {{ t('delete') }}
+                                        <template #icon>
+                                            <TheIcon icon="ep:delete" />
+                                        </template>
                                     </n-button>
                                 </div>
+                            </n-space>
+                            <n-space>
+                                <n-button type="primary" @click="addNew" circle size="small" v-auth="'merchantConfig:formulaConfig:add'">
+                                    <template #icon>
+                                        <TheIcon icon="ant-design:plus-outlined" />
+                                    </template>
+                                </n-button>
                             </n-space>
                         </div>
                     </template>
