@@ -5,6 +5,10 @@
     import SideBar from './sidebar/index.vue';
     import AppTab from './tab/index.vue';
     const themeStore = useThemeStore();
+
+    window.addEventListener('resize', e => {
+        themeStore.setCollapsed(e.currentTarget.innerWidth < 998);
+    });
 </script>
 
 <template>
@@ -27,6 +31,7 @@
             :show="!themeStore.sider.collapsed"
             placement="left"
             display-directive="show"
+            :style="{ backgroundColor: themeStore.darkMode ? '' : themeStore.menuBgColor }"
             @mask-click="themeStore.setCollapsed(true)">
             <SideBar />
         </n-drawer>
