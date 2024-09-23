@@ -10,8 +10,8 @@
         pageNum: 1,
         pageSize: 20,
         activeType: 1,
-        startDate: getToday().startDate,
-        endDate: getToday().endDate,
+        startDate: getToday().startDate.split(' ')[0],
+        endDate: getToday().endDate.split(' ')[0],
     });
 
     const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList({
@@ -42,8 +42,8 @@
     const _handleReset = () => {
         handleReset();
         range.value = [getToday().startTime, getToday().endTime];
-        params.value.startDate = getToday().startDate;
-        params.value.endDate = getToday().endDate;
+        params.value.startDate = getToday().startDate.split(' ')[0];
+        params.value.endDate = getToday().endDate.split(' ')[0];
         dateType.value = 1;
     };
 
@@ -51,8 +51,8 @@
     const dateType = ref(1);
     const setDataTime = (timeData: any, timestampData: any, type: number) => {
         dateType.value = type;
-        params.value.startDate = timeData[0];
-        params.value.endDate = timeData[1];
+        params.value.startDate = timeData[0].split(' ')[0];
+        params.value.endDate = timeData[1].split(' ')[0];
         range.value = [];
         range.value[0] = timestampData[0];
         range.value[1] = timestampData[1];
@@ -69,9 +69,9 @@
     <n-space inline class="my-10">
         <n-form-item :label="$t('statistical_period')" label-placement="left" :show-feedback="false">
             <n-date-picker
+                class="w-280"
                 v-model:value="range"
-                type="datetimerange"
-                :default-time="['00:00:00', '23:59:59']"
+                type="daterange"
                 :start-placeholder="$t('start_date')"
                 :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRange" />

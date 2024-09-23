@@ -84,12 +84,6 @@
             width: 140,
         },
         {
-            title: t('phone_number'),
-            key: 'memberPhone',
-            align: 'center',
-            width: 140,
-        },
-        {
             title: t('third-party_member'),
             key: 'memberIdThird',
             align: 'center',
