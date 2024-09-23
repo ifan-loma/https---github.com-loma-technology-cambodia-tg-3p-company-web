@@ -1249,6 +1249,8 @@ const enlang = {
     Add_Sub_merchant: 'Add Sub-merchant',
     Edit_Sub_merchant: 'Edit Sub-merchant',
     Restricted_level: 'Restricted level',
+    logout: 'LoginOut',
+    confirm_logout: 'This operation will exit the system, whether to continue',
 };
 
 export { enlang };

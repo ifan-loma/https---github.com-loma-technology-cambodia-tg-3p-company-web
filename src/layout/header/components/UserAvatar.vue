@@ -28,7 +28,7 @@
         if (key === 'logout') {
             window.$dialog?.error({
                 content: t('confirm_logout') + '?',
-                title: t('prompt'),
+                title: t('tip'),
                 positiveText: t('confirm'),
                 negativeText: t('cancel'),
                 async onPositiveClick() {
