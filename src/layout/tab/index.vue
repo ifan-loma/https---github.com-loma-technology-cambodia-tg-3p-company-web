@@ -18,6 +18,7 @@
     import { ReloadButton, TabDetail } from './components';
 
     const route = useRoute();
+    const router = useRouter();
     const tab = useTabStore();
     const deviceInfo = useDeviceInfo();
 
@@ -40,6 +41,7 @@
     }
 
     function init() {
+        tab.initHomeTab('home', router);
         tab.iniTabStore(route);
     }
 

@@ -103,7 +103,7 @@
                 </n-input-number>
             </n-form-item>
             <n-form-item path="proxyRestrictionTiers" :label="t('agent_level')">
-                <n-input-number class="w-100%" :min="0" v-model:value="params.proxyRestrictionTiers" :placeholder="t('agent_level')" clearable />
+                <n-input-number class="w-100%" :min="1" v-model:value="params.proxyRestrictionTiers" :placeholder="t('agent_level')" clearable />
             </n-form-item>
             <n-form-item path="depositAmount" :label="t('deposit')">
                 <n-input-number

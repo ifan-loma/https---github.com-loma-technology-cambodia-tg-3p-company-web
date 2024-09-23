@@ -36,6 +36,11 @@
             key: 'quorum',
             align: 'center',
         },
+        {
+            title: t('number_of_invitations'),
+            key: 'invite',
+            align: 'center',
+        },
     ];
 
     //重置恢复初始化

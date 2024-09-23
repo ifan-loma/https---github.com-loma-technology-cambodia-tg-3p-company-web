@@ -51,7 +51,7 @@
             key: 'id',
             align: 'center',
             render(row: any) {
-                return props.gameVenueList.filter((item: any) => item.gameVenueCode === row.gameVenueCode)[0].gameVenueCode;
+                return props.gameVenueList.filter((item: any) => item.gameVenueCode === row.gameVenueCode)[0].gameVenueName;
             },
         },
         {
@@ -122,6 +122,7 @@
                         gameVenueCode: item.gameVenueCode,
                         rate: item.rate,
                         gameRebate: item.gameRebate,
+                        gameVenueId: item.gameVenueId,
                     })),
                 },
             });

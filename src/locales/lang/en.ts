@@ -571,7 +571,6 @@ const enlang = {
     maximum_number: 'Maximum number of direct subordinates for each agent',
     this_operation: 'This operation will delete this data, do you want to continue',
     payment_vendor_: 'Payment Vendor',
-    member_account_: 'Member Account',
     account_status_: 'Account Status',
     copy_successful: 'Copy successful',
     change_password: 'Change password',
@@ -914,7 +913,7 @@ const enlang = {
     payment_provider_code: 'Payment provider code',
     number_of_withdrawers: 'Number of withdrawers',
     number_of_withdrawals: 'Number of withdrawals',
-    number_of_invitations: 'Number of Invitations ≥',
+    number_of_invitations: 'Number of Invitations',
     please_enter_the_icon: 'Please enter the icon name',
     please_enter_the_bank: 'Please enter the bank name',
     please_select_deposit: 'Please select deposit type',
@@ -1241,6 +1240,14 @@ const enlang = {
     Overall_style: 'Overall style',
     Menu_background_color: 'Menu background color',
     Flowing_water: 'Flowing water',
+    Invited_person_account: 'Invited person account',
+    Invitation_time: 'Invitation time',
+    Award_mount: 'Award amount',
+    usertype: 'User Type',
+    you_sure_want: 'Determine the lifting list of IP',
+    Sub_merchant_name: 'Sub-merchant name',
+    Add_Sub_merchant: 'Add Sub-merchant',
+    Edit_Sub_merchant: 'Edit Sub-merchant',
 };
 
 export { enlang };

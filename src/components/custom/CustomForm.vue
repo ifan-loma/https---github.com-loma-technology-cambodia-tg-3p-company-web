@@ -1,6 +1,13 @@
 <script lang="ts" setup>
     import { type FormInst } from 'naive-ui';
 
+    interface Props {
+        labelWidth?: string;
+    }
+    const props = withDefaults(defineProps<Props>(), {
+        labelWidth: 'auto',
+    });
+
     interface Emits {
         (e: 'handle'): void;
     }
@@ -31,7 +38,7 @@
 </script>
 
 <template>
-    <n-form v-bind="$attrs" ref="formRef" label-placement="left" require-mark-placement="left" label-align="right">
+    <n-form v-bind="$attrs" ref="formRef" label-placement="left" require-mark-placement="left" label-align="right" :label-width="props.labelWidth">
         <slot></slot>
     </n-form>
 </template>

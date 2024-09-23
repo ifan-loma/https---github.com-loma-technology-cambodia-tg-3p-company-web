@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postfindWhiteListIps } from '@/api';
+    import { deleteWhiteList, queryWhiteList } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
@@ -8,12 +8,13 @@
     const { t } = useI18n();
 
     const params = ref({
-        pageNum: 1,
-        pageSize: 20,
-        filterType: 1,
-        filterName: '',
-        startTime: '',
-        endTime: '',
+        pageNum: 1, //Current page | 当前页
+        pageSize: 20, //Quantity per page | 每页条数
+        filterType: 1, //1 = ip address, 2 = last operator
+        filterName: '', //ip address/last operator
+        startTime: '', //start time = '2024-01-01'
+        endTime: '', //end time = '2024-01-02'
+        userType: 2,
     });
 
     const ipType = [
@@ -22,8 +23,19 @@
             value: 1,
         },
         {
-            label: t('updater'),
+            label: t('last_operator'),
             value: 2,
+        },
+    ];
+
+    const usertypeoptions = [
+        {
+            label: t('merchant'),
+            value: 2,
+        },
+        {
+            label: t('agent'),
+            value: 3,
         },
     ];
 
@@ -36,6 +48,7 @@
         resetLoading,
         pagination,
         curItemdetail,
+        handleMap,
         handleQuery,
         handleReset,
         handleShowModal,
@@ -43,7 +56,15 @@
         getData,
     } = useList({
         params,
-        queryMethod: postfindWhiteListIps,
+        queryMethod: queryWhiteList,
+        handleOptions: [
+            {
+                event: 'delete',
+                asyncFunction: deleteWhiteList,
+                text: t('you_sure_want'),
+                successText: t('operation_successful'),
+            },
+        ],
         rangeOptions: ['startTime', 'endTime'],
     });
 
@@ -52,11 +73,19 @@
             title: t('whitelist_ip'),
             key: 'ip',
             align: 'center',
-            fixed: 'left',
+        },
+
+        {
+            title: t('usertype'),
+            key: 'userType',
+            align: 'center',
+            render(row) {
+                return usertypeoptions.filter(v => v.value == row.userType)[0].label ?? '-';
+            },
         },
         {
-            title: t('update_time'),
-            key: 'updatedTime',
+            title: t('remarks'),
+            key: 'remark',
             align: 'center',
         },
         {
@@ -65,24 +94,42 @@
             align: 'center',
         },
         {
-            title: t('remarks_'),
-            key: 'remark',
+            title: t('update_time'),
+            key: 'updatedTime',
             align: 'center',
-            ellipsis: {
-                tooltip: true,
+        },
+        {
+            title: t('operation'),
+            key: 'index',
+            align: 'center',
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NSpace justify="center">
+                        <NButton type="primary" text onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
+                        </NButton>
+                        <NButton type="error" text onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete" /> }}
+                        </NButton>
+                    </NSpace>
+                );
             },
         },
     ];
 </script>
 
 <template>
-    <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
+    <CommonPage>
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.filterType" :options="ipType" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.filterName" />
+            </n-form-item>
+            <n-form-item :label="$t('usertype')" label-placement="left" :show-feedback="false">
+                <n-select class="w-180" v-model:value="params.userType" :options="usertypeoptions" />
             </n-form-item>
             <n-form-item :label="$t('update_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -93,23 +140,23 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button class="mr-2" color="#149f63" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" color="#ef9f1d" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('add_to_whitelist') }}
+                {{ $t('add') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

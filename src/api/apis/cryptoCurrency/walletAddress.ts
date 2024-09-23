@@ -23,6 +23,6 @@ export const deleteVirtualCoinWallet = (id: number) =>
 
 //查询虚拟币钱包设置有效下拉框数据
 export const queryCoinList = makeRequest({
-    url: PREFIX + 'VirtualCoin/selected',
-    method: 'post',
+    url: PREFIX + 'VirtualCoinWallet/selected',
+    method: 'get',
 });

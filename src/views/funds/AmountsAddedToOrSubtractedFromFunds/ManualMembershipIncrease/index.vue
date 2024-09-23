@@ -150,7 +150,7 @@
                     </template>
                     <div class="flex-col items-center">
                         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                            <n-form-item :label="$t('member_account_')" path="account">
+                            <n-form-item :label="$t('member_account')" path="account">
                                 <n-input v-model:value="params.account" :placeholder="$t('please_enter')" />
                             </n-form-item>
                             <n-form-item :label="$t('member_name')" path="name">

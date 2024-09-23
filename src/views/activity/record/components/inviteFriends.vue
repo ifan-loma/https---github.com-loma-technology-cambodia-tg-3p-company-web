@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { postactivityRecordsList } from '@/api';
+    import { queryInviteRecord } from '@/api';
     import { useList } from '@/hooks';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
@@ -8,39 +8,37 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        activeType: 8,
         memberAccount: '',
-        awardMatter: '',
         startDate: '',
         endDate: '',
     });
 
     const { dataList, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleReset, handleupdateRange, range } = useList({
         params,
-        queryMethod: postactivityRecordsList,
+        queryMethod: queryInviteRecord,
 
         rangeOptions: ['startDate', 'endDate'],
     });
 
     const columns: DataTableColumns = [
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
         },
         {
-            title: t('lottery_time'),
-            key: 'date',
+            title: t('Invited_person_account'),
+            key: 'inviteeAccount',
             align: 'center',
         },
         {
-            title: t('prize_type'),
-            key: 'awardMatter',
+            title: t('Invitation_time'),
+            key: 'inviteTime',
             align: 'center',
         },
         {
-            title: t('amount'),
-            key: 'awardAmount',
+            title: t('Award_mount'),
+            key: 'amount',
             align: 'center',
         },
     ];
@@ -48,11 +46,11 @@
 
 <template>
     <n-space inline class="mb-10">
-        <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account_')">
-            <CustomInput v-model:value="params.memberAccount" />
+        <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
+            <CustomInput v-model:value="params.memberAccount" :placeholder="$t('member_account')" />
         </n-form-item>
 
-        <n-form-item :label="$t('lottery_time')" label-placement="left" :show-feedback="false">
+        <n-form-item :label="$t('Invitation_time')" label-placement="left" :show-feedback="false">
             <n-date-picker
                 v-model:value="range"
                 type="datetimerange"

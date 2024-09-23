@@ -68,7 +68,7 @@
             width: 150,
         },
         {
-            title: t('member_account_'),
+            title: t('member_account'),
             key: 'account',
             align: 'center',
             width: 150,
@@ -219,7 +219,7 @@
             <n-form-item :label="$t('order_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.orderNumber" />
             </n-form-item>
-            <n-form-item :label="$t('member_account_')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('member_account')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberAccount" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">

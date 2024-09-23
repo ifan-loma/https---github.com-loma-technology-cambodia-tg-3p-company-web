@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-    import { postSaveIp } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { updateWhiteList } from '@/api';
+    import { useCustomForm, useCustomModal, useMerchantsList, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
 
     interface Props {
@@ -14,30 +14,53 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
+    const { merchantList } = useMerchantsList();
     const PARAMS = {
-        id: null,
-        ip: '',
-        remark: '',
+        id: undefined,
+        ip: '', //IP地址
+        isEnabled: 0, //状态
+        userType: 2, //用户类型
+        merchantId: undefined, //商户ID
+        remark: '', //备注
     };
 
     const { t } = useI18n();
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('add_whitelist')],
+        title: [t('add'), t('edit')],
     });
     const { formRef, submit } = useCustomForm();
     const { params, handleInit } = useParams(PARAMS, props);
 
+    const usertypeoptions = [
+        {
+            label: t('merchant'),
+            value: 2,
+        },
+        {
+            label: t('agent'),
+            value: 3,
+        },
+    ];
+
     const rules: FormRules = {
         ip: [
-            { required: true, message: t('please_enter_ip'), trigger: ['blur', 'input'] },
+            { required: true, message: t('IP地址不能为空'), trigger: ['blur', 'input'] },
             { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('ip_format'), trigger: 'blur' },
+        ],
+        merchantId: [
+            {
+                type: 'number',
+                required: true,
+                message: t('商户不能为空'),
+                trigger: ['change'],
+            },
         ],
     };
 
     const postData = async () => {
         setModalLoading(true);
         try {
-            await postSaveIp({ params: params.value });
+            await updateWhiteList({ params: params.value });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
@@ -49,10 +72,16 @@
 <template>
     <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('ip')" :required="true" path="ip">
+            <n-form-item :label="$t('usertype')" label-placement="left" required>
+                <n-select v-model:value="params.userType" :options="usertypeoptions" />
+            </n-form-item>
+            <n-form-item :label="$t('商户名称')" label-placement="left" path="merchantId" v-if="params.userType === 2">
+                <n-select v-model:value="params.merchantId" :options="merchantList" label-field="merchantName" value-field="id" />
+            </n-form-item>
+            <n-form-item :label="$t('IP')" :required="true" path="ip">
                 <CustomInput v-model:value="params.ip" :placeholder="$t('please_enter_ip')" />
             </n-form-item>
-            <n-form-item :label="$t('remarks_')">
+            <n-form-item :label="$t('remarks')">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remark"
