@@ -180,42 +180,19 @@
                     ],
                 },
                 betAmount: {
-                    value: h(
-                        'span',
-                        {
-                            style: {
-                                color: total.value.totalBetAmount > 0 ? '#ed1324' : 'green',
-                                fontWeight: 'bold',
-                                fontSize: '16px',
-                            },
-                        },
-                        total.value.totalBetAmount,
-                    ),
+                    value: h('span', total.value.betAmount),
                 },
-                effectiveBetAmount: {
-                    value: h(
-                        'span',
-                        {
-                            style: {
-                                color: total.value.totalEffectiveBetAmount > 0 ? '#ed1324' : 'green',
-                                fontWeight: 'bold',
-                                fontSize: '16px',
-                            },
-                        },
-                        total.value.totalEffectiveBetAmount,
-                    ),
-                },
+                effectiveBetAmount: { value: h('span', total.value.totalEffectiveBetAmount) },
                 lossWinAmount: {
                     value: h(
                         'span',
                         {
                             style: {
-                                color: total.value.totalLossWinAmount > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.lossWinAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
-                                fontSize: '16px',
                             },
                         },
-                        total.value.totalLossWinAmount,
+                        total.value.lossWinAmount,
                     ),
                 },
             },
