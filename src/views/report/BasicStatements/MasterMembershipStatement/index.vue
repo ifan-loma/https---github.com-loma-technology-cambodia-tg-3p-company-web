@@ -65,12 +65,12 @@
         },
         {
             title: t('number_of'),
-            key: 'betAmount',
+            key: 'betCount',
             align: 'center',
         },
         {
             title: t('betting_amount'),
-            key: 'betCount',
+            key: 'betAmount',
             align: 'center',
         },
         {
@@ -82,6 +82,18 @@
             title: t('user_wins'),
             key: 'userWinLossAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.userWinLossAmount > 0 ? 'success' : 'error'}>
+                        {{
+                            default: () => row.userWinLossAmount,
+                            icon: () => (
+                                <TheIcon icon={row.userWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('washing_amount'),
@@ -124,7 +136,18 @@
                 betAmount: { value: h('span', total.value.betAmount) },
                 betCount: { value: h('span', total.value.betCount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
-                userWinLossAmount: { value: h('span', total.value.userWinLossAmount) },
+                userWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.userWinLossAmount) > 0 ? 'green' : '#ed1324',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.userWinLossAmount,
+                    ),
+                },
                 washAmount: { value: h('span', total.value.washAmount) },
                 p2PCommissionAmount: { value: h('span', total.value.p2PCommissionAmount) },
                 withdrawalHandlingFee: { value: h('span', total.value.withdrawalHandlingFee) },
