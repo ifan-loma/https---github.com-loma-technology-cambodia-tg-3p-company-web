@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { exportMemberGeneralReportExport, postMemberGeneralReportPage } from '@/api';
+    import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
@@ -10,7 +10,7 @@
         pageNum: 1,
         pageSize: 20,
         memberId: 0,
-        vipLevel: 0,
+        vipLevel: '',
         memberAccount: '',
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
@@ -131,6 +131,21 @@
             },
         ];
     };
+
+    //获取vip等级列表
+    const levelList = ref<any[]>([]);
+    const getVipLevelList = async () => {
+        levelList.value = [];
+        try {
+            const { datas } = await getVipManageconfig();
+            levelList.value = datas.configurations;
+            levelList.value.unshift({
+                id: '',
+                vipLevelName: t('all'),
+            });
+        } catch (error) {}
+    };
+
     //重置恢复初始化
     const _handleReset = () => {
         handleReset();
@@ -154,6 +169,7 @@
 
     //初始化默认今日
     onMounted(() => {
+        getVipLevelList();
         range.value = [getToday().startTime, getToday().endTime];
     });
 </script>
@@ -162,10 +178,10 @@
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item :label="$t('member_account')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('please_enter')" />
+                <n-input v-model:value="params.memberAccount" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.userId" :placeholder="$t('please_enter')" />
+                <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
@@ -204,5 +220,3 @@
         <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
