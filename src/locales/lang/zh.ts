@@ -1248,6 +1248,14 @@ const zhlang = {
     Restricted_level: '限制层级',
     logout: '退出系统',
     confirm_logout: '此操作将退出系统，是否继续',
+    amount_cannot_empty: '金额不能为空',
+    remittant_cannot_empty: '汇款人不能为空',
+    voucher_cannot_empty: '凭证不能为空',
+    Up_and_down: '上下分',
+    recharge: '上分',
+    Withdrawal: '下分',
+    Remittant: '汇款人',
+    Remittance_voucher: '汇款凭证',
 };
 
 export { zhlang };

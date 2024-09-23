@@ -11,7 +11,16 @@
     import { useList } from '@/hooks';
     import { renderIcon } from '@/utils';
     import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { Details, codeClear, coding, createMember, resetLoginPassword, resetWithdrawalPassword, transferMember } from './components';
+    import {
+        Details,
+        codeClear,
+        coding,
+        createMember,
+        resetLoginPassword,
+        resetWithdrawalPassword,
+        transferMember,
+        upDownPoints,
+    } from './components';
 
     const { t } = useI18n();
 
@@ -155,6 +164,11 @@
 
     const options = [
         {
+            label: t('Up_and_down'),
+            key: 'UpDownPoints',
+            icon: renderIcon('fa6-solid:up-down'),
+        },
+        {
             label: t('betting_details'),
             key: 'coding',
             icon: renderIcon('ant-design:clear-outlined'),
@@ -187,6 +201,7 @@
     const memberId = ref(0);
     const codingShow = ref(false);
     const codeClearShow = ref(false);
+    const upDownPointsShow = ref(false);
 
     const handleSelect = (key: string | number, item?: any) => {
         curItemdetail.value = item ?? {};
@@ -196,6 +211,8 @@
             transferMemberShow.value = true;
         } else if (key === 'details') {
             detailsShow.value = true;
+        } else if (key === 'UpDownPoints') {
+            upDownPointsShow.value = true;
         } else if (key === 'coding') {
             codingShow.value = true;
         } else if (key === 'codeClear') {
@@ -378,5 +395,6 @@
         <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
         <coding v-model:show="codingShow" :curItemdetail="curItemdetail" @getData="getData" />
         <codeClear v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <upDownPoints v-model:show="upDownPointsShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
