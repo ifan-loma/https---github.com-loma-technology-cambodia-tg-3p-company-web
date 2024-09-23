@@ -4,6 +4,9 @@
     import { getToday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
 
+    defineOptions({
+        name: 'MasterMembershipStatement',
+    });
     const { t } = useI18n();
 
     const params = ref<any>({

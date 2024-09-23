@@ -3,6 +3,10 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
+    defineOptions({
+        name: 'DailyProfitAndLoss',
+    });
+
     const { t } = useI18n();
 
     const params = ref({

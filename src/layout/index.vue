@@ -5,7 +5,6 @@
     import SideBar from './sidebar/index.vue';
     import AppTab from './tab/index.vue';
     const themeStore = useThemeStore();
-    console.log(themeStore);
 </script>
 
 <template>

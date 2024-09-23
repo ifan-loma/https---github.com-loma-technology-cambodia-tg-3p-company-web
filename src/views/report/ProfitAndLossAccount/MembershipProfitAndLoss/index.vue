@@ -1,8 +1,12 @@
 <script lang="ts" setup>
     import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+
+    defineOptions({
+        name: 'MembershipProfitAndLoss',
+    });
     const { t } = useI18n();
 
     interface paramsType {

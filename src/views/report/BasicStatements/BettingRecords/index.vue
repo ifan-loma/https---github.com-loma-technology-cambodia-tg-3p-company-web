@@ -1,8 +1,13 @@
 <script lang="tsx" setup>
     import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+
+    defineOptions({
+        name: 'BettingRecords',
+    });
+
     const { t } = useI18n();
 
     const params = ref<any>({

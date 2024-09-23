@@ -41,7 +41,6 @@
     defineOptions({ name: 'ChromeTab' });
 
     const themeVars = useThemeVars();
-    console.log(themeVars);
 
     /** 填充颜色： [默认颜色, 暗黑主题颜色] */
     type FillColor = [string, string];

@@ -1,8 +1,12 @@
 <script lang="tsx" setup>
     import { exportActivityReportExport, postActivityReportPage } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+
+    defineOptions({
+        name: 'ActivityStatement',
+    });
 
     const { t } = useI18n();
 

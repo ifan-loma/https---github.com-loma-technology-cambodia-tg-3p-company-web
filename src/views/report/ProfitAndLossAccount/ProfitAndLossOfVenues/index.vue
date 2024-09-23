@@ -1,7 +1,11 @@
 <script lang="ts" setup>
     import { exportVenueProfitLossReport, postVenueProfitLossReport } from '@/api';
     import { useAllGameVenueList, useList } from '@/hooks';
-    import { getToday } from '~/src/utils';
+    import { getToday } from '@/utils';
+    defineOptions({
+        name: 'MembershipProfitAndLoss',
+    });
+
     const { t } = useI18n();
     const { gameVenueList } = useAllGameVenueList();
 
