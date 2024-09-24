@@ -109,7 +109,7 @@
                         autofocus
                         :placeholder="$t('account')"
                         :minlength="5"
-                        :maxlength="15"
+                        :maxlength="32"
                         @keydown.enter="handleLogin">
                         <template #prefix>
                             <TheIcon icon="ant-design:user-outlined" :size="18" />
