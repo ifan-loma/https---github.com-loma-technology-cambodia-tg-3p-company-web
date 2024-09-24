@@ -1,4 +1,6 @@
 <script lang="tsx" setup>
+    import { TheIcon } from '@/components/custom/index';
+    import { NButton, NSpace } from 'naive-ui';
     import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
@@ -33,6 +35,7 @@
         resetLoading,
         pagination,
         total,
+        subtotal,
         exportLoading,
         handleQuery,
         handleupdateRange,
@@ -44,6 +47,7 @@
         queryMethod: postMemberGeneralReportPage,
         rangeOptions: ['dateStart', 'dateEnd'],
         totalKey: 'memberGeneralReportSummaryVo',
+        subtotalKey: 'memberGeneralReportCurrencyVo',
         exportMethod: exportMemberGeneralReportExport,
     });
 
@@ -131,6 +135,32 @@
         return [
             {
                 memberAccount: { value: [h('span', t('subtotal'))] },
+                vipLevel: { value: h('span', subtotal.value.vipLevel) },
+                baseProxy: { value: h('span', subtotal.value.baseProxy) },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
+                userWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(subtotal.value.userWinLossAmount) > 0 ? 'green' : '#ed1324',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        subtotal.value.userWinLossAmount,
+                    ),
+                },
+                washAmount: { value: h('span', subtotal.value.washAmount) },
+                p2PCommissionAmount: { value: h('span', subtotal.value.p2PCommissionAmount) },
+                withdrawalHandlingFee: { value: h('span', subtotal.value.withdrawalHandlingFee) },
+                rechargeAmount: { value: h('span', subtotal.value.rechargeAmount) },
+                withdrawalAmount: { value: h('span', subtotal.value.withdrawalAmount) },
+                bonusAmount: { value: h('span', subtotal.value.bonusAmount) },
+            },
+            {
+                memberAccount: { value: [h('span', t('total_'))] },
                 vipLevel: { value: h('span', total.value.vipLevel) },
                 baseProxy: { value: h('span', total.value.baseProxy) },
                 betAmount: { value: h('span', total.value.betAmount) },

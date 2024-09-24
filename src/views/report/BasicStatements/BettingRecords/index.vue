@@ -163,24 +163,29 @@
     const summary = () => {
         return [
             {
-                memberId: {
+                memberAccount: {
                     value: [
                         h(
                             'span',
-                            {
-                                style: {
-                                    height: '80px',
-                                    color: '#ed1324',
-                                    fontWeight: 'bold',
-                                    fontSize: '16px',
-                                },
-                            },
+                            // {
+                            //     style: {
+                            //         height: '80px',
+                            //         color: '#ed1324',
+                            //         fontWeight: 'bold',
+                            //         fontSize: '16px',
+                            //     },
+                            // },
                             t('total_'),
                         ),
                     ],
                 },
+                memberIdThird: { value: h('span', '-') },
+                betNo: { value: h('span', '-') },
+                gameName: { value: h('span', '-') },
+                platformCode: { value: h('span', '-') },
+                betContent: { value: h('span', '-') },
                 betAmount: {
-                    value: h('span', total.value.betAmount),
+                    value: h('span', total.value.totalBetAmount),
                 },
                 effectiveBetAmount: { value: h('span', total.value.totalEffectiveBetAmount) },
                 lossWinAmount: {
@@ -188,11 +193,11 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.lossWinAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
                                 fontWeight: 'bold',
                             },
                         },
-                        total.value.lossWinAmount,
+                        total.value.totalLossWinAmount,
                     ),
                 },
             },
