@@ -5,7 +5,7 @@ const PREFIX = '/merchant-backend-center/';
 //分页查询虚拟币钱包设置
 export const getVirtualCoinList = makeRequest({
     url: PREFIX + 'VirtualCoin/page',
-    method: 'post',
+    method: 'get',
 });
 
 //新增或者编辑虚拟币钱包设置数据
