@@ -157,11 +157,6 @@
             width: 170,
         },
         {
-            title: t('remarks_'),
-            key: 'remarks',
-            align: 'center',
-        },
-        {
             title: t('operation'),
             key: '',
             align: 'center',
