@@ -22,7 +22,7 @@
     const PARAMS = {
         memberId: '', //会员ID
         type: 0, //0:上分，1：下分
-        chargeAmount: '', //上下分金额
+        chargeAmount: undefined, //上下分金额
         remitterName: '', //汇款人
         voucher: '', //凭证
         remark: '', //备注
