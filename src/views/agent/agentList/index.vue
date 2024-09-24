@@ -68,13 +68,13 @@
             title: t('superior_agent'),
             key: 'parentAgentName',
             align: 'center',
-            width: 120,
+            width: 160,
         },
         {
             title: t('agent_account'),
             key: 'agentAccount',
             align: 'center',
-            width: 120,
+            width: 160,
             fixed: 'left',
         },
 
