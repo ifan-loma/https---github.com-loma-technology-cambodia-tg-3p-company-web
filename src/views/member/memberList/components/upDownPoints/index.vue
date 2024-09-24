@@ -109,7 +109,7 @@
                 <n-form-item :label="$t('Remittance_voucher')" path="voucher">
                     <Customupload ref="CustomuploadRef" v-model:src="params.voucher" @finish="validate" :closevaliRatio="false" />
                 </n-form-item>
-                <n-form-item :label="$t('remarks_')" path="remark">
+                <n-form-item :label="$t('remark')" path="remark">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remark"

@@ -41,7 +41,7 @@
             <n-form-item :label="$t('amount')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-            <n-form-item :label="$t('remarks_')">
+            <n-form-item :label="$t('remark')">
                 {{ props.curItemdetail.recordRemark }}
             </n-form-item>
         </CustomForm>

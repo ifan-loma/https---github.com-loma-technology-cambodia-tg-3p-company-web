@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     // import { postSaveIp, putupdateIP } from '@/api';
 
     interface Props {
@@ -125,7 +125,7 @@
                     <n-form-item :label="$t('result_url')" path="resultUrl">
                         <n-input v-model:value="params.resultUrl" :placeholder="$t('please_enter')" />
                     </n-form-item>
-                    <n-form-item :label="$t('remarks_')">
+                    <n-form-item :label="$t('remark')">
                         <n-input
                             type="textarea"
                             v-model:value="params.remark"

@@ -52,7 +52,7 @@
             <n-form-item :label="$t('ip')" :required="true" path="ip">
                 <CustomInput v-model:value="params.ip" :placeholder="$t('ip')" />
             </n-form-item>
-            <n-form-item :label="$t('remarks_')">
+            <n-form-item :label="$t('remark')">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remark"

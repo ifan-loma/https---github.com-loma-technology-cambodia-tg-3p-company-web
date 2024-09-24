@@ -117,7 +117,7 @@ const zhlang = {
     the_new: '新密码与旧密码不能相同',
     the_old: '旧密码必须包含 5 至 15 个字母和数字的组合',
     confirm_: '确定',
-    remarks_: '备注',
+    remark: '备注',
     deposit_: '存款',
     event_id: '活动id',
     location: '位置',

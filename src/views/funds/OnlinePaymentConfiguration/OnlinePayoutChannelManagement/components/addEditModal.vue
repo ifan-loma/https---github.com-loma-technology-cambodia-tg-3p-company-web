@@ -168,7 +168,7 @@
                 <span class="w-10% text-center">~</span>
                 <n-input-number class="w-45%" v-model:value="params.singleMaxAmount" :min="0" :showButton="false" :precision="2" />
             </n-form-item>
-            <n-form-item :label="$t('remarks_')">
+            <n-form-item :label="$t('remark')">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.remark"

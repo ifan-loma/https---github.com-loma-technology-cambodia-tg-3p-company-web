@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace } from 'naive-ui';
-    import mockData from './mockData';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { PassModal, RejectModal } from './components';
+    import mockData from './mockData';
 
     const { t } = useI18n();
     const route = useRoute();
@@ -108,7 +108,7 @@
             width: 100,
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'remark',
             align: 'center',
             width: 100,

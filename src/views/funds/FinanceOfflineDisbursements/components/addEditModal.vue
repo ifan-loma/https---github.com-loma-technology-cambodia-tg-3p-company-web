@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     // import { putupdateIP } from '@/api';
 
     interface Props {
@@ -70,7 +70,7 @@
                     </n-space>
                 </n-radio-group>
             </n-form-item>
-            <n-form-item :label="$t('remarks_')">
+            <n-form-item :label="$t('remark')">
                 <n-input
                     type="textarea"
                     v-model:value="params.remark"

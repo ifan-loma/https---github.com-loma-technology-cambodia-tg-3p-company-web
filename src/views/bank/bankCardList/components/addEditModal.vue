@@ -230,7 +230,7 @@
                     </n-space>
                 </n-form-item>
 
-                <n-form-item label-placement="top" label-align="left" :label="$t('remarks_')">
+                <n-form-item label-placement="top" label-align="left" :label="$t('remark')">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remarks"

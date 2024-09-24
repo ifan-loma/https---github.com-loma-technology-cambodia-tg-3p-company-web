@@ -65,7 +65,7 @@
             <n-form-item :label="$t('review_status')">
                 <n-select v-model:value="params.auditStatus" :options="statusList" />
             </n-form-item>
-            <n-form-item :label="$t('remarks_')" path="remarks">
+            <n-form-item :label="$t('remark')" path="remarks">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.recordRemark"
