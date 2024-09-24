@@ -726,7 +726,7 @@ const zhlang = {
     'platform_win/loss': '平台输赢',
     basic_information: '基本信息',
     agent_affiliation: '代理归属',
-    betting_clearance: '打码清理',
+    betting_clearance: '打码清零',
     no_data_available: '暂无数据',
     sms_configuration: '短信配置',
     number_of_members: '会员人数',

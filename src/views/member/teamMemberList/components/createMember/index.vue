@@ -2,6 +2,7 @@
     import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
+    import { getLocal } from '~/src/utils';
     import memberInfo from './memberInfo/index.vue';
 
     interface Emits {
@@ -113,7 +114,9 @@
         return (
             <div class="flex items-center">
                 <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
-                <div class="w-100 truncate">{{ default: () => option.countryCnName }}</div>
+                <div class="w-100 truncate">
+                    {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
+                </div>
             </div>
         );
     };
@@ -151,7 +154,7 @@
                     </n-input-group>
                 </n-form-item>
                 <n-form-item :label="$t('referrer_account')" path="recommender">
-                    <CustomInput v-model:value="params.recommender" :disabled="params.id" :placeholder="$t('referrer_account')" />
+                    <CustomInput v-model:value="params.recommender" :disabled="params.id ? true : false" :placeholder="$t('referrer_account')" />
                 </n-form-item>
             </CustomForm>
         </CustomModal>
