@@ -67,7 +67,7 @@
             align: 'center',
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'remark',
             align: 'center',
         },

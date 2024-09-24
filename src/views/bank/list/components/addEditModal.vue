@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import type { FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
     import { createBankChannelSetting, updateBankChannelSetting } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -89,7 +89,7 @@
                     {{ $t('image_size') }}
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('remarks_')" path="bankRemarks">
+            <n-form-item :label="$t('remark')" path="bankRemarks">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.bankRemarks"

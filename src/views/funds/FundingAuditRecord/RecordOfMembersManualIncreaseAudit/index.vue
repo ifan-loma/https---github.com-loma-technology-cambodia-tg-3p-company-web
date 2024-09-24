@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSpace, NText } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
     import { postfindBlackListIps } from '@/api';
+    import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList, useLoading } from '@/hooks';
+    import { NButton, NSpace, NText, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -164,7 +164,7 @@
             },
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'remark',
             align: 'center',
             width: 150,

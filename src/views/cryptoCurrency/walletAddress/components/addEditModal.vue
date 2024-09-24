@@ -115,7 +115,7 @@
                 <n-form-item :label="$t('sort')" path="sort">
                     <n-input-number v-model:value="params.sort" :min="1" :placeholder="$t('sort')" />
                 </n-form-item>
-                <n-form-item :label="$t('remarks_')">
+                <n-form-item :label="$t('remark')">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remarks"
