@@ -3,6 +3,7 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
 
     defineOptions({
         name: 'MembershipProfitAndLoss',
@@ -123,11 +124,19 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : 'error'}>
+                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : row.betWinLossAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.betWinLossAmount,
                             icon: () => (
-                                <TheIcon icon={row.betWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                <TheIcon
+                                    icon={
+                                        row.betWinLossAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.betWinLossAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
                             ),
                         }}
                     </NButton>
@@ -150,10 +159,16 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.netAmount > 0 ? 'success' : 'error'}>
+                    <NButton text type={row.netAmount > 0 ? 'success' : row.netAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.netAmount,
-                            icon: () => <TheIcon icon={row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : row.netAmount < 0 ? 'ant-design:arrow-down-outlined' : ''
+                                    }
+                                />
+                            ),
                         }}
                     </NButton>
                 );
@@ -179,7 +194,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : Number(total.value.betWinLossAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
@@ -193,7 +208,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.netAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
@@ -213,7 +228,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : Number(total.value.betWinLossAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
@@ -227,7 +242,7 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.netAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },

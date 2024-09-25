@@ -149,13 +149,35 @@ export function getMonth(): any {
  */
 export function getLastMonth(): any {
     const now = dayjs();
-    const startDate = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
+    const startDate = now.subtract(-1, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD HH:mm:ss');
     const startDateWithoutTime = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD');
     const endDateWithoutTime = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD');
     const startTime = now.add(-1, 'month').startOf('month').valueOf();
     const endTime = now.add(-1, 'month').endOf('month').valueOf();
 
+    return {
+        startDate,
+        endDate,
+        startTime,
+        endTime,
+        startDateWithoutTime,
+        endDateWithoutTime,
+    };
+}
+
+/**
+ * @description: 最近三个月
+ * @return {*}
+ */
+export function getLastThreeMonths(): any {
+    const now = dayjs();
+    const startDate = now.add(-2, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
+    const endDate = now.add(0, 'month').endOf('month').format('YYYY-MM-DD HH:mm:ss');
+    const startDateWithoutTime = now.add(-2, 'month').startOf('month').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD');
+    const startTime = now.add(-2, 'month').startOf('month').valueOf();
+    const endTime = now.add(-1, 'month').endOf('month').valueOf();
     return {
         startDate,
         endDate,
