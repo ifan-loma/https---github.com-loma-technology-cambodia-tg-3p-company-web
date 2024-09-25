@@ -280,7 +280,7 @@
                         </n-space>
                     </n-checkbox-group>
                 </n-form-item>
-                <n-form-item :label="$t('remarks_')" path="applicationNotes" label-placement="top" label-align="left">
+                <n-form-item :label="$t('remark')" path="applicationNotes" label-placement="top" label-align="left">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.applicationNotes"

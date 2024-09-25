@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postauditOrderById } from '@/api';
-    import { useCustomModal, useParams, useCustomForm, useLoading } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -86,7 +86,7 @@
             <n-form-item :label="$t('amount')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-            <n-form-item :label="$t('remarks_')" :required="true" path="remarks">
+            <n-form-item :label="$t('remark')" :required="true" path="remarks">
                 <CustomInput
                     type="textarea"
                     v-model:value="params.recordRemark"

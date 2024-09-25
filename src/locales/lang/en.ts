@@ -117,7 +117,7 @@ const enlang = {
     the_new: 'The new password cannot be the same as the old password',
     the_old: 'The old password must contain a combination of 5 to 15 letters and numbers',
     confirm_: 'Confirm',
-    remarks_: 'Remarks',
+    remark: 'remark',
     deposit_: 'Deposit',
     event_id: 'Event ID',
     location: 'Location',

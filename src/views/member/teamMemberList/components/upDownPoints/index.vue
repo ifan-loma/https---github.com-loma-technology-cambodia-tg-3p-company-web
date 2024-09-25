@@ -22,7 +22,7 @@
     const PARAMS = {
         memberId: '', //会员ID
         type: 0, //0:上分，1：下分
-        chargeAmount: '', //上下分金额
+        chargeAmount: undefined, //上下分金额
         remitterName: '', //汇款人
         voucher: '', //凭证
         remark: '', //备注
@@ -109,7 +109,7 @@
                 <n-form-item :label="$t('Remittance_voucher')" path="voucher">
                     <Customupload ref="CustomuploadRef" v-model:src="params.voucher" @finish="validate" />
                 </n-form-item>
-                <n-form-item :label="$t('remarks_')" path="remark">
+                <n-form-item :label="$t('remark')" path="remark">
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remark"

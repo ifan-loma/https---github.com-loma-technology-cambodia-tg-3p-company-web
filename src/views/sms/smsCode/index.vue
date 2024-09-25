@@ -73,7 +73,7 @@
             },
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'errorMsg',
             align: 'center',
             render(row: any) {

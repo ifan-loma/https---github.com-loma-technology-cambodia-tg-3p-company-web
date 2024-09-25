@@ -158,7 +158,7 @@
             align: 'center',
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'recordRemark',
             align: 'center',
             width: 150,
