@@ -47,18 +47,12 @@
         },
     ];
 
-    const interval = ref<any>(null);
     watch(
         () => props.show,
         o => {
             if (o) {
                 params.value.userId = props.curItemdetail.userId;
                 getData();
-                interval.value = setInterval(function () {
-                    getData();
-                }, 3000);
-            } else {
-                clearInterval(interval.value);
             }
         },
     );

@@ -30,6 +30,7 @@
             title: t('order_number'),
             key: 'orderNo',
             align: 'center',
+            width: 220,
         },
         {
             title: t('transaction_type'),
