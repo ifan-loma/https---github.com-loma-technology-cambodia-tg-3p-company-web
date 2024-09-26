@@ -106,14 +106,16 @@ body {
     .n-data-table-tr {
         &:nth-last-child(2).n-data-table-tr--summary {
             position: sticky;
-            bottom  : 33px;
+            bottom  : 44px;
             z-index : 2;
+            height  : 44px;
         }
 
         &:nth-last-child(1).n-data-table-tr--summary {
             position: sticky;
             bottom  : 0;
             z-index : 2;
+            height  : 44px;
         }
     }
 }

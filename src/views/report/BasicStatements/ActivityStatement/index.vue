@@ -1,8 +1,12 @@
 <script lang="tsx" setup>
     import { exportActivityReportExport, postActivityReportPage } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { type DataTableColumns } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+
+    defineOptions({
+        name: 'ActivityStatement',
+    });
 
     const { t } = useI18n();
 
@@ -114,6 +118,11 @@
         getData();
     };
 
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
@@ -130,7 +139,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

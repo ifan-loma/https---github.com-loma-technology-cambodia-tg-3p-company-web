@@ -30,6 +30,7 @@
             title: t('order_number'),
             key: 'orderNo',
             align: 'center',
+            width: 220,
         },
         {
             title: t('transaction_type'),
@@ -42,10 +43,14 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.amount > 0 ? 'success' : 'error'}>
+                    <NButton text type={row.amount > 0 ? 'success' : row.amount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.amount,
-                            icon: () => <TheIcon icon={row.amount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />,
+                            icon: () => (
+                                <TheIcon
+                                    icon={row.amount > 0 ? 'ant-design:arrow-up-outlined' : row.amount < 0 ? 'ant-design:arrow-down-outlined' : ''}
+                                />
+                            ),
                         }}
                     </NButton>
                 );
@@ -67,7 +72,7 @@
             align: 'center',
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'remark',
             align: 'center',
         },

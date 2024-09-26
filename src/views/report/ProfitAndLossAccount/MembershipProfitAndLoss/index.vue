@@ -1,8 +1,13 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
-    import { getToday } from '~/src/utils';
+    import { TheIcon } from '~/src/components/custom';
+
+    defineOptions({
+        name: 'MembershipProfitAndLoss',
+    });
     const { t } = useI18n();
 
     interface paramsType {
@@ -117,6 +122,26 @@
             title: t('betting_profit'),
             key: 'betWinLossAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : row.betWinLossAmount < 0 ? 'error' : ''}>
+                        {{
+                            default: () => row.betWinLossAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.betWinLossAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.betWinLossAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('rebate_amount'),
@@ -132,6 +157,22 @@
             title: t('net_profit'),
             key: 'netAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.netAmount > 0 ? 'success' : row.netAmount < 0 ? 'error' : ''}>
+                        {{
+                            default: () => row.netAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : row.netAmount < 0 ? 'ant-design:arrow-down-outlined' : ''
+                                    }
+                                />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
     ];
 
@@ -148,10 +189,32 @@
                 discountAmount: { value: h('span', subtotal.value.discountAmount) },
                 betAmount: { value: h('span', subtotal.value.betAmount) },
                 betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
-                betWinLossAmount: { value: h('span', subtotal.value.betWinLossAmount) },
+                betWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : Number(total.value.betWinLossAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.betWinLossAmount,
+                    ),
+                },
                 backAmount: { value: h('span', subtotal.value.backAmount) },
                 otherAmount: { value: h('span', subtotal.value.otherAmount) },
-                netAmount: { value: h('span', subtotal.value.netAmount) },
+                netAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.netAmount,
+                    ),
+                },
             },
             {
                 memberName: { value: [h('span', t('total_'))] },
@@ -160,10 +223,32 @@
                 discountAmount: { value: h('span', total.value.discountAmount) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
-                betWinLossAmount: { value: h('span', total.value.betWinLossAmount) },
+                betWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : Number(total.value.betWinLossAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.betWinLossAmount,
+                    ),
+                },
                 backAmount: { value: h('span', total.value.backAmount) },
                 otherAmount: { value: h('span', total.value.otherAmount) },
-                netAmount: { value: h('span', total.value.netAmount) },
+                netAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.netAmount,
+                    ),
+                },
             },
         ];
     };
@@ -186,6 +271,11 @@
         range.value[0] = timestampData[0];
         range.value[1] = timestampData[1];
         getData();
+    };
+
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
     };
 
     //初始化默认今日
@@ -236,7 +326,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>

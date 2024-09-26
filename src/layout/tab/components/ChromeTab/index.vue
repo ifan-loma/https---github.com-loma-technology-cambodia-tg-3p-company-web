@@ -9,8 +9,8 @@
                 :dark-mode="theme.darkMode"
                 :is-active="isActive"
                 :is-hover="isHover"
-                :primary-color="themeVars.bodyColor"
-                :bg-color="[themeVars.bodyColor, themeVars.bodyColor]"
+                :primary-color="themeVars.tabColor"
+                :bg-color="[themeVars.tabColor, themeVars.tabColor]"
                 :hover-bg-color="[themeVars.hoverColor, themeVars.hoverColor]"
                 :mix-color="[themeVars.hoverColor, themeVars.hoverColor]"
                 :mix-ratio="mixRatio" />
@@ -145,7 +145,7 @@
                         opacity: 0,
                     }),
                     c('&--dark', {
-                        backgroundColor: 'rgba(255,255,255,0.9) !important',
+                        backgroundColor: 'rgba(255,255,255,0.2) !important',
                     }),
                 ],
             ),

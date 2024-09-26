@@ -22,6 +22,7 @@ export function initThemeSettings(): Theme.Setting {
     const otherColor = themeSetting.otherColor;
     const primaryColor = '#409EFF';
     const menuBgColor = '#041527';
+
     return { isMobile, darkMode, sider, header, tab, primaryColor, otherColor, settingSlider, menuBgColor };
 }
 
@@ -29,7 +30,6 @@ export function initThemeSettings(): Theme.Setting {
 export function getNaiveThemeOverrides(colors: Record<ColorType, string>): GlobalThemeOverrides {
     const { primary, info, success, warning, error } = colors;
 
-    console.log(colors);
     const themeColors = getThemeColors([
         ['primary', primary],
         ['info', info],

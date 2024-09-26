@@ -222,11 +222,9 @@ export const useTabStore = defineStore('tab-store', {
                 }
             }
 
-            if (!tabs.length) {
-                const hasHome = getIndexInTabRoutesByRouteName(tabs, this.homeTab.name as string) > -1;
-                if (!hasHome && this.homeTab.name === 'home') {
-                    tabs.unshift(this.homeTab);
-                }
+            const hasHome = getIndexInTabRoutesByRouteName(tabs, this.homeTab.name as string) > -1;
+            if (!hasHome && this.homeTab.name === 'home') {
+                tabs.unshift(this.homeTab);
             }
             this.tabs = tabs;
             this.setActiveTab(currentRoute.fullPath);

@@ -42,6 +42,7 @@ export * from './apis/member/memberList/details/promotionData';
 export * from './apis/member/memberList/details/thirdPartyFundDetails';
 export * from './apis/member/memberList/details/vipLevelRecord';
 export * from './apis/member/memberList/transferMember';
+export * from './apis/member/memberList/upDownPoints';
 export * from './apis/member/renrenAgent';
 export * from './apis/member/thirdPartyAccount';
 
@@ -53,3 +54,4 @@ export * from './apis/bank/list';
 
 export * from './apis/cryptoCurrency/list';
 export * from './apis/cryptoCurrency/walletAddress';
+export * from './apis/cms';

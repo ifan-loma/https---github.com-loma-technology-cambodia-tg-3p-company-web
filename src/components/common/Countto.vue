@@ -2,8 +2,8 @@
     <span>{{ value }}</span>
 </template>
 <script lang="ts" setup>
-    import { computed, onMounted, ref, watch, watchEffect } from 'vue';
     import { TransitionPresets, useTransition } from '@vueuse/core';
+    import { computed, onMounted, ref, watch, watchEffect } from 'vue';
 
     function isNumber<T extends number>(data: T | unknown): data is T {
         return Object.prototype.toString.call(data) === '[object Number]';
@@ -113,5 +113,3 @@
         }
     });
 </script>
-
-<style scoped></style>

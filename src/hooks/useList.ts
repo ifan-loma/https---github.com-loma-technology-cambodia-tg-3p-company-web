@@ -86,12 +86,12 @@ export default function useList<T, k, U = any>({
             if (params.value.pageNum) {
                 //分页
                 if (subtotalKey) {
-                    subtotal.value = datas[subtotalKey];
+                    subtotal.value = datas[subtotalKey] || {};
                 }
                 if (totalKey) {
                     dataList.value = datas.pageResult.data;
                     pagination.itemCount = datas.pageResult.count;
-                    total.value = datas[totalKey];
+                    total.value = datas[totalKey] || {};
                 } else {
                     dataList.value = datas.data ? datas.data : [];
                     pagination.itemCount = datas ? datas.count : 0;

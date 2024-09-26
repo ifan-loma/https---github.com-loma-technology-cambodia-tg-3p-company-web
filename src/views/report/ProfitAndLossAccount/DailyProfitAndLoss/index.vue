@@ -1,8 +1,14 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { exportMemberDailyProfitLossExport, postMemberDailyProfitLossPage } from '@/api';
+    import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
+
+    defineOptions({
+        name: 'DailyProfitAndLoss',
+    });
+
     const { t } = useI18n();
 
     const params = ref({
@@ -78,14 +84,50 @@
             align: 'center',
         },
         {
-            title: t('投注盈亏'),
+            title: t('betting_profit'),
             key: 'betWinLossAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : row.betWinLossAmount < 0 ? 'error' : ''}>
+                        {{
+                            default: () => row.betWinLossAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.betWinLossAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.betWinLossAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('net_profit'),
             key: 'netAmount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={row.netAmount > 0 ? 'success' : row.netAmount < 0 ? 'error' : ''}>
+                        {{
+                            default: () => row.netAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : row.netAmount < 0 ? 'ant-design:arrow-down-outlined' : ''
+                                    }
+                                />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
     ];
 
@@ -105,14 +147,25 @@
                         'span',
                         {
                             style: {
-                                color: Number(subtotal.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : 'red',
                                 fontWeight: 'bold',
                             },
                         },
-                        subtotal.value.betWinLossAmount,
+                        total.value.betWinLossAmount,
                     ),
                 },
-                netAmount: { value: h('span', subtotal.value.netAmount) },
+                netAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.netAmount,
+                    ),
+                },
             },
             {
                 dateTimeDay: { value: [h('span', t('total_'))] },
@@ -128,14 +181,25 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.betWinLossAmount) > 0 ? '#ed1324' : 'green',
+                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : Number(total.value.betWinLossAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
                         total.value.betWinLossAmount,
                     ),
                 },
-                netAmount: { value: h('span', total.value.netAmount) },
+                netAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.netAmount,
+                    ),
+                },
             },
         ];
     };
@@ -161,6 +225,11 @@
         getData();
     };
 
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
@@ -177,7 +246,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
@@ -210,5 +279,3 @@
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

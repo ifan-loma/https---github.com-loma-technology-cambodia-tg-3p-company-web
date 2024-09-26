@@ -75,7 +75,7 @@
     //代理模型切换
     const proxyModeTypeChange = () => {
         params.value.commissionRatio = 0;
-        params.value.proxyRestrictionTiers = params.value.proxyModeType.toString() === '0' ? 3 : 0;
+        params.value.proxyRestrictionTiers = params.value.proxyModeType.toString() === '0' ? 3 : 3;
     };
 </script>
 
@@ -102,8 +102,8 @@
                     <template #suffix>%</template>
                 </n-input-number>
             </n-form-item>
-            <n-form-item path="proxyRestrictionTiers" :label="t('agent_level')">
-                <n-input-number class="w-100%" :min="1" v-model:value="params.proxyRestrictionTiers" :placeholder="t('agent_level')" clearable />
+            <n-form-item path="proxyRestrictionTiers" :label="t('Restricted_level')">
+                <n-input-number class="w-100%" :min="1" v-model:value="params.proxyRestrictionTiers" :placeholder="t('Restricted_level')" clearable />
             </n-form-item>
             <n-form-item path="depositAmount" :label="t('deposit')">
                 <n-input-number

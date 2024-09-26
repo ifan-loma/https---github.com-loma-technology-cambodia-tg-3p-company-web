@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { useCustomModal, useCustomForm } from '@/hooks';
+    import { useCustomForm, useCustomModal } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -31,7 +31,7 @@
             <n-form-item :label="$t('amount')">
                 {{ props.curItemdetail.changeAmount }}
             </n-form-item>
-            <n-form-item :label="$t('remarks_')" :required="true" path="remarks">
+            <n-form-item :label="$t('remark')" :required="true" path="remarks">
                 {{ props.curItemdetail.recordRemark }}
             </n-form-item>
         </CustomForm>

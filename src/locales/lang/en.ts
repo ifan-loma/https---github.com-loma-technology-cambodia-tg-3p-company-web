@@ -117,7 +117,7 @@ const enlang = {
     the_new: 'The new password cannot be the same as the old password',
     the_old: 'The old password must contain a combination of 5 to 15 letters and numbers',
     confirm_: 'Confirm',
-    remarks_: 'Remarks',
+    remark: 'remark',
     deposit_: 'Deposit',
     event_id: 'Event ID',
     location: 'Location',
@@ -1248,6 +1248,19 @@ const enlang = {
     Sub_merchant_name: 'Sub-merchant name',
     Add_Sub_merchant: 'Add Sub-merchant',
     Edit_Sub_merchant: 'Edit Sub-merchant',
+    Restricted_level: 'Restricted level',
+    logout: 'LoginOut',
+    confirm_logout: 'This operation will exit the system, whether to continue',
+    amount_cannot_empty: 'The amount cannot be empty',
+    remittant_cannot_empty: 'The remittant cannot be empty',
+    voucher_cannot_empty: 'The voucher cannot be empty',
+    Up_and_down: 'Up and down points',
+    recharge: 'recharge',
+    Withdrawal: 'Withdrawal',
+    Remittant: 'Remittant',
+    Remittance_voucher: 'Remittance voucher',
+    Effective_invitation_number: 'Effective invitation number',
+    Agent_Name: 'Agent Name',
 };
 
 export { enlang };

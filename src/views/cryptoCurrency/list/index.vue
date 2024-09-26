@@ -56,7 +56,7 @@
             },
         },
         {
-            title: t('remarks_'),
+            title: t('remark'),
             key: 'remarks',
             align: 'center',
         },

@@ -3,6 +3,7 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
+
     const { t } = useI18n();
 
     const params = ref<any>({
@@ -107,6 +108,7 @@
                 takeCount: { value: h('span', subtotal.value.takeCount) },
                 takeBigCount: { value: h('span', subtotal.value.takeBigCount) },
                 takeBigAmount: { value: h('span', subtotal.value.takeBigAmount) },
+                takeTotalAmount: { value: h('span', subtotal.value.takeTotalAmount) },
                 depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
             },
             {
@@ -146,6 +148,11 @@
         getData();
     };
 
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
@@ -162,7 +169,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
