@@ -58,6 +58,10 @@
         range.value[1] = timestampData[1];
         getData();
     };
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
 
     //初始化默认今日
     onMounted(() => {
@@ -74,7 +78,7 @@
                 type="daterange"
                 :start-placeholder="$t('start_date')"
                 :end-placeholder="$t('end_date')"
-                @update:formatted-value="handleupdateRange" />
+                @update:formatted-value="_handleupdateRange" />
         </n-form-item>
 
         <n-button type="primary" @click="handleQuery" :loading="searchLoading">
