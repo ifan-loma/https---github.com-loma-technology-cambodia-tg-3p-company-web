@@ -6,7 +6,7 @@
     import AppTab from './tab/index.vue';
     const themeStore = useThemeStore();
 
-    window.addEventListener('resize', e => {
+    window.addEventListener('resize', (e: any) => {
         themeStore.setCollapsed(e.currentTarget.innerWidth < 998);
     });
 </script>
