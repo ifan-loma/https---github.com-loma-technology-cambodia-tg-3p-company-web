@@ -5,7 +5,7 @@
 </script>
 <script lang="ts" setup>
     import { queryMerchantHomePage } from '@/api';
-    import { getMonth, getToday, getYesterday } from '@/utils';
+    import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
     import dayjs from 'dayjs';
 
     interface DateType {
@@ -295,8 +295,8 @@
             params.value.searchStartTime = getMonth().startDate;
             params.value.searchEndTime = getMonth().endDate;
         } else if (item.value === 6) {
-            params.value.searchStartTime = '';
-            params.value.searchEndTime = '';
+            params.value.searchStartTime = getLastThreeMonths().startDate;
+            params.value.searchEndTime = getLastThreeMonths().endDate;
         }
         await getData();
         item.loading = false;

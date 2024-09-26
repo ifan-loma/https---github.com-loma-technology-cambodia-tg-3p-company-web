@@ -108,6 +108,7 @@
                 takeCount: { value: h('span', subtotal.value.takeCount) },
                 takeBigCount: { value: h('span', subtotal.value.takeBigCount) },
                 takeBigAmount: { value: h('span', subtotal.value.takeBigAmount) },
+                takeTotalAmount: { value: h('span', subtotal.value.takeTotalAmount) },
                 depositTakeDiffAmount: { value: h('span', subtotal.value.depositTakeDiffAmount) },
             },
             {
