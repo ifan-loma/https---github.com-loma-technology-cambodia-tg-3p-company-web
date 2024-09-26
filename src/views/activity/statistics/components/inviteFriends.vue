@@ -41,6 +41,11 @@
             key: 'invite',
             align: 'center',
         },
+        {
+            title: t('Effective_invitation_number'),
+            key: 'inviteValidity',
+            align: 'center',
+        },
     ];
 
     //重置恢复初始化

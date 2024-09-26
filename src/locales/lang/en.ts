@@ -1259,6 +1259,8 @@ const enlang = {
     Withdrawal: 'Withdrawal',
     Remittant: 'Remittant',
     Remittance_voucher: 'Remittance voucher',
+    Effective_invitation_number: 'Effective invitation number',
+    Agent_Name: 'Agent Name',
 };
 
 export { enlang };
