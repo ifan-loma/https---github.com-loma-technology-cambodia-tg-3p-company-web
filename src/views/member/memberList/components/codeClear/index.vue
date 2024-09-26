@@ -52,7 +52,7 @@
         () => props.show,
         o => {
             if (o) {
-                params.value.userId = props.curItemdetail.memberId;
+                params.value.userId = props.curItemdetail.userId;
                 getData();
                 interval.value = setInterval(function () {
                     getData();

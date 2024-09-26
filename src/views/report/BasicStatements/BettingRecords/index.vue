@@ -1,5 +1,6 @@
 <script lang="tsx" setup>
     import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
+    import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
@@ -139,6 +140,26 @@
             key: 'lossWinAmount',
             align: 'center',
             width: 140,
+            render(row: any) {
+                return (
+                    <NButton text type={row.lossWinAmount > 0 ? 'success' : row.lossWinAmount < 0 ? 'error' : ''}>
+                        {{
+                            default: () => row.lossWinAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.lossWinAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.lossWinAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
+                            ),
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('status'),
@@ -185,6 +206,7 @@
     //重置恢复初始化
     const _handleReset = () => {
         handleReset();
+        params.value.venueCode = gameVenueList.value && gameVenueList.value[0].gameVenueCode;
         range.value = [getToday().startTime, getToday().endTime];
         params.value.dateStart = getToday().startDate;
         params.value.dateEnd = getToday().endDate;
@@ -213,6 +235,12 @@
             console.error(err);
         }
     };
+
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
@@ -253,7 +281,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
