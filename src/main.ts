@@ -23,7 +23,9 @@ async function setupApp() {
     const app = createApp(App);
 
     setupStore(app);
+
     app.use(MotionPlugin);
+
     setupI18n(app);
 
     setupNaiveDiscreteApi();
