@@ -2,6 +2,8 @@
     import { exportVenueProfitLossReport, postVenueProfitLossReport } from '@/api';
     import { useAllGameVenueList, useList } from '@/hooks';
     import { getToday } from '@/utils';
+    import { NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
     defineOptions({
         name: 'MembershipProfitAndLoss',
     });
@@ -9,22 +11,10 @@
     const { t } = useI18n();
     const { gameVenueList } = useAllGameVenueList();
 
-    interface paramsType {
-        pageNum: number;
-        pageSize: number;
-        venueId: number;
-        gameCategoryId: number;
-        dateStart: string;
-        dateEnd: string;
-        merchantId: number;
-    }
-
-    interface responseType {}
-
-    const params = ref<any>({
+    const params = ref({
         pageNum: 1,
         pageSize: 20,
-        venueId: null,
+        venueCode: null,
         gameCategoryId: null,
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
@@ -45,17 +35,13 @@
         subtotal,
         total,
         exportLoading,
-    } = useList<paramsType, responseType>({
+    } = useList({
         params,
         queryMethod: postVenueProfitLossReport,
         rangeOptions: ['dateStart', 'dateEnd'],
         subtotalKey: 'companyVenueWinCurrentVo',
         totalKey: 'companyVenueWinManyVo',
         exportMethod: exportVenueProfitLossReport,
-    });
-
-    const _gameVenueList = computed(() => {
-        return gameVenueList.value.filter(item => item.gameCategoryId == params.value.gameCategoryId);
     });
 
     const columns = [
@@ -95,11 +81,19 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.totalLossWinAmount > 0 ? 'success' : 'error'}>
+                    <NButton text type={row.totalLossWinAmount > 0 ? 'success' : row.totalLossWinAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.totalLossWinAmount,
                             icon: () => (
-                                <TheIcon icon={row.totalLossWinAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                <TheIcon
+                                    icon={
+                                        row.totalLossWinAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.totalLossWinAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
                             ),
                         }}
                     </NButton>
@@ -107,8 +101,23 @@
             },
         },
         {
-            title: t('venue_fee'),
-            key: 'venueFeeLossAmount',
+            title: t('三方费率') + '(%)',
+            key: 'thirdPlatFree',
+            align: 'center',
+        },
+        {
+            title: t('三方平台费'),
+            key: 'thirdPlatAmount',
+            align: 'center',
+        },
+        {
+            title: t('商户费率') + '(%)',
+            key: 'merchantPlatFree',
+            align: 'center',
+        },
+        {
+            title: t('商户平台费 '),
+            key: 'merchantPlatAmount',
             align: 'center',
         },
     ];
@@ -117,7 +126,6 @@
         return [
             {
                 venueName: { value: [h('span', t('subtotal'))] },
-                gameCategoryNameCn: { value: h('span', '-') },
                 betCount: { value: h('span', subtotal.value.betCount) },
                 bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
                 betTotalAmount: { value: h('span', subtotal.value.betTotalAmount) },
@@ -127,18 +135,18 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : Number(total.value.totalLossWinAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
                         total.value.totalLossWinAmount,
                     ),
                 },
-                venueFeeLossAmount: { value: h('span', subtotal.value.venueFeeLossAmount) },
+                thirdPlatAmount: { value: h('span', subtotal.value.thirdPlatAmount) },
+                merchantPlatAmount: { value: h('span', subtotal.value.merchantPlatAmount) },
             },
             {
                 venueName: { value: [h('span', t('total_'))] },
-                gameCategoryNameCn: { value: h('span', '-') },
                 betCount: { value: h('span', total.value.betCount) },
                 bettorNumber: { value: h('span', total.value.bettorNumber) },
                 betTotalAmount: { value: h('span', total.value.betTotalAmount) },
@@ -148,14 +156,15 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : Number(total.value.totalLossWinAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
                         total.value.totalLossWinAmount,
                     ),
                 },
-                venueFeeLossAmount: { value: h('span', total.value.venueFeeLossAmount) },
+                thirdPlatAmount: { value: h('span', subtotal.value.thirdPlatAmount) },
+                merchantPlatAmount: { value: h('span', subtotal.value.merchantPlatAmount) },
             },
         ];
     };
@@ -200,11 +209,11 @@
             </n-form-item>
             <n-form-item :label="$t('venue_name')" path="name" :show-feedback="false" label-placement="left">
                 <n-select
-                    v-model:value="params.venueId"
+                    v-model:value="params.venueCode"
                     class="w-180"
-                    :options="_gameVenueList"
-                    label-field="gameVenueNameCn"
-                    value-field="gameVenueId" />
+                    :options="gameVenueList"
+                    label-field="gameVenueName"
+                    value-field="gameVenueCode" />
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>

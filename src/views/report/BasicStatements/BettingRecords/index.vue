@@ -163,37 +163,15 @@
     const summary = () => {
         return [
             {
-                memberAccount: {
-                    value: [
-                        h(
-                            'span',
-                            // {
-                            //     style: {
-                            //         height: '80px',
-                            //         color: '#ed1324',
-                            //         fontWeight: 'bold',
-                            //         fontSize: '16px',
-                            //     },
-                            // },
-                            t('total_'),
-                        ),
-                    ],
-                },
-                memberIdThird: { value: h('span', '-') },
-                betNo: { value: h('span', '-') },
-                gameName: { value: h('span', '-') },
-                platformCode: { value: h('span', '-') },
-                betContent: { value: h('span', '-') },
-                betAmount: {
-                    value: h('span', total.value.totalBetAmount),
-                },
+                memberAccount: { value: [h('span', t('total_'))] },
+                betAmount: { value: h('span', total.value.totalBetAmount) },
                 effectiveBetAmount: { value: h('span', total.value.totalEffectiveBetAmount) },
                 lossWinAmount: {
                     value: h(
                         'span',
                         {
                             style: {
-                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : '#ed1324',
+                                color: Number(total.value.totalLossWinAmount) > 0 ? 'green' : Number(total.value.totalLossWinAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
