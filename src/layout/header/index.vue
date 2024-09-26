@@ -1,5 +1,4 @@
 <script setup lang="ts">
-    import ToggleLang from './components/ToggleLang.vue';
     import BreadCrumb from './components/BreadCrumb.vue';
     import FullScreen from './components/FullScreen.vue';
     import MenuCollapse from './components/MenuCollapse.vue';
