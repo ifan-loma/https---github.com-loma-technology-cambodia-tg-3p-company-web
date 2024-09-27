@@ -1256,6 +1256,8 @@ const zhlang = {
     Withdrawal: '下分',
     Remittant: '汇款人',
     Remittance_voucher: '汇款凭证',
+    Effective_invitation_number: '有效邀请人数',
+    Agent_Name: '代理名称',
 };
 
 export { zhlang };

@@ -5,24 +5,14 @@ import type { Composer } from 'vue-i18n';
 import { useLangStore } from '@/store';
 import { createI18n } from 'vue-i18n';
 
-import { getLocal } from '@/utils';
+// import { getLocal } from '@/utils';
 
 import { enlang } from './lang/en';
 import { zhlang } from './lang/zh';
 
 // import { getTanslateMessages } from '@/api';
 
-const getInitLanguage = () => {
-    const lang = getLocal('language') as string;
-
-    if (lang) {
-        return lang;
-    }
-
-    return 'zh-CN';
-};
-
-const initLang = getInitLanguage();
+const initLang = 'zh-CN';
 
 export let i18n: ReturnType<typeof createI18n>;
 

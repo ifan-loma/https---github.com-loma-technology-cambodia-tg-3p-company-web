@@ -189,6 +189,11 @@
         getData();
     };
 
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
@@ -205,7 +210,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-form-item :label="$t('venue_name')" path="name" :show-feedback="false" label-placement="left">
                 <n-select

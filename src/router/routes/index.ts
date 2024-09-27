@@ -1,4 +1,4 @@
-import type { RouteModule, RouteType, RoutesType } from '~/types/router';
+import type { RouteType, RoutesType } from '~/types/router';
 
 export const basicRoutes: RoutesType = [
     {
@@ -10,14 +10,13 @@ export const basicRoutes: RoutesType = [
             title: '404',
         },
     },
-
     {
         name: 'Login',
         path: '/login',
         component: () => import('@/views/login/index.vue'),
         isHidden: true,
         meta: {
-            title: 'login_page',
+            title: '登录页',
         },
     },
 ];
@@ -25,7 +24,7 @@ export const basicRoutes: RoutesType = [
 export const NOT_FOUND_ROUTE: RouteType = {
     name: 'NotFound',
     path: '/:pathMatch(.*)*',
-    redirect: '/404',
+    redirect: '/home',
     isHidden: true,
 };
 
@@ -34,12 +33,3 @@ export const EMPTY_ROUTE: RouteType = {
     path: '/:pathMatch(.*)*',
     component: () => {},
 };
-
-const modules = import.meta.glob('@/views/**/route.ts', { eager: true }) as RouteModule;
-
-const asyncRoutes: RoutesType = [];
-Object.keys(modules).forEach(key => {
-    asyncRoutes.push(modules[key].default);
-});
-
-export { asyncRoutes };

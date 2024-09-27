@@ -10,14 +10,17 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        memberId: '', //会员ID - Member ID
         checkValue: '', //IP地址 - IP Address
+        startDateTime: '',
+        endDateTime: '',
     });
 
-    const { curItemdetail, tableLoading, pagination, searchLoading, handleQuery, dataList, handleReset, resetLoading } = useList({
-        params,
-        queryMethod: memberCheckByIp,
-    });
+    const { curItemdetail, tableLoading, range, pagination, handleupdateRange, searchLoading, handleQuery, dataList, handleReset, resetLoading } =
+        useList({
+            params,
+            queryMethod: memberCheckByIp,
+            rangeOptions: ['startDateTime', 'endDateTime'],
+        });
 
     const detailsShow = ref(false);
 
@@ -78,11 +81,17 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('member_id')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberId" :placeholder="$t('member_id')" />
-            </n-form-item>
             <n-form-item :label="$t('ip_address')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.checkValue" :placeholder="$t('ip_address')" />
+            </n-form-item>
+            <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
+                <n-date-picker
+                    v-model:value="range"
+                    type="datetimerange"
+                    :default-time="['00:00:00', '23:59:59']"
+                    :start-placeholder="$t('start_date')"
+                    :end-placeholder="$t('end_date')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
                 <template #icon>

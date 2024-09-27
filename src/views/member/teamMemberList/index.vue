@@ -72,6 +72,12 @@
             width: 180,
         },
         {
+            title: t('Agent_Name'),
+            key: 'agentAccName',
+            align: 'center',
+            width: 180,
+        },
+        {
             title: t('referrer_account'),
             key: 'recommender',
             align: 'center',

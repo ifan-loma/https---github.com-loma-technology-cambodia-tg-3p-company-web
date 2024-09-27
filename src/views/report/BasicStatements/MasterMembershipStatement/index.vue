@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
-    import { TheIcon } from '@/components/custom/index';
-    import { NButton, NSpace } from 'naive-ui';
     import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { type DataTableColumns } from 'naive-ui';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     defineOptions({
         name: 'MasterMembershipStatement',
@@ -223,6 +222,11 @@
         getData();
     };
 
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
     //初始化默认今日
     onMounted(() => {
         getVipLevelList();
@@ -247,7 +251,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
