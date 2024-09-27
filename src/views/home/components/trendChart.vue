@@ -213,11 +213,18 @@
         });
         for (let i in datas.rechargeAmountMap) {
             betlineOptions.value.xAxis?.[0].data.push(i);
-            betlineOptions.value.series?.[0].data.push(datas.rechargeAmountMap[i]);
+            betlineOptions.value.series?.[0].data.push(datas.addMemberCountMap[i]);
+
+            betlineOptions.value.series?.[1].data.push(datas.betAmountMap[i]);
+
+            betlineOptions.value.series?.[2].data.push(datas.platWinLossAmountMap[i]);
+
+            betlineOptions.value.series?.[3].data.push(datas.rechargeAmountMap[i]);
         }
     };
 
     onMounted(() => {
+        params.value.searchEndTime = dayjs(searchEndTime.value).format('YYYY-MM-DD');
         getData();
     });
 

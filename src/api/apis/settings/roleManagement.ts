@@ -4,7 +4,7 @@ const PREFIX = '/merchant-backend-center/';
 
 export const getRolesList = makeRequest<Request_API.pageType<Request_API.roleResult[]>>({
     url: PREFIX + 'roles',
-    method: 'get',
+    method: 'post',
 });
 
 export const deleteRoleById = (id: number) =>
