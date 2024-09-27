@@ -41,6 +41,7 @@
         subtotalKey: 'companyVenueWinCurrentVo',
         totalKey: 'companyVenueWinManyVo',
         exportMethod: exportVenueProfitLossReport,
+        isInit: false,
     });
 
     const columns = [
@@ -205,6 +206,7 @@
             const { datas } = await queryMerchantGameCode();
             gameVenueList.value = datas;
             params.value.venueCode = datas && datas[0].gameVenueCode;
+            getData();
         } catch (err) {
             console.error(err);
         }
