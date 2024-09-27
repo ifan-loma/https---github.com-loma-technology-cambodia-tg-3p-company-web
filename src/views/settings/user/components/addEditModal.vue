@@ -118,7 +118,7 @@
                 </n-form-item>
             </template>
             <n-form-item :label="$t('role')" path="roleId">
-                <n-select v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="id" />
+                <n-select v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="roleId" />
             </n-form-item>
             <n-form-item :label="$t('status')" path="isEnabled">
                 <n-radio-group v-model:value="params.isEnabled">

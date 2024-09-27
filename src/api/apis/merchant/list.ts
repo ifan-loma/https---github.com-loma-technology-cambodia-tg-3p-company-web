@@ -41,7 +41,7 @@ export const getfindMerchantCompleteData = (id: number) => {
 };
 
 //获取角色下拉
-export const getrolesDropDownBox = makeRequest<any, any>({
+export const getrolesDropDownBox = makeRequest({
     url: PREFIX + 'roles/rolesDropDownBox',
     method: 'post',
 });

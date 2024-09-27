@@ -1196,6 +1196,12 @@ const enlang = {
     菜单管理: 'Menu Management',
     角色管理: 'Role Management',
     账户管理: 'Account Management',
+    银行管理: 'Bank management',
+    虚拟币管理: 'Virtual currency management',
+    银行列表: 'Bank list',
+    收款银行卡: 'Receipt bank card',
+    虚拟币列表: 'Virtual currency list',
+    钱包地址: 'Wallet address',
     VIP_level_name: 'VIP level name',
     This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue',
     Display_area: 'Display area',
@@ -1261,6 +1267,12 @@ const enlang = {
     Remittance_voucher: 'Remittance voucher',
     Effective_invitation_number: 'Effective invitation number',
     Agent_Name: 'Agent Name',
+    New_virtual_currency: 'New virtual currency',
+    Edit_virtual_currency: 'Edit virtual currency',
+    The_name_of_the_virtual_currency_cannot_be_empty: 'The name of the virtual currency cannot be empty',
+    The_virtual_currency_icon_cannot_be_empty: 'The virtual currency icon cannot be empty',
+    The_status_of_virtual_currency_cannot_be_empty: 'The status of virtual currency cannot be empty',
+    Virtual_currency_icon: 'Virtual currency icon',
 };
 
 export { enlang };

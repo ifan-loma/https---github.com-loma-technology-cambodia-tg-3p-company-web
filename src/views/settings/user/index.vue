@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import {
-        getfindRolesForMerchantId,
         getfindUsers,
+        getrolesDropDownBox,
         postReset2FA,
         postTurnonoff2FA,
         postbatchReset2FA,
@@ -264,12 +264,14 @@
         }) as DialogReactive;
     };
 
-    const _getRoleList = async () => {
-        const { datas } = await getfindRolesForMerchantId();
-        roleListData.value = datas.data;
+    const getRoleList = async () => {
+        const { datas } = await getrolesDropDownBox({ params: { idType: 1 } });
+        roleListData.value = datas ?? [];
     };
 
-    _getRoleList();
+    onMounted(() => {
+        getRoleList();
+    });
 </script>
 
 <template>
@@ -280,7 +282,7 @@
                     <n-select class="!w-120" v-model:value="params.status" :options="accountStatus" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('role')">
-                    <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="id" />
+                    <n-select class="w-180" v-model:value="params.roleId" :options="roleListData" label-field="roleName" value-field="roleId" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('user_account')">
                     <CustomInput class="!w-150" type="text" v-model:value="params.userName" />

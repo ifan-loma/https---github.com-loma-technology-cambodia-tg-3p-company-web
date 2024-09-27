@@ -2,11 +2,6 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
-export const getfindRolesForMerchantId = makeRequest({
-    url: PREFIX + 'roles',
-    method: 'get',
-});
-
 export const getfindUsers = makeRequest<Request_API.pageType<Request_API.roleResult[]>, Request_API.roleResultParams>({
     url: PREFIX + 'merchant/users/findMerchantUsers',
     method: 'get',

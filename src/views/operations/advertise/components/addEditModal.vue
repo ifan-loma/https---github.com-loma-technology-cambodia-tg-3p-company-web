@@ -132,7 +132,11 @@
         generateParams();
         await handleRedirectType(params.value.redirectTypeId);
         params.value.isRedirect = props.curItemdetail.isRedirect;
-        params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId) ? Number(params.value.redirectUrl) : props.curItemdetail.redirectUrl;
+        console.log(props.curItemdetail);
+        params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId)
+            ? Number(props.curItemdetail.redirectUrl)
+            : props.curItemdetail.redirectUrl;
+
         params.value.timeLimitType === 1
             ? (range.value = [props.curItemdetail.addedTime, props.curItemdetail.removedTime])
             : (range_addedTime.value = props.curItemdetail.addedTime);
@@ -148,8 +152,10 @@
                 const { datas } = await postqueryactivitiesList({ params: {} });
                 optionList.value = datas ? datas.data : [];
                 optionList.value.forEach((item: any) => {
-                    item.activeName = item.activityNames?.find(i => i.language === locale.value).detail;
+                    item.activeName = item.activityNames?.find((i: any) => i.language === locale.value).detail;
                 });
+
+                console.log(optionList.value);
             } finally {
                 setLoading(false);
             }
@@ -205,7 +211,7 @@
 <template>
     <n-drawer v-model:show="showModal" width="1000">
         <n-drawer-content :title="title" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" :label-width="locale === 'zh_CN' ? '' : 150">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" :label-width="locale === 'zh_CN' ? '' : '150'">
                 <n-form-item :label="$t('carousel_name')" path="carouselName">
                     <CustomInput v-model:value="params.carouselName" :placeholder="$t('carousel_name')" :maxlength="20" />
                 </n-form-item>

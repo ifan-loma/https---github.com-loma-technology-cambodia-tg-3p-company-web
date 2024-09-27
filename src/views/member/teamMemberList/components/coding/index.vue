@@ -46,7 +46,7 @@
         },
         {
             title: t('completed_turnover'),
-            key: 'remainingBetAmount',
+            key: 'completeBetAmount',
             align: 'center',
         },
         {
