@@ -207,6 +207,9 @@
 
         if (betlineOptions.value.series) {
             betlineOptions.value.series[0].data = [];
+            betlineOptions.value.series[1].data = [];
+            betlineOptions.value.series[2].data = [];
+            betlineOptions.value.series[3].data = [];
         }
         const { datas } = await queryMerchantHomeDataTrend({
             params: params.value,
