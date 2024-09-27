@@ -98,7 +98,7 @@
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>
-                {{ $t('新增虚拟币') }}
+                {{ $t('New_virtual_currency') }}
             </n-button>
         </n-space>
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />

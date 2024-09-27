@@ -25,7 +25,7 @@
     const { t } = useI18n();
 
     const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('新增虚拟币'), t('编辑虚拟币')],
+        title: [t('New_virtual_currency'), t('Edit_virtual_currency')],
     });
 
     const { formRef, submit, validate } = useCustomForm();
@@ -37,14 +37,14 @@
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('虚拟币名称不能为空'),
+                message: t('The_name_of_the_virtual_currency_cannot_be_empty'),
             },
         ],
         virtualCoinIcon: [
             {
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('虚拟币图标不能为空'),
+                message: t('The_virtual_currency_icon_cannot_be_empty'),
             },
         ],
         isEnabled: [
@@ -52,7 +52,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['change'],
-                message: t('虚拟币状态不能为空'),
+                message: t('The_status_of_virtual_currency_cannot_be_empty'),
             },
         ],
     };
@@ -78,23 +78,23 @@
     };
 </script>
 <template>
-    <CustomModal v-model:show="showModal" class="w-500" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item :label="$t('虚拟币名称')" path="coinName">
-                <CustomInput v-model:value="params.coinName" :placeholder="$t('please_enter_the_bank')" />
+    <CustomModal v-model:show="showModal" class="w-400" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
+        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
+            <n-form-item :label="$t('Virtual_currency_name')" path="coinName">
+                <CustomInput v-model:value="params.coinName" :placeholder="$t('Virtual_currency_name')" />
             </n-form-item>
-            <n-form-item :label="$t('虚拟币图标')" path="virtualCoinIcon">
+            <n-form-item :label="$t('Virtual_currency_icon')" path="virtualCoinIcon">
                 <Customupload v-model:src="params.virtualCoinIcon" @finish="validate" />
                 <div class="text-12 color-#d03030">
                     {{ $t('please_upload_an_image') }}
                     {{ $t('image_size') }}
                 </div>
             </n-form-item>
-            <n-form-item :label="$t('status')" path="isEnabled">
+            <n-form-item :label="$t('status')" path="isEnabled" label-placement="left">
                 <n-radio-group v-model:value="params.isEnabled">
                     <n-space>
-                        <n-radio :value="1" :label="$t('启用')"></n-radio>
-                        <n-radio :value="0" :label="$t('禁用')"></n-radio>
+                        <n-radio :value="1" :label="$t('enable')"></n-radio>
+                        <n-radio :value="0" :label="$t('disable')"></n-radio>
                     </n-space>
                 </n-radio-group>
             </n-form-item>

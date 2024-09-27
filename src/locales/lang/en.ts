@@ -1267,6 +1267,12 @@ const enlang = {
     Remittance_voucher: 'Remittance voucher',
     Effective_invitation_number: 'Effective invitation number',
     Agent_Name: 'Agent Name',
+    New_virtual_currency: 'New virtual currency',
+    Edit_virtual_currency: 'Edit virtual currency',
+    The_name_of_the_virtual_currency_cannot_be_empty: 'The name of the virtual currency cannot be empty',
+    The_virtual_currency_icon_cannot_be_empty: 'The virtual currency icon cannot be empty',
+    The_status_of_virtual_currency_cannot_be_empty: 'The status of virtual currency cannot be empty',
+    Virtual_currency_icon: 'Virtual currency icon',
 };
 
 export { enlang };

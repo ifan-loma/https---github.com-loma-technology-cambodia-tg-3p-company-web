@@ -1264,6 +1264,12 @@ const zhlang = {
     Remittance_voucher: '汇款凭证',
     Effective_invitation_number: '有效邀请人数',
     Agent_Name: '代理名称',
+    New_virtual_currency: '新增虚拟币',
+    Edit_virtual_currency: '编辑虚拟币',
+    The_name_of_the_virtual_currency_cannot_be_empty: '虚拟币名称不能为空',
+    The_virtual_currency_icon_cannot_be_empty: '虚拟币图标不能为空',
+    The_status_of_virtual_currency_cannot_be_empty: '虚拟币状态不能为空',
+    Virtual_currency_icon: '虚拟币图标',
 };
 
 export { zhlang };
