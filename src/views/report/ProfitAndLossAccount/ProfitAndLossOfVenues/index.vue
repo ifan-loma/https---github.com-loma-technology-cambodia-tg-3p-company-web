@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
-    import { exportVenueProfitLossReport, postVenueProfitLossReport } from '@/api';
-    import { useAllGameVenueList, useList } from '@/hooks';
+    import { exportVenueProfitLossReport, postVenueProfitLossReport, queryMerchantGameCode } from '@/api';
+    import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
@@ -9,7 +9,6 @@
     });
 
     const { t } = useI18n();
-    const { gameVenueList } = useAllGameVenueList();
 
     const params = ref({
         pageNum: 1,
@@ -197,7 +196,19 @@
     //初始化默认今日
     onMounted(() => {
         range.value = [getToday().startTime, getToday().endTime];
+        getGameVenueCodeList();
     });
+
+    const gameVenueList = ref<any[]>([]);
+    const getGameVenueCodeList = async () => {
+        try {
+            const { datas } = await queryMerchantGameCode();
+            gameVenueList.value = datas;
+            params.value.venueCode = datas && datas[0].gameVenueCode;
+        } catch (err) {
+            console.error(err);
+        }
+    };
 </script>
 
 <template>

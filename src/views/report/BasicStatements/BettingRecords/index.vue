@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { exportBetRecordReportExport, postBetRecordPage, queryGameVenueCode } from '@/api';
+    import { exportBetRecordReportExport, postBetRecordPage, queryMerchantGameCode } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
@@ -228,7 +228,7 @@
     const gameVenueList = ref<any[]>([]);
     const getGameVenueCodeList = async () => {
         try {
-            const { datas } = await queryGameVenueCode();
+            const { datas } = await queryMerchantGameCode();
             gameVenueList.value = datas;
             params.value.venueCode = datas && datas[0].gameVenueCode;
         } catch (err) {
@@ -263,7 +263,7 @@
             <n-form-item :label="t('venue_name')" label-placement="left" :show-feedback="false">
                 <n-select
                     v-model:value="params.venueCode"
-                    label-field="gameVenueCode"
+                    label-field="gameVenueName"
                     value-field="gameVenueCode"
                     :options="gameVenueList"
                     class="w-160" />
