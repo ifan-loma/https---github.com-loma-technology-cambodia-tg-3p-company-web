@@ -74,7 +74,6 @@
     };
 
     const handleInit = () => {
-        console.log(props.curItemdetail);
         props.curItemdetail.id ? generateParams() : handleInitParams();
     };
 </script>

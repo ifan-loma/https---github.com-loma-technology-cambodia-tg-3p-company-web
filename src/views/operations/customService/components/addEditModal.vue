@@ -23,7 +23,7 @@
         serviceAccount: '',
         serviceLink: '',
         isEnabled: true,
-        status: 0,
+        status: true,
         logo: '',
         id: null,
     };
@@ -75,6 +75,7 @@
     const postData = async () => {
         setModalLoading(true);
         try {
+            params.value.status = props.curItemdetail.isEnabled;
             await postSaveUpdateCustomerService({ params: params.value });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
@@ -86,7 +87,6 @@
 
     const handleParams = () => {
         generateParams();
-        params.value.status = Number(props.curItemdetail.status);
     };
 
     const handleInit = () => {
