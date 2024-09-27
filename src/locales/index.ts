@@ -1,3 +1,11 @@
+/*
+ * @Author: your name
+ * @Date: 2024-03-01 12:02:38
+ * @LastEditors: your name
+ * @LastEditTime: 2024-06-12 18:52:32
+ * @Description:
+ * @FilePath: \kk-h5-vue\src\locales\index.ts
+ */
 import type { App } from 'vue';
 
 import type { Composer } from 'vue-i18n';
@@ -5,14 +13,26 @@ import type { Composer } from 'vue-i18n';
 import { useLangStore } from '@/store';
 import { createI18n } from 'vue-i18n';
 
-// import { getLocal } from '@/utils';
+import { getLocal } from '@/utils';
 
 import { enlang } from './lang/en';
 import { zhlang } from './lang/zh';
 
 // import { getTanslateMessages } from '@/api';
 
-const initLang = 'zh-CN';
+const getInitLanguage = () => {
+    const Nav_Lang = navigator.language as string;
+
+    const lang = getLocal('language') as string;
+
+    if (lang) {
+        return lang;
+    }
+
+    return Nav_Lang || 'zh-CN';
+};
+
+const initLang = getInitLanguage();
 
 export let i18n: ReturnType<typeof createI18n>;
 
@@ -22,8 +42,6 @@ const initPageLang = () => {
         fallbackLocale: 'zh-CN',
         globalInjection: true,
         warnHtmlMessage: false,
-        fallbackWarn: false,
-        missingWarn: false,
         messages: {
             'zh-CN': zhlang,
             'en-US': enlang,
