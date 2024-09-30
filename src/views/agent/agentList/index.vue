@@ -1,9 +1,10 @@
 <script lang="tsx" setup>
     import { queryNextAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList, usePermission } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
+    import { renderIcon } from '@/utils';
+    import { DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
     import { Edit, agentInfo, password, transfer } from './components';
 
     const { hasPermission } = usePermission();
@@ -61,7 +62,6 @@
             key: 'parentAgentName',
             align: 'center',
             width: 160,
-            fixed: 'left',
         },
         {
             title: t('agent_account'),
@@ -157,32 +157,30 @@
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            loading={row.loading}
-                            auth="agent:agentList:edit"
-                            onClick={() => handleShowModal(row)}
-                        />
-                        <IconButton
-                            text={t('reset_password')}
-                            icon="mdi:password-reset"
-                            type="primary"
-                            loading={row.loading}
-                            auth="agent:agentList:edit"
-                            onClick={() => resetPassword(row)}
-                        />
-                        <IconButton
-                            text={t('transfer_agent')}
-                            icon="solar:square-transfer-horizontal-linear"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => transferAgent(row)}
-                        />
+                        <NButton text type="primary" loading={row.loading} onClick={() => handleSelect('editOrAdd', row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NDropdown size="small" trigger="click" options={options} onSelect={(key: number | string) => handleSelect(key, row)}>
+                            <NButton size="small" text type="primary" class="ml-3 mt-[2px]">
+                                {{ default: () => '', icon: () => <TheIcon icon="ep:more-filled" /> }}
+                            </NButton>
+                        </NDropdown>
                     </NSpace>
                 );
             },
+        },
+    ];
+
+    const options = [
+        {
+            label: t('reset_password'),
+            key: 'resetPassword',
+            icon: renderIcon('mdi:password-reset'),
+        },
+        {
+            label: t('transfer_agent'),
+            key: 'transferAgent',
+            icon: renderIcon('solar:square-transfer-horizontal-linear'),
         },
     ];
 
@@ -226,6 +224,16 @@
             curItemdetail.value = {};
         }
         showModel.value = true;
+    };
+
+    const handleSelect = (key: string | number, item?: any) => {
+        if (key === 'editOrAdd') {
+            handleShowModal(item);
+        } else if (key === 'resetPassword') {
+            resetPassword(item);
+        } else if (key === 'transferAgent') {
+            transferAgent(item);
+        }
     };
 
     const agentList = (datas: any) => {
@@ -455,13 +463,13 @@
                 <div class="cus-scroll-y wh-full flex-col px-15">
                     <n-space inline class="mb-10">
                         <n-form-item :label="$t('superior_agent')" label-placement="left" :show-feedback="false" class="mb-15">
-                            <n-input type="text" v-model:value="params.parentAgentUserName" :placeholder="$t('superior_agent')" />
+                            <n-input type="text" v-model:value="params.parentAgentUserName" :placeholder="$t('superior_agent')" class="w-140!" />
                         </n-form-item>
                         <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false" class="mb-15">
-                            <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('agent_account')" />
+                            <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('agent_account')" class="w-140!" />
                         </n-form-item>
                         <n-form-item :label="$t('agent_status')" label-placement="left" :show-feedback="false">
-                            <n-select class="w-120" v-model:value="params.agentStatus" :options="AGENTSTATUS" />
+                            <n-select class="w-140" v-model:value="params.agentStatus" :options="AGENTSTATUS" />
                         </n-form-item>
                         <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                             <n-date-picker
@@ -484,13 +492,15 @@
                             </template>
                             {{ $t('reset') }}
                         </n-button>
-                        <n-button type="info" @click="handleShowModal()" v-auth="'agent:agentList:add'">
+                    </n-space>
+                    <div class="mb-2 w-100% flex justify-end">
+                        <n-button type="info" @click="handleSelect('editOrAdd')" v-auth="'agent:agentList:add'">
                             <template #icon>
-                                <TheIcon icon="ant-design:plus-circle-outlined" />
+                                <TheIcon icon="ep:plus" />
                             </template>
                             {{ $t('add_new_agent') }}
                         </n-button>
-                    </n-space>
+                    </div>
                     <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList"></CustomdataTable>
                     <Edit
                         v-model:show="showModel"
