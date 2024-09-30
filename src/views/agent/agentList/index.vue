@@ -4,7 +4,6 @@
     import { useList, usePermission } from '@/hooks';
     import { useUserStore } from '@/store';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
-    import { Edit, agentInfo, password, transfer } from './components';
     const { hasPermission } = usePermission();
     const userStore = useUserStore();
     const { t } = useI18n();
@@ -55,6 +54,13 @@
     });
 
     const columns: DataTableColumns<any> = [
+        {
+            title: t('superior_agent'),
+            key: 'parentAgentName',
+            align: 'center',
+            width: 160,
+            fixed: 'left',
+        },
         {
             title: t('agent_account'),
             key: 'agentAccount',
@@ -302,11 +308,21 @@
         } else {
             const arr = [] as any;
             datas.data.forEach(item => {
-                arr.push({
-                    label: item.agentAccount,
-                    key: item.id,
-                    isLeaf: false,
-                });
+                if (item.subagentCount.toString() === '0') {
+                    arr.push({
+                        label: item.agentAccount,
+                        key: item.id,
+                        count: item.teamAgentCount,
+                        isLeaf: true,
+                    });
+                } else {
+                    arr.push({
+                        label: item.agentAccount,
+                        key: item.id,
+                        count: item.teamAgentCount,
+                        isLeaf: false,
+                    });
+                }
             });
             node.children = arr;
             return node.children;
@@ -336,11 +352,21 @@
                 count.value = datas.count;
                 datas &&
                     datas.data.forEach((item: any) => {
-                        arr.value.push({
-                            label: item.agentAccount,
-                            key: item.id,
-                            isLeaf: false,
-                        });
+                        if (item.subagentCount.toString() === '0') {
+                            arr.value.push({
+                                label: item.agentAccount,
+                                key: item.id,
+                                count: item.teamAgentCount,
+                                isLeaf: true,
+                            });
+                        } else {
+                            arr.value.push({
+                                label: item.agentAccount,
+                                key: item.id,
+                                count: item.teamAgentCount,
+                                isLeaf: false,
+                            });
+                        }
                     });
                 newAgentOptions.value = arr.value;
             } else {
@@ -354,6 +380,22 @@
     const pageChange = (val: number) => {
         treeParams.value.pageNum = val;
         getAgentList();
+    };
+
+    const renderLabel = ({ option }: { option: TreeOption }) => {
+        console.log(option);
+        return (
+            <NSpace>
+                <span>{{ default: () => option.label }}</span>
+                <NButton text type="primary">
+                    {{ default: () => '(' + (Number(option.count) - 1) + ')' }}
+                </NButton>
+            </NSpace>
+        );
+    };
+
+    const renderPrefix = () => {
+        return <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" size={16} />;
     };
 
     onMounted(() => {
@@ -378,8 +420,25 @@
                             </n-button>
                         </n-button-group>
                     </n-form-item>
-                    <span class="cursor-not-allowed">{{ title || userStore.getUserName }}</span>
-                    <n-tree block-line :data="newAgentOptions" :on-load="handleLoad" expand-on-click :node-props="nodeProps" />
+                    <n-button text class="font-bold">
+                        <template #icon>
+                            <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" :size="20" />
+                        </template>
+
+                        {{ title || userStore.getUserName }}
+                    </n-button>
+
+                    <n-tree
+                        class="h-70vh"
+                        block-line
+                        show-line
+                        virtual-scroll
+                        :data="newAgentOptions"
+                        :on-load="handleLoad"
+                        expand-on-click
+                        :node-props="nodeProps"
+                        :render-label="renderLabel"
+                        :render-prefix="renderPrefix" />
                     <div class="flex justify-center absolute bottom-0 left-0 right-0">
                         <n-pagination
                             v-model:page="treeParams.pageNum"
