@@ -62,6 +62,7 @@
                 depositAmount: props.curItemdetail.depositAmount,
                 proxyRestrictionTiers: props.curItemdetail.proxyRestrictionTiers || 0,
                 proxyTiers: props.curItemdetail.proxyTiers,
+                remainingAmount: props.curItemdetail.remainingAmount,
             };
         } else {
             params.value = {
@@ -80,44 +81,65 @@
         params.value.commissionRatio = 0;
         params.value.proxyRestrictionTiers = params.value.proxyModeType.toString() === '0' ? 3 : 3;
     };
+
+    watch(
+        () => showModal.value,
+        o => {
+            handleInit();
+        },
+    );
 </script>
 
 <template>
-    <CustomModal
-        v-model:show="showModal"
-        class="w-450"
-        :title="params.id ? $t('edit_agent') : $t('add_new_agent')"
-        :loading="modalLoading"
-        :handleInit="handleInit"
-        @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-            <n-form-item path="agentAccName" :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
-            <n-form-item path="agentAccName" :label="t('代理等级')">{{ params.proxyTiers }}</n-form-item>
-            <n-form-item path="proxyModeType" :label="t('agent_model')">
-                <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
-            </n-form-item>
-            <n-form-item path="commissionRatio" :label="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
-                <n-input-number
-                    class="w-100%"
-                    :min="0"
-                    :max="100"
-                    v-model:value="params.commissionRatio"
-                    :placeholder="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
-                    <template #suffix>%</template>
-                </n-input-number>
-            </n-form-item>
-            <n-form-item path="proxyRestrictionTiers" :label="t('Restricted_level')">
-                <n-input-number class="w-100%" :min="1" v-model:value="params.proxyRestrictionTiers" :placeholder="t('Restricted_level')" clearable />
-            </n-form-item>
-            <n-form-item path="depositAmount" :label="t('deposit')">
-                <n-input-number
-                    class="w-100%"
-                    :min="0"
-                    v-model:value="params.depositAmount"
-                    :placeholder="t('deposit')"
-                    clearable
-                    :show-button="false" />
-            </n-form-item>
-        </CustomForm>
-    </CustomModal>
+    <n-drawer v-model:show="showModal" width="550">
+        <n-drawer-content :title="params.id ? $t('edit_agent') : $t('add_new_agent')" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-form-item :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
+                <n-form-item :label="t('agent_level')">{{ params.proxyTiers }}</n-form-item>
+                <n-form-item :label="t('remaining_deposit')" v-if="params.id">
+                    <span>{{ params.remainingAmount }}</span>
+                </n-form-item>
+                <n-form-item path="proxyModeType" :label="t('agent_model')">
+                    <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
+                </n-form-item>
+                <n-form-item path="commissionRatio" :label="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
+                    <n-input-number
+                        class="w-100%"
+                        :min="0"
+                        :max="100"
+                        v-model:value="params.commissionRatio"
+                        :placeholder="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
+                        <template #suffix>%</template>
+                    </n-input-number>
+                </n-form-item>
+                <n-form-item path="proxyRestrictionTiers" :label="t('Restricted_level')">
+                    <n-input-number
+                        class="w-100%"
+                        :min="1"
+                        v-model:value="params.proxyRestrictionTiers"
+                        :placeholder="t('Restricted_level')"
+                        clearable />
+                </n-form-item>
+                <n-form-item path="depositAmount" :label="t('deposit')">
+                    <n-input-number
+                        class="w-100%"
+                        :min="0"
+                        v-model:value="params.depositAmount"
+                        :placeholder="t('deposit')"
+                        clearable
+                        :show-button="false" />
+                </n-form-item>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>
