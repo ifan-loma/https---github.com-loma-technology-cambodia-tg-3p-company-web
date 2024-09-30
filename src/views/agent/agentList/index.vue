@@ -4,6 +4,8 @@
     import { useList, usePermission } from '@/hooks';
     import { useUserStore } from '@/store';
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
+    import { Edit, agentInfo, password, transfer } from './components';
+
     const { hasPermission } = usePermission();
     const userStore = useUserStore();
     const { t } = useI18n();
@@ -406,7 +408,7 @@
 
 <template>
     <CommonPage class="cus-scroll-y wh-full px-10 flex-col">
-        <n-split max="1400px" min="260px" default-size="260px">
+        <n-split max="1400" min="260px" default-size="260px">
             <template #1 class="w-240">
                 <div class="mr-10 h-85vh relative">
                     <n-form-item label-placement="left" :show-feedback="false" class="mb-15">
