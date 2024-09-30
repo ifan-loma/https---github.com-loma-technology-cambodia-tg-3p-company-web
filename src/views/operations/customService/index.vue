@@ -14,11 +14,11 @@
         },
         {
             label: t('normal'),
-            value: 1,
+            value: true,
         },
         {
             label: t('disable'),
-            value: 0,
+            value: false,
         },
     ];
 
@@ -59,7 +59,7 @@
     const handleStatus = async (rowData: Request_API.customerServiceRes) => {
         rowData.loading = true;
         try {
-            await postupdateStatusCustomerservice({ params: { id: rowData.id, status: rowData.isEnabled ? false : true } });
+            await postupdateStatusCustomerservice({ params: { id: rowData.id, isEnabled: rowData.isEnabled ? false : true } });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             rowData.isEnabled = !rowData.isEnabled;
         } finally {
