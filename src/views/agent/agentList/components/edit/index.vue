@@ -17,6 +17,7 @@
 
     const PARAMS = {
         id: undefined,
+        proxyTiers: 1,
         proxyModeType: '0', //代理模型（0佣金模式、1占成模式) - Agency Model (0 Commission Model, 1 Commission Model)
         commissionRatio: 0, //佣金比例或占成比例 - Commission Ratio
         depositAmount: 0, //押金 - Deposit Amount
@@ -60,6 +61,7 @@
                 commissionRatio: props.curItemdetail.commissionRatio,
                 depositAmount: props.curItemdetail.depositAmount,
                 proxyRestrictionTiers: props.curItemdetail.proxyRestrictionTiers || 0,
+                proxyTiers: props.curItemdetail.proxyTiers,
             };
         } else {
             params.value = {
@@ -68,6 +70,7 @@
                 commissionRatio: 0,
                 depositAmount: 0,
                 proxyRestrictionTiers: 3,
+                proxyTiers: 1,
             };
         }
     };
@@ -89,6 +92,7 @@
         @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item path="agentAccName" :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
+            <n-form-item path="agentAccName" :label="t('代理等级')">{{ params.proxyTiers }}</n-form-item>
             <n-form-item path="proxyModeType" :label="t('agent_model')">
                 <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
             </n-form-item>
