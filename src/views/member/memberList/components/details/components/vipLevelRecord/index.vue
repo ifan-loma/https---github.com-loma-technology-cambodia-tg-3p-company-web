@@ -24,8 +24,8 @@
     });
 
     const TYPE = ref<any>({
-        1: t('upgrade'),
-        2: t('downgrade'),
+        true: t('upgrade'),
+        false: t('downgrade'),
     });
 
     const typeOptions = ref<any>([
@@ -39,46 +39,46 @@
         },
         {
             label: t('downgrade'),
-            value: 2,
+            value: 0,
         },
     ]);
 
     const columns: DataTableColumns = [
         {
             title: t('type'),
-            key: 'type',
+            key: 'changeType',
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.type === 1 ? 'success' : 'error'}>
-                        {{ default: () => TYPE.value[row.type] }}
+                    <NButton text type={row.changeType === 1 ? 'success' : 'error'}>
+                        {{ default: () => TYPE.value[row.changeType] }}
                     </NButton>
                 );
             },
         },
         {
             title: t('cumulative_deposit'),
-            key: 'cumulativeDeposits',
+            key: 'totalDeposits',
             align: 'center',
         },
         {
             title: t('cumulative_turnover'),
-            key: 'cumulativeTurnover',
+            key: 'totalTransactions',
             align: 'center',
         },
         {
             title: t('level_before'),
-            key: 'levelBefore',
+            key: 'levelBeforeChange',
             align: 'center',
         },
         {
             title: t('level_after'),
-            key: 'levelAfter',
+            key: 'levelAfterChange',
             align: 'center',
         },
         {
             title: t('change_time_'),
-            key: 'date',
+            key: 'changeTime',
             align: 'center',
         },
     ];
