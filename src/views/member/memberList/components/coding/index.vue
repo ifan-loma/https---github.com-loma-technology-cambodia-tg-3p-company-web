@@ -81,7 +81,7 @@
             key: 'shouldClear',
             align: 'center',
             render(row) {
-                return <NButton type={row.shouldClear ? 'success' : 'error'}>{{ default: () => (row.shouldClear ? t('是') : t('否')) }}</NButton>;
+                return <NButton type={row.shouldClear ? 'success' : 'error'}>{{ default: () => (row.shouldClear ? t('yes') : t('no')) }}</NButton>;
             },
         },
         {
