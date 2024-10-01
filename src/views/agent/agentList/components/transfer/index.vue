@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-29 12:05:53
- * @LastEditors: your name
- * @LastEditTime: 2024-03-29 15:28:53
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberList\components\transferMember\index.vue
--->
 <script lang="ts" setup>
     import { queryMerchantAgentList, updateTransferAgent } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';

@@ -62,6 +62,11 @@ export const resetMemberWithdrawPasswrod = makeRequest({
     url: PREFIX + 'merchant/member/reset/withdraw/password',
     method: 'post',
 });
+//分页查询商户代理列表--到下一级
+export const queryNextAgentList = makeRequest({
+    url: PREFIX + 'agentRelationships/findMerchanAgenttList',
+    method: 'post',
+});
 
 //重置登录密码
 export const memberResetLoginPassword = (memberId: number) => {
