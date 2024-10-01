@@ -77,6 +77,14 @@
             align: 'center',
         },
         {
+            title: t('Whether_clear'),
+            key: 'shouldClear',
+            align: 'center',
+            render(row) {
+                return <NButton type={row.shouldClear ? 'success' : 'error'}>{{ default: () => (row.shouldClear ? t('是') : t('否')) }}</NButton>;
+            },
+        },
+        {
             title: t('updater'),
             key: 'updatedBy',
             align: 'center',

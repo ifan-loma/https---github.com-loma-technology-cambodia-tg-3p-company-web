@@ -1270,6 +1270,7 @@ const zhlang = {
     The_virtual_currency_icon_cannot_be_empty: '虚拟币图标不能为空',
     The_status_of_virtual_currency_cannot_be_empty: '虚拟币状态不能为空',
     Virtual_currency_icon: '虚拟币图标',
+    Whether_clear: '是否清零',
 };
 
 export { zhlang };

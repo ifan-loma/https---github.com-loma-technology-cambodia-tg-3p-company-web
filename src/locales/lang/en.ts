@@ -1273,6 +1273,7 @@ const enlang = {
     The_virtual_currency_icon_cannot_be_empty: 'The virtual currency icon cannot be empty',
     The_status_of_virtual_currency_cannot_be_empty: 'The status of virtual currency cannot be empty',
     Virtual_currency_icon: 'Virtual currency icon',
+    Whether_clear: 'Whether clear',
 };
 
 export { enlang };
