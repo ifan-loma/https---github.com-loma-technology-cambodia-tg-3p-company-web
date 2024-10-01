@@ -12,18 +12,18 @@
         pageNum: 1,
         pageSize: 20,
         memberId: props.curItemdetail.memberId,
-        type: '', //调整类型 up or down
-        dateStart: '', //变化时间-开始 start time yyyy-MM-dd HH:mm:ss
-        dateEnd: '', //变化时间-结束 end time yyyy-MM-dd HH:mm:ss
+        changeType: '', //调整类型 up or down
+        startTime: '', //变化时间-开始 start time yyyy-MM-dd HH:mm:ss
+        endTime: '', //变化时间-结束 end time yyyy-MM-dd HH:mm:ss
     });
 
     const { dataList, tableLoading, pagination, range, handleupdateRange, handleQuery, handleReset, resetLoading, searchLoading } = useList({
         params,
         queryMethod: queryVipLevelRecord,
-        rangeOptions: ['dateStart', 'dateEnd'],
+        rangeOptions: ['startTime', 'endTime'],
     });
 
-    const TYPE = ref<any>({
+    const CHANGETYPE = ref<any>({
         true: t('upgrade'),
         false: t('downgrade'),
     });
@@ -51,7 +51,7 @@
             render(row: any) {
                 return (
                     <NButton text type={row.changeType === 1 ? 'success' : 'error'}>
-                        {{ default: () => TYPE.value[row.changeType] }}
+                        {{ default: () => CHANGETYPE.value[row.changeType] }}
                     </NButton>
                 );
             },
@@ -88,7 +88,7 @@
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('type')">
-                <n-select v-model:value="params.type" :options="typeOptions" :placeholder="$t('type')" clearable class="!w-160"></n-select>
+                <n-select v-model:value="params.changeType" :options="typeOptions" :placeholder="$t('type')" clearable class="!w-160"></n-select>
             </n-form-item>
             <n-form-item :label="$t('change_time_')" label-placement="left" :show-feedback="false">
                 <n-date-picker
