@@ -18,5 +18,5 @@ export const updateVitrtualCoin = makeRequest({
 export const deleteVitrtualCoin = (id: number) =>
     makeRequest({
         url: PREFIX + `VirtualCoin/delVirtualCoin/${id}`,
-        method: 'get',
+        method: 'post',
     })();
