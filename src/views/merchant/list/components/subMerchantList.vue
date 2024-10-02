@@ -59,6 +59,7 @@
             title: t('Sub_merchant_name'),
             key: 'merchantName',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('merchant_code_'),
