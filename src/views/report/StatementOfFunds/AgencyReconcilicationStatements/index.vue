@@ -71,8 +71,8 @@
             align: 'center',
             render(row) {
                 return (
-                    <NButton type={Number(row.userWinsAndLosses) > 0 ? 'success' : 'error'} text>
-                        {row.userWinsAndLosses}
+                    <NButton type={Number(row.userWinLossAmount) > 0 ? 'success' : 'error'} text>
+                        {row.userWinLossAmount}
                     </NButton>
                 );
             },
