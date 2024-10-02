@@ -106,13 +106,6 @@
                 return row.phoneCode && row.phoneNumber ? '+(' + row.phoneCode + ')' + row.phoneNumber : '-';
             },
         },
-
-        {
-            title: t('invitation_code'),
-            key: 'inviteCode',
-            align: 'center',
-            width: 140,
-        },
         {
             title: t('member_balance'),
             key: 'centerBalance',

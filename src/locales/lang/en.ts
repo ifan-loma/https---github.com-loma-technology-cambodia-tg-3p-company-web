@@ -1274,6 +1274,10 @@ const enlang = {
     The_status_of_virtual_currency_cannot_be_empty: 'The status of virtual currency cannot be empty',
     Virtual_currency_icon: 'Virtual currency icon',
     Whether_clear: 'Whether clear',
+    transaction_amount: 'Transaction amount',
+    amount_before_account: 'Amount before account change',
+    amount_after_account: 'Amount after account change',
+    account_change_time: 'Account Change Time',
 };
 
 export { enlang };

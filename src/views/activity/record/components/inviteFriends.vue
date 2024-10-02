@@ -22,6 +22,11 @@
 
     const columns: DataTableColumns = [
         {
+            title: t('Award_mount'),
+            key: 'amount',
+            align: 'center',
+        },
+        {
             title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
@@ -34,11 +39,6 @@
         {
             title: t('Invitation_time'),
             key: 'inviteTime',
-            align: 'center',
-        },
-        {
-            title: t('Award_mount'),
-            key: 'amount',
             align: 'center',
         },
     ];

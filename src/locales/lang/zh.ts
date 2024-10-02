@@ -1271,6 +1271,10 @@ const zhlang = {
     The_status_of_virtual_currency_cannot_be_empty: '虚拟币状态不能为空',
     Virtual_currency_icon: '虚拟币图标',
     Whether_clear: '是否清零',
+    transaction_amount: '账变金额',
+    amount_before_account: '账变前金额',
+    amount_after_account: '账变后金额',
+    account_change_time: '账变时间',
 };
 
 export { zhlang };
