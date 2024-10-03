@@ -11,31 +11,31 @@
     const $emit = defineEmits(['setDataTime']);
     const timeList = [
         {
-            name: t('今日'),
+            name: t('today'),
             type: 1,
         },
         {
-            name: t('昨日'),
+            name: t('yesterday'),
             type: 2,
         },
         {
-            name: t('前三天'),
+            name: t('The_first_three_days'),
             type: 3,
         },
         {
-            name: t('本周'),
+            name: t('this_week'),
             type: 4,
         },
         {
-            name: t('上周'),
+            name: t('last_week'),
             type: 5,
         },
         {
-            name: t('本月'),
+            name: t('this_month'),
             type: 6,
         },
         {
-            name: t('上月'),
+            name: t('last_month'),
             type: 7,
         },
     ];

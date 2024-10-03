@@ -2,7 +2,7 @@
     import { postWheelofFortuneActiveStatistics } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -14,10 +14,25 @@
         endDate: getToday().endDate.split(' ')[0],
     });
 
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList({
+    const {
+        range,
+        tableLoading,
+        total,
+        subtotal,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        getData,
+        dataList,
+    } = useList({
         params,
         queryMethod: postWheelofFortuneActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
+        totalKey: 'total',
+        subtotalKey: 'sub',
     });
 
     const columns: DataTableColumns = [
@@ -27,28 +42,34 @@
             align: 'center',
         },
         {
-            title: t('number_of_lottery'),
+            title: t('raffle_peoples_numbers'),
             key: 'lotteryPeopleNum',
             align: 'center',
-            render(row) {
-                return row.lotteryPeopleNum + '/' + row.lotteryNum;
-            },
         },
         {
-            title: t('number_of_free'),
+            title: t('raffle_times_numbers'),
+            key: 'lotteryNum',
+            align: 'center',
+        },
+        {
+            title: t('Free_transfer_peoples_numbers'),
             key: 'freeRotorPeopleNum',
             align: 'center',
-            render(row) {
-                return row.freeRotorPeopleNum + '/' + row.freeRotorNum;
-            },
         },
         {
-            title: t('number_of_super'),
-            key: 'operated',
+            title: t('Free_transfer_times_numbers'),
+            key: 'freeRotorNum',
             align: 'center',
-            render(row) {
-                return row.supperRotorPeopleNum + '/' + row.supperRotorNum;
-            },
+        },
+        {
+            title: t('super_peoples_numbers'),
+            key: 'supperRotorPeopleNum',
+            align: 'center',
+        },
+        {
+            title: t('super_times_numbers'),
+            key: 'supperRotorNum',
+            align: 'center',
         },
         {
             title: t('amount_of_free'),
@@ -76,6 +97,40 @@
             align: 'center',
         },
     ];
+
+    //总计
+    const createSummary: DataTableCreateSummary = () => {
+        return [
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
+                lotteryPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryPeopleNum ?? '-') },
+                lotteryNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryNum ?? '-') },
+                freeRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorPeopleNum ?? '-') },
+                freeRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
+                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
+                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
+                freeRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorAwardAmount ?? '-') },
+                superRotorSpendAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorSpendAmount ?? '-') },
+                superRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorAwardAmount ?? '-') },
+                freeVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeVipAmount ?? '-') },
+                superVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superVipAmount ?? '-') },
+            },
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
+                lotteryPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.lotteryPeopleNum ?? '-') },
+                lotteryNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.lotteryNum ?? '-') },
+                freeRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorPeopleNum ?? '-') },
+                freeRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
+                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
+                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
+                freeRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorAwardAmount ?? '-') },
+                superRotorSpendAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superRotorSpendAmount ?? '-') },
+                superRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superRotorAwardAmount ?? '-') },
+                freeVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeVipAmount ?? '-') },
+                superVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superVipAmount ?? '-') },
+            },
+        ];
+    };
 
     //重置恢复初始化
     const _handleReset = () => {
@@ -137,5 +192,12 @@
     <n-space justify="space-between" class="mb-2">
         <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
     </n-space>
-    <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
+    <CustomdataTable
+        :pagination="pagination"
+        :summary="createSummary"
+        summary-placement="bottom"
+        :loading="tableLoading"
+        :columns="columns"
+        :data="dataList"
+        :flex-height="undefined" />
 </template>

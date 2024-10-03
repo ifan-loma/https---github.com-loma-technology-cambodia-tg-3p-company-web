@@ -557,7 +557,8 @@ const enlang = {
     app_list_image: 'APP List Image cannot be empty',
     pc_main_image: 'PC Main Image cannot be empty',
     pc_list_image: 'PC List Image cannot be empty',
-    number_of_free: 'Number of Free Transfers/Times',
+    Free_transfer_peoples_numbers: 'Free transfer peoples numbers',
+    Free_transfer_times_numbers: 'Free transfer times numbers',
     disable_google: 'Disable Google Verification Code',
     bonus_wagering: 'Bonus Wagering Multiplier (times)',
     upgrade_reward: 'Upgrade bonus turnover multiplier',
@@ -630,7 +631,8 @@ const enlang = {
     merchant_access: 'Merchant Access Game Venue Add',
     upload_recharge: 'Upload recharge voucher switch',
     required_number: 'Required number of participants',
-    number_of_super: 'Number of Super Transfers/Times',
+    super_peoples_numbers: 'super peoples numbers',
+    super_times_numbers: 'super times numbers',
     monthly_maximum: 'Monthly maximum receiving limit',
     platform_rebate: 'Platform Rebate Amount Calculation',
     free_spin_bonus: 'Free Spin Bonus Wagering Multiplier',
@@ -759,7 +761,8 @@ const enlang = {
     member_withdrawal: 'Member Withdrawal Review Details',
     'lower-level_agent': 'Lower-level Agent Recharge Amount',
     please_select_vip: 'Please select VIP level requirements',
-    number_of_lottery: 'Number of Lottery Participants/Times',
+    raffle_peoples_numbers: 'raffle peoples numbers',
+    raffle_times_numbers: 'raffle times numbers',
     verification_code: 'Verification code should be 6 digits',
     bank_card_account: 'Bank card account verification switch',
     subsidiary_profit: 'Subsidiary profit sharing/commission income',
@@ -1281,6 +1284,7 @@ const enlang = {
     Cleared: 'Cleared',
     Completed: 'Completed',
     Unfinished: 'Unfinished',
+    The_first_three_days: 'The first three days',
 };
 
 export { enlang };
