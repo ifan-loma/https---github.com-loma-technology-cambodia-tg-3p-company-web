@@ -53,7 +53,7 @@
         },
         {
             label: t('settled'),
-            value: 0,
+            value: 2,
         },
         {
             label: t('unsettled'),
@@ -61,7 +61,7 @@
         },
         {
             label: t('cancelled'),
-            value: 2,
+            value: 0,
         },
     ]);
 

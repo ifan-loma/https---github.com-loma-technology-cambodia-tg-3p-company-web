@@ -98,11 +98,11 @@
                 <n-form-item :label="$t('currency')" path="virtualCoinId">
                     <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" value-field="id" label-field="coinName" />
                 </n-form-item>
-                <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
-                </n-form-item>
                 <n-form-item :label="$t('protocol')" path="protocols">
                     <CustomInput v-model:value="params.protocols" :placeholder="$t('protocol')" />
+                </n-form-item>
+                <n-form-item :label="$t('Wallet_address')" path="walletAddress">
+                    <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">
