@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { queryMerchantHomeDataTrend } from '@/api';
     import { useEcharts, type ECOption } from '@/hooks/useEcharts';
     import dayjs from 'dayjs';
@@ -211,19 +211,22 @@
             betlineOptions.value.series[2].data = [];
             betlineOptions.value.series[3].data = [];
         }
-        const { datas } = await queryMerchantHomeDataTrend({
-            params: params.value,
-        });
-        for (let i in datas.rechargeAmountMap) {
-            betlineOptions.value.xAxis?.[0].data.push(i);
-            betlineOptions.value.series?.[0].data.push(datas.addMemberCountMap[i]);
+        try {
+            const { datas } = await queryMerchantHomeDataTrend({
+                params: params.value,
+            });
 
-            betlineOptions.value.series?.[1].data.push(datas.betAmountMap[i]);
-
-            betlineOptions.value.series?.[2].data.push(datas.platWinLossAmountMap[i]);
-
-            betlineOptions.value.series?.[3].data.push(datas.rechargeAmountMap[i]);
-        }
+            Object.keys(datas.rechargeAmountMap)
+                .sort()
+                .forEach((key: any) => {
+                    console.log(1);
+                    betlineOptions.value.xAxis?.[0].data.push(key);
+                    betlineOptions.value.series?.[0].data.push(datas.addMemberCountMap[key]);
+                    betlineOptions.value.series?.[1].data.push(datas.betAmountMap[key]);
+                    betlineOptions.value.series?.[2].data.push(datas.platWinLossAmountMap[key]);
+                    betlineOptions.value.series?.[3].data.push(datas.rechargeAmountMap[key]);
+                });
+        } catch (err) {}
     };
 
     onMounted(() => {
