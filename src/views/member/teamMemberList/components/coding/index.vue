@@ -31,6 +31,18 @@
         1: t('recharge_bonus'),
         2: t('registration_bonus'),
     });
+
+    const SHOULDCLEAR = {
+        0: t('Cleared'),
+        1: t('Completed'),
+        2: t('Unfinished'),
+    };
+
+    const SHOULDCLEARCOLOR = {
+        0: 'primary',
+        1: 'success',
+        2: 'error',
+    };
     const columns: DataTableColumns = [
         {
             type: 'selection',
@@ -80,8 +92,12 @@
             title: t('Whether_clear'),
             key: 'shouldClear',
             align: 'center',
-            render(row) {
-                return <NButton type={row.shouldClear ? 'success' : 'error'}>{{ default: () => (row.shouldClear ? t('yes') : t('no')) }}</NButton>;
+            render(row: any) {
+                return (
+                    <NButton text type={SHOULDCLEARCOLOR[row.shouldClear]}>
+                        {{ default: () => SHOULDCLEAR[row.shouldClear] }}
+                    </NButton>
+                );
             },
         },
         {

@@ -1275,6 +1275,9 @@ const zhlang = {
     amount_before_account: '账变前金额',
     amount_after_account: '账变后金额',
     account_change_time: '账变时间',
+    Cleared: '已清零',
+    Completed: '已完成',
+    Unfinished: '未完成',
 };
 
 export { zhlang };

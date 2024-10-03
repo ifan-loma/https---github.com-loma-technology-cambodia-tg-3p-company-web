@@ -1278,6 +1278,9 @@ const enlang = {
     amount_before_account: 'Amount before account change',
     amount_after_account: 'Amount after account change',
     account_change_time: 'Account Change Time',
+    Cleared: 'Cleared',
+    Completed: 'Completed',
+    Unfinished: 'Unfinished',
 };
 
 export { enlang };
