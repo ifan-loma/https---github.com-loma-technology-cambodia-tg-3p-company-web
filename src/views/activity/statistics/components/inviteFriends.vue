@@ -2,7 +2,7 @@
     import { postregisterOrRechargeActiveStatistics } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -14,10 +14,25 @@
         endDate: getToday().endDate.split(' ')[0],
     });
 
-    const { range, tableLoading, searchLoading, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList({
+    const {
+        range,
+        tableLoading,
+        searchLoading,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        total,
+        subtotal,
+        handleReset,
+        getData,
+        dataList,
+    } = useList({
         params,
         queryMethod: postregisterOrRechargeActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
+        totalKey: 'total',
+        subtotalKey: 'sub',
     });
 
     const columns: DataTableColumns = [
@@ -47,6 +62,26 @@
             align: 'center',
         },
     ];
+
+    //总计
+    const createSummary: DataTableCreateSummary = () => {
+        return [
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
+                award: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.award ?? '-') },
+                quorum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.quorum ?? '-') },
+                invite: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.invite ?? '-') },
+                inviteValidity: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.inviteValidity ?? '-') },
+            },
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
+                award: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.award ?? '-') },
+                quorum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.quorum ?? '-') },
+                invite: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.invite ?? '-') },
+                inviteValidity: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.inviteValidity ?? '-') },
+            },
+        ];
+    };
 
     //重置恢复初始化
     const _handleReset = () => {
@@ -108,5 +143,12 @@
     <n-space justify="space-between" class="mb-2">
         <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
     </n-space>
-    <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
+    <CustomdataTable
+        :pagination="pagination"
+        :summary="createSummary"
+        summary-placement="bottom"
+        :loading="tableLoading"
+        :columns="columns"
+        :data="dataList"
+        :flex-height="undefined" />
 </template>
