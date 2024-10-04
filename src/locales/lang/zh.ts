@@ -1203,6 +1203,9 @@ const zhlang = {
     收款银行卡: '收款银行卡',
     虚拟币列表: '虚拟币列表',
     钱包地址: '钱包地址',
+    场馆盈亏: '场馆盈亏',
+    会员盈亏: '会员盈亏',
+    每日盈亏: '每日盈亏',
     VIP_level_name: 'VIP等级名称',
     This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续',
     Display_area: '展示区域',
@@ -1282,6 +1285,10 @@ const zhlang = {
     Completed: '已完成',
     Unfinished: '未完成',
     The_first_three_days: '前三天',
+    Three_party_rate: '三方费率',
+    Three_party_platform_fee: '三方平台费',
+    Merchant_rate: '商户费率',
+    Merchant_platform_fee: '商户平台费',
 };
 
 export { zhlang };

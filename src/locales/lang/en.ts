@@ -1205,6 +1205,9 @@ const enlang = {
     收款银行卡: 'Receipt bank card',
     虚拟币列表: 'Virtual currency list',
     钱包地址: 'Wallet address',
+    场馆盈亏: 'Venue profit or loss',
+    会员盈亏: 'Member profit or loss',
+    每日盈亏: 'Daily profit and loss',
     VIP_level_name: 'VIP level name',
     This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue',
     Display_area: 'Display area',
@@ -1285,6 +1288,10 @@ const enlang = {
     Completed: 'Completed',
     Unfinished: 'Unfinished',
     The_first_three_days: 'The first three days',
+    Three_party_rate: 'Three-party rate',
+    Three_party_platform_fee: 'Three-party platform fee',
+    Merchant_rate: 'Merchant rate',
+    Merchant_platform_fee: 'Merchant platform fee',
 };
 
 export { enlang };
