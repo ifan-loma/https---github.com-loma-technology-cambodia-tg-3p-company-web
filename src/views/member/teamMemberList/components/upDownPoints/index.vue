@@ -26,7 +26,7 @@
         remitterName: '', //汇款人
         voucher: '', //凭证
         remark: '', //备注
-        codingRatio: 0,
+        codingRatio: 1,
     };
 
     const rules = computed<FormRules>(() => {

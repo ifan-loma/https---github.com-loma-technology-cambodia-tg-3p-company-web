@@ -17,16 +17,16 @@
         <baseInfo :curItemdetail="curItemdetail" />
         <n-divider />
         <div class="font-700 mb-15 flex items-center">
-            <TheIcon icon="icon-park-outline:funds" class="mr-4"></TheIcon>
-            <div>{{ $t('fund_information') }}</div>
-        </div>
-        <fundingInfo :curItemdetail="curItemdetail" />
-        <n-divider />
-        <div class="font-700 mb-15 flex items-center">
             <TheIcon icon="ep:promotion" class="mr-4"></TheIcon>
             <div>{{ $t('promotion_data') }}</div>
         </div>
         <promotionData :curItemdetail="curItemdetail" />
+        <n-divider />
+        <div class="font-700 mb-15 flex items-center">
+            <TheIcon icon="icon-park-outline:funds" class="mr-4"></TheIcon>
+            <div>{{ $t('fund_information') }}</div>
+        </div>
+        <fundingInfo :curItemdetail="curItemdetail" />
         <n-divider />
         <div class="font-700 mb-15 flex items-center">
             <TheIcon icon="material-symbols:account-balance-wallet-outline" class="mr-4"></TheIcon>
