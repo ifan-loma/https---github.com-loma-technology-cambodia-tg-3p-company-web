@@ -22,13 +22,13 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('Award_mount'),
-            key: 'amount',
+            title: t('member_account'),
+            key: 'memberAccount',
             align: 'center',
         },
         {
-            title: t('member_account'),
-            key: 'memberAccount',
+            title: t('Award_mount'),
+            key: 'amount',
             align: 'center',
         },
         {

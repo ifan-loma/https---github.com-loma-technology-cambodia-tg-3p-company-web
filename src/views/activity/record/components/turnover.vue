@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { postactivityRecordsList } from '@/api';
-    import { useList } from '@/hooks';
-    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+import { useList } from '@/hooks';
+import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -22,14 +22,15 @@
     });
 
     const columns: DataTableColumns = [
-        {
-            title: t('amount'),
-            key: 'awardAmount',
-            align: 'center',
-        },
+       
         {
             title: t('member_account'),
             key: 'memberAccount',
+            align: 'center',
+        },
+         {
+            title: t('amount'),
+            key: 'awardAmount',
             align: 'center',
         },
         {
