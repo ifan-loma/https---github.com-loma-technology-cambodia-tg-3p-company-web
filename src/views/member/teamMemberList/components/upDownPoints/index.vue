@@ -38,20 +38,6 @@
                     trigger: ['blur', 'input'],
                 },
             ],
-            remitterName: [
-                {
-                    required: true,
-                    message: t('remittant_cannot_empty'),
-                    trigger: ['blur', 'input'],
-                },
-            ],
-            voucher: [
-                {
-                    required: true,
-                    message: t('voucher_cannot_empty'),
-                    trigger: ['blur', 'input'],
-                },
-            ],
         };
     });
 
@@ -110,10 +96,10 @@
                     <n-input-number v-model:value="params.chargeAmount" :show-button="false" :min="0" />
                 </n-form-item>
 
-                <n-form-item :label="$t('Remittant')" path="remitterName">
+                <n-form-item :label="$t('Remittant')">
                     <n-input v-model:value="params.remitterName" />
                 </n-form-item>
-                <n-form-item :label="$t('Remittance_voucher')" path="voucher">
+                <n-form-item :label="$t('Remittance_voucher')">
                     <Customupload ref="CustomuploadRef" v-model:src="params.voucher" @finish="validate" />
                 </n-form-item>
                 <n-form-item :label="$t('remark')" path="remark">
