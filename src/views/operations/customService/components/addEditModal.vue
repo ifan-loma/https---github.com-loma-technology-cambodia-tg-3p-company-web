@@ -98,13 +98,13 @@
     <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
             <n-form-item :label="$t('name')" path="serviceName">
-                <n-input v-model:value="params.serviceName" :placeholder="$t('please_enter')" :maxlength="20" />
+                <n-input v-model:value="params.serviceName" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item :label="$t('account')" path="serviceAccount">
-                <n-input v-model:value="params.serviceAccount" :placeholder="$t('please_enter')" :maxlength="20" />
+                <n-input v-model:value="params.serviceAccount" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item :label="$t('link')" path="serviceLink">
-                <n-input v-model:value="params.serviceLink" :placeholder="$t('please_enter')" :maxlength="20" />
+                <n-input v-model:value="params.serviceLink" :placeholder="$t('please_enter')" />
             </n-form-item>
             <n-form-item :label="$t('status')">
                 <n-radio-group v-model:value="params.isEnabled" name="isEnabled">
