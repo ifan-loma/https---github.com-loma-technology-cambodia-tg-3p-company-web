@@ -17,6 +17,7 @@
         show: false,
         curItemdetail: {} as any,
     });
+
     const emit = defineEmits<Emits>();
 
     const PARAMS = {
@@ -60,7 +61,7 @@
     });
 
     const { formRef, submit, validate } = useCustomForm();
-    const { params } = useParams<any>(PARAMS);
+    const { params, initParams } = useParams<any>(PARAMS);
 
     const createhandle = async () => {
         setModalLoading(true);
@@ -82,6 +83,13 @@
             setModalLoading(false);
         }
     };
+
+    watch(
+        () => props.show,
+        o => {
+            if (o) initParams();
+        },
+    );
 </script>
 
 <template>
