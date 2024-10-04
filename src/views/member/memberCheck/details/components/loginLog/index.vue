@@ -23,11 +23,6 @@
         rangeOptions: ['loginStartDate', 'loginEndDate'],
     });
 
-    const LOGINTYPE = ref<any>({
-        0: t('register'),
-        1: t('regular_login'),
-    });
-
     const columns: DataTableColumns = [
         {
             title: t('username_'),
@@ -53,23 +48,18 @@
             title: t('first_ip'),
             key: 'firstByIp',
             align: 'center',
+            render(row: any) {
+                return row.firstByIp ? t('yes') : t('no');
+            },
         },
         {
-            title: t('login_type'),
-            key: 'loginType',
+            title: t('status'),
+            key: 'status',
             align: 'center',
-            render(row: any) {
-                return LOGINTYPE.value[row.loginType];
-            },
         },
         {
             title: t('login_time'),
             key: 'loginTime',
-            align: 'center',
-        },
-        {
-            title: t('registration_time'),
-            key: 'registrationTime',
             align: 'center',
         },
     ];
