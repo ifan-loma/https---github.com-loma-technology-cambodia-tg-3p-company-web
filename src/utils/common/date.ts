@@ -126,7 +126,6 @@ export function getMonth(): any {
     const now = dayjs();
     const curdate = now.endOf('month').format('YYYY-MM-DD');
     const curMonth = now.startOf('month').format('YYYY-MM-DD 00:00:00');
-    const curMonthDate = now.startOf('month').format('YYYY-MM-DD');
     const startDate = now.startOf('month').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.endOf('month').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.startOf('month').valueOf();
@@ -134,7 +133,6 @@ export function getMonth(): any {
 
     return {
         curdate,
-        curMonthDate,
         curMonth,
         startDate,
         endDate,
@@ -149,10 +147,8 @@ export function getMonth(): any {
  */
 export function getLastMonth(): any {
     const now = dayjs();
-    const startDate = now.subtract(-1, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
+    const startDate = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD HH:mm:ss');
-    const startDateWithoutTime = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD');
-    const endDateWithoutTime = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD');
     const startTime = now.add(-1, 'month').startOf('month').valueOf();
     const endTime = now.add(-1, 'month').endOf('month').valueOf();
 
@@ -161,8 +157,6 @@ export function getLastMonth(): any {
         endDate,
         startTime,
         endTime,
-        startDateWithoutTime,
-        endDateWithoutTime,
     };
 }
 
