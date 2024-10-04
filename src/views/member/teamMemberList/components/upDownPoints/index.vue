@@ -26,6 +26,7 @@
         remitterName: '', //汇款人
         voucher: '', //凭证
         remark: '', //备注
+        codingRatio: 0,
     };
 
     const rules = computed<FormRules>(() => {
@@ -35,6 +36,14 @@
                     type: 'number',
                     required: true,
                     message: t('amount_cannot_empty'),
+                    trigger: ['blur', 'input'],
+                },
+            ],
+            codingRatio: [
+                {
+                    type: 'number',
+                    required: true,
+                    message: t('turnover_multiplier_empty'),
                     trigger: ['blur', 'input'],
                 },
             ],
@@ -59,6 +68,7 @@
                     remitterName: params.value.remitterName, //汇款人
                     voucher: params.value.voucher, //凭证
                     remark: params.value.remark, //备注
+                    codingRatio: params.value.codingRatio,
                 },
             });
             window.$notification?.success({ title: res.message, duration: 1000 });
@@ -95,7 +105,9 @@
                 <n-form-item :label="$t('amount')" path="chargeAmount">
                     <n-input-number v-model:value="params.chargeAmount" :show-button="false" :min="0" />
                 </n-form-item>
-
+                <n-form-item :label="$t('turnover_multiplier_')" path="codingRatio">
+                    <n-input-number v-model:value="params.codingRatio" :show-button="false" :min="0" />
+                </n-form-item>
                 <n-form-item :label="$t('Remittant')">
                     <n-input v-model:value="params.remitterName" />
                 </n-form-item>

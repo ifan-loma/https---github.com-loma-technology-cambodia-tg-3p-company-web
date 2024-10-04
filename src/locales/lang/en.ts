@@ -1264,6 +1264,7 @@ const enlang = {
     logout: 'LoginOut',
     confirm_logout: 'This operation will exit the system, whether to continue',
     amount_cannot_empty: 'The amount cannot be empty',
+    turnover_multiplier_empty: 'The coding ratio cannot be empty',
     remittant_cannot_empty: 'The remittant cannot be empty',
     voucher_cannot_empty: 'The voucher cannot be empty',
     Up_and_down: 'Up and down points',
