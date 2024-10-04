@@ -1261,6 +1261,7 @@ const zhlang = {
     logout: '退出系统',
     confirm_logout: '此操作将退出系统，是否继续',
     amount_cannot_empty: '金额不能为空',
+    turnover_multiplier_empty: '打码倍率不能为空',
     remittant_cannot_empty: '汇款人不能为空',
     voucher_cannot_empty: '凭证不能为空',
     Up_and_down: '上下分',
@@ -1289,6 +1290,13 @@ const zhlang = {
     Three_party_platform_fee: '三方平台费',
     Merchant_rate: '商户费率',
     Merchant_platform_fee: '商户平台费',
+    New_customer_service: '新增客服',
+    Direct_player_number: '直属玩家数',
+    Number_of_Affiliated_Players: '附属玩家数',
+    Account_balance: '账户余额',
+    One_click_ecycling: '一键回收',
+    refresh: '刷新',
+    This_operation_will_recover_one_click_the_game_balance_whether_to_continue: '该操作将一键回收该游戏余额,是否继续?',
 };
 
 export { zhlang };

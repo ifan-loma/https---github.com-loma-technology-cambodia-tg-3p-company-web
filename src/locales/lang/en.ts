@@ -1264,6 +1264,7 @@ const enlang = {
     logout: 'LoginOut',
     confirm_logout: 'This operation will exit the system, whether to continue',
     amount_cannot_empty: 'The amount cannot be empty',
+    turnover_multiplier_empty: 'The coding ratio cannot be empty',
     remittant_cannot_empty: 'The remittant cannot be empty',
     voucher_cannot_empty: 'The voucher cannot be empty',
     Up_and_down: 'Up and down points',
@@ -1292,6 +1293,14 @@ const enlang = {
     Three_party_platform_fee: 'Three-party platform fee',
     Merchant_rate: 'Merchant rate',
     Merchant_platform_fee: 'Merchant platform fee',
+    New_customer_service: 'New customer service',
+    Direct_player_number: 'Direct player number',
+    Number_of_Affiliated_Players: 'Number of Affiliated Players',
+    Account_balance: 'Account balance',
+    One_click_ecycling: 'Recycling',
+    refresh: 'Refresh',
+    This_operation_will_recover_one_click_the_game_balance_whether_to_continue:
+        'This operation will recover one -click the game balance, whether to continue?',
 };
 
 export { enlang };

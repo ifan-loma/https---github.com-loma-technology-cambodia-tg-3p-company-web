@@ -46,6 +46,11 @@
 
     const columns = [
         {
+            title: t('merchant_name'),
+            key: 'merchantName',
+            align: 'center',
+        },
+        {
             title: t('venue_name'),
             key: 'venueName',
             align: 'center',

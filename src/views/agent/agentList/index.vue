@@ -76,7 +76,7 @@
             key: 'proxyModeType',
             align: 'center',
             render(row: any) {
-                return proxymodeList.value.filter(i => row.proxyModeType === i.value)[0].label;
+                return proxymodeList.value.filter(i => row.proxyModeType === i.value)[0]?.label;
             },
         },
         {
@@ -351,9 +351,11 @@
     };
 
     const arr = ref<any[]>([]);
+    const treeLoading = ref(false);
     const getAgentList = async () => {
         arr.value = [];
         count.value = 0;
+        treeLoading.value = true;
         try {
             const { datas } = await queryNextAgentList({
                 params: treeParams.value,
@@ -384,6 +386,8 @@
             }
         } catch (err) {
             console.error(err);
+        } finally {
+            treeLoading.value = false;
         }
     };
 
@@ -393,7 +397,6 @@
     };
 
     const renderLabel = ({ option }: { option: TreeOption }) => {
-        console.log(option);
         return (
             <NSpace>
                 <span>{{ default: () => option.label }}</span>
@@ -439,6 +442,7 @@
                     </n-button>
 
                     <n-tree
+                        v-if="!treeLoading"
                         class="h-70vh"
                         block-line
                         show-line
@@ -449,6 +453,9 @@
                         :node-props="nodeProps"
                         :render-label="renderLabel"
                         :render-prefix="renderPrefix" />
+                    <div v-else class="flex justify-center mt-60">
+                        <n-spin size="medium" />
+                    </div>
                     <div class="flex justify-center absolute bottom-0 left-0 right-0">
                         <n-pagination
                             v-model:page="treeParams.pageNum"

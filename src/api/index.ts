@@ -30,6 +30,7 @@ export * from './apis/member/memberCheck';
 export * from './apis/member/memberList';
 export * from './apis/member/memberList/codeClearing';
 export * from './apis/member/memberList/coding';
+export * from './apis/member/memberList/details/accountBalance';
 export * from './apis/member/memberList/details/bank';
 export * from './apis/member/memberList/details/baseInfo';
 export * from './apis/member/memberList/details/changeFundsAccount';
@@ -52,6 +53,6 @@ export * from './apis/oprations/promotion';
 export * from './apis/bank/bankCardList';
 export * from './apis/bank/list';
 
+export * from './apis/cms';
 export * from './apis/cryptoCurrency/list';
 export * from './apis/cryptoCurrency/walletAddress';
-export * from './apis/cms';

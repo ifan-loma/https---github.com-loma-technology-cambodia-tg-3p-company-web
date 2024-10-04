@@ -38,33 +38,33 @@
                 align: 'center',
             },
             {
-                title: t('下级玩家数'),
+                title: t('number_of_subordinate'),
                 key: 'subCount',
                 align: 'center',
             },
             {
-                title: t('直属玩家数'),
+                title: t('Direct_player_number'),
                 key: 'directCount',
                 align: 'center',
             },
             {
-                title: t('附属玩家数'),
+                title: t('Number_of_Affiliated_Players'),
                 key: 'affiliatedCount',
                 align: 'center',
             },
             {
                 title: t('personal_valid'),
-                key: 'betAmount',
+                key: 'personValidAmount',
                 align: 'center',
             },
             {
                 title: t('team_valid'),
-                key: 'teamAmount',
+                key: 'teamValidAmount',
                 align: 'center',
             },
             {
                 title: t('commission_contribution'),
-                key: 'rebate',
+                key: 'teamValidAmount',
                 align: 'center',
                 fixed: 'right',
             },
@@ -77,21 +77,21 @@
     const createSummary: DataTableCreateSummary = () => {
         return {
             memberAccountNumber: { value: h('span', { style: { fontWeight: 'bold', color: '#ed1324' } }, t('total_')) },
-            betAmount: {
+            totalBetAmount: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalBetAmount) > 0 ? '#ed1324' : '#008000' } },
                     total.value?.totalBetAmount ?? '-',
                 ),
             },
-            teamAmount: {
+            totalTeamAmount: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalTeamAmount) > 0 ? '#ed1324' : '#008000' } },
                     total.value?.totalTeamAmount ?? '-',
                 ),
             },
-            rebate: {
+            totalRebate: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalRebate) > 0 ? '#ed1324' : '#008000' } },

@@ -78,7 +78,7 @@
         },
         {
             title: t('change_time_'),
-            key: 'changeTime',
+            key: 'createdTime',
             align: 'center',
         },
     ];
