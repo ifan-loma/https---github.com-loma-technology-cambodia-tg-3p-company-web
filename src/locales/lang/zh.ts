@@ -1290,6 +1290,8 @@ const zhlang = {
     Merchant_rate: '商户费率',
     Merchant_platform_fee: '商户平台费',
     New_customer_service: '新增客服',
+    Direct_player_number: '直属玩家数',
+    Number_of_Affiliated_Players: '附属玩家数',
 };
 
 export { zhlang };

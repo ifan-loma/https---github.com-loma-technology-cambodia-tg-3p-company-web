@@ -38,17 +38,17 @@
                 align: 'center',
             },
             {
-                title: t('下级玩家数'),
+                title: t('number_of_subordinate'),
                 key: 'subCount',
                 align: 'center',
             },
             {
-                title: t('直属玩家数'),
+                title: t('Direct_player_number'),
                 key: 'directCount',
                 align: 'center',
             },
             {
-                title: t('附属玩家数'),
+                title: t('Number_of_Affiliated_Players'),
                 key: 'affiliatedCount',
                 align: 'center',
             },

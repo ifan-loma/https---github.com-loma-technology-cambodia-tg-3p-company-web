@@ -1293,6 +1293,8 @@ const enlang = {
     Merchant_rate: 'Merchant rate',
     Merchant_platform_fee: 'Merchant platform fee',
     New_customer_service: 'New customer service',
+    Direct_player_number: 'Direct player number',
+    Number_of_Affiliated_Players: 'Number of Affiliated Playersr of Affiliated Players',
 };
 
 export { enlang };
