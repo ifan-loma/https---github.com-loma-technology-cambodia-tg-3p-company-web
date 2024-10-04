@@ -219,7 +219,6 @@
             Object.keys(datas.rechargeAmountMap)
                 .sort()
                 .forEach((key: any) => {
-                    console.log(1);
                     betlineOptions.value.xAxis?.[0].data.push(key);
                     betlineOptions.value.series?.[0].data.push(datas.addMemberCountMap[key]);
                     betlineOptions.value.series?.[1].data.push(datas.betAmountMap[key]);
