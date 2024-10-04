@@ -32,8 +32,8 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right" :z-index="1000" resizable>
-        <n-drawer-content :title="title" closable>
+    <n-drawer v-model:show="showModal" width="80%" placement="right" :z-index="10000" resizable>
+        <n-drawer-content :title="title + '---' + curItemdetail.memberAccount" closable>
             <n-tabs type="line" animated placement="right" @update:value="updateTabs" class="h-full">
                 <n-tab-pane
                     v-for="(tab, index) in tabs"

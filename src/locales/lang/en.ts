@@ -1292,6 +1292,7 @@ const enlang = {
     Three_party_platform_fee: 'Three-party platform fee',
     Merchant_rate: 'Merchant rate',
     Merchant_platform_fee: 'Merchant platform fee',
+    New_customer_service: 'New customer service',
 };
 
 export { enlang };

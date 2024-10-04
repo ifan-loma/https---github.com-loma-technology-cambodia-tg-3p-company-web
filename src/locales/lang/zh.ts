@@ -1289,6 +1289,7 @@ const zhlang = {
     Three_party_platform_fee: '三方平台费',
     Merchant_rate: '商户费率',
     Merchant_platform_fee: '商户平台费',
+    New_customer_service: '新增客服',
 };
 
 export { zhlang };

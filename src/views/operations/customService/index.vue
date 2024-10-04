@@ -189,9 +189,9 @@
                 </n-button>
                 <n-button type="info" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
-                        <TheIcon icon="ant-design:plus-circle-outlined" />
+                        <TheIcon icon="ep:plus" />
                     </template>
-                    {{ $t('add_user') }}
+                    {{ $t('New_customer_service') }}
                 </n-button>
             </n-space>
         </n-space>
@@ -199,4 +199,3 @@
         <addEditModal :curItemdetail="curItemdetail" v-model:show="showModel" @getData="getData" />
     </CommonPage>
 </template>
-<style lang="scss" scoped></style>
