@@ -101,22 +101,22 @@
             },
         },
         {
-            title: t('三方费率') + '(%)',
+            title: t('Three_party_rate') + '(%)',
             key: 'thirdPlatFree',
             align: 'center',
         },
         {
-            title: t('三方平台费'),
+            title: t('Three_party_platform_fee'),
             key: 'thirdPlatAmount',
             align: 'center',
         },
         {
-            title: t('商户费率') + '(%)',
+            title: t('Merchant_rate') + '(%)',
             key: 'merchantPlatFree',
             align: 'center',
         },
         {
-            title: t('商户平台费 '),
+            title: t('Merchant_platform_fee'),
             key: 'merchantPlatAmount',
             align: 'center',
         },
@@ -230,7 +230,7 @@
                     v-model:value="params.venueCode"
                     class="w-180"
                     :options="gameVenueList"
-                    label-field="gameVenueName"
+                    label-field="gameVenueCode"
                     value-field="gameVenueCode" />
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
