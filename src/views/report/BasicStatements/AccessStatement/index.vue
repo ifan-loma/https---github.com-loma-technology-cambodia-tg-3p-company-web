@@ -65,13 +65,13 @@
             align: 'center',
         },
         {
-            title: t('number_of_large'),
-            key: 'takeBigMemberCount',
+            title: t('number_of_withdrawals'),
+            key: 'takeCount',
             align: 'center',
         },
         {
-            title: t('number_of_withdrawals'),
-            key: 'takeCount',
+            title: t('number_of_large'),
+            key: 'takeBigMemberCount',
             align: 'center',
         },
         {
