@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-    import { queryUserWalletList } from '@/api';
+    import { getBalanceApi, oneKeyRecoverApi, queryUserWalletList } from '@/api';
+    import { DialogReactive } from 'naive-ui';
 
+    const { t } = useI18n();
     const props = defineProps<{
         curItemdetail: any;
     }>();
@@ -22,6 +24,51 @@
         }
     };
 
+    const onClickecycling = async (venueCode: any) => {
+        const dialog = window.$dialog?.error({
+            title: t('tip'),
+            content: t('This_operation_will_recover_one_click_the_game_balance_whether_to_continue'),
+            positiveText: t('confirm'),
+            negativeText: t('cancel'),
+            onPositiveClick: async () => {
+                dialog.loading = true;
+                try {
+                    await oneKeyRecoverApi({
+                        params: {
+                            userId: props.curItemdetail.userId,
+                            venueCode: venueCode,
+                        },
+                    });
+                    window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    getData();
+                } finally {
+                    dialog.loading = false;
+                    dialog.destroy();
+                }
+            },
+        }) as DialogReactive;
+    };
+
+    //刷新余额
+    const refreshHandle = async (item: any) => {
+        try {
+            item.loading = true;
+            const { datas } = await getBalanceApi({
+                params: {
+                    userId: props.curItemdetail.userId,
+                    venueCode: item.venueCode,
+                },
+            });
+            resData.value.forEach((v: any) => {
+                if (v.venueCode === datas.venueCode) {
+                    v.balance = datas.balance;
+                }
+            });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+        } finally {
+            item.loading = false;
+        }
+    };
     onMounted(() => {
         getData();
     });
@@ -36,14 +83,14 @@
             <n-space justify="space-between">
                 <div>{{ item.balance }}</div>
                 <n-space items="center">
-                    <n-button text size="small" type="primary">
+                    <n-button text size="small" type="primary" @click="onClickecycling(item.venueCode)">
                         <template #icon>
                             <TheIcon icon="fluent:bin-recycle-20-regular"></TheIcon>
                         </template>
                         {{ $t('One_click_ecycling') }}
                     </n-button>
                     <span>|</span>
-                    <n-button text size="small" type="error">
+                    <n-button text size="small" type="error" :loading="item.loading" @click="refreshHandle(item)">
                         <template #icon>
                             <TheIcon icon="solar:refresh-outline"></TheIcon>
                         </template>

@@ -7,3 +7,15 @@ export const queryUserWalletList = makeRequest({
     url: PREFIX + 'merchant/userWalletList',
     method: 'post',
 });
+
+//后台回收单个钱包余额接口 -- Backend recovery of a single wallet balance interface
+export const oneKeyRecoverApi = makeRequest({
+    url: PREFIX + 'merchant/oneKeyRecoverApi',
+    method: 'post',
+});
+
+//后台刷新单个钱包余额接口 Background refresh single wallet balance interface
+export const getBalanceApi = makeRequest({
+    url: PREFIX + 'merchant/getBalanceApi',
+    method: 'post',
+});

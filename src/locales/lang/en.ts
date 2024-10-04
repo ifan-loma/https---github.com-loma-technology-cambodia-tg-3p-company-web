@@ -1298,6 +1298,8 @@ const enlang = {
     Account_balance: 'Account balance',
     One_click_ecycling: 'Recycling',
     refresh: 'Refresh',
+    This_operation_will_recover_one_click_the_game_balance_whether_to_continue:
+        'This operation will recover one -click the game balance, whether to continue?',
 };
 
 export { enlang };
