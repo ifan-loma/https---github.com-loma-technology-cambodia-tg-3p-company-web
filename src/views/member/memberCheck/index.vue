@@ -20,6 +20,7 @@
             params,
             queryMethod: memberCheckByIp,
             rangeOptions: ['startDateTime', 'endDateTime'],
+            isInit: false,
         });
 
     const detailsShow = ref(false);
