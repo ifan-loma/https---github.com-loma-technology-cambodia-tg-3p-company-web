@@ -87,6 +87,7 @@ export const usePermissionStore = defineStore('permissionStore', {
                     item.component = Layout;
                     item.path = cloneItem.path + 'layout';
                     item.redirect = cloneItem.path;
+                    item.name = cloneItem.path + 'layout';
                 }
             });
             this.accessRoutes.sort((a, b) => (a.meta?.order || 0) - (b.meta?.order || 0));

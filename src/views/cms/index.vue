@@ -22,6 +22,6 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-spin class="wh-full f-c-c" v-if="loading" />
-        <iframe :src="src" class="absolute inset-0 w-full h-full" title="CMS" v-else></iframe>
+        <iframe :src="src" class="absolute inset-0 w-full h-full border-none" title="CMS" v-else></iframe>
     </CommonPage>
 </template>

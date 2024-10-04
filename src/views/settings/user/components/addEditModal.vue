@@ -52,7 +52,6 @@
             userName: [
                 { required: true, message: t('please_enter_account'), trigger: ['blur', 'input'] },
                 {
-                    pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('username_must'),
                     trigger: 'blur',
                 },
@@ -107,7 +106,7 @@
     <CustomModal class="w-500" v-model:show="showModal" :title="title" :loading="modalLoading" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="_postData">
             <n-form-item :label="$t('user_account')" path="userName">
-                <CustomInput v-model:value="params.userName" :placeholder="$t('5-15_letter')" :disabled="isEdit ? true : false" :maxlength="15" />
+                <CustomInput v-model:value="params.userName" :placeholder="$t('user_account')" :disabled="isEdit ? true : false" />
             </n-form-item>
             <template v-if="!isEdit">
                 <n-form-item :label="$t('password')" path="password">

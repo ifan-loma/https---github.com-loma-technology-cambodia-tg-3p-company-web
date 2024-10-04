@@ -42,7 +42,7 @@
     const columns: DataTableColumns<Request_API.operationLogResult> = [
         {
             title: t('time'),
-            key: 'updatedTime',
+            key: 'dateTimeDay',
             align: 'center',
         },
         {
