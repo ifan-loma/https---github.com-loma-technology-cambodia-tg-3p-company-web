@@ -1294,7 +1294,10 @@ const enlang = {
     Merchant_platform_fee: 'Merchant platform fee',
     New_customer_service: 'New customer service',
     Direct_player_number: 'Direct player number',
-    Number_of_Affiliated_Players: 'Number of Affiliated Playersr of Affiliated Players',
+    Number_of_Affiliated_Players: 'Number of Affiliated Players',
+    Account_balance: 'Account balance',
+    One_click_ecycling: 'Recycling',
+    refresh: 'Refresh',
 };
 
 export { enlang };
