@@ -64,7 +64,7 @@
             },
             {
                 title: t('commission_contribution'),
-                key: 'teamValidAmount',
+                key: 'commissionAmount',
                 align: 'center',
                 fixed: 'right',
             },
@@ -77,21 +77,21 @@
     const createSummary: DataTableCreateSummary = () => {
         return {
             memberAccountNumber: { value: h('span', { style: { fontWeight: 'bold', color: '#ed1324' } }, t('total_')) },
-            totalBetAmount: {
+            personValidAmount: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalBetAmount) > 0 ? '#ed1324' : '#008000' } },
                     total.value?.totalBetAmount ?? '-',
                 ),
             },
-            totalTeamAmount: {
+            teamValidAmount: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalTeamAmount) > 0 ? '#ed1324' : '#008000' } },
                     total.value?.totalTeamAmount ?? '-',
                 ),
             },
-            totalRebate: {
+            commissionAmount: {
                 value: h(
                     'span',
                     { style: { fontWeight: 'bold', color: Number(total.value?.totalRebate) > 0 ? '#ed1324' : '#008000' } },
