@@ -263,7 +263,7 @@
             <n-form-item :label="t('venue_name')" label-placement="left" :show-feedback="false">
                 <n-select
                     v-model:value="params.venueCode"
-                    label-field="gameVenueName"
+                    label-field="gameVenueCode"
                     value-field="gameVenueCode"
                     :options="gameVenueList"
                     class="w-160" />
