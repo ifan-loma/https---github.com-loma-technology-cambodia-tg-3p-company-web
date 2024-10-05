@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
-    import { useCustomModal, useList } from '@/hooks';
-    import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+import { useCustomModal, useList } from '@/hooks';
+import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
 
     const props = defineProps<{
         show: boolean;
@@ -48,7 +48,7 @@
         {
             type: 'selection',
             disabled(row: any) {
-                return row.remainingBetAmount.toString() === '0';
+                return row.shouldClear.toString() === '0' || row.shouldClear.toString() === '1';
             },
         },
 

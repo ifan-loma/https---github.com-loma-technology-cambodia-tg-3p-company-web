@@ -30,6 +30,7 @@
         resetLoading,
         pagination,
         total,
+        subtotal,
         exportLoading,
         handleQuery,
         handleupdateRange,
@@ -40,7 +41,8 @@
         params,
         queryMethod: postProxyReconciliationPage,
         rangeOptions: ['betDateStart', 'betDateEnd'],
-        totalKey: 'proxyReconciliationSummaryVo',
+        totalKey: 'proxyReconciliationAnyVo',
+        subtotalKey: 'proxyReconciliationSummaryVo',
         exportMethod: exportProxyReconciliationExport,
     });
 
@@ -103,6 +105,16 @@
 
     const summary = () => {
         return [
+            {
+                agentAccount: { value: [h('span', t('subtotal'))] },
+                betCount: { value: h('span', subtotal.value.betCount) },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
+                betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
+                userWinLossAmount: { value: h('span', subtotal.value.userWinLossAmount) },
+                washAmount: { value: h('span', subtotal.value.washAmount) },
+                bonusAmount: { value: h('span', subtotal.value.bonusAmount) },
+                profitAmount: { value: h('span', subtotal.value.profitAmount) },
+            },
             {
                 agentAccount: { value: [h('span', t('total_'))] },
                 betCount: { value: h('span', total.value.betCount) },
@@ -194,6 +206,7 @@
             :pagination="pagination"
             :loading="tableLoading"
             :columns="columns"
+            summary-placement="bottom"
             :data="dataList" />
     </CommonPage>
 </template>
