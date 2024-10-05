@@ -47,7 +47,7 @@
         {
             type: 'selection',
             disabled(row: any) {
-                return row.remainingBetAmount.toString() === '0';
+                return row.shouldClear.toString() === '0' || row.shouldClear.toString() === '1';
             },
         },
 
