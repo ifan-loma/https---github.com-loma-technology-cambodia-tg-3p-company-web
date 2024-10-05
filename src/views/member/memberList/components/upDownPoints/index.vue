@@ -80,6 +80,14 @@
         }
     };
 
+    const radioChange = (val: any) => {
+        if (val.toString() === '1') {
+            params.value.codingRatio = undefined;
+        } else {
+            params.value.codingRatio = 1;
+        }
+    };
+
     watch(
         () => props.show,
         o => {
@@ -96,7 +104,7 @@
                     <span>{{ curItemdetail.memberAccount }}</span>
                 </n-form-item>
                 <n-form-item :label="$t('type')" path="type" required>
-                    <n-radio-group v-model:value="params.type">
+                    <n-radio-group v-model:value="params.type" @update:value="radioChange">
                         <n-space>
                             <n-radio :value="0">{{ $t('recharge') }}</n-radio>
                             <n-radio :value="1">{{ $t('Withdrawal') }}</n-radio>
@@ -106,7 +114,7 @@
                 <n-form-item :label="$t('amount')" path="chargeAmount">
                     <n-input-number v-model:value="params.chargeAmount" :show-button="false" :min="0" />
                 </n-form-item>
-                <n-form-item :label="$t('turnover_multiplier_')" path="codingRatio">
+                <n-form-item :label="$t('turnover_multiplier_')" path="codingRatio" v-if="params.type.toString() === '0'">
                     <n-input-number v-model:value="params.codingRatio" :show-button="false" :min="0" />
                 </n-form-item>
                 <n-form-item :label="$t('Remittant')">
