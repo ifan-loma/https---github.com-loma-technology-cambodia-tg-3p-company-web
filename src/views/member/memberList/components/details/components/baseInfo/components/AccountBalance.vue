@@ -79,7 +79,7 @@
         <TheIcon icon="svg-spinners:bars-scale" :size="50" color="green"></TheIcon>
     </div>
     <n-descriptions label-placement="left" bordered :column="3" label-align="center">
-        <n-descriptions-item :span="1" v-for="(item, index) in resData" :key="index" :label="item.venueCode">
+        <n-descriptions-item v-for="(item, index) in resData" :key="index" :label="item.venueCode">
             <n-space justify="space-between">
                 <div>{{ item.balance }}</div>
                 <n-space items="center">
@@ -99,6 +99,9 @@
                 </n-space>
             </n-space>
         </n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 1) % 3 === 0"></n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 2) % 3 === 0"></n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 2) % 3 === 0"></n-descriptions-item>
     </n-descriptions>
 </template>
 

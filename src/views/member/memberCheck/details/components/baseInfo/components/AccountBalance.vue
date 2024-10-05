@@ -99,6 +99,9 @@
                 </n-space>
             </n-space>
         </n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 1) % 3 === 0"></n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 2) % 3 === 0"></n-descriptions-item>
+        <n-descriptions-item v-if="(resData.length + 2) % 3 === 0"></n-descriptions-item>
     </n-descriptions>
 </template>
 
