@@ -50,6 +50,7 @@ const enlang = {
     email: 'Email',
     event: 'Event',
     agent: 'Agent',
+    agent_id: 'Agent ID',
     go_to: 'Go to configuration',
     level_: 'Level',
     total_: 'Total',
@@ -1302,6 +1303,11 @@ const enlang = {
     refresh: 'Refresh',
     This_operation_will_recover_one_click_the_game_balance_whether_to_continue:
         'This operation will recover one -click the game balance, whether to continue?',
+    deposit_Limit: 'Deposit limit',
+    VIP_real_time_grade_flow_amount: 'VIP real-time grade flow amount',
+    Coding_detail: 'Coding detail',
+    Deduading_coding_volume: 'Deduading coding volume',
+    Code_before_deducting: 'Code before deducting',
     Bank_card_QR_code: 'Bank card QR code',
 };
 

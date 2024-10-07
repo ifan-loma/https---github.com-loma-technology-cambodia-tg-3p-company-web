@@ -50,6 +50,7 @@ const zhlang = {
     email: '邮箱',
     event: '活动',
     agent: '代理',
+    agent_id: '代理ID',
     go_to: '前往配置',
     level_: '层级',
     total_: '总计',
@@ -1298,6 +1299,11 @@ const zhlang = {
     One_click_ecycling: '一键回收',
     refresh: '刷新',
     This_operation_will_recover_one_click_the_game_balance_whether_to_continue: '此操作将一键回收该游戏余额,是否继续?',
+    deposit_Limit: '存款额度',
+    VIP_real_time_grade_flow_amount: 'VIP实时等级流水金额',
+    Coding_detail: '打码明细',
+    Deduading_coding_volume: '扣减打码量',
+    Code_before_deducting: '扣减前打码量',
     Bank_card_QR_code: '银行卡二维码',
 };
 
