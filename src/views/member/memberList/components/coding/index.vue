@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
-import { useCustomModal, useList } from '@/hooks';
-import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+    import { useCustomModal, useList } from '@/hooks';
+    import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
 
     const props = defineProps<{
         show: boolean;
@@ -10,6 +10,7 @@ import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naiv
 
     const emit = defineEmits<{
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }>();
 
     const { showModal } = useCustomModal(props, emit);
@@ -140,6 +141,7 @@ import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naiv
                     await clearBettingrecordsrequired({ params: codeClearIds.value });
                     codeClearIds.value = [];
                     getData();
+                    emit('getData');
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
