@@ -21,6 +21,9 @@
         }
     };
 
+    defineExpose({
+        getData,
+    });
     onMounted(() => {
         getData();
     });

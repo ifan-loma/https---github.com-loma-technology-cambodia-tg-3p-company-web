@@ -12,13 +12,12 @@
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;
     }
+    const emit = defineEmits<Emits>();
 
     const props = withDefaults(defineProps<Props>(), {
         show: false,
         curItemdetail: {} as any,
     });
-
-    const emit = defineEmits<Emits>();
 
     const PARAMS = {
         memberId: '', //会员ID

@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage } from '@/api';
+    import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage, queryMerchantGameCode } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
@@ -15,6 +15,7 @@
         pageSize: 20,
         memberId: 0,
         vipLevel: '',
+        venueCode: '',
         memberAccount: '',
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
@@ -41,6 +42,7 @@
         handleReset,
         getData,
         handleExporttable,
+        handleSorterChange,
     } = useList<Request_API.operationLogParams, Request_API.operationLogResult>({
         params,
         queryMethod: postMemberGeneralReportPage,
@@ -48,6 +50,7 @@
         totalKey: 'memberGeneralReportSummaryVo',
         subtotalKey: 'memberGeneralReportCurrencyVo',
         exportMethod: exportMemberGeneralReportExport,
+        isInit: false,
     });
 
     const columns: DataTableColumns<Request_API.operationLogResult> = [
@@ -75,6 +78,7 @@
             title: t('betting_amount'),
             key: 'betAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('valid_betting'),
@@ -102,6 +106,7 @@
             title: t('washing_amount'),
             key: 'washAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('commission_for'),
@@ -204,6 +209,7 @@
     //重置恢复初始化
     const _handleReset = () => {
         handleReset();
+        params.value.venueCode = gameVenueList.value && gameVenueList.value[0].gameVenueCode;
         range.value = [getToday().startTime, getToday().endTime];
         params.value.dateStart = getToday().startDate;
         params.value.dateEnd = getToday().endDate;
@@ -227,9 +233,23 @@
         handleupdateRange(val);
     };
 
+    const gameVenueList = ref<any[]>([]);
+
+    const getGameVenueCodeList = async () => {
+        try {
+            const { datas } = await queryMerchantGameCode();
+            gameVenueList.value = datas;
+            params.value.venueCode = datas && datas[0].gameVenueCode;
+            getData();
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     //初始化默认今日
     onMounted(() => {
         getVipLevelList();
+        getGameVenueCodeList();
         range.value = [getToday().startTime, getToday().endTime];
     });
 </script>
@@ -239,6 +259,14 @@
         <n-space inline class="mb-10">
             <n-form-item :label="$t('member_account')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberAccount" :placeholder="$t('please_enter')" />
+            </n-form-item>
+            <n-form-item :label="t('venue_name')" label-placement="left" :show-feedback="false">
+                <n-select
+                    v-model:value="params.venueCode"
+                    label-field="gameVenueCode"
+                    value-field="gameVenueCode"
+                    :options="gameVenueList"
+                    class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" class="w-160" />
@@ -277,6 +305,12 @@
                 </n-button>
             </n-button-group>
         </n-space>
-        <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable
+            @update:sorter="handleSorterChange"
+            :summary="summary"
+            :pagination="pagination"
+            :loading="tableLoading"
+            :columns="columns"
+            :data="dataList" />
     </CommonPage>
 </template>

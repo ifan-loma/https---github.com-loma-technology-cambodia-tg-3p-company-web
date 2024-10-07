@@ -2,6 +2,8 @@
     import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
     import { useCustomModal, useList } from '@/hooks';
     import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
+    import Details from './details.vue';
 
     const props = defineProps<{
         show: boolean;
@@ -10,6 +12,7 @@
 
     const emit = defineEmits<{
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }>();
 
     const { showModal } = useCustomModal(props, emit);
@@ -20,7 +23,7 @@
         userId: '',
     });
 
-    const { dataList, tableLoading, pagination, getData } = useList({
+    const { dataList, tableLoading, pagination, getData, curItemdetail } = useList({
         params,
         isInit: false,
         queryMethod: queryCodeClearList,
@@ -43,6 +46,7 @@
         1: 'success',
         2: 'error',
     };
+
     const columns: DataTableColumns = [
         {
             type: 'selection',
@@ -110,7 +114,26 @@
             key: 'updatedTime',
             align: 'center',
         },
+        {
+            title: t('operation'),
+            key: '',
+            align: 'center',
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NButton text type="primary" onClick={() => viewDetails(row)}>
+                        {{ default: () => t('Coding_detail'), icon: () => <TheIcon icon="clarity:details-line"></TheIcon> }}
+                    </NButton>
+                );
+            },
+        },
     ];
+
+    const detailShow = ref(false);
+    const viewDetails = (row: any) => {
+        detailShow.value = true;
+        curItemdetail.value = row;
+    };
 
     watch(
         () => props.show,
@@ -139,6 +162,7 @@
                     await clearBettingrecordsrequired({ params: codeClearIds.value });
                     codeClearIds.value = [];
                     getData();
+                    emit('getData');
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;
@@ -168,6 +192,7 @@
                 :data="dataList"
                 @update:checked-row-keys="handleCheck"
                 class="h-[calc(100%-50px)]" />
+            <Details v-model:show="detailShow" :curItemdetail="curItemdetail" />
         </n-drawer-content>
     </n-drawer>
 </template>
