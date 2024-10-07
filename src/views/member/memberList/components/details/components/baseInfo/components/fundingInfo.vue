@@ -21,6 +21,10 @@
         }
     };
 
+    defineExpose({
+        getData,
+    });
+
     onMounted(() => {
         getData();
     });
@@ -47,9 +51,5 @@
             <span class="mr-8">{{ $t('withdrawable_amount') }}:</span>
             <span>{{ resData.withdrawalAmount ?? '-' }}</span>
         </n-gi>
-        <!-- <n-gi v-for="(item, index) in resData.walletMap" :key="index">
-            <span class="mr-8">{{ item?.split(':')[0] }}:</span>
-            <span>{{ item?.split(':')[1] ?? '-' }}</span>
-        </n-gi> -->
     </n-grid>
 </template>

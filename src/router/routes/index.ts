@@ -16,7 +16,7 @@ export const basicRoutes: RoutesType = [
         component: () => import('@/views/login/index.vue'),
         isHidden: true,
         meta: {
-            title: '登录页',
+            title: 'Login_page',
         },
     },
 ];

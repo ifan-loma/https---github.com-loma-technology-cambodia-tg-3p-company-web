@@ -13,3 +13,9 @@ export const queryCodeClearList = makeRequest({
     url: PREFIX + 'users/requiredCaptcha',
     method: 'get',
 });
+
+//查询打码量扣减明细
+export const getBetAmountDeductionVo = makeRequest({
+    url: PREFIX + 'users/getBetAmountDeductionVo',
+    method: 'post',
+});

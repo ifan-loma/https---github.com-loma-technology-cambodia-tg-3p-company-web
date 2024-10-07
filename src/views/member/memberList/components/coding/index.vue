@@ -1,7 +1,8 @@
 <script setup lang="tsx">
     import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
-import { useCustomModal, useList } from '@/hooks';
-import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+    import { useCustomModal, useList } from '@/hooks';
+    import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+    import Details from './details.vue';
 
     const props = defineProps<{
         show: boolean;
@@ -20,7 +21,7 @@ import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naiv
         userId: '',
     });
 
-    const { dataList, tableLoading, pagination, getData } = useList({
+    const { dataList, tableLoading, pagination, getData, curItemdetail } = useList({
         params,
         isInit: false,
         queryMethod: queryCodeClearList,
@@ -111,7 +112,26 @@ import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naiv
             key: 'updatedTime',
             align: 'center',
         },
+        {
+            title: t('operation'),
+            key: '',
+            align: 'center',
+            fixed: 'right',
+            render(row) {
+                return (
+                    <NButton text type="primary" onClick={() => viewDetails(row)}>
+                        {{ default: () => t('Coding_detail'), icon: () => <TheIcon icon="clarity:details-line"></TheIcon> }}
+                    </NButton>
+                );
+            },
+        },
     ];
+
+    const detailShow = ref(false);
+    const viewDetails = (row: any) => {
+        detailShow.value = true;
+        curItemdetail.value = row;
+    };
 
     watch(
         () => props.show,
@@ -169,6 +189,7 @@ import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naiv
                 :data="dataList"
                 @update:checked-row-keys="handleCheck"
                 class="h-[calc(100%-50px)]" />
+            <Details v-model:show="detailShow" :curItemdetail="curItemdetail" />
         </n-drawer-content>
     </n-drawer>
 </template>

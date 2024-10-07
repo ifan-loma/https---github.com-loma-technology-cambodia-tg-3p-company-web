@@ -40,6 +40,7 @@
                         },
                     });
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    emit('getData');
                     getData();
                 } finally {
                     dialog.loading = false;
