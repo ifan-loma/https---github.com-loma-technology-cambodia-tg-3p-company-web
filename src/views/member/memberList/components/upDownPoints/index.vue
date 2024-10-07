@@ -121,7 +121,7 @@
                     <n-input v-model:value="params.remitterName" />
                 </n-form-item>
                 <n-form-item :label="$t('Remittance_voucher')">
-                    <Customupload ref="CustomuploadRef" v-model:src="params.voucher" @finish="validate" :closevaliRatio="false" />
+                    <Customupload ref="CustomuploadRef" v-model:src="params.voucher" @finish="validate" :closevaliRatio="true" />
                 </n-form-item>
                 <n-form-item :label="$t('remark')" path="remark">
                     <CustomInput
