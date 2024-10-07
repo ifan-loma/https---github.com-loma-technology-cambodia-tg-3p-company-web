@@ -2,6 +2,7 @@
     import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
     import { useCustomModal, useList } from '@/hooks';
     import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
     import Details from './details.vue';
 
     const props = defineProps<{
