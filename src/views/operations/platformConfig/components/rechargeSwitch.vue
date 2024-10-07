@@ -60,6 +60,9 @@
                 <n-form-item :label="$t('upload_recharge')" :required="true" path="ip">
                     <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('site_name')" />
                 </n-form-item>
+                <n-form-item :label="$t('upload_recharge_id')" :required="true" path="ip">
+                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('site_name')" />
+                </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'rechargeSwitch'">
                         <template #icon>

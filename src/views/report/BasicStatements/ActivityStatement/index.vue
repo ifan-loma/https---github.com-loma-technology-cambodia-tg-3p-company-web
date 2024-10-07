@@ -39,7 +39,7 @@
         exportMethod: exportActivityReportExport,
     });
 
-    const columns: DataTableColumns<Request_API.operationLogResult> = [
+    const columns: DataTableColumns<any> = [
         {
             title: t('time'),
             key: 'dateTimeDay',
@@ -51,34 +51,136 @@
             align: 'center',
         },
         {
-            title: t('vip_member'),
+            title() {
+                return (
+                    <div>
+                        {t('vip_member')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'benefitsMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.vipBenefitsDiscountsAmount}
+                        <br />
+                        {row.benefitsMemberCount}
+                    </div>
+                );
+            },
         },
         {
-            title: t('number_of_vip'),
+            title() {
+                return (
+                    <div>
+                        {t('number_of_vip')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'promotionMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.vipPromotionDiscountsAmount}
+                        <br />
+                        {row.promotionMemberCount}
+                    </div>
+                );
+            },
         },
         {
-            title: t('number_of_new_user'),
+            title() {
+                return (
+                    <div>
+                        {t('number_of_new_user')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'registerMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.registerDiscountsAmount}
+                        <br />
+                        {row.registerMemberCount}
+                    </div>
+                );
+            },
         },
         {
-            title: t('number_of_recharge'),
+            title() {
+                return (
+                    <div>
+                        {t('number_of_recharge')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'rechargeMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.rechargeDiscountsAmount}
+                        <br />
+                        {row.rechargeMemberCount}
+                    </div>
+                );
+            },
         },
         {
-            title: t('number_of_free_spin'),
+            title() {
+                return (
+                    <div>
+                        {t('number_of_free_spin')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'freeMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.freeDiscountsAmount}
+                        <br />
+                        {row.freeMemberCount}
+                    </div>
+                );
+            },
         },
         {
-            title: t('number_of_super_spin'),
+            title() {
+                return (
+                    <div>
+                        {t('number_of_super_spin')}
+                        <br />
+                        {t('number_of_claimants')}
+                    </div>
+                );
+            },
             key: 'supperMemberCount',
             align: 'center',
+            render(row) {
+                return (
+                    <div>
+                        {row.supperDiscountsAmount}
+                        <br />
+                        {row.supperMemberCount}
+                    </div>
+                );
+            },
         },
     ];
 
@@ -87,12 +189,12 @@
             {
                 dateTimeDay: { value: [h('span', t('total_'))] },
                 totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
-                benefitsMemberCount: { value: h('span', total.value.benefitsMemberCount) },
-                promotionMemberCount: { value: h('span', total.value.promotionMemberCount) },
-                registerMemberCount: { value: h('span', total.value.registerMemberCount) },
-                rechargeMemberCount: { value: h('span', total.value.rechargeMemberCount) },
-                freeMemberCount: { value: h('span', total.value.freeMemberCount) },
-                supperMemberCount: { value: h('span', total.value.supperMemberCount) },
+                benefitsMemberCount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
+                promotionMemberCount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
+                registerMemberCount: { value: h('span', total.value.registerDiscountsAmount) },
+                rechargeMemberCount: { value: h('span', total.value.rechargeDiscountsAmount) },
+                freeMemberCount: { value: h('span', total.value.freeDiscountsAmount) },
+                supperMemberCount: { value: h('span', total.value.supperDiscountsAmount) },
             },
         ];
     };

@@ -631,6 +631,7 @@ const enlang = {
     amount_of_super: 'Amount of Super Transfer Prize',
     merchant_access: 'Merchant Access Game Venue Add',
     upload_recharge: 'Upload recharge voucher switch',
+    upload_recharge_id: 'Upload recharge voucher ID switch',
     required_number: 'Required number of participants',
     super_peoples_numbers: 'super peoples numbers',
     super_times_numbers: 'super times numbers',
