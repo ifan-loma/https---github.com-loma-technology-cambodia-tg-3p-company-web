@@ -31,6 +31,7 @@
         remainingAvailableCredit: 0,
         purpose: 0,
         remarks: '',
+        bankQrScan: '',
     };
 
     const { t } = useI18n();
@@ -39,7 +40,7 @@
         title: [t('add_new_receiving'), t('edit_receiving')],
     });
 
-    const { formRef, submit } = useCustomForm();
+    const { formRef, submit, validate } = useCustomForm();
 
     const { params, generateParams, initParams } = useParams(PARAMS, props);
 
@@ -179,7 +180,6 @@
                         <n-input-number class="w-100%" v-model:value="params.paymentWarningAmount" :min="0" :showButton="false" :precision="2" />
                     </n-form-item-gi>
                 </n-grid>
-
                 <n-form-item label-placement="top" label-align="left" :show-feedback="false" required :label="$t('Single_withdrawal_amount_range')">
                     <n-space items="center" justify="space-between">
                         <n-form-item path="singleMinPayout" :show-label="false">
@@ -203,7 +203,6 @@
                         </n-form-item>
                     </n-space>
                 </n-form-item>
-
                 <n-form-item label-placement="top" label-align="left" :show-feedback="false" required :label="$t('Single_payment_amount_range')">
                     <n-space items="center">
                         <n-form-item path="singleMinReceive">
@@ -229,7 +228,9 @@
                         </n-form-item>
                     </n-space>
                 </n-form-item>
-
+                <n-form-item :label="$t('银行卡二维码')" label-placement="top" label-align="left">
+                    <Customupload ref="CustomuploadRef" v-model:src="params.bankQrScan" @finish="validate" :closevaliRatio="true" />
+                </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('remark')">
                     <CustomInput
                         type="textarea"
