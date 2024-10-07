@@ -1,26 +1,27 @@
 <script lang="tsx" setup>
     import {
-        memberListExport,
-        memberResetLoginPassword,
-        memberUnbundleRealName,
-        queryCountryList,
-        queryDirecteMberList,
-        updateMemberStatus,
-    } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { renderIcon } from '~/src/utils';
-    import {
-        Details,
-        codeClear,
-        coding,
-        createMember,
-        resetLoginPassword,
-        resetWithdrawalPassword,
-        transferMember,
-        upDownPoints,
-    } from './components';
+memberListExport,
+memberResetLoginPassword,
+memberUnbundleRealName,
+queryCountryList,
+queryDirecteMberList,
+updateMemberStatus,
+} from '@/api';
+import { TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+import { renderIcon } from '~/src/utils';
+import {
+Details,
+codeClear,
+coding,
+createMember,
+resetLoginPassword,
+resetWithdrawalPassword,
+thirdPlatformUserBalance,
+transferMember,
+upDownPoints,
+} from './components';
 
     const { t } = useI18n();
 
@@ -196,6 +197,7 @@
     const codingShow = ref(false);
     const codeClearShow = ref(false);
     const upDownPointsShow = ref(false);
+    const balanceShow = ref(false);
 
     const handleSelect = (key: string | number, item?: any) => {
         curItemdetail.value = item ?? {};
@@ -211,6 +213,8 @@
             codingShow.value = true;
         } else if (key === 'codeClear') {
             codeClearShow.value = true;
+        } else if (key === 'balance') {
+            balanceShow.value = true;
         } else {
             memberId.value = item.memberId;
             handleDialog(key as string);
@@ -347,7 +351,7 @@
         </n-space>
         <n-space justify="space-between" class="mb-10">
             <n-space>
-                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
+                <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>
@@ -359,13 +363,19 @@
                     </template>
                     {{ $t('reset') }}
                 </n-button>
-            </n-space>
-            <n-space>
                 <n-button @click="handleSelect('editOrAdd')" type="primary">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
                     {{ $t('new_members') }}
+                </n-button>
+            </n-space>
+            <n-space>
+                <n-button type="success" @click="handleSelect('balance')">
+                    <template #icon>
+                        <TheIcon icon="material-symbols:account-balance-wallet-outline" />
+                    </template>
+                    {{ $t('Total_balance_of_three_party_platform_users') }}
                 </n-button>
                 <n-button @click="handleExporttable($t('member_list'))" type="primary" :loading="exportLoading">
                     <template #icon>
@@ -390,6 +400,7 @@
         <coding v-model:show="codingShow" :curItemdetail="curItemdetail" @getData="getData" />
         <codeClear v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
         <upDownPoints v-model:show="upDownPointsShow" :curItemdetail="curItemdetail" @getData="getData" />
+        <thirdPlatformUserBalance v-model:show="balanceShow" />
     </CommonPage>
 </template>
 

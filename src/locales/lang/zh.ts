@@ -1304,6 +1304,12 @@ const zhlang = {
     Deduading_coding_volume: '扣减打码量',
     Code_before_deducting: '扣减前打码量',
     Bank_card_QR_code: '银行卡二维码',
+    Total_balance_of_three_party_platform_users: '三方平台用户总余额',
+    Venues_Code: '场馆Code',
+    Total_balance: '总余额',
+    Start_query_time: '开始查询时间',
+    Query_results_time: '查询结果时间',
+    Query_balance: '查询余额',
 };
 
 export { zhlang };
