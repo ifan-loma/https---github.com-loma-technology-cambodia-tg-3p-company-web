@@ -7,6 +7,8 @@ import { handleExport } from '@/utils';
 interface pageType {
     pageNum?: number;
     pageSize?: number;
+    orderField?: string;
+    orderType?: number | string;
 }
 
 interface handleOptions {
@@ -188,6 +190,17 @@ export default function useList<T, k, U = any>({
         showModel.value = true;
     };
 
+    const handleSorterChange = async (sorter: any) => {
+        if (sorter.order === false) {
+            params.value.orderField = '';
+            params.value.orderType = '';
+        } else {
+            params.value.orderType = sorter.order === 'ascend' ? 0 : 1;
+            params.value.orderField = sorter.columnKey;
+        }
+        getData();
+    };
+
     onMounted(() => {
         if (isInit) {
             initHandleEvent();
@@ -208,6 +221,7 @@ export default function useList<T, k, U = any>({
         handleMap,
         total,
         subtotal,
+        handleSorterChange,
         rowKey,
         getData,
         handleQuery,

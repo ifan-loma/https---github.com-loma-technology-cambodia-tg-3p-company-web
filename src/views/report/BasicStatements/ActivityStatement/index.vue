@@ -52,22 +52,22 @@
         },
         {
             title: t('vip_member'),
-            key: 'vipBenefitsDiscountsAmount',
+            key: 'benefitsMemberCount',
             align: 'center',
         },
         {
             title: t('number_of_vip'),
-            key: 'vipPromotionDiscountsAmount',
+            key: 'promotionMemberCount',
             align: 'center',
         },
         {
             title: t('number_of_new_user'),
-            key: 'registerDiscountsAmount',
+            key: 'registerMemberCount',
             align: 'center',
         },
         {
             title: t('number_of_recharge'),
-            key: 'rechargeDiscountsAmount',
+            key: 'rechargeMemberCount',
             align: 'center',
         },
         {
@@ -85,12 +85,12 @@
     const summary = () => {
         return [
             {
-                updatedTime: { value: [h('span', t('total_'))] },
+                dateTimeDay: { value: [h('span', t('total_'))] },
                 totalDiscountAmount: { value: h('span', total.value.totalDiscountAmount) },
-                vipBenefitsDiscountsAmount: { value: h('span', total.value.vipBenefitsDiscountsAmount) },
-                vipPromotionDiscountsAmount: { value: h('span', total.value.vipPromotionDiscountsAmount) },
-                registerDiscountsAmount: { value: h('span', total.value.registerDiscountsAmount) },
-                rechargeDiscountsAmount: { value: h('span', total.value.rechargeDiscountsAmount) },
+                benefitsMemberCount: { value: h('span', total.value.benefitsMemberCount) },
+                promotionMemberCount: { value: h('span', total.value.promotionMemberCount) },
+                registerMemberCount: { value: h('span', total.value.registerMemberCount) },
+                rechargeMemberCount: { value: h('span', total.value.rechargeMemberCount) },
                 freeMemberCount: { value: h('span', total.value.freeMemberCount) },
                 supperMemberCount: { value: h('span', total.value.supperMemberCount) },
             },

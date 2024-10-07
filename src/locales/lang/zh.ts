@@ -259,7 +259,7 @@ const zhlang = {
     pc_address: 'PC地址不能为空',
     h5_address: 'H5地址不能为空',
     you_do_not: '您没有权限。',
-    vip_member: '会员vip权益优惠',
+    vip_member: '会员vip权益优惠领取人数',
     main_title: '活动主标题不能为空',
     the_aspect: '主图的比例为1:1',
     the_larger: '数值越大越靠前',
