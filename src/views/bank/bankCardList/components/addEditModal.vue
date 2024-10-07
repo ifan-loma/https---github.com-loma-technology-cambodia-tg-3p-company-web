@@ -228,7 +228,7 @@
                         </n-form-item>
                     </n-space>
                 </n-form-item>
-                <n-form-item :label="$t('银行卡二维码')" label-placement="top" label-align="left">
+                <n-form-item :label="$t('Bank_card_QR_code')" label-placement="top" label-align="left">
                     <Customupload ref="CustomuploadRef" v-model:src="params.bankQrScan" @finish="validate" :closevaliRatio="true" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('remark')">

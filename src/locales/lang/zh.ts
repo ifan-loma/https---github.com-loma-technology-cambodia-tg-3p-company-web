@@ -1297,6 +1297,7 @@ const zhlang = {
     One_click_ecycling: '一键回收',
     refresh: '刷新',
     This_operation_will_recover_one_click_the_game_balance_whether_to_continue: '此操作将一键回收该游戏余额,是否继续?',
+    Bank_card_QR_code: '银行卡二维码',
 };
 
 export { zhlang };
