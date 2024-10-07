@@ -630,6 +630,7 @@ const zhlang = {
     amount_of_super: '超级转奖金金额',
     merchant_access: '商户接入游戏场馆新增',
     upload_recharge: '上传充值凭证开关',
+    upload_recharge_id: '上传充值凭证ID开关',
     required_number: '满足人数',
     super_peoples_numbers: '超级转人数',
     super_times_numbers: '超级转次数',
