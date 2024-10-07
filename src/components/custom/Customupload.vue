@@ -62,7 +62,7 @@
             }
         }
 
-        if (props.closevaliRatio) {
+        if (props.closevaliRatio || !props.aspectRatio) {
             return flag;
         }
         const valiRatio = () => {

@@ -260,7 +260,7 @@ const zhlang = {
     pc_address: 'PC地址不能为空',
     h5_address: 'H5地址不能为空',
     you_do_not: '您没有权限。',
-    vip_member: '会员vip权益优惠',
+    vip_member: '会员vip权益优惠领取人数',
     main_title: '活动主标题不能为空',
     the_aspect: '主图的比例为1:1',
     the_larger: '数值越大越靠前',
@@ -1303,6 +1303,7 @@ const zhlang = {
     Coding_detail: '打码明细',
     Deduading_coding_volume: '扣减打码量',
     Code_before_deducting: '扣减前打码量',
+    Bank_card_QR_code: '银行卡二维码',
 };
 
 export { zhlang };

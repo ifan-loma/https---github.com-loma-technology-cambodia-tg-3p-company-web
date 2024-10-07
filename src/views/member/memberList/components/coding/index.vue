@@ -11,6 +11,7 @@
 
     const emit = defineEmits<{
         (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
     }>();
 
     const { showModal } = useCustomModal(props, emit);
@@ -160,6 +161,7 @@
                     await clearBettingrecordsrequired({ params: codeClearIds.value });
                     codeClearIds.value = [];
                     getData();
+                    emit('getData');
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {
                     dialog.loading = false;

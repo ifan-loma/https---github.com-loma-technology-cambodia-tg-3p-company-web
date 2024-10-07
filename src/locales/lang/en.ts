@@ -260,7 +260,7 @@ const enlang = {
     pc_address: 'PC address cannot be empty',
     h5_address: 'H5 address cannot be empty',
     you_do_not: 'You do not have permission.',
-    vip_member: 'VIP Member Benefits Discount',
+    vip_member: 'Number of people who received VIP member benefits',
     main_title: 'Main title of the event cannot be empty',
     the_aspect: 'The aspect ratio of the main image is 1:1',
     the_larger: 'The larger the value, the higher the priority',
@@ -1307,6 +1307,7 @@ const enlang = {
     Coding_detail: 'Coding detail',
     Deduading_coding_volume: 'Deduading coding volume',
     Code_before_deducting: 'Code before deducting',
+    Bank_card_QR_code: 'Bank card QR code',
 };
 
 export { enlang };

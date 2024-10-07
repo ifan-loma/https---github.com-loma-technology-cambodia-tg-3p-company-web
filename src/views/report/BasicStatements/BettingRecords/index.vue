@@ -44,6 +44,7 @@
         rangeOptions: ['dateStart', 'dateEnd'],
         totalKey: 'gameBetStatisticsVo',
         exportMethod: exportBetRecordReportExport,
+        isInit: false,
     });
 
     const statusOption = ref([
@@ -231,6 +232,7 @@
             const { datas } = await queryMerchantGameCode();
             gameVenueList.value = datas;
             params.value.venueCode = datas && datas[0].gameVenueCode;
+            getData();
         } catch (err) {
             console.error(err);
         }
