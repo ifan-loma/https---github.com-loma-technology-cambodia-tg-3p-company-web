@@ -18,7 +18,7 @@
 <template>
     <n-divider title-placement="center">{{ $t('Overall_style') }}</n-divider>
     <ToggleTheme />
-    <n-divider title-placement="center">{{ $t('主题色') }}</n-divider>
+    <n-divider title-placement="center">{{ $t('Theme_color') }}</n-divider>
     <div class="flex justify-between">
         <n-color-picker show-preview :actions="['confirm']" @confirm="(color:any)=>changePrimaryColor(color)" />
     </div>

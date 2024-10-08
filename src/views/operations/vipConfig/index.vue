@@ -48,7 +48,7 @@
                     tooltip: true,
                 },
                 render(row: any) {
-                    return <NInput v-model:value={row.vipLevelName} placeholder={t('等级名称')}></NInput>;
+                    return <NInput v-model:value={row.vipLevelName} placeholder={t('VIP_level_name')}></NInput>;
                 },
             },
 
@@ -395,13 +395,13 @@
                 <template #icon>
                     <TheIcon icon="ep:open" />
                 </template>
-                {{ $t('全部开启') }}
+                {{ $t('All_On') }}
             </n-button>
             <n-button type="error" @click="allClose" :loading="allCloseLoading">
                 <template #icon>
                     <TheIcon icon="ep:close" />
                 </template>
-                {{ $t('全部关闭') }}
+                {{ $t('Close_All') }}
             </n-button>
         </n-space>
         <n-data-table
