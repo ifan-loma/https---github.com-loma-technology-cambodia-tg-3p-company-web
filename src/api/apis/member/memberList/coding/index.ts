@@ -19,3 +19,9 @@ export const getBetAmountDeductionVo = makeRequest({
     url: PREFIX + 'users/getBetAmountDeductionVo',
     method: 'post',
 });
+
+//打码类型枚举code
+export const getPascalCaseTypeEnum = makeRequest({
+    url: PREFIX + 'merchant/member/getPascalCaseTypeEnum',
+    method: 'get',
+});

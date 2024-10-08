@@ -1,5 +1,5 @@
 <script setup lang="tsx">
-    import { clearBettingrecordsrequired, queryCodeClearList } from '@/api';
+    import { clearBettingrecordsrequired, getPascalCaseTypeEnum, queryCodeClearList } from '@/api';
     import { useCustomModal, useList } from '@/hooks';
     import { DataTableColumns, DataTableRowKey, DialogReactive, NButton } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
@@ -30,10 +30,6 @@
     });
 
     const { t } = useI18n();
-    const AMOUNTTYPE = ref({
-        1: t('recharge_bonus'),
-        2: t('registration_bonus'),
-    });
 
     const SHOULDCLEAR = {
         0: t('Cleared'),
@@ -81,7 +77,7 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.amountType === 1 ? 'success' : 'info'}>
+                    <NButton text type="default">
                         {{ default: () => AMOUNTTYPE.value[row.amountType] }}
                     </NButton>
                 );
@@ -135,12 +131,24 @@
         curItemdetail.value = row;
     };
 
+    const AMOUNTTYPE = ref({});
+    const getAmountType = async () => {
+        AMOUNTTYPE.value = {};
+        try {
+            const { datas } = await getPascalCaseTypeEnum();
+            datas.forEach((item: any) => {
+                AMOUNTTYPE.value[item.code] = item.desc;
+            });
+        } catch (err) {}
+    };
+
     watch(
         () => props.show,
         o => {
             if (o) {
                 params.value.userId = props.curItemdetail.userId;
                 getData();
+                getAmountType();
             }
         },
     );
