@@ -79,7 +79,7 @@
 </script>
 <template>
     <n-drawer v-model:show="showModal" :width="1200" placement="right">
-        <n-drawer-content closable :title="activeId ? $t('编辑活动') : $t('新增活动')">
+        <n-drawer-content closable :title="activeId ? $t('Editing_activity') : $t('New_activity')">
             <div class="mb-10" v-if="acitvitiesList.length">
                 <n-tabs type="line" animated>
                     <n-tab-pane v-for="(tab, index) in computedTabs" :key="index" :name="tab.activityName" :tab="tab.activityName">

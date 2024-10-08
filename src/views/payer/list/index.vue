@@ -111,7 +111,7 @@
             },
         },
         {
-            title: t('显示状态'),
+            title: t('status'),
             key: 'depositStatus',
             align: 'center',
             width: 140,

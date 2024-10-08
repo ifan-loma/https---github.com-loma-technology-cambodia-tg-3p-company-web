@@ -35,25 +35,25 @@
     const rules: FormRules = {
         freeWinRatio: [
             {
+                type: 'number',
                 required: true,
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('免费转中奖概率权重不能为空'),
+                message: t('The_probability_weight_of_the_winning_prize_for_free_cannot_be_empty'),
                 trigger: ['blur', 'input'],
             },
         ],
         superWinRatio: [
             {
+                type: 'number',
                 required: true,
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('超级转中奖概率权重不能为空'),
+                message: t('The_probability_of_the_super_to_win_prize_cannot_be_empty'),
                 trigger: ['blur', 'input'],
             },
         ],
         amount: [
             {
+                type: 'number',
                 required: true,
-                pattern: /^[\+]?(([1-9]\d*)|\d)$/,
-                message: t('金额不能为空'),
+                message: t('amount_cannot_empty'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -63,7 +63,7 @@
                 type: 'number',
                 required: true,
                 trigger: ['blur', 'input'],
-                message: t('奖品类型不能为空'),
+                message: t('The_type_of_prizes_cannot_be_empty'),
             },
         ],
         image: [
@@ -104,7 +104,6 @@
             params.value.superWinRatio = props.curItemdetail.superWinRatio;
             params.value.image = props.curItemdetail.image;
             params.value.id = props.curItemdetail.id;
-            console.log(params.value);
         } else {
             title.value = t('add_prize');
             params.value.awardNames = [];
@@ -180,7 +179,7 @@
                         <n-select class="w-160" v-model:value="params.awardType" :options="prizeType" />
                     </n-form-item-gi>
                     <n-form-item-gi :label="$t('amount')" path="amount" :required="true">
-                        <n-input-number class="w-160" v-model:value="params.amount" :showButton="false" min="0" />
+                        <n-input-number class="w-160" v-model:value="params.amount" :showButton="false" min="0.1" />
                     </n-form-item-gi>
                 </n-grid>
                 <n-grid :cols="1">

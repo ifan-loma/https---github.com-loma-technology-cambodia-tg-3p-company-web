@@ -153,7 +153,7 @@ export default function useList<T, k, U = any>({
                     handleMap[item.event] = async params => {
                         const dialog = window.$dialog?.error({
                             title: t('tip'),
-                            content: t(item.text) + '?',
+                            content: item.text + '?',
                             positiveText: t('confirm_'),
                             negativeText: t('cancel'),
                             onPositiveClick: async () => {

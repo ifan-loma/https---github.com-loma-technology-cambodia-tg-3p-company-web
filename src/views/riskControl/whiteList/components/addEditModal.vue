@@ -44,14 +44,14 @@
 
     const rules: FormRules = {
         ip: [
-            { required: true, message: t('IP地址不能为空'), trigger: ['blur', 'input'] },
+            { required: true, message: t('IP_address_cannot_be_empty'), trigger: ['blur', 'input'] },
             { pattern: /^(\d{1,3}\.){3}\d{1,3}$/, message: t('ip_format'), trigger: 'blur' },
         ],
         merchantId: [
             {
                 type: 'number',
                 required: true,
-                message: t('商户不能为空'),
+                message: t('Merchants_cannot_be_empty'),
                 trigger: ['change'],
             },
         ],
@@ -75,10 +75,10 @@
             <n-form-item :label="$t('usertype')" label-placement="left" required>
                 <n-select v-model:value="params.userType" :options="usertypeoptions" />
             </n-form-item>
-            <n-form-item :label="$t('商户名称')" label-placement="left" path="merchantId" v-if="params.userType === 2">
+            <n-form-item :label="$t('merchant_name')" label-placement="left" path="merchantId" v-if="params.userType === 2">
                 <n-select v-model:value="params.merchantId" :options="merchantList" label-field="merchantName" value-field="id" />
             </n-form-item>
-            <n-form-item :label="$t('IP')" :required="true" path="ip">
+            <n-form-item label="IP" :required="true" path="ip">
                 <CustomInput v-model:value="params.ip" :placeholder="$t('please_enter_ip')" />
             </n-form-item>
             <n-form-item :label="$t('remarks')">
