@@ -1340,6 +1340,9 @@ const enlang = {
     Failed_to_operate: 'Failed to operate',
     All_On: 'All On',
     Close_All: 'Close All',
+    Empty_cache: 'Empty cache',
+    Clear_the_cache_and_return_to_the_login_page: 'Clear the cache and return to the login page',
+    Theme_color: 'Theme color',
 };
 
 export { enlang };

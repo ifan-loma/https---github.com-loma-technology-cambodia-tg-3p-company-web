@@ -31,10 +31,10 @@
                                 <template #icon>
                                     <TheIcon icon="ant-design:clear-outlined" />
                                 </template>
-                                {{ $t('清空缓存') }}
+                                {{ $t('Empty_cache') }}
                             </n-button>
                         </template>
-                        {{ $t('清空缓存并返回登录页') }}
+                        {{ $t('Clear_the_cache_and_return_to_the_login_page') }}
                     </n-tooltip>
                 </div>
             </template>
