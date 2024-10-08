@@ -411,6 +411,11 @@
         return <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" size={16} />;
     };
 
+    const _getData = () => {
+        getData();
+        getAgentList();
+    };
+
     onMounted(() => {
         getAgentProxyMode();
         getAgentList();
@@ -512,7 +517,7 @@
                     <Edit
                         v-model:show="showModel"
                         :curItemdetail="curItemdetail"
-                        @getData="getData"
+                        @getData="_getData"
                         :proxymodeList="proxymodeList"
                         @agentList="agentList" />
                     <password v-model:show="pasShow" :password="newPassword" />
