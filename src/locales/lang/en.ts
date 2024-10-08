@@ -1309,6 +1309,12 @@ const enlang = {
     Deduading_coding_volume: 'Deduading coding volume',
     Code_before_deducting: 'Code before deducting',
     Bank_card_QR_code: 'Bank card QR code',
+    Total_balance_of_three_party_platform_users: 'Total balance of three -party platform users',
+    Venues_Code: 'Venues Code',
+    Total_balance: 'Total balance',
+    Start_query_time: 'Start query time',
+    Query_results_time: 'Query results time',
+    Query_balance: 'Query balance',
 };
 
 export { enlang };

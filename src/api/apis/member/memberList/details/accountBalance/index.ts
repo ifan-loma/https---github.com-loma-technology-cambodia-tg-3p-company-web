@@ -19,3 +19,9 @@ export const getBalanceApi = makeRequest({
     url: PREFIX + 'merchant/getBalanceApi',
     method: 'post',
 });
+
+//查询三方平台用户总余额- Query the total balance of users on third-party platforms
+export const queryThirdTotalUserBalanceInfo = makeRequest({
+    url: PREFIX + 'thirdTotalBalance/queryThirdTotalUserBalanceInfo',
+    method: 'post',
+});

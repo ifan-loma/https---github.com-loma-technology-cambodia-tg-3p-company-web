@@ -75,6 +75,7 @@
             item.loading = false;
         }
     };
+
     onMounted(() => {
         getData();
     });
