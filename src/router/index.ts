@@ -1,11 +1,3 @@
-/*
- * @Description:
- * @Author: Disha
- * @Date: 2024-01-11 09:02:34
- * @LastEditors: your name
- * @LastEditTime: 2024-07-27 15:11:47
- * @FilePath: \kk-merchant-web-vue\src\router\index.ts
- */
 import type { App } from 'vue';
 import type { RouteType, RoutesType } from '~/types/router';
 

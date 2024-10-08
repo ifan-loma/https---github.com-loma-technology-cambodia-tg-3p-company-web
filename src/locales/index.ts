@@ -1,11 +1,3 @@
-/*
- * @Author: your name
- * @Date: 2024-03-01 12:02:38
- * @LastEditors: your name
- * @LastEditTime: 2024-06-12 18:52:32
- * @Description:
- * @FilePath: \kk-h5-vue\src\locales\index.ts
- */
 import type { App } from 'vue';
 
 import type { Composer } from 'vue-i18n';
@@ -18,13 +10,10 @@ import { getLocal } from '@/utils';
 import { enlang } from './lang/en';
 import { zhlang } from './lang/zh';
 
-// import { getTanslateMessages } from '@/api';
-
 const getInitLanguage = () => {
     const Nav_Lang = navigator.language as string;
 
     const lang = getLocal('language') as string;
-
     if (lang) {
         return lang;
     }
@@ -34,22 +23,21 @@ const getInitLanguage = () => {
 
 const initLang = getInitLanguage();
 
-export let i18n: ReturnType<typeof createI18n>;
-
-const initPageLang = () => {
-    i18n = createI18n({
-        legacy: false,
-        fallbackLocale: 'zh-CN',
-        globalInjection: true,
-        warnHtmlMessage: false,
-        messages: {
-            'zh-CN': zhlang,
-            'en-US': enlang,
-            en: enlang,
-            zh: zhlang,
-        },
-    });
+const messages = {
+    'zh-CN': {
+        ...zhlang,
+    },
+    'en-US': {
+        ...enlang,
+    },
 };
+export const i18n = createI18n({
+    legacy: false,
+    fallbackLocale: 'zh-CN',
+    globalInjection: true,
+    warnHtmlMessage: false,
+    messages: messages,
+});
 
 export const loadLocaleMessages = async (lang = initLang) => {
     const langStroe = useLangStore();
@@ -59,14 +47,11 @@ export const loadLocaleMessages = async (lang = initLang) => {
         (document.querySelector('html') as HTMLHtmlElement).setAttribute('lang', lang);
         return;
     }
-    // const { datas } = await getTanslateMessages({ headers: { 'accept-Language': lang } });
     langStroe.setLanguage(lang);
     (i18n.global as unknown as Composer).locale.value = lang;
-    // i18n.global.setLocaleMessage(lang, datas[lang]);
     (document.querySelector('html') as HTMLHtmlElement).setAttribute('lang', lang);
 };
 
 export function setupI18n(app: App) {
-    initPageLang();
     app.use(i18n);
 }
