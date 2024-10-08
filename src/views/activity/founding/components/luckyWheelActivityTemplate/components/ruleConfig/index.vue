@@ -175,7 +175,7 @@
                 <n-form-item-gi :label="$t('free_spin')" path="loginCnt">
                     <n-input-group>
                         <n-input-number v-model:value="params.loginCnt" :min="0" :show-button="false" class="text-center">
-                            <template #prefix>{{ $t('login_bonus') }}</template>
+                            <template #prefix>{{ $t('recharge_bonus') }}</template>
                             <template #suffix>{{ $t('next_draw') }}</template>
                         </n-input-number>
                     </n-input-group>
