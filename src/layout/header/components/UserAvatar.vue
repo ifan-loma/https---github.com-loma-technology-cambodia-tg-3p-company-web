@@ -33,7 +33,7 @@
                 negativeText: t('cancel'),
                 async onPositiveClick() {
                     userStore.logout();
-                    window.$notification?.success({ title: `${t('logged_out')}!`, duration: 1000 });
+                    window.$notification?.success({ title: `${t('log_out')}!`, duration: 1000 });
                 },
             });
         } else show.value = true;

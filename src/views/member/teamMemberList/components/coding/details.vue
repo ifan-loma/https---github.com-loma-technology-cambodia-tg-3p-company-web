@@ -31,7 +31,6 @@
     });
 
     const { t } = useI18n();
-
     const columns: DataTableColumns = [
         {
             title: t('order_number'),
