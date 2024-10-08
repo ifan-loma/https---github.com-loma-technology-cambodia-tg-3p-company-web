@@ -1311,6 +1311,15 @@ const zhlang = {
     Start_query_time: '开始查询时间',
     Query_results_time: '查询结果时间',
     Query_balance: '查询余额',
+    Sign_up_Bonus: '注册奖励',
+    Recharge_reward: '充值奖励',
+    Free_lucky_turntable: '免费幸运转盘',
+    First_Starting_Active_Reward: '首存活动奖励',
+    Competition_Rewards: '比赛活动奖励',
+    Reward_of_Flowing_Activity: '流水活动奖励',
+    Red_envelope_rain_reward: '红包雨奖励',
+    Invitation_activity_reward: '邀请活动奖励',
+    Super_lucky_turntable: '超级幸运转盘',
 };
 
 export { zhlang };

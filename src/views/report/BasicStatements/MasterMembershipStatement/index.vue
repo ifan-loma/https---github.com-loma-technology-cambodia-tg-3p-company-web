@@ -60,6 +60,11 @@
             align: 'center',
         },
         {
+            title: t('Venues_Code'),
+            key: 'venueCode',
+            align: 'center',
+        },
+        {
             title: t('vip_level'),
             key: 'vipLevel',
             align: 'center',
@@ -133,16 +138,69 @@
             key: 'bonusAmount',
             align: 'center',
         },
+        {
+            title: t('daily_reward'),
+            key: 'dailyRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('promotion_reward'),
+            key: 'promotionRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Sign_up_Bonus'),
+            key: 'registerRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Recharge_reward'),
+            key: 'rechargeRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Free_lucky_turntable'),
+            key: 'freeRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('First_Starting_Active_Reward'),
+            key: 'firstRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Competition_Rewards'),
+            key: 'matchRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Reward_of_Flowing_Activity'),
+            key: 'waterRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Red_envelope_rain_reward'),
+            key: 'rainRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Invitation_activity_reward'),
+            key: 'invitedRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Super_lucky_turntable'),
+            key: 'superRewardAmount',
+            align: 'center',
+        },
     ];
 
     const summary = () => {
         return [
             {
                 memberAccount: { value: [h('span', t('subtotal'))] },
-                vipLevel: { value: h('span', subtotal.value.vipLevel) },
-                baseProxy: { value: h('span', subtotal.value.baseProxy) },
-                betAmount: { value: h('span', subtotal.value.betAmount) },
                 betCount: { value: h('span', subtotal.value.betCount) },
+                betAmount: { value: h('span', subtotal.value.betAmount) },
                 betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
                 userWinLossAmount: {
                     value: h(
@@ -162,11 +220,20 @@
                 rechargeAmount: { value: h('span', subtotal.value.rechargeAmount) },
                 withdrawalAmount: { value: h('span', subtotal.value.withdrawalAmount) },
                 bonusAmount: { value: h('span', subtotal.value.bonusAmount) },
+                dailyRewardAmount: { value: h('span', subtotal.value.dailyRewardAmount) },
+                promotionRewardAmount: { value: h('span', subtotal.value.promotionRewardAmount) },
+                registerRewardAmount: { value: h('span', subtotal.value.registerRewardAmount) },
+                rechargeRewardAmount: { value: h('span', subtotal.value.rechargeRewardAmount) },
+                freeRewardAmount: { value: h('span', subtotal.value.freeRewardAmount) },
+                firstRewardAmount: { value: h('span', subtotal.value.firstRewardAmount) },
+                matchRewardAmount: { value: h('span', subtotal.value.matchRewardAmount) },
+                waterRewardAmount: { value: h('span', subtotal.value.waterRewardAmount) },
+                rainRewardAmount: { value: h('span', subtotal.value.rainRewardAmount) },
+                invitedRewardAmount: { value: h('span', subtotal.value.invitedRewardAmount) },
+                superRewardAmount: { value: h('span', subtotal.value.superRewardAmount) },
             },
             {
                 memberAccount: { value: [h('span', t('total_'))] },
-                vipLevel: { value: h('span', total.value.vipLevel) },
-                baseProxy: { value: h('span', total.value.baseProxy) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betCount: { value: h('span', total.value.betCount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
@@ -188,6 +255,17 @@
                 rechargeAmount: { value: h('span', total.value.rechargeAmount) },
                 withdrawalAmount: { value: h('span', total.value.withdrawalAmount) },
                 bonusAmount: { value: h('span', total.value.bonusAmount) },
+                dailyRewardAmount: { value: h('span', total.value.dailyRewardAmount) },
+                promotionRewardAmount: { value: h('span', total.value.promotionRewardAmount) },
+                registerRewardAmount: { value: h('span', total.value.registerRewardAmount) },
+                rechargeRewardAmount: { value: h('span', total.value.rechargeRewardAmount) },
+                freeRewardAmount: { value: h('span', total.value.freeRewardAmount) },
+                firstRewardAmount: { value: h('span', total.value.firstRewardAmount) },
+                matchRewardAmount: { value: h('span', total.value.matchRewardAmount) },
+                waterRewardAmount: { value: h('span', total.value.waterRewardAmount) },
+                rainRewardAmount: { value: h('span', total.value.rainRewardAmount) },
+                invitedRewardAmount: { value: h('span', total.value.invitedRewardAmount) },
+                superRewardAmount: { value: h('span', total.value.superRewardAmount) },
             },
         ];
     };

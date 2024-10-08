@@ -1315,6 +1315,15 @@ const enlang = {
     Start_query_time: 'Start query time',
     Query_results_time: 'Query results time',
     Query_balance: 'Query balance',
+    Sign_up_Bonus: 'Sign-up Bonus',
+    Recharge_reward: 'Recharge reward',
+    Free_lucky_turntable: 'Free lucky turntable',
+    First_Starting_Active_Reward: 'First Starting Active Reward',
+    Competition_Rewards: 'Competition Rewards',
+    Reward_of_Flowing_Activity: 'Reward of Flowing Activity',
+    Red_envelope_rain_reward: 'Red envelope rain reward',
+    Invitation_activity_reward: 'Invitation activity reward',
+    Super_lucky_turntable: 'Super lucky turntable',
 };
 
 export { enlang };
