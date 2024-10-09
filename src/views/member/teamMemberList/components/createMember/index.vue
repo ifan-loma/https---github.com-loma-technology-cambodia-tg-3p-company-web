@@ -1,5 +1,5 @@
 <script setup lang="tsx">
-    import { addOrEditMember, isCheckMemberName } from '@/api';
+    import { addOrEditMember, isCheckMemberName, queryMerchantAgentList } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
     import { getLocal } from '~/src/utils';
@@ -23,6 +23,7 @@
 
     const PARAMS = {
         id: undefined,
+        agentId: null,
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: '', //手机号 (Phone Number)
         userRebateRate: 0,
@@ -92,10 +93,29 @@
         }
     };
 
+    const newAgentOptions = ref<any[]>([]);
+    const getAgentList = async () => {
+        newAgentOptions.value = [];
+        try {
+            const { datas } = await queryMerchantAgentList();
+            datas &&
+                datas.forEach((item: any) => {
+                    newAgentOptions.value.push({
+                        label: item.agentAccName,
+                        value: item.id,
+                    });
+                });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
     const init = () => {
+        getAgentList();
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
+                agentId: props.curItemdetail.agentId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,
@@ -104,6 +124,7 @@
         } else {
             params.value = {
                 id: undefined,
+                agentId: null,
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: '', //手机号 (Phone Number)
                 userRebateRate: 0,
@@ -138,6 +159,9 @@
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
                 <n-form-item v-if="curItemdetail.memberId" :label="$t('member_account')" path="recommender">
                     <span>{{ props.curItemdetail.memberAccount }}</span>
+                </n-form-item>
+                <n-form-item :label="$t('Agent')" path="agentId">
+                    <n-select v-model:value="params.agentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
                 </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false" required>
                     <n-input-group>

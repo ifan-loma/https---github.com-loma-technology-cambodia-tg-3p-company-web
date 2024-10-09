@@ -1343,6 +1343,7 @@ const enlang = {
     Empty_cache: 'Empty cache',
     Clear_the_cache_and_return_to_the_login_page: 'Clear the cache and return to the login page',
     Theme_color: 'Theme color',
+    Agent: 'Agent',
 };
 
 export { enlang };

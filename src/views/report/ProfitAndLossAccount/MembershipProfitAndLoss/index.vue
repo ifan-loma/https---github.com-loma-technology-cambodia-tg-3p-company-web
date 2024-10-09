@@ -74,6 +74,15 @@
         exportMethod: exportMemberProfitLossExport,
     });
 
+    const ACCOUNTSTATUS = {
+        1: t('normal'),
+        0: t('frozen'),
+    };
+
+    const ACCOUNTSTATUSCOLOR = {
+        1: 'success',
+        0: 'error',
+    };
     const columns = [
         {
             title: t('member_account'),
@@ -102,6 +111,13 @@
             title: t('account_status_'),
             key: 'accountStatus',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={ACCOUNTSTATUSCOLOR[row.accountStatus]}>
+                        {{ default: () => ACCOUNTSTATUS[row.accountStatus] }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('bet_slip'),

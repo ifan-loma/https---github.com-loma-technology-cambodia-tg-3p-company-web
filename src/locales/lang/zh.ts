@@ -1339,6 +1339,7 @@ const zhlang = {
     Empty_cache: '清空缓存',
     Clear_the_cache_and_return_to_the_login_page: '清空缓存并返回登录页',
     Theme_color: '主题色',
+    Agent: '所属代理',
 };
 
 export { zhlang };

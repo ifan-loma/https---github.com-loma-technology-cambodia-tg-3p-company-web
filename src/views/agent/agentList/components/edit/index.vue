@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { addAgent } from '@/api';
+    import { addAgent, queryMerchantAgentList } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
 
@@ -17,6 +17,7 @@
 
     const PARAMS = {
         id: undefined,
+        parentAgentId: null,
         proxyTiers: 1,
         proxyModeType: '0', //代理模型（0佣金模式、1占成模式) - Agency Model (0 Commission Model, 1 Commission Model)
         commissionRatio: 0, //佣金比例或占成比例 - Commission Ratio
@@ -53,9 +54,11 @@
     };
 
     const handleInit = () => {
+        getAgentList();
         if (props.curItemdetail.id) {
             params.value = {
                 id: props.curItemdetail.id,
+                parentAgentId: props.curItemdetail.parentAgentId,
                 agentAccount: props.curItemdetail.agentAccount,
                 proxyModeType: props.curItemdetail.proxyModeType,
                 commissionRatio: props.curItemdetail.commissionRatio,
@@ -67,12 +70,30 @@
         } else {
             params.value = {
                 id: undefined,
+                parentAgentId: null,
                 proxyModeType: 0,
                 commissionRatio: 0,
                 depositAmount: 0,
                 proxyRestrictionTiers: 3,
                 proxyTiers: 1,
             };
+        }
+    };
+
+    const newAgentOptions = ref<any[]>([]);
+    const getAgentList = async () => {
+        newAgentOptions.value = [];
+        try {
+            const { datas } = await queryMerchantAgentList();
+            datas &&
+                datas.forEach((item: any) => {
+                    newAgentOptions.value.push({
+                        label: item.agentAccName,
+                        value: item.id,
+                    });
+                });
+        } catch (err) {
+            console.error(err);
         }
     };
 
@@ -98,6 +119,9 @@
                 <n-form-item :label="t('agent_level')">{{ params.proxyTiers }}</n-form-item>
                 <n-form-item :label="t('remaining_deposit')" v-if="params.id">
                     <span>{{ params.remainingAmount }}</span>
+                </n-form-item>
+                <n-form-item :label="$t('Agent')" path="agentId">
+                    <n-select v-model:value="params.agentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
                 </n-form-item>
                 <n-form-item path="proxyModeType" :label="t('agent_model')">
                     <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
