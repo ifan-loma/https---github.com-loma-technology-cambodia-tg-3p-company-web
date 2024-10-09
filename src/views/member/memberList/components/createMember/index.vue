@@ -25,6 +25,7 @@
         id: undefined,
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: '', //手机号 (Phone Number)
+        userRebateRate: 0,
         recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
 
@@ -97,6 +98,7 @@
                 id: props.curItemdetail.memberId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
+                userRebateRate: props.curItemdetail.userRebateRate ?? 0,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
@@ -104,6 +106,7 @@
                 id: undefined,
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: '', //手机号 (Phone Number)
+                userRebateRate: 0,
                 recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
         }
@@ -152,6 +155,17 @@
                             <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('phone_number')" />
                         </n-form-item>
                     </n-input-group>
+                </n-form-item>
+                <n-form-item :label="$t('wash_code')">
+                    <n-input-number
+                        v-model:value="params.userRebateRate"
+                        :min="0"
+                        :max="100"
+                        :placeholder="$t('wash_code')"
+                        :show-button="false"
+                        class="w-100%">
+                        <template #suffix>%</template>
+                    </n-input-number>
                 </n-form-item>
                 <n-form-item :label="$t('referrer_account')" path="recommender">
                     <CustomInput v-model:value="params.recommender" :disabled="params.id ? true : false" :placeholder="$t('referrer_account')" />
