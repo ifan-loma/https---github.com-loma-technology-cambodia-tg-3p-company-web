@@ -120,8 +120,8 @@
                 <n-form-item :label="t('remaining_deposit')" v-if="params.id">
                     <span>{{ params.remainingAmount }}</span>
                 </n-form-item>
-                <n-form-item :label="$t('Agent')" path="agentId">
-                    <n-select v-model:value="params.agentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
+                <n-form-item :label="$t('Agent')" path="parentAgentId">
+                    <n-select v-model:value="params.parentAgentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
                 </n-form-item>
                 <n-form-item path="proxyModeType" :label="t('agent_model')">
                     <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
