@@ -74,6 +74,15 @@
         exportMethod: exportMemberProfitLossExport,
     });
 
+    const ACCOUNTSTATUS = {
+        1: t('normal'),
+        0: t('frozen'),
+    };
+
+    const ACCOUNTSTATUSCOLOR = {
+        1: 'success',
+        0: 'error',
+    };
     const columns = [
         {
             title: t('member_account'),
@@ -102,6 +111,13 @@
             title: t('account_status_'),
             key: 'accountStatus',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton text type={ACCOUNTSTATUSCOLOR[row.accountStatus]}>
+                        {{ default: () => ACCOUNTSTATUS[row.accountStatus] }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('bet_slip'),
@@ -256,8 +272,8 @@
     const _handleReset = () => {
         handleReset();
         range.value = [getToday().startTime, getToday().endTime];
-        params.value.dateStart = getToday().startDate;
-        params.value.dateEnd = getToday().endDate;
+        params.value.betDateStart = getToday().startDate;
+        params.value.betDateEnd = getToday().endDate;
         dateType.value = 1;
     };
 
@@ -265,8 +281,8 @@
     const dateType = ref(1);
     const setDataTime = (timeData: any, timestampData: any, type: number) => {
         dateType.value = type;
-        params.value.dateStart = timeData[0];
-        params.value.dateEnd = timeData[1];
+        params.value.betDateStart = timeData[0];
+        params.value.betDateEnd = timeData[1];
         range.value = [];
         range.value[0] = timestampData[0];
         range.value[1] = timestampData[1];

@@ -3,6 +3,7 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
 
     const { t } = useI18n();
 
@@ -71,10 +72,23 @@
             title: t('user_wins'),
             key: 'userWinLossAmount',
             align: 'center',
-            render(row) {
+            render(row: any) {
                 return (
                     <NButton type={Number(row.userWinLossAmount) > 0 ? 'success' : 'error'} text>
-                        {row.userWinLossAmount}
+                        {{
+                            default: () => row.userWinLossAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.userWinLossAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.userWinLossAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
+                            ),
+                        }}
                     </NButton>
                 );
             },
@@ -93,10 +107,23 @@
             title: t('member_profit'),
             key: 'profitAmount',
             align: 'center',
-            render(row) {
+            render(row: any) {
                 return (
-                    <NButton type={Number(row.userWinsAndLosses) > 0 ? 'success' : 'error'} text>
-                        {row.userWinsAndLosses}
+                    <NButton type={Number(row.profitAmount) > 0 ? 'success' : 'error'} text>
+                        {{
+                            default: () => row.profitAmount,
+                            icon: () => (
+                                <TheIcon
+                                    icon={
+                                        row.profitAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.profitAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
+                            ),
+                        }}
                     </NButton>
                 );
             },
@@ -110,20 +137,69 @@
                 betCount: { value: h('span', subtotal.value.betCount) },
                 betAmount: { value: h('span', subtotal.value.betAmount) },
                 betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
-                userWinLossAmount: { value: h('span', subtotal.value.userWinLossAmount) },
+                userWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color:
+                                    Number(subtotal.value.userWinLossAmount) > 0
+                                        ? 'green'
+                                        : Number(subtotal.value.userWinLossAmount) < 0
+                                        ? 'red'
+                                        : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        subtotal.value.userWinLossAmount,
+                    ),
+                },
                 washAmount: { value: h('span', subtotal.value.washAmount) },
                 bonusAmount: { value: h('span', subtotal.value.bonusAmount) },
-                profitAmount: { value: h('span', subtotal.value.profitAmount) },
+                profitAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(subtotal.value.profitAmount) > 0 ? 'green' : Number(subtotal.value.profitAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        subtotal.value.profitAmount,
+                    ),
+                },
             },
             {
                 agentAccount: { value: [h('span', t('total_'))] },
                 betCount: { value: h('span', total.value.betCount) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
-                userWinLossAmount: { value: h('span', total.value.userWinLossAmount) },
+                userWinLossAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.userWinLossAmount) > 0 ? 'green' : Number(total.value.userWinLossAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.userWinLossAmount,
+                    ),
+                },
                 washAmount: { value: h('span', total.value.washAmount) },
                 bonusAmount: { value: h('span', total.value.bonusAmount) },
-                profitAmount: { value: h('span', total.value.profitAmount) },
+                profitAmount: {
+                    value: h(
+                        'span',
+                        {
+                            style: {
+                                color: Number(total.value.profitAmount) > 0 ? 'green' : Number(total.value.profitAmount) < 0 ? 'red' : '',
+                                fontWeight: 'bold',
+                            },
+                        },
+                        total.value.profitAmount,
+                    ),
+                },
             },
         ];
     };

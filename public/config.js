@@ -5,5 +5,3 @@ var BASE_URL = 'https://gateway-test.kkr88819.com';
 
 
 
-
-

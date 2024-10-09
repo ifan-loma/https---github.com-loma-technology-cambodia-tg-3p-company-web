@@ -99,7 +99,7 @@
                 <span>{{ curItemdetail.memberAccount }}</span>
             </n-form-item>
             <n-form-item :label="$t('new_agent')" path="newAgentId">
-                <n-select v-model:value="params.newAgentId" :options="newAgentOptions" :placeholder="$t('new_agent')" />
+                <n-select v-model:value="params.newAgentId" filterable :options="newAgentOptions" :placeholder="$t('new_agent')" />
             </n-form-item>
         </CustomForm>
     </CustomModal>

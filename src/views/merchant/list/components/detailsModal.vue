@@ -50,15 +50,15 @@
         tableRef.value?.downloadCsv(props.curItemdetail.merchantName + t('game_configuration'));
     };
 
-    const downloadInfo = () => {
-        const addInfoRes = {
-            merchantName: props.curItemdetail.merchantName,
-            merchantCode: props.curItemdetail.merchantCode,
-            merchantAccount: props.curItemdetail.merchantAccount,
-            currency: props.currencyList.find((item: any) => item.currencyId === props.curItemdetail.currencyId)?.currencyName,
-        };
-        emit('showInfo', addInfoRes);
-    };
+    // const downloadInfo = () => {
+    //     const addInfoRes = {
+    //         merchantName: props.curItemdetail.merchantName,
+    //         merchantCode: props.curItemdetail.merchantCode,
+    //         merchantAccount: props.curItemdetail.merchantAccount,
+    //         currency: props.currencyList.find((item: any) => item.currencyId === props.curItemdetail.currencyId)?.currencyName,
+    //     };
+    //     emit('showInfo', addInfoRes);
+    // };
 </script>
 
 <template>
@@ -70,12 +70,12 @@
                         <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
                         {{ $t('basic_information_') }}
                     </h3>
-                    <div>
+                    <!-- <div>
                         <n-button class="text-12" tertiary round size="tiny" type="info" @click="downloadInfo">
                             {{ $t('download_materials') }}
                             <TheIcon class="ml-2" icon="ant-design:arrow-down-outlined" />
                         </n-button>
-                    </div>
+                    </div> -->
                 </div>
                 <n-row class="!mb-20">
                     <n-col :span="24">
