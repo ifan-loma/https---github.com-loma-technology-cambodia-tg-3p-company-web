@@ -36,7 +36,6 @@
         link.href = imgData;
         link.download = 'agentInfo.png';
         link.click();
-        showModal.value = false;
     };
 
     const copyContent = () => {
@@ -44,7 +43,6 @@
             props.list.password
         } ${t('Proxy_Tier')}: ${props.list.proxyTiers}\n${t('login_address')}: ${props.list.backendLink}`;
         copy(content, captureDiv.value as any);
-        showModal.value = false;
     };
 </script>
 
