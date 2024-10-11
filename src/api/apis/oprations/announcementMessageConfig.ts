@@ -7,11 +7,10 @@ export const getMerchantAnnouncementConfigByCriteria = makeRequest<Request_API.p
     method: 'get',
 });
 
-export const deleteMerchantAnnouncementConfig = (id: number) =>
-    makeRequest<{}>({
-        url: PREFIX + `merchantAnnouncementConfig/deleteMerchantAnnouncementConfig/${id}`,
-        method: 'delete',
-    })();
+export const deleteMerchantAnnouncementConfig = makeRequest<{}>({
+    url: PREFIX + `merchantAnnouncementConfig/deleteMerchantAnnouncementConfig`,
+    method: 'delete',
+});
 
 export const updateMerchantAnnouncementConfigStatus = makeRequest<Request_API.merchantAnnouncementConfigSaveParams>({
     url: PREFIX + 'merchantAnnouncementConfig/updateStatus',

@@ -29,6 +29,11 @@
         1: t('member'),
         2: t('agent'),
     };
+
+    const _deleteMerchantAnnouncementConfig = (id: number) => {
+        return deleteMerchantAnnouncementConfig({ params: { id } });
+    };
+
     const {
         range,
         handleupdateRange,
@@ -50,7 +55,7 @@
         handleOptions: [
             {
                 event: 'delete',
-                asyncFunction: deleteMerchantAnnouncementConfig,
+                asyncFunction: _deleteMerchantAnnouncementConfig,
                 text: t('delete_announcement'),
                 successText: t('operation_successful'),
             },
