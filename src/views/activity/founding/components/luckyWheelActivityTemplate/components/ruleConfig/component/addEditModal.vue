@@ -20,7 +20,7 @@
     const Params: any = {
         id: null,
         awardNames: [],
-        awardType: null,
+        awardType: 1,
         amount: null,
         freeWinRatio: null,
         superWinRatio: null,
@@ -128,10 +128,10 @@
             value: 1,
             label: t('bonus'),
         },
-        {
-            value: 2,
-            label: t('vip_wagering'),
-        },
+        // {
+        //     value: 2,
+        //     label: t('vip_wagering'),
+        // },
     ];
 
     watch(
