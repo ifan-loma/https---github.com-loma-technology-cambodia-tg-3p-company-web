@@ -49,6 +49,11 @@
     });
 
     const readonly = ref(false);
+
+    // const validator = (rule: any, value: any) => {
+    //     return rule.required ? !!value.replace(/<\/?[^>]+(>|$)/g, '') : true;
+    // };
+
     const getEditorData = (val: string, index: number) => {
         params.value.activeDetails[index].detail = val;
     };
@@ -72,7 +77,7 @@
                     :label="$t('activity_details')"
                     :path="`activeDetails[${index}].detail`"
                     :rule="{
-                        required: ['zh-CN', 'en-US'].includes(item.language) ? true : false,
+                        required: false,
                         message: `${item.languageName}${$t('activity_details_cannot')}`,
                         trigger: ['input', 'blur'],
                     }">
