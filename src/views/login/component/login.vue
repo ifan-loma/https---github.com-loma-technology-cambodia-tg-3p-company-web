@@ -65,6 +65,7 @@
             if (!res) {
                 await addDynamicRoutes();
                 window.$notification?.success({ title: t('login_successful'), duration: 1000 });
+
                 if (query.redirect) {
                     const path = query.redirect as string;
                     Reflect.deleteProperty(query, 'redirect');

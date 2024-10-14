@@ -3,14 +3,9 @@
     import { useEcharts, type ECOption } from '@/hooks/useEcharts';
     import dayjs from 'dayjs';
 
-    const props = defineProps<{
-        merchantId: number | string;
-    }>();
-
     const params = ref<any>({
         searchEndTime: '', //查询结束时间,当前时间(日格式:yyyy-MM-dd 月格式:yyyy-MM)
         searchTimeType: 1, //走势时间类型(1-日 2-月),默认值 = 1
-        merchantId: '',
     });
 
     const { t, locale } = useI18n();
@@ -29,6 +24,9 @@
     ];
 
     const betlineOptions = ref<ECOption>({
+        title: {
+            name: 123,
+        },
         tooltip: {
             trigger: 'axis',
             axisPointer: {
@@ -200,7 +198,6 @@
     };
 
     const getData = async () => {
-        params.value.merchantId = props.merchantId;
         if (betlineOptions.value.xAxis) {
             betlineOptions.value.xAxis[0].data = [];
         }
@@ -217,7 +214,7 @@
             });
 
             Object.keys(datas.rechargeAmountMap)
-                .sort()
+                .sort((a: any, b: any) => Date.parse(a) - Date.parse(b))
                 .forEach((key: any) => {
                     betlineOptions.value.xAxis?.[0].data.push(key);
                     betlineOptions.value.series?.[0].data.push(datas.addMemberCountMap[key]);
@@ -239,14 +236,17 @@
 </script>
 
 <template>
-    <div>
-        <n-card class="rounded-10 mt-10" size="small">
-            <n-space justify="space-between">
-                <div class="flex items-center h-100%">
-                    <span class="text-16 font-bold">{{ $t('data_trend') }}</span>
-                    <span class="ml-10"></span>
-                </div>
-                <div class="flex flex-wrap">
+    <n-list bordered class="mt-15 bg-light-100">
+        <template #header>
+            <div class="flex justify-between items-center">
+                <n-button text type="primary" class="font-700 text-16">
+                    <template #icon>
+                        <TheIcon icon="hugeicons:chart-line-data-01"></TheIcon>
+                    </template>
+                    {{ $t('data_trend') }}
+                </n-button>
+
+                <div>
                     <n-input-group>
                         <n-select class="w-80" v-model:value="params.searchTimeType" :options="TYPE_OPTIONS" @update:value="timeTypeChange" />
                         <n-date-picker
@@ -267,8 +267,8 @@
                             format="yyyy-MM" />
                     </n-input-group>
                 </div>
-            </n-space>
-        </n-card>
+            </div>
+        </template>
         <n-grid class="mt-10" :x-gap="16" :y-gap="16" :item-responsive="true">
             <n-grid-item span="0:24 640:24 1024:24">
                 <n-card :bordered="false" class="rounded-16px shadow-sm">
@@ -280,5 +280,5 @@
                 </n-card>
             </n-grid-item>
         </n-grid>
-    </div>
+    </n-list>
 </template>

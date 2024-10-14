@@ -1,7 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
     interface Props {
         curItemdetail: any;
     }
@@ -74,7 +76,7 @@
                 <n-input-group>
                     <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
                     <n-input-number v-model:value="params.rechargeAmount" :showButton="false" min="0" />
-                    <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
+                    <n-input-group-label>{{ merchantInfo.symbol }}</n-input-group-label>
                 </n-input-group>
             </n-form-item>
             <n-space>
@@ -82,7 +84,7 @@
                     <n-input-group>
                         <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
                         <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" min="0" />
-                        <n-input-group-label>{{ $t('yuan') }}</n-input-group-label>
+                        <n-input-group-label>{{ merchantInfo.symbol }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
                 <span class="h-34 f-c-c">{{ $t('or') }}</span>

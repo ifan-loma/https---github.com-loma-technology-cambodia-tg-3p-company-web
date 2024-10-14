@@ -1,7 +1,10 @@
 <script lang="tsx" setup>
     import { useCustomForm, useLoading } from '@/hooks';
     import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    console.log(merchantInfo);
     const { loading } = useLoading();
     interface Props {
         curItemdetail: any;
@@ -35,7 +38,7 @@
             align: 'center',
         },
         {
-            title: t('limited_principal'),
+            title: t('limited_principal') + `(${merchantInfo.value.symbol})`,
             key: 'amount',
             width: 200,
             align: 'center',
@@ -44,7 +47,7 @@
             },
         },
         {
-            title: t('gift_amount'),
+            title: t('gift_amount') + `(${merchantInfo.value.symbol})`,
             key: 'ratio',
             width: 200,
             align: 'center',
@@ -71,7 +74,7 @@
             align: 'center',
         },
         {
-            title: t('Flowing_water'),
+            title: t('Flowing_water') + `(${merchantInfo.value.symbol})`,
             key: 'amount',
             width: 200,
             align: 'center',
