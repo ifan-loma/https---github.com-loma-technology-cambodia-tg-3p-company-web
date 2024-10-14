@@ -1,14 +1,17 @@
 <script setup lang="ts">
     import { getCmsLink } from '@/api';
     import { useLoading } from '@/hooks';
-
+    import { useLangStore } from '@/store';
+    const langStore = useLangStore();
     const { loading, setLoading } = useLoading();
     const src = ref('');
     const _getCmsLink = async () => {
         setLoading(true);
         try {
             const { message } = await getCmsLink();
-            src.value = message;
+
+            src.value = `${message}?language=${langStore.language}`;
+            console.log('src.value', src.value);
             setLoading(false);
         } catch (e) {
             console.log(e);

@@ -61,7 +61,7 @@
                     required: true,
                     type: 'string',
                     trigger: ['blur', 'input'],
-                    validator: validator,
+                    //validator: validator,
                 },
             ],
             withdrawalInstruction: [
@@ -70,7 +70,7 @@
                     type: 'string',
                     trigger: ['blur', 'input'],
                     message: t('下分指令不能为空'),
-                    validator: validator,
+                    // validator: validator,
                 },
             ],
         };
@@ -79,7 +79,7 @@
     const handleConfirm = async () => {
         setModalLoading(true);
         try {
-            const cloneParams = props.commandData.instructionList.length
+            const cloneParams = props.commandData.instructionList
                 ? {
                       ...props.commandData,
                       instructionList: props.commandData.instructionList.map((item: any) => {
@@ -103,7 +103,7 @@
                       instructionList: [
                           {
                               buttonName: null,
-                              id: 0,
+
                               instructionCode: 'DEPOSIT',
                               instructionId: 9,
                               instructionName: params.value.depositInstruction,
@@ -111,13 +111,14 @@
                           },
                           {
                               buttonName: null,
-                              id: 0,
+
                               instructionCode: 'WITHDRAW',
                               instructionId: 10,
                               instructionName: params.value.withdrawalInstruction,
                               remark: null,
                           },
                       ],
+                      depositWithDrawRemark: params.value.depositWithDrawRemark,
                   };
             await saveCommandGameGroup({
                 // params: {
@@ -133,7 +134,7 @@
                 //     }),
                 // },
                 params: {
-                    cloneParams,
+                    ...cloneParams,
                 },
             });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
@@ -154,7 +155,7 @@
 </script>
 <template>
     {{ console.log('props.commandData', props.commandData) }}
-    {{ console.log('parmas', params) }}
+
     <CustomModal class="w-800" v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
         <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
             <n-space class="mb-20">
