@@ -58,6 +58,7 @@
             title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('Venues_Code'),
