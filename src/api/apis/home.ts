@@ -30,3 +30,9 @@ export const queryMerchantHomeDataTrend = makeRequest<Request_API.homeTrend, Req
     url: PREFIX + 'report/queryMerchantHomeDataTrend',
     method: 'post',
 });
+
+//获取当前登陆商户-Get the current logged in merchant
+export const queryMerchartInfo = makeRequest({
+    url: PREFIX + 'merchant/findLoginMerchant',
+    method: 'get',
+});

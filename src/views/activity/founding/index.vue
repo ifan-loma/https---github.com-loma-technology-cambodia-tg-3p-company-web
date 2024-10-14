@@ -10,6 +10,7 @@
         topupActivityTemplate,
         turnoverActivityTemplate,
     } from './components';
+    import { useUserStore } from '@/store';
 
     import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
 
@@ -75,6 +76,7 @@
 
     onMounted(() => {
         getVipLevelList();
+        useUserStore().setMerchantInfo();
     });
 </script>
 <template>

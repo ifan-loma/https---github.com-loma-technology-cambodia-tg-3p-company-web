@@ -4,7 +4,7 @@ import { defineStore } from 'pinia';
 
 import { resetRouter } from '@/router';
 
-import { getlogOut, post2FALogin, postpreLogin } from '@/api';
+import { getlogOut, post2FALogin, postpreLogin, queryMerchartInfo } from '@/api';
 
 const TOKEN_TYPE = 'Bearer';
 
@@ -26,6 +26,7 @@ export const useUserStore = defineStore('userStore', {
             qrUrl: '',
             deviceId: '',
             merchantCode: '',
+            merchantInfo: '',
         };
     },
     getters: {
@@ -37,6 +38,7 @@ export const useUserStore = defineStore('userStore', {
         getUserName: state => state.username,
         getMerchantCode: state => state.merchantCode,
         getOldPassWord: state => state.oldPassword,
+        getMechantInfo: state => state.merchantInfo,
     },
     actions: {
         async login(params: Request_API.loginParams) {
@@ -77,6 +79,13 @@ export const useUserStore = defineStore('userStore', {
             return Promise.resolve();
         },
 
+        async setMerchantInfo() {
+            console.log(1);
+            try {
+                const { datas } = await queryMerchartInfo();
+                this.merchantInfo = datas;
+            } catch (err) {}
+        },
         setFirstTime(first_time: boolean, clear?: boolean) {
             this.first_time = first_time;
             if (!clear) {
@@ -94,6 +103,7 @@ export const useUserStore = defineStore('userStore', {
         setIpLocation(region: string) {
             this.region = region;
         },
+
         async logout() {
             const { resetTabStore } = useTabStore();
             const { resetPermission } = usePermissionStore();

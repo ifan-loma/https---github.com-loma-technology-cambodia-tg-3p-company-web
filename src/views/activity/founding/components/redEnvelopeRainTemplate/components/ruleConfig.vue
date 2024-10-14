@@ -1,7 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
     interface Props {
         levelList: any;
         curItemdetail: any;
@@ -315,7 +317,7 @@
                     }">
                     <n-input-number v-model:value="params.redPackCeilings" :showButton="false" min="0" class="w-160">
                         <template #suffix>
-                            {{ $t('yuan') }}
+                            {{ merchantInfo.symbol }}
                         </template>
                     </n-input-number>
                 </n-form-item>
