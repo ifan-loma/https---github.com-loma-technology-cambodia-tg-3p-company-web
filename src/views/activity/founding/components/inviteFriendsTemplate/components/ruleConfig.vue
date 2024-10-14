@@ -1,6 +1,8 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
     interface Props {
         curItemdetail: any;
     }
@@ -103,7 +105,7 @@
                 }">
                 <n-input-number v-model:value="params.firstDepositAmount" :showButton="false" class="w-200" :min="0">
                     <template #suffix>
-                        {{ $t('yuan') }}
+                        {{ merchantInfo.symbol }}
                     </template>
                 </n-input-number>
             </n-form-item>
@@ -124,7 +126,7 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('invitation_bonus')"
+                    :label="$t('invitation_bonus') + `(${merchantInfo.symbol})`"
                     :path="`awardRules[${index}].invitationAwardAmount`"
                     :rule="{
                         required: true,
@@ -137,7 +139,7 @@
                 <n-form-item
                     label-placement="top"
                     label-align="left"
-                    :label="$t('invited_person')"
+                    :label="$t('invited_person') + `(${merchantInfo.symbol})`"
                     :path="`awardRules[${index}].invitedAwardAmount`"
                     :rule="{
                         required: true,

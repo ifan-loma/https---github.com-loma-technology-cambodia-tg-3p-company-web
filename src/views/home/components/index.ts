@@ -1,4 +1,5 @@
+import baseInfo from './baseInfo.vue';
 import dataOverviewVue from './dataOverview.vue';
 import trendChartVue from './trendChart.vue';
 
-export { dataOverviewVue, trendChartVue };
+export { baseInfo, dataOverviewVue, trendChartVue };
