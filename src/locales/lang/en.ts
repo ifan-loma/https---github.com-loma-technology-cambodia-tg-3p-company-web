@@ -176,6 +176,7 @@ const enlang = {
     vip_level: 'VIP Level',
     operation: 'Operation',
     cancelled: 'Cancelled',
+    other: 'Other',
     unsettled: 'Unsettled',
     game_name: 'Game Name',
     valid_bet: 'Valid Bet',
