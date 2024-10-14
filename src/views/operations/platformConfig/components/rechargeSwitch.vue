@@ -20,6 +20,7 @@
     }
     const PARAMS = {
         rechargedVoucherSwitch: 0,
+        rechargedVoucherIdSwitch: 0,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -61,7 +62,7 @@
                     <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('site_name')" />
                 </n-form-item>
                 <n-form-item :label="$t('upload_recharge_id')" :required="true" path="ip">
-                    <n-switch v-model:value="params.rechargedVoucherSwitch" :placeholder="$t('site_name')" />
+                    <n-switch v-model:value="params.rechargedVoucherIdSwitch" :placeholder="$t('site_name')" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'rechargeSwitch'">
