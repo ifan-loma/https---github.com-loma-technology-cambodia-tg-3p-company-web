@@ -31,3 +31,8 @@ export const postfindCommandSetting = makeRequest<any, any>({
     url: PREFIX + 'merchant/telegram/reply/config/get',
     method: 'post',
 });
+
+export const saveCommandGameGroup = makeRequest<any, any>({
+    url: PREFIX + 'merchant/telegram/reply/config/edit',
+    method: 'post',
+});

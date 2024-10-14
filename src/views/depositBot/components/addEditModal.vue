@@ -6,7 +6,6 @@
     interface Props {
         show: boolean;
         curItemdetail: Partial<Request_API.menuResult>;
-        dataList: any[];
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -28,12 +27,6 @@
     const { formRef, submit } = useCustomForm();
     const { params, initParams, generateParams } = useParams(PARAMS, props);
 
-    const type = [
-        {
-            label: t('用于投注群配置的机器人'),
-            value: 4,
-        },
-    ];
     const title = computed(() => (!isEdit.value ? t('add_bot') : t('edit_bot')));
 
     const rules = computed<FormRules>(() => {

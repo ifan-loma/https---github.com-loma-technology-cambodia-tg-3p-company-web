@@ -4,7 +4,7 @@
     import { useList } from '@/hooks';
     import { noSideSpace } from '@/utils/common';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
-    import { addEditModal, gameSetting } from './components';
+    import { addEditModal, updownCommand } from './components';
     const { t } = useI18n();
 
     const params = ref({
@@ -13,6 +13,7 @@
         botName: '',
         botToken: '',
     });
+    const commandData = ref<any>({});
 
     const showGameSettingModal = ref(false);
     const showGameSetting = async () => {
@@ -21,9 +22,9 @@
             const { datas } = await postfindCommandSetting({
                 params: { botReplayType: 'M2' },
             });
-            console.log('datas', datas);
-            // commandData.value = datas;
-            //  curItemData.value = row;
+
+            commandData.value = datas;
+
             showGameSettingModal.value = true;
         } finally {
             // row.settingLoading = false;
@@ -173,11 +174,7 @@
             </NButton>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
-        <addEditModal v-model:show="showModel" :dataList="dataList" :curItemdetail="curItemdetail" @getData="getData" />
-        <!-- <gameSetting
-            v-model:show="showGameSettingModal"
-            @showGameSettingModal="showGameSettingModal = false"
-            :curItemData="curItemData"
-            :commandData="commandData" /> -->
+        <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+        <updownCommand v-model:show="showGameSettingModal" :commandData="commandData" @getData="getData" />
     </CommonPage>
 </template>

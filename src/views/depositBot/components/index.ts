@@ -1,3 +1,3 @@
 import addEditModal from './addEditModal.vue';
-import gameSetting from './gameSetting/index.vue';
-export { addEditModal, gameSetting };
+import updownCommand from './updownCommand.vue';
+export { addEditModal, updownCommand };
