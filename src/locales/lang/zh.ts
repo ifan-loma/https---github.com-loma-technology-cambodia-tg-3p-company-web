@@ -176,6 +176,7 @@ const zhlang = {
     vip_level: 'VIP等级',
     operation: '操作',
     cancelled: '已取消',
+    other: '其他',
     unsettled: '未结算',
     game_name: '游戏名称',
     valid_bet: '有效投注',
