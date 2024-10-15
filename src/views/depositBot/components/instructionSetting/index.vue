@@ -215,7 +215,7 @@
         await saveCommandGameGroup({ params: data });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
-            emit('getData');
+           // emit('getData');
             resetFormSections()
         } finally {
             setModalLoading(false);

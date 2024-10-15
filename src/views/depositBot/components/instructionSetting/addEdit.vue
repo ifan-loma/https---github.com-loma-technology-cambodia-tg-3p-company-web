@@ -90,14 +90,7 @@
         };
     });
     const addButton = (e: MouseEvent) => {
-        if (params.value.buttonType == 1) {
-            const label = commandList.value.find((item: any) => item.value == params.value.instructionId)?.buttonName;
-            const commanValue = commandList.value.find((item: any) => item.value == params.value.instructionId)?.commanValue;
-            params.value.buttonValue = commanValue;
-            params.value.buttonName = label;
-            params.value.groupChatId = null;
-        }
-
+    
         if (
             (!editMode || (editMode && params.value.buttonName !== props.currItem.buttonName)) &&
             props.buttonNamesList.includes(params.value.buttonName)

@@ -13,18 +13,13 @@
         buttonType: 2,
         buttonValue: '',
         instructionId: null,
-        groupChatId: null,
-    };
+          };
 
     interface Props {
-        currItem: any;
+        currItem?: any;
         show: boolean;
-        lang: number;
-        replayCode: string;
-        buttonNamesList: any;
-        settingType: number;
-        groupChatList1: { value: number; label: string; groupType: number; link: string }[];
-        groupChatList2: { value: number; label: string; groupType: number; link: string }[];
+        buttonList: any;
+    
     }
 
     interface Emits {
@@ -55,7 +50,6 @@
         return [{ value: 2, label: t('链接') }];
     });
 
-    const commandList = ref<any>([]);
 
     const formRef: Ref<FormInst | null> = ref(null);
 
@@ -90,21 +84,15 @@
         };
     });
     const addButton = (e: MouseEvent) => {
-        if (params.value.buttonType == 1) {
-            const label = commandList.value.find((item: any) => item.value == params.value.instructionId)?.buttonName;
-            const commanValue = commandList.value.find((item: any) => item.value == params.value.instructionId)?.commanValue;
-            params.value.buttonValue = commanValue;
-            params.value.buttonName = label;
-            params.value.groupChatId = null;
-        }
-
-        if (
-            (!editMode || (editMode && params.value.buttonName !== props.currItem.buttonName)) &&
-            props.buttonNamesList.includes(params.value.buttonName)
+     if (
+            (!editMode || (editMode && params.value.buttonName !== props.currItem?.buttonName)) &&
+            props.buttonList.map(item => item.buttonName).includes(params.value.buttonName)
         ) {
             window.$message?.warning(t('按钮已经存在'));
             return;
         }
+        
+        
         e.preventDefault();
         formRef.value?.validate(async errors => {
             if (!errors) {
@@ -114,58 +102,27 @@
             }
         });
     };
-
     const _postData = async () => {
+        console.log(params.value);
         setLoading(true);
         try {
-            editMode.value
-                ? emit('editConfirm', {
-                      ...params.value,
-                      ...{
-                          id: props.currItem.id,
-                          replayCode: props.currItem.replayCode,
-                          replayConfigId: props.currItem.replayConfigId,
-                          buttonName: params.value.buttonName,
-                      },
-                  })
-                : emit('confirm', { ...params.value, replayCode: props.replayCode, buttonName: params.value.buttonName });
+            emit('confirm', { ...params.value });
             show.value = false;
             params.value = cloneDeep(INITIAL_PARAMS);
-            setLoading(false);
+           setLoading(false);
         } catch (error) {
-            setLoading(false);
+           setLoading(false);
         }
     };
-
     watch(
         () => props.currItem,
         n => {
-            if (props.currItem.buttonType) {
+            if (n?.id) {
                 editMode.value = true;
-                if (n.buttonType === 1) {
-                    // _getCommandsList(props.lang);
-                    params.value.instructionId = n.instructionId;
-                }
-                params.value.buttonType = n.buttonType;
-                params.value.buttonName = n.buttonName;
-                params.value.buttonValue = n.buttonValue;
+                params.value = cloneDeep(n);
             }
         },
-    );
-
-    watch(
-        () => props.show,
-        n => {
-            if (n) {
-                if (props.settingType === 2) {
-                    params.value.buttonType = 2;
-                }
-                if (props.settingType === 1) {
-                    //_getCommandsList(props.lang);
-                }
-            }
-        },
-    );
+    ); 
 
     const close = () => {
         editMode.value = false;
@@ -180,6 +137,7 @@
 </script>
 
 <template>
+    {{console.log('currItem',currItem)}}
     <n-modal
         v-model:show="show"
         :mask-closable="false"
@@ -211,7 +169,7 @@
             </n-form-item>
 
             <div class="flex justify-around">
-                <n-button type="success" @click="addButton">
+                <n-button type="success" @click="addButton" :loading="loading">
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" :size="16" />
                     </template>

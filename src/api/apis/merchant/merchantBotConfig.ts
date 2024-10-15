@@ -36,7 +36,23 @@ export const saveCommandGameGroup = makeRequest<any, any>({
     url: PREFIX + 'merchant/telegram/reply/config/edit',
     method: 'post',
 });
-export const getInstructionList = makeRequest({
+export const getRobotInstructionList = makeRequest({
     url: PREFIX + 'merchant/robot/instructions/list',
     method: 'post',
 });
+
+
+export const saveRobotInstruction = makeRequest({
+    url: PREFIX + 'merchant/robot/instructions/save',
+    method: 'post',
+});
+export const updateRobotInstruction = makeRequest({
+    url: PREFIX + 'merchant/robot/instructions/update',
+    method: 'post',
+});
+
+export const deleteRobotInstruction = (id: number) =>
+    makeRequest<null>({
+        url: PREFIX + 'merchant/robot/instructions/delete/' + id,
+        method: 'delete',
+    })();

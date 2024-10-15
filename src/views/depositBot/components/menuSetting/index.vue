@@ -1,12 +1,17 @@
-<script lang="ts" setup>
-    import { saveCommandGameGroup,getInstructionList } from '@/api';
-    import { useCustomModal, useParams } from '@/hooks';
+<script lang="tsx" setup>
+    import { getRobotInstructionList,saveRobotInstruction,updateRobotInstruction,deleteRobotInstruction } from '@/api';
+    import { useCustomModal, useParams,useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import {   NButton, DataTableColumns,  } from 'naive-ui';
+    import {  NButton, DataTableColumns, NSpace } from 'naive-ui';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
     import addEdit from './addEdit.vue';
     import preview from './preview.vue';
+   
+    const currItem = ref<Request_API.RobotInstruction>();
 
+    const buttonList = ref<Request_API.RobotInstruction[]>([]);   
+ const { loading, setLoading } = useLoading();
+    const { loading:tableLoading, setLoading:setTableLoading } = useLoading();
     interface Props {
         show: boolean;
 
@@ -18,36 +23,13 @@
     const showPreview = ref(false);
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const currItem = ref<Object>({});
     const { t } = useI18n();
 
-    const PARAMS: any = ({
-        DEPOSIT_DESCRIBE: '',
-        DEPOSIT_SUCCESS: '',
-        WITH_DRAW: '',
-        WITH_DRAW_SUCCESS: '',
-        WITH_DRAW_ERROR: '',
-    });
 
     const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
     
-    const { params } = useParams(PARAMS, props);
-
-
-
-    const formSections = ref([
-        { replayContent: '', replayButtonCoList: [], replayCode: 'DEPOSIT_DESCRIBE', showButton: true },
-        { replayContent: '', replayButtonCoList: [], replayCode: 'DEPOSIT_SUCCESS', showButton: true },
-        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW', showButton: true },
-        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW_SUCCESS', showButton: true },
-        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW_ERROR', showButton: true },
-    ]);
-
-    const replayCode = ref('');
-
     const showAddEdit = ref(false);
-    const groupChatList1 = ref<{ value: number; label: string; groupType: number; link: string }[]>([]);
-    const groupChatList2 = ref<{ value: number; label: string; groupType: number; link: string }[]>([]);
+   
 
     const BUTTON_TYPE: { [key: number]: string } = {
         1: t('指令'),
@@ -56,171 +38,193 @@
         4: t('上下分群'),
     };
 
-
-    const title: any = {
-        DEPOSIT_DESCRIBE: '上分机器人回复',
-        DEPOSIT_SUCCESS: '上分确认回复',
-        // DEPOSIT_ERROR: '',
-        WITH_DRAW: '下分机器人回复',
-        WITH_DRAW_SUCCESS: '下分确认回复',
-        WITH_DRAW_ERROR: '下分失败回复',
-    };
-
-    const buttonNamesList = ref([]);
-
-    const setButtonList = (data: any) => {
-        const names = data.map((item: any) => item.buttonName).filter((id: any) => id !== null && id !== undefined);
-        buttonNamesList.value = cloneDeep(names);
-    };
-
-    const addHandle = (row: any) => {
-        showAddEdit.value = true;
-        replayCode.value = row.replayCode;
-        setButtonList(row.replayButtonCoList);
-    };
-    const buttonColumns: DataTableColumns<any> = [
-        {
-            title: t('按钮名称'),
-            key: 'buttonName',
-            width: '150',
-            align: 'center',
-        },
-        {
-            title: t('类型'),
-            key: 'buttonType',
-            width: '100',
-            align: 'center',
-            render(rowData) {
-                return h('span', BUTTON_TYPE[rowData.buttonType]);
+    const buttonColumns = computed<DataTableColumns<Request_API.RobotInstruction>>(() => {
+        return [
+            {
+                title: t('按钮名称'),
+                key: 'buttonName',
+                width: '120',
+                align: 'center',
             },
-        },
-        {
-            title: t('指令'),
-            key: 'buttonValue',
-            width: '100',
-            align: 'center',
-        },
-        {
-            title: t('操作'),
-            key: 'operate',
-            width: '150',
-            align: 'center',
-            render(rowData, rowIndex) {
-                return h(
-                    'div',
-                    {
-                        style: {
-                            display: 'flex',
-                            justifyContent: 'space-around',
+            {
+                title: t('类型'),
+                key: 'buttonType',
+                width: '100',
+                align: 'center',
+                render(rowData) {
+                    return h('span', BUTTON_TYPE[rowData.buttonType]);
+                },
+            },
+            {
+                title: t('指令'),
+                key: 'buttonValue',
+                width: '250',
+                align: 'center',
+            },
+            {
+                title: t('排序'),
+                key: 'sort',
+                width: '100',
+                align: 'center',
+                render(rowData, index) {
+                    return (
+                        <NSpace inline>
+                            {index === 0 ? (
+                                <div onClick={() => sortDown(rowData)} class="cursor-pointer">
+                                    <TheIcon icon="vaadin:arrow-down" />
+                                </div>
+                            ) : index === buttonList.value.length - 1 ? (
+                                <div onClick={() => sortUp(rowData)} class="cursor-pointer">
+                                    <TheIcon icon="vaadin:arrow-up" />
+                                </div>
+                            ) : (
+                                <div class="flex">
+                                    <div onClick={() => sortDown(rowData)} class="cursor-pointer mr-10">
+                                        <TheIcon icon="vaadin:arrow-down" />
+                                    </div>
+                                    <div onClick={() => sortUp(rowData)} class="cursor-pointer">
+                                        <TheIcon icon="vaadin:arrow-up" />
+                                    </div>
+                                </div>
+                            )}
+                        </NSpace>
+                    );
+                },
+            },
+            {
+                title: t('操作'),
+                key: 'operate',
+                width: '150',
+                align: 'center',
+                render(rowData, rowIndex) {
+                    return h(
+                        'div',
+                        {
+                            style: {
+                                display: 'flex',
+                                justifyContent: 'space-around',
+                            },
                         },
-                    },
-                    [
-                        h(
-                            NButton,
-                            {
-                                type: 'primary',
-                                size: 'small',
-                                onClick() {
-                                    const data = cloneDeep(
-                                        formSections.value.find(item => item.replayCode === rowData.replayCode)?.replayButtonCoList,
-                                    );
-                                    setButtonList(data);
-                                    showAddEdit.value = true;
-                                    currItem.value = cloneDeep(rowData);
+                        [
+                            h(
+                                NButton,
+                                {
+                                    type: 'primary',
+                                    size: 'small',
+                                    onClick() {
+                                        showAddEdit.value = true;
+                                        currItem.value = cloneDeep(rowData);
+                                    },
                                 },
-                            },
-                            {
-                                default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('编辑')],
-                            },
-                        ),
-                        h(
-                            NButton,
-                            {
-                                type: 'error',
-                                size: 'small',
-                                onClick() {
-                                    formSections.value.forEach(item => {
-                                        if (item.replayCode == rowData.replayCode) {
-                                            item.replayButtonCoList.splice(rowIndex, 1)[0];
-                                        }
-                                    });
+                                {
+                                    default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('编辑')],
                                 },
-                            },
-                            {
-                                default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('删除')],
-                            },
-                        ),
-                    ],
-                );
+                            ),
+                            h(
+                                NButton,
+                                {
+                                    type: 'error',
+                                    size: 'small',
+                                    loading: rowData.loading,
+                                    onClick() {
+                                        // buttonList.value.splice(rowIndex, 1);
+                                        _deleteRobotInstruction(rowData);
+                                    },
+                                },
+                                {
+                                    default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('删除')],
+                                },
+                            ),
+                        ],
+                    );
+                },
             },
-        },
-    ];
-    const confirm = (value) => {
-        formSections.value.forEach(item => {
-            if (item.replayCode == replayCode.value) {
-                if (item.replayButtonCoList.length < 4) item.replayButtonCoList.push(value as never);
-                else window.$message?.warning(t('最多只能添加四个按钮'));
-            }
-        });
-    };
-    const editConfirm = (value) => {
-        formSections.value.forEach(item => {
-            if (item.replayCode == value.replayCode) {
-                item.replayButtonCoList.forEach((i: any) => {
-                    if (i.id == value.id) {
-                        i.buttonName = value.buttonName;
-                        i.buttonValue = value.buttonValue;
-                        i.buttonType = value.buttonType;
-                        i.groupChatId = value.groupChatId;
-                        if (i.buttonType === 1) {
-                            i.instructionId = value.buttonType;
-                        } else {
-                            i.instructionId = '';
-                        }
-                    }
-                });
-            }
-        });
-    };
-    const resetFormSections = () => {
-    formSections.value.forEach(section => {
-        section.replayContent = '';  
-        section.replayButtonCoList = [];  
-        
+        ];
     });
-};
 
+    const _deleteRobotInstruction = async (data: Request_API.RobotInstruction) => {
+        buttonList.value = buttonList.value.map(item => {
+            if (item.id === data.id) {
+                return { ...item, loading: true };
+            }
+            return item;
+        });
+        try {
+            await deleteRobotInstruction(data.id as number);
+            await _getRobotInstructionList();
+            const updatedData = buttonList.value
+                .filter(item => item.id !== data.id)
+                .map((item, index) => ({
+                    ...item,
+                  
+                    sort: index,
+                }));
+            await updateRobotInstruction({ params: updatedData });
+        } catch (error) {
+            // endLoading();
+        } finally {
+            // endLoading();
+        }
+    };
+
+
+    const addHandle = () => {
+        showAddEdit.value = true;
+      
+         };
+
+    const confirm = async (value: Request_API.RobotInstruction) => {
+        setLoading(true);
+        try {
+            !value.id
+                ? await saveRobotInstruction({
+                      params: { ...value,  sort: buttonList.value.length },
+                  })
+                : await updateRobotInstruction({
+                      params: buttonList.value.map((item, index) => {
+                          if (item.id === value.id) return { ...value, };
+                          return { ...item };
+                      }),
+                  });
+                  _getRobotInstructionList();
+            currItem.value = {} as Request_API.RobotInstruction;
+        } catch (error) {
+           setLoading(false);
+        } finally {
+           setLoading(false);
+        }
+    };
     const submitForm = async () => {
         setModalLoading(true);
         try {
-                  const data = {
-            botReplayType: 'M2',
-          
-            replayConfigCoList: formSections.value.map((item: any) => {
-                return {
-                    replayContent: params.value[item.replayCode],
-                    replayButtonCoList: [...item.replayButtonCoList],
-                    replayCode: item.replayCode,
-                    buttonName: item.buttonName,
-                };
-            }),
-        };
-        await saveCommandGameGroup({ params: data });
-            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+            const data = buttonList.value.map((item, index) => ({
+                ...item,
+                              sort: index,
+            }));
+            await updateRobotInstruction({ params: data });
+        
+            window.$notification?.success({ title: t('修改成功'), duration: 1000 });
             showModal.value = false;
-            emit('getData');
-            resetFormSections()
-        } finally {
+            }
+       
+          
+         finally {
             setModalLoading(false);
         }
     };
 
 
-    const buttonList = ref([]);
 
-const _getInstructionList = async () => {
-        const {datas} = await getInstructionList();
-       buttonList.value = datas;
+
+const _getRobotInstructionList = async () => {
+    setTableLoading(true);
+    try{
+        const {datas} = await getRobotInstructionList();
+ 
+       buttonList.value = datas;}
+    finally{
+        setTableLoading(false);
+    }
     };
 
 
@@ -261,54 +265,56 @@ const _getInstructionList = async () => {
     };
 
 
+    const handleOrder = async (data: Request_API.RobotInstruction[]) => {
+        buttonList.value = cloneDeep(
+            data.map((item, index) => {
+                return { ...item, sort: index };
+            }),
+        );
+    };
 
     watch(
         () => showModal.value,
         n => {
             if (n) {
-                _getInstructionList();
+                buttonList.value = [];
+                _getRobotInstructionList();
             }
         },
     );
 
 </script>
 <template>
+
     <n-drawer v-model:show="showModal" width="800">
         <n-drawer-content :title="$t('菜单设置')" closable>
             <n-scrollbar>
                 <div class="pr-30px">
-                 
-                    <div class="font-bold text-16 mb-10px">{{ $t('机器人菜单按钮') }}</div>  
+
+                    <div class="font-bold text-16 mb-10px">{{ $t('机器人菜单按钮') }}</div>
                     <n-form-item label-placement="left" label-align="left">
-                <div flex-1>
-                    <n-space inline>
-                        <n-button type="primary" size="small" @click="addHandle()">
-                            <template #icon>
-                                <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
-                            </template>
-                            {{ $t('新增') }}
-                        </n-button>
-                        <n-button type="primary" size="small" @click="previewHandle()">
-                            <template #icon>
-                                <TheIcon icon="ant-design:caret-up-filled" :size="16" />
-                            </template>
-                            {{ $t('预览') }}
-                        </n-button>
-                    </n-space>
-                    <CustomdataTable
-                        class="mt-20"
-                        size="small"
-                        striped
-                        :single-line="false"
-                        :columns="buttonColumns"
-                        :data="buttonList"
-                        :remote="true"
-                        >
-                        <template #empty>
-                            <n-empty :description="$t('无数据')" />
-                        </template>
-                    </CustomdataTable>
-                    </div>
+                        <div flex-1>
+                            <n-space inline>
+                                <n-button type="primary" size="small" @click="addHandle()">
+                                    <template #icon>
+                                        <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
+                                    </template>
+                                    {{ $t('新增') }}
+                                </n-button>
+                                <n-button type="primary" size="small" @click="previewHandle()">
+                                    <template #icon>
+                                        <TheIcon icon="ant-design:caret-up-filled" :size="16" />
+                                    </template>
+                                    {{ $t('预览') }}
+                                </n-button>
+                            </n-space>
+                            <n-data-table class="mt-20" size="small" striped :single-line="false"
+                                :columns="buttonColumns" :data="buttonList" :remote="true" :loading="tableLoading">
+                              <template #empty>
+                                    <n-empty :description="$t('无数据')" />
+                                </template> 
+                            </n-data-table>
+                        </div>
                     </n-form-item>
                 </div>
             </n-scrollbar>
@@ -324,8 +330,6 @@ const _getInstructionList = async () => {
             </template>
         </n-drawer-content>
     </n-drawer>
-    <addEdit v-model:show="showAddEdit" @confirm="confirm" :buttonNamesList="buttonNamesList" :replayCode="replayCode"
-        :currItem="currItem" :settingType="1" :groupChatList1="groupChatList1" :groupChatList2="groupChatList2"
-        @editConfirm="editConfirm" />
-        <preview v-model:show="showPreview" @handleOrder="handleOrder" :buttonList="buttonList" />
+    <addEdit v-model:show="showAddEdit" @confirm="confirm" :buttonList="buttonList" :currItem="currItem" />
+    <preview v-model:show="showPreview" @handleOrder="handleOrder" :buttonList="buttonList" />
 </template>
