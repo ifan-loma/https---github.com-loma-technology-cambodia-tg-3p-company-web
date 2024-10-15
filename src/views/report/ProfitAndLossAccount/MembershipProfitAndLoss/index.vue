@@ -46,6 +46,10 @@
         betDateEnd: getToday().endDate,
     });
 
+    function onlyAllowNumber(value: string) {
+        return !value || /^-?\d*$/.test(value);
+    }
+
     const {
         tableLoading,
         subtotal,
@@ -313,7 +317,6 @@
                     <n-input-number class="!w-140" v-model:value="params.betWinAmountMax" :show-button="false" />
                 </div>
             </n-form-item>
-
             <n-form-item :label="$t('betting_amount')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input-number class="!w-140" v-model:value="params.betAmountMin" :show-button="false" />

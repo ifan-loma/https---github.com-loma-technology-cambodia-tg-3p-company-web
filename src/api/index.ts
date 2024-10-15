@@ -6,6 +6,7 @@ export * from './apis/home';
 export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
 export * from './apis/merchant/merchantLanguageConfig';
+export * from './apis/merchant/merchantBotConfig';
 
 export * from './apis/activity';
 
