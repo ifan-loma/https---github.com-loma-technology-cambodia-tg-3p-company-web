@@ -46,10 +46,6 @@
         betDateEnd: getToday().endDate,
     });
 
-    function onlyAllowNumber(value: string) {
-        return !value || /^\d+$/.test(value);
-    }
-
     const {
         tableLoading,
         subtotal,
@@ -305,31 +301,31 @@
         <n-space class="mb-10" :model="params" label-placement="left" inline>
             <n-form-item :label="$t('bet_slip')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-140" v-model:value="params.betCountMin" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betCountMin" :show-button="false" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-140" v-model:value="params.betCountMax" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betCountMax" :show-button="false" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('betting_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-140" v-model:value="params.betWinAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betWinAmountMin" :show-button="false" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-140" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betWinAmountMax" :show-button="false" />
                 </div>
             </n-form-item>
 
             <n-form-item :label="$t('betting_amount')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-140" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betAmountMin" :show-button="false" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-140" v-model:value="params.betAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.betAmountMax" :show-button="false" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('net_profit')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
-                    <n-input class="!w-140" v-model:value="params.netWinAmountMin" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.netWinAmountMin" :show-button="false" />
                     <span class="px-4">-</span>
-                    <n-input class="!w-140" v-model:value="params.netWinAmountMax" :allow-input="onlyAllowNumber" />
+                    <n-input-number class="!w-140" v-model:value="params.netWinAmountMax" :show-button="false" />
                 </div>
             </n-form-item>
             <n-form-item :label="$t('member_account')" path="type" label-placement="left" :show-feedback="false">
