@@ -41,7 +41,7 @@
     });
 
     const { formRef, submit } = useCustomForm();
-
+    
     const { params, generateParams, initParams } = useParams<Request_API.PaymentType>(initialParams, props);
 
     const validateIndividualLimit = () => {
