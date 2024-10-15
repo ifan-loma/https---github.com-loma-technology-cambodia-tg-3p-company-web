@@ -75,6 +75,9 @@
 
     const handleInit = () => {
         props.curItemdetail.id ? generateParams() : handleInitParams();
+        if (props.curItemdetail.id) {
+            params.value.bankRemarks = props.curItemdetail.remarks as string;
+        }
     };
 </script>
 <template>
