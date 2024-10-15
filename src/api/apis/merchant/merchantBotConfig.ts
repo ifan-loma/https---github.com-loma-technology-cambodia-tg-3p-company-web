@@ -36,3 +36,7 @@ export const saveCommandGameGroup = makeRequest<any, any>({
     url: PREFIX + 'merchant/telegram/reply/config/edit',
     method: 'post',
 });
+export const getInstructionList = makeRequest({
+    url: PREFIX + 'merchant/robot/instructions/list',
+    method: 'post',
+});

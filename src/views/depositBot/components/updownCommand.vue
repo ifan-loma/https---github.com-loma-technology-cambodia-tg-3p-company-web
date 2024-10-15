@@ -1,6 +1,7 @@
 <script lang="ts" setup>
     import { saveCommandGameGroup } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
     import { type FormRules, FormItemRule } from 'naive-ui';
 
     interface Props {
@@ -24,14 +25,14 @@
     };
     const { modalLoading, showModal, isEdit, setModalLoading } = useCustomModal(props, emit);
     const { formRef, submit } = useCustomForm();
-    const { params, initParams, generateParams } = useParams(PARAMS, props);
+    const { params } = useParams(PARAMS, props);
 
     const title = computed(() => (!isEdit.value ? t('bot_command') : t('edit_bot_commands')));
 
     const validator = (rule: FormItemRule, value: string, callback: any) => {
         {
             let arr: any[] = [];
-            const startDatas = [...props.commandData.instructionList.filter((item: any) => ['DEPOSIT', 'WITHDRAW'].includes(item.instructionName))];
+            const startDatas = [...props.commandData.instructionList.filter((item: any) => [9, 10].includes(item.instructCode))];
             startDatas.map(item => {
                 const arr1 = item.instructionName.split('|').map((instructionName: string) => {
                     return instructionName;
@@ -61,7 +62,7 @@
                     required: true,
                     type: 'string',
                     trigger: ['blur', 'input'],
-                    //validator: validator,
+                    validator: validator,
                 },
             ],
             withdrawalInstruction: [
@@ -70,7 +71,7 @@
                     type: 'string',
                     trigger: ['blur', 'input'],
                     message: t('下分指令不能为空'),
-                    // validator: validator,
+                    validator: validator,
                 },
             ],
         };
@@ -79,60 +80,47 @@
     const handleConfirm = async () => {
         setModalLoading(true);
         try {
-            const cloneParams = props.commandData.instructionList
-                ? {
-                      ...props.commandData,
-                      instructionList: props.commandData.instructionList.map((item: any) => {
-                          if (item.instructionCode === 'DEPOSIT') {
+            const cloneParams = cloneDeep(props.commandData);
+
+            cloneParams.depositWithDrawRemark = params.value.depositWithDrawRemark;
+
+            cloneParams.instructionList =
+                props.commandData.instructionList && props.commandData.instructionList.length
+                    ? cloneParams.instructionList.map((item: any) => {
+                          if (item.instructionId === 9) {
                               return {
                                   ...item,
+                                  instructCode: 'DEPOSIT',
                                   instructionName: params.value.depositInstruction,
                               };
                           }
-                          if (item.instructionCode === 'WITHDRAW') {
+                          if (item.instructionId === 10) {
                               return {
                                   ...item,
+                                  instructCode: 'WITHDRAW',
                                   instructionName: params.value.withdrawalInstruction,
                               };
                           }
                           return item;
-                      }),
-                  }
-                : {
-                      ...props.commandData,
-                      instructionList: [
+                      })
+                    : [
                           {
                               buttonName: null,
-
-                              instructionCode: 'DEPOSIT',
+                              instructCode: 'DEPOSIT',
                               instructionId: 9,
                               instructionName: params.value.depositInstruction,
                               remark: null,
                           },
                           {
                               buttonName: null,
-
-                              instructionCode: 'WITHDRAW',
+                              instructCode: 'WITHDRAW',
                               instructionId: 10,
                               instructionName: params.value.withdrawalInstruction,
                               remark: null,
                           },
-                      ],
-                      depositWithDrawRemark: params.value.depositWithDrawRemark,
-                  };
+                      ];
+
             await saveCommandGameGroup({
-                // params: {
-                //     ...props.commandData,
-                //     instructionList: props.commandData.instructionList.map((item: any) => {
-                //         if (item.instructionCode === 'DEPOSIT') {
-                //             item.instructionName = params.value.depositInstruction;
-                //         }
-                //         if (item.instructionCode === 'WITHDRAW') {
-                //             item.instructionName = params.value.withdrawalInstruction;
-                //         }
-                //         return item;
-                //     }),
-                // },
                 params: {
                     ...cloneParams,
                 },
@@ -146,65 +134,74 @@
     };
 
     const handleInit = async () => {
-        if (props.commandData.replayConfigCoList) {
-            console.log('props.commandData', props.commandData);
-        } else {
-            initParams();
+        params.value.depositWithDrawRemark = props.commandData.depositWithDrawRemark;
+        if (props.commandData.instructionList) {
+            params.value.depositInstruction = props.commandData.instructionList.find((item: any) => item.instructionId === 9).instructionName;
+            params.value.withdrawalInstruction = props.commandData.instructionList.find((item: any) => item.instructionId === 10).instructionName;
         }
     };
+
+    watch(
+        () => showModal.value,
+        o => {
+            handleInit();
+        },
+    );
 </script>
 <template>
-    {{ console.log('props.commandData', props.commandData) }}
-
-    <CustomModal class="w-800" v-model:show="showModal" :loading="modalLoading" :title="title" :handleInit="handleInit" @submit="submit">
-        <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
-            <n-space class="mb-20">
-                <div class="font-bold text-16">{{ $t('上下分指令') }}</div>
-            </n-space>
-            <n-row :gutter="[32, 16]">
-                <n-col :span="11">
-                    <n-form-item :label="$t('上分')" label-placement="top" label-align="center" path="depositInstruction">
-                        <CustomInput
-                            v-model:value="params.depositInstruction"
-                            type="textarea"
-                            :placeholder="$t('请输入')"
-                            :autosize="{
-                                minRows: 3,
-                                maxRows: 5,
-                            }" />
-                    </n-form-item>
-                    <n-form-item :label="$t('下分')" label-placement="top" label-align="left" path="withdrawalInstruction">
-                        <CustomInput
-                            v-model:value="params.withdrawalInstruction"
-                            type="textarea"
-                            :placeholder="$t('请输入')"
-                            :autosize="{
-                                minRows: 3,
-                                maxRows: 5,
-                            }" />
-                    </n-form-item>
-                </n-col>
-                <n-col :span="13">
-                    <n-form-item :label="$t('规则说明')" label-placement="top" label-align="left">
-                        <CustomInput
-                            v-model:value="params.depositWithDrawRemark"
-                            type="textarea"
-                            :placeholder="$t('请输入')"
-                            :autosize="{
-                                minRows: 10,
-                                maxRows: 10,
-                            }" />
-                    </n-form-item>
-                </n-col>
-            </n-row>
-            <!-- <div class="text-center mt-24">
-                <n-button :on-click="saveConfig" type="success" :loading="loading">
-                    <template #icon>
-                        <TheIcon icon="ant-design:check-circle-outlined" :size="16" />
-                    </template>
-                    {{ t('保存') }}
-                </n-button>
-            </div> -->
-        </CustomForm>
-    </CustomModal>
+    <n-drawer v-model:show="showModal" width="800">
+        <n-drawer-content :title="title" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
+                <n-space class="mb-20">
+                    <div class="font-bold text-16">{{ $t('上下分指令') }}</div>
+                </n-space>
+                <n-row :gutter="[32, 16]">
+                    <n-col :span="11">
+                        <n-form-item :label="$t('上分')" label-placement="top" label-align="center" path="depositInstruction">
+                            <CustomInput
+                                v-model:value="params.depositInstruction"
+                                type="textarea"
+                                :placeholder="$t('请输入')"
+                                :autosize="{
+                                    minRows: 3,
+                                    maxRows: 5,
+                                }" />
+                        </n-form-item>
+                        <n-form-item :label="$t('下分')" label-placement="top" label-align="left" path="withdrawalInstruction">
+                            <CustomInput
+                                v-model:value="params.withdrawalInstruction"
+                                type="textarea"
+                                :placeholder="$t('请输入')"
+                                :autosize="{
+                                    minRows: 3,
+                                    maxRows: 5,
+                                }" />
+                        </n-form-item>
+                    </n-col>
+                    <n-col :span="13">
+                        <n-form-item :label="$t('规则说明')" label-placement="top" label-align="left">
+                            <CustomInput
+                                v-model:value="params.depositWithDrawRemark"
+                                type="textarea"
+                                :placeholder="$t('请输入')"
+                                :autosize="{
+                                    minRows: 10,
+                                    maxRows: 10,
+                                }" />
+                        </n-form-item>
+                    </n-col>
+                </n-row>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

@@ -1,0 +1,316 @@
+<script lang="ts" setup>
+    import { saveCommandGameGroup } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
+    import { type FormRules, FormItemRule, NButton, DataTableColumns, FormInst, frFR } from 'naive-ui';
+    import TheIcon from '~/src/components/custom/TheIcon.vue';
+    import addEdit from './addEdit.vue';
+
+    interface Props {
+        show: boolean;
+        commandData: any;
+    }
+    interface Emits {
+        (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
+    }
+
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+    const currItem = ref<Object>({});
+    const { t } = useI18n();
+
+    // const PARAMS = {
+    //     depositInstruction: '',
+    //     withdrawalInstruction: '',
+    //     depositWithDrawRemark: '',
+    // };
+
+
+    const PARAMS: any = ({
+        DEPOSIT_DESCRIBE: '',
+        DEPOSIT_SUCCESS: '',
+        // DEPOSIT_ERROR: '',
+        WITH_DRAW: '',
+        WITH_DRAW_SUCCESS: '',
+        WITH_DRAW_ERROR: '',
+    });
+
+    const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
+    const { formRef, submit } = useCustomForm();
+    const { params } = useParams(PARAMS, props);
+
+
+
+    const formSections = ref([
+        { replayContent: '', replayButtonCoList: [], replayCode: 'DEPOSIT_DESCRIBE', showButton: true },
+        { replayContent: '', replayButtonCoList: [], replayCode: 'DEPOSIT_SUCCESS', showButton: true },
+        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW', showButton: true },
+        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW_SUCCESS', showButton: true },
+        { replayContent: '', replayButtonCoList: [], replayCode: 'WITH_DRAW_ERROR', showButton: true },
+    ]);
+
+    const replayCode = ref('');
+
+    const showAddEdit = ref(false);
+    const groupChatList1 = ref<{ value: number; label: string; groupType: number; link: string }[]>([]);
+    const groupChatList2 = ref<{ value: number; label: string; groupType: number; link: string }[]>([]);
+
+    const BUTTON_TYPE: { [key: number]: string } = {
+        1: t('指令'),
+        2: t('链接'),
+        3: t('游戏群'),
+        4: t('上下分群'),
+    };
+
+
+    const title: any = {
+        DEPOSIT_DESCRIBE: '上分机器人回复',
+        DEPOSIT_SUCCESS: '上分确认回复',
+        // DEPOSIT_ERROR: '',
+        WITH_DRAW: '下分机器人回复',
+        WITH_DRAW_SUCCESS: '下分确认回复',
+        WITH_DRAW_ERROR: '下分失败回复',
+    };
+
+    const buttonNamesList = ref([]);
+
+    const setButtonList = (data: any) => {
+        const names = data.map((item: any) => item.buttonName).filter((id: any) => id !== null && id !== undefined);
+        buttonNamesList.value = cloneDeep(names);
+    };
+
+    const addHandle = (row: any) => {
+        showAddEdit.value = true;
+        replayCode.value = row.replayCode;
+        setButtonList(row.replayButtonCoList);
+    };
+    const buttonColumns: DataTableColumns<any> = [
+        {
+            title: t('按钮名称'),
+            key: 'buttonName',
+            width: '150',
+            align: 'center',
+        },
+        {
+            title: t('类型'),
+            key: 'buttonType',
+            width: '100',
+            align: 'center',
+            render(rowData) {
+                return h('span', BUTTON_TYPE[rowData.buttonType]);
+            },
+        },
+        {
+            title: t('指令'),
+            key: 'buttonValue',
+            width: '100',
+            align: 'center',
+        },
+        {
+            title: t('操作'),
+            key: 'operate',
+            width: '150',
+            align: 'center',
+            render(rowData, rowIndex) {
+                return h(
+                    'div',
+                    {
+                        style: {
+                            display: 'flex',
+                            justifyContent: 'space-around',
+                        },
+                    },
+                    [
+                        h(
+                            NButton,
+                            {
+                                type: 'primary',
+                                size: 'small',
+                                onClick() {
+                                    const data = cloneDeep(
+                                        formSections.value.find(item => item.replayCode === rowData.replayCode)?.replayButtonCoList,
+                                    );
+                                    setButtonList(data);
+                                    showAddEdit.value = true;
+                                    currItem.value = cloneDeep(rowData);
+                                },
+                            },
+                            {
+                                default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('编辑')],
+                            },
+                        ),
+                        h(
+                            NButton,
+                            {
+                                type: 'error',
+                                size: 'small',
+                                onClick() {
+                                    formSections.value.forEach(item => {
+                                        if (item.replayCode == rowData.replayCode) {
+                                            item.replayButtonCoList.splice(rowIndex, 1)[0];
+                                        }
+                                    });
+                                },
+                            },
+                            {
+                                default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('删除')],
+                            },
+                        ),
+                    ],
+                );
+            },
+        },
+    ];
+    const confirm = (value) => {
+        formSections.value.forEach(item => {
+            if (item.replayCode == replayCode.value) {
+                if (item.replayButtonCoList.length < 4) item.replayButtonCoList.push(value as never);
+                else window.$message?.warning(t('最多只能添加四个按钮'));
+            }
+        });
+    };
+    const editConfirm = (value) => {
+        formSections.value.forEach(item => {
+            if (item.replayCode == value.replayCode) {
+                item.replayButtonCoList.forEach((i: any) => {
+                    if (i.id == value.id) {
+                        i.buttonName = value.buttonName;
+                        i.buttonValue = value.buttonValue;
+                        i.buttonType = value.buttonType;
+                        i.groupChatId = value.groupChatId;
+                        if (i.buttonType === 1) {
+                            i.instructionId = value.buttonType;
+                        } else {
+                            i.instructionId = '';
+                        }
+                    }
+                });
+            }
+        });
+    };
+    const resetFormSections = () => {
+    formSections.value.forEach(section => {
+        section.replayContent = '';  
+        section.replayButtonCoList = [];  
+        
+    });
+};
+
+    const submitForm = async () => {
+        setModalLoading(true);
+        try {
+                  const data = {
+            botReplayType: 'M2',
+          
+            replayConfigCoList: formSections.value.map((item: any) => {
+                return {
+                    replayContent: params.value[item.replayCode],
+                    replayButtonCoList: [...item.replayButtonCoList],
+                    replayCode: item.replayCode,
+                    buttonName: item.buttonName,
+                };
+            }),
+        };
+        await saveCommandGameGroup({ params: data });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+            showModal.value = false;
+            emit('getData');
+            resetFormSections()
+        } finally {
+            setModalLoading(false);
+        }
+    };
+
+    const init = async () => {
+   
+        formSections.value.forEach(i => {
+            const matchingInstruction = props.commandData.replayConfigCoList?.find((item: any) => item.replayCode == i.replayCode);
+            if (matchingInstruction) {
+                i.replayContent = matchingInstruction.replayContent;
+                i.replayButtonCoList = matchingInstruction.replayButtonCoList;
+                params.value[i.replayCode] = matchingInstruction.replayContent;
+            }
+            else{
+                i.replayContent = '';
+                i.replayButtonCoList = [];
+                params.value[i.replayCode] = '';
+            }
+           
+           
+        });
+   
+    };
+
+    watch(
+        () => showModal.value,
+        o => {
+            if (o) {
+             init(); 
+                     }
+        },
+    );
+
+</script>
+<template>
+    <n-drawer v-model:show="showModal" width="1000">
+        <n-drawer-content :title="$t('机器人回复配置')" closable>
+            <n-scrollbar>
+                <div class="pr-30px">
+                    <CustomForm ref="formRef" :model="params" @handle="submitForm">
+                        <div v-for="(section, index) in formSections" :key="index">
+                            <n-space class="mb-20">
+                                <div class="font-bold text-16">{{ $t(title[section.replayCode]) }}</div>
+                            </n-space>
+                            <n-row>
+                                <n-col :span="10" class="!pl-30">
+                                    <n-form-item :label="t('系统文本')" :path="section.replayCode" :rule="{
+                                            required: true,
+                                            trigger: ['input', 'blur'],
+                                        }">
+
+                                        <CustomInput v-model:value="params[section.replayCode]" type="textarea"
+                                            :rows="6" />
+                                    </n-form-item>
+                                </n-col>
+                                <n-col v-if="section.showButton" :span="14" class="!pl-50">
+                                    <n-form-item label-placement="left" label-align="left">
+                                        <div flex-1>
+                                            <n-button type="primary" size="small" @click="addHandle(section)">
+                                                <template #icon>
+                                                    <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
+                                                </template>
+                                                {{ $t('新增') }}
+                                            </n-button>
+                                            <n-data-table class="mt-20" size="small" striped :single-line="false"
+                                                :columns="buttonColumns" :data="section.replayButtonCoList"
+                                                :remote="true">
+                                                <template #empty>
+                                                    <n-empty :description="$t('无数据')" />
+                                                </template>
+                                            </n-data-table>
+                                        </div>
+                                    </n-form-item>
+                                </n-col>
+                            </n-row>
+                            <n-divider v-if="index < formSections.length - 1" dashed></n-divider>
+                        </div>
+                    </CustomForm>
+                </div>
+            </n-scrollbar>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
+    <addEdit v-model:show="showAddEdit" @confirm="confirm" :buttonNamesList="buttonNamesList" :replayCode="replayCode"
+        :currItem="currItem" :settingType="1" :groupChatList1="groupChatList1" :groupChatList2="groupChatList2"
+        @editConfirm="editConfirm" />
+</template>

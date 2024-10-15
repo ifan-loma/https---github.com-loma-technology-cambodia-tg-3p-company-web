@@ -1,3 +1,6 @@
 import addEditModal from './addEditModal.vue';
 import updownCommand from './updownCommand.vue';
-export { addEditModal, updownCommand };
+import instructionSetting from './instructionSetting/index.vue';
+import menuSetting from './menuSetting/index.vue';
+
+export { addEditModal, updownCommand, instructionSetting ,menuSetting};

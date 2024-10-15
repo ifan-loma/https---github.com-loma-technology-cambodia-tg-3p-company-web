@@ -4,21 +4,29 @@
     import { useList } from '@/hooks';
     import { noSideSpace } from '@/utils/common';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
-    import { addEditModal, updownCommand } from './components';
-    const { t } = useI18n();
+    import { addEditModal, updownCommand, instructionSetting ,menuSetting} from './components';
+    import { useLoading } from '@/hooks';
 
+    const { loading:updownCommandLoading  , setLoading:setUpdownCommandLoading } = useLoading();
+    const { loading:instructionLoading  , setLoading:setInstructionLoading } = useLoading();
+    const { loading:menuLoading  , setLoading:setMenuLoading } = useLoading();
+    const { t } = useI18n();
+    const type=ref(0)
+const name=ref('')
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        botName: '',
-        botToken: '',
+         botName: '',
+         botToken: '',
     });
     const commandData = ref<any>({});
 
     const showGameSettingModal = ref(false);
+    const showInstructionModal = ref(false);
+    const showMenuModal = ref(false);
     const showGameSetting = async () => {
         try {
-            // row.settingLoading = true;
+            setUpdownCommandLoading(true);
             const { datas } = await postfindCommandSetting({
                 params: { botReplayType: 'M2' },
             });
@@ -27,7 +35,29 @@
 
             showGameSettingModal.value = true;
         } finally {
-            // row.settingLoading = false;
+            setUpdownCommandLoading(false);
+        }
+    };
+    const showInstructionSetting = async () => {
+        try {
+            setInstructionLoading(true);
+            const { datas } = await postfindCommandSetting({
+                params: { botReplayType: 'M2' },
+            });
+
+            commandData.value = datas;
+
+            showInstructionModal.value = true;
+        } finally {
+            setInstructionLoading(false);
+        }
+    };
+    const showMenuSetting = async () => {
+        try {
+            setMenuLoading(true);
+            showMenuModal.value = true;
+        } finally {
+            setMenuLoading(false);
         }
     };
 
@@ -123,50 +153,66 @@
             value: 1,
         },
     ];
+
+const _handleQuery=()=>{
+    params.value[type.value ? 'botToken' : 'botName'] = name.value;
+    handleQuery()
+}
+const _handleReset=()=>{
+    type.value=0
+    name.value=''
+    handleReset()
+}
+
+const handleSelect = (v: number) => {
+    name.value = '';
+params.value.botToken = '';
+params.value.botName = '';
+}
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-160" v-model:value="params.type" :options="botDropDown" />
+                <n-select class="w-160" v-model:value="type" :options="botDropDown" @update:value="handleSelect"  />
             </n-form-item>
 
             <n-form-item label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="params.name" :allow-input="noSideSpace" />
+                <CustomInput v-model:value="name" :allow-input="noSideSpace" />
             </n-form-item>
 
-            <n-button @click="handleQuery" type="primary" :loading="searchLoading" v-auth="'query'">
+            <n-button @click="_handleQuery()" type="primary" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="_handleReset()" type="warning" :loading="resetLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="info" @click="handleShowModal()">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
                 {{ $t('创建机器人') }}
             </n-button>
-            <NButton type="info" @click="showGameSetting()">
+            <NButton type="info" @click="showGameSetting()" :loading="updownCommandLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
                 {{ $t('上下分指令') }}
             </NButton>
-            <NButton type="info" @click="showGameSetting()">
+            <NButton type="warning" @click="showInstructionSetting()" :loading="instructionLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
                 {{ $t('指令设置') }}
             </NButton>
-            <NButton type="info" @click="showGameSetting()">
+            <NButton type="info" @click="showMenuSetting()" :loading="menuLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
@@ -176,5 +222,7 @@
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
         <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
         <updownCommand v-model:show="showGameSettingModal" :commandData="commandData" @getData="getData" />
+        <instructionSetting v-model:show="showInstructionModal" :commandData="commandData" @getData="getData" />
+        <menuSetting v-model:show="showMenuModal"  @getData="getData" />
     </CommonPage>
 </template>
