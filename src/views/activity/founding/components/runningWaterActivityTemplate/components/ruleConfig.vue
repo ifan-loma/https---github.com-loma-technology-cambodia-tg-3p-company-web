@@ -2,7 +2,9 @@
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
     import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
     interface Props {
         curItemdetail: any;
         gameVenueList: any;
@@ -43,7 +45,7 @@
             align: 'center',
         },
         {
-            title: t('limited_principal'),
+            title: t('limited_principal') + `(${merchantInfo.value.symbol})`,
             key: 'amount',
             align: 'center',
             render(row: any) {
@@ -51,7 +53,7 @@
             },
         },
         {
-            title: t('registration_fee'),
+            title: t('registration_fee') + `(${merchantInfo.value.symbol})`,
             key: 'entryFee',
             align: 'center',
             render(row: any) {

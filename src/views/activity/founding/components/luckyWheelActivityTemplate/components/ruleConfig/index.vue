@@ -4,7 +4,9 @@
     import { cloneDeep } from 'lodash-es';
     import { NButton, NSpace, NTag, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
+    import { useUserStore } from '@/store';
 
+    const merchantInfo = computed(() => useUserStore().getMechantInfo);
     interface Props {
         curItemdetail: any;
         languageList: any;
@@ -175,7 +177,7 @@
                 <n-form-item-gi :label="$t('free_spin')" path="loginCnt">
                     <n-input-group>
                         <n-input-number v-model:value="params.loginCnt" :min="0" :show-button="false" class="text-center">
-                            <template #prefix>{{ $t('recharge_bonus') }}</template>
+                            <template #prefix>{{ $t('login_bonus') }}</template>
                             <template #suffix>{{ $t('next_draw') }}</template>
                         </n-input-number>
                     </n-input-group>
@@ -191,7 +193,7 @@
             <n-form-item :label="$t('super_spin')" path="costAmount">
                 <n-input-group>
                     <n-input-number v-model:value="params.costAmount" clearable :min="0" class="text-center">
-                        <template #prefix>{{ $t('for_every') }}</template>
+                        <template #prefix>{{ $t('for_every') }}{{ merchantInfo.symbol }}</template>
                         <template #suffix>{{ $t('yuan_gives') }}</template>
                     </n-input-number>
                 </n-input-group>

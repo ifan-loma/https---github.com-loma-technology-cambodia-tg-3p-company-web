@@ -167,6 +167,9 @@
             key: 'state',
             align: 'center',
             width: 120,
+            render(row: any) {
+                return row.state === '1' ? t('unsettled') : row.state === '2' ? t('settled') : row.state === '3' ? t('cancelled') : t('other');
+            },
         },
         {
             title: t('betting_time'),

@@ -1,9 +1,4 @@
-<script lang="ts">
-    export default {
-        name: 'bettingrecord',
-    };
-</script>
-<script lang="ts" setup>
+<script lang="tsx" setup>
     import { queryMerchantHomePage } from '@/api';
     import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
     import dayjs from 'dayjs';
@@ -13,10 +8,6 @@
         label: string;
         loading: boolean;
     }
-
-    const props = defineProps<{
-        merchantId: number | string;
-    }>();
 
     const { t } = useI18n();
 
@@ -304,7 +295,6 @@
 
     //获取统计数据
     const getData = async () => {
-        params.value.merchantId = props.merchantId;
         try {
             const { datas } = await queryMerchantHomePage({
                 params: params.value,
@@ -328,13 +318,18 @@
 </script>
 
 <template>
-    <div>
-        <n-card class="rounded-10">
-            <n-space justify="space-between">
-                <div class="flex items-center h-100%">
-                    <span class="text-16 font-bold">{{ $t('operational_data') }}</span>
-                    <span class="ml-10 text-12 text-#aaaaaa">({{ $t('last_update') }}：{{ now }})</span>
-                </div>
+    <n-list bordered class="mt-15 bg-light-100">
+        <template #header>
+            <div class="flex justify-between">
+                <n-button text type="primary" class="font-700 text-16">
+                    <template #icon>
+                        <TheIcon icon="healthicons:emergency-operations-center-outline"></TheIcon>
+                    </template>
+                    <div class="flex items-center h-100%">
+                        <span class="text-16 font-bold">{{ $t('operational_data') }}</span>
+                        <span class="ml-10 text-12 text-#aaaaaa">({{ $t('last_update') }}：{{ now }})</span>
+                    </div>
+                </n-button>
                 <div class="flex flex-wrap">
                     <n-button-group>
                         <n-button
@@ -351,29 +346,25 @@
                         </n-button>
                     </n-button-group>
                 </div>
-            </n-space>
-        </n-card>
-        <div class="flex flex-wrap mt-20 ml-10">
-            <n-grid cols="s:1 m:2 l:4" responsive="screen" :x-gap="16" :y-gap="16">
-                <n-grid-item v-for="item in cardData" :key="item.id">
-                    <n-card class="rounded-10" size="small">
-                        <div class="flex justify-between">
-                            <n-ellipsis style="max-width: 90%" :tooltip="false">
-                                <n-tag :bordered="false" type="success">{{ item.title }}</n-tag>
-                            </n-ellipsis>
-                            <IconButton type="warning" icon="ant-design:exclamation-circle-outlined" :text="(item.text as string)" />
-                        </div>
-                        <div class="flex justify-between pt-12px">
-                            <TheIcon :icon="item.icon" :size="25" />
-                            <span class="text-20 font-700">
-                                <n-number-animation :duration="1000" :from="0" :to="item.value" />
-                            </span>
-                        </div>
-                    </n-card>
-                </n-grid-item>
-            </n-grid>
-        </div>
-    </div>
+            </div>
+        </template>
+        <n-grid cols="s:1 m:2 l:4" responsive="screen" :x-gap="16" :y-gap="16" class="p-15">
+            <n-grid-item v-for="item in cardData" :key="item.id">
+                <n-card class="rounded-10" size="small">
+                    <div class="flex justify-between">
+                        <n-ellipsis style="max-width: 90%" :tooltip="false">
+                            <n-tag :bordered="false" type="success">{{ item.title }}</n-tag>
+                        </n-ellipsis>
+                        <IconButton type="warning" icon="ant-design:exclamation-circle-outlined" :text="(item.text as string)" />
+                    </div>
+                    <div class="flex justify-between pt-12px">
+                        <TheIcon :icon="item.icon" :size="25" />
+                        <span class="text-20 font-700">
+                            <n-number-animation :duration="1000" :from="0" :to="item.value" />
+                        </span>
+                    </div>
+                </n-card>
+            </n-grid-item>
+        </n-grid>
+    </n-list>
 </template>
-
-<style lang="scss" scoped></style>

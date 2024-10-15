@@ -70,12 +70,6 @@
                         <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
                         {{ $t('basic_information_') }}
                     </h3>
-                    <!-- <div>
-                        <n-button class="text-12" tertiary round size="tiny" type="info" @click="downloadInfo">
-                            {{ $t('download_materials') }}
-                            <TheIcon class="ml-2" icon="ant-design:arrow-down-outlined" />
-                        </n-button>
-                    </div> -->
                 </div>
                 <n-row class="!mb-20">
                     <n-col :span="24">
