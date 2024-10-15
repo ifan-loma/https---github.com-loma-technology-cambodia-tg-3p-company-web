@@ -47,7 +47,7 @@
     });
 
     function onlyAllowNumber(value: string) {
-        return !value || /^\d+$/.test(value);
+        return !value || /^-?\d*$/.test(value);
     }
 
     const {
@@ -317,7 +317,6 @@
                     <n-input class="!w-140" v-model:value="params.betWinAmountMax" :allow-input="onlyAllowNumber" />
                 </div>
             </n-form-item>
-
             <n-form-item :label="$t('betting_amount')" label-placement="left" :show-feedback="false">
                 <div class="items-center flex">
                     <n-input class="!w-140" v-model:value="params.betAmountMin" :allow-input="onlyAllowNumber" />
