@@ -2229,4 +2229,22 @@ declare namespace Request_API {
         platWinLossAmountMap: Object;
         rechargeAmountMap: Object;
     }
+    interface RobotInstruction {
+        buttonName: string;
+        buttonType: number;
+        buttonValue: string;
+        createBy?: string;
+        createTime?: string;
+        gameId?: number;
+        groupId?: number;
+        id?: number;
+        instructionId?: number;
+        groupChatId?: string;
+        languageId?: number;
+        merchantId?: number;
+        sort: number;
+        updateBy?: string;
+        updateTime?: string;
+        loading?: boolean;
+    }
 }
