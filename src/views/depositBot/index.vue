@@ -212,7 +212,7 @@ params.value.botName = '';
                 </template>
                 {{ $t('指令设置') }}
             </NButton>
-            <NButton type="info" @click="showMenuSetting()" :loading="menuLoading">
+            <NButton type="success" @click="showMenuSetting()" :loading="menuLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>

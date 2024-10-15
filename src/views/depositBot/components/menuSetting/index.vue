@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
     import { getRobotInstructionList,saveRobotInstruction,updateRobotInstruction,deleteRobotInstruction } from '@/api';
-    import { useCustomModal, useParams,useLoading } from '@/hooks';
+    import { useCustomModal, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
     import {  NButton, DataTableColumns, NSpace } from 'naive-ui';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
@@ -10,7 +10,9 @@
     const currItem = ref<Request_API.RobotInstruction>();
 
     const buttonList = ref<Request_API.RobotInstruction[]>([]);   
- const { loading, setLoading } = useLoading();
+
+    const { loading, setLoading } = useLoading();
+ 
     const { loading:tableLoading, setLoading:setTableLoading } = useLoading();
     interface Props {
         show: boolean;
@@ -112,8 +114,10 @@
                                     type: 'primary',
                                     size: 'small',
                                     onClick() {
+                                      
                                         showAddEdit.value = true;
                                         currItem.value = cloneDeep(rowData);
+                                        
                                     },
                                 },
                                 {
@@ -188,8 +192,6 @@
                   });
                   _getRobotInstructionList();
             currItem.value = {} as Request_API.RobotInstruction;
-        } catch (error) {
-           setLoading(false);
         } finally {
            setLoading(false);
         }
@@ -310,9 +312,9 @@ const _getRobotInstructionList = async () => {
                             </n-space>
                             <n-data-table class="mt-20" size="small" striped :single-line="false"
                                 :columns="buttonColumns" :data="buttonList" :remote="true" :loading="tableLoading">
-                              <template #empty>
+                                <template #empty>
                                     <n-empty :description="$t('无数据')" />
-                                </template> 
+                                </template>
                             </n-data-table>
                         </div>
                     </n-form-item>
