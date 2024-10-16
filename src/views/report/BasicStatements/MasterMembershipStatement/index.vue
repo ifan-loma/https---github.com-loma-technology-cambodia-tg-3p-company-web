@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage, queryMerchantGameCode } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+import { TheIcon } from '@/components/custom/index';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     defineOptions({
         name: 'MasterMembershipStatement',
@@ -117,11 +117,6 @@
         {
             title: t('commission_for'),
             key: 'p2PCommissionAmount',
-            align: 'center',
-        },
-        {
-            title: t('withdrawal_fee'),
-            key: 'withdrawalHandlingFee',
             align: 'center',
         },
         {
