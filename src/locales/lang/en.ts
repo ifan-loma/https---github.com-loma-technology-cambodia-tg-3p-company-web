@@ -521,7 +521,6 @@ const enlang = {
     retention_days: 'Retention days',
     deposit_status: 'Deposit status',
     washing_amount: 'Washing Amount',
-    withdrawal_fee: 'Withdrawal Fee',
     betting_volume: 'Betting Volume',
     number_of_bets: 'Number of Bets',
     audit_rejected: 'Audit Rejected',

@@ -520,7 +520,6 @@ const zhlang = {
     retention_days: '保级天数',
     deposit_status: '存款状态',
     washing_amount: '洗码金额',
-    withdrawal_fee: '提款手续费',
     betting_volume: '投注量',
     number_of_bets: '投注笔数',
     audit_rejected: '审核拒绝',
