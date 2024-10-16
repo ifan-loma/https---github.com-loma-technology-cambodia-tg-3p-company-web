@@ -521,7 +521,6 @@ const enlang = {
     retention_days: 'Retention days',
     deposit_status: 'Deposit status',
     washing_amount: 'Washing Amount',
-    withdrawal_fee: 'Withdrawal Fee',
     betting_volume: 'Betting Volume',
     number_of_bets: 'Number of Bets',
     audit_rejected: 'Audit Rejected',
@@ -1344,6 +1343,12 @@ const enlang = {
     Clear_the_cache_and_return_to_the_login_page: 'Clear the cache and return to the login page',
     Theme_color: 'Theme color',
     Agent: 'Agent',
+    add_bot: 'Add Bot',
+    edit_bot: 'Edit Bot',
+    bot_name: 'Bot Name',
+    both_path: 'Bot Path',
+    bot_token: 'Bot Token',
+    bot_command: 'Bot Command',
 };
 
 export { enlang };

@@ -520,7 +520,6 @@ const zhlang = {
     retention_days: '保级天数',
     deposit_status: '存款状态',
     washing_amount: '洗码金额',
-    withdrawal_fee: '提款手续费',
     betting_volume: '投注量',
     number_of_bets: '投注笔数',
     audit_rejected: '审核拒绝',
@@ -1340,6 +1339,12 @@ const zhlang = {
     Clear_the_cache_and_return_to_the_login_page: '清空缓存并返回登录页',
     Theme_color: '主题色',
     Agent: '所属代理',
+    add_bot: '新增机器人',
+    edit_bot: '编辑机器人',
+    bot_name: '机器人名称',
+    both_path: '机器人地址',
+    bot_token: '机器人token',
+    bot_command: '上下分指令',
 };
 
 export { zhlang };
