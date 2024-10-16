@@ -10,7 +10,6 @@
         try {
             const { message } = await getCmsLink();
             src.value = message ? `${message}&language=${langStore.language}` : '';
-            console.log(src.value);
             setLoading(false);
         } catch (e) {
             console.log(e);
