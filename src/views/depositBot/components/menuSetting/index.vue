@@ -72,7 +72,7 @@
                     return (
                         <NSpace inline>
                             {index === 0 ? (
-                                <div onClick={() => sortDown(rowData)} class="cursor-pointer">
+                                <div onClick={() => sortDown(rowData)}      class="cursor-pointer">
                                     <TheIcon icon="vaadin:arrow-down" />
                                 </div>
                             ) : index === buttonList.value.length - 1 ? (
@@ -113,6 +113,7 @@
                                 {
                                     type: 'primary',
                                     size: 'small',
+                                    quaternary: true,
                                     onClick() {
                                       
                                         showAddEdit.value = true;
@@ -129,6 +130,7 @@
                                 {
                                     type: 'error',
                                     size: 'small',
+                                    quaternary: true,
                                     loading: rowData.loading,
                                     onClick() {
                                         // buttonList.value.splice(rowIndex, 1);

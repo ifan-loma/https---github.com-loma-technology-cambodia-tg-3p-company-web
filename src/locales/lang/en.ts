@@ -1343,6 +1343,12 @@ const enlang = {
     Clear_the_cache_and_return_to_the_login_page: 'Clear the cache and return to the login page',
     Theme_color: 'Theme color',
     Agent: 'Agent',
+    add_bot: 'Add Bot',
+    edit_bot: 'Edit Bot',
+    bot_name: 'Bot Name',
+    both_path: 'Bot Path',
+    bot_token: 'Bot Token',
+    bot_command: 'Bot Command',
 };
 
 export { enlang };

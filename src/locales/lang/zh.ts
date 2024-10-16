@@ -1339,6 +1339,12 @@ const zhlang = {
     Clear_the_cache_and_return_to_the_login_page: '清空缓存并返回登录页',
     Theme_color: '主题色',
     Agent: '所属代理',
+    add_bot: '新增机器人',
+    edit_bot: '编辑机器人',
+    bot_name: '机器人名称',
+    both_path: '机器人地址',
+    bot_token: '机器人token',
+    bot_command: '上下分指令',
 };
 
 export { zhlang };

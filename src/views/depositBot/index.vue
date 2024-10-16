@@ -1,29 +1,32 @@
 <script lang="tsx" setup>
-    import { deleteTelegramBot, _postfindTelegramBotList, postfindCommandSetting } from '@/api';
+    import { deleteTelegramBot, _postfindTelegramBotList, postfindCommandSetting , _postUpdateTelegramBot} from '@/api';
     import { IconButton, TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { noSideSpace } from '@/utils/common';
-    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
-    import { addEditModal, updownCommand, instructionSetting ,menuSetting} from './components';
+    import { NButton, NSpace, type DataTableColumns, NSwitch , type DialogReactive} from 'naive-ui';
+    import { addEditModal, updownCommand, instructionSetting, menuSetting } from './components';
     import { useLoading } from '@/hooks';
 
-    const { loading:updownCommandLoading  , setLoading:setUpdownCommandLoading } = useLoading();
-    const { loading:instructionLoading  , setLoading:setInstructionLoading } = useLoading();
-    const { loading:menuLoading  , setLoading:setMenuLoading } = useLoading();
+    const { loading: updownCommandLoading, setLoading: setUpdownCommandLoading } = useLoading();
+    const { loading: instructionLoading, setLoading: setInstructionLoading } = useLoading();
+    const { loading: menuLoading, setLoading: setMenuLoading } = useLoading();
+
     const { t } = useI18n();
-    const type=ref(0)
-const name=ref('')
+    const type = ref(0);
+    const name = ref('');
+
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-         botName: '',
-         botToken: '',
+        botName: '',
+        botToken: '',
     });
-    const commandData = ref<any>({});
 
+    const commandData = ref<any>({});
     const showGameSettingModal = ref(false);
     const showInstructionModal = ref(false);
     const showMenuModal = ref(false);
+
     const showGameSetting = async () => {
         try {
             setUpdownCommandLoading(true);
@@ -38,6 +41,7 @@ const name=ref('')
             setUpdownCommandLoading(false);
         }
     };
+
     const showInstructionSetting = async () => {
         try {
             setInstructionLoading(true);
@@ -52,6 +56,7 @@ const name=ref('')
             setInstructionLoading(false);
         }
     };
+
     const showMenuSetting = async () => {
         try {
             setMenuLoading(true);
@@ -95,16 +100,29 @@ const name=ref('')
             fixed: 'left',
         },
         {
-            title: t('Token'),
-            key: 'token',
-            width: 220,
+            title: t('机器人地址'),
+            key: 'botPath',
+            width: 200,
             align: 'center',
         },
         {
-            title: t('关联群链接'),
-            key: 'botPath',
-            width: 150,
+            title: t('Token'),
+            key: 'token',
+            width: 200,
             align: 'center',
+        },
+        {
+            title: t('status'),
+            key: 'status',
+            align: 'center',
+            width: 100,
+            render(row: any) {
+                return (
+                    <NSwitch value={row.status} onUpdateValue={() => handleStatus(row)}>
+                        {{ checked: () => t('enable'), unchecked: () => t('disable') }}
+                    </NSwitch>
+                );
+            },
         },
         {
             title: t('creation_time'),
@@ -154,34 +172,70 @@ const name=ref('')
         },
     ];
 
-const _handleQuery=()=>{
-    params.value[type.value ? 'botToken' : 'botName'] = name.value;
-    handleQuery()
-}
-const _handleReset=()=>{
-    type.value=0
-    name.value=''
-    handleReset()
-}
+    const handleStatus = (row: any) => {
+        if (row.status) {
+            const dialog = window.$dialog?.error({
+                title: t('tip'),
+                content: t('are_you') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await _postUpdateTelegramBot({ params: { ...row, status: Boolean(!row.status) } });
+                        getData();
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        } else {
+            const dialog = window.$dialog?.success({
+                title: t('tip'),
+                content: t('are_you_sure') + '?',
+                positiveText: t('confirm_'),
+                negativeText: t('cancel'),
+                onPositiveClick: async () => {
+                    dialog.loading = true;
+                    try {
+                        await _postUpdateTelegramBot({ params: { ...row, status: Boolean(!row.status) } });
+                        getData();
+                        window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+                    } finally {
+                        dialog.loading = false;
+                    }
+                },
+            }) as DialogReactive;
+        }
+    };
 
-const handleSelect = (v: number) => {
-    name.value = '';
-params.value.botToken = '';
-params.value.botName = '';
-}
+    const _handleQuery = () => {
+        params.value[type.value ? 'botToken' : 'botName'] = name.value;
+        handleQuery();
+    };
+    const _handleReset = () => {
+        type.value = 0;
+        name.value = '';
+        handleReset();
+    };
+
+    const handleSelect = (v: number) => {
+        name.value = '';
+        params.value.botToken = '';
+        params.value.botName = '';
+    };
 </script>
 
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-160" v-model:value="type" :options="botDropDown" @update:value="handleSelect"  />
+                <n-select class="w-160" v-model:value="type" :options="botDropDown" @update:value="handleSelect" />
             </n-form-item>
-
             <n-form-item label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="name" :allow-input="noSideSpace" />
             </n-form-item>
-
             <n-button @click="_handleQuery()" type="primary" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
@@ -206,13 +260,13 @@ params.value.botName = '';
                 </template>
                 {{ $t('上下分指令') }}
             </NButton>
-            <NButton type="warning" @click="showInstructionSetting()" :loading="instructionLoading">
+            <NButton type="info" @click="showInstructionSetting()" :loading="instructionLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
-                {{ $t('指令设置') }}
+                {{ $t('回复设置') }}
             </NButton>
-            <NButton type="success" @click="showMenuSetting()" :loading="menuLoading">
+            <NButton type="info" @click="showMenuSetting()" :loading="menuLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
@@ -223,6 +277,6 @@ params.value.botName = '';
         <addEditModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
         <updownCommand v-model:show="showGameSettingModal" :commandData="commandData" @getData="getData" />
         <instructionSetting v-model:show="showInstructionModal" :commandData="commandData" @getData="getData" />
-        <menuSetting v-model:show="showMenuModal"  @getData="getData" />
+        <menuSetting v-model:show="showMenuModal" @getData="getData" />
     </CommonPage>
 </template>
