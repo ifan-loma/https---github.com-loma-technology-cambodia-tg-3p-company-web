@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { postregisterOrRechargeActiveStatistics } from '@/api';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -31,8 +31,8 @@
         params,
         queryMethod: postregisterOrRechargeActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
-        totalKey: 'total',
-        subtotalKey: 'sub',
+        totalKey: 'totalStatistics',
+        subtotalKey: 'subStatistics',
     });
 
     const columns: DataTableColumns = [
@@ -68,17 +68,17 @@
         return [
             {
                 date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
-                award: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.award ?? '-') },
-                quorum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.quorum ?? '-') },
-                invite: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.invite ?? '-') },
-                inviteValidity: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.inviteValidity ?? '-') },
-            },
-            {
-                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
                 award: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.award ?? '-') },
                 quorum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.quorum ?? '-') },
                 invite: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.invite ?? '-') },
                 inviteValidity: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.inviteValidity ?? '-') },
+            },
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('total_')) },
+                award: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.award ?? '-') },
+                quorum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.quorum ?? '-') },
+                invite: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.invite ?? '-') },
+                inviteValidity: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.inviteValidity ?? '-') },
             },
         ];
     };

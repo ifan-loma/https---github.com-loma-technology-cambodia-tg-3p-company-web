@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
-    import { cloneDeep } from 'lodash-es';
-    import { useUserStore } from '@/store';
+import { useUserStore } from '@/store';
+import { cloneDeep } from 'lodash-es';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         levelList: any;
         curItemdetail: any;
