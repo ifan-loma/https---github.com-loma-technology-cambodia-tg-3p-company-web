@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { NButton } from 'naive-ui';
-    import { TheIcon } from '~/src/components/custom';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { NButton } from 'naive-ui';
+import { TheIcon } from '~/src/components/custom';
 
     defineOptions({
         name: 'MembershipProfitAndLoss',
@@ -46,9 +46,6 @@
         betDateEnd: getToday().endDate,
     });
 
-    function onlyAllowNumber(value: string) {
-        return !value || /^-?\d*$/.test(value);
-    }
 
     const {
         tableLoading,
