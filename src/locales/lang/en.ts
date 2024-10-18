@@ -1215,6 +1215,8 @@ const enlang = {
     投注记录: 'Betting record',
     代理账变报表: 'Proxy ledger report',
     会员账变报表: 'Member account change report',
+    上下分机器人: 'Divide the robot up and down',
+    '派单(CMS)': 'Equipment (CMS)',
     VIP_level_name: 'VIP level name',
     This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue',
     Display_area: 'Display area',
@@ -1349,6 +1351,9 @@ const enlang = {
     both_path: 'Bot Path',
     bot_token: 'Bot Token',
     bot_command: 'Bot Command',
+    The_virtual_currency_agreement_cannot_be_empty: 'The virtual currency agreement cannot be empty',
+    Virtual_currency_protocol: 'Virtual currency protocol',
+    Please_enter_the_virtual_currency_protocol: 'Please enter the virtual currency protocol',
 };
 
 export { enlang };

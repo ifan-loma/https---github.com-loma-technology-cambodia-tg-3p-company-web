@@ -21,8 +21,8 @@ export const deleteVirtualCoinWallet = (id: number) =>
         method: 'get',
     })();
 
-//查询虚拟币钱包设置有效下拉框数据
+//查询虚拟币设置有效下拉框数据
 export const queryCoinList = makeRequest({
-    url: PREFIX + 'VirtualCoinWallet/selected',
+    url: PREFIX + 'VirtualCoin/selected',
     method: 'get',
 });

@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { updateVirtualCoinWallet } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
+import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -17,12 +17,13 @@
 
     const PARAMS = {
         id: undefined,
-        virtualCoinId: undefined, //虚拟币id virtual Coin Id
-        walletAddress: '', //钱包地址 wallet address
-        protocols: '', //协议 protocol
-        isEnabled: 1, //状态(1-启用 0--禁用) is enabled 1:enabled 2:disabled
-        sort: 1, //排序值
-        remarks: '', //备注
+        virtualCoinId: null,//虚拟币ID
+        protocolsId: null,//协议ID
+        walletAddress: '',//钱包地址
+        isEnabled: 1,//状态(1-启用 0--不启用) is enabled 1:enabled 2:disabled	
+        remarks: '',//备注
+        sort: 1//排序值
+       
     };
 
     const { t } = useI18n();
@@ -44,6 +45,14 @@
                 message: t('currency_cannot'),
             },
         ],
+        protocolsId:[   
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'change'],
+                message: t('The_virtual_currency_agreement_cannot_be_empty'),
+            },
+        ],
         walletAddress: [
             {
                 required: true,
@@ -51,21 +60,7 @@
                 message: t('wallet_address_cannot_empty'),
             },
         ],
-        protocols: [
-            {
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('protocol_cannot_empty'),
-            },
-        ],
-        sort: [
-            {
-                type: 'number',
-                required: true,
-                trigger: ['blur', 'input'],
-                message: t('sort_value_cannot_empty'),
-            },
-        ],
+
     };
 
     const postData = async () => {
@@ -81,8 +76,14 @@
     };
 
     const handleInit = () => {
+        coinProtocolsList.value =[]
         props.curItemdetail.id ? generateParams() : initParams();
     };
+
+    const coinProtocolsList = ref([]);
+    const virtualCoinChange = (val:any,option:any)=>{
+        coinProtocolsList.value= option.coinProtocolsList;
+    }
 
     watch(
         () => props.show,
@@ -91,15 +92,15 @@
         },
     );
 </script>
-<template>
+<template>s
     <n-drawer v-model:show="showModal" width="550">
         <n-drawer-content :title="title" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('currency')" path="virtualCoinId">
-                    <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" value-field="id" label-field="coinName" />
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
+                <n-form-item :label="$t('Virtual_currency_name')" path="virtualCoinId">
+                    <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" value-field="id" label-field="coinName" @update:value="virtualCoinChange"/>
                 </n-form-item>
-                <n-form-item :label="$t('protocol')" path="protocols">
-                    <CustomInput v-model:value="params.protocols" :placeholder="$t('protocol')" />
+                <n-form-item :label="$t('Virtual_currency_protocol')" path="protocolsId">
+                    <n-select v-model:value="params.protocolsId" :options="coinProtocolsList" value-field="id" label-field="protocols" />
                 </n-form-item>
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
                     <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />

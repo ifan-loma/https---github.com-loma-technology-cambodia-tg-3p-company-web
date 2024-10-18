@@ -1213,6 +1213,8 @@ const zhlang = {
     投注记录: '投注记录',
     代理账变报表: '代理账变报表',
     会员账变报表: '会员账变报表',
+    上下分机器人: '上下分机器人',
+    '派单(CMS)': '派单(CMS)',
     VIP_level_name: 'VIP等级名称',
     This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续',
     Display_area: '展示区域',
@@ -1345,6 +1347,9 @@ const zhlang = {
     both_path: '机器人地址',
     bot_token: '机器人token',
     bot_command: '上下分指令',
+    The_virtual_currency_agreement_cannot_be_empty: '虚拟币协议不能为空',
+    Virtual_currency_protocol: '虚拟币协议',
+    Please_enter_the_virtual_currency_protocol: '请输入虚拟币协议',
 };
 
 export { zhlang };
