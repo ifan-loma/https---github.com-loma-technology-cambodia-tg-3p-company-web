@@ -472,7 +472,7 @@ const enlang = {
     actual_amount: 'Actual amount received',
     maximum_bonus: 'Maximum Bonus Collectible',
     submit_review: 'Submit Review Information',
-    not_exceeding: 'Not exceeding 20 characters',
+    not_exceeding: 'Not exceeding 100 characters',
     number_of_new: 'Number of New Agent Members',
     platform_risk: 'Platform risk configuration',
     direct_member: 'Direct member betting amount',
