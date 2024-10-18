@@ -18,11 +18,11 @@ export const updateVirtualCoinWallet = makeRequest({
 export const deleteVirtualCoinWallet = (id: number) =>
     makeRequest({
         url: PREFIX + `VirtualCoinWallet/delVirtualCoinWallet/${id}`,
-        method: 'get',
+        method: 'post',
     })();
 
-//查询虚拟币钱包设置有效下拉框数据
+//查询虚拟币设置有效下拉框数据
 export const queryCoinList = makeRequest({
-    url: PREFIX + 'VirtualCoinWallet/selected',
+    url: PREFIX + 'VirtualCoin/selected',
     method: 'get',
 });
