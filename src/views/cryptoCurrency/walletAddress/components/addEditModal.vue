@@ -20,6 +20,7 @@ import type { FormRules } from 'naive-ui';
         virtualCoinId: null,//虚拟币ID
         protocolsId: null,//协议ID
         walletAddress: '',//钱包地址
+        protocols:"",
         isEnabled: 1,//状态(1-启用 0--不启用) is enabled 1:enabled 2:disabled	
         remarks: '',//备注
         sort: 1//排序值
@@ -76,8 +77,13 @@ import type { FormRules } from 'naive-ui';
     };
 
     const handleInit = () => {
-        coinProtocolsList.value =[]
-        props.curItemdetail.id ? generateParams() : initParams();
+        if(props.curItemdetail.id){
+            generateParams();
+            coinProtocolsList.value = props.virtualCoinList.find((v:any)=>v.id===params.value.virtualCoinId).coinProtocolsList??[]
+        }else{
+            coinProtocolsList.value =[]
+            initParams()
+        }
     };
 
     const coinProtocolsList = ref([]);
@@ -102,8 +108,9 @@ import type { FormRules } from 'naive-ui';
                 <n-form-item :label="$t('Virtual_currency_protocol')" path="protocolsId">
                     <n-select v-model:value="params.protocolsId" :options="coinProtocolsList" value-field="id" label-field="protocols" />
                 </n-form-item>
+                
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <CustomInput v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
+                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">
