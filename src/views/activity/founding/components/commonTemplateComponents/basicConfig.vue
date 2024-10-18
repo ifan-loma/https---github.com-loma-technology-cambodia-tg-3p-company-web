@@ -221,7 +221,7 @@
                             trigger: ['input', 'blur'],
                         }"
                         :key="index">
-                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('not_exceeding')" />
+                        <n-input v-model:value="item.detail" :maxlength="100" :placeholder="$t('not_exceeding')" />
                     </n-form-item-gi>
                 </n-grid>
             </n-card>
@@ -239,7 +239,7 @@
                             message: `${item.languageName}${$t('main_title')}`,
                             trigger: ['input', 'blur'],
                         }">
-                        <n-input v-model:value="item.detail" :maxlength="20" :placeholder="$t('not_exceeding')" />
+                        <n-input v-model:value="item.detail" :maxlength="100" :placeholder="$t('not_exceeding')" />
                     </n-form-item-gi>
                 </n-grid>
             </n-card>

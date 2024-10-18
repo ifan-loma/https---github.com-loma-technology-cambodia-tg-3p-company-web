@@ -471,7 +471,7 @@ const zhlang = {
     actual_amount: '实际到账金额',
     maximum_bonus: '最高可领取彩金',
     submit_review: '提交审核信息',
-    not_exceeding: '不超过20个字',
+    not_exceeding: '不超过100个字',
     number_of_new: '新增代理会员数量',
     platform_risk: '平台风险配置',
     direct_member: '直属会员投注金额',
