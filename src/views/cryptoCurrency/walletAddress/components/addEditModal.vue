@@ -110,7 +110,7 @@ import type { FormRules } from 'naive-ui';
                 </n-form-item>
                 
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
+                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable/>
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">

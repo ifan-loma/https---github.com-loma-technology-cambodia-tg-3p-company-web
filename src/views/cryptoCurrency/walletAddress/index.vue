@@ -59,9 +59,10 @@ import { addEditModal } from './components';
             title: t('Wallet_address'),
             key: 'walletAddress',
             align: 'center',
+            width:'340'
         },
         {
-            title: t('protocol'),
+            title: t('Virtual_currency_protocol'),
             key: 'protocols',
             align: 'center',
         },
@@ -78,6 +79,16 @@ import { addEditModal } from './components';
         {
             title: t('update_time'),
             key: 'updatedTime',
+            align: 'center',
+        },
+         {
+            title: t('creator'),
+            key: 'createdBy',
+            align: 'center',
+        },
+        {
+            title: t('creation_time'),
+            key: 'createdTime',
             align: 'center',
         },
         {
