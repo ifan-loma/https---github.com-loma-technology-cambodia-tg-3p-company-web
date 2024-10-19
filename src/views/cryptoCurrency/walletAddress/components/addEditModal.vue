@@ -98,7 +98,7 @@ import type { FormRules } from 'naive-ui';
         },
     );
 </script>
-<template>s
+<template>
     <n-drawer v-model:show="showModal" width="550">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
@@ -110,7 +110,7 @@ import type { FormRules } from 'naive-ui';
                 </n-form-item>
                 
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" />
+                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable/>
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">
