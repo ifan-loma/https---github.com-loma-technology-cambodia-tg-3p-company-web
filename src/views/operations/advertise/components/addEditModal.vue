@@ -202,8 +202,8 @@
     const radioChange = (val:any)=>{
         params.value.addedTime = ''
         params.value.removedTime = ''
-         range.value=null;
-   range_addedTime.valuer=null;
+        range.value=null;
+        range_addedTime.valuer=null;
     }
     watch(
         () => props.show,
