@@ -98,7 +98,7 @@ import type { FormRules } from 'naive-ui';
         },
     );
 </script>
-<template>s
+<template>
     <n-drawer v-model:show="showModal" width="550">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
