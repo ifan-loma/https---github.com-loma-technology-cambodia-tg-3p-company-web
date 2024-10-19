@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { addOrEditMember, isCheckMemberName } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
-    import { getLocal } from '~/src/utils';
-    import memberInfo from './memberInfo/index.vue';
+import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
+import { getLocal } from '~/src/utils';
+import memberInfo from './memberInfo/index.vue';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -34,7 +34,7 @@
 
     const rules: FormRules = {
         phoneCode: [{ required: true, message: t('please_select_the_phone'), trigger: ['change'] }],
-        phoneNumber: [{ required: true, message: t('please_enter_the_phone'), trigger: ['blur', 'input'] }],
+        phoneNumber: [{ required: true,type:'number', message: t('please_enter_the_phone'), trigger: ['blur', 'input'] }],
         recommender: [
             {
                 required: false,
