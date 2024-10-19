@@ -24,7 +24,7 @@
     const PARAMS = {
         id: undefined,
         phoneCode: null, //手机区号 (Phone Area Code)
-        phoneNumber: '', //手机号 (Phone Number)
+        phoneNumber: null, //手机号 (Phone Number)
         userRebateRate: 0,
         recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
@@ -105,7 +105,7 @@
             params.value = {
                 id: undefined,
                 phoneCode: null, //手机区号 (Phone Area Code)
-                phoneNumber: '', //手机号 (Phone Number)
+                phoneNumber:null, //手机号 (Phone Number)
                 userRebateRate: 0,
                 recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
@@ -152,7 +152,7 @@
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('phone_number')" />
+                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0"/>
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>
