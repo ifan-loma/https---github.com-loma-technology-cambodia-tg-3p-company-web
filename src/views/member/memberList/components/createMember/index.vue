@@ -95,7 +95,7 @@ import memberInfo from './memberInfo/index.vue';
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
-                memberAccount:'',
+                memberAccount:props.curItemdetail.memberAccount,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,

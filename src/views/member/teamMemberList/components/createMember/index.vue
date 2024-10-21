@@ -158,7 +158,7 @@ import memberInfo from './memberInfo/index.vue';
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                   <n-form-item  :label="$t('member_account')">
+                <n-form-item  :label="$t('member_account')">
                     <CustomInput v-model:value="params.memberAccount" :disabled="curItemdetail.memberId ? true : false" :placeholder="$t('member_account')"  />
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="agentId">
