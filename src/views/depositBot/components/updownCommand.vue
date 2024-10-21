@@ -1,8 +1,8 @@
 <script lang="ts" setup>
     import { saveCommandGameGroup } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { cloneDeep } from 'lodash-es';
-    import { type FormRules, FormItemRule } from 'naive-ui';
+import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+import { cloneDeep } from 'lodash-es';
+import { FormItemRule, type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -119,7 +119,7 @@
                               remark: null,
                           },
                       ];
-
+            
             await saveCommandGameGroup({
                 params: {
                     ...cloneParams,
@@ -149,48 +149,39 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="800">
+    <n-drawer v-model:show="showModal" width="550">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
-                <n-space class="mb-20">
-                    <div class="font-bold text-16">{{ $t('上下分指令') }}</div>
-                </n-space>
-                <n-row :gutter="[32, 16]">
-                    <n-col :span="11">
-                        <n-form-item :label="$t('上分')" label-placement="top" label-align="center" path="depositInstruction">
-                            <CustomInput
-                                v-model:value="params.depositInstruction"
-                                type="textarea"
-                                :placeholder="$t('请输入')"
-                                :autosize="{
-                                    minRows: 3,
-                                    maxRows: 5,
-                                }" />
-                        </n-form-item>
-                        <n-form-item :label="$t('下分')" label-placement="top" label-align="left" path="withdrawalInstruction">
-                            <CustomInput
-                                v-model:value="params.withdrawalInstruction"
-                                type="textarea"
-                                :placeholder="$t('请输入')"
-                                :autosize="{
-                                    minRows: 3,
-                                    maxRows: 5,
-                                }" />
-                        </n-form-item>
-                    </n-col>
-                    <n-col :span="13">
-                        <n-form-item :label="$t('规则说明')" label-placement="top" label-align="left">
-                            <CustomInput
-                                v-model:value="params.depositWithDrawRemark"
-                                type="textarea"
-                                :placeholder="$t('请输入')"
-                                :autosize="{
-                                    minRows: 10,
-                                    maxRows: 10,
-                                }" />
-                        </n-form-item>
-                    </n-col>
-                </n-row>
+                <n-form-item :label="$t('上分')" label-placement="top" label-align="center" path="depositInstruction">
+                    <CustomInput
+                        v-model:value="params.depositInstruction"
+                        type="textarea"
+                        :placeholder="$t('上分')"
+                        :autosize="{
+                            minRows: 3,
+                            maxRows: 5,
+                        }" />
+                </n-form-item>
+                <n-form-item :label="$t('下分')" label-placement="top" label-align="left" path="withdrawalInstruction">
+                    <CustomInput
+                        v-model:value="params.withdrawalInstruction"
+                        type="textarea"
+                        :placeholder="$t('下分')"
+                        :autosize="{
+                            minRows: 3,
+                            maxRows: 5,
+                        }" />
+                </n-form-item>
+                <n-form-item :label="$t('规则说明')" label-placement="top" label-align="left">
+                    <CustomInput
+                        v-model:value="params.depositWithDrawRemark"
+                        type="textarea"
+                        :placeholder="$t('规则说明')"
+                        :autosize="{
+                            minRows: 10,
+                            maxRows: 10,
+                        }" />
+                </n-form-item>
             </CustomForm>
             <template #footer>
                 <div class="w-100% f-c-c">

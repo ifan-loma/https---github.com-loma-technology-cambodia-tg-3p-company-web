@@ -1,11 +1,10 @@
 <script lang="tsx" setup>
-    import { deleteTelegramBot, _postfindTelegramBotList, postfindCommandSetting , _postUpdateTelegramBot} from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
-    import { useList } from '@/hooks';
-    import { noSideSpace } from '@/utils/common';
-    import { NButton, NSpace, type DataTableColumns, NSwitch , type DialogReactive} from 'naive-ui';
-    import { addEditModal, updownCommand, instructionSetting, menuSetting } from './components';
-    import { useLoading } from '@/hooks';
+    import { _postUpdateTelegramBot, _postfindTelegramBotList, deleteTelegramBot, postfindCommandSetting } from '@/api';
+import { TheIcon } from '@/components/custom/index';
+import { useList, useLoading } from '@/hooks';
+import { noSideSpace } from '@/utils/common';
+import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+import { addEditModal, instructionSetting, menuSetting, updownCommand } from './components';
 
     const { loading: updownCommandLoading, setLoading: setUpdownCommandLoading } = useLoading();
     const { loading: instructionLoading, setLoading: setInstructionLoading } = useLoading();
@@ -95,27 +94,23 @@
         {
             title: t('机器人名称'),
             key: 'botName',
-            width: 140,
             align: 'center',
             fixed: 'left',
         },
         {
             title: t('机器人地址'),
             key: 'botPath',
-            width: 200,
             align: 'center',
         },
         {
             title: t('Token'),
             key: 'token',
-            width: 200,
             align: 'center',
         },
         {
             title: t('status'),
             key: 'status',
             align: 'center',
-            width: 100,
             render(row: any) {
                 return (
                     <NSwitch value={row.status} onUpdateValue={() => handleStatus(row)}>
@@ -127,34 +122,27 @@
         {
             title: t('creation_time'),
             key: 'createTime',
-            width: 170,
             align: 'center',
         },
         {
             title: t('operation'),
             key: 'index',
             align: 'center',
-            width: 150,
             fixed: 'right',
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
+                        <NButton
+                            text
                             type="primary"
-                            auth="edit"
                             onClick={() => {
                                 handleShowModal(row);
-                            }}
-                        />
-                        <IconButton
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            auth="delete"
-                            onClick={() => handleMap.delete(row.id)}
-                        />
+                            }}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -176,7 +164,7 @@
         if (row.status) {
             const dialog = window.$dialog?.error({
                 title: t('tip'),
-                content: t('are_you') + '?',
+                content: t('are_you_sure') + '?',
                 positiveText: t('confirm_'),
                 negativeText: t('cancel'),
                 onPositiveClick: async () => {
@@ -193,7 +181,7 @@
         } else {
             const dialog = window.$dialog?.success({
                 title: t('tip'),
-                content: t('are_you_sure') + '?',
+                content: t('are_you') + '?',
                 positiveText: t('confirm_'),
                 negativeText: t('cancel'),
                 onPositiveClick: async () => {
@@ -231,12 +219,12 @@
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select class="w-160" v-model:value="type" :options="botDropDown" @update:value="handleSelect" />
+                <n-input-group>
+                    <n-select class="w-140" v-model:value="type" :options="botDropDown" @update:value="handleSelect" />
+                    <CustomInput v-model:value="name" :allow-input="noSideSpace" class="!w-240" />
+                </n-input-group>
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false">
-                <CustomInput v-model:value="name" :allow-input="noSideSpace" />
-            </n-form-item>
-            <n-button @click="_handleQuery()" type="primary" :loading="searchLoading" v-auth="'query'">
+            <n-button @click="_handleQuery()" type="success" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
@@ -248,25 +236,25 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()">
+            <n-button type="primary" @click="handleShowModal()">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
                 {{ $t('创建机器人') }}
             </n-button>
-            <NButton type="info" @click="showGameSetting()" :loading="updownCommandLoading">
+            <NButton type="primary" @click="showGameSetting()" :loading="updownCommandLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
                 {{ $t('上下分指令') }}
             </NButton>
-            <NButton type="info" @click="showInstructionSetting()" :loading="instructionLoading">
+            <NButton type="primary" @click="showInstructionSetting()" :loading="instructionLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
                 {{ $t('回复设置') }}
             </NButton>
-            <NButton type="info" @click="showMenuSetting()" :loading="menuLoading">
+            <NButton type="primary" @click="showMenuSetting()" :loading="menuLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
