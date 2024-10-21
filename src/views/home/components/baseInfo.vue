@@ -1,8 +1,9 @@
 <script setup lang="tsx">
     import { getfindSmsChannelList } from '@/api';
-    import { useUserStore } from '@/store';
-    import { useCurrencyList, usePayerList } from '@/hooks';
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+import { useCurrencyList, usePayerList } from '@/hooks';
+import { useUserStore } from '@/store';
+import { DataTableColumns } from 'naive-ui';
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
 
     const { currencyList } = useCurrencyList();
     const { payerList } = usePayerList();
@@ -19,7 +20,7 @@
         }
     };
 
-    const columns: DataTableColumns<Request_API.GameVenue> = [
+    const columns: DataTableColumns= [
         {
             title: t('access_games'),
             key: 'gameVenueName',
@@ -47,7 +48,7 @@
 </script>
 
 <template>
-    <n-list bordered bg-light-100>
+    <n-list bordered>
         <n-collapse arrow-placement="right">
             <n-collapse-item name="1">
                 <template #header>
@@ -103,12 +104,12 @@
                                 <template #default>
                                     <n-button text v-if="merchantInfo.currencyId">
                                         <n-avatar
-                                            :src="currencyList.find(i => i.currencyId === merchantInfo.currencyId)?.currencyIcon"
+                                            :src="currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId)?.currencyIcon"
                                             :size="18"
                                             round />
                                         <span class="ml-4">
-                                            {{ currencyList.find(i => i.currencyId === merchantInfo.currencyId)?.currencyName }}({{
-                                                currencyList.find(i => i.currencyId === merchantInfo.currencyId)?.symbol
+                                            {{ currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId)?.currencyName }}({{
+                                                currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId).symbol
                                             }})
                                         </span>
                                     </n-button>

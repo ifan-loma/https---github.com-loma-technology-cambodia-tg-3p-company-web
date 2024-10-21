@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { queryMerchantHomeDataTrend } from '@/api';
-    import { useEcharts, type ECOption } from '@/hooks/useEcharts';
-    import dayjs from 'dayjs';
+import { useEcharts, type ECOption } from '@/hooks/useEcharts';
+import dayjs from 'dayjs';
 
     const params = ref<any>({
         searchEndTime: '', //查询结束时间,当前时间(日格式:yyyy-MM-dd 月格式:yyyy-MM)
@@ -236,7 +236,7 @@
 </script>
 
 <template>
-    <n-list bordered class="mt-15 bg-light-100">
+    <n-list bordered class="mt-15">
         <template #header>
             <div class="flex justify-between items-center">
                 <n-button text type="primary" class="font-700 text-16">

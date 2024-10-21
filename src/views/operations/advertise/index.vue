@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { postDeleteAd, postqueryfindAllAds, postupdateStatusAd, queryCarouselAreaList, queryRedirectListing } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList, useAllGameVenueList } from '@/hooks';
-    import { DialogReactive, NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
-    import { addEditModal } from './components';
+import { TheIcon } from '@/components/custom/index';
+import { useAllGameVenueList, useList } from '@/hooks';
+import { DialogReactive, NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
+import { addEditModal } from './components';
 
     const { t } = useI18n();
     const { gameVenueList } = useAllGameVenueList();
@@ -309,7 +309,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()">
+            <n-button type="primary" @click="handleShowModal()">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>

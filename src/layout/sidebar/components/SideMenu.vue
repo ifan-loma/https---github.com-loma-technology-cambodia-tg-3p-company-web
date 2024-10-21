@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
-    import { isUrl } from '@/utils';
-    import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
+import { isUrl } from '@/utils';
+import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -9,7 +9,7 @@
     const permissionStore = usePermissionStore();
     const themeStore = useThemeStore();
     const appStore = useAppStore();
-
+    
     const menu = ref<MenuInst>();
 
     const theme = ref(true);

@@ -11,14 +11,12 @@ import { enlang } from './lang/en';
 import { zhlang } from './lang/zh';
 
 const getInitLanguage = () => {
-    const Nav_Lang = navigator.language as string;
-
     const lang = getLocal('language') as string;
     if (lang) {
         return lang;
     }
 
-    return Nav_Lang || 'zh-CN';
+    return lang || 'zh-CN';
 };
 
 const initLang = getInitLanguage();

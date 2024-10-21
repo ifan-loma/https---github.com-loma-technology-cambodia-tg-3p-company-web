@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postSaveUpdateAd, postqueryactivitiesList } from '@/api';
-    import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
+import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -203,7 +203,7 @@
         params.value.addedTime = ''
         params.value.removedTime = ''
         range.value=null;
-        range_addedTime.valuer=null;
+        range_addedTime.value=null;
     }
     watch(
         () => props.show,
