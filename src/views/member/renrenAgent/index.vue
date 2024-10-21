@@ -16,7 +16,6 @@
         params,
         queryMethod: queryRenrendai,
         totalKey: 'agencyBetTotalVo',
-        isInit: false,
     });
 
     const createColumns = (): DataTableColumns<any> => {
