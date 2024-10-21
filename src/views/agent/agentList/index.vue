@@ -1,11 +1,11 @@
 <script lang="tsx" setup>
     import { queryNextAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList, usePermission } from '@/hooks';
-    import { useUserStore } from '@/store';
-    import { renderIcon } from '@/utils';
-    import { DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
-    import { Edit, agentInfo, password, transfer } from './components';
+import { TheIcon } from '@/components/custom/index';
+import { useList, usePermission } from '@/hooks';
+import { useUserStore } from '@/store';
+import { renderIcon } from '@/utils';
+import { DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
+import { Edit, agentInfo, password, transfer } from './components';
 
     const { hasPermission } = usePermission();
     const userStore = useUserStore();
@@ -506,7 +506,7 @@
                         </n-button>
                     </n-space>
                     <div class="mb-2 w-100% flex justify-end">
-                        <n-button type="info" @click="handleSelect('editOrAdd')" v-auth="'agent:agentList:add'">
+                        <n-button type="primary" @click="handleSelect('editOrAdd')" v-auth="'agent:agentList:add'">
                             <template #icon>
                                 <TheIcon icon="ep:plus" />
                             </template>
