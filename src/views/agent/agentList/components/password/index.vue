@@ -1,6 +1,8 @@
 <script lang="tsx" setup>
     import { useClipboard, useCustomModal } from '@/hooks';
-    import html2canvas from 'html2canvas';
+import { useThemeStore } from '@/store';
+import html2canvas from 'html2canvas';
+    const themeStore = useThemeStore();
 
     interface Props {
         show: boolean;
@@ -29,7 +31,7 @@
 
         const canvas = await html2canvas(captureDiv.value, {
             useCORS: true,
-            width: 700,
+              backgroundColor: themeStore.darkMode?'#000':"#ffffff",
         });
         const imgData = canvas.toDataURL('image/png');
         const link = document.createElement('a');
@@ -51,7 +53,7 @@
         <n-result status="success">
             <template #footer>
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
-                    <div>{{ $t('new_password') }}:&nbsp;{{ props.password ?? '**********' }}</div>
+                    <div>{{ $t('new_password') }}&nbsp;:&nbsp;{{ props.password ?? '**********' }}</div>
                 </div>
                 <div class="mt-24">
                     <n-space justify="center">
