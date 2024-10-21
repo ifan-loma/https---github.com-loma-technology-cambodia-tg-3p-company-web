@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { queryMerchantHomePage } from '@/api';
-    import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
-    import dayjs from 'dayjs';
+import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
+import dayjs from 'dayjs';
 
     interface DateType {
         value: number;
@@ -318,7 +318,7 @@
 </script>
 
 <template>
-    <n-list bordered class="mt-15 bg-light-100">
+    <n-list bordered class="mt-15">
         <template #header>
             <div class="flex justify-between">
                 <n-button text type="primary" class="font-700 text-16">
