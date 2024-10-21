@@ -10,7 +10,7 @@ import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
         pageNum: 1,
         pageSize: 20,
         memberName: '',
-        startTime:getToday().startDat,
+        startTime:getToday().startDate,
         endTime:getToday().endDate
     });
 
