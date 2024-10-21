@@ -195,7 +195,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-form-item :label="$t('venue_name')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('game_name')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" :placeholder="$t('please_enter')" v-model:value="params.gameVenueName" />
             </n-form-item>
             <n-button type="primary" @click="handleQuery" :loading="searchLoading">
