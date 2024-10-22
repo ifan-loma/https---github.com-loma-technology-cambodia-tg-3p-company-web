@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm } from '@/hooks';
-    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
-    import { useUserStore } from '@/store';
+import { useUserStore } from '@/store';
+import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         curItemdetail: any;
         gameVenueList: any;

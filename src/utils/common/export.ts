@@ -51,7 +51,7 @@ export function jsonToSheetXlsx<T = any>({
             [sheetName]: worksheet,
         },
     };
-    writeFile(workbook, filename, write2excelOpts);
+    writeFile(workbook, filename + '.xlsx', write2excelOpts);
 }
 
 export function handleExport(content: any, customFileName: string) {

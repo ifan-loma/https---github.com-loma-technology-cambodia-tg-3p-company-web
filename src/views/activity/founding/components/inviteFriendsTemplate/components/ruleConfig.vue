@@ -2,7 +2,7 @@
     import { useCustomForm, useParams } from '@/hooks';
     import { useUserStore } from '@/store';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         curItemdetail: any;
     }
