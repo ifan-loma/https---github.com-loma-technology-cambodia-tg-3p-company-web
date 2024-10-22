@@ -1306,7 +1306,7 @@ const zhlang = {
     One_click_ecycling: '一键回收',
     refresh: '刷新',
     This_operation_will_recover_one_click_the_game_balance_whether_to_continue: '此操作将一键回收该游戏余额,是否继续?',
-    deposit_Limit: '存款额度',
+    deposit_Limit: '存款进度',
     VIP_real_time_grade_flow_amount: 'VIP实时等级流水金额',
     Coding_detail: '打码明细',
     Deduading_coding_volume: '扣减打码量',
