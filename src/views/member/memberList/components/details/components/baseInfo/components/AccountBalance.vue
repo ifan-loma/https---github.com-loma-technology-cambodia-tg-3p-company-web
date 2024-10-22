@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { getBalanceApi, oneKeyRecoverApi, queryUserWalletList } from '@/api';
-    import { DialogReactive } from 'naive-ui';
+import { DialogReactive } from 'naive-ui';
     const { t } = useI18n();
 
     const props = defineProps<{
@@ -10,6 +10,7 @@
     interface Emits {
         (e: 'getData'): void;
     }
+
     const emit = defineEmits<Emits>();
 
     const resData = ref<any[]>([]);
@@ -29,7 +30,7 @@
         }
     };
 
-    const onClickecycling = async (venueCode: any) => {
+    const onClickecycling = async (item: any) => {
         const dialog = window.$dialog?.error({
             title: t('tip'),
             content: t('This_operation_will_recover_one_click_the_game_balance_whether_to_continue'),
@@ -41,12 +42,13 @@
                     await oneKeyRecoverApi({
                         params: {
                             userId: props.curItemdetail.userId,
-                            venueCode: venueCode,
+                            venueCode: item.venueCode,
                         },
                     });
+                    getData();
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                     emit('getData');
-                    getData();
+                    
                 } finally {
                     dialog.loading = false;
                     dialog.destroy();
@@ -90,7 +92,7 @@
             <n-space justify="space-between" items="center">
                 <div>{{ item.balance }}</div>
                 <n-space items="center">
-                    <n-button text size="small" type="primary" @click="onClickecycling(item.venueCode)">
+                    <n-button text size="small" type="primary" @click="onClickecycling(item)">
                         <template #icon>
                             <TheIcon icon="fluent:bin-recycle-20-regular"></TheIcon>
                         </template>
