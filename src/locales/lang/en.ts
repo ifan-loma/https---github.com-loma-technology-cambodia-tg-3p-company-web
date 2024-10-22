@@ -1310,7 +1310,7 @@ const enlang = {
     refresh: 'Refresh',
     This_operation_will_recover_one_click_the_game_balance_whether_to_continue:
         'This operation will recover one -click the game balance, whether to continue?',
-    deposit_Limit: 'Deposit limit',
+    deposit_Limit: 'Deposit progress',
     VIP_real_time_grade_flow_amount: 'VIP real-time grade flow amount',
     Coding_detail: 'Coding detail',
     Deduading_coding_volume: 'Deduading coding volume',
