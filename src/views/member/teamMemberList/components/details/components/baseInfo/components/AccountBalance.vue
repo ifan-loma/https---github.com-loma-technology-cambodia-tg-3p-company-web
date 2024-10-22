@@ -1,11 +1,17 @@
 <script lang="ts" setup>
     import { getBalanceApi, oneKeyRecoverApi, queryUserWalletList } from '@/api';
-    import { DialogReactive } from 'naive-ui';
+import { DialogReactive } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{
         curItemdetail: any;
     }>();
+
+      interface Emits {
+        (e: 'getData'): void;
+    }
+
+    const emit = defineEmits<Emits>();
 
     const resData = ref<any[]>([]);
 
