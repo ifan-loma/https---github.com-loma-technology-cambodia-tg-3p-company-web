@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { deleteVirtualCoinWallet, getVirtualCoinWalletList, queryCoinList } from '@/api';
-    import { TheIcon } from '@/components/custom';
-    import { useList } from '@/hooks';
-    import { NAvatar, NButton, NSpace } from 'naive-ui';
-    import { addEditModal } from './components';
+    import { deleteVirtualCoinWallet, getVirtualCoinList, getVirtualCoinWalletList } from '@/api';
+import { TheIcon } from '@/components/custom';
+import { useList } from '@/hooks';
+import { NAvatar, NButton, NSpace } from 'naive-ui';
+import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -59,9 +59,10 @@
             title: t('Wallet_address'),
             key: 'walletAddress',
             align: 'center',
+            width:'340'
         },
         {
-            title: t('protocol'),
+            title: t('Virtual_currency_protocol'),
             key: 'protocols',
             align: 'center',
         },
@@ -78,6 +79,16 @@
         {
             title: t('update_time'),
             key: 'updatedTime',
+            align: 'center',
+        },
+         {
+            title: t('creator'),
+            key: 'createdBy',
+            align: 'center',
+        },
+        {
+            title: t('creation_time'),
+            key: 'createdTime',
             align: 'center',
         },
         {
@@ -103,8 +114,13 @@
     const virtualCoinList = ref<any[]>([]);
     const getCoinList = async () => {
         try {
-            const { datas } = await queryCoinList();
-            virtualCoinList.value = datas;
+            const { datas } = await getVirtualCoinList({
+                params:{
+                    pageNum: 1,
+                    pageSize: 1000
+                }
+            });
+            virtualCoinList.value = datas.data;
         } catch (err) {}
     };
     onMounted(() => {

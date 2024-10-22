@@ -8,6 +8,7 @@
     const { t } = useI18n();
 
     const { loading, setLoading } = useLoading();
+    
     const INITIAL_PARAMS = {
         buttonName: '',
         buttonType: 2,
@@ -19,7 +20,6 @@
     interface Props {
         currItem: any;
         show: boolean;
-        lang: number;
         replayCode: string;
         buttonNamesList: any;
         settingType: number;

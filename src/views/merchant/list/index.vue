@@ -1,23 +1,23 @@
 <script lang="tsx" setup>
     import {
-        deleteMerchant,
-        getSmsChannelConfigConfigDetail,
-        getfindAllMerchant,
-        getfindMerchantCompleteData,
-        getfindSmsChannelList,
-        getrolesDropDownBox,
-        putMerchantupdateStatus,
-        queryAllActivityList,
-        queryPayerConfig,
-        resetPassword,
-        updateIpWhiteSwitch,
-    } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
-    import { renderIcon } from '@/utils';
-    import payerConfigModel from '@/views/payer/list/component/payerConfig/index.vue';
-    import { NAvatar, NButton, NDropdown, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
-    import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
+deleteMerchant,
+getSmsChannelConfigConfigDetail,
+getfindAllMerchant,
+getfindMerchantCompleteData,
+getfindSmsChannelList,
+getrolesDropDownBox,
+putMerchantupdateStatus,
+queryAllActivityList,
+queryPayerConfig,
+resetPassword,
+updateIpWhiteSwitch,
+} from '@/api';
+import { TheIcon } from '@/components/custom/index';
+import { useCurrencyList, useList, useMerchantsList, usePayerList, usePermission } from '@/hooks';
+import { renderIcon } from '@/utils';
+import payerConfigModel from '@/views/payer/list/component/payerConfig/index.vue';
+import { NAvatar, NButton, NDropdown, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
+import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
     const { hasPermission } = usePermission();
@@ -560,7 +560,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'merchantList:add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'merchantList:add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>

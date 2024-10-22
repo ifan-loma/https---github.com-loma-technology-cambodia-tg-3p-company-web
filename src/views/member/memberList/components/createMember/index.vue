@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { addOrEditMember, isCheckMemberName } from '@/api';
-    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
-    import { getLocal } from '~/src/utils';
-    import memberInfo from './memberInfo/index.vue';
+import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
+import { getLocal } from '~/src/utils';
+import memberInfo from './memberInfo/index.vue';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -23,8 +23,9 @@
 
     const PARAMS = {
         id: undefined,
+        memberAccount:'',//	会员账号 (Member Account)
         phoneCode: null, //手机区号 (Phone Area Code)
-        phoneNumber: '', //手机号 (Phone Number)
+        phoneNumber: null, //手机号 (Phone Number)
         userRebateRate: 0,
         recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
@@ -33,8 +34,6 @@
     const { params, initParams } = useParams(PARAMS);
 
     const rules: FormRules = {
-        phoneCode: [{ required: true, message: t('please_select_the_phone'), trigger: ['change'] }],
-        phoneNumber: [{ required: true, message: t('please_enter_the_phone'), trigger: ['blur', 'input'] }],
         recommender: [
             {
                 required: false,
@@ -96,6 +95,7 @@
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
+                memberAccount:props.curItemdetail.memberAccount,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,
@@ -104,8 +104,9 @@
         } else {
             params.value = {
                 id: undefined,
+                memberAccount:'',
                 phoneCode: null, //手机区号 (Phone Area Code)
-                phoneNumber: '', //手机号 (Phone Number)
+                phoneNumber:null, //手机号 (Phone Number)
                 userRebateRate: 0,
                 recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
@@ -136,10 +137,10 @@
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item v-if="curItemdetail.memberId" :label="$t('member_account')">
-                    <span>{{ props.curItemdetail.memberAccount }}</span>
+                <n-form-item  :label="$t('member_account')">
+                    <CustomInput v-model:value="params.memberAccount" :disabled="curItemdetail.memberId ? true : false" :placeholder="$t('member_account')"  />
                 </n-form-item>
-                <n-form-item :label="$t('phone_number_')" :show-feedback="false" required>
+                <n-form-item :label="$t('phone_number_')" :show-feedback="false">
                     <n-input-group>
                         <n-form-item path="phoneCode" class="!w-280">
                             <n-select
@@ -152,7 +153,7 @@
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <CustomInput v-model:value="params.phoneNumber" :placeholder="$t('phone_number')" />
+                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0"/>
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>

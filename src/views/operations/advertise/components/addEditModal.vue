@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postSaveUpdateAd, postqueryactivitiesList } from '@/api';
-    import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
+import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -199,6 +199,12 @@
         });
     };
 
+    const radioChange = (val:any)=>{
+        params.value.addedTime = ''
+        params.value.removedTime = ''
+        range.value=null;
+        range_addedTime.value=null;
+    }
     watch(
         () => props.show,
         o => {
@@ -222,9 +228,9 @@
                     <n-select v-model:value="params.carouselAreaId" :options="crouselList" value-field="id" label-field="areaName" class="w-200" />
                 </n-form-item>
                 <n-form-item :label="$t('Display_timeliness')" path="timeLimitType" required>
-                    <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType">
+                    <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType" @update:value="radioChange">
                         <n-space>
-                            <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
+                            <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value" >{{ item.label }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item>

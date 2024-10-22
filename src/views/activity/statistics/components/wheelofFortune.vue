@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { postWheelofFortuneActiveStatistics } from '@/api';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -31,8 +31,8 @@
         params,
         queryMethod: postWheelofFortuneActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
-        totalKey: 'total',
-        subtotalKey: 'sub',
+        subtotalKey:"subStatistics",
+        totalKey:'totalStatistics'
     });
 
     const columns: DataTableColumns = [
@@ -103,31 +103,31 @@
         return [
             {
                 date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
-                lotteryPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryPeopleNum ?? '-') },
-                lotteryNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryNum ?? '-') },
-                freeRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorPeopleNum ?? '-') },
-                freeRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
-                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
-                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
-                freeRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorAwardAmount ?? '-') },
-                superRotorSpendAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorSpendAmount ?? '-') },
-                superRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorAwardAmount ?? '-') },
-                freeVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeVipAmount ?? '-') },
-                superVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superVipAmount ?? '-') },
-            },
-            {
-                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('subtotal')) },
                 lotteryPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.lotteryPeopleNum ?? '-') },
                 lotteryNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.lotteryNum ?? '-') },
                 freeRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorPeopleNum ?? '-') },
                 freeRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
-                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
-                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorNum ?? '-') },
+                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.supperRotorPeopleNum ?? '-') },
+                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.supperRotorNum ?? '-') },
                 freeRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeRotorAwardAmount ?? '-') },
                 superRotorSpendAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superRotorSpendAmount ?? '-') },
                 superRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superRotorAwardAmount ?? '-') },
                 freeVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.freeVipAmount ?? '-') },
                 superVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, subtotal.value?.superVipAmount ?? '-') },
+            },
+            {
+                date: { value: h('span', { style: { fontWeight: 'bold' } }, t('total_')) },
+                lotteryPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryPeopleNum ?? '-') },
+                lotteryNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.lotteryNum ?? '-') },
+                freeRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorPeopleNum ?? '-') },
+                freeRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorNum ?? '-') },
+                supperRotorPeopleNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.supperRotorPeopleNum ?? '-') },
+                supperRotorNum: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.supperRotorNum ?? '-') },
+                freeRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeRotorAwardAmount ?? '-') },
+                superRotorSpendAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorSpendAmount ?? '-') },
+                superRotorAwardAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superRotorAwardAmount ?? '-') },
+                freeVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.freeVipAmount ?? '-') },
+                superVipAmount: { value: h('span', { style: { fontWeight: 'bold' } }, total.value?.superVipAmount ?? '-') },
             },
         ];
     };

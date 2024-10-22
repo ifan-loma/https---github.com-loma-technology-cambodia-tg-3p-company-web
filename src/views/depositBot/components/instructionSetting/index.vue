@@ -126,7 +126,8 @@
                             NButton,
                             {
                                 type: 'primary',
-                                size: 'small',
+                                size: 'small',     
+                                quaternary: true,
                                 onClick() {
                                     const data = cloneDeep(
                                         formSections.value.find(item => item.replayCode === rowData.replayCode)?.replayButtonCoList,
@@ -145,6 +146,7 @@
                             {
                                 type: 'error',
                                 size: 'small',
+                                quaternary: true,
                                 onClick() {
                                     formSections.value.forEach(item => {
                                         if (item.replayCode == rowData.replayCode) {
@@ -202,7 +204,6 @@
         try {
                   const data = {
             botReplayType: 'M2',
-          
             replayConfigCoList: formSections.value.map((item: any) => {
                 return {
                     replayContent: params.value[item.replayCode],
@@ -253,7 +254,7 @@
 
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1000">
+    <n-drawer v-model:show="showModal" width="1200">
         <n-drawer-content :title="$t('机器人回复配置')" closable>
             <n-scrollbar>
                 <div class="pr-30px">

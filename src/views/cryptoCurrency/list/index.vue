@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { deleteVitrtualCoin, getVirtualCoinList } from '@/api';
-    import { TheIcon } from '@/components/custom';
-    import { useList } from '@/hooks';
-    import { NAvatar, NButton, NSpace } from 'naive-ui';
-    import { addEditModal } from './components';
+import { TheIcon } from '@/components/custom';
+import { useList } from '@/hooks';
+import { NAvatar, NButton, NSpace } from 'naive-ui';
+import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -68,6 +68,16 @@
         {
             title: t('update_time'),
             key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('creator'),
+            key: 'createdBy',
+            align: 'center',
+        },
+        {
+            title: t('creation_time'),
+            key: 'createdTime',
             align: 'center',
         },
         {

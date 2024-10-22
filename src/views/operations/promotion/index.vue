@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
     import { deletePromotionalLink, queryPromotionLinkList } from '@/api';
-    import { TheIcon } from '@/components/custom';
-    import { useClipboard, useList } from '@/hooks';
-    import { useQRCode } from '@vueuse/integrations/useQRCode';
-    import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
-    import createInviteLink from './createInviteLink/index.vue';
+import { TheIcon } from '@/components/custom';
+import { useClipboard, useList } from '@/hooks';
+import { useQRCode } from '@vueuse/integrations/useQRCode';
+import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
+import createInviteLink from './createInviteLink/index.vue';
     const { t } = useI18n();
     const { copy } = useClipboard();
     const params = ref({
@@ -124,7 +124,7 @@
                     </template>
                     {{ $t('reset') }}
                 </n-button>
-                <n-button type="info" @click="createInviteLinkShow = true">
+                <n-button type="primary" @click="createInviteLinkShow = true">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-outlined" :size="16" />
                     </template>

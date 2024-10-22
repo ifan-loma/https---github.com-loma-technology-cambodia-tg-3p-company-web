@@ -23,7 +23,7 @@ export const queryTeamMemberList = makeRequest({
 
 //商户团队会员列表导出 member list
 export const teamMemberListExport = makeRequest({
-    url: PREFIX + 'merchant/direct/member/List/exportExcel',
+    url: PREFIX + 'merchant/team/member/List/exportExcel',
     method: 'post',
     isExport: true,
 });

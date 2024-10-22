@@ -1,7 +1,9 @@
 <script lang="tsx" setup>
     import { useClipboard, useCustomModal } from '@/hooks';
-    import html2canvas from 'html2canvas';
+import html2canvas from 'html2canvas';
 
+import { useThemeStore } from '@/store';
+    const themeStore = useThemeStore();
     interface Props {
         show: boolean;
         addInfoRes: any;
@@ -28,8 +30,8 @@
         if (!captureDiv.value) return;
 
         const canvas = await html2canvas(captureDiv.value, {
+            backgroundColor: themeStore.darkMode?'#000':"#ffffff",
             useCORS: true,
-            width: 700,
         });
         const imgData = canvas.toDataURL('image/png');
         const link = document.createElement('a');
@@ -57,14 +59,16 @@
                 <div class="p-10 b-b-s text-left rounded-8" ref="captureDiv">
                     <n-row>
                         <n-col :span="12">
-                            <div>{{ $t('Sub_merchant_name') }}:&nbsp;{{ props.addInfoRes.merchantName ?? '-' }}</div>
-                            <div>{{ $t('merchant_initial') }}:&nbsp;{{ props.addInfoRes.merchantAccount ?? '-' }}</div>
-                            <div>{{ $t('currency_type_') }}:&nbsp;{{ props.addInfoRes.currency ?? '-' }}</div>
+                            <div>{{ $t('Sub_merchant_name') }}&nbsp;:&nbsp;{{ props.addInfoRes.merchantName ?? '-' }}</div>
+                            <div>{{ $t('merchant_initial') }}&nbsp;: &nbsp;{{ props.addInfoRes.merchantAccount ?? '-' }}</div>
+                            <div>{{ $t('currency_type_') }}&nbsp;:&nbsp;{{ props.addInfoRes.currency ?? '-' }}</div>
                         </n-col>
                         <n-col :span="12">
-                            <div>{{ $t('merchant_code_') }}:&nbsp;{{ props.addInfoRes.merchantCode ?? '-' }}</div>
-                            <div>{{ $t('password') }}:&nbsp;{{ props.addInfoRes.password ?? '**********' }}</div>
-                            <div>{{ $t('merchant_backend') }}:&nbsp;{{ props.addInfoRes.merchantBackendDomain ?? '-' }}</div>
+                            <div>{{ $t('merchant_code_') }}&nbsp;:&nbsp;{{ props.addInfoRes.merchantCode ?? '-' }}</div>
+                            <div>{{ $t('password') }}&nbsp;:&nbsp;{{ props.addInfoRes.password ?? '**********' }}</div>
+                        </n-col>
+                        <n-col :span="24">
+                            <div>{{ $t('merchant_backend') }}&nbsp;:&nbsp;{{ props.addInfoRes.merchantBackendDomain ?? '-' }}</div>
                         </n-col>
                     </n-row>
                 </div>

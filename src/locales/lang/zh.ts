@@ -471,7 +471,7 @@ const zhlang = {
     actual_amount: '实际到账金额',
     maximum_bonus: '最高可领取彩金',
     submit_review: '提交审核信息',
-    not_exceeding: '不超过20个字',
+    not_exceeding: '不超过100个字',
     number_of_new: '新增代理会员数量',
     platform_risk: '平台风险配置',
     direct_member: '直属会员投注金额',
@@ -1213,6 +1213,8 @@ const zhlang = {
     投注记录: '投注记录',
     代理账变报表: '代理账变报表',
     会员账变报表: '会员账变报表',
+    上下分机器人: '上下分机器人',
+    '派单(CMS)': '派单(CMS)',
     VIP_level_name: 'VIP等级名称',
     This_operation_will_delete_the_VIP_level_whether_to_continue: '此操作将删除该VIP等级，是否继续',
     Display_area: '展示区域',
@@ -1339,6 +1341,15 @@ const zhlang = {
     Clear_the_cache_and_return_to_the_login_page: '清空缓存并返回登录页',
     Theme_color: '主题色',
     Agent: '所属代理',
+    add_bot: '新增机器人',
+    edit_bot: '编辑机器人',
+    bot_name: '机器人名称',
+    both_path: '机器人地址',
+    bot_token: '机器人token',
+    bot_command: '上下分指令',
+    The_virtual_currency_agreement_cannot_be_empty: '虚拟币协议不能为空',
+    Virtual_currency_protocol: '虚拟币协议',
+    Please_enter_the_virtual_currency_protocol: '请输入虚拟币协议',
 };
 
 export { zhlang };

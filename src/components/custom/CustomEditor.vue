@@ -1,6 +1,7 @@
-<script setup lang="ts">
+<script setup lang="tsx">
     import { useUserStore } from '@/store';
     import { Editor, Toolbar } from '@wangeditor/editor-for-vue';
+    import { i18nChangeLanguage  } from '@wangeditor/editor'
     import '@wangeditor/editor/dist/css/style.css';
     import { onBeforeUnmount, ref, shallowRef } from 'vue';
 
@@ -8,8 +9,8 @@
     defineOptions({
         name: 'picUpload',
     });
-
-    const { t } = useI18n();
+    
+    const { t,locale } = useI18n();
 
     const props = defineProps<{
         richData: string | null;
@@ -150,10 +151,12 @@
         () => props.richData,
         o => {
             valueHtml.value = props.richData === null ? '' : props.richData;
+            
         },
     );
 
     onMounted(() => {
+        locale.value==="zh-CN"?i18nChangeLanguage('zh-CN'):i18nChangeLanguage('en')
         nextTick(() => {
             valueHtml.value = props.richData === null ? '' : props.richData;
         });

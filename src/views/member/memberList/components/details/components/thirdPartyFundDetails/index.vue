@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { queryMerchantGameCode, queryThirdFundDetails } from '@/api';
-    import { TheIcon } from '@/components/custom';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { DataTableColumns, DataTableCreateSummary, NButton } from 'naive-ui';
+import { TheIcon } from '@/components/custom';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { DataTableColumns, DataTableCreateSummary, NButton } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -56,7 +56,7 @@
         },
         {
             title: t('third-party_member_account'),
-            key: 'memberNameThird',
+            key: 'memberIdThird',
             align: 'center',
             width: 180,
             ellipsis: {
@@ -74,7 +74,7 @@
         },
         {
             title: t('game_venue'),
-            key: 'venueName',
+            key: 'platformCode',
             align: 'center',
             width: 140,
         },

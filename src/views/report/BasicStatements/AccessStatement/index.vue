@@ -1,8 +1,8 @@
 <script lang="ts" setup>
     import { exportDepositTakePageExport, postDepositTakePage } from '@/api';
-    import { useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { NButton } from 'naive-ui';
+import { useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { NButton } from 'naive-ui';
 
     const { t } = useI18n();
 

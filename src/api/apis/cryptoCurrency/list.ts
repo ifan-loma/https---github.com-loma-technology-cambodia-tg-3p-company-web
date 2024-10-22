@@ -8,7 +8,7 @@ export const getVirtualCoinList = makeRequest({
     method: 'get',
 });
 
-//新增或者编辑虚拟币钱包设置数据
+//新增或者虚拟币设置数据
 export const updateVitrtualCoin = makeRequest({
     url: PREFIX + 'VirtualCoin/addOrUpdate',
     method: 'post',
