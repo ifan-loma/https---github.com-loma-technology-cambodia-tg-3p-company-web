@@ -78,6 +78,9 @@
             key: 'recommender',
             align: 'center',
             width: 140,
+            render(row: any) {
+                return Boolean(row.recommender) ? row.recommender : '-';
+            },
         },
         {
             title: t('status'),

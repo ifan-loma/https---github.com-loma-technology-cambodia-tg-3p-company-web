@@ -80,7 +80,6 @@ export const useUserStore = defineStore('userStore', {
         },
 
         async setMerchantInfo() {
-            console.log(1);
             try {
                 const { datas } = await queryMerchartInfo();
                 this.merchantInfo = datas;

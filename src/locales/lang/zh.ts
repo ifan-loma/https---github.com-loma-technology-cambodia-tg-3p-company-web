@@ -1350,6 +1350,7 @@ const zhlang = {
     The_virtual_currency_agreement_cannot_be_empty: '虚拟币协议不能为空',
     Virtual_currency_protocol: '虚拟币协议',
     Please_enter_the_virtual_currency_protocol: '请输入虚拟币协议',
+    'Member_account_must_be_a_6-15-bit_letter_and_digital_combination': '会员账号必须为6-15位的字母和数字组合',
 };
 
 export { zhlang };

@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { addOrEditMember, isCheckMemberName } from '@/api';
-import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
-import { getLocal } from '~/src/utils';
-import memberInfo from './memberInfo/index.vue';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
+    import { getLocal } from '~/src/utils';
+    import memberInfo from './memberInfo/index.vue';
 
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -23,7 +23,7 @@ import memberInfo from './memberInfo/index.vue';
 
     const PARAMS = {
         id: undefined,
-        memberAccount:'',//	会员账号 (Member Account)
+        memberAccount: '', //	会员账号 (Member Account)
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: null, //手机号 (Phone Number)
         userRebateRate: 0,
@@ -63,6 +63,24 @@ import memberInfo from './memberInfo/index.vue';
                 },
             },
         ],
+        memberAccount: [
+            {
+                required: false,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    var regex = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,20}$/;
+                    return new Promise<void>((resolve, reject) => {
+                        console.log(regex.test(value));
+                        if (!regex.test(value)) {
+                            reject(new Error(t('Member_account_must_be_a_6-15-bit_letter_and_digital_combination')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+        ],
     };
 
     const close = () => initParams();
@@ -95,7 +113,7 @@ import memberInfo from './memberInfo/index.vue';
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
-                memberAccount:props.curItemdetail.memberAccount,
+                memberAccount: props.curItemdetail.memberAccount,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,
@@ -104,9 +122,9 @@ import memberInfo from './memberInfo/index.vue';
         } else {
             params.value = {
                 id: undefined,
-                memberAccount:'',
+                memberAccount: '',
                 phoneCode: null, //手机区号 (Phone Area Code)
-                phoneNumber:null, //手机号 (Phone Number)
+                phoneNumber: null, //手机号 (Phone Number)
                 userRebateRate: 0,
                 recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
@@ -137,8 +155,12 @@ import memberInfo from './memberInfo/index.vue';
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item  :label="$t('member_account')">
-                    <CustomInput v-model:value="params.memberAccount" :disabled="curItemdetail.memberId ? true : false" :placeholder="$t('member_account')"  />
+                <n-form-item :label="$t('member_account')" path="memberAccount">
+                    <CustomInput
+                        v-model:value="params.memberAccount"
+                        :disabled="curItemdetail.memberId ? true : false"
+                        :placeholder="$t('member_account')"
+                        maxlength="15" />
                 </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false">
                     <n-input-group>
@@ -153,7 +175,7 @@ import memberInfo from './memberInfo/index.vue';
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0"/>
+                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0" />
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>

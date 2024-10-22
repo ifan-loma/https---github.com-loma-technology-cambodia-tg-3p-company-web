@@ -24,7 +24,7 @@ import memberInfo from './memberInfo/index.vue';
     const PARAMS = {
         id: undefined,
         agentId: null,
-        memberAccount:"",
+        memberAccount: '',
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: null, //手机号 (Phone Number)
         userRebateRate: 0,
@@ -61,6 +61,24 @@ import memberInfo from './memberInfo/index.vue';
                     } catch (err) {
                         console.log(err);
                     }
+                },
+            },
+        ],
+        memberAccount: [
+            {
+                required: false,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    var regex = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,20}$/;
+                    return new Promise<void>((resolve, reject) => {
+                        console.log(regex.test(value));
+                        if (!regex.test(value)) {
+                            reject(new Error(t('Member_account_must_be_a_6-15-bit_letter_and_digital_combination')));
+                        } else {
+                            resolve();
+                        }
+                    });
                 },
             },
         ],
@@ -114,7 +132,7 @@ import memberInfo from './memberInfo/index.vue';
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
-                memberAccount:props.curItemdetail.memberAccount,
+                memberAccount: props.curItemdetail.memberAccount,
                 agentId: props.curItemdetail.agentId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
@@ -125,7 +143,7 @@ import memberInfo from './memberInfo/index.vue';
             params.value = {
                 id: undefined,
                 agentId: null,
-                memberAccount:"",
+                memberAccount: '',
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: null, //手机号 (Phone Number)
                 userRebateRate: 0,
@@ -158,8 +176,12 @@ import memberInfo from './memberInfo/index.vue';
             class="w-450"
             :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
-                <n-form-item  :label="$t('member_account')">
-                    <CustomInput v-model:value="params.memberAccount" :disabled="curItemdetail.memberId ? true : false" :placeholder="$t('member_account')"  />
+                <n-form-item :label="$t('member_account')" path="memberAccount">
+                    <CustomInput
+                        v-model:value="params.memberAccount"
+                        :disabled="curItemdetail.memberId ? true : false"
+                        :placeholder="$t('member_account')" 
+                        maxlength="15"/>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="agentId">
                     <n-select v-model:value="params.agentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
@@ -177,7 +199,7 @@ import memberInfo from './memberInfo/index.vue';
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0"/>
+                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0" />
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>
