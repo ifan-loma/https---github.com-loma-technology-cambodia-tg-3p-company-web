@@ -1,5 +1,6 @@
 <script lang="ts" setup>
     import { getVipManageconfig } from '@/api';
+    import { useUserStore } from '@/store';
     import {
         firstDepositActivityTemplate,
         inviteFriendsTemplate,
@@ -10,7 +11,6 @@
         topupActivityTemplate,
         turnoverActivityTemplate,
     } from './components';
-    import { useUserStore } from '@/store';
 
     import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
 
@@ -52,8 +52,9 @@
     });
 
     const loading = ref(false);
-    const saveAll = () => {
-        tabsRef.value && tabsRef.value[0].saveAll();
+    const saveAll = async () => {
+        await (tabsRef.value && tabsRef.value[0].saveAll());
+        showModal.value = false;
     };
 
     const updateLoading = (show: boolean) => {

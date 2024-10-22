@@ -99,7 +99,7 @@
             align: 'center',
         },
         {
-            title: t('bonus_'),
+            title: t('event'),
             key: 'bonusAmount',
             align: 'center',
         },
