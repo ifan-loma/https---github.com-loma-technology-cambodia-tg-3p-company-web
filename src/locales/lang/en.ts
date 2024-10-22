@@ -1354,6 +1354,7 @@ const enlang = {
     The_virtual_currency_agreement_cannot_be_empty: 'The virtual currency agreement cannot be empty',
     Virtual_currency_protocol: 'Virtual currency protocol',
     Please_enter_the_virtual_currency_protocol: 'Please enter the virtual currency protocol',
+    'Member_account_must_be_a_6-15-bit_letter_and_digital_combination': 'Member account must be a 6-15-bit letter and digital combination',
 };
 
 export { enlang };
