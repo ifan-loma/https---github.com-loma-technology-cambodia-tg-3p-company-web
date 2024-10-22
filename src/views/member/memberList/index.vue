@@ -1,27 +1,27 @@
 <script lang="tsx" setup>
     import {
-memberListExport,
-memberResetLoginPassword,
-memberUnbundleRealName,
-queryCountryList,
-queryDirecteMberList,
-updateMemberStatus,
-} from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-import { renderIcon } from '~/src/utils';
-import {
-Details,
-codeClear,
-coding,
-createMember,
-resetLoginPassword,
-resetWithdrawalPassword,
-thirdPlatformUserBalance,
-transferMember,
-upDownPoints,
-} from './components';
+        memberListExport,
+        memberResetLoginPassword,
+        memberUnbundleRealName,
+        queryCountryList,
+        queryDirecteMberList,
+        updateMemberStatus,
+    } from '@/api';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { renderIcon } from '~/src/utils';
+    import {
+        Details,
+        codeClear,
+        coding,
+        createMember,
+        resetLoginPassword,
+        resetWithdrawalPassword,
+        thirdPlatformUserBalance,
+        transferMember,
+        upDownPoints,
+    } from './components';
 
     const { t } = useI18n();
 
