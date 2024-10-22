@@ -268,6 +268,7 @@
                                     <n-form-item :label="t('系统文本')" :path="section.replayCode" :rule="{
                                             required: true,
                                             trigger: ['input', 'blur'],
+                                            message: t('请输入系统文本'),
                                         }">
 
                                         <CustomInput v-model:value="params[section.replayCode]" type="textarea"
