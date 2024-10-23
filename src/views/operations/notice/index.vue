@@ -136,7 +136,7 @@
                     <NSpace justify="center">
                         <NButton
                             text
-                            type="info"
+                            type="primary"
                             onClick={() => {
                                 detailMode.value = false;
                                 handleShowModal(row);
