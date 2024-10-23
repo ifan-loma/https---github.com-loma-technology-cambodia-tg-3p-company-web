@@ -213,7 +213,7 @@
             <n-form-item :label="$t('menu_status')" label-placement="left" :show-feedback="false">
                 <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS_OPTIONS" />
             </n-form-item>
-            <n-button @click="handleQuery" type="primary" :loading="searchLoading" v-auth="'query'">
+            <n-button @click="handleQuery" type="success" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
@@ -225,7 +225,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>

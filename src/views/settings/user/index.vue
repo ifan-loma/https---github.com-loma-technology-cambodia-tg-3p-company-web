@@ -203,7 +203,7 @@
                             )}
                             <IconButton
                                 text={t('reset_google')}
-                                icon="ant-design:google-outlined"
+                                icon="devicon:google"
                                 type="warning"
                                 onClick={() => handleMap.reset({ params: { userId: row.id, status: Number(!row.isEnabled) } })}
                                 auth="resetGooglePassword"
@@ -307,7 +307,7 @@
                     </template>
                     {{ $t('reset') }}
                 </n-button>
-                <n-button class="mr-50" type="info" @click="handleShowModal()" v-auth="'add'">
+                <n-button class="mr-50" type="primary" @click="handleShowModal()" v-auth="'add'">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-circle-outlined" />
                     </template>
@@ -346,4 +346,3 @@
         <resetPasswordModal :curItemdetail="curItemdetail" v-model:show="showReset" @getData="getData" />
     </CommonPage>
 </template>
-<style lang="scss" scoped></style>

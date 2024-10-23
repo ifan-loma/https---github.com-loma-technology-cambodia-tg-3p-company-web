@@ -85,7 +85,12 @@
 <template>
     <n-space>
         <n-button-group>
-            <n-button type="info" :secondary="item.type !== dataType" @click="getDataList(item.type)" v-for="(item, index) in timeList" :key="index">
+            <n-button
+                type="primary"
+                :secondary="item.type !== dataType"
+                @click="getDataList(item.type)"
+                v-for="(item, index) in timeList"
+                :key="index">
                 <template #icon>
                     <TheIcon icon="ant-design:contacts-outlined" :size="16" />
                 </template>

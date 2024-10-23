@@ -136,7 +136,7 @@
                     <NSpace justify="center">
                         <NButton
                             text
-                            type="info"
+                            type="primary"
                             onClick={() => {
                                 detailMode.value = false;
                                 handleShowModal(row);
@@ -172,7 +172,7 @@
                 <n-select class="w-180" v-model:value="params.isEnabled" :options="STATUS" />
             </n-form-item>
 
-            <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
+            <n-button type="success" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>

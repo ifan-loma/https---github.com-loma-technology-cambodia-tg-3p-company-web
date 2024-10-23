@@ -149,7 +149,7 @@
                 </n-form-item>
             </Motion>
             <Motion :delay="250">
-                <n-button class="w-full dark:text-#fff" size="large" type="info" :loading="loading" @click="handleLogin">
+                <n-button class="w-full" size="large" type="primary" :loading="loading" @click="handleLogin">
                     {{ $t('login') }}
                 </n-button>
             </Motion>

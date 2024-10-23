@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-    import { type DataTableColumns, NButton, NSwitch, NSpace } from 'naive-ui';
-    import { TheIcon, IconButton } from '@/components/custom/index';
-    import { addEditModal } from './components';
     import { getGameList, postupdateGameCashback } from '@/api';
-    import { useList, useAllGameVenueList } from '@/hooks';
+    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { useAllGameVenueList, useList } from '@/hooks';
+    import { NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     import usePermission from '@/hooks/usePermission';
 

@@ -5,16 +5,3 @@ export const agentModeOptions = [
     { value: 1, label: '三级代理' },
     { value: 2, label: '无限代理' },
 ];
-export const SIDE_BAR_BG_COLOR_LIST: string[] = [
-    '#041527',
-    '#212121',
-    '#273352',
-    '#ed1324',
-    '#191b24',
-    '#191a23',
-    '#304156',
-    '#001628',
-    '#28333E',
-    '#535a6c',
-    '#383f45',
-];

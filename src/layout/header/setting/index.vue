@@ -4,7 +4,7 @@
     const themeStore = useThemeStore();
 
     const active = ref(0);
-    const MenuColorList = ['#041527', '#722ed1', '#eb2f96', '#f5222d', '#fa541c', '#13c2c2', '#52c41a'];
+    const MenuColorList = ['#041527', '#191b24', '#191a23', '#304156', '#001628', '#28333E', '#535a6c', '#383f45'];
     const changeMenuBgColor = (color: string, index: number) => {
         themeStore.toggleMenuBgColor(color);
         active.value = index;
@@ -20,7 +20,12 @@
     <ToggleTheme />
     <n-divider title-placement="center">{{ $t('Theme_color') }}</n-divider>
     <div class="flex justify-between">
-        <n-color-picker show-preview :actions="['confirm']" @confirm="(color:any)=>changePrimaryColor(color)" />
+        <n-color-picker
+            v-model:value="themeStore.primaryColor"
+            show-preview
+            :modes="['hex']"
+            :actions="['confirm']"
+            @confirm="(color:any)=>changePrimaryColor(color)" />
     </div>
     <n-divider title-placement="center">{{ $t('Menu_background_color') }}</n-divider>
     <div class="flex">
@@ -31,9 +36,3 @@
         </n-space>
     </div>
 </template>
-
-<style lang="scss" scoped>
-    .border-class-active {
-        border: 1px solid #0b79ee;
-    }
-</style>

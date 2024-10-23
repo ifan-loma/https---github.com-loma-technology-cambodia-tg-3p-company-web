@@ -1,11 +1,11 @@
 <script lang="tsx" setup>
     import { queryNextAgentList, queryProxyMode, resetAgentPassword, updateAgentStatus } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList, usePermission } from '@/hooks';
-import { useUserStore } from '@/store';
-import { renderIcon } from '@/utils';
-import { DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
-import { Edit, agentInfo, password, transfer } from './components';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList, usePermission } from '@/hooks';
+    import { useUserStore } from '@/store';
+    import { renderIcon } from '@/utils';
+    import { DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns, type TreeOption } from 'naive-ui';
+    import { Edit, agentInfo, password, transfer } from './components';
 
     const { hasPermission } = usePermission();
     const userStore = useUserStore();
@@ -492,7 +492,7 @@ import { Edit, agentInfo, password, transfer } from './components';
                                 :end-placeholder="$t('end_date')"
                                 @update:formatted-value="handleupdateRange" />
                         </n-form-item>
-                        <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'agent:agentList:query'">
+                        <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'agent:agentList:query'">
                             <template #icon>
                                 <TheIcon icon="ant-design:search-outlined" />
                             </template>

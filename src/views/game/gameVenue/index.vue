@@ -198,7 +198,7 @@
             <n-form-item :label="$t('game_name')" label-placement="left" :show-feedback="false">
                 <CustomInput type="text" :placeholder="$t('please_enter')" v-model:value="params.gameVenueName" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>

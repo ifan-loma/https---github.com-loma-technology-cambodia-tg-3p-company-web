@@ -244,7 +244,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('withdrawal_status')">
                 <n-select class="w-150" v-model:value="params.withdrawalStatus" :options="STATUS" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>

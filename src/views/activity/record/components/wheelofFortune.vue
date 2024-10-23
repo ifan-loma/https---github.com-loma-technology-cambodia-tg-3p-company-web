@@ -62,7 +62,7 @@
                 :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRange" />
         </n-form-item>
-        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+        <n-button type="success" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>

@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
-import { isUrl } from '@/utils';
-import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
+    import { isUrl } from '@/utils';
+    import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -9,10 +9,9 @@ import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
     const permissionStore = usePermissionStore();
     const themeStore = useThemeStore();
     const appStore = useAppStore();
-    
+
     const menu = ref<MenuInst>();
 
-    const theme = ref(true);
     watch(currentRoute, async () => {
         await nextTick();
         menu.value?.showOption();
@@ -85,7 +84,7 @@ import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
 </script>
 
 <template>
-    <n-config-provider :theme="theme ? darkTheme : null">
+    <n-config-provider :theme="themeStore.darkMode ? darkTheme : themeStore.menuBgColor !== '#ffffff' ? darkTheme : null">
         <n-menu
             ref="menu"
             accordion
@@ -97,30 +96,3 @@ import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
             @update:value="handleMenuSelect" />
     </n-config-provider>
 </template>
-<style lang="scss" scoped>
-    :deep(.n-menu) {
-        font-size: 13px;
-
-        .n-menu-item-content__icon {
-            margin-right: 4px !important;
-        }
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected::before) {
-        background-color: rgba(255, 255, 255, 0.2) !important;
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected .n-menu-item-content-header) {
-        color: #ffffff !important;
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--selected .n-menu-item-content__icon) {
-        color: #ffffff !important;
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content-header) {
-        color: #ffffff !important;
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content__icon) {
-        color: #ffffff !important;
-    }
-    :deep(.n-menu .n-menu-item-content.n-menu-item-content--child-active .n-menu-item-content__arrow) {
-        color: #ffffff !important;
-    }
-</style>

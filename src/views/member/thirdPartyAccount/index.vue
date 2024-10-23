@@ -104,7 +104,7 @@
             <n-form-item :label="$t('gaming_platform')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.gameVenueCode" :options="gameVenueOptions" filterable class="w-160" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>

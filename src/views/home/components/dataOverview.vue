@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { queryMerchantHomePage } from '@/api';
-import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
-import dayjs from 'dayjs';
+    import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
+    import dayjs from 'dayjs';
 
     interface DateType {
         value: number;
@@ -335,7 +335,7 @@ import dayjs from 'dayjs';
                         <n-button
                             ghost
                             :loading="item.loading"
-                            :type="selectBtnIndex === item.value ? 'info' : undefined"
+                            :type="selectBtnIndex === item.value ? 'primary' : undefined"
                             v-for="(item, index) in dateOptions"
                             :key="index"
                             @click="selectDateType(item)">

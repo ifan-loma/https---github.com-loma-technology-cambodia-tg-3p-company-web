@@ -99,7 +99,7 @@
             position: 'relative',
             display: 'inline-flex',
             alignItems: 'center',
-            height: '34px',
+            height: '28px',
             paddingLeft: '24px',
             paddingRight: '18px',
             marginRight: '-18px',

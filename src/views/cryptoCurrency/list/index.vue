@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { deleteVitrtualCoin, getVirtualCoinList } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useList } from '@/hooks';
-import { NAvatar, NButton, NSpace } from 'naive-ui';
-import { addEditModal } from './components';
+    import { TheIcon } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { NAvatar, NButton, NSpace } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -88,7 +88,7 @@ import { addEditModal } from './components';
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                        <NButton text type="primary" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
                         </NButton>
                         <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
@@ -104,7 +104,7 @@ import { addEditModal } from './components';
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

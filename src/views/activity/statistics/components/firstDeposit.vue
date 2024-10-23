@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { postregisterOrRechargeActiveStatistics } from '@/api';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -14,12 +14,25 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
         endDate: getToday().endDate.split(' ')[0],
     });
 
-    const { range, tableLoading, searchLoading,total,subtotal, resetLoading, pagination, handleQuery, handleupdateRange, handleReset, getData, dataList } = useList({
+    const {
+        range,
+        tableLoading,
+        searchLoading,
+        total,
+        subtotal,
+        resetLoading,
+        pagination,
+        handleQuery,
+        handleupdateRange,
+        handleReset,
+        getData,
+        dataList,
+    } = useList({
         params,
         queryMethod: postregisterOrRechargeActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
-        subtotalKey:"subStatistics",
-        totalKey:'totalStatistics'
+        subtotalKey: 'subStatistics',
+        totalKey: 'totalStatistics',
     });
 
     const columns: DataTableColumns = [
@@ -40,7 +53,7 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
         },
     ];
 
-     //总计
+    //总计
     const createSummary: DataTableCreateSummary = () => {
         return [
             {
@@ -99,7 +112,7 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
                 @update:formatted-value="_handleupdateRange" />
         </n-form-item>
 
-        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+        <n-button type="success" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>
@@ -115,5 +128,11 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
     <n-space justify="space-between" class="mb-2">
         <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
     </n-space>
-    <CustomdataTable :summary="createSummary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :flex-height="undefined" />
+    <CustomdataTable
+        :summary="createSummary"
+        :pagination="pagination"
+        :loading="tableLoading"
+        :columns="columns"
+        :data="dataList"
+        :flex-height="undefined" />
 </template>

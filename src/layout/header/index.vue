@@ -1,7 +1,7 @@
 <script setup lang="ts">
-    import Lang from './components/Lang.vue';
     import BreadCrumb from './components/BreadCrumb.vue';
     import FullScreen from './components/FullScreen.vue';
+    import Lang from './components/Lang.vue';
     import MenuCollapse from './components/MenuCollapse.vue';
     import Settings from './components/Settings.vue';
     import UserAvatar from './components/UserAvatar.vue';
@@ -15,7 +15,7 @@
     <div class="ml-auto flex items-center">
         <Lang />
         <FullScreen />
-        <Settings />
         <UserAvatar />
+        <Settings />
     </div>
 </template>

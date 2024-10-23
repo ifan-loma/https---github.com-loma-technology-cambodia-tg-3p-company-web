@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { getfindCustomerService, postDeleteCustomerservice, postupdateStatusCustomerservice } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-import { addEditModal } from './components';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 

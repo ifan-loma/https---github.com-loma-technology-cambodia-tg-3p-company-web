@@ -236,7 +236,7 @@
                 <CustomInput type="text" v-model:value="params.lastOperation" :placeholder="$t('please_enter')" class="!w-140" />
             </n-form-item>
 
-            <n-button type="primary" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
+            <n-button type="success" v-auth="'query'" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" />
                 </template>
@@ -248,7 +248,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" v-auth="'add'" @click="handleAdd">
+            <n-button type="primary" v-auth="'add'" @click="handleAdd">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>

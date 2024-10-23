@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { deleteVirtualCoinWallet, getVirtualCoinList, getVirtualCoinWalletList } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useList } from '@/hooks';
-import { NAvatar, NButton, NSpace } from 'naive-ui';
-import { addEditModal } from './components';
+    import { TheIcon } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { NAvatar, NButton, NSpace } from 'naive-ui';
+    import { addEditModal } from './components';
 
     const { t } = useI18n();
 
@@ -59,7 +59,7 @@ import { addEditModal } from './components';
             title: t('Wallet_address'),
             key: 'walletAddress',
             align: 'center',
-            width:'340'
+            width: '340',
         },
         {
             title: t('Virtual_currency_protocol'),
@@ -81,7 +81,7 @@ import { addEditModal } from './components';
             key: 'updatedTime',
             align: 'center',
         },
-         {
+        {
             title: t('creator'),
             key: 'createdBy',
             align: 'center',
@@ -99,7 +99,7 @@ import { addEditModal } from './components';
             render(row: any) {
                 return (
                     <NSpace justify="center">
-                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                        <NButton text type="primary" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
                         </NButton>
                         <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
@@ -115,10 +115,10 @@ import { addEditModal } from './components';
     const getCoinList = async () => {
         try {
             const { datas } = await getVirtualCoinList({
-                params:{
+                params: {
                     pageNum: 1,
-                    pageSize: 1000
-                }
+                    pageSize: 1000,
+                },
             });
             virtualCoinList.value = datas.data;
         } catch (err) {}
@@ -131,7 +131,7 @@ import { addEditModal } from './components';
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

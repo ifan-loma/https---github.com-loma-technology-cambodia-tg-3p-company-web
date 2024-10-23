@@ -173,7 +173,7 @@
                         :end-placeholder="$t('end_date')"
                         @update:formatted-value="_handleupdateRange" />
                 </n-form-item>
-                <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" :size="16" />
                     </template>
@@ -189,7 +189,7 @@
         </n-form>
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
-            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('account_change_report'))">
+            <n-button type="primary" :loading="exportLoading" @click="handleExporttable($t('account_change_report'))">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>
