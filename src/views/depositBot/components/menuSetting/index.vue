@@ -237,7 +237,6 @@ const _getRobotInstructionList = async () => {
     };
 
     const sortUp = (data) => {
-        console.log('aaaa');
         const altered = buttonList.value.filter(item => item.sort === data.sort - 1)[0];
         buttonList.value = cloneDeep(
             buttonList.value.map(item => {
