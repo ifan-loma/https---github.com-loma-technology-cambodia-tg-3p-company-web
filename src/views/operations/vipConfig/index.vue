@@ -385,7 +385,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space justify="end" class="mb-2">
-            <n-button type="primary" @click="createVip" :loading="createLoading">
+            <n-button type="success" @click="createVip" :loading="createLoading">
                 <template #icon>
                     <TheIcon icon="ep:plus" />
                 </template>

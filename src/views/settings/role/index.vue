@@ -2,7 +2,7 @@
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     import { deleteRoleById, getMenus, getRolesList } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { addEditModal } from './components';
 
@@ -60,25 +60,17 @@
             title: t('operation'),
             key: 'operate',
             align: 'center',
-            width: 100,
+            width: 160,
             fixed: 'right',
             render(rowData) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('edit')}
-                            icon="ant-design:edit-outlined"
-                            type="primary"
-                            onClick={() => handleShowModal(rowData)}
-                            auth="edit"
-                        />
-                        <IconButton
-                            text={t('delete')}
-                            icon="ant-design:delete-outlined"
-                            type="error"
-                            onClick={() => handleMap.delete(rowData.id)}
-                            auth="delete"
-                        />
+                        <NButton text type="primary" onClick={() => handleShowModal(rowData)} auth="edit">
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
+                        </NButton>
+                        <NButton text type="error" onClick={() => handleMap.delete(rowData.id)} auth="delete">
+                            {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -137,7 +129,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { exportMemberProfitLossExport, postMemberProfitLossPage } from '@/api';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { NButton } from 'naive-ui';
-import { TheIcon } from '~/src/components/custom';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { NButton } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
 
     defineOptions({
         name: 'MembershipProfitAndLoss',
@@ -45,7 +45,6 @@ import { TheIcon } from '~/src/components/custom';
         betDateStart: getToday().startDate,
         betDateEnd: getToday().endDate,
     });
-
 
     const {
         tableLoading,
@@ -342,7 +341,7 @@ import { TheIcon } from '~/src/components/custom';
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
+                    <n-button type="success" :loading="searchLoading" @click="handleQuery">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
@@ -360,7 +359,7 @@ import { TheIcon } from '~/src/components/custom';
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button-group>
-                <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('member_profit_and'))">
+                <n-button type="primary" :loading="exportLoading" @click="handleExporttable($t('member_profit_and'))">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" :size="16" />
                     </template>

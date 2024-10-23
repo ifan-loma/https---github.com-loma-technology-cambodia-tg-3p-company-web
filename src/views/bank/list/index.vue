@@ -144,7 +144,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline class="mb-10">
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

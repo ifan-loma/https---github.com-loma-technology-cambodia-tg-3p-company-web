@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage, queryMerchantGameCode } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     defineOptions({
         name: 'MasterMembershipStatement',
@@ -355,7 +355,7 @@ import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
@@ -371,7 +371,7 @@ import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button-group>
-                <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('total_member'))">
+                <n-button type="primary" :loading="exportLoading" @click="handleExporttable($t('total_member'))">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" :size="16" />
                     </template>

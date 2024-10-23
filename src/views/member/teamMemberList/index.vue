@@ -359,7 +359,7 @@
         </n-space>
         <n-space justify="space-between" class="mb-10">
             <n-space>
-                <n-button class="mr-2" type="primary" @click="handleQuery" :loading="searchLoading">
+                <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" />
                     </template>

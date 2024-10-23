@@ -240,7 +240,7 @@
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
                 <n-space>
-                    <n-button type="primary" :loading="searchLoading" @click="handleQuery">
+                    <n-button type="success" :loading="searchLoading" @click="handleQuery">
                         <template #icon>
                             <TheIcon icon="ant-design:search-outlined" :size="16" />
                         </template>
@@ -258,7 +258,7 @@
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button-group>
-                <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('venue_profit'))">
+                <n-button type="primary" :loading="exportLoading" @click="handleExporttable($t('venue_profit'))">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" :size="16" />
                     </template>

@@ -68,7 +68,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NButton text type="info" size="small" onClick={() => handleShowModal(row)}>
+                        <NButton text type="primary" size="small" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
                         </NButton>
                         <NButton text type="error" size="small" onClick={() => deleteHandle(row)}>
@@ -116,7 +116,7 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="handleupdateRange" />
             </n-form-item>
-            <n-button class="mr-2" color="#149f63" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button class="mr-2" type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
@@ -128,7 +128,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

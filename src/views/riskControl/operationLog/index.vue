@@ -208,7 +208,7 @@
         </n-space>
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
-            <n-button type="info" :loading="exportLoading" @click="handleExporttable($t('Operating_log'))">
+            <n-button type="primary" :loading="exportLoading" @click="handleExporttable($t('Operating_log'))">
                 <template #icon>
                     <TheIcon icon="ant-design:export-outlined" :size="16" />
                 </template>

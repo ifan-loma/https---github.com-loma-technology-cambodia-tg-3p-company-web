@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { postactivityRecordsList } from '@/api';
-import { useList } from '@/hooks';
-import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -22,13 +22,12 @@ import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     });
 
     const columns: DataTableColumns = [
-       
         {
             title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
         },
-         {
+        {
             title: t('amount'),
             key: 'awardAmount',
             align: 'center',
@@ -56,7 +55,7 @@ import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
                 :end-placeholder="$t('end_date')"
                 @update:formatted-value="handleupdateRange" />
         </n-form-item>
-        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+        <n-button type="success" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>

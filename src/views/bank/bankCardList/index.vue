@@ -229,7 +229,7 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <NButton text type="info" onClick={() => handleShowModal(row)}>
+                        <NButton text type="primary" onClick={() => handleShowModal(row)}>
                             {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit"></TheIcon> }}
                         </NButton>
                         <NButton text type="error" onClick={() => handleMap.delete(row.id)}>
@@ -254,7 +254,7 @@
             <n-form-item :label="$t('cardholder_name')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.cardholdersName" :placeholder="$t('please_enter')" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
@@ -266,7 +266,7 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
-            <n-button type="info" @click="handleShowModal()" v-auth="'add'">
+            <n-button type="primary" @click="handleShowModal()" v-auth="'add'">
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                 </template>

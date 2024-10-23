@@ -1,25 +1,26 @@
 <script lang="tsx" setup>
     import { queryRenrendai } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
     const { t } = useI18n();
 
     const params = ref({
         pageNum: 1,
         pageSize: 20,
         memberName: '',
-        startTime:getToday().startDate,
-        endTime:getToday().endDate
+        startTime: getToday().startDate,
+        endTime: getToday().endDate,
     });
 
-    const { tableLoading, handleReset,range, getData,pagination, searchLoading, handleQuery,resetLoading, handleupdateRange, dataList, total } = useList({
-        params,
-        rangeOptions: ['startTime', 'endTime'],
-        queryMethod: queryRenrendai,
-        totalKey: 'agencyBetTotalVo',
-    });
+    const { tableLoading, handleReset, range, getData, pagination, searchLoading, handleQuery, resetLoading, handleupdateRange, dataList, total } =
+        useList({
+            params,
+            rangeOptions: ['startTime', 'endTime'],
+            queryMethod: queryRenrendai,
+            totalKey: 'agencyBetTotalVo',
+        });
 
     const createColumns = (): DataTableColumns<any> => {
         return [
@@ -103,7 +104,7 @@ import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
         };
     };
 
-     //重置恢复初始化
+    //重置恢复初始化
     const _handleReset = () => {
         handleReset();
         range.value = [getToday().startTime, getToday().endTime];
@@ -150,7 +151,7 @@ import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
             </n-form-item>
-            <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+            <n-button type="success" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>

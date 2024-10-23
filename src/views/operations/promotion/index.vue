@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
     import { deletePromotionalLink, queryPromotionLinkList } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useClipboard, useList } from '@/hooks';
-import { useQRCode } from '@vueuse/integrations/useQRCode';
-import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
-import createInviteLink from './createInviteLink/index.vue';
+    import { TheIcon } from '@/components/custom';
+    import { useClipboard, useList } from '@/hooks';
+    import { useQRCode } from '@vueuse/integrations/useQRCode';
+    import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
+    import createInviteLink from './createInviteLink/index.vue';
     const { t } = useI18n();
     const { copy } = useClipboard();
     const params = ref({
@@ -112,7 +112,7 @@ import createInviteLink from './createInviteLink/index.vue';
                 <n-input v-model:value="params.code" />
             </n-form-item>
             <n-space>
-                <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+                <n-button type="success" @click="handleQuery" :loading="searchLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:search-outlined" :size="16" />
                     </template>

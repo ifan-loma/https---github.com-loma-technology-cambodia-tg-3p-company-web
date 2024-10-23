@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { postWheelofFortuneActiveStatistics } from '@/api';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -31,8 +31,8 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
         params,
         queryMethod: postWheelofFortuneActiveStatistics,
         rangeOptions: ['startDate', 'endDate'],
-        subtotalKey:"subStatistics",
-        totalKey:'totalStatistics'
+        subtotalKey: 'subStatistics',
+        totalKey: 'totalStatistics',
     });
 
     const columns: DataTableColumns = [
@@ -176,7 +176,7 @@ import { DataTableColumns, DataTableCreateSummary, NButton, NSpace } from 'naive
                 @update:formatted-value="_handleupdateRange" />
         </n-form-item>
 
-        <n-button type="primary" @click="handleQuery" :loading="searchLoading">
+        <n-button type="success" @click="handleQuery" :loading="searchLoading">
             <template #icon>
                 <TheIcon icon="ant-design:search-outlined" :size="16" />
             </template>
