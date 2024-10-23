@@ -103,7 +103,6 @@
         });
     };
     const _postData = async () => {
-        console.log(params.value);
         setLoading(true);
         try {
             emit('confirm', { ...params.value });
@@ -137,7 +136,6 @@
 </script>
 
 <template>
-    {{console.log('currItem',currItem)}}
     <n-modal
         v-model:show="show"
         :mask-closable="false"
