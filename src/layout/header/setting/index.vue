@@ -4,7 +4,7 @@
     const themeStore = useThemeStore();
 
     const active = ref(0);
-    const MenuColorList = ['#191b24', '#191a23', '#304156', '#001628', '#28333E', '#535a6c', '#383f45'];
+    const MenuColorList = ['#041527', '#191b24', '#191a23', '#304156', '#001628', '#28333E', '#535a6c', '#383f45'];
     const changeMenuBgColor = (color: string, index: number) => {
         themeStore.toggleMenuBgColor(color);
         active.value = index;
