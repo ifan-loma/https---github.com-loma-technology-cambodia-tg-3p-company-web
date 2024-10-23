@@ -2,6 +2,7 @@
     import { useThemeStore } from '@/store';
     import { ToggleTheme } from '@/views/login/component';
     const themeStore = useThemeStore();
+
     const active = ref(0);
     const MenuColorList = ['#191b24', '#191a23', '#304156', '#001628', '#28333E', '#535a6c', '#383f45'];
     const changeMenuBgColor = (color: string, index: number) => {
@@ -22,6 +23,7 @@
         <n-color-picker
             v-model:value="themeStore.primaryColor"
             show-preview
+            :modes="['hex']"
             :actions="['confirm']"
             @confirm="(color:any)=>changePrimaryColor(color)" />
     </div>
