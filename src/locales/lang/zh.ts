@@ -1351,6 +1351,10 @@ const zhlang = {
     Virtual_currency_protocol: '虚拟币协议',
     Please_enter_the_virtual_currency_protocol: '请输入虚拟币协议',
     'Member_account_must_be_a_6-15-bit_letter_and_digital_combination': '会员账号必须为6-15位的字母和数字组合',
+    Basic_configuration_verification_failure: '基础配置验证失败',
+    Rules_configuration_verification_failure: '规则配置验证失败',
+    The_front_end_configuration_verification_failed: '前端配置验证失败',
+    Content_configuration_verification_failure: '内容配置验证失败',
 };
 
 export { zhlang };

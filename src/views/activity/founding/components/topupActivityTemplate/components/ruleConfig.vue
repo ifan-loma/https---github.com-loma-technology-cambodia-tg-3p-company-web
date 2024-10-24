@@ -1,14 +1,15 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
+    import { useParams } from '@/hooks';
     import { useUserStore } from '@/store';
+    import type { FormRules } from 'naive-ui';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         curItemdetail: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<Props>();
@@ -25,7 +26,8 @@
         getAwardSingleRechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         rechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
-    const { formRef, validate } = useCustomForm();
+
+    const formRef = ref<any>(null);
     const { params } = useParams<any>(PARAMS);
 
     const updateParentData = () => {
@@ -33,6 +35,7 @@
             rechargeAndRegisterRule: { ...params.value },
         };
         emit('update:data', ruleData, 'rule');
+        exposeFormRefValidateResult();
     };
     const generateParamsArray = () => {
         if (props) {
@@ -62,8 +65,17 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 
     generateParamsArray();
@@ -71,7 +83,7 @@
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <n-form ref="formRef" :model="params" :rules="rules">
             <n-form-item :label="$t('participation_conditions')" :required="true" path="rechargeAmount">
                 <n-input-group>
                     <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
@@ -124,8 +136,6 @@
                     </template>
                 </n-button>
             </n-card>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>

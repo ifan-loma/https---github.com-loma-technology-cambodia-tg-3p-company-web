@@ -1,21 +1,21 @@
 <script lang="tsx" setup>
-    import { useCustomForm } from '@/hooks';
-
     interface Props {
         curItemdetail: any;
         languageList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const params = ref({ activeDetails: [] as any[] });
+    const formRef = ref<any>(null);
 
-    const { formRef, validate } = useCustomForm();
     const updateParentData = () => {
         emit('update:data', params.value, 'content');
+        exposeFormRefValidateResult();
     };
 
     const generateParamsArray = () => {
@@ -44,15 +44,7 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    defineExpose({
-        validate,
-    });
-
     const readonly = ref(false);
-
-    // const validator = (rule: any, value: any) => {
-    //     return rule.required ? !!value.replace(/<\/?[^>]+(>|$)/g, '') : true;
-    // };
 
     const getEditorData = (val: string, index: number) => {
         params.value.activeDetails[index].detail = val;
@@ -61,10 +53,23 @@
     watchEffect(() => {
         generateParamsArray();
     });
+
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'content', //对应组件的标识
+            });
+        });
+    };
+
+    defineExpose({
+        exposeFormRefValidateResult,
+    });
 </script>
 
 <template>
-    <CustomForm :model="params" ref="formRef">
+    <n-form :model="params" ref="formRef">
         <template v-for="(item, index) in params.activeDetails" :key="index">
             <n-card>
                 <template #header>
@@ -85,7 +90,7 @@
                 </n-form-item>
             </n-card>
         </template>
-    </CustomForm>
+    </n-form>
 </template>
 
 <style lang="scss" scoped>

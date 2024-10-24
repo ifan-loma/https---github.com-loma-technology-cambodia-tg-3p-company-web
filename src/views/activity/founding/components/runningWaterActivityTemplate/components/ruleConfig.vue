@@ -1,8 +1,7 @@
 /** 流水活动 */
 <script lang="tsx" setup>
-    import { useCustomForm } from '@/hooks';
-import { useUserStore } from '@/store';
-import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useUserStore } from '@/store';
+    import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
@@ -12,12 +11,13 @@ import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTab
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
     const { t } = useI18n();
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { formRef, validate } = useCustomForm();
+    const formRef = ref<any>(null);
     const params = ref({
         vipLevelId: null,
         activeVenues: [] as any[],
@@ -103,6 +103,7 @@ import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTab
                 activeTemplateRule: { ...params.value, activeVenues: activeVenues },
             };
             emit('update:data', data, 'rule');
+            exposeFormRefValidateResult();
         }
     };
     const generateParamsArray = () => {
@@ -131,14 +132,23 @@ import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTab
 
     watch(() => params.value, updateParentData, { deep: true });
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 </script>
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <n-form ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="3">
                 <n-form-item-gi :label="$t('event_venue')" :required="true" path="activeVenues">
                     <n-select
@@ -171,6 +181,6 @@ import { FormRules, NButton, NInput, NInputNumber, NSelect, NSpace, type DataTab
 
                 <CustomdataTable min-height="550" :columns="columns" :data="params.incentives" />
             </n-space>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>

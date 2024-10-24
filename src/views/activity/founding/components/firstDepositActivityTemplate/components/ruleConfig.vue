@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
-    import { useCustomForm } from '@/hooks';
-import { useUserStore } from '@/store';
-import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useUserStore } from '@/store';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
@@ -12,15 +11,16 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
 
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const { t } = useI18n();
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { formRef, validate } = useCustomForm();
     const selectAllGameVenues = ref(false);
 
+    const formRef = ref<any>(null);
     const params = ref({
         vipLevelId: null,
         incentiveMethods: 0,
@@ -29,8 +29,8 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
     });
 
     const rules: FormRules = {
-        vipLevelId: [{ required: true, message: t('please_select_vip'), trigger: ['blur', 'input'], type: 'number' }],
-        activeVenues: [{ required: true, message: t('please_select_activity'), trigger: ['blur', 'input'], type: 'array' }],
+        vipLevelId: [{ required: true, message: t('please_select_vip'), trigger: ['blur', 'change'], type: 'number' }],
+        activeVenues: [{ required: true, message: t('please_select_activity'), trigger: ['change'], type: 'array' }],
     };
 
     const columns: DataTableColumns<any> = [
@@ -120,6 +120,7 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
         };
 
         emit('update:data', data, 'rule');
+        exposeFormRefValidateResult();
     };
     const generateParamsArray = () => {
         if (props) {
@@ -155,16 +156,25 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
 
     watch(() => params.value, updateParentData, { deep: true });
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 </script>
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <n-form ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="20" :label="$t('event_venue')" :required="true">
+                <n-form-item-gi :span="20" :label="$t('event_venue')" path="activeVenues">
                     <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
                             <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
@@ -180,7 +190,7 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
                 </n-form-item-gi>
             </n-grid>
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" :required="true" path="vipLevelId">
+                <n-form-item-gi :span="10" :label="$t('vip_level_requirements')" path="vipLevelId">
                     <n-select v-model:value="params.vipLevelId" :options="levelList" label-field="vipLevelName" value-field="id" />
                 </n-form-item-gi>
             </n-grid>
@@ -208,8 +218,6 @@ import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumn
                     <CustomdataTable min-height="550" :columns="columns0" :data="params.incentives" />
                 </template>
             </n-space>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>

@@ -1,18 +1,19 @@
 <script lang="tsx" setup>
     import { CustomImage, IconButton, TheIcon } from '@/components/custom/index';
-    import { useCustomForm, useParams } from '@/hooks';
+    import { useParams } from '@/hooks';
+    import { useUserStore } from '@/store';
     import { cloneDeep } from 'lodash-es';
     import { NButton, NSpace, NTag, type FormRules } from 'naive-ui';
     import addEditModal from './component/addEditModal.vue';
-    import { useUserStore } from '@/store';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         curItemdetail: any;
         languageList: any;
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<Props>();
@@ -27,7 +28,7 @@
         awardCos: [],
     };
 
-    const { formRef, validate } = useCustomForm();
+    const formRef = ref<any>(null);
     const { params } = useParams<any>(PARAMS);
     const awardData = ref<any[]>([]);
     const showModel = ref(false);
@@ -146,6 +147,7 @@
             hotWheelRule: { ...params.value, awardCos: [...awardData.value] },
         };
         emit('update:data', ruleData, 'rule');
+        exposeFormRefValidateResult();
     };
 
     const generateParamsArray = () => {
@@ -157,22 +159,30 @@
                 v.id = index + 1;
             });
             awardData.value = props.curItemdetail.hotWheelRule.awardCos.length ? [...props.curItemdetail.hotWheelRule.awardCos] : [];
-            console.log(awardData.value);
         }
     };
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    defineExpose({
-        validate,
-    });
-
     generateParamsArray();
+
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
+    defineExpose({
+        exposeFormRefValidateResult,
+    });
 </script>
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <n-form ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="2">
                 <n-form-item-gi :label="$t('free_spin')" path="loginCnt">
                     <n-input-group>
@@ -207,7 +217,7 @@
                 </n-button>
                 <CustomdataTable min-height="350" :columns="columns" :data="awardData" :scroll-x="1200" />
             </n-space>
-        </CustomForm>
+        </n-form>
         <addEditModal v-model:show="showModel" :languageList="languageList" :curItemdetail="curItemAwardDetail" @update:data="updateAwardCos" />
     </n-card>
 </template>

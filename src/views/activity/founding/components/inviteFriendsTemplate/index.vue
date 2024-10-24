@@ -68,32 +68,48 @@
         tabData.value[tabName] = data;
     };
 
-    const vali = async () => {
-        try {
-            if (tabRef.value[0].validate) {
-                await tabRef.value[0].validate();
-            }
-            return true;
-        } catch (error) {
-            return false;
-        }
+    const childFormResult = ref({
+        basic: false,
+        rule: false,
+        frontend: false,
+        content: false,
+    });
+
+    const ruleFormRefValidateResult = (result: any) => {
+        const { validResult, typeKey } = result;
+        childFormResult.value[typeKey] = validResult;
     };
 
     const saveAll = async () => {
-        const isVali = await vali();
+        await tabRef.value[0].exposeFormRefValidateResult();
+        if (!childFormResult.value.basic) {
+            window.$notification?.error({ title: t('Basic_configuration_verification_failure'), duration: 1000 });
+            return;
+        }
+        if (!childFormResult.value.rule) {
+            window.$notification?.error({ title: t('Rules_configuration_verification_failure'), duration: 1000 });
+            return;
+        }
 
-        if (isVali) {
-            $emit('updateLoading', true);
-            try {
-                const allData = Object.values(tabData.value).reduce((acc, tab) => {
-                    return { ...acc, ...tab };
-                }, {});
-                await saveTemplate({ params: allData });
-                window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
-                $emit('getData');
-            } finally {
-                $emit('updateLoading', false);
-            }
+        if (!childFormResult.value.frontend) {
+            window.$notification?.error({ title: t('The_front_end_configuration_verification_failed'), duration: 1000 });
+            return;
+        }
+        if (!childFormResult.value.content) {
+            window.$notification?.error({ title: t('Content_configuration_verification_failure'), duration: 1000 });
+            return;
+        }
+
+        $emit('updateLoading', true);
+        try {
+            const allData = Object.values(tabData.value).reduce((acc, tab) => {
+                return { ...acc, ...tab };
+            }, {});
+            await saveTemplate({ params: allData });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+            $emit('getData');
+        } finally {
+            $emit('updateLoading', false);
         }
     };
     const _getActivityNumber = async () => {
@@ -103,6 +119,12 @@
     };
     const getData = async () => {
         if (id.value) {
+            childFormResult.value = {
+                basic: true,
+                rule: true,
+                frontend: true,
+                content: true,
+            };
             const { datas } = await getactiveDetail(id.value as string);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
@@ -119,6 +141,12 @@
                 }
             }
         } else {
+            childFormResult.value = {
+                basic: false,
+                rule: false,
+                frontend: false,
+                content: true,
+            };
             _getActivityNumber();
         }
     };
@@ -139,7 +167,8 @@
                     :is="tab.content"
                     :curItemdetail="tabData[tab.name]"
                     :languageList="languageList"
-                    @update:data="updateData"></component>
+                    @update:data="updateData"
+                    @ruleFormRefValidateResult="ruleFormRefValidateResult"></component>
             </n-tab-pane>
         </n-tabs>
     </n-space>
