@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-    import { useCustomForm } from '@/hooks';
-
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<{
@@ -15,11 +14,8 @@
     const params = ref({
         activityImages: [] as any,
     });
-    const { formRef, validate } = useCustomForm();
 
-    defineExpose({
-        validate,
-    });
+    const formRef = ref<any>(null);
 
     const CustomuploadRef = ref();
 
@@ -57,6 +53,7 @@
     };
     const updateParentData = () => {
         emit('update:data', params.value, 'frontend');
+        exposeFormRefValidateResult();
     };
 
     const clearImg = () => {
@@ -89,13 +86,26 @@
         formRef.value?.validate([{ path: 'fileKey', trigger: 'blur' }]);
     };
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'frontend', //对应组件的标识
+            });
+        });
+    };
+
+    defineExpose({
+        exposeFormRefValidateResult,
+    });
+
     watchEffect(() => {
         generateParamsArray();
     });
 </script>
 
 <template>
-    <CustomForm ref="formRef" :model="params">
+    <n-form ref="formRef" :model="params">
         <div class="flex justify-between items-center mb-10">
             <div class="text-12 text-#ed1324">
                 <p>*&nbsp;{{ $t('please_upload_an_image!') }}</p>
@@ -232,5 +242,5 @@
                 <n-divider v-if="params.activityImages.length - 1 !== index" />
             </div>
         </n-card>
-    </CustomForm>
+    </n-form>
 </template>

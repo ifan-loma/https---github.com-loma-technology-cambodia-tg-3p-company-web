@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useLoading } from '@/hooks';
-    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
+    import { useLoading } from '@/hooks';
     import { useUserStore } from '@/store';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
-    console.log(merchantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     const { loading } = useLoading();
     interface Props {
         curItemdetail: any;
@@ -13,12 +12,13 @@
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
     const { t } = useI18n();
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
-    const { formRef, validate } = useCustomForm();
+    const formRef = ref<any>(null);
     const params = ref({
         vipLevelId: null,
         activeVenues: [] as any[],
@@ -119,6 +119,7 @@
             };
 
             emit('update:data', data, 'rule');
+            exposeFormRefValidateResult();
         }
     };
     const generateParamsArray = () => {
@@ -133,7 +134,7 @@
     generateParamsArray();
 
     const addRow = () => {
-        validate().then(() => {
+        formRef.value?.validate().then(() => {
             params.value.incentives.push({
                 level: params.value.incentives.length + 1,
                 ratio: 10 * (params.value.incentives.length + 1),
@@ -146,14 +147,23 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 </script>
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules">
+        <n-form ref="formRef" :model="params" :rules="rules">
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="10" :label="$t('event_venue')" :required="true" path="activeVenues">
                     <n-select v-model:value="params.activeVenues" :options="gameVenueList" label-field="gameVenueName" value-field="id" />
@@ -186,8 +196,6 @@
                     <CustomdataTable min-height="550" :columns="columns0" :data="params.incentives" />
                 </template>
             </n-space>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>
-
-<style lang="scss" scoped></style>

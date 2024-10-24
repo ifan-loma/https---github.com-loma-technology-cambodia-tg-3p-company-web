@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-    import { useCustomForm } from '@/hooks';
     import { jsonToSheetXlsx } from '@/utils';
     import { type FormRules } from 'naive-ui';
 
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<{
@@ -45,7 +45,7 @@
         showDevice: [] as any,
     });
 
-    const { formRef, validate } = useCustomForm();
+    const formRef = ref<any>(null);
     const rules = computed<FormRules>(() => {
         return {
             detailUrl: [{ required: true, message: t('please_enter_the_detail'), trigger: ['blur', 'input'] }],
@@ -76,6 +76,7 @@
 
     const updateParentData = () => {
         emit('update:data', params.value, 'basic');
+        exposeFormRefValidateResult();
     };
 
     const updateActivityTimeRange = (v: string[] | string) => {
@@ -194,8 +195,18 @@
             });
         }
     };
+
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'basic', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 
     watchEffect(() => {
@@ -206,7 +217,7 @@
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" :rules="rules" label-width="100">
+        <n-form ref="formRef" :model="params" :rules="rules" label-width="100">
             <n-card :title="$t('activity_name')" class="mb-15" v-if="languageList.length">
                 <n-grid :cols="24" :x-gap="12">
                     <n-form-item-gi
@@ -323,8 +334,8 @@
                         v-model:formatted-value="rangeShowtime"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('activity_time')" :required="true" path="activityTimeStart">
@@ -338,11 +349,11 @@
                         v-model:formatted-value="rangeActivityTime"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
             </n-grid>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>
