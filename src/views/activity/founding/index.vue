@@ -54,7 +54,6 @@
     const loading = ref(false);
     const saveAll = async () => {
         await (tabsRef.value && tabsRef.value[0].saveAll());
-        showModal.value = false;
     };
 
     const updateLoading = (show: boolean) => {

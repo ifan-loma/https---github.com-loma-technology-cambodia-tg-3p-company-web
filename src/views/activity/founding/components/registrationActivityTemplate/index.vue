@@ -73,7 +73,6 @@
 
     const saveAll = async () => {
         const isVali = await vali();
-
         if (isVali) {
             $emit('updateLoading', true);
             try {
