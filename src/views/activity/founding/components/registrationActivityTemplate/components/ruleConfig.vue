@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
     import { useUserStore } from '@/store';
+    import type { FormRules } from 'naive-ui';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
         curItemdetail: any;
     }

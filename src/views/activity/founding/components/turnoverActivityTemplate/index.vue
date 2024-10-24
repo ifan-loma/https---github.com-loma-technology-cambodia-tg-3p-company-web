@@ -68,6 +68,7 @@
     };
 
     const vali = async () => {
+        console.log(tabRef.value);
         try {
             if (tabRef.value[0].validate) {
                 await tabRef.value[0].validate();
@@ -143,4 +144,3 @@
         </n-tabs>
     </n-space>
 </template>
-<style scoped></style>

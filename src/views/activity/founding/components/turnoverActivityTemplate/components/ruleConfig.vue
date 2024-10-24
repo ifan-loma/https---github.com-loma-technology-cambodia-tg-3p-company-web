@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
     import { useCustomForm, useLoading } from '@/hooks';
-    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
     import { useUserStore } from '@/store';
+    import { FormRules, NButton, NInputNumber, NSelect, NSpace, type DataTableColumns } from 'naive-ui';
 
-    const merchantInfo = computed(() => useUserStore().getMechantInfo);
-    console.log(merchantInfo);
+    const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     const { loading } = useLoading();
     interface Props {
         curItemdetail: any;

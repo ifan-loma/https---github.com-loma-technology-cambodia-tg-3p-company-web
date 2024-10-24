@@ -323,8 +323,8 @@
                         v-model:formatted-value="rangeShowtime"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="updateShowtimeRange" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('activity_time')" :required="true" path="activityTimeStart">
@@ -338,8 +338,8 @@
                         v-model:formatted-value="rangeActivityTime"
                         type="datetimerange"
                         :default-time="['00:00:00', '23:59:59']"
-                        :start-placeholder="$t('开始日期')"
-                        :end-placeholder="$t('结束日期')"
+                        :start-placeholder="$t('start_date')"
+                        :end-placeholder="$t('end_date')"
                         @update:formatted-value="updateActivityTimeRange" />
                 </n-form-item-gi>
             </n-grid>
