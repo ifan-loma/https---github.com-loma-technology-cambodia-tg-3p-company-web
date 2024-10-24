@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useParams } from '@/hooks';
+    import { useParams } from '@/hooks';
     import { useUserStore } from '@/store';
 
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
@@ -8,12 +8,14 @@
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
     const { t } = useI18n();
 
+    const formRef = ref<any>(null);
     const PARAMS = {
         condition: 1, //领奖条件 1-绑定手机号和银行卡 2-无条件 Prize conditions 1-Binding mobile phone number and bank card 2-No condition
         firstDepositAmount: null, //首存金额 Friends First Deposit Amount
@@ -27,7 +29,6 @@
             },
         ],
     };
-    const { formRef, validate } = useCustomForm();
     const { params } = useParams<any>(PARAMS);
 
     const conditionOptions = ref([
@@ -46,6 +47,7 @@
             invitationRule: { ...params.value },
         };
         emit('update:data', ruleData, 'rule');
+        exposeFormRefValidateResult();
     };
     const generateParamsArray = () => {
         if (props) {
@@ -72,8 +74,17 @@
 
     watch(() => params.value, updateParentData, { deep: true });
 
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
     defineExpose({
-        validate,
+        exposeFormRefValidateResult,
     });
 
     generateParamsArray();
@@ -81,7 +92,7 @@
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params">
+        <n-form ref="formRef" :model="params">
             <n-form-item
                 :label="$t('prize_claim')"
                 path="condition"
@@ -189,6 +200,6 @@
                     </div>
                 </n-form-item>
             </n-space>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>

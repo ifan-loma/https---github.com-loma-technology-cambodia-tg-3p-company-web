@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-import { useUserStore } from '@/store';
-import { cloneDeep } from 'lodash-es';
+    import { useParams } from '@/hooks';
+    import { useUserStore } from '@/store';
+    import { cloneDeep } from 'lodash-es';
 
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
     interface Props {
@@ -10,6 +10,7 @@ import { cloneDeep } from 'lodash-es';
     }
     interface Emits {
         (e: 'update:data', val: any, val2: any): void;
+        (e: 'ruleFormRefValidateResult', val: any): void;
     }
 
     const props = defineProps<Props>();
@@ -150,7 +151,7 @@ import { cloneDeep } from 'lodash-es';
         },
     ];
 
-    const { formRef, validate } = useCustomForm();
+    const formRef = ref<any>(null);
     const { params } = useParams<any>(PARAMS);
     const timeOptionsArray = reactive<any[]>([]);
 
@@ -159,6 +160,7 @@ import { cloneDeep } from 'lodash-es';
             redPackRain: { ...params.value },
         };
         emit('update:data', ruleData, 'rule');
+        exposeFormRefValidateResult();
     };
     const generateParamsArray = () => {
         for (const key in params.value) {
@@ -193,9 +195,6 @@ import { cloneDeep } from 'lodash-es';
 
     watch(() => params.value, updateParentData, { deep: true });
 
-    defineExpose({
-        validate,
-    });
     const plusHandle = () => {
         timeOptionsArray.push(
             timeOptions.map((item: any) => {
@@ -235,11 +234,24 @@ import { cloneDeep } from 'lodash-es';
     onMounted(() => {
         generateParamsArray();
     });
+
+    const exposeFormRefValidateResult = async () => {
+        await formRef.value?.validate((valid: any) => {
+            emit('ruleFormRefValidateResult', {
+                validResult: !valid, //表单验证结果
+                typeKey: 'rule', //对应组件的标识
+            });
+        });
+    };
+
+    defineExpose({
+        exposeFormRefValidateResult,
+    });
 </script>
 
 <template>
     <n-card>
-        <CustomForm ref="formRef" :model="params" label-width="140">
+        <n-form ref="formRef" :model="params" label-width="140">
             <n-space>
                 <n-form-item
                     :label="$t('prompt_time')"
@@ -411,6 +423,6 @@ import { cloneDeep } from 'lodash-es';
                     </tr>
                 </tbody>
             </n-table>
-        </CustomForm>
+        </n-form>
     </n-card>
 </template>

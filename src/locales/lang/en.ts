@@ -1355,6 +1355,10 @@ const enlang = {
     Virtual_currency_protocol: 'Virtual currency protocol',
     Please_enter_the_virtual_currency_protocol: 'Please enter the virtual currency protocol',
     'Member_account_must_be_a_6-15-bit_letter_and_digital_combination': 'Member account must be a 6-15-bit letter and digital combination',
+    Basic_configuration_verification_failure: 'Basic configuration verification failure',
+    Rules_configuration_verification_failure: 'Rules configuration verification failure',
+    The_front_end_configuration_verification_failed: 'The front-end configuration verification failed',
+    Content_configuration_verification_failure: 'Content configuration verification failure',
 };
 
 export { enlang };
