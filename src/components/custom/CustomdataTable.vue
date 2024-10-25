@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import type { PaginationProps, DataTableInst } from 'naive-ui';
+    import type { DataTableInst, PaginationProps } from 'naive-ui';
 
     interface Props {
         pagination?: PaginationProps;

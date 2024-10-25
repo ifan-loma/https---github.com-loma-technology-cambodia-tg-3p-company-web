@@ -1,6 +1,7 @@
 <script lang="ts" setup>
     import { useCustomModal } from '@/hooks';
-import { type DataTableColumns } from 'naive-ui';
+    import { getExcelFromJson } from '@/utils';
+    import { type DataTableColumns } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -46,19 +47,20 @@ import { type DataTableColumns } from 'naive-ui';
         },
     ];
 
+    //游戏配置信息导出
+    const xlsxData = ref<any[]>([]);
     const downloadCsv = () => {
-        tableRef.value?.downloadCsv(props.curItemdetail.merchantName + t('game_configuration'));
-    };
+        props.curItemdetail.merchantGameVenueVos &&
+            props.curItemdetail.merchantGameVenueVos.forEach((item: any) => {
+                xlsxData.value.push({
+                    [t('access_games')]: item.gameVenueName as string,
+                    [t('agent_game') + '(%)']: item.rate as string,
+                    [t('washing_ratio') + '(%)']: item.gameRebate as string,
+                });
+            });
 
-    // const downloadInfo = () => {
-    //     const addInfoRes = {
-    //         merchantName: props.curItemdetail.merchantName,
-    //         merchantCode: props.curItemdetail.merchantCode,
-    //         merchantAccount: props.curItemdetail.merchantAccount,
-    //         currency: props.currencyList.find((item: any) => item.currencyId === props.curItemdetail.currencyId)?.currencyName,
-    //     };
-    //     emit('showInfo', addInfoRes);
-    // };
+        getExcelFromJson(xlsxData.value, props.curItemdetail.merchantName + t('game_configuration') + '.xlsx');
+    };
 </script>
 
 <template>
