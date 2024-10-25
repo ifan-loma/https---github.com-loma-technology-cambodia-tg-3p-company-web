@@ -1359,6 +1359,34 @@ const enlang = {
     Rules_configuration_verification_failure: 'Rules configuration verification failure',
     The_front_end_configuration_verification_failed: 'The front-end configuration verification failed',
     Content_configuration_verification_failure: 'Content configuration verification failure',
+    Formula_name: 'Formula name',
+    Formula_description: 'Formula description',
+    Edit_formula: 'Edit formula',
+    Click_the_following_field_name_and_mathematical_symbol_editing_calculation_formula:
+        'Click the following field name and mathematical symbol editing calculation formula. For example: (Field 1*Field 2)+(Field 3*Field 4)',
+    Commission_free_state: 'Commission-free state',
+    The_current_formula_is_not_established_please_check: 'The current formula is not established, please check',
+    The_formula_is_incorrect_and_cannot_end_with_the_operator: 'The formula is incorrect and cannot end with the operator',
+    The_formula_is_incorrect_and_cannot_start_with_the_operator: 'The formula is incorrect and cannot start with the operator',
+    The_formula_is_incorrect_and_there_is_an_empty_parentheses: 'The formula is incorrect, and there is an empty parentheses',
+    The_formula_is_incorrect_and_the_operational_symbol_cannot_be_continuous:
+        'The formula is incorrect, and the operational symbol cannot be continuous',
+    The_calculation_formula_cannot_be_empty: 'The calculation formula cannot be empty',
+    'The_formula_is_incorrect, "()"_is_missing': "The formula is incorrect, '()' is missing",
+    'The_formula_is_incorrect_the_right_side_of_(_cannot_be_a_operator':
+        "The formula is incorrect, the right side of the '(' right side can not be the operator",
+    'The_formula_is_incorrect_the_left_side_of_the_)_cannot_be_a_operator':
+        "The formula is incorrect, the left side of the ')' cannot be the operator",
+    'The_formula_is_incorrect_the_left_side_of_the_(_on_the_left_can_not_be_parameters':
+        "The formula is incorrect, the left side of the '(' on the left can not be parameters",
+    'The_formula_is_incorrect_the_right_side_of_)_cannot_be_parameters': "The formula is incorrect, the right side of ')' cannot be parameters",
+    Cannot_select_the_field_name_continuously: 'Cannot select the field name continuously',
+    'For_example_(Field_1*Field_2)+(Field_3*Field_4)': 'For example: (Field 1*Field 2)+(Field 3*Field 4)',
+    Expand_Hidden: 'Expand/Hide',
+    Field_name: 'Field name',
+    Operational_symbol: 'Operational symbol',
+    summary: 'Summary',
+    Brief_description: 'Brief description',
 };
 
 export { enlang };
