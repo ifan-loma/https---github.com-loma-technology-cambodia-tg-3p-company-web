@@ -17,11 +17,11 @@
     const STATUS_OPTION = [
         {
             label: t('enable'),
-            value: 1,
+            value: '1',
         },
         {
             label: t('disable'),
-            value: 0,
+            value: '0',
         },
     ];
 
@@ -56,9 +56,9 @@
             align: 'center',
             width: 120,
             render(row: any) {
-                return row.status ? (
+                return row.status !== null ? (
                     <NTag size="small" round type={row.status.toString() === '0' ? 'error' : 'success'}>
-                        {{ default: () => STATUS_OPTION.find(i => i.value === row.status)?.label }}
+                        {{ default: () => STATUS_OPTION.find(i => i.value.toString() === row.status.toString())?.label }}
                     </NTag>
                 ) : (
                     '-'
