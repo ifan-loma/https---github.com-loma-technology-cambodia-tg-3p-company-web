@@ -54,11 +54,6 @@
             align: 'center',
         },
         {
-            title: t('updater'),
-            key: 'updatedBy',
-            align: 'center',
-        },
-        {
             title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
