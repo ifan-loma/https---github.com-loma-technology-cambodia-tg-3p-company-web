@@ -1,8 +1,8 @@
 <script setup lang="tsx">
     import { getfindSmsChannelList } from '@/api';
-import { useCurrencyList, usePayerList } from '@/hooks';
-import { useUserStore } from '@/store';
-import { DataTableColumns } from 'naive-ui';
+    import { useCurrencyList, usePayerList } from '@/hooks';
+    import { useUserStore } from '@/store';
+    import { DataTableColumns } from 'naive-ui';
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
 
     const { currencyList } = useCurrencyList();
@@ -20,7 +20,7 @@ import { DataTableColumns } from 'naive-ui';
         }
     };
 
-    const columns: DataTableColumns= [
+    const columns: DataTableColumns = [
         {
             title: t('access_games'),
             key: 'gameVenueName',
@@ -110,6 +110,11 @@ import { DataTableColumns } from 'naive-ui';
                                         <span class="ml-4">
                                             {{ currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId)?.currencyName }}({{
                                                 currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId).symbol
+
+
+
+
+
                                             }})
                                         </span>
                                     </n-button>
@@ -128,7 +133,7 @@ import { DataTableColumns } from 'naive-ui';
                             <n-statistic :label="$t('third-party_payment')">
                                 <template #default>
                                     <div class="flex">
-                                        <div class="flex h-39 items-center" v-for="(item, index) in merchantInfo.providerIds" :key="index">
+                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.providerIds" :key="index">
                                             <n-tag type="primary" size="small">
                                                 {{ payerList.find((i: any) => i.id === item)?.payerName }}
                                             </n-tag>
@@ -141,7 +146,7 @@ import { DataTableColumns } from 'naive-ui';
                             <n-statistic :label="$t('sms_configuration')">
                                 <template #default>
                                     <div class="flex">
-                                        <div class="flex h-39 items-center" v-for="(item, index) in merchantInfo.smsChannel" :key="index">
+                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.smsChannel" :key="index">
                                             <n-tag type="primary" size="small">
                                                 {{ smsChannelList.find((i: any) => i.smsChannelId === item)?.name }}
                                             </n-tag>
@@ -156,7 +161,7 @@ import { DataTableColumns } from 'naive-ui';
                                     <div class="flex">
                                         <div class="flex h-39 items-center mr-8" v-for="(item, index) in merchantInfo.languageList" :key="index">
                                             <n-avatar :src="item.languageIcon" :size="18" round />
-                                            <span class="text-14">{{ item.languageName }}</span>
+                                            <span class="text-14 ml-4">{{ item.languageName }}</span>
                                         </div>
                                     </div>
                                 </template>
@@ -166,7 +171,7 @@ import { DataTableColumns } from 'naive-ui';
                             <n-statistic :label="$t('activity_configuration')">
                                 <template #default>
                                     <div class="flex">
-                                        <div class="flex h-39 items-center" v-for="(item, index) in merchantInfo.activities" :key="index">
+                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.activities" :key="index">
                                             <n-tag type="primary" size="small">
                                                 {{ item.activityName }}
                                             </n-tag>
