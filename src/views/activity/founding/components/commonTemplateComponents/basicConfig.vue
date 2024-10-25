@@ -312,7 +312,7 @@
                     </n-form-item-gi>
                 </n-grid>
             </div>
-            <n-grid :cols="24" :x-gap="12">
+            <n-grid :cols="24" :x-gap="12" v-if="params.activeType.toString() !== '2' && params.activeType.toString() !== '3'">
                 <n-form-item-gi :span="18" :label="$t('activity_period')">
                     <n-radio-group v-model:value="params.periodType" @update:value="resetDate">
                         <n-space>
