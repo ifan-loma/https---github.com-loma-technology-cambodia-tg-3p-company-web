@@ -283,7 +283,7 @@
     //重置恢复初始化
     const _handleReset = () => {
         handleReset();
-        params.value.venueCode = gameVenueList.value && gameVenueList.value[0].gameVenueCode;
+        params.value.venueCode = '';
         range.value = [getToday().startTime, getToday().endTime];
         params.value.dateStart = getToday().startDate;
         params.value.dateEnd = getToday().endDate;
@@ -310,10 +310,20 @@
     const gameVenueList = ref<any[]>([]);
 
     const getGameVenueCodeList = async () => {
+        gameVenueList.value = [];
         try {
             const { datas } = await queryMerchantGameCode();
-            gameVenueList.value = datas;
-            params.value.venueCode = datas && datas[0].gameVenueCode;
+            datas &&
+                datas.forEach((item: any) => {
+                    gameVenueList.value.push({
+                        gameVenueCode: item.gameVenueCode,
+                        gameVenueName: item.gameVenueCode,
+                    });
+                });
+            gameVenueList.value.unshift({
+                gameVenueCode: '',
+                gameVenueName: t('all'),
+            });
             getData();
         } catch (err) {
             console.error(err);
@@ -337,7 +347,7 @@
             <n-form-item :label="t('venue_name')" label-placement="left" :show-feedback="false">
                 <n-select
                     v-model:value="params.venueCode"
-                    label-field="gameVenueCode"
+                    label-field="gameVenueName"
                     value-field="gameVenueCode"
                     :options="gameVenueList"
                     class="w-160" />
