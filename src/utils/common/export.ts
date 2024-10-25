@@ -73,3 +73,20 @@ export function handleExport(content: any, customFileName: string) {
 export const getAssetsFile = (url: string) => {
     return new URL(`../../assets/images/${url}`, import.meta.url).href;
 };
+
+/**
+ * 导出 excel 文件
+ * @param array JSON 数组
+ * @param sheetName 第一张表名
+ * @param fileName 文件名
+ */
+export function getExcelFromJson(array: any[], fileName = 'example.xlsx', sheetName = 'sheet1'): void {
+    const jsonWorkSheet = utils.json_to_sheet(array);
+    const workBook: WorkBook = {
+        SheetNames: [sheetName],
+        Sheets: {
+            [sheetName]: jsonWorkSheet,
+        },
+    };
+    return writeFile(workBook, fileName);
+}
