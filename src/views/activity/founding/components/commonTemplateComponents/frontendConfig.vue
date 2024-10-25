@@ -152,7 +152,7 @@
                                 </n-tooltip>
                             </div>
                         </template>
-                        <Customupload ref="CustomuploadRef" v-model:src="item.appMainPic" @finish="finish" />
+                        <Customupload ref="CustomuploadRef" v-model:src="item.appMainPic" :aspectRatio="1 / 1" @finish="finish" />
                     </n-form-item-gi>
                     <n-form-item-gi
                         :rule="{
@@ -208,7 +208,7 @@
                                 </n-tooltip>
                             </div>
                         </template>
-                        <Customupload ref="CustomuploadRef" v-model:src="item.pcMainPic" @finish="finish" />
+                        <Customupload ref="CustomuploadRef" v-model:src="item.pcMainPic" :aspectRatio="1 / 1" @finish="finish" />
                     </n-form-item-gi>
                     <n-form-item-gi
                         :rule="{

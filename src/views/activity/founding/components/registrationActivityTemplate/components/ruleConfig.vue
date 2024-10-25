@@ -80,7 +80,7 @@
 <template>
     <n-card>
         <n-form ref="formRef" :model="params" :rules="rules">
-            <n-space>
+            <n-space items-center>
                 <n-form-item :label="$t('receiving_conditions')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>

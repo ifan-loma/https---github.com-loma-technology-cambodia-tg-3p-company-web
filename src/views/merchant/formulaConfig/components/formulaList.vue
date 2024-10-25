@@ -9,7 +9,7 @@
 
 <script lang="tsx" setup>
     import { TheIcon } from '@/components/custom';
-    import type { MenuOption, MenuInst } from 'naive-ui';
+    import type { MenuInst, MenuOption } from 'naive-ui';
 
     const menu = ref<MenuInst>();
 
@@ -32,7 +32,6 @@
                     newList.map(menu => ({
                         label: props.language === 'zh' ? menu.label : menu.label,
                         key: menu.value,
-                        // icon: () => (calculationType.iconApp ? <img src={calculationType.iconApp} class="max-w-30 h-30 pt-2" /> : null),
                     }));
             }
         },
