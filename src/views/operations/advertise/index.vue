@@ -141,7 +141,7 @@
             key: 'redirectTypeId',
             align: 'center',
             render(row) {
-                return redirectList.value.filter(item => item.id === row.redirectTypeId)[0]?.redirectTypeName || '-';
+                return row.isRedirect ? redirectList.value.filter(item => item.id === row.redirectTypeId)[0]?.redirectTypeName || '-' : '-';
             },
         },
         {
