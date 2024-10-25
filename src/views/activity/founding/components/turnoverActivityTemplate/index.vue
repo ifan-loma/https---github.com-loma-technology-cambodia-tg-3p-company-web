@@ -25,7 +25,7 @@
             mainTitleCns: [] as any,
             detailUrl: '',
             target: 0,
-            periodType: 0,
+            periodType: 1,
             activityTimeStart: '',
             activityTimeEnd: '',
             showDatetimeStart: '',
