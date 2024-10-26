@@ -10,6 +10,8 @@
     });
     const { t } = useI18n();
 
+    const isVenueCode = ref(false);
+
     const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
@@ -64,6 +66,9 @@
             title: t('Venues_Code'),
             key: 'venueCode',
             align: 'center',
+            render(row: any) {
+                return isVenueCode.value ? row.venueCode : '-';
+            },
         },
         {
             title: t('vip_level'),
@@ -266,6 +271,15 @@
         ];
     };
 
+    const _handleQuery = () => {
+        if (params.value.venueCode === '') {
+            isVenueCode.value = false;
+        } else {
+            isVenueCode.value = true;
+        }
+        handleQuery();
+    };
+
     //获取vip等级列表
     const levelList = ref<any[]>([]);
     const getVipLevelList = async () => {
@@ -284,6 +298,7 @@
     const _handleReset = () => {
         handleReset();
         params.value.venueCode = '';
+        isVenueCode.value = false;
         range.value = [getToday().startTime, getToday().endTime];
         params.value.dateStart = getToday().startDate;
         params.value.dateEnd = getToday().endDate;
@@ -365,7 +380,7 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
             </n-form-item>
-            <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="_handleQuery" :loading="searchLoading" v-auth="'query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
