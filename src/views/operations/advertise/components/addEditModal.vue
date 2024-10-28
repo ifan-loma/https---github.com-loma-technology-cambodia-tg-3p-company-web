@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { postSaveUpdateAd, postqueryactivitiesList } from '@/api';
-import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
+    import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
 
     interface Props {
         show: boolean;
@@ -132,7 +132,6 @@ import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } fr
         generateParams();
         await handleRedirectType(params.value.redirectTypeId);
         params.value.isRedirect = props.curItemdetail.isRedirect;
-        console.log(props.curItemdetail);
         params.value.redirectUrl = [1, 2].includes(params.value.redirectTypeId)
             ? Number(props.curItemdetail.redirectUrl)
             : props.curItemdetail.redirectUrl;
@@ -146,6 +145,7 @@ import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } fr
         params.value.redirectUrl = '';
         if (val === 1) {
             optionList.value = props.gameVenueList;
+            params.value.redirectUrl = optionList.value[0].value;
         } else if (val === 2) {
             setLoading(true);
             try {
@@ -154,8 +154,7 @@ import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } fr
                 optionList.value.forEach((item: any) => {
                     item.activeName = item.activityNames?.find((i: any) => i.language === locale.value).detail;
                 });
-
-                console.log(optionList.value);
+                params.value.redirectUrl = optionList.value[0].activeId;
             } finally {
                 setLoading(false);
             }
@@ -199,12 +198,12 @@ import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } fr
         });
     };
 
-    const radioChange = (val:any)=>{
-        params.value.addedTime = ''
-        params.value.removedTime = ''
-        range.value=null;
-        range_addedTime.value=null;
-    }
+    const radioChange = (val: any) => {
+        params.value.addedTime = '';
+        params.value.removedTime = '';
+        range.value = null;
+        range_addedTime.value = null;
+    };
     watch(
         () => props.show,
         o => {
@@ -230,7 +229,7 @@ import { useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } fr
                 <n-form-item :label="$t('Display_timeliness')" path="timeLimitType" required>
                     <n-radio-group v-model:value="params.timeLimitType" name="timeLimitType" @update:value="radioChange">
                         <n-space>
-                            <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value" >{{ item.label }}</n-radio>
+                            <n-radio :value="item.value" v-for="item in timeTypeList" :key="item.value">{{ item.label }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item>

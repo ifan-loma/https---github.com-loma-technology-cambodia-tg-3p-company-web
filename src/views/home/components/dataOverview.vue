@@ -349,7 +349,9 @@
             </div>
         </template>
         <n-grid cols="s:1 m:2 l:4" responsive="screen" :x-gap="16" :y-gap="16" class="p-15">
-            <n-grid-item v-for="item in cardData" :key="item.id">
+            <n-grid-item
+                v-for="(item, index) in selectBtnIndex === 1 ? cardData : cardData.filter(v => v.id !== 'onlineCount' && v.id !== 'onlineUnderCount')"
+                :key="index">
                 <n-card class="rounded-10" size="small">
                     <div class="flex justify-between">
                         <n-ellipsis style="max-width: 90%" :tooltip="false">
