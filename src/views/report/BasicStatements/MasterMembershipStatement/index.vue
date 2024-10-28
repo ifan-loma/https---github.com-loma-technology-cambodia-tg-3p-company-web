@@ -106,11 +106,19 @@
             sorter: true,
             render(row: any) {
                 return (
-                    <NButton text type={row.userWinLossAmount > 0 ? 'success' : 'error'}>
+                    <NButton text type={row.userWinLossAmount > 0 ? 'success' : row.userWinLossAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.userWinLossAmount,
                             icon: () => (
-                                <TheIcon icon={row.userWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                <TheIcon
+                                    icon={
+                                        row.userWinLossAmount > 0
+                                            ? 'ant-design:arrow-up-outlined'
+                                            : row.userWinLossAmount < 0
+                                            ? 'ant-design:arrow-down-outlined'
+                                            : ''
+                                    }
+                                />
                             ),
                         }}
                     </NButton>
