@@ -4,15 +4,15 @@ html {
 
 html,
 body {
-    width           : 100%;
-    height          : 100%;
-    overflow        : hidden;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     background-color: #f2f2f2;
-    font-family     : 'Encode Sans Condensed', sans-serif;
+    font-family: 'Encode Sans Condensed', sans-serif;
 }
 
 #app {
-    width : 100%;
+    width: 100%;
     height: 100%;
 }
 
@@ -23,35 +23,32 @@ body {
 }
 
 .fade-slide-enter-from {
-    opacity  : 0;
+    opacity: 0;
     transform: translateX(-30px);
 }
 
 .fade-slide-leave-to {
-    opacity  : 0;
+    opacity: 0;
     transform: translateX(30px);
 }
-
 
 .scale-enter-active,
 .scale-leave-active {
     transition: all 0.15s ease;
 }
 
-
 .scale-enter-from,
 .scale-leave-to {
-    opacity  : 0;
+    opacity: 0;
     transform: scale(0.98);
 }
-
 
 /* 自定义滚动条样式 */
 .cus-scroll {
     overflow: auto;
 
     &::-webkit-scrollbar {
-        width : 8;
+        width: 8;
         height: 8px;
     }
 }
@@ -60,7 +57,7 @@ body {
     overflow-x: auto;
 
     &::-webkit-scrollbar {
-        width : 0;
+        width: 0;
         height: 8px;
     }
 }
@@ -69,7 +66,7 @@ body {
     overflow-y: auto;
 
     &::-webkit-scrollbar {
-        width : 8px;
+        width: 8px;
         height: 0;
     }
 }
@@ -79,7 +76,7 @@ body {
 .cus-scroll-y {
     &::-webkit-scrollbar-thumb {
         background-color: transparent;
-        border-radius   : 4px;
+        border-radius: 4px;
     }
 
     &:hover {
@@ -101,21 +98,20 @@ body {
     font-size: 13px;
 }
 
-
 .n-data-table-tbody {
     .n-data-table-tr {
         &:nth-last-child(2).n-data-table-tr--summary {
             position: sticky;
-            bottom  : 44px;
-            z-index : 2;
-            height  : 44px;
+            bottom: 44px;
+            z-index: 2;
+            height: 44px;
         }
 
         &:nth-last-child(1).n-data-table-tr--summary {
             position: sticky;
-            bottom  : 0;
-            z-index : 2;
-            height  : 44px;
+            bottom: 0;
+            z-index: 2;
+            height: 44px;
         }
     }
 }
