@@ -146,17 +146,10 @@
                     <NButton text type={row.lossWinAmount > 0 ? 'success' : row.lossWinAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.lossWinAmount,
-                            icon: () => (
-                                <TheIcon
-                                    icon={
-                                        row.lossWinAmount > 0
-                                            ? 'ant-design:arrow-up-outlined'
-                                            : row.lossWinAmount < 0
-                                            ? 'ant-design:arrow-down-outlined'
-                                            : ''
-                                    }
-                                />
-                            ),
+                            icon: () =>
+                                row.lossWinAmount.toString() !== '0' ? (
+                                    <TheIcon icon={row.lossWinAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                ) : undefined,
                         }}
                     </NButton>
                 );

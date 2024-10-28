@@ -86,6 +86,7 @@
             title: t('number_of'),
             key: 'betCount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('betting_amount'),
@@ -109,17 +110,10 @@
                     <NButton text type={row.userWinLossAmount > 0 ? 'success' : row.userWinLossAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.userWinLossAmount,
-                            icon: () => (
-                                <TheIcon
-                                    icon={
-                                        row.userWinLossAmount > 0
-                                            ? 'ant-design:arrow-up-outlined'
-                                            : row.userWinLossAmount < 0
-                                            ? 'ant-design:arrow-down-outlined'
-                                            : ''
-                                    }
-                                />
-                            ),
+                            icon: () =>
+                                row.userWinLossAmount.toString() !== '0' ? (
+                                    <TheIcon icon={row.userWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                ) : undefined,
                         }}
                     </NButton>
                 );
@@ -135,25 +129,9 @@
             title: t('commission_for'),
             key: 'p2PCommissionAmount',
             align: 'center',
-        },
-        {
-            title: t('recharge_amount'),
-            key: 'rechargeAmount',
-            align: 'center',
             sorter: true,
         },
-        {
-            title: t('withdrawal_amount'),
-            key: 'withdrawalAmount',
-            align: 'center',
-            sorter: true,
-        },
-        {
-            title: t('bonus_'),
-            key: 'bonusAmount',
-            align: 'center',
-            sorter: true,
-        },
+
         {
             title: t('daily_reward'),
             key: 'dailyRewardAmount',
@@ -174,11 +152,7 @@
             key: 'rechargeRewardAmount',
             align: 'center',
         },
-        {
-            title: t('Free_lucky_turntable'),
-            key: 'freeRewardAmount',
-            align: 'center',
-        },
+
         {
             title: t('First_Starting_Active_Reward'),
             key: 'firstRewardAmount',
@@ -205,9 +179,32 @@
             align: 'center',
         },
         {
+            title: t('Free_lucky_turntable'),
+            key: 'freeRewardAmount',
+            align: 'center',
+        },
+        {
             title: t('Super_lucky_turntable'),
             key: 'superRewardAmount',
             align: 'center',
+        },
+        {
+            title: t('recharge_amount'),
+            key: 'rechargeAmount',
+            align: 'center',
+            sorter: true,
+        },
+        {
+            title: t('withdrawal_amount'),
+            key: 'withdrawalAmount',
+            align: 'center',
+            sorter: true,
+        },
+        {
+            title: t('bonus_'),
+            key: 'bonusAmount',
+            align: 'center',
+            sorter: true,
         },
     ];
 
