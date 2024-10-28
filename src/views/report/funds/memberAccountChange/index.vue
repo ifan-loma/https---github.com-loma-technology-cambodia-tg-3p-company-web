@@ -65,13 +65,10 @@
                         <NButton text type={row.amount > 0 ? 'success' : row.amount < 0 ? 'error' : ''}>
                             {{
                                 default: () => row.amount,
-                                icon: () => (
-                                    <TheIcon
-                                        icon={
-                                            row.amount > 0 ? 'ant-design:arrow-up-outlined' : row.amount < 0 ? 'ant-design:arrow-down-outlined' : ''
-                                        }
-                                    />
-                                ),
+                                icon: () =>
+                                    row.amount.toString() !== '0' ? (
+                                        <TheIcon icon={row.amount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                    ) : undefined,
                             }}
                         </NButton>
                     );

@@ -92,17 +92,10 @@
                     <NButton text type={row.betWinLossAmount > 0 ? 'success' : row.betWinLossAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.betWinLossAmount,
-                            icon: () => (
-                                <TheIcon
-                                    icon={
-                                        row.betWinLossAmount > 0
-                                            ? 'ant-design:arrow-up-outlined'
-                                            : row.betWinLossAmount < 0
-                                            ? 'ant-design:arrow-down-outlined'
-                                            : ''
-                                    }
-                                />
-                            ),
+                            icon: () =>
+                                row.betWinLossAmount.toString() !== '0' ? (
+                                    <TheIcon icon={row.betWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                ) : undefined,
                         }}
                     </NButton>
                 );
@@ -117,13 +110,10 @@
                     <NButton text type={row.netAmount > 0 ? 'success' : row.netAmount < 0 ? 'error' : ''}>
                         {{
                             default: () => row.netAmount,
-                            icon: () => (
-                                <TheIcon
-                                    icon={
-                                        row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : row.netAmount < 0 ? 'ant-design:arrow-down-outlined' : ''
-                                    }
-                                />
-                            ),
+                            icon: () =>
+                                row.netAmount.toString() !== '0' ? (
+                                    <TheIcon icon={row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                ) : undefined,
                         }}
                     </NButton>
                 );
