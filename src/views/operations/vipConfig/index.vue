@@ -81,35 +81,35 @@
                     );
                 },
             },
-            {
-                key: 'depositsPromotion',
-                title: t('promotion_cumulative'),
-                align: 'center',
-                width: 120,
-                render(row: any) {
-                    return <NInputNumber show-button={false} min={0} v-model:value={row.depositsPromotion} />;
-                },
-            },
-            {
-                key: 'depositsPromotionVisibility',
-                title: t('display_switch'),
-                align: 'center',
-                width: 120,
-                render(rowData: any) {
-                    return (
-                        <NSpace justify="center">
-                            <NSwitch
-                                checked-value={1}
-                                unchecked-value={0}
-                                value={rowData.depositsPromotionVisibility}
-                                loading={rowData.loading2}
-                                onUpdateValue={() => handleUpdateValue(rowData, 'depositsPromotionVisibility', 2)}>
-                                {{ checked: () => t('open'), unchecked: () => t('close') }}
-                            </NSwitch>
-                        </NSpace>
-                    );
-                },
-            },
+            // {
+            //     key: 'depositsPromotion',
+            //     title: t('promotion_cumulative'),
+            //     align: 'center',
+            //     width: 120,
+            //     render(row: any) {
+            //         return <NInputNumber show-button={false} min={0} v-model:value={row.depositsPromotion} />;
+            //     },
+            // },
+            // {
+            //     key: 'depositsPromotionVisibility',
+            //     title: t('display_switch'),
+            //     align: 'center',
+            //     width: 120,
+            //     render(rowData: any) {
+            //         return (
+            //             <NSpace justify="center">
+            //                 <NSwitch
+            //                     checked-value={1}
+            //                     unchecked-value={0}
+            //                     value={rowData.depositsPromotionVisibility}
+            //                     loading={rowData.loading2}
+            //                     onUpdateValue={() => handleUpdateValue(rowData, 'depositsPromotionVisibility', 2)}>
+            //                     {{ checked: () => t('open'), unchecked: () => t('close') }}
+            //                 </NSwitch>
+            //             </NSpace>
+            //         );
+            //     },
+            // },
             {
                 key: 'flowRelegation',
                 title: t('retention_valid'),
