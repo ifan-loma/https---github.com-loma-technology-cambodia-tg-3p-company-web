@@ -19,6 +19,8 @@
         vipLevel: '',
         venueCode: '',
         memberAccount: '',
+        orderField: '', //排序字段-(betAmount betEffectiveAmount userWinLossAmount washAmount rechargeAmount withdrawalAmount bonusAmount)
+        orderType: '', //排序类型 1-降序 0-升序
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
     });
@@ -95,11 +97,13 @@
             title: t('valid_betting'),
             key: 'betEffectiveAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('user_wins'),
             key: 'userWinLossAmount',
             align: 'center',
+            sorter: true,
             render(row: any) {
                 return (
                     <NButton text type={row.userWinLossAmount > 0 ? 'success' : 'error'}>
@@ -128,16 +132,19 @@
             title: t('recharge_amount'),
             key: 'rechargeAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('withdrawal_amount'),
             key: 'withdrawalAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('bonus_'),
             key: 'bonusAmount',
             align: 'center',
+            sorter: true,
         },
         {
             title: t('daily_reward'),
