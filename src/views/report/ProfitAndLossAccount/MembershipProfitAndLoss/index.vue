@@ -160,11 +160,11 @@
             key: 'backAmount',
             align: 'center',
         },
-        {
-            title: t('other_adjustments'),
-            key: 'otherAmount',
-            align: 'center',
-        },
+        // {
+        //     title: t('other_adjustments'),
+        //     key: 'otherAmount',
+        //     align: 'center',
+        // },
         {
             title: t('net_profit'),
             key: 'netAmount',

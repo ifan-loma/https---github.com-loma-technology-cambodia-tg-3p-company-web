@@ -48,21 +48,21 @@
             key: 'dateTimeDay',
             align: 'center',
         },
-        {
-            title: t('total_discounts'),
-            key: 'discountAmount',
-            align: 'center',
-        },
+        // {
+        //     title: t('total_discounts'),
+        //     key: 'discountAmount',
+        //     align: 'center',
+        // },
         {
             title: t('total_rebate'),
             key: 'backAmount',
             align: 'center',
         },
-        {
-            title: t('other_adjustments'),
-            key: 'otherAmount',
-            align: 'center',
-        },
+        // {
+        //     title: t('other_adjustments'),
+        //     key: 'otherAmount',
+        //     align: 'center',
+        // },
         {
             title: t('number_of_bettors'),
             key: 'betCount',
