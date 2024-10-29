@@ -27,19 +27,6 @@
         tableRef.value?.downloadCsv({ fileName: name });
     };
 
-    watch(
-        () => props.loading,
-        n => {
-            if (!n) {
-                nextTick(() => {
-                    tableRef.value?.scrollTo({
-                        top: 0,
-                    });
-                });
-            }
-        },
-    );
-
     defineExpose({
         downloadCsv,
     });

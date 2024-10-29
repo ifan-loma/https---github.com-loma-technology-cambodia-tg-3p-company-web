@@ -137,11 +137,11 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.betWinLossAmount) > 0 ? 'green' : 'red',
+                                color: Number(subtotal.value.betWinLossAmount) > 0 ? 'green' : 'red',
                                 fontWeight: 'bold',
                             },
                         },
-                        total.value.betWinLossAmount,
+                        subtotal.value.betWinLossAmount,
                     ),
                 },
                 netAmount: {
@@ -149,11 +149,11 @@
                         'span',
                         {
                             style: {
-                                color: Number(total.value.netAmount) > 0 ? 'green' : Number(total.value.netAmount) < 0 ? 'red' : '',
+                                color: Number(subtotal.value.netAmount) > 0 ? 'green' : Number(subtotal.value.netAmount) < 0 ? 'red' : '',
                                 fontWeight: 'bold',
                             },
                         },
-                        total.value.netAmount,
+                        subtotal.value.netAmount,
                     ),
                 },
             },

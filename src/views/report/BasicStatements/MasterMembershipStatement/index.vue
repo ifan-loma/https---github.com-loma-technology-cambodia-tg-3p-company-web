@@ -300,7 +300,7 @@
             const { datas } = await getVipManageconfig();
             levelList.value = datas.configurations;
             levelList.value.unshift({
-                id: '',
+                vipLevel: '',
                 vipLevelName: t('all'),
             });
         } catch (error) {}
@@ -380,7 +380,7 @@
                     class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="id" class="w-160" />
+                <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="vipLevel" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
