@@ -307,7 +307,7 @@ const zhlang = {
     add_deposit: '新增存款通道',
     reset_login: '重置登录密码',
     third_party: '三方用户名',
-    prize_claim: '领奖条件',
+    prize_claim: '参与条件',
     level_after: '调整后等级',
     deposit_and: '存取款',
     agent_login: '代理登录信息',
