@@ -143,12 +143,14 @@
             width: 140,
             render(row: any) {
                 return (
-                    <NButton text type={row.lossWinAmount > 0 ? 'success' : row.lossWinAmount < 0 ? 'error' : ''}>
+                    <NButton text type={Number(row.lossWinAmount) > 0 ? 'success' : Number(row.lossWinAmount) < 0 ? 'error' : ''}>
                         {{
                             default: () => row.lossWinAmount,
                             icon: () =>
-                                row.lossWinAmount.toString() !== '0' ? (
-                                    <TheIcon icon={row.lossWinAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                Number(row.lossWinAmount) !== 0 ? (
+                                    <TheIcon
+                                        icon={Number(row.lossWinAmount) > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'}
+                                    />
                                 ) : undefined,
                         }}
                     </NButton>

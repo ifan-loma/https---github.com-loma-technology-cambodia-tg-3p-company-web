@@ -5,7 +5,7 @@
 </script>
 <script lang="tsx" setup>
     import { getfindAllContact, getfindAllUserDevices } from '@/api';
-    import { IconButton, TheIcon } from '@/components/custom/index';
+    import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { addressBook } from './component';
@@ -34,7 +34,11 @@
     const handleShowModal = async (row: Request_API.userDeviceLogRes) => {
         row.loading = true;
         try {
-            const { datas } = await getfindAllContact(row.deviceId);
+            const { datas } = await getfindAllContact({
+                params: {
+                    deviceId: row.deviceId,
+                },
+            });
             curItemList.value = datas.data ?? [];
             showModel.value = true;
         } finally {
@@ -81,14 +85,9 @@
             render(row) {
                 return (
                     <NSpace justify="center">
-                        <IconButton
-                            text={t('contacts')}
-                            icon="ant-design:book-twotone"
-                            type="primary"
-                            loading={row.loading}
-                            onClick={() => handleShowModal(row)}
-                            auth="detail"
-                        />
+                        <NButton type="primary" text loading={row.loading} onClick={() => handleShowModal(row)} auth="detail">
+                            {{ default: () => t('contacts'), icon: () => <TheIcon icon="weui:mobile-contacts-filled"></TheIcon> }}
+                        </NButton>
                     </NSpace>
                 );
             },

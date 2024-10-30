@@ -62,12 +62,12 @@
                 width: 160,
                 render(row: any) {
                     return (
-                        <NButton text type={row.amount > 0 ? 'success' : row.amount < 0 ? 'error' : ''}>
+                        <NButton text type={Number(row.amount) > 0 ? 'success' : Number(row.amount) < 0 ? 'error' : ''}>
                             {{
                                 default: () => row.amount,
                                 icon: () =>
-                                    row.amount.toString() !== '0' ? (
-                                        <TheIcon icon={row.amount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                    Number(row.amount) !== 0 ? (
+                                        <TheIcon icon={Number(row.amount) > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
                                     ) : undefined,
                             }}
                         </NButton>
