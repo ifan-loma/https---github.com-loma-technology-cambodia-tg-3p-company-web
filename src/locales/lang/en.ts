@@ -1270,7 +1270,6 @@ const enlang = {
     Add_Sub_merchant: 'Add Sub-merchant',
     Edit_Sub_merchant: 'Edit Sub-merchant',
     Restricted_level: 'Restricted level',
-    logout: 'LoginOut',
     confirm_logout: 'This operation will exit the system, whether to continue',
     amount_cannot_empty: 'The amount cannot be empty',
     turnover_multiplier_empty: 'The coding ratio cannot be empty',
@@ -1387,6 +1386,7 @@ const enlang = {
     Operational_symbol: 'Operational symbol',
     summary: 'Summary',
     Brief_description: 'Brief description',
+    Empty_Clear: 'Clear',
 };
 
 export { enlang };

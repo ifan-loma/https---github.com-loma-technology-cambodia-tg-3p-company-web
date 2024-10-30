@@ -2,6 +2,7 @@
     import { getCalculationFormulaTableMapper, queryOperatorField, queryOperatorSymbols } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     import editModal from './components/edit/index.vue';
 
@@ -108,12 +109,13 @@
     ];
 
     const replaceCalculationFormulaname = (row: any) => {
-        if (row.calculationFormula !== null) {
+        let calculationFormula = cloneDeep(row.calculationFormula);
+        if (calculationFormula !== null) {
             operatorFieldList.value.forEach((item: any) => {
-                row.calculationFormula = row.calculationFormula.replaceAll(item.countCode, item.countName);
+                calculationFormula = calculationFormula.replaceAll(item.countCode, item.countName);
             });
         }
-        return row.calculationFormula;
+        return calculationFormula;
     };
 
     //查询运算字段

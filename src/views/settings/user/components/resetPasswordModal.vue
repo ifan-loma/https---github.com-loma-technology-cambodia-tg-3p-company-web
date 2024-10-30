@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+    import { changePasswordByAdmin } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import type { FormItemRule, FormRules } from 'naive-ui';
-    import { useCustomModal, useCustomForm, useParams } from '@/hooks';
-    import { putresetPassword } from '@/api';
 
     interface Props {
         show: boolean;
@@ -52,7 +52,7 @@
     const _resetPassword = async () => {
         setModalLoading(true);
         try {
-            await putresetPassword({
+            await changePasswordByAdmin({
                 params: {
                     id: props.curItemdetail.id,
                     newPassword: params.value.newPassword,

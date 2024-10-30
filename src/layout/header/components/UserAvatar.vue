@@ -18,7 +18,7 @@
             icon: renderIcon('ant-design:security-scan-outlined', { size: 18 }),
         },
         {
-            label: t('logout'),
+            label: t('log_out'),
             key: 'logout',
             icon: renderIcon('ant-design:login-outlined', { size: 18 }),
         },
