@@ -40,3 +40,9 @@ export const putresetPassword = makeRequest<null, Request_API.ResetPasswordParam
     url: PREFIX + 'users/resetPassword',
     method: 'put',
 });
+
+//管理员更改用户密码 - Change User Password
+export const changePasswordByAdmin = makeRequest({
+    url: PREFIX + 'users/changePasswordByAdmin',
+    method: 'put',
+});
