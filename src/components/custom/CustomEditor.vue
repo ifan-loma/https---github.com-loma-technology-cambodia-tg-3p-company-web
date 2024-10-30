@@ -1,16 +1,15 @@
 <script setup lang="tsx">
     import { useUserStore } from '@/store';
-    import { Editor, Toolbar } from '@wangeditor/editor-for-vue';
-    import { i18nChangeLanguage  } from '@wangeditor/editor'
-    import '@wangeditor/editor/dist/css/style.css';
-    import { onBeforeUnmount, ref, shallowRef } from 'vue';
+    import { i18nChangeLanguage } from '@wangeditor-next/editor';
+    import { Editor, Toolbar } from '@wangeditor-next/editor-for-vue';
+    import '@wangeditor-next/editor/dist/css/style.css'; // 引入 css
 
     const userStore = useUserStore();
     defineOptions({
         name: 'picUpload',
     });
-    
-    const { t,locale } = useI18n();
+
+    const { t, locale } = useI18n();
 
     const props = defineProps<{
         richData: string | null;
@@ -151,12 +150,11 @@
         () => props.richData,
         o => {
             valueHtml.value = props.richData === null ? '' : props.richData;
-            
         },
     );
 
     onMounted(() => {
-        locale.value==="zh-CN"?i18nChangeLanguage('zh-CN'):i18nChangeLanguage('en')
+        locale.value === 'zh-CN' ? i18nChangeLanguage('zh-CN') : i18nChangeLanguage('en');
         nextTick(() => {
             valueHtml.value = props.richData === null ? '' : props.richData;
         });
@@ -183,12 +181,14 @@
 <template>
     <n-spin :show="spinShow" class="border-1 border-solid border-#ccc">
         <Toolbar :editor="editorRef" :defaultConfig="toolbarConfig" :mode="mode" style="border-bottom: 1px solid #ccc" />
-        <Editor
-            v-model="valueHtml"
-            :defaultConfig="editorConfig"
-            :mode="mode"
-            style="height: 500px; overflow-y: hidden"
-            @onCreated="handleCreated"
-            @onChange="handleChange" />
+        <n-message-provider>
+            <Editor
+                v-model="valueHtml"
+                :defaultConfig="editorConfig"
+                :mode="mode"
+                style="height: 500px; overflow-y: hidden"
+                @onCreated="handleCreated"
+                @onChange="handleChange" />
+        </n-message-provider>
     </n-spin>
 </template>
