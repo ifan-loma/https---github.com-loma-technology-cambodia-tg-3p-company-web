@@ -1378,6 +1378,7 @@ const zhlang = {
     Operational_symbol: '运算符号',
     summary: '摘要',
     Brief_description: '简短描述',
+    Empty_Clear: '清空',
 };
 
 export { zhlang };

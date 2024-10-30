@@ -1386,6 +1386,7 @@ const enlang = {
     Operational_symbol: 'Operational symbol',
     summary: 'Summary',
     Brief_description: 'Brief description',
+    Empty_Clear: 'Clear',
 };
 
 export { enlang };

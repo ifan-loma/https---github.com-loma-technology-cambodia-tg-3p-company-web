@@ -148,7 +148,7 @@
 
     const isDouble = ref(false);
     const chooseField = (item: any) => {
-        if (isDouble.value) {
+        if (params.value.calculationFormula && isDouble.value) {
             window.$notification?.error({ title: t('Cannot_select_the_field_name_continuously'), duration: 1000 });
             return;
         }
@@ -208,12 +208,21 @@
                         </div>
                     </template>
                     <div class="w-100%">
-                        <n-input
-                            v-model:value="params.calculationName"
-                            :placeholder="$t('Click_the_following_field_name_and_mathematical_symbol_editing_calculation_formula')"
-                            readonly
-                            clearable
-                            :on-clear="ClearInput" />
+                        <n-input-group>
+                            <n-input
+                                v-model:value="params.calculationName"
+                                :placeholder="$t('Click_the_following_field_name_and_mathematical_symbol_editing_calculation_formula')"
+                                readonly
+                                clearable
+                                :on-clear="ClearInput" />
+                            <n-button type="error" icon="clear" @click="ClearInput">
+                                <template #icon>
+                                    <TheIcon icon="ant-design:clear-outlined"></TheIcon>
+                                </template>
+                                {{ $t('Empty_Clear') }}
+                            </n-button>
+                        </n-input-group>
+
                         <n-collapse display-directive="show" arrow-placement="right" class="mt-12">
                             <n-collapse-item :title="$t('Expand_Hidden')">
                                 <n-grid x-gap="10" :cols="2">
