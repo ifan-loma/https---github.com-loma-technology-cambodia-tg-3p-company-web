@@ -31,7 +31,7 @@
         activityNumber: '',
         activityNames: [] as any,
         mainTitleCns: [] as any,
-        detailUrl: '',
+        // detailUrl: '',
         target: 0,
         periodType: 0,
         activityTimeStart: '',
@@ -48,7 +48,7 @@
     const formRef = ref<any>(null);
     const rules = computed<FormRules>(() => {
         return {
-            detailUrl: [{ required: true, message: t('please_enter_the_detail'), trigger: ['blur', 'input'] }],
+            // detailUrl: [{ required: true, message: t('please_enter_the_detail'), trigger: ['blur', 'input'] }],
             mainTitleCn: [{ required: true, message: t('please_enter_the_main'), trigger: ['blur', 'input'] }],
             showDatetimeStart: [{ required: true, message: t('please_enter_the_display'), trigger: ['blur', 'input'], type: 'date' }],
             activityTimeStart: [{ required: true, message: t('please_enter_the_event'), trigger: ['blur', 'input'], type: 'date' }],
@@ -255,11 +255,11 @@
                 </n-grid>
             </n-card>
 
-            <n-grid :cols="24" :x-gap="12">
+            <!-- <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="18" :label="$t('detail_page')" :required="true" path="detailUrl">
                     <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
-            </n-grid>
+            </n-grid> -->
             <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
                 <n-form-item-gi :span="18" :label="$t('display_device')" :required="true" path="showDevice">
                     <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('select_all') }}</n-checkbox>
