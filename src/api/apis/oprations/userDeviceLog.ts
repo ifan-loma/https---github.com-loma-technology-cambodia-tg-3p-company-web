@@ -2,14 +2,14 @@ import makeRequest from '../../request';
 
 const PREFIX = '/merchant-backend-center/';
 
-export const getfindAllUserDevices = makeRequest<Request_API.merchantListRes, Request_API.roleResultParams>({
+//登入設備列表 Login Device Listing
+export const getfindAllUserDevices = makeRequest({
     url: PREFIX + 'login/device/findAll',
     method: 'get',
 });
 
-export const getfindAllContact = (deviceid: string) => {
-    return makeRequest<Request_API.pageType<Request_API.addMerchantRes[]>>({
-        url: PREFIX + `login/device/findAllContact/${deviceid}`,
-        method: 'get',
-    })();
-};
+//登入 設備聯絡人列表 Login Device contact Listing
+export const getfindAllContact = makeRequest({
+    url: PREFIX + 'login/device/findAllContact',
+    method: 'get',
+});

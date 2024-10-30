@@ -308,7 +308,7 @@ const enlang = {
     add_deposit: 'Add Deposit Channel',
     reset_login: 'Reset Login Password',
     third_party: 'Third Party Username',
-    prize_claim: 'Prize Claim Conditions',
+    prize_claim: 'Participation conditions',
     level_after: 'Level after adjustment',
     deposit_and: 'Deposit and withdrawal',
     agent_login: 'Agent login information',

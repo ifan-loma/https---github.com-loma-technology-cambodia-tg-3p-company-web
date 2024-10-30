@@ -86,12 +86,14 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.totalLossWinAmount > 0 ? 'success' : row.totalLossWinAmount < 0 ? 'error' : ''}>
+                    <NButton text type={Number(row.totalLossWinAmount) > 0 ? 'success' : Number(row.totalLossWinAmount) < 0 ? 'error' : ''}>
                         {{
                             default: () => row.totalLossWinAmount,
                             icon: () =>
-                                row.totalLossWinAmount.toString() !== '0' ? (
-                                    <TheIcon icon={row.totalLossWinAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                Number(row.totalLossWinAmount) !== 0 ? (
+                                    <TheIcon
+                                        icon={Number(row.totalLossWinAmount) > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'}
+                                    />
                                 ) : undefined,
                         }}
                     </NButton>

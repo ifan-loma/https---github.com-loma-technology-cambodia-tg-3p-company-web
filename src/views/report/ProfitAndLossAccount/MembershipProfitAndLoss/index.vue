@@ -136,12 +136,14 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.betWinLossAmount > 0 ? 'success' : row.betWinLossAmount < 0 ? 'error' : ''}>
+                    <NButton text type={Number(row.betWinLossAmount) > 0 ? 'success' : Number(row.betWinLossAmount) < 0 ? 'error' : ''}>
                         {{
                             default: () => row.betWinLossAmount,
                             icon: () =>
-                                row.betWinLossAmount.toString() !== '0' ? (
-                                    <TheIcon icon={row.betWinLossAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                Number(row.betWinLossAmount) !== 0 ? (
+                                    <TheIcon
+                                        icon={Number(row.betWinLossAmount) > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'}
+                                    />
                                 ) : undefined,
                         }}
                     </NButton>
@@ -164,12 +166,12 @@
             align: 'center',
             render(row: any) {
                 return (
-                    <NButton text type={row.netAmount > 0 ? 'success' : row.netAmount < 0 ? 'error' : ''}>
+                    <NButton text type={Number(row.netAmount) > 0 ? 'success' : Number(row.netAmount) < 0 ? 'error' : ''}>
                         {{
                             default: () => row.netAmount,
                             icon: () =>
-                                row.netAmount.toString() !== '0' ? (
-                                    <TheIcon icon={row.netAmount > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
+                                Number(row.netAmount) !== 0 ? (
+                                    <TheIcon icon={Number(row.netAmount) > 0 ? 'ant-design:arrow-up-outlined' : 'ant-design:arrow-down-outlined'} />
                                 ) : undefined,
                         }}
                     </NButton>
