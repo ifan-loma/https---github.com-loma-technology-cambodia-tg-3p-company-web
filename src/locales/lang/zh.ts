@@ -1267,7 +1267,6 @@ const zhlang = {
     Add_Sub_merchant: '新增子商户',
     Edit_Sub_merchant: '编辑子商户',
     Restricted_level: '限制层级',
-    logout: '退出系统',
     confirm_logout: '此操作将退出系统，是否继续',
     amount_cannot_empty: '金额不能为空',
     turnover_multiplier_empty: '打码倍率不能为空',

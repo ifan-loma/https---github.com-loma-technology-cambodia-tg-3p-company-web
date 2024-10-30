@@ -33,7 +33,7 @@
         setLoading(true);
         try {
             await postsaveapplicationSetting('RECHARGE_VOUCHER_CONFIG')({ params: params.value });
-            window.$notification?.success({ title: t('add_whitelist'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
         } finally {
             setLoading(false);
