@@ -352,9 +352,10 @@
             </n-space>
 
             <n-form-item :label="$t('red_envelope_rain')" :show-feedback="false" required>
-                <n-space justify="vertical">
+                <n-space justify="vertical" :size="[0, 0]">
                     <n-input-group v-for="(item, index) in params.redPackRainTimes" :key="index">
                         <n-form-item
+                            class="block"
                             :path="`redPackRainTimes.${index}.dataStr`"
                             :rule="{
                                 required: true,
@@ -369,6 +370,7 @@
                                 class="w-160" />
                         </n-form-item>
                         <n-form-item
+                            class="block"
                             :path="`redPackRainTimes.${index}.times`"
                             :rule="{
                                 type: 'array',
