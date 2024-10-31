@@ -1387,6 +1387,16 @@ const enlang = {
     summary: 'Summary',
     Brief_description: 'Brief description',
     Empty_Clear: 'Clear',
+    First_deposit_activity_discount_amount: 'First deposit activity discount amount',
+    Number_of_preferential_collections_for_the_first_deposit_activity: 'Number of preferential collections for the first deposit activity',
+    Concession_amount_of_competition_activities: 'Concession amount of competition activities',
+    Number_of_preferential_collection_of_competition_activities: 'Number of preferential collection of competition activities',
+    Flowing_activity_discount_amount: 'Flowing activity discount amount',
+    Flowing_activity_discounts_receive_number: 'Flowing activity discounts receive number',
+    Red_envelope_rain_activity_discount_amount: 'Red envelope rain activity discount amount',
+    Red_envelope_rain_activities_discounts: 'Red envelope rain activities discounts',
+    Invite_activity_discount_amount: 'Invite activity discount amount',
+    Invite_activities_to_receive_preferential_number: 'Invite activities to receive preferential number',
 };
 
 export { enlang };

@@ -93,10 +93,10 @@
             <span class="mr-8">{{ $t('turnover_multiplier_') }}:</span>
             <span>{{ resData.codingRatio ?? '-' }}</span>
         </n-gi>
-        <n-gi>
+        <!-- <n-gi>
             <span class="mr-8">{{ $t('deposit_Limit') }}:</span>
             <span>{{ resData.depositLimit ?? '-' }}</span>
-        </n-gi>
+        </n-gi> -->
         <n-gi>
             <span class="mr-8">{{ $t('VIP_real_time_grade_flow_amount') }}:</span>
             <span>{{ resData.vipIntegral ?? '-' }}</span>
