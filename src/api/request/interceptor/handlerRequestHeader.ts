@@ -22,7 +22,7 @@ const handlerRequestHeader = {
                 config.params = null;
             }
 
-            if (config.method === 'post') {
+            if (config.method === 'post' && config.data) {
                 config.data = {
                     data: encryptLargeData(JSON.stringify(config.data)),
                 };
