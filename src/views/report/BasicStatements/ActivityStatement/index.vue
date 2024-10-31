@@ -44,6 +44,7 @@
             title: t('time'),
             key: 'dateTimeDay',
             align: 'center',
+            fixed: 'left',
         },
         {
             title: t('total_discounts'),
@@ -62,6 +63,7 @@
             },
             key: 'benefitsMemberCount',
             align: 'center',
+            width: 240,
             render(row) {
                 return (
                     <div>
@@ -84,6 +86,8 @@
             },
             key: 'promotionMemberCount',
             align: 'center',
+
+            width: 240,
             render(row) {
                 return (
                     <div>
@@ -106,6 +110,7 @@
             },
             key: 'registerMemberCount',
             align: 'center',
+            width: 240,
             render(row) {
                 return (
                     <div>
@@ -128,6 +133,7 @@
             },
             key: 'rechargeMemberCount',
             align: 'center',
+            width: 240,
             render(row) {
                 return (
                     <div>
@@ -150,6 +156,7 @@
             },
             key: 'freeMemberCount',
             align: 'center',
+            width: 240,
             render(row) {
                 return (
                     <div>
@@ -172,12 +179,128 @@
             },
             key: 'supperMemberCount',
             align: 'center',
+            width: 240,
             render(row) {
                 return (
                     <div>
                         {row.supperDiscountsAmount}
                         <br />
                         {row.supperMemberCount}
+                    </div>
+                );
+            },
+        },
+        {
+            title() {
+                return (
+                    <div>
+                        {t('First_deposit_activity_discount_amount')}
+                        <br />
+                        {t('Number_of_preferential_collections_for_the_first_deposit_activity')}
+                    </div>
+                );
+            },
+            key: 'firstDepositAmount',
+            align: 'center',
+            width: 240,
+            render(row) {
+                return (
+                    <div>
+                        {row.firstDepositAmount}
+                        <br />
+                        {row.firstDepositMemberCount}
+                    </div>
+                );
+            },
+        },
+        {
+            title() {
+                return (
+                    <div>
+                        {t('Concession_amount_of_competition_activities')}
+                        <br />
+                        {t('Number_of_preferential_collection_of_competition_activities')}
+                    </div>
+                );
+            },
+            key: 'contestAmount',
+            align: 'center',
+            width: 240,
+            render(row) {
+                return (
+                    <div>
+                        {row.contestAmount}
+                        <br />
+                        {row.contestMemberCount}
+                    </div>
+                );
+            },
+        },
+        {
+            title() {
+                return (
+                    <div>
+                        {t('Flowing_activity_discount_amount')}
+                        <br />
+                        {t('Flowing_activity_discounts_receive_number')}
+                    </div>
+                );
+            },
+            key: 'runningWaterAmount',
+            align: 'center',
+            width: 240,
+            render(row) {
+                return (
+                    <div>
+                        {row.runningWaterAmount}
+                        <br />
+                        {row.runningWaterMemberCount}
+                    </div>
+                );
+            },
+        },
+        {
+            title() {
+                return (
+                    <div>
+                        {t('Red_envelope_rain_activity_discount_amount')}
+                        <br />
+                        {t('Red_envelope_rain_activities_discounts')}
+                    </div>
+                );
+            },
+            key: 'redEnvelopeAmount',
+            align: 'center',
+            width: 240,
+            render(row) {
+                return (
+                    <div>
+                        {row.redEnvelopeAmount}
+                        <br />
+                        {row.redEnvelopeMemberCount}
+                    </div>
+                );
+            },
+        },
+        {
+            title() {
+                return (
+                    <div>
+                        {t('Invite_activity_discount_amount')}
+                        <br />
+                        {t('Invite_activities_to_receive_preferential_number')}
+                    </div>
+                );
+            },
+            key: 'inviteAmount',
+            align: 'center',
+            width: 240,
+            render(row) {
+                return (
+                    <div>
+                        {row.inviteAmount}
+                        <br />
+                        {row.inviteMemberCount}
                     </div>
                 );
             },
@@ -195,6 +318,11 @@
                 rechargeMemberCount: { value: h('span', total.value.rechargeDiscountsAmount) },
                 freeMemberCount: { value: h('span', total.value.freeDiscountsAmount) },
                 supperMemberCount: { value: h('span', total.value.supperDiscountsAmount) },
+                firstDepositAmount: { value: h('span', total.value.firstDepositAmount) },
+                contestAmount: { value: h('span', total.value.contestAmount) },
+                runningWaterAmount: { value: h('span', total.value.runningWaterAmount) },
+                redEnvelopeAmount: { value: h('span', total.value.redEnvelopeAmount) },
+                inviteAmount: { value: h('span', total.value.inviteAmount) },
             },
         ];
     };
@@ -268,5 +396,3 @@
         <CustomdataTable :summary="summary" :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

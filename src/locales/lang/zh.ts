@@ -1379,6 +1379,16 @@ const zhlang = {
     summary: '摘要',
     Brief_description: '简短描述',
     Empty_Clear: '清空',
+    First_deposit_activity_discount_amount: '首存活动优惠金额',
+    Number_of_preferential_collections_for_the_first_deposit_activity: '首存活动优惠领取人数',
+    Concession_amount_of_competition_activities: '比赛活动优惠金额',
+    Number_of_preferential_collection_of_competition_activities: '比赛活动优惠领取人数',
+    Flowing_activity_discount_amount: '流水活动优惠金额',
+    Flowing_activity_discounts_receive_number: '流水活动优惠领取人数',
+    Red_envelope_rain_activity_discount_amount: '红包雨活动优惠金额',
+    Red_envelope_rain_activities_discounts: '红包雨活动优惠领取人数',
+    Invite_activity_discount_amount: '邀请活动优惠金额',
+    Invite_activities_to_receive_preferential_number: '邀请活动优惠领取人数',
 };
 
 export { zhlang };
