@@ -1,8 +1,8 @@
 import type { RequestConfig } from '~/types/axios';
 
-import { useUserStore, useLangStore } from '@/store';
+import { useLangStore, useUserStore } from '@/store';
 
-import { getLocal, stringify, encryptLargeData } from '@/utils';
+import { encryptLargeData, getLocal, stringify } from '@/utils';
 
 let userStore: ReturnType<typeof useUserStore>;
 let langStore: ReturnType<typeof useLangStore>;
@@ -22,7 +22,7 @@ const handlerRequestHeader = {
                 config.params = null;
             }
 
-            if (config.encrypt) {
+            if (config.method === 'post') {
                 config.data = {
                     data: encryptLargeData(JSON.stringify(config.data)),
                 };
