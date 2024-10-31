@@ -174,24 +174,20 @@
                     </div>
                 </n-form-item>
 
-                <n-grid :cols="2" :x-gap="24">
-                    <n-form-item-gi :label="$t('prize_type')" path="awardType">
-                        <n-select class="w-160" v-model:value="params.awardType" :options="prizeType" />
+                <n-grid :cols="2" x-gap="25">
+                    <n-form-item-gi :label="$t('prize_type')" path="awardType" label-placement="top" label-align="left">
+                        <n-select class="w-100%" v-model:value="params.awardType" :options="prizeType" />
                     </n-form-item-gi>
-                    <n-form-item-gi :label="$t('amount')" path="amount" :required="true">
-                        <n-input-number class="w-160" v-model:value="params.amount" :showButton="false" min="0.1" />
-                    </n-form-item-gi>
-                </n-grid>
-                <n-grid :cols="1">
-                    <n-form-item-gi :label="$t('free_transfer_winning')" path="freeWinRatio">
-                        <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
+                    <n-form-item-gi :label="$t('amount')" path="amount" :required="true" label-placement="top" label-align="left">
+                        <n-input-number class="w-100%" v-model:value="params.amount" :showButton="false" min="0.1" />
                     </n-form-item-gi>
                 </n-grid>
-                <n-grid :cols="1">
-                    <n-form-item-gi :label="$t('super_transfer_winning')" path="superWinRatio" :required="true">
-                        <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
-                    </n-form-item-gi>
-                </n-grid>
+                <n-form-item :label="$t('free_transfer_winning')" path="freeWinRatio" label-placement="top" label-align="left">
+                    <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
+                </n-form-item>
+                <n-form-item :label="$t('super_transfer_winning')" path="superWinRatio" label-placement="top" label-align="left">
+                    <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
+                </n-form-item>
             </CustomForm>
 
             <template #footer>
