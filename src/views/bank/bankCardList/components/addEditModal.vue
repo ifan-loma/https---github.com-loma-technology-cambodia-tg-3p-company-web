@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { createBankCardManagement, updateBankChannelManagement } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -66,6 +66,21 @@
                 trigger: ['blur', 'input'],
                 message: t('bank_card_number_cannot'),
             },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    const isBankcardCheck = /^[1-9](([0-9]{15,16})|([0-9]{18}))$/;
+                    return new Promise<void>((resolve, reject) => {
+                        if (!isBankcardCheck.test(value)) {
+                            reject(new Error(t('Bank_card_number_format_error')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
         ],
         sort: [
             {
@@ -82,6 +97,20 @@
                 trigger: ['blur', 'input'],
                 message: t('single_transaction_minimum_withdrawal_amount'),
             },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) > Number(params.value.singleMaxPayout)) {
+                            reject(new Error(t('The_minimum_amount_must_be_less_than_the_maximum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
         ],
         singleMaxPayout: [
             {
@@ -89,6 +118,20 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('single_transaction_maximum_withdrawal_amount'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) < Number(params.value.singleMinPayout)) {
+                            reject(new Error(t('The_maximum_amount_must_be_less_than_the_minimum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
             },
         ],
         singleMinReceive: [
@@ -98,6 +141,20 @@
                 trigger: ['blur', 'input'],
                 message: t('single_transaction_minimum_receiving'),
             },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) > Number(params.value.singleMaxReceive)) {
+                            reject(new Error(t('The_minimum_amount_must_be_less_than_the_maximum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
         ],
         singleMaxReceive: [
             {
@@ -105,6 +162,20 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('single_transaction_maximum_receiving'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) < Number(params.value.singleMinReceive)) {
+                            reject(new Error(t('The_maximum_amount_must_be_less_than_the_minimum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
             },
         ],
         maxMonthlyDeposit: [
@@ -231,7 +302,7 @@
                 <n-form-item :label="$t('Bank_card_QR_code')" label-placement="top" label-align="left">
                     <Customupload ref="CustomuploadRef" v-model:src="params.bankQrScan" @finish="validate" :closevaliRatio="true" />
                 </n-form-item>
-                <n-form-item label-placement="top" label-align="left" :label="$t('remark')">
+                <n-form-item label-placement="top" label-align="left" :label="$t('remark')" required>
                     <CustomInput
                         type="textarea"
                         v-model:value="params.remarks"

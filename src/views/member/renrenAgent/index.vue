@@ -19,6 +19,7 @@
             params,
             rangeOptions: ['startTime', 'endTime'],
             queryMethod: queryRenrendai,
+            isInit: false,
             totalKey: 'agencyBetTotalVo',
         });
 
