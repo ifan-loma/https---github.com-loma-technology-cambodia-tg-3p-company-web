@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { createBankCardManagement, updateBankChannelManagement } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import type { FormRules } from 'naive-ui';
+    import type { FormItemRule, FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -65,6 +65,21 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('bank_card_number_cannot'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    const isBankcardCheck = /^[1-9](([0-9]{15,16})|([0-9]{18}))$/;
+                    return new Promise<void>((resolve, reject) => {
+                        if (!isBankcardCheck.test(value)) {
+                            reject(new Error(t('Bank_card_number_format_error')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
             },
         ],
         sort: [

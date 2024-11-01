@@ -1397,6 +1397,7 @@ const enlang = {
     Red_envelope_rain_activities_discounts: 'Red envelope rain activities discounts',
     Invite_activity_discount_amount: 'Invite activity discount amount',
     Invite_activities_to_receive_preferential_number: 'Invite activities to receive preferential number',
+    Bank_card_number_format_error: 'Bank card number format error',
 };
 
 export { enlang };

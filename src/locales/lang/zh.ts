@@ -1389,6 +1389,7 @@ const zhlang = {
     Red_envelope_rain_activities_discounts: '红包雨活动优惠领取人数',
     Invite_activity_discount_amount: '邀请活动优惠金额',
     Invite_activities_to_receive_preferential_number: '邀请活动优惠领取人数',
+    Bank_card_number_format_error: '银行卡号格式错误',
 };
 
 export { zhlang };
