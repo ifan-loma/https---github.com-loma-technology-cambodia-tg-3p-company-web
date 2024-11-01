@@ -12,7 +12,7 @@
         activeType: string;
         activeId: string;
     }>();
-    const $emit = defineEmits(['updateLoading']);
+    const $emit = defineEmits(['updateLoading', 'getData']);
     const id = ref(props.activeId || '');
     const activityNo = ref('');
     const tabData = ref({
@@ -105,6 +105,7 @@
             }, {});
             await saveTemplate({ params: allData });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+            $emit('getData');
         } finally {
             $emit('updateLoading', false);
         }
