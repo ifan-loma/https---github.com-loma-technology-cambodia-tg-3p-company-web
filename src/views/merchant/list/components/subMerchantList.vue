@@ -192,7 +192,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%">
+    <n-drawer v-model:show="showModal" width="80%" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <n-space vertical class="mb-10">
                 <n-space inline>

@@ -182,7 +182,7 @@
     };
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="800">
+    <n-drawer v-model:show="showModal" width="800" :mask-closable="false">
         <n-drawer-content :title="$t('Edit_formula')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" require-mark-placement="left">
                 <n-form-item :label="$t('Formula_name') + ' : '">

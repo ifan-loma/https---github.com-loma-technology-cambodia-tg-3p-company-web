@@ -124,7 +124,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="props.propsData.type === 1 ? $t('add_operators') : $t('edit_operators')" closable>
             <n-form ref="formRef" :model="params" label-placement="top" label-width="160" label-align="left">
                 <div class="text-#ed1324 font-500 text-12 mb-15">* {{ $t('tips_third_info') }}</div>

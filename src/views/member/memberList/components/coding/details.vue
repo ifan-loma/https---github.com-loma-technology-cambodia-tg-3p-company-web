@@ -103,7 +103,7 @@
     });
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right">
+    <n-drawer v-model:show="showModal" width="80%" placement="right" :mask-closable="false">
         <n-drawer-content :title="t('Coding_detail')" closable>
             <n-space inline class="mb-10">
                 <n-form-item label-placement="left" :show-feedback="false">

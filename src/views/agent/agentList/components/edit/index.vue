@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { addAgent, queryMerchantAgentList } from '@/api';
-import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-import { type FormRules } from 'naive-ui';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -58,7 +58,7 @@ import { type FormRules } from 'naive-ui';
         if (props.curItemdetail.id) {
             params.value = {
                 id: props.curItemdetail.id,
-                parentAgentId: props.curItemdetail.parentAgentId.toString()==='0'?null:props.curItemdetail.parentAgentId,
+                parentAgentId: props.curItemdetail.parentAgentId.toString() === '0' ? null : props.curItemdetail.parentAgentId,
                 agentAccount: props.curItemdetail.agentAccount,
                 proxyModeType: props.curItemdetail.proxyModeType,
                 commissionRatio: props.curItemdetail.commissionRatio,
@@ -113,7 +113,7 @@ import { type FormRules } from 'naive-ui';
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="params.id ? $t('edit_agent') : $t('add_new_agent')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="80">
                 <n-form-item :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
@@ -144,8 +144,8 @@ import { type FormRules } from 'naive-ui';
                         v-model:value="params.proxyRestrictionTiers"
                         :placeholder="t('Restricted_level')"
                         clearable />
-                </n-form-item> 
-                <n-form-item path="depositAmount" :label="t('deposit')"  v-if="params.proxyModeType ===1">
+                </n-form-item>
+                <n-form-item path="depositAmount" :label="t('deposit')" v-if="params.proxyModeType === 1">
                     <n-input-number
                         class="w-100%"
                         :min="0"

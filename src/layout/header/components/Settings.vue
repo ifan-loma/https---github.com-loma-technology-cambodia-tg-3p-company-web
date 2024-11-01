@@ -16,6 +16,7 @@
     <n-drawer
         width="400"
         :auto-focus="false"
+        :mask-closable="false"
         v-model:show="themeStore.settingSlider.collapsed"
         placement="right"
         display-directive="show"

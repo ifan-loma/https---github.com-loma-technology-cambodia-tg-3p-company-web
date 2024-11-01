@@ -27,6 +27,7 @@
         <n-drawer
             v-else
             :width="themeStore.sider.width"
+            :mask-closable="false"
             :auto-focus="false"
             :show="!themeStore.sider.collapsed"
             placement="left"

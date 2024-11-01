@@ -180,7 +180,7 @@
     };
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right">
+    <n-drawer v-model:show="showModal" width="80%" placement="right" :mask-closable="false">
         <n-drawer-content closable>
             <template #header>
                 <n-button type="info" :disabled="!codeClearIds.length" @click="clearHandle">

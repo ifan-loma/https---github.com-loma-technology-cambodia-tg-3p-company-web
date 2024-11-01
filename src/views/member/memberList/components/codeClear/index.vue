@@ -63,7 +63,7 @@
     };
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="80%" placement="right">
+    <n-drawer v-model:show="showModal" width="80%" placement="right" :mask-closable="false">
         <n-drawer-content :title="$t('turnover_details')" closable>
             <div class="mb-10">{{ $t('member_account') }}: {{ props.curItemdetail.memberAccount }}</div>
             <n-space v-if="total" class="mb-15">

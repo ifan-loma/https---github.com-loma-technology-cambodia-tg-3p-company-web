@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { updateVirtualCoinWallet } from '@/api';
-import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-import type { FormRules } from 'naive-ui';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -17,14 +17,13 @@ import type { FormRules } from 'naive-ui';
 
     const PARAMS = {
         id: undefined,
-        virtualCoinId: null,//虚拟币ID
-        protocolsId: null,//协议ID
-        walletAddress: '',//钱包地址
-        protocols:"",
-        isEnabled: 1,//状态(1-启用 0--不启用) is enabled 1:enabled 2:disabled	
-        remarks: '',//备注
-        sort: 1//排序值
-       
+        virtualCoinId: null, //虚拟币ID
+        protocolsId: null, //协议ID
+        walletAddress: '', //钱包地址
+        protocols: '',
+        isEnabled: 1, //状态(1-启用 0--不启用) is enabled 1:enabled 2:disabled
+        remarks: '', //备注
+        sort: 1, //排序值
     };
 
     const { t } = useI18n();
@@ -46,7 +45,7 @@ import type { FormRules } from 'naive-ui';
                 message: t('currency_cannot'),
             },
         ],
-        protocolsId:[   
+        protocolsId: [
             {
                 type: 'number',
                 required: true,
@@ -61,7 +60,6 @@ import type { FormRules } from 'naive-ui';
                 message: t('wallet_address_cannot_empty'),
             },
         ],
-
     };
 
     const postData = async () => {
@@ -77,19 +75,19 @@ import type { FormRules } from 'naive-ui';
     };
 
     const handleInit = () => {
-        if(props.curItemdetail.id){
+        if (props.curItemdetail.id) {
             generateParams();
-            coinProtocolsList.value = props.virtualCoinList.find((v:any)=>v.id===params.value.virtualCoinId).coinProtocolsList??[]
-        }else{
-            coinProtocolsList.value =[]
-            initParams()
+            coinProtocolsList.value = props.virtualCoinList.find((v: any) => v.id === params.value.virtualCoinId).coinProtocolsList ?? [];
+        } else {
+            coinProtocolsList.value = [];
+            initParams();
         }
     };
 
     const coinProtocolsList = ref([]);
-    const virtualCoinChange = (val:any,option:any)=>{
-        coinProtocolsList.value= option.coinProtocolsList;
-    }
+    const virtualCoinChange = (val: any, option: any) => {
+        coinProtocolsList.value = option.coinProtocolsList;
+    };
 
     watch(
         () => props.show,
@@ -99,18 +97,23 @@ import type { FormRules } from 'naive-ui';
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
                 <n-form-item :label="$t('Virtual_currency_name')" path="virtualCoinId">
-                    <n-select v-model:value="params.virtualCoinId" :options="virtualCoinList" value-field="id" label-field="coinName" @update:value="virtualCoinChange"/>
+                    <n-select
+                        v-model:value="params.virtualCoinId"
+                        :options="virtualCoinList"
+                        value-field="id"
+                        label-field="coinName"
+                        @update:value="virtualCoinChange" />
                 </n-form-item>
                 <n-form-item :label="$t('Virtual_currency_protocol')" path="protocolsId">
                     <n-select v-model:value="params.protocolsId" :options="coinProtocolsList" value-field="id" label-field="protocols" />
                 </n-form-item>
-                
+
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable/>
+                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable />
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">

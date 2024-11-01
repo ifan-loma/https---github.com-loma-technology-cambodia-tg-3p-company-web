@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { updateVitrtualCoin } from '@/api';
-import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-import type { FormRules } from 'naive-ui';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -20,9 +20,11 @@ import type { FormRules } from 'naive-ui';
         virtualCoinIcon: '', //虚拟币钱包图标 Virtual currency wallet icon
         isEnabled: 1, //状态 0:禁用,1:启用
         remarks: '', //备注
-        coinProtocols:[{
-            protocols:''
-        }] as any,
+        coinProtocols: [
+            {
+                protocols: '',
+            },
+        ] as any,
     };
 
     const { t } = useI18n();
@@ -58,15 +60,14 @@ import type { FormRules } from 'naive-ui';
                 message: t('The_status_of_virtual_currency_cannot_be_empty'),
             },
         ],
-        protocols:[
-        {
+        protocols: [
+            {
                 type: 'array',
                 required: true,
                 trigger: ['change'],
                 message: t('The_virtual_currency_agreement_cannot_be_empty'),
             },
-        ]
-        
+        ],
     };
 
     const postData = async () => {
@@ -93,17 +94,16 @@ import type { FormRules } from 'naive-ui';
                 virtualCoinIcon: props.curItemdetail.virtualCoinIcon, //虚拟币钱包图标 Virtual currency wallet icon
                 isEnabled: props.curItemdetail.isEnabled, //状态 0:禁用,1:启用
                 remarks: props.curItemdetail.remarks, //备注
-                coinProtocols:props.curItemdetail.coinProtocolsList,
-            }
-           
-        }else{
-          handleInitParams()
+                coinProtocols: props.curItemdetail.coinProtocolsList,
+            };
+        } else {
+            handleInitParams();
         }
     };
 
     const handleCreate = () => {
         if (params.value.coinProtocols.length) {
-            const isEmpty = params.value.coinProtocols.find((v:any)=>v.protocols==='');
+            const isEmpty = params.value.coinProtocols.find((v: any) => v.protocols === '');
             if (!isEmpty) {
                 params.value.coinProtocols.push({
                     protocols: '',
@@ -119,9 +119,8 @@ import type { FormRules } from 'naive-ui';
     };
 
     const handleDelete = (index: number) => {
-        if(params.value.coinProtocols.length>1){
-        params.value.coinProtocols.splice(index, 1);
-            
+        if (params.value.coinProtocols.length > 1) {
+            params.value.coinProtocols.splice(index, 1);
         }
     };
 
@@ -133,25 +132,32 @@ import type { FormRules } from 'naive-ui';
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top"
-                label-align="left">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
                 <n-form-item :label="$t('Virtual_currency_name')" path="coinName">
                     <CustomInput v-model:value="params.coinName" :placeholder="$t('Virtual_currency_name')" clearable />
                 </n-form-item>
                 <n-form-item :label="$t('Virtual_currency_protocol')" required>
                     <div class="flex flex-col w-100%">
-                        <n-form-item class="flex flex-col" v-for="(item, index) in params.coinProtocols" :key="index"
-                            :path="`coinProtocols[${index}].protocols`" :rule="{
+                        <n-form-item
+                            class="flex flex-col"
+                            v-for="(item, index) in params.coinProtocols"
+                            :key="index"
+                            :path="`coinProtocols[${index}].protocols`"
+                            :rule="{
                                 required: true,
                                 message: $t('The_virtual_currency_agreement_cannot_be_empty'),
                                 trigger: ['input', 'blur'],
                             }">
                             <CustomInput v-model:value="item.protocols" :placeholder="$t('Virtual_currency_protocol')" class="!w-100%" />
-                            <IconButton @click="handleDelete(index)" :text="$t('delete')"
-                                icon="ant-design:delete-outlined" type="error" class="ml-8"
-                                v-if="params.coinProtocols.length>1" />
+                            <IconButton
+                                @click="handleDelete(index)"
+                                :text="$t('delete')"
+                                icon="ant-design:delete-outlined"
+                                type="error"
+                                class="ml-8"
+                                v-if="params.coinProtocols.length > 1" />
                         </n-form-item>
                         <n-button type="info" @click="handleCreate" circle size="small">
                             <template #icon>
@@ -176,11 +182,16 @@ import type { FormRules } from 'naive-ui';
                     </n-radio-group>
                 </n-form-item>
                 <n-form-item :label="$t('remark')">
-                    <CustomInput type="textarea" v-model:value="params.remarks" :maxlength="100"
-                        :placeholder="$t('within_100')" :autosize="{
-                        minRows: 4,
-                        maxRows: 6,
-                    }" show-count />
+                    <CustomInput
+                        type="textarea"
+                        v-model:value="params.remarks"
+                        :maxlength="100"
+                        :placeholder="$t('within_100')"
+                        :autosize="{
+                            minRows: 4,
+                            maxRows: 6,
+                        }"
+                        show-count />
                 </n-form-item>
             </CustomForm>
             <template #footer>

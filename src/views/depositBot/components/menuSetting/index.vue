@@ -1,22 +1,21 @@
 <script lang="tsx" setup>
-    import { getRobotInstructionList,saveRobotInstruction,updateRobotInstruction,deleteRobotInstruction } from '@/api';
+    import { deleteRobotInstruction, getRobotInstructionList, saveRobotInstruction, updateRobotInstruction } from '@/api';
     import { useCustomModal, useLoading } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import {  NButton, DataTableColumns, NSpace } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace } from 'naive-ui';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
     import addEdit from './addEdit.vue';
     import preview from './preview.vue';
-   
+
     const currItem = ref<Request_API.RobotInstruction>();
 
-    const buttonList = ref<Request_API.RobotInstruction[]>([]);   
+    const buttonList = ref<Request_API.RobotInstruction[]>([]);
 
-    const { loading, setLoading } = useLoading();
- 
-    const { loading:tableLoading, setLoading:setTableLoading } = useLoading();
+    const { setLoading } = useLoading();
+
+    const { loading: tableLoading, setLoading: setTableLoading } = useLoading();
     interface Props {
         show: boolean;
-
     }
     interface Emits {
         (e: 'update:show', val: boolean): void;
@@ -27,11 +26,9 @@
     const emit = defineEmits<Emits>();
     const { t } = useI18n();
 
-
     const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
-    
+
     const showAddEdit = ref(false);
-   
 
     const BUTTON_TYPE: { [key: number]: string } = {
         1: t('指令'),
@@ -72,7 +69,7 @@
                     return (
                         <NSpace inline>
                             {index === 0 ? (
-                                <div onClick={() => sortDown(rowData)}      class="cursor-pointer">
+                                <div onClick={() => sortDown(rowData)} class="cursor-pointer">
                                     <TheIcon icon="vaadin:arrow-down" />
                                 </div>
                             ) : index === buttonList.value.length - 1 ? (
@@ -115,10 +112,8 @@
                                     size: 'small',
                                     quaternary: true,
                                     onClick() {
-                                      
                                         showAddEdit.value = true;
                                         currItem.value = cloneDeep(rowData);
-                                        
                                     },
                                 },
                                 {
@@ -162,7 +157,7 @@
                 .filter(item => item.id !== data.id)
                 .map((item, index) => ({
                     ...item,
-                  
+
                     sort: index,
                 }));
             await updateRobotInstruction({ params: updatedData });
@@ -173,29 +168,27 @@
         }
     };
 
-
     const addHandle = () => {
         showAddEdit.value = true;
-      
-         };
+    };
 
     const confirm = async (value: Request_API.RobotInstruction) => {
         setLoading(true);
         try {
             !value.id
                 ? await saveRobotInstruction({
-                      params: { ...value,  sort: buttonList.value.length },
+                      params: { ...value, sort: buttonList.value.length },
                   })
                 : await updateRobotInstruction({
                       params: buttonList.value.map((item, index) => {
-                          if (item.id === value.id) return { ...value, };
+                          if (item.id === value.id) return { ...value };
                           return { ...item };
                       }),
                   });
-                  _getRobotInstructionList();
+            _getRobotInstructionList();
             currItem.value = {} as Request_API.RobotInstruction;
         } finally {
-           setLoading(false);
+            setLoading(false);
         }
     };
     const submitForm = async () => {
@@ -203,40 +196,33 @@
         try {
             const data = buttonList.value.map((item, index) => ({
                 ...item,
-                              sort: index,
+                sort: index,
             }));
             await updateRobotInstruction({ params: data });
-        
+
             window.$notification?.success({ title: t('修改成功'), duration: 1000 });
             showModal.value = false;
-            }
-       
-          
-         finally {
+        } finally {
             setModalLoading(false);
         }
     };
 
+    const _getRobotInstructionList = async () => {
+        setTableLoading(true);
+        try {
+            const { datas } = await getRobotInstructionList();
 
-
-
-const _getRobotInstructionList = async () => {
-    setTableLoading(true);
-    try{
-        const {datas} = await getRobotInstructionList();
- 
-       buttonList.value = datas;}
-    finally{
-        setTableLoading(false);
-    }
+            buttonList.value = datas;
+        } finally {
+            setTableLoading(false);
+        }
     };
-
 
     const previewHandle = () => {
         showPreview.value = true;
     };
 
-    const sortUp = (data) => {
+    const sortUp = data => {
         const altered = buttonList.value.filter(item => item.sort === data.sort - 1)[0];
         buttonList.value = cloneDeep(
             buttonList.value.map(item => {
@@ -251,7 +237,7 @@ const _getRobotInstructionList = async () => {
         );
     };
 
-    const sortDown = (data) => {
+    const sortDown = data => {
         const altered = buttonList.value.filter(item => item.sort === data.sort + 1)[0];
         buttonList.value = cloneDeep(
             buttonList.value.map(item => {
@@ -266,7 +252,6 @@ const _getRobotInstructionList = async () => {
         );
         console.log(buttonList.value);
     };
-
 
     const handleOrder = async (data: Request_API.RobotInstruction[]) => {
         buttonList.value = cloneDeep(
@@ -285,15 +270,12 @@ const _getRobotInstructionList = async () => {
             }
         },
     );
-
 </script>
 <template>
-
-    <n-drawer v-model:show="showModal" width="800">
+    <n-drawer v-model:show="showModal" width="800" :mask-closable="false">
         <n-drawer-content :title="$t('菜单设置')" closable>
             <n-scrollbar>
                 <div class="pr-30px">
-
                     <div class="font-bold text-16 mb-10px">{{ $t('机器人菜单按钮') }}</div>
                     <n-form-item label-placement="left" label-align="left">
                         <div flex-1>
@@ -311,8 +293,15 @@ const _getRobotInstructionList = async () => {
                                     {{ $t('预览') }}
                                 </n-button>
                             </n-space>
-                            <n-data-table class="mt-20" size="small" striped :single-line="false"
-                                :columns="buttonColumns" :data="buttonList" :remote="true" :loading="tableLoading">
+                            <n-data-table
+                                class="mt-20"
+                                size="small"
+                                striped
+                                :single-line="false"
+                                :columns="buttonColumns"
+                                :data="buttonList"
+                                :remote="true"
+                                :loading="tableLoading">
                                 <template #empty>
                                     <n-empty :description="$t('无数据')" />
                                 </template>

@@ -136,7 +136,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1400" placement="right">
+    <n-drawer v-model:show="showModal" width="1400" placement="right" :mask-closable="false">
         <n-drawer-content closable>
             <template #header>
                 {{ title }}

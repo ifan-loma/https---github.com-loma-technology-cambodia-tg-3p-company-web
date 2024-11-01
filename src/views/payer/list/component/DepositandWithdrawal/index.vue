@@ -82,7 +82,7 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" :width="502" placement="right">
+    <n-drawer v-model:show="showModal" :width="502" placement="right" :mask-closable="false">
         <n-drawer-content :title="$t('Deposit_and_Withdrawal_Configuration')" closable>
             <n-form ref="formRef" :label-width="80" :model="params" :rules="rules">
                 <n-form-item :label="$t('Single_payment_amount_range')">

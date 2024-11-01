@@ -107,7 +107,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="$t('game_requirements')" closable>
             <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" class="h-100%" />
             <bindModel v-model:show="bindShow" :propsData="propsData" @getData="getData" />

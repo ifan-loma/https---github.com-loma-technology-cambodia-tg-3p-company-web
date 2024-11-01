@@ -96,7 +96,7 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createhandle">
                 <n-form-item :label="$t('member_account')">
