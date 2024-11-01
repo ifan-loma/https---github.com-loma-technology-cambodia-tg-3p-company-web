@@ -64,7 +64,7 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" :width="1000" placement="right">
+    <n-drawer v-model:show="showModal" :width="1000" placement="right" :mask-closable="false">
         <n-drawer-content closable :title="$t('merchant_details')">
             <n-card class="flex-1 p-5 max-w-1360">
                 <div class="flex items-center justify-between mb-20">

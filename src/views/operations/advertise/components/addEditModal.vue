@@ -214,7 +214,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1000">
+    <n-drawer v-model:show="showModal" width="1000" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" :label-width="locale === 'zh_CN' ? '' : '150'">
                 <n-form-item :label="$t('carousel_name')" path="carouselName">

@@ -142,7 +142,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="750">
+    <n-drawer v-model:show="showModal" width="750" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-card :title="$t('prize_name')" class="mb-25">

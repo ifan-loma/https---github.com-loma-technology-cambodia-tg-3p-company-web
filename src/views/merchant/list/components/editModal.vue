@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { getgenerateMerchantSerialNumber, postaddMerchant, putupdateMerchant } from '@/api';
-import { useAllGameVenueList, useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
-import { noSideSpace } from '@/utils/common';
-import { cloneDeep } from 'lodash-es';
-import { NAvatar, NSpace, SelectRenderLabel, type FormRules } from 'naive-ui';
+    import { useAllGameVenueList, useCustomForm, useCustomModal, useLangLabel, useLoading, useParams } from '@/hooks';
+    import { noSideSpace } from '@/utils/common';
+    import { cloneDeep } from 'lodash-es';
+    import { NAvatar, NSpace, SelectRenderLabel, type FormRules } from 'naive-ui';
 
     interface Props {
         show: boolean;
@@ -61,7 +61,6 @@ import { NAvatar, NSpace, SelectRenderLabel, type FormRules } from 'naive-ui';
         roleId: [{ required: true, message: t('merchant_role_cannot'), trigger: ['blur', 'change'], type: 'number' }],
         languages: [{ required: true, message: t('please_select_at_least'), trigger: ['blur', 'change'], type: 'array' }],
         gameVenueCodeList: [{ required: true, message: t('please_select_at'), trigger: ['blur', 'change'], type: 'array' }],
-    
     };
 
     const postData = async () => {
@@ -193,7 +192,7 @@ import { NAvatar, NSpace, SelectRenderLabel, type FormRules } from 'naive-ui';
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" :width="1000">
+    <n-drawer v-model:show="showModal" :width="1000" :mask-closable="false">
         <n-drawer-content :title="isEdit ? $t('Edit_Sub_merchant') : $t('Add_Sub_merchant')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-grid :cols="24" :x-gap="20">

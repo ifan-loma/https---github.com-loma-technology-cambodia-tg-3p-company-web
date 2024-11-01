@@ -157,7 +157,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="gameShow" width="1200" placement="right" @update-show="closeHandle">
+    <n-drawer v-model:show="gameShow" width="1200" placement="right" @update-show="closeHandle" :mask-closable="false">
         <n-drawer-content :title="t('details')" closable>
             <n-space inline class="mb-10">
                 <n-form-item :label="$t('game_name')" label-placement="left" :show-feedback="false">

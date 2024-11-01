@@ -53,7 +53,7 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" :width="502" placement="right">
+    <n-drawer v-model:show="showModal" :width="502" placement="right" :mask-closable="false">
         <n-drawer-content :title="$t('sms_channel_configuration')" closable>
             <n-card :title="item.name" v-for="(item, index) in dataList" :key="index" class="mb-25">
                 <n-form :ref="(el:any)=>setFormRef(el,index)" :model="dataList[index]">

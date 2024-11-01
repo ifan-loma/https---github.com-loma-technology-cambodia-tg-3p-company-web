@@ -47,7 +47,7 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" :width="502" placement="right">
+    <n-drawer v-model:show="showModal" :width="502" placement="right" :mask-closable="false">
         <n-drawer-content :title="$t('payment_channel_conf')" closable>
             <n-card v-for="(item, index) in dataList" :key="index" class="mb-25">
                 <template #header>

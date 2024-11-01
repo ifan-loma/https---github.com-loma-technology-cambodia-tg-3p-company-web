@@ -194,7 +194,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1200">
+    <n-drawer v-model:show="showModal" width="1200" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <n-space class="mb-10">
                 <template v-if="!isEdit">

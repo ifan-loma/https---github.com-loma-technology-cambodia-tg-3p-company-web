@@ -223,7 +223,7 @@
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-grid :cols="2" :x-gap="24">

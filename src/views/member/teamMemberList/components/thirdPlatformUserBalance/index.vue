@@ -112,7 +112,7 @@
     });
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1000" placement="right">
+    <n-drawer v-model:show="showModal" width="1000" placement="right" :mask-closable="false">
         <n-drawer-content :title="t('Total_balance_of_three_party_platform_users')" closable>
             <CustomdataTable :loading="tableLoading" :columns="columns" :data="gameVenueList" class="h-[calc(100%-30px)]" />
         </n-drawer-content>

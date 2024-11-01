@@ -1,9 +1,7 @@
 <script lang="ts" setup>
     import { saveCommandGameGroup } from '@/api';
-import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-import { cloneDeep } from 'lodash-es';
-import { FormItemRule, type FormRules } from 'naive-ui';
-
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
 
     interface Props {
         show: boolean;
@@ -56,68 +54,61 @@ import { FormItemRule, type FormRules } from 'naive-ui';
     //     }
     // };
 
-
-const validator = (rule: FormItemRule, value: string, callback: (error?: string) => void) => {
-    if (!value || value.trim() === '') {
-        callback(t('此字段不能为空'));
-        return;
-    }
-
-    try {
-       
-        const currentFieldId = rule.path === 'depositInstruction' ? 9 : 10;
-    
-        const existingInstructions = props.commandData?.instructionList
-            ?.filter((item: any) => 
-                [9, 10].includes(item.instructCode) && 
-                item.instructionId !== currentFieldId
-            )
-            ?.flatMap((item: any) => item.instructionName?.split('|') || []) || [];
-
-        const currentInstructions = value.split('|').filter(Boolean);
-        if (value.endsWith('|')) {
-            callback(t('指令格式输入有误'));
+    const validator = (rule: any, value: string, callback: (error?: string) => void) => {
+        if (!value || value.trim() === '') {
+            callback(t('此字段不能为空'));
             return;
         }
 
-        const allInstructions = [...existingInstructions, ...currentInstructions];
-        const duplicates = allInstructions.filter((item, index) => 
-            item && allInstructions.indexOf(item) !== index
-        );
+        try {
+            const currentFieldId = rule.path === 'depositInstruction' ? 9 : 10;
 
-        if (duplicates.length > 0) {
-            callback(t('不能包含重复的指令'));
-            return;
+            const existingInstructions =
+                props.commandData?.instructionList
+                    ?.filter((item: any) => [9, 10].includes(item.instructCode) && item.instructionId !== currentFieldId)
+                    ?.flatMap((item: any) => item.instructionName?.split('|') || []) || [];
+
+            const currentInstructions = value.split('|').filter(Boolean);
+            if (value.endsWith('|')) {
+                callback(t('指令格式输入有误'));
+                return;
+            }
+
+            const allInstructions = [...existingInstructions, ...currentInstructions];
+            const duplicates = allInstructions.filter((item, index) => item && allInstructions.indexOf(item) !== index);
+
+            if (duplicates.length > 0) {
+                callback(t('不能包含重复的指令'));
+                return;
+            }
+
+            callback();
+        } catch (error) {
+            console.error('Validation error:', error);
+            callback(t('验证出错，请检查输入格式'));
         }
-
-        callback();
-    } catch (error) {
-        console.error('Validation error:', error);
-        callback(t('验证出错，请检查输入格式'));
-    }
-};
-
-const rules = computed(() => {
-    return {
-        depositInstruction: [
-            {
-                required: true,
-                type: 'string',
-                trigger: ['blur', 'input'],
-                validator: validator,
-            },
-        ],
-        withdrawalInstruction: [
-            {
-                required: true,
-                type: 'string',
-                trigger: ['blur', 'input'],
-                validator: validator,
-            },
-        ],
     };
-});
 
+    const rules = computed(() => {
+        return {
+            depositInstruction: [
+                {
+                    required: true,
+                    type: 'string',
+                    trigger: ['blur', 'input'],
+                    validator: validator,
+                },
+            ],
+            withdrawalInstruction: [
+                {
+                    required: true,
+                    type: 'string',
+                    trigger: ['blur', 'input'],
+                    validator: validator,
+                },
+            ],
+        };
+    });
 
     const handleConfirm = async () => {
         setModalLoading(true);
@@ -161,8 +152,8 @@ const rules = computed(() => {
                               remark: null,
                           },
                       ];
-            
-                      console.log(cloneParams);
+
+            console.log(cloneParams);
             await saveCommandGameGroup({
                 params: {
                     ...cloneParams,
@@ -181,8 +172,7 @@ const rules = computed(() => {
         if (props.commandData.instructionList) {
             params.value.depositInstruction = props.commandData.instructionList.find((item: any) => item.instructionId === 9).instructionName;
             params.value.withdrawalInstruction = props.commandData.instructionList.find((item: any) => item.instructionId === 10).instructionName;
-        }
-        else{
+        } else {
             params.value.depositInstruction = '';
             params.value.withdrawalInstruction = '';
         }
@@ -190,14 +180,13 @@ const rules = computed(() => {
 
     watch(
         () => showModal.value,
-        n=> {
-           
+        n => {
             handleInit();
         },
     );
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="550">
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="handleConfirm">
                 <n-form-item :label="$t('上分')" label-placement="top" label-align="center" path="depositInstruction">

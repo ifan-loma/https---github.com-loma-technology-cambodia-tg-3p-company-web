@@ -2,7 +2,7 @@
     import { saveCommandGameGroup } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { cloneDeep } from 'lodash-es';
-    import { type FormRules, FormItemRule, NButton, DataTableColumns, FormInst, frFR } from 'naive-ui';
+    import { DataTableColumns, NButton } from 'naive-ui';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
     import addEdit from './addEdit.vue';
 
@@ -26,21 +26,18 @@
     //     depositWithDrawRemark: '',
     // };
 
-
-    const PARAMS: any = ({
+    const PARAMS: any = {
         DEPOSIT_DESCRIBE: '',
         DEPOSIT_SUCCESS: '',
         // DEPOSIT_ERROR: '',
         WITH_DRAW: '',
         WITH_DRAW_SUCCESS: '',
         WITH_DRAW_ERROR: '',
-    });
+    };
 
     const { modalLoading, showModal, setModalLoading } = useCustomModal(props, emit);
     const { formRef, submit } = useCustomForm();
     const { params } = useParams(PARAMS, props);
-
-
 
     const formSections = ref([
         { replayContent: '', replayButtonCoList: [], replayCode: 'DEPOSIT_DESCRIBE', showButton: true },
@@ -62,7 +59,6 @@
         3: t('游戏群'),
         4: t('上下分群'),
     };
-
 
     const title: any = {
         DEPOSIT_DESCRIBE: '上分机器人回复',
@@ -126,7 +122,7 @@
                             NButton,
                             {
                                 type: 'primary',
-                                size: 'small',     
+                                size: 'small',
                                 quaternary: true,
                                 onClick() {
                                     const data = cloneDeep(
@@ -164,7 +160,7 @@
             },
         },
     ];
-    const confirm = (value) => {
+    const confirm = value => {
         formSections.value.forEach(item => {
             if (item.replayCode == replayCode.value) {
                 if (item.replayButtonCoList.length < 4) item.replayButtonCoList.push(value as never);
@@ -172,7 +168,7 @@
             }
         });
     };
-    const editConfirm = (value) => {
+    const editConfirm = value => {
         formSections.value.forEach(item => {
             if (item.replayCode == value.replayCode) {
                 item.replayButtonCoList.forEach((i: any) => {
@@ -192,69 +188,62 @@
         });
     };
     const resetFormSections = () => {
-    formSections.value.forEach(section => {
-        section.replayContent = '';  
-        section.replayButtonCoList = [];  
-        
-    });
-};
+        formSections.value.forEach(section => {
+            section.replayContent = '';
+            section.replayButtonCoList = [];
+        });
+    };
 
     const submitForm = async () => {
         setModalLoading(true);
         try {
-                  const data = {
-            botReplayType: 'M2',
-            replayConfigCoList: formSections.value.map((item: any) => {
-                return {
-                    replayContent: params.value[item.replayCode],
-                    replayButtonCoList: [...item.replayButtonCoList],
-                    replayCode: item.replayCode,
-                    buttonName: item.buttonName,
-                };
-            }),
-        };
-        await saveCommandGameGroup({ params: data });
+            const data = {
+                botReplayType: 'M2',
+                replayConfigCoList: formSections.value.map((item: any) => {
+                    return {
+                        replayContent: params.value[item.replayCode],
+                        replayButtonCoList: [...item.replayButtonCoList],
+                        replayCode: item.replayCode,
+                        buttonName: item.buttonName,
+                    };
+                }),
+            };
+            await saveCommandGameGroup({ params: data });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
-           // emit('getData');
-            resetFormSections()
+            // emit('getData');
+            resetFormSections();
         } finally {
             setModalLoading(false);
         }
     };
 
     const init = async () => {
-   
         formSections.value.forEach(i => {
             const matchingInstruction = props.commandData.replayConfigCoList?.find((item: any) => item.replayCode == i.replayCode);
             if (matchingInstruction) {
                 i.replayContent = matchingInstruction.replayContent;
                 i.replayButtonCoList = matchingInstruction.replayButtonCoList;
                 params.value[i.replayCode] = matchingInstruction.replayContent;
-            }
-            else{
+            } else {
                 i.replayContent = '';
                 i.replayButtonCoList = [];
                 params.value[i.replayCode] = '';
             }
-           
-           
         });
-   
     };
 
     watch(
         () => showModal.value,
         o => {
             if (o) {
-             init(); 
-                     }
+                init();
+            }
         },
     );
-
 </script>
 <template>
-    <n-drawer v-model:show="showModal" width="1200">
+    <n-drawer v-model:show="showModal" width="1200" :mask-closable="false">
         <n-drawer-content :title="$t('机器人回复配置')" closable>
             <n-scrollbar>
                 <div class="pr-30px">
@@ -265,14 +254,15 @@
                             </n-space>
                             <n-row>
                                 <n-col :span="10" class="!pl-30">
-                                    <n-form-item :label="t('系统文本')" :path="section.replayCode" :rule="{
+                                    <n-form-item
+                                        :label="t('系统文本')"
+                                        :path="section.replayCode"
+                                        :rule="{
                                             required: true,
                                             trigger: ['input', 'blur'],
                                             message: t('请输入系统文本'),
                                         }">
-
-                                        <CustomInput v-model:value="params[section.replayCode]" type="textarea"
-                                            :rows="6" />
+                                        <CustomInput v-model:value="params[section.replayCode]" type="textarea" :rows="6" />
                                     </n-form-item>
                                 </n-col>
                                 <n-col v-if="section.showButton" :span="14" class="!pl-50">
@@ -284,8 +274,13 @@
                                                 </template>
                                                 {{ $t('新增') }}
                                             </n-button>
-                                            <n-data-table class="mt-20" size="small" striped :single-line="false"
-                                                :columns="buttonColumns" :data="section.replayButtonCoList"
+                                            <n-data-table
+                                                class="mt-20"
+                                                size="small"
+                                                striped
+                                                :single-line="false"
+                                                :columns="buttonColumns"
+                                                :data="section.replayButtonCoList"
                                                 :remote="true">
                                                 <template #empty>
                                                     <n-empty :description="$t('无数据')" />
@@ -312,7 +307,14 @@
             </template>
         </n-drawer-content>
     </n-drawer>
-    <addEdit v-model:show="showAddEdit" @confirm="confirm" :buttonNamesList="buttonNamesList" :replayCode="replayCode"
-        :currItem="currItem" :settingType="1" :groupChatList1="groupChatList1" :groupChatList2="groupChatList2"
+    <addEdit
+        v-model:show="showAddEdit"
+        @confirm="confirm"
+        :buttonNamesList="buttonNamesList"
+        :replayCode="replayCode"
+        :currItem="currItem"
+        :settingType="1"
+        :groupChatList1="groupChatList1"
+        :groupChatList2="groupChatList2"
         @editConfirm="editConfirm" />
 </template>
