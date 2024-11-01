@@ -1390,6 +1390,8 @@ const zhlang = {
     Invite_activity_discount_amount: '邀请活动优惠金额',
     Invite_activities_to_receive_preferential_number: '邀请活动优惠领取人数',
     Bank_card_number_format_error: '银行卡号格式错误',
+    The_minimum_amount_must_be_less_than_the_maximum_amount: '最小金额必须小于最大金额',
+    The_maximum_amount_must_be_less_than_the_minimum_amount: '最大金额必须大于最小金额',
 };
 
 export { zhlang };

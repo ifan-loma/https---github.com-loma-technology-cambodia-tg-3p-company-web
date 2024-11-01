@@ -1398,6 +1398,8 @@ const enlang = {
     Invite_activity_discount_amount: 'Invite activity discount amount',
     Invite_activities_to_receive_preferential_number: 'Invite activities to receive preferential number',
     Bank_card_number_format_error: 'Bank card number format error',
+    The_minimum_amount_must_be_less_than_the_maximum_amount: 'The minimum amount must be less than the maximum amount',
+    The_maximum_amount_must_be_less_than_the_minimum_amount: 'The maximum amount must be greater than the minimum amount',
 };
 
 export { enlang };
