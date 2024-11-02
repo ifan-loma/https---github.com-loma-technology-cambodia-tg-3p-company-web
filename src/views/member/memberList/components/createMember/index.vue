@@ -1,6 +1,7 @@
 <script setup lang="tsx">
     import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import { debounce } from '@pureadmin/utils';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
     import { getLocal } from '~/src/utils';
     import memberInfo from './memberInfo/index.vue';
@@ -34,35 +35,6 @@
     const { params, initParams } = useParams(PARAMS);
 
     const rules: FormRules = {
-        recommender: [
-            {
-                required: false,
-                trigger: ['blur', 'input'],
-                validator: async (rule: FormItemRule, value: string) => {
-                    if (!value) return;
-                    try {
-                        const { datas } = await isCheckMemberName({
-                            params: {
-                                memberAccountNumber: value,
-                            },
-                        });
-                        return new Promise<void>((resolve, reject) => {
-                            if (!datas) {
-                                reject(new Error(t('account_not_exist')));
-                            } else {
-                                if (props.curItemdetail.memberAccount && props.curItemdetail.memberAccount === value) {
-                                    reject(new Error(t('account_own_account')));
-                                } else {
-                                    resolve();
-                                }
-                            }
-                        });
-                    } catch (err) {
-                        console.log(err);
-                    }
-                },
-            },
-        ],
         memberAccount: [
             {
                 required: false,
@@ -142,6 +114,29 @@
             </div>
         );
     };
+
+    const debouncedHandleInput = debounce(async () => {
+        try {
+            const { datas } = await isCheckMemberName({
+                params: {
+                    memberAccountNumber: params.value.recommender,
+                },
+            });
+            if (!datas) {
+                window.$message?.error(t('account_not_exist'));
+            } else {
+                if (props.curItemdetail.memberAccount && props.curItemdetail.memberAccount === params.value.recommender) {
+                    window.$message?.error(t('account_own_account'));
+                }
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    }, 1000);
+
+    const inputHandle = () => {
+        debouncedHandleInput();
+    };
 </script>
 
 <template>
@@ -191,7 +186,11 @@
                     </n-input-number>
                 </n-form-item>
                 <n-form-item :label="$t('referrer_account')" path="recommender">
-                    <CustomInput v-model:value="params.recommender" :disabled="params.id ? true : false" :placeholder="$t('referrer_account')" />
+                    <CustomInput
+                        v-model:value="params.recommender"
+                        :disabled="params.id ? true : false"
+                        :placeholder="$t('referrer_account')"
+                        @input="inputHandle" />
                 </n-form-item>
             </CustomForm>
         </CustomModal>
