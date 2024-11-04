@@ -89,6 +89,14 @@
         coinProtocolsList.value = option.coinProtocolsList;
     };
 
+    const allowInput = (val: any) => {
+        if (val.indexOf(' ') !== -1) {
+            return false;
+        } else {
+            return true;
+        }
+    };
+
     watch(
         () => props.show,
         o => {
@@ -113,7 +121,7 @@
                 </n-form-item>
 
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
-                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable />
+                    <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable :allow-input="allowInput" />
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">
