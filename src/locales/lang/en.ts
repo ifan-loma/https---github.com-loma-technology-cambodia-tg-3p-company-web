@@ -688,6 +688,7 @@ const enlang = {
     invitation_bonus: 'Invitation Bonus',
     number_of_direct: 'Number of direct agents',
     image_size_ratio: 'Image size ratio is 3:1',
+    image_size_ratio_five: 'mage size ratio is 5:1',
     third_party_fund: 'Third-party fund details',
     merchant_initial: 'Merchant Initial Account',
     new_agent_cannot: 'New agent cannot be empty',

@@ -279,7 +279,7 @@
                     <template #header-extra>
                         <div class="text-12 color-#ed1324">
                             <div>*&nbsp;{{ $t('please_upload_an_image') }}</div>
-                            <div>*&nbsp;{{ $t('image_size_ratio') }}</div>
+                            <div>*&nbsp;{{ params.carouselCategory === 3 ? $t('image_size_ratio_five') : $t('image_size_ratio') }}</div>
                         </div>
                     </template>
                     <n-grid x-gap="12" :cols="6">
@@ -295,7 +295,12 @@
                                 trigger: ['change'],
                             }"
                             :key="index">
-                            <Customupload v-model:src="item.imagePath" :aspectRatio="3 / 1" @finish="validate" showPreview class="w-120" />
+                            <Customupload
+                                v-model:src="item.imagePath"
+                                :aspectRatio="params.carouselCategory === 3 ? 5 / 1 : 3 / 1"
+                                @finish="validate"
+                                showPreview
+                                class="w-120" />
                         </n-form-item-gi>
                     </n-grid>
                 </n-card>
