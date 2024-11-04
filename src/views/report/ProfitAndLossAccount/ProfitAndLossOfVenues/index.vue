@@ -13,7 +13,7 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        venueCode: null,
+        venueCode: '',
         gameCategoryId: null,
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
@@ -204,8 +204,17 @@
     const getGameVenueCodeList = async () => {
         try {
             const { datas } = await queryMerchantGameCode();
-            gameVenueList.value = datas;
-            params.value.venueCode = datas && datas[0].gameVenueCode;
+            datas &&
+                datas.forEach((item: any) => {
+                    gameVenueList.value.push({
+                        gameVenueCode: item.gameVenueCode,
+                        gameVenueName: item.gameVenueCode,
+                    });
+                });
+            gameVenueList.value.unshift({
+                gameVenueCode: '',
+                gameVenueName: t('all'),
+            });
             getData();
         } catch (err) {
             console.error(err);
@@ -230,7 +239,7 @@
                     v-model:value="params.venueCode"
                     class="w-180"
                     :options="gameVenueList"
-                    label-field="gameVenueCode"
+                    label-field="gameVenueName"
                     value-field="gameVenueCode" />
             </n-form-item>
             <n-form-item :show-feedback="false" label-placement="left">
