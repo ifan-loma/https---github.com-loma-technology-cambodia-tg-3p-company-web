@@ -688,6 +688,7 @@ const zhlang = {
     invitation_bonus: '邀请礼金',
     number_of_direct: '直属代理人数',
     image_size_ratio: '图片大小比例为3:1',
+    image_size_ratio_five: '图片大小比例为5:1',
     third_party_fund: '三方资金明细',
     merchant_initial: '商户初始账号',
     new_agent_cannot: '新代理不能为空',
