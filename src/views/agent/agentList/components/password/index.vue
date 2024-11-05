@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { useClipboard, useCustomModal } from '@/hooks';
-import { useThemeStore } from '@/store';
-import html2canvas from 'html2canvas';
+    import { useThemeStore } from '@/store';
+    import html2canvas from 'html2canvas';
     const themeStore = useThemeStore();
 
     interface Props {
@@ -31,20 +31,18 @@ import html2canvas from 'html2canvas';
 
         const canvas = await html2canvas(captureDiv.value, {
             useCORS: true,
-              backgroundColor: themeStore.darkMode?'#000':"#ffffff",
+            backgroundColor: themeStore.darkMode ? '#000' : '#ffffff',
         });
         const imgData = canvas.toDataURL('image/png');
         const link = document.createElement('a');
         link.href = imgData;
         link.download = 'merchant.png';
         link.click();
-        showModal.value = false;
     };
 
     const copyContent = () => {
         const content = `${t('new_password')}: ${props.password}`;
         copy(content, captureDiv.value as any);
-        showModal.value = false;
     };
 </script>
 
