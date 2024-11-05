@@ -37,7 +37,7 @@
             activeTemplateRule: {
                 activeVenues: [],
                 incentives: [
-                    { level: 1, magnification: 1, amount: 1000, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
+                    { level: 1, magnification: 1, amount: 1000111, entryFee: 10, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                     { level: 2, magnification: 2, amount: 2000, entryFee: 20, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                     { level: 3, magnification: 3, amount: 3000, entryFee: 30, enrolmentRewards: 20, numberOfPrizewinners: 3 },
                 ],
@@ -66,6 +66,7 @@
     const updateData = (data, tabName) => {
         tabData.value[tabName] = data;
     };
+
     const childFormResult = ref({
         basic: false,
         rule: false,

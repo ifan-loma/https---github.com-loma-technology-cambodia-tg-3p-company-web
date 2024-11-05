@@ -29,14 +29,19 @@
         vipLevelId: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         activeVenues: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
-    function generateOutputString(n: number): string {
-        const outputArray = Array(n).fill(10);
-        return outputArray.join(',');
+    function generateOutputString(n: any): string {
+        if (!n.bonusRatio) {
+            const outputArray = Array(n.numberOfPrizewinners).fill(10);
+            return outputArray.join(',');
+        } else {
+            return n.bonusRatio;
+        }
     }
 
     function updateValue(e, i) {
         params.value.incentives[i].bonusRatio = e;
     }
+
     const columns: DataTableColumns<any> = [
         {
             title: t('serial_number'),
@@ -73,7 +78,6 @@
             key: 'numberOfPrizewinners',
             align: 'center',
             render(row: any) {
-                row.bonusRatio = generateOutputString(row.numberOfPrizewinners);
                 return <NInputNumber v-model:value={row.numberOfPrizewinners} show-button={false} min={0}></NInputNumber>;
             },
         },
@@ -82,6 +86,7 @@
             key: 'bonusRatio',
             align: 'center',
             render(row: any, index: number) {
+                row.bonusRatio = generateOutputString(row);
                 return <NInput v-model:value={row.bonusRatio} show-button={false} onInput={e => updateValue(e, index)}></NInput>;
             },
         },
