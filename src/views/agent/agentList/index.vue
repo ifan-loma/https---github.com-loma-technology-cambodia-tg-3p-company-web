@@ -204,7 +204,7 @@
                 try {
                     const { datas } = await resetAgentPassword({
                         params: {
-                            userId: row.id,
+                            agentId: row.id,
                         },
                     });
                     newPassword.value = datas?.password;
