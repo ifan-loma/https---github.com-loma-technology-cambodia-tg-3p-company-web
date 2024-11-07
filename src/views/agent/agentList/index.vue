@@ -420,6 +420,13 @@
         getAgentProxyMode();
         getAgentList();
     });
+
+    const queryAgentHanlde = () => {
+        params.value.agentAccount = '';
+        treeParams.value.parentAgentUserName = userStore.getUserName as string;
+        params.value.parentAgentUserName = userStore.getUserName as string;
+        getData();
+    };
 </script>
 
 <template>
@@ -438,7 +445,7 @@
                             </n-button>
                         </n-button-group>
                     </n-form-item>
-                    <n-button text class="font-bold">
+                    <n-button text class="font-bold" @click="queryAgentHanlde">
                         <template #icon>
                             <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" :size="20" />
                         </template>
