@@ -94,12 +94,12 @@
         params.value.showDatetimeStart = v;
     };
 
-    const handleChange = () => {
-        selectAll.value = params.value.showDevice.length === deviceList.length;
-    };
-    const toggleAll = () => {
-        params.value.showDevice = selectAll.value ? deviceList.map(venue => venue.id) : [];
-    };
+    // const handleChange = () => {
+    //     selectAll.value = params.value.showDevice.length === deviceList.length;
+    // };
+    // const toggleAll = () => {
+    //     params.value.showDevice = selectAll.value ? deviceList.map(venue => venue.id) : [];
+    // };
 
     const resetDate = (val: number) => {
         if (val === 0) {
@@ -260,7 +260,7 @@
                     <n-input v-model:value="params.detailUrl" :maxlength="200" />
                 </n-form-item-gi>
             </n-grid> -->
-            <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
+            <!-- <n-grid :cols="24" :x-gap="12" v-if="props.curItemdetail.activeType === 2">
                 <n-form-item-gi :span="18" :label="$t('display_device')" :required="true" path="showDevice">
                     <n-checkbox class="w-150" v-model:checked="selectAll" @update:checked="toggleAll">{{ $t('select_all') }}</n-checkbox>
                     <n-checkbox-group v-model:value="params.showDevice" @update:value="handleChange">
@@ -271,7 +271,7 @@
                         </n-space>
                     </n-checkbox-group>
                 </n-form-item-gi>
-            </n-grid>
+            </n-grid> -->
             <n-grid :cols="24" :x-gap="12">
                 <n-form-item-gi :span="12" :label="$t('activity_target')">
                     <n-select :options="activityObjects" v-model:value="params.target" @update:value="handleSelect" />
