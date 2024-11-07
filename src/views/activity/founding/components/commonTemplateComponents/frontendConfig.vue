@@ -109,8 +109,10 @@
         <div class="flex justify-between items-center mb-10">
             <div class="text-12 text-#ed1324">
                 <p>*&nbsp;{{ $t('please_upload_an_image!') }}</p>
-                <p>*&nbsp;{{ $t('the_aspect') }}</p>
-                <p>*&nbsp;{{ $t('the_aspect_ratio') }}</p>
+                <p>*&nbsp;APP{{ $t('the_aspect_ratio') }}</p>
+                <p>*&nbsp;APP{{ $t('the_aspect') }}</p>
+                <p>*&nbsp;PC{{ $t('the_aspect_three_ratio') }}</p>
+                <p>*&nbsp;PC{{ $t('the_f_aspect') }}</p>
             </div>
             <n-button type="error" @click="clearImg">
                 <template #icon>
@@ -138,7 +140,7 @@
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
                             <div class="flex items-center">
-                                <span class="mr-10">{{ $t('app_main') }}</span>
+                                <span class="mr-10">{{ $t('app_list') }}</span>
                                 <n-tooltip>
                                     <template #trigger>
                                         <n-button size="small" :disabled="!item.appMainPic" type="info" @click="replaceIcon('app', 'main', item)">
@@ -166,7 +168,7 @@
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
                             <div class="flex items-center">
-                                <span class="mr-10">{{ $t('app_list') }}</span>
+                                <span class="mr-10">{{ $t('app_main') }}</span>
                                 <n-tooltip>
                                     <template #trigger>
                                         <n-button size="small" :disabled="!item.appListPic" type="info" @click="replaceIcon('app', 'list', item)">
@@ -194,7 +196,7 @@
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
                             <div class="flex items-center">
-                                <span class="mr-10">{{ $t('pc_main') }}</span>
+                                <span class="mr-10">{{ $t('pc_list') }}</span>
                                 <n-tooltip>
                                     <template #trigger>
                                         <n-button size="small" :disabled="!item.pcMainPic" type="info" @click="replaceIcon('pc', 'main', item)">
@@ -208,7 +210,7 @@
                                 </n-tooltip>
                             </div>
                         </template>
-                        <Customupload ref="CustomuploadRef" v-model:src="item.pcMainPic" :aspectRatio="1 / 1" @finish="finish" />
+                        <Customupload ref="CustomuploadRef" v-model:src="item.pcMainPic" :aspectRatio="3 / 1" @finish="finish" />
                     </n-form-item-gi>
                     <n-form-item-gi
                         :rule="{
@@ -222,7 +224,7 @@
                         label-align="left">
                         <template #label v-if="['zh-CN', 'en-US'].includes(item.language)">
                             <div class="flex items-center">
-                                <span class="mr-10">{{ $t('pc_list') }}</span>
+                                <span class="mr-10">{{ $t('pc_main') }}</span>
                                 <n-tooltip>
                                     <template #trigger>
                                         <n-button size="small" :disabled="!item.pcListPic" type="info" @click="replaceIcon('pc', 'list', item)">
@@ -236,7 +238,7 @@
                                 </n-tooltip>
                             </div>
                         </template>
-                        <Customupload ref="CustomuploadRef" v-model:src="item.pcListPic" :aspectRatio="3 / 1" @finish="finish" />
+                        <Customupload ref="CustomuploadRef" v-model:src="item.pcListPic" :aspectRatio="5 / 1" @finish="finish" />
                     </n-form-item-gi>
                 </n-grid>
                 <n-divider v-if="params.activityImages.length - 1 !== index" />
