@@ -698,7 +698,7 @@ const zhlang = {
     minimum_required: '最少需要打码量',
     please_upload_pc: '请上传PC游戏图标',
     number_of_linked: '绑定银行卡数量',
-    'direct_real-time': '直属实时在线人数',
+    real_time: '实时在线人数',
     third_party_game: '三方游戏商代码',
     platform_betting: '平台打码配置',
     betting_clearing: '打码清零点设置',
@@ -1395,6 +1395,12 @@ const zhlang = {
     Bank_card_number_format_error: '银行卡号格式错误',
     The_minimum_amount_must_be_less_than_the_maximum_amount: '最小金额必须小于最大金额',
     The_maximum_amount_must_be_less_than_the_minimum_amount: '最大金额必须大于最小金额',
+    New_bank_card: '新增银行卡',
+    Unbind_real_name: '解绑实名',
+    Real_name: '真实姓名',
+    Certification_status: '认证状态',
+    Unjudiced: '未认证',
+    Certified: '已认证',
 };
 
 export { zhlang };

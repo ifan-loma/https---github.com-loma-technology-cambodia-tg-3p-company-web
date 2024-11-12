@@ -1,8 +1,9 @@
 <script setup lang="tsx">
     import { queryBank, unBindBank } from '@/api';
-    import { useList } from '@/hooks';
+    import { useList, useValidBankChannelSettings } from '@/hooks';
     import { DataTableColumns, DialogReactive, NAvatar, NButton } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
+    import bindBank from './binkBank.vue';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -13,10 +14,13 @@
         memberId: props.curItemdetail.memberId,
     });
 
-    const { dataList, tableLoading, getData } = useList({
+    const { dataList, tableLoading, getData, showModel } = useList({
         params,
         queryMethod: queryBank,
     });
+
+    const loading = ref(false);
+    const { validBankChannelSettings } = useValidBankChannelSettings();
 
     const BINDSTATUS = {
         0: t('unbound'),
@@ -97,10 +101,25 @@
             },
         }) as DialogReactive;
     };
+
+    const bindBankHandle = () => {
+        showModel.value = true;
+    };
 </script>
 <template>
     <CommonPage class="wh-full">
+        <n-space vertical class="mb-15">
+            <n-space inline>
+                <n-button @click="bindBankHandle" type="primary" :loading="loading">
+                    <template #icon>
+                        <TheIcon icon="ep:plus" />
+                    </template>
+                    {{ $t('New_bank_card') }}
+                </n-button>
+            </n-space>
+        </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
+        <bindBank v-model:show="showModel" @getData="getData" :curItemdetail="curItemdetail" :validBankChannelSettings="validBankChannelSettings" />
     </CommonPage>
 </template>
 <style scoped lang="scss">

@@ -698,7 +698,7 @@ const enlang = {
     minimum_required: 'Minimum required turnover',
     please_upload_pc: 'Please upload PC game icon',
     number_of_linked: 'Number of Linked Bank Cards',
-    'direct_real-time': 'Direct real-time online count',
+    real_time: 'Real-time online number',
     third_party_game: 'Third Party Game Provider Code',
     platform_betting: 'Platform betting configuration',
     betting_clearing: 'Betting clearing point setting',
@@ -1403,6 +1403,12 @@ const enlang = {
     Bank_card_number_format_error: 'Bank card number format error',
     The_minimum_amount_must_be_less_than_the_maximum_amount: 'The minimum amount must be less than the maximum amount',
     The_maximum_amount_must_be_less_than_the_minimum_amount: 'The maximum amount must be greater than the minimum amount',
+    New_bank_card: 'New bank card',
+    Unbind_real_name: 'Unbind real name',
+    Real_name: 'Real name',
+    Certification_status: 'Certification status',
+    Unjudiced: 'Unjudiced',
+    Certified: 'Certified',
 };
 
 export { enlang };

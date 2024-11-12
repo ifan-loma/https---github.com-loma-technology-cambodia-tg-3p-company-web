@@ -14,11 +14,10 @@
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
 
-    const initialParams: Request_API.Bank = {
+    const initialParams = {
         id: null,
         bankName: '',
         bankIcon: '',
-        status: false,
         bankRemarks: '',
     };
 
@@ -30,7 +29,7 @@
 
     const { formRef, submit, validate } = useCustomForm();
 
-    const { params, generateParams, initParams } = useParams<Request_API.Bank>(initialParams, props);
+    const { params, generateParams, initParams } = useParams<any>(initialParams, props);
 
     const rules: FormRules = {
         bankName: [

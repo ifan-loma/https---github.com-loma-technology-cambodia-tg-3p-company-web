@@ -228,7 +228,7 @@
         },
 
         {
-            id: 'firstRechargeCount',
+            id: 'firstUnderRechargeCount',
             title: t('direct_member_first'),
             text: t('direct_member_first_deposit_count'),
             value: 0,
@@ -237,7 +237,7 @@
             decimals: 0,
         },
         {
-            id: 'firstRechargeAmount',
+            id: 'firstUnderRechargeAmount',
             title: t('direct_member_first_deposit'),
             text: t('direct_member_first_deposit_amount'),
             value: 0,
@@ -246,17 +246,8 @@
         },
         {
             id: 'onlineCount',
-            title: t('sub-agent_real-time'),
-            text: t('sub-agent_real-time_online'),
-            value: 0,
-            unit: '',
-            icon: 'ant-design:money-collect-outlined',
-            decimals: 0,
-        },
-        {
-            id: 'onlineUnderCount',
-            title: t('direct_real-time'),
-            text: t('direct_real-time_online'),
+            title: t('real_time'),
+            text: t('real_time'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',

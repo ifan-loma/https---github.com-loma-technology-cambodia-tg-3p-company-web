@@ -31,6 +31,11 @@
         { value: '0', label: t('frozen') },
     ];
 
+    const AUTHSTATUS = {
+        0: t('Unjudiced'),
+        1: t('Certified'),
+    };
+
     const params = ref<Request_API.memberListParams>({
         pageNum: 1,
         pageSize: 20,
@@ -73,6 +78,14 @@
             width: 180,
         },
         {
+            title: t('Real_name'),
+            key: 'memberName',
+            align: 'center',
+            render(row: any) {
+                return row.memberName ? row.memberName : '-';
+            },
+        },
+        {
             title: t('Agent_Name'),
             key: 'agentAccName',
             align: 'center',
@@ -97,6 +110,19 @@
                     <NSwitch checked-value={1} unchecked-value={0} value={row.status} onUpdateValue={() => handleStatus(row)}>
                         {{ checked: () => t('normal'), unchecked: () => t('frozen') }}
                     </NSwitch>
+                );
+            },
+        },
+        {
+            title: t('Certification_status'),
+            key: 'status',
+            align: 'center',
+            width: 140,
+            render(row: any) {
+                return (
+                    <NButton size="tiny" dashed type={row.realNameStatus.toString() === '1' ? 'success' : 'default'}>
+                        {{ default: () => AUTHSTATUS[row.realNameStatus] }}
+                    </NButton>
                 );
             },
         },
@@ -184,6 +210,11 @@
         {
             label: t('transfer_member'),
             key: 'transfer',
+            icon: renderIcon('solar:square-transfer-horizontal-linear'),
+        },
+        {
+            label: t('Unbind_real_name'),
+            key: 'unbindRealName',
             icon: renderIcon('solar:square-transfer-horizontal-linear'),
         },
         {
@@ -282,7 +313,7 @@
     const content = {
         loginPassword: t('are_you_sure_you_want_to_reset') + ' ?',
         withdrawPassword: t('are_you_sure_you_want_to_reset_this') + ' ?',
-        unbindBankCard: t('are_you_sure_you_want_to_unbind') + ' ?',
+        unbindRealName: t('are_you_sure_you_want_to_unbind') + ' ?',
     };
 
     const loginPasswordShow = ref(false);
@@ -307,8 +338,13 @@
                         resetWithdrawalPasswordShow.value = true;
                         dialog.destroy();
                     } else {
-                        const res = await memberUnbundleRealName(memberId.value);
-                        window.$notification?.success({ title: res.message, duration: 1000 });
+                        try {
+                            const res = await memberUnbundleRealName(memberId.value);
+                            window.$notification?.success({ title: res.message, duration: 1000 });
+                            dialog.destroy();
+                        } catch (error) {
+                            dialog.loading = false;
+                        }
                     }
                 });
             },

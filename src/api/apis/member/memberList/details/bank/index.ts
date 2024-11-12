@@ -13,3 +13,9 @@ export const unBindBank = makeRequest({
     url: PREFIX + 'merchant/member/memberUnBindCard',
     method: 'post',
 });
+
+//绑定银行卡
+export const bindBank = makeRequest({
+    url: PREFIX + 'membershipDetails/bindBankcard',
+    method: 'post',
+});
