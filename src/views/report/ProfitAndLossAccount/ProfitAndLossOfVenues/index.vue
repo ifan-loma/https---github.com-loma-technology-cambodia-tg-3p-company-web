@@ -234,7 +234,7 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
             </n-form-item>
-            <n-form-item :label="$t('venue_name')" path="name" :show-feedback="false" label-placement="left">
+            <n-form-item :label="$t('Venues_Code')" path="name" :show-feedback="false" label-placement="left">
                 <n-select
                     v-model:value="params.venueCode"
                     class="w-180"
