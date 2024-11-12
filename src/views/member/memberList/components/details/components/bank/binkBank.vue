@@ -1,0 +1,124 @@
+<script lang="tsx" setup>
+    import { bindBank } from '@/api';
+    import { useCustomForm, useCustomModal, useParams } from '@/hooks';
+    import type { FormItemRule, FormRules } from 'naive-ui';
+
+    interface Props {
+        show: boolean;
+        curItemdetail: any;
+        validBankChannelSettings: any;
+    }
+    interface Emits {
+        (e: 'update:show', val: boolean): void;
+        (e: 'getData'): void;
+    }
+    const props = defineProps<Props>();
+    const emit = defineEmits<Emits>();
+
+    const PARAMS = {
+        memberId: null,
+        bankId: undefined,
+        realName: '',
+        bankAccount: '',
+    };
+
+    const { t } = useI18n();
+
+    const { title, modalLoading, showModal, setModalLoading } = useCustomModal(props, emit, {
+        title: [t('New_bank_card')],
+    });
+
+    const { formRef, submit } = useCustomForm();
+
+    const { params, initParams } = useParams(PARAMS, props);
+
+    const rules: FormRules = {
+        bankId: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('bank_name_cannot'),
+            },
+        ],
+        realName: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('cardholder_name_cannot'),
+            },
+        ],
+        bankAccount: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('bank_card_number_cannot'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    const isBankcardCheck = /^[1-9](([0-9]{15,16})|([0-9]{18}))$/;
+                    return new Promise<void>((resolve, reject) => {
+                        if (!isBankcardCheck.test(value)) {
+                            reject(new Error(t('Bank_card_number_format_error')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+        ],
+    };
+
+    const postData = async () => {
+        setModalLoading(true);
+        try {
+            await bindBank({ params: params.value });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
+            showModal.value = false;
+            emit('getData');
+        } finally {
+            setModalLoading(false);
+        }
+    };
+
+    const handleInit = () => {
+        initParams();
+        params.value.memberId = props.curItemdetail.memberId;
+    };
+    watch(
+        () => props.show,
+        o => {
+            if (o) handleInit();
+        },
+    );
+</script>
+<template>
+    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
+        <n-drawer-content :title="title" closable>
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
+                <n-form-item label-placement="top" label-align="left" :label="$t('bank_name')" path="bankId">
+                    <n-select v-model:value="params.bankId" :options="validBankChannelSettings" label-field="bankName" value-field="id" />
+                </n-form-item>
+                <n-form-item label-placement="top" label-align="left" :label="$t('cardholder_name')" :required="true" path="realName">
+                    <CustomInput v-model:value="params.realName" :placeholder="$t('please_enter')" />
+                </n-form-item>
+                <n-form-item label-placement="top" label-align="left" :label="$t('bank_card_number')" :required="true" path="bankAccount">
+                    <CustomInput v-model:value="params.bankAccount" :placeholder="$t('please_enter')" />
+                </n-form-item>
+            </CustomForm>
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button type="primary" @click="submit" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
+</template>
