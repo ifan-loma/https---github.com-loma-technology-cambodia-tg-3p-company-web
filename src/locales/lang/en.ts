@@ -885,7 +885,7 @@ const enlang = {
     total_deposit_amount: 'Total deposit amount',
     please_enter_display: 'Please enter display name',
     graphic_verification: 'Graphic verification code',
-    'sub-agent_withdrawal': 'Sub-agent withdrawal amount',
+    Subordinates_withdrawal_amount: 'Subordinates withdrawal amount',
     maximum_registration: 'Maximum registration volume',
     agent_reconciliation: 'Agent Reconciliation Report',
     please_enter_sorting: 'Please enter sorting number',
@@ -1100,6 +1100,7 @@ const enlang = {
     single_transaction_minimum_withdrawal_amount: 'Single transaction minimum withdrawal amount cannot be empty',
     single_transaction_maximum_withdrawal_amount: 'Single transaction maximum withdrawal amount cannot be empty',
     'number_of_lower-level_agent_withdrawal_orders': 'Number of Lower-level Agent Withdrawal Orders during Statistical Period',
+    Subordinate_agent_withdrawal_bills: 'Subordinate agent withdrawal bills',
     none: 'none',
     payment_channel: 'Payment channel',
     payment_channel_conf: 'Payment channel configuration',
@@ -1409,6 +1410,15 @@ const enlang = {
     Certification_status: 'Certification status',
     Unjudiced: 'Unjudiced',
     Certified: 'Certified',
+    Direct_membership_recharge_orders: 'Direct membership recharge orders',
+    Direct_membership_recharge_amount: 'Direct membership recharge amount',
+    Total_settlement_of_lower_level_agents: 'Total settlement of lower -level agents',
+    Direct_membership_settlement_total: 'Direct membership settlement total',
+    Total_amount_of_lower_level_agency_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
+        'Total amount of lower -level agency settlement = company all income -expenditure (three -way game platform cost, three -party game activity costs)',
+    Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
+        'Total amount of membership settlement = company all income -expenditure (three -way game platform cost, three -party game activity costs)',
+    Subordinates_today_gross_profit_1: `Subordinates today's gross profit 1`,
 };
 
 export { enlang };

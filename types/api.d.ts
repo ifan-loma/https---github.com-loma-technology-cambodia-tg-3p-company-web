@@ -2197,6 +2197,7 @@ declare namespace Request_API {
     }
 
     interface homePage {
+        updateTime: string;
         addMemberCount: number;
         addUnderMemberCount: number;
         activeMemberCount: number;

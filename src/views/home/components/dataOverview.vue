@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
     import { queryMerchantHomePage } from '@/api';
     import { getLastThreeMonths, getMonth, getToday, getYesterday } from '@/utils';
-    import dayjs from 'dayjs';
 
     interface DateType {
         value: number;
@@ -52,7 +51,7 @@
         {
             id: 'addMemberCount',
             title: t('number_of_new'),
-            text: t('number_of_new_agent'),
+            text: t('number_of_new'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -61,7 +60,7 @@
         {
             id: 'addUnderMemberCount',
             title: t('number_of_new_direct'),
-            text: t('number_of_new_direct_members'),
+            text: t('number_of_new_direct'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -70,7 +69,7 @@
         {
             id: 'activeMemberCount',
             title: t('number_of_active_lower-level'),
-            text: t('number_of_active_lower-level_agent'),
+            text: t('number_of_active_lower-level'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -79,7 +78,7 @@
         {
             id: 'activeUnderMemberCount',
             title: t('number_of_active'),
-            text: t('number_of_active_direct'),
+            text: t('number_of_active'),
             value: 0,
             unit: '',
             icon: 'ant-design:user-outlined',
@@ -88,24 +87,24 @@
         {
             id: 'rechargeOrderCount',
             title: t('number_of_lower-level_agent'),
-            text: t('number_of_lower-level_agent_recharge'),
+            text: t('number_of_lower-level_agent'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
             decimals: 0,
         },
         {
-            id: 'rechargeUnderOrderAmount',
+            id: 'rechargeOrderAmount',
             title: t('lower-level_agent'),
-            text: t('lower-level_agent_recharge'),
+            text: t('lower-level_agent'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
         },
         {
             id: 'rechargeUnderOrderCount',
-            title: t('number_of_lower-level_direct'),
-            text: t('number_of_lower-level_direct_recharge'),
+            title: t('Direct_membership_recharge_orders'),
+            text: t('Direct_membership_recharge_orders'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -113,8 +112,8 @@
         },
         {
             id: 'rechargeUnderOrderAmount',
-            title: t('lower-level_direct'),
-            text: t('lower-level_direct_recharge'),
+            title: t('Direct_membership_recharge_amount'),
+            text: t('Direct_membership_recharge_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -122,8 +121,8 @@
 
         {
             id: 'drawOrderCount',
-            title: t('number_of_lower-level_agent_withdrawal'),
-            text: t('number_of_lower-level_agent_withdrawal_orders'),
+            title: t('Subordinate_agent_withdrawal_bills'),
+            text: t('Subordinate_agent_withdrawal_bills'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -131,8 +130,8 @@
         },
         {
             id: 'drawOrderAmount',
-            title: t('sub-agent_withdrawal'),
-            text: t('sub-agent_withdrawal_amount'),
+            title: t('Subordinates_withdrawal_amount'),
+            text: t('Subordinates_withdrawal_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -141,7 +140,7 @@
         {
             id: 'drawUnderOrderCount',
             title: t('direct_member_withdrawal'),
-            text: t('direct_member_withdrawal_count'),
+            text: t('direct_member_withdrawal'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -150,16 +149,16 @@
         {
             id: 'drawUnderOrderAmount',
             title: t('direct_member_withdrawal_amount'),
-            text: t('direct_member_withdrawal_amount_during'),
+            text: t('direct_member_withdrawal_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
+            decimals: 0,
         },
-
         {
             id: 'betAmount',
             title: t('sub-agent_betting'),
-            text: t('sub-agent_betting_amount'),
+            text: t('sub-agent_betting'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -168,7 +167,7 @@
         {
             id: 'betUnderAmount',
             title: t('direct_member'),
-            text: t('direct_member_betting'),
+            text: t('direct_member'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -177,7 +176,7 @@
         {
             id: 'memberWinLossAmount',
             title: t('sub-agent_win/loss'),
-            text: t('sub-agent_win/loss_amount'),
+            text: t('sub-agent_win/loss'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -186,7 +185,7 @@
         {
             id: 'memberUnderWinLossAmount',
             title: t('direct_member_win/loss'),
-            text: t('direct_member_win/loss_amount'),
+            text: t('direct_member_win/loss'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -195,7 +194,7 @@
         {
             id: 'sendGameBetAmount',
             title: t('sub-agent_status'),
-            text: t('sub-agent_distributed'),
+            text: t('sub-agent_status'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -204,24 +203,36 @@
         {
             id: 'sendUnderGameBetAmount',
             title: t('direct_member_distributed'),
-            text: t('direct_member_distributed_tickets'),
-            value: 0,
-            unit: '',
-            icon: 'ant-design:money-collect-outlined',
-        },
-        {
-            id: 'settleAmount',
-            title: t('direct_member_total'),
-            text: t('direct_member_total_settlement'),
+            text: t('direct_member_distributed'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
         },
 
         {
+            id: 'settleAmount',
+            title: t('Total_settlement_of_lower_level_agents'),
+            text: t(
+                'Total_amount_of_lower_level_agency_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
+            ),
+            value: 0,
+            unit: '',
+            icon: 'ant-design:money-collect-outlined',
+        },
+        {
+            id: 'settleUnderAmount',
+            title: t('Direct_membership_settlement_total'),
+            text: t(
+                'Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
+            ),
+            value: 0,
+            unit: '',
+            icon: 'ant-design:money-collect-outlined',
+        },
+        {
             id: 'grossProfitAmount',
-            title: t("direct_today's"),
-            text: t("direct_today's_gross"),
+            title: t('Subordinates_today_gross_profit_1'),
+            text: t('Subordinates_today_gross_profit_1'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -230,19 +241,20 @@
         {
             id: 'firstUnderRechargeCount',
             title: t('direct_member_first'),
-            text: t('direct_member_first_deposit_count'),
+            text: t('direct_member_first'),
+            value: 0,
+            unit: '',
+            icon: 'ant-design:money-collect-outlined',
+        },
+
+        {
+            id: 'firstUnderRechargeAmount',
+            title: t('direct_member_first_deposit'),
+            text: t('direct_member_first_deposit'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
             decimals: 0,
-        },
-        {
-            id: 'firstUnderRechargeAmount',
-            title: t('direct_member_first_deposit'),
-            text: t('direct_member_first_deposit_amount'),
-            value: 0,
-            unit: '',
-            icon: 'ant-design:money-collect-outlined',
         },
         {
             id: 'onlineCount',
@@ -251,7 +263,6 @@
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
-            decimals: 0,
         },
     ]);
 
@@ -293,7 +304,7 @@
             cardData.value.forEach((item: any) => {
                 item.value = Number(datas[item.id]);
             });
-            now.value = dayjs().format('YYYY-MM-DD HH:mm:ss');
+            now.value = datas.updateTime ?? '--';
         } catch (err) {
             console.error(err);
         }
