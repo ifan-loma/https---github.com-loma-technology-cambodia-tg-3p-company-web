@@ -62,7 +62,7 @@
         },
         {
             title: t('bet_slip'),
-            key: 'betCount',
+            key: 'betOrderCount',
             align: 'center',
         },
         {
@@ -126,7 +126,7 @@
         return [
             {
                 venueName: { value: [h('span', t('subtotal'))] },
-                betCount: { value: h('span', subtotal.value.betCount) },
+                betOrderCount: { value: h('span', subtotal.value.betOrderCount) },
                 bettorNumber: { value: h('span', subtotal.value.bettorNumber) },
                 betTotalAmount: { value: h('span', subtotal.value.betTotalAmount) },
                 effectiveBetTotalAmount: { value: h('span', subtotal.value.effectiveBetTotalAmount) },
@@ -147,7 +147,7 @@
             },
             {
                 venueName: { value: [h('span', t('total_'))] },
-                betCount: { value: h('span', total.value.betCount) },
+                betOrderCount: { value: h('span', total.value.betOrderCount) },
                 bettorNumber: { value: h('span', total.value.bettorNumber) },
                 betTotalAmount: { value: h('span', total.value.betTotalAmount) },
                 effectiveBetTotalAmount: { value: h('span', total.value.effectiveBetTotalAmount) },

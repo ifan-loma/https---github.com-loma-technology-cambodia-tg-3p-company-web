@@ -1412,6 +1412,12 @@ const zhlang = {
     Subordinates_today_gross_profit_1: '下级代理今日毛利1',
     CMS_approval: 'CMS审批',
     CMS_approval_configuration: 'cms审批配置',
+    Unapproved: '未审批',
+    Rejected: '已拒绝',
+    Passed: '已通过',
+    KK_system_channel_review: 'kk系统渠道审核',
+    Abnormal_log: '异常日志',
+    Member_abnormal_order: '会员异常订单',
 };
 
 export { zhlang };

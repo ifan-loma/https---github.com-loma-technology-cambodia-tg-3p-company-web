@@ -115,12 +115,12 @@
         },
         {
             title: t('Certification_status'),
-            key: 'status',
+            key: 'realNameStatus',
             align: 'center',
             width: 140,
             render(row: any) {
                 return (
-                    <NButton size="tiny" dashed type={row.realNameStatus.toString() === '1' ? 'success' : 'default'}>
+                    <NButton size="tiny" dashed type={row.realNameStatus?.toString() === '1' ? 'success' : 'default'}>
                         {{ default: () => AUTHSTATUS[row.realNameStatus] }}
                     </NButton>
                 );
