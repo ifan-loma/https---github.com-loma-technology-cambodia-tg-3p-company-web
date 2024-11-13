@@ -9,7 +9,7 @@
 <script setup lang="tsx">
     import { queryVirtualCoinList } from '@/api';
     import { useList } from '@/hooks';
-    import { DataTableColumns } from 'naive-ui';
+    import { DataTableColumns, NButton } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{

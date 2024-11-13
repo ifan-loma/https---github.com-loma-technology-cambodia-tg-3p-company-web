@@ -5,8 +5,8 @@ export * from './apis/game';
 export * from './apis/home';
 export * from './apis/merchant/calculationFormula';
 export * from './apis/merchant/list';
-export * from './apis/merchant/merchantLanguageConfig';
 export * from './apis/merchant/merchantBotConfig';
+export * from './apis/merchant/merchantLanguageConfig';
 
 export * from './apis/activity';
 
@@ -57,3 +57,4 @@ export * from './apis/bank/list';
 export * from './apis/cms';
 export * from './apis/cryptoCurrency/list';
 export * from './apis/cryptoCurrency/walletAddress';
+export * from './apis/member/memberList/details/memberAbnormalOrders';

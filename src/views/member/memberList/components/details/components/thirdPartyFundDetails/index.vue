@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { queryMerchantGameCode, queryThirdFundDetails } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { DataTableColumns, DataTableCreateSummary, NButton } from 'naive-ui';
+    import { TheIcon } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, DataTableCreateSummary, NButton } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{

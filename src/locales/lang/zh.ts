@@ -885,7 +885,7 @@ const zhlang = {
     total_deposit_amount: '存款总额',
     please_enter_display: '请输入显示名称',
     graphic_verification: '图形验证码',
-    'sub-agent_withdrawal': '下级代理提款金额',
+    Subordinates_withdrawal_amount: '下级代理提款金额',
     maximum_registration: '最大注册量',
     agent_reconciliation: '代理对账报表',
     please_enter_sorting: '请输入排序数字',
@@ -1092,7 +1092,7 @@ const zhlang = {
     single_transaction_maximum_withdrawal: '单笔最大出款金额',
     'number_of_lower-level_direct_recharge': '统计时间内下级直属充值单数',
     this_operation_will_permanently_clear: '该操作将永久清空打码记录，是否继续',
-    'number_of_lower-level_agent_withdrawal': '下级代理提款单数',
+    Subordinate_agent_withdrawal_bills: '下级代理提款单数',
     direct_member_withdrawal_amount_during: '统计时间内直属会员提款金额',
     'please_upload_an_image_not_exceeding_500kb,': '请上传大小不超过500KB, w150*h150, 格式为webp/jpg/jpeg的图片',
     single_transaction_minimum_withdrawal_amount: '单笔最小出款金额不能为空',
@@ -1401,6 +1401,23 @@ const zhlang = {
     Certification_status: '认证状态',
     Unjudiced: '未认证',
     Certified: '已认证',
+    Direct_membership_recharge_orders: '直属会员充值单数',
+    Direct_membership_recharge_amount: '直属会员充值金额',
+    Total_settlement_of_lower_level_agents: '下级代理结算总额',
+    Direct_membership_settlement_total: '直属会员结算总额',
+    Total_amount_of_lower_level_agency_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
+        '下级代理结算总额 = 公司所有收入－支出(三方游戏平台费用，三方游戏活动费用)',
+    Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
+        '直属会员结算总额 = 公司所有收入－支出(三方游戏平台费用，三方游戏活动费用)',
+    Subordinates_today_gross_profit_1: '下级代理今日毛利1',
+    CMS_approval: 'CMS审批',
+    CMS_approval_configuration: 'cms审批配置',
+    Unapproved: '未审批',
+    Rejected: '已拒绝',
+    Passed: '已通过',
+    KK_system_channel_review: 'kk系统渠道审核',
+    Abnormal_log: '异常日志',
+    Member_abnormal_order: '会员异常订单',
 };
 
 export { zhlang };

@@ -3,6 +3,7 @@
     import {
         allSwitch,
         bankCardSwitch,
+        cmsConfig,
         codeConfig,
         frontendLoginConfig,
         frontendRegistrationConfig,
@@ -28,6 +29,7 @@
 
     const tabs = [
         { name: 'platform', label: t('platform_configuration'), content: platformConfig, id: 'platformConfig' },
+        { name: 'cms', label: t('CMS_approval_configuration'), content: cmsConfig, id: 'cmsConfig' },
         { name: 'memberCard', label: t('member_bank'), content: memberBankCard, id: 'memberBankCard' },
         { name: 'codeConfig', label: t('platform_betting'), content: codeConfig, id: 'codeConfig' },
         { name: 'promotionConfig', label: t('player_promotion'), content: promotionConfig, id: 'promotionConfig' },
