@@ -1,10 +1,12 @@
 import allSwitch from './allSwitch.vue';
 import bankCardSwitch from './bankCardSwitch.vue';
-import memberBankCard from './memberBankCard.vue';
+import cmsConfig from './cmsConfig.vue';
 import codeConfig from './codeConfig.vue';
 import frontendLoginConfig from './frontendLoginConfig.vue';
 import frontendRegistrationConfig from './frontendRegistrationConfig.vue';
 import googleSwitch from './googleSwitch.vue';
+import ipWhitelistSwitch from './ipWhitelistSwitch.vue';
+import memberBankCard from './memberBankCard.vue';
 import platformConfig from './platformConfig.vue';
 import promotionConfig from './promotionConfig.vue';
 import rechargeSwitch from './rechargeSwitch.vue';
@@ -13,17 +15,18 @@ import risk from './risk.vue';
 import siteSwitch from './siteSwitch.vue';
 import subordinates from './subordinates.vue';
 import venueConfig from './venueConfig.vue';
-import ipWhitelistSwitch from './ipWhitelistSwitch.vue';
 
 export {
-    platformConfig,
-    memberBankCard,
     allSwitch,
     bankCardSwitch,
+    cmsConfig,
     codeConfig,
     frontendLoginConfig,
     frontendRegistrationConfig,
     googleSwitch,
+    ipWhitelistSwitch,
+    memberBankCard,
+    platformConfig,
     promotionConfig,
     rechargeSwitch,
     registrationSwitch,
@@ -31,5 +34,4 @@ export {
     siteSwitch,
     subordinates,
     venueConfig,
-    ipWhitelistSwitch,
 };

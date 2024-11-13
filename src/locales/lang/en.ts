@@ -1419,6 +1419,8 @@ const enlang = {
     Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
         'Total amount of membership settlement = company all income -expenditure (three -way game platform cost, three -party game activity costs)',
     Subordinates_today_gross_profit_1: `Subordinates today's gross profit 1`,
+    CMS_approval: 'CMS approval',
+    CMS_approval_configuration: 'CMS approval configuration',
 };
 
 export { enlang };

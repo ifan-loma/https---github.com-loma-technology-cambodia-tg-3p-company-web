@@ -1410,6 +1410,8 @@ const zhlang = {
     Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs:
         '直属会员结算总额 = 公司所有收入－支出(三方游戏平台费用，三方游戏活动费用)',
     Subordinates_today_gross_profit_1: '下级代理今日毛利1',
+    CMS_approval: 'CMS审批',
+    CMS_approval_configuration: 'cms审批配置',
 };
 
 export { zhlang };
