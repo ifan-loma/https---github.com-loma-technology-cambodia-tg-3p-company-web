@@ -18,6 +18,7 @@
     const PARAMS = {
         id: undefined,
         parentAgentId: null,
+        agentAccName: '', //代理名称
         proxyTiers: 1,
         proxyModeType: '0', //代理模型（0佣金模式、1占成模式) - Agency Model (0 Commission Model, 1 Commission Model)
         commissionRatio: 0, //佣金比例或占成比例 - Commission Ratio
@@ -56,9 +57,11 @@
     const handleInit = () => {
         getAgentList();
         if (props.curItemdetail.id) {
+            console.log(props.curItemdetail);
             params.value = {
                 id: props.curItemdetail.id,
                 parentAgentId: props.curItemdetail.parentAgentId.toString() === '0' ? null : props.curItemdetail.parentAgentId,
+                agentAccName: props.curItemdetail.agentAccName,
                 agentAccount: props.curItemdetail.agentAccount,
                 proxyModeType: props.curItemdetail.proxyModeType,
                 commissionRatio: props.curItemdetail.commissionRatio,
@@ -67,10 +70,12 @@
                 proxyTiers: props.curItemdetail.proxyTiers,
                 remainingAmount: props.curItemdetail.remainingAmount,
             };
+            console.log(params.value);
         } else {
             params.value = {
                 id: undefined,
                 parentAgentId: null,
+                agentAccName: '',
                 proxyModeType: 0,
                 commissionRatio: 0,
                 depositAmount: 0,
@@ -113,13 +118,16 @@
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
+    <n-drawer v-model:show="showModal" width="580" :mask-closable="false">
         <n-drawer-content :title="params.id ? $t('edit_agent') : $t('add_new_agent')" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="80">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="auto">
                 <n-form-item :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
                 <n-form-item :label="t('agent_level')">{{ params.proxyTiers }}</n-form-item>
                 <n-form-item :label="t('remaining_deposit')" v-if="params.id">
                     <span>{{ params.remainingAmount }}</span>
+                </n-form-item>
+                <n-form-item path="agentAccName" :label="t('Agent_Name')">
+                    <n-input v-model:value="params.agentAccName" :placeholder="$t('Agent_Name')" clearable></n-input>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
                     <n-select v-model:value="params.parentAgentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
