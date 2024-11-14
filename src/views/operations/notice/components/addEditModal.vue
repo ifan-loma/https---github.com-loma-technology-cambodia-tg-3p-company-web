@@ -170,7 +170,7 @@
                             :required="true"
                             :path="`detailsList[${index}].title`"
                             :rule="{
-                                required: true,
+                                required: false,
                                 message: `${$t('please_enter_the')}`,
                                 trigger: ['input', 'blur'],
                                 type: 'string',
@@ -184,7 +184,7 @@
                             :required="true"
                             :path="`detailsList[${index}].content`"
                             :rule="{
-                                required: true,
+                                required: false,
                                 message: `${$t('please_enter_content')}`,
                             }">
                             <CustomEditor :richData="item.content" @getData="value => getEditorData(value, index)" :readonly="readonly" />
