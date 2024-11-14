@@ -302,7 +302,7 @@
                 params: params.value,
             });
             cardData.value.forEach((item: any) => {
-                item.value = Number(datas[item.id]);
+                item.value = datas[item.id];
             });
             now.value = datas.updateTime ?? '--';
         } catch (err) {
@@ -364,7 +364,7 @@
                     <div class="flex justify-between pt-12px">
                         <TheIcon :icon="item.icon" :size="25" />
                         <span class="text-20 font-700">
-                            <n-number-animation :duration="1000" :from="0" :to="item.value" />
+                            <n-number-animation :duration="1000" :from="0" :precision="4" :to="item.value" show-separator />
                         </span>
                     </div>
                 </n-card>
