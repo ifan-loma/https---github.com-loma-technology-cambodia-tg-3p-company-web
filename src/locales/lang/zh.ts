@@ -1418,6 +1418,7 @@ const zhlang = {
     KK_system_channel_review: 'kk系统渠道审核',
     Abnormal_log: '异常日志',
     Member_abnormal_order: '会员异常订单',
+    Abnormal_order_revie: '异常订单审核',
 };
 
 export { zhlang };

@@ -1,18 +1,16 @@
 <script setup lang="tsx">
     import { findMemebrErrorOrder, queryMerchantGameCode } from '@/api';
     import { useList } from '@/hooks';
-    import { DataTableColumns, NButton } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import { TheIcon } from '~/src/components/custom';
+    import audit from './audit.vue';
 
     const { t } = useI18n();
-    const props = defineProps<{
-        curItemdetail: any;
-    }>();
 
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        memberId: props.curItemdetail.memberId,
-        userId: props.curItemdetail.userId,
+        memberId: '',
         orderNo: '',
         platformCode: '',
         status: '',
@@ -21,12 +19,27 @@
         endTime: '',
     });
 
-    const { dataList, tableLoading, pagination, range, getData, handleupdateRange, handleQuery, handleReset, resetLoading, searchLoading } = useList({
+    const {
+        dataList,
+        tableLoading,
+        pagination,
+        curItemdetail,
+        range,
+        getData,
+        handleupdateRange,
+        handleQuery,
+        handleReset,
+        resetLoading,
+        searchLoading,
+        showModel,
+        handleShowModal,
+    } = useList({
         params,
         queryMethod: findMemebrErrorOrder,
         rangeOptions: ['startTime', 'endTime'],
         isInit: false,
     });
+
     const statusOptions = [
         {
             label: t('all'),
@@ -63,45 +76,68 @@
 
     const columns: DataTableColumns = [
         {
+            title: t('member_id'),
+            key: 'memberId',
+            align: 'center',
+            width: 100,
+        },
+        {
             title: t('order_number'),
             key: 'orderNo',
             align: 'center',
+            width: 200,
         },
         {
             title: t('amount'),
             key: 'money',
             align: 'center',
+            width: 120,
         },
         {
             title: t('Venues_Code'),
             key: 'platformCode',
             align: 'center',
+            width: 120,
         },
         {
             title: t('status'),
             key: 'status',
             align: 'center',
+            width: 120,
             render(row: any) {
                 return (
-                    <NButton text type={row.status.toString() === '1' ? 'error' : row.status.toString() === '2' ? 'success' : 'default'}>
-                        {{ default: () => statusOptions.filter((v: any) => v.status.toString() === v.value)[0].label }}
-                    </NButton>
+                    <NTag size="small" dashed type={row.status.toString() === '1' ? 'error' : row.status.toString() === '2' ? 'success' : 'default'}>
+                        {{
+                            default: () => statusOptions.filter((v: any) => row.status.toString() === v.value)[0].label,
+                        }}
+                    </NTag>
                 );
             },
         },
         {
             title: t('type'),
             key: 'type',
+            width: 120,
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton size="tiny" dashed type={row.type === 'ABNORMAL_GAME_IN' ? 'success' : 'primary'}>
+                        {{
+                            default: () => typeOptions.filter((v: any) => row.type.toString() === v.value)[0].label,
+                        }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('KK_system_channel_review'),
             key: 'channel',
             align: 'center',
+            width: 160,
             render(row: any) {
                 return (
-                    <NButton text type={row.channel.toString() === '1' ? 'success' : 'error'}>
-                        {{ default: () => (row.channel.toString() === '1' ? t('yes') : t('no')) }}
+                    <NButton text type={row.channel ? 'success' : 'error'}>
+                        {{ default: () => (row.channel ? t('yes') : t('no')) }}
                     </NButton>
                 );
             },
@@ -110,11 +146,50 @@
             title: t('Abnormal_log'),
             key: 'errorInfo',
             align: 'center',
+            width: 200,
+            ellipsis: {
+                tooltip: true,
+            },
         },
         {
             title: t('remark'),
             key: 'remark',
             align: 'center',
+            width: 200,
+            ellipsis: {
+                tooltip: true,
+            },
+        },
+
+        {
+            title: t('creation_time'),
+            key: 'createdTime',
+            align: 'center',
+            width: 170,
+        },
+        {
+            title: t('update_time'),
+            key: 'updatedTime',
+            align: 'center',
+            width: 170,
+        },
+        {
+            title: t('operation'),
+            key: 'operate',
+            align: 'center',
+            fixed: 'right',
+            width: '140',
+            render(row: any) {
+                return row.status.toString() === '0' ? (
+                    <NSpace items-center justify="center">
+                        <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('审核'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                        </NButton>
+                    </NSpace>
+                ) : (
+                    ''
+                );
+            },
         },
     ];
 
@@ -130,7 +205,11 @@
                     value: item.gameVenueCode,
                 });
             });
-            params.value.platformCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
+            gameVenueOptions.value.unshift({
+                value: '',
+                label: t('all'),
+            });
+            // params.value.platformCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
             getData();
         } catch (err) {
             console.error(err);
@@ -146,17 +225,20 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space inline class="mb-10">
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_id')">
+                <n-input v-model:value="params.memberId" :placeholder="$t('member_id')" clearable class="!w-120"></n-input>
+            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
                 <n-input v-model:value="params.orderNo" :placeholder="$t('order_number')" clearable class="!w-160"></n-input>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('game_venue')">
-                <n-select v-model:value="params.platformCode" :options="gameVenueOptions" class="w-160!" />
+                <n-select v-model:value="params.platformCode" :options="gameVenueOptions" class="w-140!" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
-                <n-select v-model:value="params.status" :options="statusOptions" class="w-160!" />
+                <n-select v-model:value="params.status" :options="statusOptions" class="w-140!" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('type')">
-                <n-select v-model:value="params.type" :options="typeOptions" class="w-160!" />
+                <n-select v-model:value="params.type" :options="typeOptions" class="w-120!" />
             </n-form-item>
             <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
@@ -181,5 +263,6 @@
             </n-button>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />
+        <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>

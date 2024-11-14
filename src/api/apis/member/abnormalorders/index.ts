@@ -7,3 +7,9 @@ export const findMemebrErrorOrder = makeRequest({
     url: PREFIX + 'merchant/findMemberErrorOrderPage',
     method: 'post',
 });
+
+//会员异常订单审批OR拒绝
+export const approvalErrorOrder = makeRequest({
+    url: PREFIX + 'merchant/approvalErrorOrder',
+    method: 'post',
+});
