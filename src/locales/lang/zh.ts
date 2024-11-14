@@ -1419,6 +1419,7 @@ const zhlang = {
     Abnormal_log: '异常日志',
     Member_abnormal_order: '会员异常订单',
     Abnormal_order_revie: '异常订单审核',
+    The_proxy_name_cannot_be_empty: '代理名称不能为空',
 };
 
 export { zhlang };

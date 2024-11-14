@@ -35,6 +35,7 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
+        agentAccName: [{ required: true, message: t('The_proxy_name_cannot_be_empty'), trigger: ['blur', 'input'], type: 'number' }],
         proxyModeType: [{ required: true, message: t('agent_model_cannot'), trigger: ['blur', 'input'], type: 'number' }],
         commissionRatio: [{ required: true, message: t('commission_rate'), trigger: ['blur', 'input'], type: 'number' }],
         depositAmount: [{ required: true, message: t('deposit_cannot'), trigger: ['blur', 'change'], type: 'number' }],
@@ -57,7 +58,6 @@
     const handleInit = () => {
         getAgentList();
         if (props.curItemdetail.id) {
-            console.log(props.curItemdetail);
             params.value = {
                 id: props.curItemdetail.id,
                 parentAgentId: props.curItemdetail.parentAgentId.toString() === '0' ? null : props.curItemdetail.parentAgentId,
@@ -122,12 +122,12 @@
         <n-drawer-content :title="params.id ? $t('edit_agent') : $t('add_new_agent')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="auto">
                 <n-form-item :label="t('agent_account')" v-if="params.id">{{ params.agentAccount }}</n-form-item>
+                <n-form-item path="agentAccName" :label="t('Agent_Name')">
+                    <n-input v-model:value="params.agentAccName" :placeholder="$t('Agent_Name')" clearable></n-input>
+                </n-form-item>
                 <n-form-item :label="t('agent_level')">{{ params.proxyTiers }}</n-form-item>
                 <n-form-item :label="t('remaining_deposit')" v-if="params.id">
                     <span>{{ params.remainingAmount }}</span>
-                </n-form-item>
-                <n-form-item path="agentAccName" :label="t('Agent_Name')">
-                    <n-input v-model:value="params.agentAccName" :placeholder="$t('Agent_Name')" clearable></n-input>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
                     <n-select v-model:value="params.parentAgentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
