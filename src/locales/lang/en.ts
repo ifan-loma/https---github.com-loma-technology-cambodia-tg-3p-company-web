@@ -1422,6 +1422,7 @@ const enlang = {
     CMS_approval: 'CMS approval',
     CMS_approval_configuration: 'CMS approval configuration',
     Abnormal_order_revie: 'Abnormal order review',
+    The_proxy_name_cannot_be_empty: 'The proxy name cannot be empty',
 };
 
 export { enlang };
