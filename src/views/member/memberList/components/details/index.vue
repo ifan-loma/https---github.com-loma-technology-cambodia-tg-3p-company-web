@@ -1,15 +1,6 @@
 <script lang="ts" setup>
     import { useCustomModal } from '@/hooks';
-    import {
-        bank,
-        baseInfo,
-        changeFundsAccount,
-        cryptoCurrency,
-        loginLog,
-        memberAbnormalOrders,
-        thirdPartyFundDetails,
-        vipLevelRecord,
-    } from './components';
+    import { bank, baseInfo, changeFundsAccount, cryptoCurrency, loginLog, thirdPartyFundDetails, vipLevelRecord } from './components';
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -32,7 +23,6 @@
         { name: 'changeFundsAccount', label: t('fund_account'), content: changeFundsAccount },
         { name: 'loginLog', label: t('login_log'), content: loginLog },
         { name: 'vipLevelRecord', label: t('vip_level_record'), content: vipLevelRecord },
-        { name: 'memberAbnormalOrders', label: t('Member_abnormal_order'), content: memberAbnormalOrders },
     ];
 
     const title = ref(t('user_details'));

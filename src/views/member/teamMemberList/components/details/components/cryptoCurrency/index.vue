@@ -1,15 +1,7 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-29 17:10:54
- * @LastEditors: your name
- * @LastEditTime: 2024-04-13 15:23:31
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\memberManagement\memberListDetails\components\coinAddressList\index.vue
--->
 <script setup lang="tsx">
     import { queryVirtualCoinList } from '@/api';
-    import { useList } from '@/hooks';
-    import { DataTableColumns, NButton } from 'naive-ui';
+import { useList } from '@/hooks';
+import { DataTableColumns, NButton } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -42,7 +34,7 @@
     const columns: DataTableColumns = [
         {
             title: t('currency'),
-            key: 'currency',
+            key: 'coinName',
             align: 'center',
         },
         {

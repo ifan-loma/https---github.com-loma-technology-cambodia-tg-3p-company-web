@@ -364,7 +364,7 @@
                     <div class="flex justify-between pt-12px">
                         <TheIcon :icon="item.icon" :size="25" />
                         <span class="text-20 font-700">
-                            <n-number-animation :duration="1000" :from="0" :precision="4" :to="item.value" show-separator />
+                            {{ item.value }}
                         </span>
                     </div>
                 </n-card>

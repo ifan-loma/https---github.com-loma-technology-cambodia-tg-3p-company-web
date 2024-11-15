@@ -67,7 +67,7 @@
         },
         {
             title: t('number_of_bettors'),
-            key: 'bettorNumber',
+            key: 'betCount',
             align: 'center',
         },
         {

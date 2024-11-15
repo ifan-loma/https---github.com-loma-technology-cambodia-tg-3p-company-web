@@ -57,4 +57,4 @@ export * from './apis/bank/list';
 export * from './apis/cms';
 export * from './apis/cryptoCurrency/list';
 export * from './apis/cryptoCurrency/walletAddress';
-export * from './apis/member/memberList/details/memberAbnormalOrders';
+export * from './apis/member/abnormalorders';
