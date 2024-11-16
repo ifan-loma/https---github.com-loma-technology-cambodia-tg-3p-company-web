@@ -1221,6 +1221,8 @@ const enlang = {
     会员账变报表: 'Member account change report',
     上下分机器人: 'Divide the robot up and down',
     '派单(CMS)': 'Equipment (CMS)',
+    提现订单: 'Withdrawal order',
+    充值订单: 'Recharge order',
     VIP_level_name: 'VIP level name',
     This_operation_will_delete_the_VIP_level_whether_to_continue: 'This operation will delete the VIP level, whether to continue',
     Display_area: 'Display area',
@@ -1424,6 +1426,17 @@ const enlang = {
     Abnormal_order_revie: 'Abnormal order review',
     The_proxy_name_cannot_be_empty: 'The proxy name cannot be empty',
     Binding_time: 'Binding time',
+    Recharge_successful: 'Recharge successful',
+    Deposit_Rejected: 'Deposit Rejected',
+    Serial_number: 'Serial number',
+    Before_changing_amount: 'Before changing amount',
+    Change_amount: 'Change amount',
+    After_the_amount: 'After the amount',
+    Change_type: 'Change type',
+    Whether_to_deposit_first: 'Whether to deposit first',
+    Supervisor_Notes: `Supervisor's Notes`,
+    Recharge_order_review: 'Recharge order review',
+    Withdrawal_order_review: 'Withdrawal order review',
 };
 
 export { enlang };

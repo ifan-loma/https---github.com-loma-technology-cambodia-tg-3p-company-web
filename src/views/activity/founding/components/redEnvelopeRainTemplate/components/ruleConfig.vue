@@ -402,7 +402,7 @@
             <n-table :single-column="false" :single-line="false">
                 <thead>
                     <tr>
-                        <th style="text-align: center" class="w-60">{{ $t('serial_number') }}</th>
+                        <th style="text-align: center" class="w-60">{{ $t('sort') }}</th>
                         <th style="text-align: center" class="w-180">{{ $t('red_envelope') }}</th>
                         <th style="text-align: center">{{ $t('minimum_amount') }}</th>
                         <th style="text-align: center">{{ $t('maximum_amount') }}</th>
