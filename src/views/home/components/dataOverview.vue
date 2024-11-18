@@ -209,30 +209,30 @@
             icon: 'ant-design:money-collect-outlined',
         },
 
-        {
-            id: 'settleAmount',
-            title: t('Total_settlement_of_lower_level_agents'),
-            text: t(
-                'Total_amount_of_lower_level_agency_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
-            ),
-            value: 0,
-            unit: '',
-            icon: 'ant-design:money-collect-outlined',
-        },
-        {
-            id: 'settleUnderAmount',
-            title: t('Direct_membership_settlement_total'),
-            text: t(
-                'Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
-            ),
-            value: 0,
-            unit: '',
-            icon: 'ant-design:money-collect-outlined',
-        },
+        // {
+        //     id: 'settleAmount',
+        //     title: t('Total_settlement_of_lower_level_agents'),
+        //     text: t(
+        //         'Total_amount_of_lower_level_agency_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
+        //     ),
+        //     value: 0,
+        //     unit: '',
+        //     icon: 'ant-design:money-collect-outlined',
+        // },
+        // {
+        //     id: 'settleUnderAmount',
+        //     title: t('Direct_membership_settlement_total'),
+        //     text: t(
+        //         'Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs',
+        //     ),
+        //     value: 0,
+        //     unit: '',
+        //     icon: 'ant-design:money-collect-outlined',
+        // },
         {
             id: 'grossProfitAmount',
-            title: t('Subordinates_today_gross_profit_1'),
-            text: t('Subordinates_today_gross_profit_1'),
+            title: t('today_gross_profit_1'),
+            text: t('today_gross_profit_1'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
