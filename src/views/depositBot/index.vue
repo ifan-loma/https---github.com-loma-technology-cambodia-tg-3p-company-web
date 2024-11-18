@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
     import { _postUpdateTelegramBot, _postfindTelegramBotList, deleteTelegramBot, postfindCommandSetting } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList, useLoading } from '@/hooks';
-import { noSideSpace } from '@/utils/common';
-import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
-import { addEditModal, instructionSetting, menuSetting, updownCommand } from './components';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList, useLoading } from '@/hooks';
+    import { noSideSpace } from '@/utils/common';
+    import { NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import { addEditModal, instructionSetting, menuSetting, updownCommand } from './components';
 
     const { loading: updownCommandLoading, setLoading: setUpdownCommandLoading } = useLoading();
     const { loading: instructionLoading, setLoading: setInstructionLoading } = useLoading();
@@ -92,18 +92,18 @@ import { addEditModal, instructionSetting, menuSetting, updownCommand } from './
 
     const columns: DataTableColumns<Request_API.menuResult> = [
         {
-            title: t('机器人名称'),
+            title: t('bot_name'),
             key: 'botName',
             align: 'center',
             fixed: 'left',
         },
         {
-            title: t('机器人地址'),
+            title: t('both_path'),
             key: 'botPath',
             align: 'center',
         },
         {
-            title: t('Token'),
+            title: t('bot_token'),
             key: 'token',
             align: 'center',
         },
@@ -151,11 +151,11 @@ import { addEditModal, instructionSetting, menuSetting, updownCommand } from './
 
     const botDropDown = [
         {
-            label: t('机器人名称'),
+            label: t('bot_name'),
             value: 0,
         },
         {
-            label: t('机器人Token'),
+            label: t('bot_token'),
             value: 1,
         },
     ];
@@ -240,25 +240,25 @@ import { addEditModal, instructionSetting, menuSetting, updownCommand } from './
                 <template #icon>
                     <TheIcon icon="ant-design:plus-circle-outlined" />
                 </template>
-                {{ $t('创建机器人') }}
+                {{ $t('Create_robot') }}
             </n-button>
             <NButton type="primary" @click="showGameSetting()" :loading="updownCommandLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
-                {{ $t('上下分指令') }}
+                {{ $t('bot_command') }}
             </NButton>
             <NButton type="primary" @click="showInstructionSetting()" :loading="instructionLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
-                {{ $t('回复设置') }}
+                {{ $t('Reply_settings') }}
             </NButton>
             <NButton type="primary" @click="showMenuSetting()" :loading="menuLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:setting-outlined" />
                 </template>
-                {{ $t('菜单设置') }}
+                {{ $t('Menu_settings') }}
             </NButton>
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />

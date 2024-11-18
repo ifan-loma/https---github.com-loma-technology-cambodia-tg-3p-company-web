@@ -175,11 +175,13 @@
 
     //货币种类label自定义
     const renderLabel: SelectRenderLabel = (option: any) => {
-        return (
-            <div class="flex items-center" v-if="option.currencyCode">
+        return option.currencyCode ? (
+            <div class="flex items-center">
                 <NAvatar src={option.currencyIcon} round size={22}></NAvatar>
                 <span class="ml-6 text-13">{{ default: () => `${option.currencyName}(${option.currencyCode})` }}</span>
             </div>
+        ) : (
+            ''
         );
     };
 

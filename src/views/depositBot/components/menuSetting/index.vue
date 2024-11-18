@@ -31,22 +31,22 @@
     const showAddEdit = ref(false);
 
     const BUTTON_TYPE: { [key: number]: string } = {
-        1: t('指令'),
-        2: t('链接'),
-        3: t('游戏群'),
-        4: t('上下分群'),
+        1: t('instruction'),
+        2: t('link'),
+        3: t('Game_group'),
+        4: t('Up_and_down_grouping'),
     };
 
     const buttonColumns = computed<DataTableColumns<Request_API.RobotInstruction>>(() => {
         return [
             {
-                title: t('按钮名称'),
+                title: t('Button_name'),
                 key: 'buttonName',
                 width: '120',
                 align: 'center',
             },
             {
-                title: t('类型'),
+                title: t('type'),
                 key: 'buttonType',
                 width: '100',
                 align: 'center',
@@ -55,13 +55,13 @@
                 },
             },
             {
-                title: t('指令'),
+                title: t('instruction'),
                 key: 'buttonValue',
                 width: '250',
                 align: 'center',
             },
             {
-                title: t('排序'),
+                title: t('sort'),
                 key: 'sort',
                 width: '100',
                 align: 'center',
@@ -91,7 +91,7 @@
                 },
             },
             {
-                title: t('操作'),
+                title: t('operation'),
                 key: 'operate',
                 width: '150',
                 align: 'center',
@@ -117,7 +117,7 @@
                                     },
                                 },
                                 {
-                                    default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('编辑')],
+                                    default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('edit')],
                                 },
                             ),
                             h(
@@ -133,7 +133,7 @@
                                     },
                                 },
                                 {
-                                    default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('删除')],
+                                    default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('delete')],
                                 },
                             ),
                         ],
@@ -200,7 +200,7 @@
             }));
             await updateRobotInstruction({ params: data });
 
-            window.$notification?.success({ title: t('修改成功'), duration: 1000 });
+            window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
         } finally {
             setModalLoading(false);
@@ -273,10 +273,10 @@
 </script>
 <template>
     <n-drawer v-model:show="showModal" width="800" :mask-closable="false">
-        <n-drawer-content :title="$t('菜单设置')" closable>
+        <n-drawer-content :title="$t('Menu_settings')" closable>
             <n-scrollbar>
                 <div class="pr-30px">
-                    <div class="font-bold text-16 mb-10px">{{ $t('机器人菜单按钮') }}</div>
+                    <div class="font-bold text-16 mb-10px">{{ $t('Robot_menu_button') }}</div>
                     <n-form-item label-placement="left" label-align="left">
                         <div flex-1>
                             <n-space inline>
@@ -284,13 +284,13 @@
                                     <template #icon>
                                         <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                                     </template>
-                                    {{ $t('新增') }}
+                                    {{ $t('add') }}
                                 </n-button>
                                 <n-button type="primary" size="small" @click="previewHandle()">
                                     <template #icon>
                                         <TheIcon icon="ant-design:caret-up-filled" :size="16" />
                                     </template>
-                                    {{ $t('预览') }}
+                                    {{ $t('Preview') }}
                                 </n-button>
                             </n-space>
                             <n-data-table
@@ -303,7 +303,7 @@
                                 :remote="true"
                                 :loading="tableLoading">
                                 <template #empty>
-                                    <n-empty :description="$t('无数据')" />
+                                    <n-empty :description="$t('no_data_available')" />
                                 </template>
                             </n-data-table>
                         </div>

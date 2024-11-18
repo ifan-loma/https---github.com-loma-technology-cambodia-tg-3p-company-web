@@ -421,10 +421,10 @@
         getAgentList();
     });
 
-    const queryAgentHanlde = () => {
+    const queryAgentHanlde = (title: any) => {
         params.value.agentAccount = '';
-        treeParams.value.parentAgentUserName = userStore.getUserName as string;
-        params.value.parentAgentUserName = userStore.getUserName as string;
+        treeParams.value.parentAgentUserName = title || (userStore.getUserName as string);
+        params.value.parentAgentUserName = title || (userStore.getUserName as string);
         getData();
     };
 </script>
@@ -445,7 +445,7 @@
                             </n-button>
                         </n-button-group>
                     </n-form-item>
-                    <n-button text class="font-bold" @click="queryAgentHanlde">
+                    <n-button text class="font-bold" @click="queryAgentHanlde(title || userStore.getUserName)">
                         <template #icon>
                             <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" :size="20" />
                         </template>

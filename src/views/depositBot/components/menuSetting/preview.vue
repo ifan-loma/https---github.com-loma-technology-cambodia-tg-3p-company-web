@@ -1,6 +1,5 @@
 <script setup lang="ts">
- import { type DraggableEvent, type UseDraggableReturn, VueDraggable } from 'vue-draggable-plus';
-
+    import { VueDraggable } from 'vue-draggable-plus';
 
     import { useLoading } from '@/hooks';
 
@@ -62,17 +61,17 @@
 </script>
 
 <template>
-      <n-modal
+    <n-modal
         v-model:show="show"
         :mask-closable="false"
         class="w-800 min-h-500"
         preset="card"
-        :title="t('菜单按钮预览')"
+        :title="t('Menu_button_preview')"
         :bordered="false"
         size="large"
         :on-after-leave="close">
         <p class="mb-10">
-            <span class="text-#ff0000">{{ t('可拖拽调整顺序') }}</span>
+            <span class="text-#ff0000">{{ t('The_order_of_dragging_and_dragging') }}</span>
         </p>
         <VueDraggable ref="el" v-model="list" :animation="150" ghostClass="ghost" class="grid grid-cols-3 gap-20" @update="onUpdate">
             <div class="bg-#e4e4e4 h-40 flex justify-center items-center rounded-8 cursor-move" v-for="(item, index) in list" :key="index">
@@ -85,11 +84,9 @@
                     <template #icon>
                         <TheIcon icon="ant-design:check-circle-outlined" :size="16" />
                     </template>
-                    {{ t('保存') }}
+                    {{ t('save') }}
                 </n-button>
             </div>
         </template>
     </n-modal>
 </template>
-
-<style scoped lang="scss"></style>
