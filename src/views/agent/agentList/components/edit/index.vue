@@ -35,7 +35,7 @@
     const { params } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        agentAccount: [{ required: true, message: t('The_proxy_name_cannot_be_empty'), trigger: ['blur', 'input'], type: 'number' }],
+        agentAccount: [{ required: true, message: t('The_proxy_name_cannot_be_empty'), trigger: ['blur', 'input'] }],
         proxyModeType: [{ required: true, message: t('agent_model_cannot'), trigger: ['blur', 'input'], type: 'number' }],
         commissionRatio: [{ required: true, message: t('commission_rate'), trigger: ['blur', 'input'], type: 'number' }],
         depositAmount: [{ required: true, message: t('deposit_cannot'), trigger: ['blur', 'change'], type: 'number' }],
