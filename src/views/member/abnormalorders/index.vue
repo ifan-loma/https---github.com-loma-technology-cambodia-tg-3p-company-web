@@ -13,6 +13,7 @@
         memberId: '',
         orderNo: '',
         platformCode: '',
+        memberAccountNumber: '',
         status: '',
         type: '', //ABNORMAL_GAME_IN=上分,2=ABNORMAL_GAME_OUT
         startTime: '',
@@ -225,8 +226,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full flex-col">
         <n-space inline class="mb-10">
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_id')">
-                <n-input v-model:value="params.memberId" :placeholder="$t('member_id')" clearable class="!w-120"></n-input>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
+                <n-input v-model:value="params.memberAccountNumber" :placeholder="$t('member_account')" clearable class="!w-120"></n-input>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
                 <n-input v-model:value="params.orderNo" :placeholder="$t('order_number')" clearable class="!w-160"></n-input>
