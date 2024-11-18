@@ -5,6 +5,10 @@
     import { NButton, type DataTableColumns } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
 
+    defineOptions({
+        name: 'agentAccountChange',
+    });
+
     const { t } = useI18n();
 
     const params = ref({

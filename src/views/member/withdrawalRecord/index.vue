@@ -5,6 +5,10 @@
     import { TheIcon } from '~/src/components/custom';
     import audit from './audit.vue';
 
+    defineOptions({
+        name: 'withdrawalRecord',
+    });
+
     const { currencyOptions } = useCurrencyList();
     const { t } = useI18n();
 

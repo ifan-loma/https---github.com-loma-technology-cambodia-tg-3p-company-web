@@ -3,6 +3,11 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
+
+    defineOptions({
+        name: 'thirdPartyAccount',
+    });
+
     const { t } = useI18n();
 
     interface paramsType {
