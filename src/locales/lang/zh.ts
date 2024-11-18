@@ -1463,6 +1463,8 @@ const zhlang = {
     Cannot_include_duplicate_instructions: '不能包含重复的指令',
     Verify_errors_please_check_in_the_input_format: '验证出错，请检查输入格式',
     Rules: '规则说明',
+    Menu_button_preview: '菜单按钮预览',
+    The_order_of_dragging_and_dragging: '可拖拽调整顺序',
 };
 
 export { zhlang };

@@ -1466,6 +1466,8 @@ const enlang = {
     Cannot_include_duplicate_instructions: 'Cannot include duplicate instructions',
     Verify_errors_please_check_in_the_input_format: 'Verify errors, please check in the input format',
     Rules: 'Rules',
+    Menu_button_preview: 'Menu button preview',
+    The_order_of_dragging_and_dragging: 'The order of dragging and dragging',
 };
 
 export { enlang };
