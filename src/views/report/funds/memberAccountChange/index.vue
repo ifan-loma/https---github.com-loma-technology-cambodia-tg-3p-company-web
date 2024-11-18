@@ -4,6 +4,11 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { DataTableColumns, NButton } from 'naive-ui';
+
+    defineOptions({
+        name: 'memberAccountChange',
+    });
+
     const { t } = useI18n();
 
     const params = ref({

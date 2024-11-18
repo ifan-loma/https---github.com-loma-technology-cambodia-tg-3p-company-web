@@ -4,6 +4,9 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { DataTableColumns, DataTableCreateSummary } from 'naive-ui';
+    defineOptions({
+        name: 'renrenAgent',
+    });
     const { t } = useI18n();
 
     const params = ref({

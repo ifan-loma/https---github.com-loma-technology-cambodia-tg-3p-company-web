@@ -4,6 +4,9 @@
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import audit from './audit.vue';
+    defineOptions({
+        name: 'abnormalorders',
+    });
 
     const { t } = useI18n();
 

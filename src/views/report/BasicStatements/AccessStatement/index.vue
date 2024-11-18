@@ -4,6 +4,10 @@
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
 
+    defineOptions({
+        name: 'AccessStatement',
+    });
+
     const { t } = useI18n();
 
     const params = ref<any>({

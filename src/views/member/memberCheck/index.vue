@@ -5,6 +5,10 @@
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
     import Details from './details/index.vue';
 
+    defineOptions({
+        name: 'memberCheck',
+    });
+
     const { t } = useI18n();
 
     const params = ref({
