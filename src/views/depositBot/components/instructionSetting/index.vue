@@ -20,16 +20,9 @@
     const currItem = ref<Object>({});
     const { t } = useI18n();
 
-    // const PARAMS = {
-    //     depositInstruction: '',
-    //     withdrawalInstruction: '',
-    //     depositWithDrawRemark: '',
-    // };
-
     const PARAMS: any = {
         DEPOSIT_DESCRIBE: '',
         DEPOSIT_SUCCESS: '',
-        // DEPOSIT_ERROR: '',
         WITH_DRAW: '',
         WITH_DRAW_SUCCESS: '',
         WITH_DRAW_ERROR: '',
@@ -54,19 +47,18 @@
     const groupChatList2 = ref<{ value: number; label: string; groupType: number; link: string }[]>([]);
 
     const BUTTON_TYPE: { [key: number]: string } = {
-        1: t('指令'),
-        2: t('链接'),
-        3: t('游戏群'),
-        4: t('上下分群'),
+        1: t('instruction'),
+        2: t('link'),
+        3: t('Game_group'),
+        4: t('Up_and_down_grouping'),
     };
 
     const title: any = {
-        DEPOSIT_DESCRIBE: '上分机器人回复',
-        DEPOSIT_SUCCESS: '上分确认回复',
-        // DEPOSIT_ERROR: '',
-        WITH_DRAW: '下分机器人回复',
-        WITH_DRAW_SUCCESS: '下分确认回复',
-        WITH_DRAW_ERROR: '下分失败回复',
+        DEPOSIT_DESCRIBE: t('Society_Robot_Reply'),
+        DEPOSIT_SUCCESS: t('Confirmation_reply'),
+        WITH_DRAW: t('Divide_the_robot_reply'),
+        WITH_DRAW_SUCCESS: t('Submit_confirmation_reply'),
+        WITH_DRAW_ERROR: t('Reply_to_failed_download'),
     };
 
     const buttonNamesList = ref([]);
@@ -83,13 +75,13 @@
     };
     const buttonColumns: DataTableColumns<any> = [
         {
-            title: t('按钮名称'),
+            title: t('Button_name'),
             key: 'buttonName',
             width: '150',
             align: 'center',
         },
         {
-            title: t('类型'),
+            title: t('type'),
             key: 'buttonType',
             width: '100',
             align: 'center',
@@ -98,13 +90,13 @@
             },
         },
         {
-            title: t('指令'),
+            title: t('instruction'),
             key: 'buttonValue',
             width: '100',
             align: 'center',
         },
         {
-            title: t('操作'),
+            title: t('operation'),
             key: 'operate',
             width: '150',
             align: 'center',
@@ -134,7 +126,7 @@
                                 },
                             },
                             {
-                                default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('编辑')],
+                                default: () => [h(TheIcon, { icon: 'tabler:edit' }), t('edit')],
                             },
                         ),
                         h(
@@ -152,7 +144,7 @@
                                 },
                             },
                             {
-                                default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('删除')],
+                                default: () => [h(TheIcon, { icon: 'fluent:delete-24-regular' }), t('delete')],
                             },
                         ),
                     ],
@@ -164,7 +156,7 @@
         formSections.value.forEach(item => {
             if (item.replayCode == replayCode.value) {
                 if (item.replayButtonCoList.length < 4) item.replayButtonCoList.push(value as never);
-                else window.$message?.warning(t('最多只能添加四个按钮'));
+                else window.$message?.warning(t('Only_four_buttons_can_be_added_at_most'));
             }
         });
     };
@@ -211,7 +203,6 @@
             await saveCommandGameGroup({ params: data });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
-            // emit('getData');
             resetFormSections();
         } finally {
             setModalLoading(false);
@@ -244,7 +235,7 @@
 </script>
 <template>
     <n-drawer v-model:show="showModal" width="1200" :mask-closable="false">
-        <n-drawer-content :title="$t('机器人回复配置')" closable>
+        <n-drawer-content :title="$t('Robot_response_configuration')" closable>
             <n-scrollbar>
                 <div class="pr-30px">
                     <CustomForm ref="formRef" :model="params" @handle="submitForm">
@@ -255,12 +246,12 @@
                             <n-row>
                                 <n-col :span="10" class="!pl-30">
                                     <n-form-item
-                                        :label="t('系统文本')"
+                                        :label="t('System_text')"
                                         :path="section.replayCode"
                                         :rule="{
                                             required: true,
                                             trigger: ['input', 'blur'],
-                                            message: t('请输入系统文本'),
+                                            message: t('Please_enter_the_system_text'),
                                         }">
                                         <CustomInput v-model:value="params[section.replayCode]" type="textarea" :rows="6" />
                                     </n-form-item>
@@ -272,7 +263,7 @@
                                                 <template #icon>
                                                     <TheIcon icon="ant-design:plus-circle-outlined" :size="16" />
                                                 </template>
-                                                {{ $t('新增') }}
+                                                {{ $t('add') }}
                                             </n-button>
                                             <n-data-table
                                                 class="mt-20"
@@ -283,7 +274,7 @@
                                                 :data="section.replayButtonCoList"
                                                 :remote="true">
                                                 <template #empty>
-                                                    <n-empty :description="$t('无数据')" />
+                                                    <n-empty :description="$t('no_data_available')" />
                                                 </template>
                                             </n-data-table>
                                         </div>
