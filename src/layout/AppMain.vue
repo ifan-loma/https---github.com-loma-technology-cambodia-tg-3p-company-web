@@ -11,6 +11,14 @@
         'MembershipProfitAndLoss',
         'ProfitAndLossOfVenues',
         'AgencyReconcilicationStatements',
+        'agentAccountChange',
+        'memberAccountChange',
+        'renrenAgent',
+        'rechargeRecord',
+        'abnormalorders',
+        'withdrawalRecord',
+        'memberCheck',
+        'thirdPartyAccount',
     ]);
 </script>
 
