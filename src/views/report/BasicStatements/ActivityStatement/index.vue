@@ -102,7 +102,7 @@
             title() {
                 return (
                     <div>
-                        {t('number_of_new_user')}
+                        {t('number_of_new_user_bonus')}
                         <br />
                         {t('number_of_claimants')}
                     </div>
@@ -125,7 +125,7 @@
             title() {
                 return (
                     <div>
-                        {t('number_of_recharge')}
+                        {t('number_of_recharge_bonus')}
                         <br />
                         {t('number_of_claimants')}
                     </div>

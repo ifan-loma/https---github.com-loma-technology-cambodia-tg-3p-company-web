@@ -24,9 +24,6 @@
     ];
 
     const betlineOptions = ref<ECOption>({
-        title: {
-            name: 123,
-        },
         tooltip: {
             trigger: 'axis',
             axisPointer: {
@@ -43,7 +40,7 @@
             containLabel: true,
         },
         legend: {
-            data: [t('new_members'), t('betting_amount'), t('platform_win/loss'), t('recharge_amount')],
+            data: [t('new_members'), t('betting_amount'), t('platform_win_loss'), t('recharge_amount')],
         },
         xAxis: [
             {

@@ -55,7 +55,7 @@
         gameVenueCode: [{ required: true, trigger: ['blur', 'input'], message: t('game_code_cannot') }],
         gameImgPc: [{ required: true, trigger: ['blur', 'input'], message: t('please_upload_pc') }],
         gameImgApp: [{ required: true, trigger: ['blur', 'input'], message: t('please_upload_mobile') }],
-        gameLog: [{ required: true, trigger: ['blur', 'input'], message: t('please_upload_game') }],
+        gameLog: [{ required: true, trigger: ['blur', 'input'], message: t('please_upload_game_logo') }],
         sort: [{ type: 'number', message: t('sorting_value'), trigger: ['blur', 'input'] }],
         popularSort: [{ type: 'number', message: t('popular_sorting_value'), trigger: ['blur', 'input'] }],
         gameCategoryId: [{ type: 'number', required: true, trigger: ['blur', 'input'], message: t('please_select_game_category') }],
