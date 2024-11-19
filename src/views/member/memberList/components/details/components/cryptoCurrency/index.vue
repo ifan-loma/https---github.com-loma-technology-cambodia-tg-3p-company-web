@@ -72,8 +72,8 @@
             },
         },
         {
-            title: t('update_time'),
-            key: 'lastUpdateTime',
+            title: t('Binding_time'),
+            key: 'bindingTime',
             align: 'center',
         },
     ];
