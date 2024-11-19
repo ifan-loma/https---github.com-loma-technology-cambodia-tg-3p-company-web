@@ -60,9 +60,16 @@
     "cSpell.words": [
         "preloadstatus"
     ],
+    "i18n-ally.sourceLanguage": "zh-CN", // 翻译源语言
+    "i18n-ally.displayLanguage": "zh-CN", // 显示用的文字
+    "i18n-ally.enabledParsers": [
+        "json"
+    ],
+    "i18n-ally.enabledFrameworks": [
+        "vue"
+    ],
     "i18n-ally.localesPaths": [
-        "src/locales",
-        "src/locales/lang",
-        "src/store/modules/lang"
-    ]
+        "src/locales/lang"
+    ],
+    "i18n-ally.keystyle": "flat",
 }
