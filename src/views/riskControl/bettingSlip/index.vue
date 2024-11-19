@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
     import { getfindAllMerchant, postqueryGameListBasedonVenue, reportBetRecordPage } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList } from '@/hooks';
-import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
+    import { TheIcon } from '@/components/custom/index';
+    import { useList } from '@/hooks';
+    import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
 
     const { t } = useI18n();
 
@@ -29,7 +29,7 @@ import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     });
 
     const betOrderStatus = [
-        { value: '', label: t('all_') },
+        { value: '', label: t('all') },
         { value: 0, label: t('cancelled') },
         { value: 1, label: t('unsettled') },
         { value: 2, label: t('settled') },

@@ -427,7 +427,7 @@
                                 {{ $t('days') }}
                             </template>
                         </n-input-number>
-                        <div class="text-red-500 text-12">{{ $t('*friendly_reminder:') }}</div>
+                        <div class="text-red-500 text-12">{{ $t('Kind_tips') }}</div>
                     </n-space>
                 </n-form-item>
                 <n-form-item :label="$t('daily_reward_betting')" path="dailyRewardMultiplier" require-mark-placement="left">

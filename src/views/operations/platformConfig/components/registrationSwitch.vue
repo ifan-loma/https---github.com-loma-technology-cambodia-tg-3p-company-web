@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -50,7 +49,7 @@
                 <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
                 {{ props.label }}
             </h1>
-            <p class="color-#ef9f1d">{{ $t('friendly_reminder:') }}</p>
+            <p class="color-#ef9f1d">{{ $t('friendly_reminder') }}</p>
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('platform_registration')">
                     <n-switch v-model:value="params.isRegistrationAllowed" />

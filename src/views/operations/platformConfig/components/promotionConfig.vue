@@ -65,13 +65,13 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
-                <n-form-item :label="$t('first-level_agent')" :required="true" path="agentRebateLevel1">
+                <n-form-item :label="$t('first_level_agent')" :required="true" path="agentRebateLevel1">
                     <n-input-number v-model:value="params.agentRebateLevel1" :min="0" />
                 </n-form-item>
-                <n-form-item :label="$t('second-level_agent')" :required="true" path="agentRebateLevel2">
+                <n-form-item :label="$t('second_level_agent')" :required="true" path="agentRebateLevel2">
                     <n-input-number v-model:value="params.agentRebateLevel2" :min="0" />
                 </n-form-item>
-                <n-form-item :label="$t('third-level_agent')" :required="true" path="agentRebateLevel3">
+                <n-form-item :label="$t('third_level_agent')" :required="true" path="agentRebateLevel3">
                     <n-input-number v-model:value="params.agentRebateLevel3" :min="0" />
                 </n-form-item>
                 <n-space justify="center">

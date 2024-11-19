@@ -115,6 +115,15 @@
 
 
 
+
+
+
+
+
+
+
+
+
                                             }})
                                         </span>
                                     </n-button>
@@ -130,7 +139,7 @@
                         </n-gi>
 
                         <n-gi>
-                            <n-statistic :label="$t('third-party_payment')">
+                            <n-statistic :label="$t('third_party_payment')">
                                 <template #default>
                                     <div class="flex">
                                         <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.providerIds" :key="index">
@@ -142,7 +151,7 @@
                                 </template>
                             </n-statistic>
                         </n-gi>
-                        <n-gi>
+                        <n-gi :span="3">
                             <n-statistic :label="$t('sms_configuration')">
                                 <template #default>
                                     <div class="flex">
@@ -155,11 +164,11 @@
                                 </template>
                             </n-statistic>
                         </n-gi>
-                        <n-gi :span="3">
+                        <n-gi :span="12">
                             <n-statistic :label="$t('supported_languages')">
                                 <template #default>
                                     <div class="flex">
-                                        <div class="flex h-39 items-center mr-8" v-for="(item, index) in merchantInfo.languageList" :key="index">
+                                        <div class="flex h-39 items-center mr-25" v-for="(item, index) in merchantInfo.languageList" :key="index">
                                             <n-avatar :src="item.languageIcon" :size="18" round />
                                             <span class="text-14 ml-4">{{ item.languageName }}</span>
                                         </div>
@@ -167,7 +176,7 @@
                                 </template>
                             </n-statistic>
                         </n-gi>
-                        <n-gi :span="3">
+                        <n-gi :span="12">
                             <n-statistic :label="$t('activity_configuration')">
                                 <template #default>
                                     <div class="flex">

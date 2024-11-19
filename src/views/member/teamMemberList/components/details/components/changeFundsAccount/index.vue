@@ -84,7 +84,7 @@
             const { datas } = await queryAmountChangeTypeList();
             Object.keys(datas).forEach(key => {
                 typeList.value.push({
-                    label: t(datas[key]),
+                    label: datas[key],
                     value: key,
                 });
             });

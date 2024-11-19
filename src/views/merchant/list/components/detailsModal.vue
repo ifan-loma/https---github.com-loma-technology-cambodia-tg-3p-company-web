@@ -144,7 +144,7 @@
                     <n-col :span="24">
                         <h3 class="mb-20 flex-y-center">
                             <TheIcon icon="ant-design:money-collect-outline" :size="22" class="mr-6" />
-                            {{ $t('third-party_payment') }}
+                            {{ $t('third_party_payment') }}
                         </h3>
                         <n-grid x-gap="30" y-gap="15" :cols="5" v-if="curItemdetail.providerIds && curItemdetail.providerIds.length">
                             <n-gi v-for="(item, index) in curItemdetail.providerIds" :key="index">
