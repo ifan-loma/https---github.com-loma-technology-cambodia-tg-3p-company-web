@@ -187,7 +187,7 @@
                 return row.status.toString() === '0' ? (
                     <NSpace items-center justify="center">
                         <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('审核'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                            {{ default: () => t('review'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
                         </NButton>
                     </NSpace>
                 ) : (

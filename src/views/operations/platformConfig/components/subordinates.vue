@@ -30,7 +30,7 @@
     const { params, generateParams } = useParams<any>(PARAMS, props);
 
     const rules: FormRules = {
-        subordinatesMaxNumber: [{ required: true, message: t('maximum_number_of'), trigger: ['blur', 'input'], type: 'number' }],
+        subordinatesMaxNumber: [{ required: true, message: t('maximum_number_of_subordinates'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
     const postData = async () => {

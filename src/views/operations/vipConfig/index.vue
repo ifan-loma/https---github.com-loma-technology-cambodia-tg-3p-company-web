@@ -13,7 +13,7 @@
     const { hasPermission } = usePermission();
 
     const rules = {
-        dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_daily') }],
+        dailyRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_daily_multiplier') }],
         degradeDuePeriod: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_retention') }],
         upgradeRewardMultiplier: [{ type: 'number', required: true, trigger: ['blur', 'change'], message: t('please_enter_upgrade') }],
     };
@@ -433,7 +433,7 @@
                 <n-form-item :label="$t('daily_reward_betting')" path="dailyRewardMultiplier" require-mark-placement="left">
                     <n-input-number
                         v-model:value="searchFrom.dailyRewardMultiplier"
-                        :placeholder="$t('please_enter_daily')"
+                        :placeholder="$t('please_enter_daily_multiplier')"
                         min="0"
                         :show-button="false"
                         :precision="3"
