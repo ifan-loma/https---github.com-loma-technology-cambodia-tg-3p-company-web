@@ -78,14 +78,14 @@
             width: 180,
             fixed: 'left',
         },
-        {
-            title: t('Real_name'),
-            key: 'memberName',
-            align: 'center',
-            render(row: any) {
-                return row.memberName ? row.memberName : '-';
-            },
-        },
+        // {
+        //     title: t('Real_name'),
+        //     key: 'memberName',
+        //     align: 'center',
+        //     render(row: any) {
+        //         return row.memberName ? row.memberName : '-';
+        //     },
+        // },
         {
             title: t('referrer_account'),
             key: 'recommender',
