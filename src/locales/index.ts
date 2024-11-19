@@ -6,6 +6,7 @@ import { useLangStore } from '@/store';
 import { createI18n } from 'vue-i18n';
 
 import { getLocal } from '@/utils';
+
 import enUS from './lang/en-US.json';
 import filPH from './lang/fil-PH.json';
 import jaJP from './lang/ja-JP.json';

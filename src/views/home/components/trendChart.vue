@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
     import { queryMerchantHomeDataTrend } from '@/api';
-import { useEcharts, type ECOption } from '@/hooks/useEcharts';
-import dayjs from 'dayjs';
+    import { useEcharts, type ECOption } from '@/hooks/useEcharts';
+    import dayjs from 'dayjs';
 
     const params = ref<any>({
         searchEndTime: '', //查询结束时间,当前时间(日格式:yyyy-MM-dd 月格式:yyyy-MM)
@@ -117,7 +117,7 @@ import dayjs from 'dayjs';
                 data: [],
             },
             {
-                name: t('platform_win/loss'),
+                name: t('platform_win_loss'),
                 type: 'line',
                 smooth: true,
                 areaStyle: {

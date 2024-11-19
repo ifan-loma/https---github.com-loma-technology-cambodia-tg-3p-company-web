@@ -95,8 +95,8 @@
         },
         {
             id: 'rechargeOrderAmount',
-            title: t('lower-level_agent'),
-            text: t('lower-level_agent'),
+            title: t('lower_level_agent'),
+            text: t('lower_level_agent'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -130,8 +130,8 @@
         },
         {
             id: 'drawOrderAmount',
-            title: t('Subordinates_withdrawal_amount'),
-            text: t('Subordinates_withdrawal_amount'),
+            title: t('subordinates_withdrawal_amount'),
+            text: t('subordinates_withdrawal_amount'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -157,8 +157,8 @@
         },
         {
             id: 'betAmount',
-            title: t('sub-agent_betting'),
-            text: t('sub-agent_betting'),
+            title: t('sub_agent_betting'),
+            text: t('sub_agent_betting'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',
@@ -175,8 +175,8 @@
 
         {
             id: 'memberWinLossAmount',
-            title: t('sub-agent_win/loss'),
-            text: t('sub-agent_win/loss'),
+            title: t('sub_agent_win_loss'),
+            text: t('sub_agent_win_loss'),
             value: 0,
             unit: '',
             icon: 'ant-design:money-collect-outlined',

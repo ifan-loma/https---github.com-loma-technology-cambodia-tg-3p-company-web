@@ -259,7 +259,7 @@
                         </n-scrollbar>
                     </n-card>
                 </n-form-item>
-                <n-form-item :label="$t('third-party_payment')" label-placement="top" label-align="left">
+                <n-form-item :label="$t('third_party_payment')" label-placement="top" label-align="left">
                     <n-checkbox-group v-model:value="params.providerIds">
                         <n-space item-style="display: flex;">
                             <n-checkbox :value="item.id" :label="item.payerName" v-for="(item, index) in payerList" :key="index" />

@@ -34,7 +34,7 @@
 
     const postData = async () => {
         if (params.value.accountLoginActive.toString() === 'false' && params.value.mobileLoginActive.toString() === 'false') {
-            window.$notification?.error({ title: t('[account_login]'), duration: 3000 });
+            window.$notification?.error({ title: t('account_login_tips'), duration: 3000 });
             generateParams();
             return false;
         }

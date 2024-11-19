@@ -28,7 +28,7 @@
 
     const postData = async () => {
         if (params.value.accountSwitch.toString() === 'false' && params.value.mobileRegisterSwitch.toString() === 'false') {
-            window.$notification?.error({ title: t('[account_registration]'), duration: 3000 });
+            window.$notification?.error({ title: t('account_registration_tips'), duration: 3000 });
             generateParams();
             return false;
         }

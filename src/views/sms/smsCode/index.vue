@@ -81,7 +81,7 @@
             },
         },
         {
-            title: t('sending_tim'),
+            title: t('sending_time'),
             key: 'createdTime',
             align: 'center',
         },
@@ -123,7 +123,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                 <n-select v-model:value="params.sendStatus" :options="StatusOptions" class="w-140" />
             </n-form-item>
-            <n-form-item :label="$t('sending_tim')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('sending_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
