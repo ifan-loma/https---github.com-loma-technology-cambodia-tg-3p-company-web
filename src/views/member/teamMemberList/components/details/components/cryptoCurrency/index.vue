@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { queryVirtualCoinList } from '@/api';
-import { useList } from '@/hooks';
-import { DataTableColumns, NButton } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { DataTableColumns, NButton } from 'naive-ui';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -72,8 +72,8 @@ import { DataTableColumns, NButton } from 'naive-ui';
             },
         },
         {
-            title: t('update_time'),
-            key: 'lastUpdateTime',
+            title: t('Binding_time'),
+            key: 'bindingTime',
             align: 'center',
         },
     ];
