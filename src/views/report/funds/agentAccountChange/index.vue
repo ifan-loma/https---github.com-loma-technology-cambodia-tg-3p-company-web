@@ -122,6 +122,88 @@
                 );
             },
         },
+        {
+            title: t('withdrawal_fee'),
+            key: 'withdrawalHandlingFee',
+            align: 'center',
+        },
+
+        {
+            title: t('commission_for'),
+            key: 'p2PCommissionAmount',
+            align: 'center',
+            sorter: true,
+        },
+        {
+            title: t('daily_reward'),
+            key: 'dailyRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('promotion_reward'),
+            key: 'promotionRewardAmount',
+            align: 'center',
+        },
+
+        {
+            title: t('Sign_up_Bonus'),
+            key: 'registerRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Recharge_reward'),
+            key: 'rechargeRewardAmount',
+            align: 'center',
+        },
+
+        {
+            title: t('First_Starting_Active_Reward'),
+            key: 'firstRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Competition_Rewards'),
+            key: 'matchRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Reward_of_Flowing_Activity'),
+            key: 'waterRewardAmount',
+            align: 'center',
+        },
+
+        {
+            title: t('Red_envelope_rain_reward'),
+            key: 'rainRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Invitation_activity_reward'),
+            key: 'invitedRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Free_lucky_turntable'),
+            key: 'freeRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Super_lucky_turntable'),
+            key: 'superRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('recharge_amount'),
+            key: 'rechargeAmount',
+            align: 'center',
+            sorter: true,
+        },
+        {
+            title: t('withdrawal_amount'),
+            key: 'withdrawalAmount',
+            align: 'center',
+            sorter: true,
+        },
     ];
 
     const summary = () => {
@@ -162,6 +244,21 @@
                         subtotal.value.profitAmount,
                     ),
                 },
+                p2PCommissionAmount: { value: h('span', subtotal.value.p2PCommissionAmount) },
+                withdrawalHandlingFee: { value: h('span', subtotal.value.withdrawalHandlingFee) },
+                rechargeAmount: { value: h('span', subtotal.value.rechargeAmount) },
+                withdrawalAmount: { value: h('span', subtotal.value.withdrawalAmount) },
+                dailyRewardAmount: { value: h('span', subtotal.value.dailyRewardAmount) },
+                promotionRewardAmount: { value: h('span', subtotal.value.promotionRewardAmount) },
+                registerRewardAmount: { value: h('span', subtotal.value.registerRewardAmount) },
+                rechargeRewardAmount: { value: h('span', subtotal.value.rechargeRewardAmount) },
+                freeRewardAmount: { value: h('span', subtotal.value.freeRewardAmount) },
+                firstRewardAmount: { value: h('span', subtotal.value.firstRewardAmount) },
+                matchRewardAmount: { value: h('span', subtotal.value.matchRewardAmount) },
+                waterRewardAmount: { value: h('span', subtotal.value.waterRewardAmount) },
+                rainRewardAmount: { value: h('span', subtotal.value.rainRewardAmount) },
+                invitedRewardAmount: { value: h('span', subtotal.value.invitedRewardAmount) },
+                superRewardAmount: { value: h('span', subtotal.value.superRewardAmount) },
             },
             {
                 agentAccount: { value: [h('span', t('total_'))] },
@@ -194,6 +291,21 @@
                         total.value.profitAmount,
                     ),
                 },
+                p2PCommissionAmount: { value: h('span', subtotal.value.p2PCommissionAmount) },
+                withdrawalHandlingFee: { value: h('span', subtotal.value.withdrawalHandlingFee) },
+                rechargeAmount: { value: h('span', subtotal.value.rechargeAmount) },
+                withdrawalAmount: { value: h('span', subtotal.value.withdrawalAmount) },
+                dailyRewardAmount: { value: h('span', subtotal.value.dailyRewardAmount) },
+                promotionRewardAmount: { value: h('span', subtotal.value.promotionRewardAmount) },
+                registerRewardAmount: { value: h('span', subtotal.value.registerRewardAmount) },
+                rechargeRewardAmount: { value: h('span', subtotal.value.rechargeRewardAmount) },
+                freeRewardAmount: { value: h('span', subtotal.value.freeRewardAmount) },
+                firstRewardAmount: { value: h('span', subtotal.value.firstRewardAmount) },
+                matchRewardAmount: { value: h('span', subtotal.value.matchRewardAmount) },
+                waterRewardAmount: { value: h('span', subtotal.value.waterRewardAmount) },
+                rainRewardAmount: { value: h('span', subtotal.value.rainRewardAmount) },
+                invitedRewardAmount: { value: h('span', subtotal.value.invitedRewardAmount) },
+                superRewardAmount: { value: h('span', subtotal.value.superRewardAmount) },
             },
         ];
     };

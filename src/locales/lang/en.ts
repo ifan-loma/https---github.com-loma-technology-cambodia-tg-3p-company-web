@@ -1468,6 +1468,7 @@ const enlang = {
     Rules: 'Rules',
     Menu_button_preview: 'Menu button preview',
     The_order_of_dragging_and_dragging: 'The order of dragging and dragging',
+    withdrawal_fee: 'Withdrawal fee',
 };
 
 export { enlang };

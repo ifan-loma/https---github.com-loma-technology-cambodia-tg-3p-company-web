@@ -1465,6 +1465,7 @@ const zhlang = {
     Rules: '规则说明',
     Menu_button_preview: '菜单按钮预览',
     The_order_of_dragging_and_dragging: '可拖拽调整顺序',
+    withdrawal_fee: '提款手续费',
 };
 
 export { zhlang };
