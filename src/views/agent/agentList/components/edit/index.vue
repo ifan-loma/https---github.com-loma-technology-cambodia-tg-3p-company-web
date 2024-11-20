@@ -123,9 +123,6 @@
                 <n-form-item path="agentAccount" :label="$t('Agent_Name')">
                     <n-input v-model:value="params.agentAccount" :placeholder="$t('Agent_Name')" clearable></n-input>
                 </n-form-item>
-                <n-form-item :label="$t('agent_level')">
-                    <span class="font-bold">{{ params.proxyTiers }}</span>
-                </n-form-item>
                 <n-form-item :label="$t('remaining_deposit')" v-if="params.id">
                     <span class="font-bold">{{ params.remainingAmount }}</span>
                 </n-form-item>
@@ -137,6 +134,9 @@
                         :options="newAgentOptions"
                         clearable
                         :placeholder="$t('Agent')" />
+                </n-form-item>
+                <n-form-item :label="$t('agent_level')">
+                    <span class="font-bold">{{ params.proxyTiers }}</span>
                 </n-form-item>
                 <n-form-item path="proxyModeType" :label="$t('agent_model')">
                     <n-select
@@ -159,7 +159,7 @@
                     <n-input-number
                         class="w-100%"
                         :min="1"
-                        :disabled="params.id"
+                        :disabled="props.curItemdetail.parentAgentId"
                         v-model:value="params.proxyRestrictionTiers"
                         :placeholder="$t('Restricted_level')"
                         clearable />
