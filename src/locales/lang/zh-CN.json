@@ -1460,5 +1460,8 @@
     "Menu_button_preview": "菜单按钮预览",
     "The_order_of_dragging_and_dragging": "可拖拽调整顺序",
     "withdrawal_fee": "提款手续费",
-    "Commission_occupying_ratio": "佣金(占成)比例"
+    "Commission_occupying_ratio": "佣金(占成)比例",
+    "Account_opening": "开户行",
+    "Can_t_be_empty_to_open_an_account": "开户行不能为空",
+    "The_member_has_not_completed_the_real_name_authentication": "该会员未完成实名认证"
 }

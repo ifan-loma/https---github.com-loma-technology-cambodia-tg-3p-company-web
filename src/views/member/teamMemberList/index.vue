@@ -256,7 +256,7 @@
             balanceShow.value = true;
         } else {
             memberId.value = item.memberId;
-            handleDialog(key as string);
+            handleDialog(key as string, item as any);
         }
     };
 
@@ -320,7 +320,7 @@
     const loginPassword = ref('');
     const resetWithdrawalPasswordShow = ref(false);
 
-    const handleDialog = (type: string) => {
+    const handleDialog = (type: string, item: any) => {
         const dialog = window.$dialog?.error({
             title: t('tip'),
             content: content[type],
@@ -338,12 +338,17 @@
                         resetWithdrawalPasswordShow.value = true;
                         dialog.destroy();
                     } else {
-                        try {
-                            const res = await memberUnbundleRealName(memberId.value);
-                            window.$notification?.success({ title: res.message, duration: 1000 });
+                        if (item.realNameStatus) {
+                            try {
+                                const res = await memberUnbundleRealName(memberId.value);
+                                window.$notification?.success({ title: res.message, duration: 1000 });
+                                dialog.destroy();
+                            } catch (error) {
+                                dialog.loading = false;
+                            }
+                        } else {
+                            window.$notification?.error({ title: t('The_member_has_not_completed_the_real_name_authentication'), duration: 3000 });
                             dialog.destroy();
-                        } catch (error) {
-                            dialog.loading = false;
                         }
                     }
                 });

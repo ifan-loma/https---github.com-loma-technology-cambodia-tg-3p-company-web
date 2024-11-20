@@ -1460,5 +1460,8 @@
   "风控管理": "Управление рисками",
   "首页": "первая страница",
   "黑名单": "черный список",
-  "Commission_occupying_ratio": "Коэффициент комиссии (доли)"
+  "Commission_occupying_ratio": "Коэффициент комиссии (доли)",
+  "Can_t_be_empty_to_open_an_account": "Банк открытия счета не может быть пустым",
+  "Account_opening": "Банк открытия счета",
+  "The_member_has_not_completed_the_real_name_authentication": "Этот участник не завершил аутентификацию настоящего имени"
 }

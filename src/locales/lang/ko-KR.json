@@ -1460,5 +1460,8 @@
   "风控管理": "리스크 통제 관리",
   "首页": "첫 페이지",
   "黑名单": "블랙리스트",
-  "Commission_occupying_ratio": "수수료(몫) 비율"
+  "Commission_occupying_ratio": "수수료(몫) 비율",
+  "Can_t_be_empty_to_open_an_account": "계좌 개설 은행은 비워둘 수 없습니다.",
+  "Account_opening": "계좌 개설 은행",
+  "The_member_has_not_completed_the_real_name_authentication": "본 회원은 실명인증을 완료하지 않았습니다."
 }

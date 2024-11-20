@@ -18,6 +18,7 @@
     const PARAMS = {
         memberId: null,
         bankId: undefined,
+        address: '',
         realName: '',
         bankAccount: '',
     };
@@ -39,6 +40,13 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('bank_name_cannot'),
+            },
+        ],
+        address: [
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('Can_t_be_empty_to_open_an_account'),
             },
         ],
         realName: [
@@ -100,7 +108,15 @@
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item label-placement="top" label-align="left" :label="$t('bank_name')" path="bankId">
-                    <n-select v-model:value="params.bankId" :options="validBankChannelSettings" label-field="bankName" value-field="id" />
+                    <n-select
+                        v-model:value="params.bankId"
+                        :options="validBankChannelSettings"
+                        :placeholder="$t('bank_name')"
+                        label-field="bankName"
+                        value-field="id" />
+                </n-form-item>
+                <n-form-item label-placement="top" label-align="left" :label="$t('Account_opening')" :required="true" path="address">
+                    <CustomInput v-model:value="params.address" :placeholder="$t('Account_opening')" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('cardholder_name')" :required="true" path="realName">
                     <CustomInput v-model:value="params.realName" :placeholder="$t('please_enter')" />

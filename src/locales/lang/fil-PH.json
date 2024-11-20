@@ -1460,5 +1460,8 @@
   "风控管理": "Pamamahala ng kontrol sa peligro",
   "首页": "front page",
   "黑名单": "blacklist",
-  "Commission_occupying_ratio": "Ang ratio ng komisyon (bahagi)."
+  "Commission_occupying_ratio": "Ang ratio ng komisyon (bahagi).",
+  "Can_t_be_empty_to_open_an_account": "Hindi maaaring walang laman ang bangko sa pagbubukas ng account",
+  "Account_opening": "Bank sa pagbubukas ng account",
+  "The_member_has_not_completed_the_real_name_authentication": "Hindi nakumpleto ng miyembrong ito ang tunay na pangalan na pagpapatunay"
 }

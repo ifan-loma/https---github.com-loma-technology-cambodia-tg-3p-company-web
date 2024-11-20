@@ -1460,5 +1460,8 @@
   "风控管理": "風控管理",
   "首页": "首頁",
   "黑名单": "黑名單",
-  "Commission_occupying_ratio": "佣金(佔成)比例"
+  "Commission_occupying_ratio": "佣金(佔成)比例",
+  "Can_t_be_empty_to_open_an_account": "開戶行不能為空",
+  "Account_opening": "開戶行",
+  "The_member_has_not_completed_the_real_name_authentication": "該會員未完成實名認證"
 }
