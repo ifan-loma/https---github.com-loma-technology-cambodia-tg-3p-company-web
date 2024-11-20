@@ -1459,5 +1459,6 @@
   "disable_google": "Turn off Google verification code",
   "disable_google_verification": "Whether to turn off Google verification code",
   "display": "show",
-  "display_device": "Display equipment"
+  "display_device": "Display equipment",
+  "Commission_occupying_ratio": "Commission (share) ratio"
 }

@@ -119,12 +119,12 @@
 <template>
     <n-drawer v-model:show="showModal" width="580" :mask-closable="false">
         <n-drawer-content :title="params.id ? $t('edit_agent') : $t('add_new_agent')" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="auto">
-                <n-form-item path="agentAccount" :label="t('Agent_Name')">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
+                <n-form-item path="agentAccount" :label="$t('Agent_Name')">
                     <n-input v-model:value="params.agentAccount" :placeholder="$t('Agent_Name')" clearable></n-input>
                 </n-form-item>
-                <n-form-item :label="t('agent_level')">{{ params.proxyTiers }}</n-form-item>
-                <n-form-item :label="t('remaining_deposit')" v-if="params.id">
+                <n-form-item :label="$t('agent_level')">{{ params.proxyTiers }}</n-form-item>
+                <n-form-item :label="$t('remaining_deposit')" v-if="params.id">
                     <span>{{ params.remainingAmount }}</span>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
@@ -136,14 +136,14 @@
                         clearable
                         :placeholder="$t('Agent')" />
                 </n-form-item>
-                <n-form-item path="proxyModeType" :label="t('agent_model')">
+                <n-form-item path="proxyModeType" :label="$t('agent_model')">
                     <n-select
                         v-model:value="params.proxyModeType"
                         :disabled="params.id"
                         :options="proxymodeList"
                         @update:value="proxyModeTypeChange" />
                 </n-form-item>
-                <n-form-item path="commissionRatio" :label="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
+                <n-form-item path="commissionRatio" :label="$t('Commission_occupying_ratio')">
                     <n-input-number
                         class="w-100%"
                         :min="0"
@@ -153,21 +153,21 @@
                         <template #suffix>%</template>
                     </n-input-number>
                 </n-form-item>
-                <n-form-item path="proxyRestrictionTiers" :label="t('Restricted_level')">
+                <n-form-item path="proxyRestrictionTiers" :label="$t('Restricted_level')">
                     <n-input-number
                         class="w-100%"
                         :min="1"
                         :disabled="params.id"
                         v-model:value="params.proxyRestrictionTiers"
-                        :placeholder="t('Restricted_level')"
+                        :placeholder="$t('Restricted_level')"
                         clearable />
                 </n-form-item>
-                <n-form-item path="depositAmount" :label="t('deposit')" v-if="params.proxyModeType === 1">
+                <n-form-item path="depositAmount" :label="$t('deposit')" v-if="params.proxyModeType === 1">
                     <n-input-number
                         class="w-100%"
                         :min="0"
                         v-model:value="params.depositAmount"
-                        :placeholder="t('deposit')"
+                        :placeholder="$t('deposit')"
                         clearable
                         :show-button="false" />
                 </n-form-item>

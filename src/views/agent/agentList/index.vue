@@ -96,10 +96,10 @@
             align: 'center',
         },
         {
-            title: t('agent_commission') + '%',
+            title: t('Commission_occupying_ratio') + ' %',
             key: 'commissionRatio',
             align: 'center',
-            width: 120,
+            width: 140,
         },
         {
             title: t('agent_status'),
