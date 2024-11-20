@@ -128,10 +128,20 @@
                     <span>{{ params.remainingAmount }}</span>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
-                    <n-select v-model:value="params.parentAgentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
+                    <n-select
+                        v-model:value="params.parentAgentId"
+                        :disabled="params.id"
+                        filterable
+                        :options="newAgentOptions"
+                        clearable
+                        :placeholder="$t('Agent')" />
                 </n-form-item>
                 <n-form-item path="proxyModeType" :label="t('agent_model')">
-                    <n-select v-model:value="params.proxyModeType" :options="proxymodeList" @update:value="proxyModeTypeChange" />
+                    <n-select
+                        v-model:value="params.proxyModeType"
+                        :disabled="params.id"
+                        :options="proxymodeList"
+                        @update:value="proxyModeTypeChange" />
                 </n-form-item>
                 <n-form-item path="commissionRatio" :label="proxymodeList.filter((i:any) => i.value === params.proxyModeType)[0].label">
                     <n-input-number
@@ -147,6 +157,7 @@
                     <n-input-number
                         class="w-100%"
                         :min="1"
+                        :disabled="params.id"
                         v-model:value="params.proxyRestrictionTiers"
                         :placeholder="t('Restricted_level')"
                         clearable />
