@@ -1,14 +1,60 @@
 <script setup lang="ts">
     import { useLangStore, useThemeStore, useUserStore } from '@/store';
     import FingerprintJS from '@fingerprintjs/fingerprintjs';
-    import { darkTheme, dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui';
+    import {
+        darkTheme,
+        dateEnUS,
+        dateJaJP,
+        dateKoKR,
+        dateRuRU,
+        dateThTH,
+        dateViVN,
+        dateZhCN,
+        dateZhTW,
+        enUS,
+        jaJP,
+        koKR,
+        ruRU,
+        thTH,
+        viVN,
+        zhCN,
+        zhTW,
+    } from 'naive-ui';
 
     const themeStore = useThemeStore();
     const userStore = useUserStore();
     const langStore = useLangStore();
 
-    const localeMode = langStore.getLanguage === 'zh-CN' ? zhCN : enUS;
-    const dateTimelocaleMode = langStore.getLanguage === 'zh-CN' ? dateZhCN : dateEnUS;
+    const LOCALMODE = {
+        'zh-CN': zhCN,
+        'en-US': enUS,
+        'ko-KR': koKR,
+        'km-KH': enUS,
+        'ja-JP': jaJP,
+        'zh-TW': zhTW,
+        'fil-PH': enUS,
+        'ru-RU': ruRU,
+        'th-TH': thTH,
+        'vi-VN': viVN,
+        'ms-MY': enUS,
+    };
+
+    const DATETIMELOCALEMODE = {
+        'zh-CN': dateZhCN,
+        'en-US': dateEnUS,
+        'ko-KR': dateKoKR,
+        'km-KH': dateZhCN,
+        'ja-JP': dateJaJP,
+        'zh-TW': dateZhTW,
+        'fil-PH': dateEnUS,
+        'ru-RU': dateRuRU,
+        'th-TH': dateThTH,
+        'vi-VN': dateViVN,
+        'ms-MY': dateEnUS,
+    };
+
+    const localeMode = LOCALMODE[langStore.getLanguage];
+    const dateTimelocaleMode = DATETIMELOCALEMODE[langStore.getLanguage];
 
     const theme = ref(themeStore.darkMode);
 
