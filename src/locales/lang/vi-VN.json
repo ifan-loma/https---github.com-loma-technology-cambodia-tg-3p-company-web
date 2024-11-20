@@ -1459,5 +1459,9 @@
   "银行管理": "quản lý ngân hàng",
   "风控管理": "Quản lý kiểm soát rủi ro",
   "首页": "trang đầu",
-  "黑名单": "danh sách đen"
+  "黑名单": "danh sách đen",
+  "Commission_occupying_ratio": "Tỷ lệ hoa hồng (cổ phiếu)",
+  "Can_t_be_empty_to_open_an_account": "Ngân hàng mở tài khoản không được để trống",
+  "Account_opening": "Ngân hàng mở tài khoản",
+  "The_member_has_not_completed_the_real_name_authentication": "Thành viên này chưa hoàn thành việc xác thực tên thật"
 }

@@ -80,10 +80,10 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('member_id'),
-            key: 'memberId',
+            title: t('member_account'),
+            key: 'memberAccountNumber',
             align: 'center',
-            width: 100,
+            width: 140,
         },
         {
             title: t('order_number'),
@@ -244,7 +244,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('type')">
                 <n-select v-model:value="params.type" :options="typeOptions" class="w-120!" />
             </n-form-item>
-            <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"

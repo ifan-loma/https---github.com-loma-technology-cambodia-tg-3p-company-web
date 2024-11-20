@@ -1459,5 +1459,9 @@
   "银行管理": "pengurusan bank",
   "风控管理": "Pengurusan kawalan risiko",
   "首页": "muka depan",
-  "黑名单": "senarai hitam"
+  "黑名单": "senarai hitam",
+  "Commission_occupying_ratio": "Nisbah komisen (saham).",
+  "Can_t_be_empty_to_open_an_account": "Bank pembukaan akaun tidak boleh kosong",
+  "Account_opening": "Bank pembukaan akaun",
+  "The_member_has_not_completed_the_real_name_authentication": "Ahli ini belum melengkapkan pengesahan nama sebenar"
 }

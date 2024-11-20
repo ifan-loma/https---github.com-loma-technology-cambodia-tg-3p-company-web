@@ -96,10 +96,10 @@
             align: 'center',
         },
         {
-            title: t('agent_commission') + '%',
+            title: t('Commission_occupying_ratio') + ' %',
             key: 'commissionRatio',
             align: 'center',
-            width: 120,
+            width: 140,
         },
         {
             title: t('agent_status'),
@@ -423,8 +423,8 @@
 
     const queryAgentHanlde = (title: any) => {
         params.value.agentAccount = '';
-        treeParams.value.parentAgentUserName = title || (userStore.getUserName as string);
-        params.value.parentAgentUserName = title || (userStore.getUserName as string);
+        treeParams.value.parentAgentUserName = title;
+        params.value.parentAgentUserName = title;
         getData();
     };
 </script>
@@ -445,7 +445,7 @@
                             </n-button>
                         </n-button-group>
                     </n-form-item>
-                    <n-button text class="font-bold" @click="queryAgentHanlde(title || userStore.getUserName)">
+                    <n-button text class="font-bold" @click="queryAgentHanlde(title)">
                         <template #icon>
                             <TheIcon icon="material-symbols-light:real-estate-agent-outline-rounded" :size="20" />
                         </template>

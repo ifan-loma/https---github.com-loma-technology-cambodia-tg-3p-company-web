@@ -36,7 +36,7 @@ const handleCode = {
                         window.$dialog.destroyAll();
                     }
 
-                    window.$message?.error((i18n.global as any).t('login_expired,'));
+                    window.$message?.error((i18n.global as any).t('login_expired'));
                     userStore.logout();
                 } else {
                     !noNeedTip && window.$message?.error(message);
@@ -54,7 +54,7 @@ const handleCode = {
                     window.$dialog.destroyAll();
                 }
 
-                window.$message?.error((i18n.global as any).t('login_expired,'));
+                window.$message?.error((i18n.global as any).t('login_expired'));
                 userStore.logout();
             } else if (error.response?.status === 502) {
                 const responseData = response?.data;
