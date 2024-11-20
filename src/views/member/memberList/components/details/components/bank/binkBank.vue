@@ -95,6 +95,7 @@
     const handleInit = () => {
         initParams();
         params.value.memberId = props.curItemdetail.memberId;
+        params.value.realName = props.curItemdetail.memberName;
     };
     watch(
         () => props.show,
@@ -119,7 +120,7 @@
                     <CustomInput v-model:value="params.address" :placeholder="$t('Account_opening')" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('cardholder_name')" :required="true" path="realName">
-                    <CustomInput v-model:value="params.realName" :placeholder="$t('please_enter')" />
+                    <CustomInput v-model:value="params.realName" :placeholder="$t('please_enter')" :disabled="props.curItemdetail.memberName" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('bank_card_number')" :required="true" path="bankAccount">
                     <CustomInput v-model:value="params.bankAccount" :placeholder="$t('please_enter')" />
