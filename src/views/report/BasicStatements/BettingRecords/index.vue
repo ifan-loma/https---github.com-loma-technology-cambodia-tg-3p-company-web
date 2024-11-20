@@ -86,7 +86,7 @@
             width: 140,
         },
         {
-            title: t('third-party_member'),
+            title: t('third-party_member_account'),
             key: 'memberIdThird',
             align: 'center',
             width: 160,
@@ -271,8 +271,8 @@
             <n-form-item :label="t('member_account')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.memberName" :placeholder="t('member_account')" class="!w-160" />
             </n-form-item>
-            <n-form-item :label="t('third-party_member')" label-placement="left" :show-feedback="false">
-                <n-input v-model:value="params.memberNameThird" :placeholder="t('third-party_member')" class="!w-160" />
+            <n-form-item :label="t('third-party_member_account')" label-placement="left" :show-feedback="false">
+                <n-input v-model:value="params.memberNameThird" :placeholder="t('third-party_member_account')" class="!w-160" />
             </n-form-item>
             <n-form-item :label="t('bet_number')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.betNo" :placeholder="t('bet_number')" class="!w-160" />
