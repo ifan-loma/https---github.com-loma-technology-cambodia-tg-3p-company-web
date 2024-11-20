@@ -123,9 +123,11 @@
                 <n-form-item path="agentAccount" :label="$t('Agent_Name')">
                     <n-input v-model:value="params.agentAccount" :placeholder="$t('Agent_Name')" clearable></n-input>
                 </n-form-item>
-                <n-form-item :label="$t('agent_level')">{{ params.proxyTiers }}</n-form-item>
+                <n-form-item :label="$t('agent_level')">
+                    <span class="font-bold">{{ params.proxyTiers }}</span>
+                </n-form-item>
                 <n-form-item :label="$t('remaining_deposit')" v-if="params.id">
-                    <span>{{ params.remainingAmount }}</span>
+                    <span class="font-bold">{{ params.remainingAmount }}</span>
                 </n-form-item>
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
                     <n-select
