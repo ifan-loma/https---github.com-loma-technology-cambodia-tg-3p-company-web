@@ -55,7 +55,7 @@
         {
             title: t('agent_account'),
             key: 'agentAccount',
-            align: 'center',
+            align: 'left',
         },
         {
             title: t('number_of_bets'),
@@ -385,6 +385,7 @@
         <CustomdataTable
             :summary="summary"
             :row-key="(row:any) => row.agentAccount"
+            children-key="childListVoList"
             :pagination="pagination"
             :loading="tableLoading"
             :columns="columns"
