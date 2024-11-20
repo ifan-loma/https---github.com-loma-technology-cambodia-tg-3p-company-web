@@ -20,7 +20,7 @@
 
     const PARAMS = {
         orderNo: '',
-        status: 2,
+        status: 1,
         remark: '',
     };
 
@@ -63,8 +63,8 @@
                 <n-form-item :label="$t('status')" path="status" required>
                     <n-radio-group v-model:value="params.status">
                         <n-space>
-                            <n-radio :value="2">{{ $t('audit_approved') }}</n-radio>
-                            <n-radio :value="3">{{ $t('audit_rejected') }}</n-radio>
+                            <n-radio :value="1">{{ $t('audit_approved') }}</n-radio>
+                            <n-radio :value="2">{{ $t('audit_rejected') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item>
