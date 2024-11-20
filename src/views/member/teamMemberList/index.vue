@@ -77,14 +77,14 @@
             align: 'center',
             width: 180,
         },
-        // {
-        //     title: t('Real_name'),
-        //     key: 'memberName',
-        //     align: 'center',
-        //     render(row: any) {
-        //         return row.memberName ? row.memberName : '-';
-        //     },
-        // },
+        {
+            title: t('Real_name'),
+            key: 'memberName',
+            align: 'center',
+            render(row: any) {
+                return row.memberName ? row.memberName : '-';
+            },
+        },
         {
             title: t('Agent_Name'),
             key: 'agentAccName',
