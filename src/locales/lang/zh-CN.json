@@ -1463,5 +1463,6 @@
     "Commission_occupying_ratio": "佣金(占成)比例",
     "Account_opening": "开户行",
     "Can_t_be_empty_to_open_an_account": "开户行不能为空",
-    "The_member_has_not_completed_the_real_name_authentication": "该会员未完成实名认证"
+    "The_member_has_not_completed_the_real_name_authentication": "该会员未完成实名认证",
+    "Member_account_already_exists_please_re_enter": "会员账号已存在，请重新输入"
 }

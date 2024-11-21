@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "Коэффициент комиссии (доли)",
   "Can_t_be_empty_to_open_an_account": "Банк открытия счета не может быть пустым",
   "Account_opening": "Банк открытия счета",
-  "The_member_has_not_completed_the_real_name_authentication": "Этот участник не завершил аутентификацию настоящего имени"
+  "The_member_has_not_completed_the_real_name_authentication": "Этот участник не завершил аутентификацию настоящего имени",
+  "Member_account_already_exists_please_re_enter": "Учетная запись участника уже существует, пожалуйста, войдите еще раз"
 }

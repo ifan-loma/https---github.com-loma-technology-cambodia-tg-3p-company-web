@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "Tỷ lệ hoa hồng (cổ phiếu)",
   "Can_t_be_empty_to_open_an_account": "Ngân hàng mở tài khoản không được để trống",
   "Account_opening": "Ngân hàng mở tài khoản",
-  "The_member_has_not_completed_the_real_name_authentication": "Thành viên này chưa hoàn thành việc xác thực tên thật"
+  "The_member_has_not_completed_the_real_name_authentication": "Thành viên này chưa hoàn thành việc xác thực tên thật",
+  "Member_account_already_exists_please_re_enter": "Tài khoản thành viên đã tồn tại, vui lòng nhập lại"
 }

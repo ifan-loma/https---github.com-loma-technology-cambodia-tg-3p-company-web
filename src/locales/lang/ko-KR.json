@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "수수료(몫) 비율",
   "Can_t_be_empty_to_open_an_account": "계좌 개설 은행은 비워둘 수 없습니다.",
   "Account_opening": "계좌 개설 은행",
-  "The_member_has_not_completed_the_real_name_authentication": "본 회원은 실명인증을 완료하지 않았습니다."
+  "The_member_has_not_completed_the_real_name_authentication": "본 회원은 실명인증을 완료하지 않았습니다.",
+  "Member_account_already_exists_please_re_enter": "회원 계정이 이미 존재합니다. 다시 입력해 주세요."
 }

@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "佣金(佔成)比例",
   "Can_t_be_empty_to_open_an_account": "開戶行不能為空",
   "Account_opening": "開戶行",
-  "The_member_has_not_completed_the_real_name_authentication": "該會員未完成實名認證"
+  "The_member_has_not_completed_the_real_name_authentication": "該會員未完成實名認證",
+  "Member_account_already_exists_please_re_enter": "會員帳號已存在，請重新輸入"
 }

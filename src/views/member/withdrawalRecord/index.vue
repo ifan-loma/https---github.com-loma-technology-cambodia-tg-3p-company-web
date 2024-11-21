@@ -1,7 +1,7 @@
 <script setup lang="tsx">
     import { findMemberWithdrawalByCo, queryProxyMode } from '@/api';
-    import { useCurrencyList, useList } from '@/hooks';
-    import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
+    import { useList } from '@/hooks';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import audit from './audit.vue';
 
@@ -9,7 +9,7 @@
         name: 'withdrawalRecord',
     });
 
-    const { currencyOptions } = useCurrencyList();
+    // const { currencyOptions } = useCurrencyList();
     const { t } = useI18n();
 
     const params = ref({
@@ -83,20 +83,20 @@
             align: 'center',
             width: 200,
         },
-        {
-            title: t('currency'),
-            key: 'currencyId',
-            align: 'center',
-            width: 140,
-            render(row: any) {
-                const item = currencyOptions.value.filter((item: any) => item.value == row.currencyId)[0];
-                return item ? (
-                    <NButton text>{{ default: () => item.label, icon: () => <NAvatar src={item.icon} size={16} round></NAvatar> }}</NButton>
-                ) : (
-                    '--'
-                );
-            },
-        },
+        // {
+        //     title: t('currency'),
+        //     key: 'currencyId',
+        //     align: 'center',
+        //     width: 140,
+        //     render(row: any) {
+        //         const item = currencyOptions.value.filter((item: any) => item.value == row.currencyId)[0];
+        //         return item ? (
+        //             <NButton text>{{ default: () => item.label, icon: () => <NAvatar src={item.icon} size={16} round></NAvatar> }}</NButton>
+        //         ) : (
+        //             '--'
+        //         );
+        //     },
+        // },
         {
             title: t('bank_card_number'),
             key: 'bankCardnumber',
@@ -257,9 +257,9 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_status')">
                 <n-select v-model:value="params.orderStatus" :options="ORDERSTATUS" class="w-140!" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('currency')">
+            <!-- <n-form-item label-placement="left" :show-feedback="false" :label="$t('currency')">
                 <n-select v-model:value="params.currencyId" :options="currencyOptions" class="w-140!" />
-            </n-form-item>
+            </n-form-item> -->
             <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
