@@ -15,6 +15,8 @@ import dayjs from 'dayjs';
 export function getToday(): any {
     const now = dayjs();
     const curdate = now.format('YYYY-MM-DD');
+    const startDateWithoutTime = now.startOf('day').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.endOf('day').format('YYYY-MM-DD');
     const startDate = now.startOf('day').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.endOf('day').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.startOf('day').valueOf();
@@ -22,6 +24,8 @@ export function getToday(): any {
 
     return {
         curdate,
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,
@@ -36,6 +40,8 @@ export function getToday(): any {
 export function getYesterday(): any {
     const now = dayjs();
     const curdate = now.subtract(1, 'day').format('YYYY-MM-DD');
+    const startDateWithoutTime = now.subtract(1, 'day').startOf('day').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.subtract(1, 'day').endOf('day').format('YYYY-MM-DD');
     const startDate = now.subtract(1, 'day').startOf('day').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.subtract(1, 'day').endOf('day').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.subtract(1, 'day').startOf('day').valueOf();
@@ -43,6 +49,8 @@ export function getYesterday(): any {
 
     return {
         curdate,
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,
@@ -57,12 +65,16 @@ export function getYesterday(): any {
 export function getFirstThreeDay(): any {
     const now = dayjs();
     const curdate = now.subtract(3, 'day').format('YYYY-MM-DD');
+    const startDateWithoutTime = now.subtract(3, 'day').startOf('day').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.subtract(1, 'day').endOf('day').format('YYYY-MM-DD');
     const startDate = now.subtract(3, 'day').startOf('day').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.subtract(1, 'day').endOf('day').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.subtract(3, 'day').startOf('day').valueOf();
     const endTime = now.subtract(1, 'day').endOf('day').valueOf();
     return {
         curdate,
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,
@@ -81,6 +93,8 @@ export function getWeek(): any {
     const curWeek = now.startOf('week').add(1, 'day').format('YYYY-MM-DD 00:00:00');
     const startDate = now.startOf('week').add(1, 'day').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.endOf('week').add(1, 'day').format('YYYY-MM-DD HH:mm:ss');
+    const startDateWithoutTime = now.startOf('week').add(1, 'day').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.endOf('week').add(1, 'day').format('YYYY-MM-DD');
     const startTime = now.startOf('week').add(1, 'day').valueOf();
     const endTime = now.endOf('week').add(1, 'day').valueOf();
 
@@ -88,6 +102,8 @@ export function getWeek(): any {
         curdate,
         curWeekDate,
         curWeek,
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,
@@ -126,6 +142,8 @@ export function getMonth(): any {
     const now = dayjs();
     const curdate = now.endOf('month').format('YYYY-MM-DD');
     const curMonth = now.startOf('month').format('YYYY-MM-DD 00:00:00');
+    const startDateWithoutTime = now.startOf('month').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.endOf('month').format('YYYY-MM-DD');
     const startDate = now.startOf('month').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.endOf('month').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.startOf('month').valueOf();
@@ -134,6 +152,8 @@ export function getMonth(): any {
     return {
         curdate,
         curMonth,
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,
@@ -147,12 +167,16 @@ export function getMonth(): any {
  */
 export function getLastMonth(): any {
     const now = dayjs();
+    const startDateWithoutTime = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD');
+    const endDateWithoutTime = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD');
     const startDate = now.add(-1, 'month').startOf('month').format('YYYY-MM-DD HH:mm:ss');
     const endDate = now.add(-1, 'month').endOf('month').format('YYYY-MM-DD HH:mm:ss');
     const startTime = now.add(-1, 'month').startOf('month').valueOf();
     const endTime = now.add(-1, 'month').endOf('month').valueOf();
 
     return {
+        startDateWithoutTime,
+        endDateWithoutTime,
         startDate,
         endDate,
         startTime,

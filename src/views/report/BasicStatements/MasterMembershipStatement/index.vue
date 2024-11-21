@@ -22,8 +22,8 @@
         timeZoneIdentifier: 1,
         orderField: '', //排序字段-(betAmount betEffectiveAmount userWinLossAmount washAmount rechargeAmount withdrawalAmount bonusAmount)
         orderType: '', //排序类型 1-降序 0-升序
-        dateStart: getToday().startDate,
-        dateEnd: getToday().endDate,
+        dateStart: getToday().startDateWithoutTime,
+        dateEnd: getToday().endDateWithoutTime,
     });
 
     const timeList = [
@@ -320,8 +320,8 @@
         params.value.venueCode = '';
         isVenueCode.value = false;
         range.value = [getToday().startTime, getToday().endTime];
-        params.value.dateStart = getToday().startDate;
-        params.value.dateEnd = getToday().endDate;
+        params.value.dateStart = getToday().startDateWithoutTime;
+        params.value.dateEnd = getToday().endDateWithoutTime;
         dateType.value = 1;
     };
 
@@ -329,8 +329,8 @@
     const dateType = ref(1);
     const setDataTime = (timeData: any, timestampData: any, type: number) => {
         dateType.value = type;
-        params.value.dateStart = timeData[0];
-        params.value.dateEnd = timeData[1];
+        params.value.dateStart = timeData[0].split(' ')[0];
+        params.value.dateEnd = timeData[1].split(' ')[0];
         range.value = [];
         range.value[0] = timestampData[0];
         range.value[1] = timestampData[1];
@@ -369,7 +369,7 @@
     onMounted(() => {
         getVipLevelList();
         getGameVenueCodeList();
-        range.value = [getToday().startTime, getToday().endTime];
+        range.value = [getToday().startDateWithoutTime, getToday().endDateWithoutTime];
     });
 </script>
 
@@ -391,11 +391,11 @@
                 <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="vipLevel" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select v-model:value="params.timeZoneIdentifier" :options="timeList" class="w-160" />
+                <n-select v-model:value="params.timeZoneIdentifier" :options="timeList" class="w-140" />
                 <n-date-picker
+                    class="w-280"
                     v-model:value="range"
-                    type="datetimerange"
-                    :default-time="['00:00:00', '23:59:59']"
+                    type="daterange"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
