@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "Commission (share) ratio",
   "Can_t_be_empty_to_open_an_account": "Account opening bank cannot be empty",
   "Account_opening": "Account opening bank",
-  "The_member_has_not_completed_the_real_name_authentication": "This member has not completed the real-name authentication"
+  "The_member_has_not_completed_the_real_name_authentication": "This member has not completed the real-name authentication",
+  "Member_account_already_exists_please_re_enter": "Member account already exists, please re-enter"
 }

@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "សមាមាត្រនៃគណៈកម្មការ (ចំណែក)",
   "Can_t_be_empty_to_open_an_account": "ការបើកគណនីធនាគារមិនអាចទទេបានទេ។",
   "Account_opening": "ធនាគារបើកគណនី",
-  "The_member_has_not_completed_the_real_name_authentication": "សមាជិកនេះមិនទាន់បានបញ្ចប់ការផ្ទៀងផ្ទាត់ឈ្មោះពិតទេ។"
+  "The_member_has_not_completed_the_real_name_authentication": "សមាជិកនេះមិនទាន់បានបញ្ចប់ការផ្ទៀងផ្ទាត់ឈ្មោះពិតទេ។",
+  "Member_account_already_exists_please_re_enter": "គណនីសមាជិកមានរួចហើយ សូមបញ្ចូលម្តងទៀត"
 }

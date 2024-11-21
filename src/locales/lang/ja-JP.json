@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "手数料（シェア）比率",
   "Can_t_be_empty_to_open_an_account": "口座開設銀行を空にすることはできません",
   "Account_opening": "口座開設銀行",
-  "The_member_has_not_completed_the_real_name_authentication": "この会員は実名認証が完了していません"
+  "The_member_has_not_completed_the_real_name_authentication": "この会員は実名認証が完了していません",
+  "Member_account_already_exists_please_re_enter": "メンバーアカウントはすでに存在します。再入力してください"
 }

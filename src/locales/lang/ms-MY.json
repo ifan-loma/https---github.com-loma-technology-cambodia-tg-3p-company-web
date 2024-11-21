@@ -1463,5 +1463,6 @@
   "Commission_occupying_ratio": "Nisbah komisen (saham).",
   "Can_t_be_empty_to_open_an_account": "Bank pembukaan akaun tidak boleh kosong",
   "Account_opening": "Bank pembukaan akaun",
-  "The_member_has_not_completed_the_real_name_authentication": "Ahli ini belum melengkapkan pengesahan nama sebenar"
+  "The_member_has_not_completed_the_real_name_authentication": "Ahli ini belum melengkapkan pengesahan nama sebenar",
+  "Member_account_already_exists_please_re_enter": "Akaun ahli sudah wujud, sila masukkan semula"
 }

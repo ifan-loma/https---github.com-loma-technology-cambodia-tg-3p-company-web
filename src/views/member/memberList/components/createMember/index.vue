@@ -115,6 +115,10 @@
         );
     };
 
+    //推荐人账号校验是否存在
+    const inputHandle = () => {
+        debouncedHandleInput();
+    };
     const debouncedHandleInput = debounce(async () => {
         try {
             const { datas } = await isCheckMemberName({
@@ -134,9 +138,25 @@
         }
     }, 1000);
 
-    const inputHandle = () => {
-        debouncedHandleInput();
+    //会员账号校验是否存在
+    const memberAccountHandle = () => {
+        debouncedMemberAccount();
     };
+
+    const debouncedMemberAccount = debounce(async () => {
+        try {
+            const { datas } = await isCheckMemberName({
+                params: {
+                    memberAccountNumber: params.value.memberAccount,
+                },
+            });
+            if (datas) {
+                window.$message?.error(t('Member_account_already_exists_please_re_enter'), { duration: 3000 });
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    }, 1000);
 </script>
 
 <template>
@@ -155,7 +175,8 @@
                         v-model:value="params.memberAccount"
                         :disabled="curItemdetail.memberId ? true : false"
                         :placeholder="$t('member_account')"
-                        maxlength="15" />
+                        maxlength="15"
+                        @input="memberAccountHandle" />
                 </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false">
                     <n-input-group>
