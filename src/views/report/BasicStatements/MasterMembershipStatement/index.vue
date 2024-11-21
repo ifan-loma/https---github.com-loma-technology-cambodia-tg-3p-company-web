@@ -19,17 +19,23 @@
         vipLevel: '',
         venueCode: '',
         memberAccount: '',
+        timeZoneIdentifier: 1,
         orderField: '', //排序字段-(betAmount betEffectiveAmount userWinLossAmount washAmount rechargeAmount withdrawalAmount bonusAmount)
         orderType: '', //排序类型 1-降序 0-升序
         dateStart: getToday().startDate,
         dateEnd: getToday().endDate,
     });
 
-    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const timeIndex = ref(t('eastern_query'));
+    const timeList = [
+        {
+            label: t('eastern_query'),
+            value: 1,
+        },
+        {
+            label: t('beijing_time'),
+            value: 2,
+        },
+    ];
 
     const {
         range,
@@ -385,7 +391,7 @@
                 <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="vipLevel" class="w-160" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
+                <n-select v-model:value="params.timeZoneIdentifier" :options="timeList" class="w-160" />
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
