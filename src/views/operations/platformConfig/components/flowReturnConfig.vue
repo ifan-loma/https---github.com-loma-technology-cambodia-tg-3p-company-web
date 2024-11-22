@@ -6,12 +6,13 @@
     const { loading, setLoading } = useLoading();
     interface Props {
         label: string;
-        curItemdetail: Request_API.PlatformSettingRes;
+        curItemdetail: any;
     }
     interface Emits {
         (e: 'getData'): void;
     }
     const PARAMS = {
+        commissionSwitch: true,
         agentRebateLevel1: null,
         agentRebateLevel2: null,
         agentRebateLevel3: null,
@@ -40,11 +41,10 @@
         }
     };
     const _gerateParams = () => {
-        if (props.curItemdetail) {
-            for (const key in params.value) {
-                params.value[key] = Number(props.curItemdetail[key]);
-            }
-        }
+        params.value.commissionSwitch = props.curItemdetail.commissionSwitch;
+        params.value.agentRebateLevel1 = Number(props.curItemdetail.agentRebateLevel1);
+        params.value.agentRebateLevel2 = Number(props.curItemdetail.agentRebateLevel2);
+        params.value.agentRebateLevel3 = Number(props.curItemdetail.agentRebateLevel3);
     };
 
     watch(
@@ -60,9 +60,10 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000">
         <n-space vertical size="large">
-            <h1 class="flex-y-center text-20">
+            <h1 class="flex-y-center text-20 mb-15">
                 <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-                {{ props.label }}
+                <span class="mr-24">{{ props.label }}</span>
+                <n-switch v-model:value="params.commissionSwitch" />
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="$t('first_level_agent')" :required="true" path="agentRebateLevel1">
