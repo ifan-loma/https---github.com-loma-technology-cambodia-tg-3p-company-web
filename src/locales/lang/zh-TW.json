@@ -1467,5 +1467,15 @@
     "Member_account_already_exists_please_re_enter": "會員帳號已存在，請重新輸入",
     "Everyone_s_loan_flow_returning_configuration": "人人貸款人貸款返傭配置",
     "Renren_loan_recharge_rebate_configuration": "人人貸款儲值返傭配置",
-    "Renren_s_loan_profit_and_loss_returning_commission_configuration": "人人貸盈虧返傭配置"
+    "Renren_s_loan_profit_and_loss_returning_commission_configuration": "人人貸盈虧返傭配置",
+    "Renrendai_Flow_Rebate_Level_1": "人人貸款人貸款返傭一級",
+    "Renrendai_Flow_Rebate_Level_2": "人人貸方貸款返傭二級",
+    "Renrendai_Flow_Rebate_Level_3": "人人貸方貸款返傭三級",
+    "Renrendai_profit_and_loss_rebate_level_1": "人人貸盈虧返傭一級",
+    "Renrendai_profit_and_loss_rebate_level_2": "人人貸盈虧返傭二級",
+    "Renrendai_profit_and_loss_rebate_level_3": "人人貸盈虧返傭三級",
+    "Renrendai_recharge_rebate_level_1": "人人貸款充值返傭一級",
+    "Renrendai_recharge_rebate_level_2": "人人貸充值返傭二級",
+    "Renrendai_recharge_rebate_level_3": "人人貸充值返傭三級",
+    "Renrendai_config": "人人貸配置"
 }

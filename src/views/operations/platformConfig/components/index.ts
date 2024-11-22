@@ -9,8 +9,6 @@ import googleSwitch from './googleSwitch.vue';
 import ipWhitelistSwitch from './ipWhitelistSwitch.vue';
 import memberBankCard from './memberBankCard.vue';
 import platformConfig from './platformConfig.vue';
-import profitAndLossReturnConfig from './profitAndLossReturnConfig.vue';
-import rechargeRebateConfig from './rechargeRebateConfig.vue';
 import rechargeSwitch from './rechargeSwitch.vue';
 import registrationSwitch from './registrationSwitch.vue';
 import risk from './risk.vue';
@@ -30,8 +28,6 @@ export {
     ipWhitelistSwitch,
     memberBankCard,
     platformConfig,
-    profitAndLossReturnConfig,
-    rechargeRebateConfig,
     rechargeSwitch,
     registrationSwitch,
     risk,
