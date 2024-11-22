@@ -1,8 +1,9 @@
 <script setup lang="tsx">
     import { findMemberRechargeByCo, queryProxyMode } from '@/api';
+    import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
-    import { TheIcon } from '~/src/components/custom';
     import audit from './audit.vue';
 
     defineOptions({
@@ -18,8 +19,8 @@
         memberAccountNumber: '',
         orderStatus: '',
         orderNo: '',
-        startTime: '',
-        endTime: '',
+        startTime: getToday().startDate,
+        endTime: getToday().endDate,
     });
 
     const {
@@ -238,8 +239,35 @@
         }
     };
 
-    // //初始化默认今日
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.startTime = getToday().startDate;
+        params.value.endTime = getToday().endDate;
+        dateType.value = 1;
+    };
+
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.startTime = timeData[0];
+        params.value.endTime = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
+    //初始化默认今日
     onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
         getAgentProxyMode();
     });
 </script>
@@ -266,7 +294,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
@@ -274,12 +302,15 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
+        </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />
         <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
