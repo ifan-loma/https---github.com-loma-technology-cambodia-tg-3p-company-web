@@ -1,11 +1,3 @@
-<!--
- * @Author: your name
- * @Date: 2024-03-04 17:14:28
- * @LastEditors: your name
- * @LastEditTime: 2024-07-29 18:35:30
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\oprations\oprationCenter\platformConfig\components\allSwitch.vue
--->
 <script lang="ts" setup>
     import { postsaveapplicationSetting } from '@/api';
     import { useCustomForm, useLoading, useParams } from '@/hooks';
