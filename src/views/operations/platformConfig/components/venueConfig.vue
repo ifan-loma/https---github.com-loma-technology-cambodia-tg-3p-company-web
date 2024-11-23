@@ -1,6 +1,6 @@
 <script lang="ts" setup>
     import { updateMerchantGameVenueRateAndGameRate } from '@/api';
-    import { useCustomForm, useLoading, useAllGameVenueList } from '@/hooks';
+    import { useAllGameVenueList, useCustomForm, useLoading } from '@/hooks';
     const { loading, setLoading } = useLoading();
     const { gameVenueList } = useAllGameVenueList();
     interface Props {

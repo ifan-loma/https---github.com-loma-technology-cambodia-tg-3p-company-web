@@ -117,9 +117,12 @@
     };
 
     watch(
-        () => props.curItemdetail.id,
+        () => props.curItemdetail,
         () => {
             generateParams();
+        },
+        {
+            deep: true,
         },
     );
 </script>
