@@ -26,7 +26,6 @@
             await postsaveapplicationSetting('CMS')({ params: params.value });
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             emit('getData');
-            _generateParams();
         } finally {
             setLoading(false);
         }
@@ -40,11 +39,14 @@
     };
 
     watch(
-        () => props.curItemdetail.id,
+        () => props.curItemdetail,
         n => {
             if (n) {
                 _generateParams();
             }
+        },
+        {
+            deep: true,
         },
     );
 </script>

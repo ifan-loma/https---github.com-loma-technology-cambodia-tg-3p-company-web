@@ -39,11 +39,14 @@
     };
 
     watch(
-        () => props.curItemdetail.id,
+        () => props.curItemdetail,
         n => {
             if (n) {
                 _generateParams();
             }
+        },
+        {
+            deep: true,
         },
     );
 </script>

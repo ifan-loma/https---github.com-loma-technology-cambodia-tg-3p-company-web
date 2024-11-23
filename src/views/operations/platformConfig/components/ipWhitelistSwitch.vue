@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-    import { useCustomForm, useParams } from '@/hooks';
-    import { useLoading } from '@/hooks';
     import { postsaveapplicationSetting } from '@/api';
+    import { useCustomForm, useLoading, useParams } from '@/hooks';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -38,11 +37,14 @@
     };
 
     watch(
-        () => props.curItemdetail.id,
+        () => props.curItemdetail,
         n => {
             if (n) {
                 _generateParams();
             }
+        },
+        {
+            deep: true,
         },
     );
 </script>

@@ -3,7 +3,7 @@
     import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
+    import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
 
     defineOptions({
@@ -98,6 +98,15 @@
             key: 'bankCardnumber',
             align: 'center',
             width: 180,
+        },
+        {
+            title: t('Recharge_voucher'),
+            key: 'voucher',
+            align: 'center',
+            width: 180,
+            render(row: any) {
+                return row.voucher ? <NImage src={row.voucher} width={80}></NImage> : '-';
+            },
         },
         {
             title: t('status'),
