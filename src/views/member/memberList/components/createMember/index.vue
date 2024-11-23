@@ -32,7 +32,7 @@
     };
 
     const { formRef, submit } = useCustomForm();
-    const { params } = useParams(PARAMS);
+    const { params, initParams } = useParams(PARAMS);
 
     const rules: FormRules = {
         memberAccount: [
@@ -54,6 +54,8 @@
             },
         ],
     };
+
+    const close = () => initParams();
 
     const memberInfoShow = ref(false);
     const infoRes = ref({});
@@ -85,7 +87,7 @@
                 id: props.curItemdetail.memberId,
                 memberAccount: props.curItemdetail.memberAccount,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
-                phoneNumber: (props.curItemdetail.phoneNumber ? Number(props.curItemdetail.phoneNumber) : null) as any, //手机号 (Phone Number)
+                phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
@@ -105,7 +107,7 @@
     const renderLabel: SelectRenderLabel = (option: any) => {
         return (
             <div class="flex items-center">
-                <div class="mr-4">{{ default: () => '+' + option.phoneCode + '' }}</div>
+                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
                 <div class="w-100 truncate">
                     {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
                 </div>
@@ -155,17 +157,18 @@
             console.log(err);
         }
     }, 1000);
-    watch(
-        () => props.show,
-        o => {
-            if (o) init();
-        },
-    );
 </script>
 
 <template>
-    <n-drawer v-model:show="showModal" width="500" :mask-closable="false">
-        <n-drawer-content :title="curItemdetail.memberId ? $t('edit_member') : $t('new_members')" closable>
+    <div>
+        <CustomModal
+            v-model:show="showModal"
+            :loading="modalLoading"
+            :title="curItemdetail.memberId ? $t('edit_member') : $t('new_members')"
+            :on-after-leave="close"
+            @submit="submit"
+            class="w-450"
+            :handle-init="init">
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
                 <n-form-item :label="$t('member_account')" path="memberAccount">
                     <CustomInput
@@ -176,10 +179,9 @@
                         @input="memberAccountHandle" />
                 </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false">
-                    <n-input-group class="w-100%">
-                        <n-form-item path="phoneCode" class="!w-240">
+                    <n-input-group>
+                        <n-form-item path="phoneCode" class="!w-280">
                             <n-select
-                                class="!w-280"
                                 v-model:value="params.phoneCode"
                                 :options="countryList"
                                 filterable
@@ -189,12 +191,7 @@
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <n-input-number
-                                class="w-100%"
-                                v-model:value="params.phoneNumber"
-                                :show-button="false"
-                                :placeholder="$t('phone_number')"
-                                :min="0" />
+                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0" />
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>
@@ -217,17 +214,7 @@
                         @input="inputHandle" />
                 </n-form-item>
             </CustomForm>
-            <memberInfo v-model:show="memberInfoShow" :infoRes="infoRes" />
-            <template #footer>
-                <div class="w-100% f-c-c">
-                    <n-button @click="submit" type="info" :loading="modalLoading">
-                        <template #icon>
-                            <TheIcon icon="ant-design:save-outlined" />
-                        </template>
-                        {{ $t('save') }}
-                    </n-button>
-                </div>
-            </template>
-        </n-drawer-content>
-    </n-drawer>
+        </CustomModal>
+        <memberInfo v-model:show="memberInfoShow" :infoRes="infoRes" />
+    </div>
 </template>
