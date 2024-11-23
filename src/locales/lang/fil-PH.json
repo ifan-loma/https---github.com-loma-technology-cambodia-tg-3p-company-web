@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "Renrendai top-up rebate level 1",
   "Renrendai_recharge_rebate_level_2": "Renrendai recharge rebate level 2",
   "Renrendai_recharge_rebate_level_3": "Renrendai recharge rebate level 3",
-  "Renrendai_config": "pagsasaayos ng Renrendai"
+  "Renrendai_config": "pagsasaayos ng Renrendai",
+  "Successful_withdrawal": "Matagumpay na mag-withdraw",
+  "Withdrawal_Rejected": "Tinanggihan ang withdrawal"
 }

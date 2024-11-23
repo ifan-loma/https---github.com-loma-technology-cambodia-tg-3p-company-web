@@ -37,10 +37,12 @@
         curItemdetail,
         handleShowModal,
         getData,
+        total,
     } = useList({
         params,
         queryMethod: findMemberRechargeByCo,
         rangeOptions: ['startTime', 'endTime'],
+        totalKey: 'total',
     });
 
     const ORDERSTATUS = [
@@ -76,12 +78,6 @@
             align: 'center',
             width: 220,
             fixed: 'left',
-        },
-        {
-            title: t('Serial_number'),
-            key: 'serialNo',
-            align: 'center',
-            width: 200,
         },
         {
             title: t('currency'),
@@ -173,16 +169,16 @@
                 );
             },
         },
-        {
-            title: t('creation_time'),
-            key: 'createdTime',
-            align: 'center',
-        },
-        {
-            title: t('creator'),
-            key: 'createdBy',
-            align: 'center',
-        },
+        // {
+        //     title: t('creation_time'),
+        //     key: 'createdTime',
+        //     align: 'center',
+        // },
+        // {
+        //     title: t('creator'),
+        //     key: 'createdBy',
+        //     align: 'center',
+        // },
         {
             title: t('update_time'),
             key: 'updatedTime',
@@ -191,11 +187,6 @@
         {
             title: t('updater'),
             key: 'updatedBy',
-            align: 'center',
-        },
-        {
-            title: t('Supervisor_Notes'),
-            key: 'supervisorRemark',
             align: 'center',
         },
         {
@@ -222,6 +213,17 @@
             },
         },
     ];
+
+    const summary = () => {
+        return [
+            {
+                memberAccountNumber: { value: [h('span', t('total_'))] },
+                beforeAmount: { value: h('span', total.value.totalBeforeAmount) },
+                amount: { value: h('span', total.value.totalAmount) },
+                afterAmount: { value: h('span', total.value.totalAfterAmount) },
+            },
+        ];
+    };
 
     //获取代理模型
     const proxymodeList = ref<any[]>([]);
@@ -312,7 +314,13 @@
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
-        <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />
+        <CustomdataTable
+            :loading="tableLoading"
+            :columns="columns"
+            :pagination="pagination"
+            :data="dataList"
+            summary-placement="bottom"
+            :summary="summary" />
         <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>

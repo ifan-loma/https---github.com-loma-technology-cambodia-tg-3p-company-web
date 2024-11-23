@@ -69,7 +69,6 @@
                 proxyTiers: props.curItemdetail.proxyTiers,
                 remainingAmount: props.curItemdetail.remainingAmount,
             };
-            console.log(params.value);
         } else {
             params.value = {
                 id: undefined,
@@ -129,7 +128,7 @@
                 <n-form-item :label="$t('Agent')" path="parentAgentId">
                     <n-select
                         v-model:value="params.parentAgentId"
-                        :disabled="params.id"
+                        :disabled="params.id ? true : false"
                         filterable
                         :options="newAgentOptions"
                         clearable
@@ -141,7 +140,7 @@
                 <n-form-item path="proxyModeType" :label="$t('agent_model')">
                     <n-select
                         v-model:value="params.proxyModeType"
-                        :disabled="params.id"
+                        :disabled="params.id ? true : false"
                         :options="proxymodeList"
                         @update:value="proxyModeTypeChange" />
                 </n-form-item>
@@ -159,7 +158,7 @@
                     <n-input-number
                         class="w-100%"
                         :min="1"
-                        :disabled="props.curItemdetail.parentAgentId"
+                        :disabled="props.curItemdetail.parentAgentId ? true : false"
                         v-model:value="params.proxyRestrictionTiers"
                         :placeholder="$t('Restricted_level')"
                         clearable />

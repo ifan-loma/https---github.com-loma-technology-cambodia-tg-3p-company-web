@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "Giảm giá khi nạp tiền Renrendai cấp 1",
   "Renrendai_recharge_rebate_level_2": "Giảm giá nạp Renrendai cấp 2",
   "Renrendai_recharge_rebate_level_3": "Giảm giá nạp Renrendai cấp 3",
-  "Renrendai_config": "Cấu hình Renrendai"
+  "Renrendai_config": "Cấu hình Renrendai",
+  "Successful_withdrawal": "Rút tiền thành công",
+  "Withdrawal_Rejected": "Rút tiền bị từ chối"
 }

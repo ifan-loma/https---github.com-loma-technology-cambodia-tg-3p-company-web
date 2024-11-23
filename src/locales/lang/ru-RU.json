@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "Скидка за пополнение Renrendai, уровень 1",
   "Renrendai_recharge_rebate_level_2": "Скидка за пополнение Renrendai, уровень 2",
   "Renrendai_recharge_rebate_level_3": "Скидка за пополнение Renrendai, уровень 3",
-  "Renrendai_config": "Конфигурация Ренрендай"
+  "Renrendai_config": "Конфигурация Ренрендай",
+  "Successful_withdrawal": "Вывод средств успешно",
+  "Withdrawal_Rejected": "Вывод отклонен"
 }

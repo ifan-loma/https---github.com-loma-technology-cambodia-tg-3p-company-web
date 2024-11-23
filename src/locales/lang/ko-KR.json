@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "Renrendai 충전 리베이트 레벨 1",
   "Renrendai_recharge_rebate_level_2": "Renrendai 충전 리베이트 레벨 2",
   "Renrendai_recharge_rebate_level_3": "Renrendai 충전 리베이트 레벨 3",
-  "Renrendai_config": "렌렌다이 구성"
+  "Renrendai_config": "렌렌다이 구성",
+  "Successful_withdrawal": "성공적으로 출금됨",
+  "Withdrawal_Rejected": "출금이 거부됨"
 }
