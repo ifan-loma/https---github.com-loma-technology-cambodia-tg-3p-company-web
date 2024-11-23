@@ -341,6 +341,7 @@
                         if (item.realNameStatus) {
                             try {
                                 const res = await memberUnbundleRealName(memberId.value);
+                                getData();
                                 window.$notification?.success({ title: res.message, duration: 1000 });
                                 dialog.destroy();
                             } catch (error) {
