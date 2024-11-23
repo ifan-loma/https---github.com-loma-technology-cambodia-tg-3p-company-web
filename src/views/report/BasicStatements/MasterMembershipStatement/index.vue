@@ -151,6 +151,16 @@
             align: 'center',
         },
         {
+            title: t('Free_lucky_turntable'),
+            key: 'freeRewardAmount',
+            align: 'center',
+        },
+        {
+            title: t('Super_lucky_turntable'),
+            key: 'superRewardAmount',
+            align: 'center',
+        },
+        {
             title: t('Sign_up_Bonus'),
             key: 'registerRewardAmount',
             align: 'center',
@@ -186,16 +196,7 @@
             key: 'invitedRewardAmount',
             align: 'center',
         },
-        {
-            title: t('Free_lucky_turntable'),
-            key: 'freeRewardAmount',
-            align: 'center',
-        },
-        {
-            title: t('Super_lucky_turntable'),
-            key: 'superRewardAmount',
-            align: 'center',
-        },
+
         {
             title: t('recharge_amount'),
             key: 'rechargeAmount',

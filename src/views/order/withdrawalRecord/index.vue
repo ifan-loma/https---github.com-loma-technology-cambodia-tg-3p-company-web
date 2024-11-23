@@ -1,15 +1,15 @@
 <script setup lang="tsx">
-    import { findMemberRechargeByCo, queryProxyMode } from '@/api';
+    import { findMemberWithdrawalByCo, queryProxyMode } from '@/api';
     import { TheIcon } from '@/components/custom';
-    import { useCurrencyList, useList } from '@/hooks';
+    import { useList } from '@/hooks';
     import { getToday } from '@/utils';
-    import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
 
     defineOptions({
-        name: 'rechargeRecord',
+        name: 'withdrawalRecord',
     });
-    const { currencyOptions } = useCurrencyList();
+
     const { t } = useI18n();
 
     const params = ref({
@@ -40,7 +40,7 @@
         total,
     } = useList({
         params,
-        queryMethod: findMemberRechargeByCo,
+        queryMethod: findMemberWithdrawalByCo,
         rangeOptions: ['startTime', 'endTime'],
         totalKey: 'total',
     });
@@ -55,11 +55,11 @@
             value: '1',
         },
         {
-            label: t('Recharge_successful'),
+            label: t('Successful_withdrawal'),
             value: '2',
         },
         {
-            label: t('Deposit_Rejected'),
+            label: t('Withdrawal_Rejected'),
             value: '3',
         },
     ];
@@ -80,33 +80,10 @@
             fixed: 'left',
         },
         {
-            title: t('currency'),
-            key: 'currencyId',
-            align: 'center',
-            width: 140,
-            render(row: any) {
-                const item = currencyOptions.value.filter((item: any) => item.value == row.currencyId)[0];
-                return item ? (
-                    <NButton text>{{ default: () => item.label, icon: () => <NAvatar src={item.icon} size={16} round></NAvatar> }}</NButton>
-                ) : (
-                    '--'
-                );
-            },
-        },
-        {
             title: t('bank_card_number'),
             key: 'bankCardnumber',
             align: 'center',
             width: 180,
-        },
-        {
-            title: t('Recharge_voucher'),
-            key: 'voucher',
-            align: 'center',
-            width: 180,
-            render(row: any) {
-                return row.voucher ? <NImage src={row.voucher} width={80}></NImage> : '-';
-            },
         },
         {
             title: t('status'),
@@ -117,9 +94,9 @@
                     <NTag
                         size="small"
                         dashed
-                        type={row.orderStatus.toString() === '3' ? 'error' : row.orderStatus.toString() === '2' ? 'success' : 'default'}>
+                        type={row.orderStatus?.toString() === '3' ? 'error' : row.orderStatus?.toString() === '2' ? 'success' : 'default'}>
                         {{
-                            default: () => ORDERSTATUS.filter((v: any) => row.orderStatus == v.value)[0].label,
+                            default: () => ORDERSTATUS.filter((v: any) => row.orderStatus == v.value)[0]?.label,
                         }}
                     </NTag>
                 ) : (
@@ -165,37 +142,13 @@
             align: 'center',
         },
         {
-            title: t('Whether_to_deposit_first'),
-            key: 'isFirst',
+            title: t('creation_time'),
+            key: 'createdTime',
             align: 'center',
-            render(row: any) {
-                return row.isFirst !== null ? (
-                    <NButton text type={row.isFirst?.toString() === '1' ? 'success' : 'error'}>
-                        {{ default: () => (row.isFirst?.toString() === '1' ? t('yes') : t('no')) }}
-                    </NButton>
-                ) : (
-                    '-'
-                );
-            },
         },
-        // {
-        //     title: t('creation_time'),
-        //     key: 'createdTime',
-        //     align: 'center',
-        // },
-        // {
-        //     title: t('creator'),
-        //     key: 'createdBy',
-        //     align: 'center',
-        // },
         {
             title: t('update_time'),
             key: 'updatedTime',
-            align: 'center',
-        },
-        {
-            title: t('updater'),
-            key: 'updatedBy',
             align: 'center',
         },
         {
@@ -295,10 +248,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_status')">
                 <n-select v-model:value="params.orderStatus" :options="ORDERSTATUS" class="w-140!" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('currency')">
-                <n-select v-model:value="params.currencyId" :options="currencyOptions" class="w-140!" />
-            </n-form-item>
-            <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
