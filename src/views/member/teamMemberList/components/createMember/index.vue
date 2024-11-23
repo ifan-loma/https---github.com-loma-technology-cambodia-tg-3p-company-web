@@ -1,5 +1,5 @@
 <script setup lang="tsx">
-    import { addOrEditMember, isCheckMemberName, queryMerchantAgentList } from '@/api';
+    import { addOrEditMember, isCheckMemberName } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { debounce } from '@pureadmin/utils';
     import type { FormItemRule, FormRules, SelectRenderLabel } from 'naive-ui';
@@ -24,8 +24,7 @@
 
     const PARAMS = {
         id: undefined,
-        agentId: null,
-        memberAccount: '',
+        memberAccount: '', //	会员账号 (Member Account)
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: null, //手机号 (Phone Number)
         userRebateRate: 0,
@@ -33,7 +32,7 @@
     };
 
     const { formRef, submit } = useCustomForm();
-    const { params, initParams } = useParams(PARAMS);
+    const { params } = useParams(PARAMS);
 
     const rules: FormRules = {
         memberAccount: [
@@ -55,8 +54,6 @@
             },
         ],
     };
-
-    const close = () => initParams();
 
     const memberInfoShow = ref(false);
     const infoRes = ref({});
@@ -82,39 +79,19 @@
         }
     };
 
-    const newAgentOptions = ref<any[]>([]);
-    const getAgentList = async () => {
-        newAgentOptions.value = [];
-        try {
-            const { datas } = await queryMerchantAgentList();
-            datas &&
-                datas.forEach((item: any) => {
-                    newAgentOptions.value.push({
-                        label: item.agentAccName,
-                        value: item.id,
-                    });
-                });
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
     const init = () => {
-        getAgentList();
         if (props.curItemdetail.memberId) {
             params.value = {
                 id: props.curItemdetail.memberId,
                 memberAccount: props.curItemdetail.memberAccount,
-                agentId: props.curItemdetail.agentId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
-                phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
+                phoneNumber: (props.curItemdetail.phoneNumber ? Number(props.curItemdetail.phoneNumber) : null) as any, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? 0,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
             params.value = {
                 id: undefined,
-                agentId: null,
                 memberAccount: '',
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: null, //手机号 (Phone Number)
@@ -128,7 +105,7 @@
     const renderLabel: SelectRenderLabel = (option: any) => {
         return (
             <div class="flex items-center">
-                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
+                <div class="mr-4">{{ default: () => '+' + option.phoneCode + '' }}</div>
                 <div class="w-100 truncate">
                     {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
                 </div>
@@ -136,6 +113,10 @@
         );
     };
 
+    //推荐人账号校验是否存在
+    const inputHandle = () => {
+        debouncedHandleInput();
+    };
     const debouncedHandleInput = debounce(async () => {
         try {
             const { datas } = await isCheckMemberName({
@@ -154,10 +135,6 @@
             console.log(err);
         }
     }, 1000);
-
-    const inputHandle = () => {
-        debouncedHandleInput();
-    };
 
     //会员账号校验是否存在
     const memberAccountHandle = () => {
@@ -178,18 +155,17 @@
             console.log(err);
         }
     }, 1000);
+    watch(
+        () => props.show,
+        o => {
+            if (o) init();
+        },
+    );
 </script>
 
 <template>
-    <div>
-        <CustomModal
-            v-model:show="showModal"
-            :loading="modalLoading"
-            :title="curItemdetail.memberId ? $t('edit_member') : $t('new_members')"
-            :on-after-leave="close"
-            @submit="submit"
-            class="w-450"
-            :handle-init="init">
+    <n-drawer v-model:show="showModal" width="500" :mask-closable="false">
+        <n-drawer-content :title="curItemdetail.memberId ? $t('edit_member') : $t('new_members')" closable>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="createAgent">
                 <n-form-item :label="$t('member_account')" path="memberAccount">
                     <CustomInput
@@ -199,13 +175,11 @@
                         maxlength="15"
                         @input="memberAccountHandle" />
                 </n-form-item>
-                <n-form-item :label="$t('Agent')" path="agentId">
-                    <n-select v-model:value="params.agentId" filterable :options="newAgentOptions" clearable :placeholder="$t('Agent')" />
-                </n-form-item>
                 <n-form-item :label="$t('phone_number_')" :show-feedback="false">
-                    <n-input-group>
-                        <n-form-item path="phoneCode" class="!w-280">
+                    <n-input-group class="w-100%">
+                        <n-form-item path="phoneCode" class="!w-240">
                             <n-select
+                                class="!w-280"
                                 v-model:value="params.phoneCode"
                                 :options="countryList"
                                 filterable
@@ -215,7 +189,12 @@
                                 :placeholder="$t('phone_area')"></n-select>
                         </n-form-item>
                         <n-form-item path="phoneNumber" class="w-100%">
-                            <n-input-number v-model:value="params.phoneNumber" :show-button="false" :placeholder="$t('phone_number')" :min="0" />
+                            <n-input-number
+                                class="w-100%"
+                                v-model:value="params.phoneNumber"
+                                :show-button="false"
+                                :placeholder="$t('phone_number')"
+                                :min="0" />
                         </n-form-item>
                     </n-input-group>
                 </n-form-item>
@@ -238,7 +217,17 @@
                         @input="inputHandle" />
                 </n-form-item>
             </CustomForm>
-        </CustomModal>
-        <memberInfo v-model:show="memberInfoShow" :infoRes="infoRes" />
-    </div>
+            <memberInfo v-model:show="memberInfoShow" :infoRes="infoRes" />
+            <template #footer>
+                <div class="w-100% f-c-c">
+                    <n-button @click="submit" type="info" :loading="modalLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:save-outlined" />
+                        </template>
+                        {{ $t('save') }}
+                    </n-button>
+                </div>
+            </template>
+        </n-drawer-content>
+    </n-drawer>
 </template>

@@ -4,6 +4,7 @@ export * from './depositTakePage';
 export * from './memberAccountChange';
 export * from './memberDailyProfitLossPage';
 export * from './memberGeneralReportPage';
+export * from './memberOnlineRechargeRecord';
 export * from './memberProfitLossPage';
 export * from './profitAndLossOfVenues';
 export * from './proxyReconciliationPage';
