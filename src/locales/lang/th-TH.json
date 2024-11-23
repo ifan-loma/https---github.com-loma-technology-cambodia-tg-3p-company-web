@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "ส่วนลดการเติมเงิน Renrendai ระดับ 1",
   "Renrendai_recharge_rebate_level_2": "ส่วนลดการเติมเงิน Renrendai ระดับ 2",
   "Renrendai_recharge_rebate_level_3": "ส่วนลดการเติมเงิน Renrendai ระดับ 3",
-  "Renrendai_config": "การกำหนดค่าเรนเรนได"
+  "Renrendai_config": "การกำหนดค่าเรนเรนได",
+  "Successful_withdrawal": "ถอนเงินสำเร็จ",
+  "Withdrawal_Rejected": "การถอนเงินถูกปฏิเสธ"
 }

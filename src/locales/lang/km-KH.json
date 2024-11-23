@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "Renrendai បញ្ចូលទឹកប្រាក់ត្រឡប់មកវិញកម្រិត 1",
   "Renrendai_recharge_rebate_level_2": "Renrendai បញ្ចូលទឹកប្រាក់ឡើងវិញកម្រិត 2",
   "Renrendai_recharge_rebate_level_3": "Renrendai បញ្ចូលទឹកប្រាក់ឡើងវិញកម្រិត 3",
-  "Renrendai_config": "ការកំណត់រចនាសម្ព័ន្ធ Renrendai"
+  "Renrendai_config": "ការកំណត់រចនាសម្ព័ន្ធ Renrendai",
+  "Successful_withdrawal": "ដកប្រាក់ដោយជោគជ័យ",
+  "Withdrawal_Rejected": "ការដកប្រាក់ត្រូវបានបដិសេធ"
 }

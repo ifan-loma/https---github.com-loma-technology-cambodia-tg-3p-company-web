@@ -27,6 +27,7 @@ const getInitLanguage = () => {
 
     return lang || 'zh-CN';
 };
+
 const initLang = getInitLanguage();
 
 const messages = {

@@ -1477,5 +1477,7 @@
   "Renrendai_recharge_rebate_level_1": "連連台チャージリベートレベル1",
   "Renrendai_recharge_rebate_level_2": "れんれんだいリチャージリベートレベル2",
   "Renrendai_recharge_rebate_level_3": "れんれんだいリチャージリベートレベル3",
-  "Renrendai_config": "連連構成"
+  "Renrendai_config": "連連構成",
+  "Successful_withdrawal": "無事に出金完了",
+  "Withdrawal_Rejected": "出金が拒否されました"
 }
