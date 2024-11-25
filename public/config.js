@@ -1,7 +1,7 @@
 
 
 // eslint-disable-next-line no-unused-vars
-var BASE_URL = 'https://gateway-dev.kkr88819.com';
+var BASE_URL = 'https://gateway-merchant-dev.kkr88819.com';
 
 
 
