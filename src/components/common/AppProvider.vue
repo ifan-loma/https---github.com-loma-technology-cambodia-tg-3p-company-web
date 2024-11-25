@@ -43,7 +43,7 @@
         'zh-CN': dateZhCN,
         'en-US': dateEnUS,
         'ko-KR': dateKoKR,
-        'km-KH': dateZhCN,
+        'km-KH': dateEnUS,
         'ja-JP': dateJaJP,
         'zh-TW': dateZhTW,
         'fil-PH': dateEnUS,
