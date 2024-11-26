@@ -40,7 +40,7 @@
         }
         if (params.value.mobileLoginActive.toString() === 'true') {
             if (params.value.mobileLoginVerification.toString() === 'false' && params.value.mobileLoginPassword.toString() === 'false') {
-                window.$notification?.error({ title: t('[sms_verification'), duration: 3000 });
+                window.$notification?.error({ title: t('sms_verification_or_password'), duration: 3000 });
                 generateParams();
                 return false;
             }
