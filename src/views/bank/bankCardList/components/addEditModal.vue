@@ -71,7 +71,8 @@
                 trigger: ['blur', 'input'],
                 validator: async (rule: FormItemRule, value: string) => {
                     if (!value) return;
-                    const isBankcardCheck = /^[1-9](([0-9]{15,16})|([0-9]{18}))$/;
+                    const isBankcardCheck = /^[1-9][0-9]{5,49}$/;
+                    // const isBankcardCheck = /^[1-9](([0-9]{15,16})|([0-9]{18}))$/;
                     return new Promise<void>((resolve, reject) => {
                         if (!isBankcardCheck.test(value)) {
                             reject(new Error(t('Bank_card_number_format_error')));
