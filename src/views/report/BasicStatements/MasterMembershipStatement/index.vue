@@ -19,7 +19,7 @@
         vipLevel: '',
         venueCode: '',
         memberAccount: '',
-        timeZoneIdentifier: 1,
+        timeZoneIdentifier: 2,
         orderField: '', //排序字段-(betAmount betEffectiveAmount userWinLossAmount washAmount rechargeAmount withdrawalAmount bonusAmount)
         orderType: '', //排序类型 1-降序 0-升序
         dateStart: getToday().startDateWithoutTime,
@@ -28,12 +28,12 @@
 
     const timeList = [
         {
-            label: t('eastern_query'),
-            value: 1,
-        },
-        {
             label: t('beijing_time'),
             value: 2,
+        },
+        {
+            label: t('eastern_query'),
+            value: 1,
         },
     ];
 
