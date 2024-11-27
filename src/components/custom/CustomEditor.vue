@@ -94,7 +94,7 @@
         readonly: props.readonly, //是否只读，默认false
         autoFocus: false, //是否自动focus,默认false
         scroll: true, //配置编辑器是否支持滚动，默认true。注意：此时不要固定
-        maxLength: 1000, //最大限制，避免内容过多卡顿
+        maxLength: 2000, //最大限制，避免内容过多卡顿
         MENU_CONF: {},
     };
 
