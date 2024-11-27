@@ -35,7 +35,7 @@
 
         if (params.value.mobileRegisterSwitch.toString() === 'true') {
             if (params.value.smsVerificationCodeSwitch.toString() === 'false' && params.value.passwordSwitch.toString() === 'false') {
-                window.$notification?.error({ title: t('[sms_verification'), duration: 3000 });
+                window.$notification?.error({ title: t('sms_verification_or_password'), duration: 3000 });
                 generateParams();
                 return false;
             }
