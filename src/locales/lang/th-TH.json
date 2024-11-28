@@ -14,7 +14,7 @@
   "All_On": "เปิดทั้งหมด",
   "Award_mount": "จำนวนรางวัล",
   "Bank_card_QR_code": "รหัส QR ของบัตรธนาคาร",
-  "Bank_card_number_format_error": "ข้อผิดพลาดรูปแบบหมายเลขบัตรเครดิตธนาคาร",
+  "Bank_card_number_format_error": "ความยาวบัตรธนาคาร 6-50 หลัก",
   "Basic_configuration_verification_failure": "การตรวจสอบการกำหนดค่าพื้นฐานล้มเหลว",
   "Before_changing_amount": "จำนวนเงินก่อนการเปลี่ยนแปลง",
   "Binding_time": "เวลามีผลผูกพัน",

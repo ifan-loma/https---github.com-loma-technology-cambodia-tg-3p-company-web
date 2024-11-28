@@ -14,7 +14,7 @@
   "All_On": "全部開啟",
   "Award_mount": "領獎金額",
   "Bank_card_QR_code": "金融卡二維碼",
-  "Bank_card_number_format_error": "銀行卡號格式錯誤",
+  "Bank_card_number_format_error": "金融卡長度6-50位",
   "Basic_configuration_verification_failure": "基礎配置驗證失敗",
   "Before_changing_amount": "變更前金額",
   "Binding_time": "綁定時間",

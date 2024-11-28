@@ -14,7 +14,7 @@
   "All_On": "Включить все",
   "Award_mount": "Сумма приза",
   "Bank_card_QR_code": "QR-код банковской карты",
-  "Bank_card_number_format_error": "Ошибка формата номера банковской карты",
+  "Bank_card_number_format_error": "Длина банковской карты 6-50 цифр",
   "Basic_configuration_verification_failure": "Проверка базовой конфигурации не удалась",
   "Before_changing_amount": "Сумма до изменения",
   "Binding_time": "время связывания",

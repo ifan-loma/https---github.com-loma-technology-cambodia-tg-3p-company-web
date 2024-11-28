@@ -14,7 +14,7 @@
   "All_On": "Hidupkan semua",
   "Award_mount": "Jumlah hadiah",
   "Bank_card_QR_code": "Kod QR kad bank",
-  "Bank_card_number_format_error": "Ralat format nombor kad bank",
+  "Bank_card_number_format_error": "Panjang kad bank 6-50 digit",
   "Basic_configuration_verification_failure": "Pengesahan konfigurasi asas gagal",
   "Before_changing_amount": "Jumlah sebelum pertukaran",
   "Binding_time": "masa mengikat",

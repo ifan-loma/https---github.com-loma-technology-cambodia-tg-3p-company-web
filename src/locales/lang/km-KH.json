@@ -14,7 +14,7 @@
   "All_On": "បើកទាំងអស់។",
   "Award_mount": "ចំនួនរង្វាន់",
   "Bank_card_QR_code": "កូដ QR កាតធនាគារ",
-  "Bank_card_number_format_error": "កំហុសទ្រង់ទ្រាយលេខកាតធនាគារ",
+  "Bank_card_number_format_error": "ប្រវែងកាតធនាគារ 6-50 ខ្ទង់",
   "Basic_configuration_verification_failure": "ការផ្ទៀងផ្ទាត់ការកំណត់រចនាសម្ព័ន្ធមូលដ្ឋានបានបរាជ័យ",
   "Before_changing_amount": "ចំនួនទឹកប្រាក់មុនពេលផ្លាស់ប្តូរ",
   "Binding_time": "ពេលវេលាចង",
