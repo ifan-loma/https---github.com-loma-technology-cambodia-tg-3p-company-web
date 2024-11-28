@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //获取用户所有游戏钱包 -- Get all game wallets of the user
 export const queryUserWalletList = makeRequest({

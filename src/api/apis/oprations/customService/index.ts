@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //尋找所有客戶服務 Find all Customer Service
 export const getfindCustomerService = makeRequest({

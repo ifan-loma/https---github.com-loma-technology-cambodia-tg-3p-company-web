@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //人人贷分页查询
 export const queryRenrendai = makeRequest<Request_API.queryListAgencyPageResult, Request_API.queryListAgencyPageParams>({

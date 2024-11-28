@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 export const _postfindTelegramBotList = makeRequest({
     url: PREFIX + 'merchant/telegram/list',
@@ -40,7 +40,6 @@ export const getRobotInstructionList = makeRequest({
     url: PREFIX + 'merchant/robot/instructions/list',
     method: 'post',
 });
-
 
 export const saveRobotInstruction = makeRequest({
     url: PREFIX + 'merchant/robot/instructions/save',
