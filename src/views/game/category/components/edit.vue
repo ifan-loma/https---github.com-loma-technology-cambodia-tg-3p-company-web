@@ -72,7 +72,7 @@
 
     const replaceIcon = (type, item: any) => {
         params.value.list.forEach((listItem: any) => {
-            type === 'app' ? (listItem.iconApp = item.iconPc) : (listItem.iconPc = item.iconPc);
+            type === 'app' ? (listItem.iconApp = item.iconApp) : (listItem.iconPc = item.iconPc);
         });
     };
 
