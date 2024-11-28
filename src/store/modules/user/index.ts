@@ -15,9 +15,9 @@ export const useUserStore = defineStore('userStore', {
     state() {
         return {
             JWT: getToken(),
-            upLoadUrl: `${window.BASE_URL}/merchant-backend-center/files/files-anon`,
-            upLoadImgUrl: `${window.BASE_URL}/merchant-backend-center/files/uploadImage`,
-            templateupLoadUrl: `${window.BASE_URL}/merchant-backend-center/merchant/active/upload/file`,
+            upLoadUrl: `${window.BASE_URL}/kkr-merchant-orchestration-center/files/files-anon`,
+            upLoadImgUrl: `${window.BASE_URL}/kkr-merchant-orchestration-center/files/uploadImage`,
+            templateupLoadUrl: `${window.BASE_URL}/kkr-merchant-orchestration-center/merchant/active/upload/file`,
             region: '',
             first_time: false,
             oldPassword: '',
