@@ -14,7 +14,7 @@
   "All_On": "Turn all on",
   "Award_mount": "Prize amount",
   "Bank_card_QR_code": "Bank card QR code",
-  "Bank_card_number_format_error": "Bank card number format error",
+  "Bank_card_number_format_error": "Bank card length 6-50 digits",
   "Basic_configuration_verification_failure": "Basic configuration verification failed",
   "Before_changing_amount": "Amount before change",
   "Binding_time": "binding time",

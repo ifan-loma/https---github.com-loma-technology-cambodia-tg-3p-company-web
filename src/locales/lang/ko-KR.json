@@ -14,7 +14,7 @@
   "All_On": "모두 켜세요",
   "Award_mount": "상금 금액",
   "Bank_card_QR_code": "은행 카드 QR 코드",
-  "Bank_card_number_format_error": "은행 카드 번호 형식 오류",
+  "Bank_card_number_format_error": "은행 카드 길이 6~50자리",
   "Basic_configuration_verification_failure": "기본 구성 확인에 실패했습니다.",
   "Before_changing_amount": "변경 전 금액",
   "Binding_time": "바인딩 시간",

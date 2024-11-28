@@ -14,7 +14,7 @@
   "All_On": "Bật tất cả",
   "Award_mount": "Số tiền thưởng",
   "Bank_card_QR_code": "Mã QR thẻ ngân hàng",
-  "Bank_card_number_format_error": "Lỗi định dạng số thẻ ngân hàng",
+  "Bank_card_number_format_error": "Chiều dài thẻ ngân hàng 6-50 chữ số",
   "Basic_configuration_verification_failure": "Xác minh cấu hình cơ bản không thành công",
   "Before_changing_amount": "Số tiền trước khi thay đổi",
   "Binding_time": "thời gian ràng buộc",

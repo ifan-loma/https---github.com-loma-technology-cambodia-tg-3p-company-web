@@ -14,7 +14,7 @@
   "All_On": "すべてオンにする",
   "Award_mount": "賞金額",
   "Bank_card_QR_code": "銀行カードのQRコード",
-  "Bank_card_number_format_error": "銀行カード番号の形式エラー",
+  "Bank_card_number_format_error": "銀行カードの長さ 6 ～ 50 桁",
   "Basic_configuration_verification_failure": "基本構成の検証に失敗しました",
   "Before_changing_amount": "変更前の金額",
   "Binding_time": "拘束時間",

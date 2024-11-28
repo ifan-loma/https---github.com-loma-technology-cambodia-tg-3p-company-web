@@ -14,7 +14,7 @@
   "All_On": "I-on ang lahat",
   "Award_mount": "Halaga ng premyo",
   "Bank_card_QR_code": "QR code ng bank card",
-  "Bank_card_number_format_error": "Error sa format ng numero ng bank card",
+  "Bank_card_number_format_error": "Ang haba ng bank card ay 6-50 digit",
   "Basic_configuration_verification_failure": "Nabigo ang pangunahing pag-verify ng configuration",
   "Before_changing_amount": "Dami bago magpalit",
   "Binding_time": "oras na nagbubuklod",
