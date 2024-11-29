@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { memberOnlineRechargeRecord, queryProxyMode } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useCurrencyList, useList } from '@/hooks';
-import { getToday } from '@/utils';
-import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
+    import { TheIcon } from '@/components/custom';
+    import { useCurrencyList, useList } from '@/hooks';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
 
     defineOptions({
         name: 'rechargeRecord',
@@ -71,11 +71,7 @@ import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
             width: 140,
             render(row: any) {
                 const item = currencyOptions.value.filter((item: any) => item.value == row.currencyId)[0];
-                return item ? (
-                    <NButton text>{{ default: () => item.label, icon: () => <NAvatar src={item.icon} size={16} round></NAvatar> }}</NButton>
-                ) : (
-                    '--'
-                );
+                return item ? <NButton text>{{ default: () => item.label }}</NButton> : '--';
             },
         },
         // {
@@ -139,16 +135,16 @@ import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
             key: 'codingRatio',
             align: 'center',
         },
-        {
-            title: t('Remittant'),
-            key: 'remitterName',
-            align: 'center',
-        },
-        {
-            title: t('bank_name'),
-            key: 'bankName',
-            align: 'center',
-        },
+        // {
+        //     title: t('Remittant'),
+        //     key: 'remitterName',
+        //     align: 'center',
+        // },
+        // {
+        //     title: t('bank_name'),
+        //     key: 'bankName',
+        //     align: 'center',
+        // },
         {
             title: t('Whether_to_deposit_first'),
             key: 'isFirst',
