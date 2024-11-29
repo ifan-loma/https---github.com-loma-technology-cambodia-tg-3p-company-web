@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "提現拒絕",
   "Recharge_voucher": "儲值憑證",
   "订单管理": "訂單管理",
-  "会员在线充值记录": "會員線上儲值記錄"
+  "会员在线充值记录": "會員線上儲值記錄",
+  "Deposit_amount_commission": "存款金額佣金",
+  "Profit_and_loss": "盈虧金額",
+  "Profit_and_loss_amount_commission": "盈虧金額佣金"
 }

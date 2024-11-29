@@ -73,7 +73,26 @@
                 title: t('commission_contribution'),
                 key: 'commissionAmount',
                 align: 'center',
-                fixed: 'right',
+            },
+            {
+                title: t('deposit_amount'),
+                key: 'rechargeAmount',
+                align: 'center',
+            },
+            {
+                title: t('Deposit_amount_commission'),
+                key: 'personValidAmount',
+                align: 'center',
+            },
+            {
+                title: t('Profit_and_loss'),
+                key: 'winLossAmount',
+                align: 'center',
+            },
+            {
+                title: t('Profit_and_loss_amount_commission'),
+                key: 'commissionAmount',
+                align: 'center',
             },
         ];
     };

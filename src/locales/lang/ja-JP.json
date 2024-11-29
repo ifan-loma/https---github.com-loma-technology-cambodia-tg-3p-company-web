@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "出金が拒否されました",
   "Recharge_voucher": "リチャージバウチャー",
   "订单管理": "注文管理",
-  "会员在线充值记录": "会員オンラインリチャージ記録"
+  "会员在线充值记录": "会員オンラインリチャージ記録",
+  "Deposit_amount_commission": "入金額手数料",
+  "Profit_and_loss": "損益額",
+  "Profit_and_loss_amount_commission": "損益額手数料"
 }

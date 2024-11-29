@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "Pengeluaran ditolak",
   "Recharge_voucher": "Baucar cas semula",
   "订单管理": "Pengurusan pesanan",
-  "会员在线充值记录": "Rekod pengisian dalam talian ahli"
+  "会员在线充值记录": "Rekod pengisian dalam talian ahli",
+  "Deposit_amount_commission": "Komisen jumlah deposit",
+  "Profit_and_loss": "Jumlah untung rugi",
+  "Profit_and_loss_amount_commission": "Komisen amaun untung rugi"
 }
