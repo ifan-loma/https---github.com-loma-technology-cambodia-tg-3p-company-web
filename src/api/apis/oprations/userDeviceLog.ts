@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //登入設備列表 Login Device Listing
 export const getfindAllUserDevices = makeRequest({

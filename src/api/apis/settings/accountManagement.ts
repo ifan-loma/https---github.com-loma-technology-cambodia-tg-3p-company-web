@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 export const getfindUsers = makeRequest<Request_API.pageType<Request_API.roleResult[]>, Request_API.roleResultParams>({
     url: PREFIX + 'merchant/users/findMerchantUsers',

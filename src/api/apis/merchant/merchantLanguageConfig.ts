@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 // 语言列表
 export const _postfindSysLanguageList = makeRequest<Request_API.pageType<Request_API.sysLanguageListRes[]>, Request_API.sysLanguageListParams>({

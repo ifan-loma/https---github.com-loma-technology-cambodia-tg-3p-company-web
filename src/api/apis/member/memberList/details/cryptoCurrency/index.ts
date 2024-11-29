@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //虛擬幣地址列表 Virtual coin address list
 export const queryVirtualCoinList = makeRequest({

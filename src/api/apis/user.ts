@@ -8,7 +8,7 @@
  */
 import makeRequest from '../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 export const putchangePassword = makeRequest<null, Request_API.changePasswordParams>({
     url: PREFIX + 'users/changePassword',

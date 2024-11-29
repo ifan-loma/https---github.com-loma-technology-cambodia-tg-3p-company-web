@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //支付通道-存款通道列表-分页
 export const depositChannelList = makeRequest<Request_API.PaymentType, Request_API.PayerSearchParams>({

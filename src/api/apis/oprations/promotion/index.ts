@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/merchant-backend-center/';
+const PREFIX = '/kkr-merchant-orchestration-center/';
 
 //分页查询当前登录代理的推广链接 - Paginated query of the promotion link of the currently logged-in agent
 export const queryPromotionLinkList = makeRequest<any, any>({
