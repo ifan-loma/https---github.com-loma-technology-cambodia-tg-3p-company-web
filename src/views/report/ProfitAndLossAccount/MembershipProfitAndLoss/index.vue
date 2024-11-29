@@ -4,6 +4,7 @@
     import { getToday } from '@/utils';
     import { NButton } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
+    import { Details } from '../../../member/memberList/components';
 
     defineOptions({
         name: 'MembershipProfitAndLoss',
@@ -61,6 +62,7 @@
         handleReset,
         handleExporttable,
         handleupdateRange,
+        curItemdetail,
     } = useList<paramsType, responseType>({
         params,
         queryMethod: postMemberProfitLossPage,
@@ -91,7 +93,7 @@
                         {
                             text: true,
                             type: 'primary',
-                            onClick: () => viewdetail(row.memberName),
+                            onClick: () => viewdetail(row),
                         },
                         { default: () => row.memberName },
                     ),
@@ -180,8 +182,11 @@
         },
     ];
 
+    const detailsShow = ref(false);
+
     const viewdetail = (row: any) => {
-        console.log(row);
+        curItemdetail.value = row;
+        detailsShow.value = true;
     };
 
     const summary = () => {
@@ -360,6 +365,7 @@
             </n-button-group>
         </n-space>
         <CustomdataTable :summary="summary" :columns="columns" :data="dataList" :loading="tableLoading" :pagination="pagination"></CustomdataTable>
+        <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
 

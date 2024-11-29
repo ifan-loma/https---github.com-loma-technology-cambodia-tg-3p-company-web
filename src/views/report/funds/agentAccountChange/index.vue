@@ -14,18 +14,22 @@
     const params = ref({
         pageNum: 1,
         pageSize: 20,
-        agentId: 0,
         agentAccount: '',
-        dateType: 0,
+        dateType: 2,
         betDateStart: getToday().startDate,
         betDateEnd: getToday().endDate,
     });
 
-    const timeList = [t('eastern_query'), t('beijing_time')].map(v => ({
-        label: v,
-        value: v,
-    }));
-    const timeIndex = ref(t('eastern_query'));
+    const timeList = [
+        {
+            label: t('beijing_time'),
+            value: 2,
+        },
+        {
+            label: t('eastern_query'),
+            value: 1,
+        },
+    ];
 
     const {
         range,
@@ -347,7 +351,7 @@
         range.value = [getToday().startTime, getToday().endTime];
         params.value.betDateStart = getToday().startDate;
         params.value.betDateEnd = getToday().endDate;
-        dateType.value = 1;
+        dateType.value = 2;
     };
 
     //更修日期查询
@@ -380,7 +384,7 @@
                 <CustomInput v-model:value="params.agentAccount" :placeholder="$t('agent_account')" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false">
-                <n-select v-model:value="timeIndex" :options="timeList" class="w-160" />
+                <n-select v-model:value="params.dateType" :options="timeList" class="w-160" />
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
