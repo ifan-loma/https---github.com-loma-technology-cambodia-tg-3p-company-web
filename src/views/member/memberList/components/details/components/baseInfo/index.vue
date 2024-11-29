@@ -4,8 +4,8 @@
     }>();
 
     import AccountBalance from './components/AccountBalance.vue';
-import baseInfo from './components/baseinfo.vue';
-import fundingInfo from './components/fundingInfo.vue';
+    import baseInfo from './components/baseinfo.vue';
+    import fundingInfo from './components/fundingInfo.vue';
 
     const fundingInfoRef = ref();
     const getData = () => {
