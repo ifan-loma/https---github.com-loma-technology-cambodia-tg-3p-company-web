@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "Withdrawal rejected",
   "Recharge_voucher": "Recharge voucher",
   "订单管理": "Order management",
-  "会员在线充值记录": "Member online recharge record"
+  "会员在线充值记录": "Member online recharge record",
+  "Deposit_amount_commission": "Deposit amount commission",
+  "Profit_and_loss": "Profit and loss amount",
+  "Profit_and_loss_amount_commission": "Profit and loss amount commission"
 }

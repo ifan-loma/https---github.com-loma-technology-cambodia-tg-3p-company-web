@@ -46,8 +46,8 @@
         params,
         queryMethod: postProxyReconciliationPage,
         rangeOptions: ['betDateStart', 'betDateEnd'],
-        totalKey: 'proxyReconciliationAnyVo',
-        subtotalKey: 'proxyReconciliationSummaryVo',
+        totalKey: 'proxyReconciliationSummaryVo',
+        subtotalKey: 'proxyReconciliationAnyVo',
         exportMethod: exportProxyReconciliationExport,
     });
 
@@ -56,6 +56,7 @@
             title: t('agent_account'),
             key: 'agentAccount',
             align: 'left',
+            fixed: 'left',
         },
         {
             title: t('number_of_bets'),
@@ -98,7 +99,7 @@
             align: 'center',
         },
         {
-            title: t('event'),
+            title: t('bonus_'),
             key: 'bonusAmount',
             align: 'center',
         },
@@ -209,7 +210,22 @@
     const summary = () => {
         return [
             {
-                agentAccount: { value: [h('span', t('subtotal'))] },
+                agentAccount: {
+                    value: [
+                        h(
+                            'span',
+                            {
+                                style: {
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    fontWeight: 'bold',
+                                    color: 'red',
+                                },
+                            },
+                            t('subtotal'),
+                        ),
+                    ],
+                },
                 betCount: { value: h('span', subtotal.value.betCount) },
                 betAmount: { value: h('span', subtotal.value.betAmount) },
                 betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
@@ -261,7 +277,22 @@
                 superRewardAmount: { value: h('span', subtotal.value.superRewardAmount) },
             },
             {
-                agentAccount: { value: [h('span', t('total_'))] },
+                agentAccount: {
+                    value: [
+                        h(
+                            'span',
+                            {
+                                style: {
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    fontWeight: 'bold',
+                                    color: 'red',
+                                },
+                            },
+                            t('total_'),
+                        ),
+                    ],
+                },
                 betCount: { value: h('span', total.value.betCount) },
                 betAmount: { value: h('span', total.value.betAmount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },

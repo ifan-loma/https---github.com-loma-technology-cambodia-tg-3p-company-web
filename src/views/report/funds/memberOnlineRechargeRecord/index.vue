@@ -1,9 +1,9 @@
 <script setup lang="tsx">
     import { memberOnlineRechargeRecord, queryProxyMode } from '@/api';
-    import { TheIcon } from '@/components/custom';
-    import { useCurrencyList, useList } from '@/hooks';
-    import { getToday } from '@/utils';
-    import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
+import { TheIcon } from '@/components/custom';
+import { useCurrencyList, useList } from '@/hooks';
+import { getToday } from '@/utils';
+import { DataTableColumns, NAvatar, NButton, NSpace, NTag } from 'naive-ui';
 
     defineOptions({
         name: 'rechargeRecord',
@@ -78,21 +78,21 @@
                 );
             },
         },
-        {
-            title: t('bank_card_number'),
-            key: 'bankCardnumber',
-            align: 'center',
-            width: 180,
-        },
-        {
-            title: t('Recharge_voucher'),
-            key: 'voucher',
-            align: 'center',
-            width: 180,
-            render(row: any) {
-                return row.voucher ? <NImage src={row.voucher} width={80}></NImage> : '-';
-            },
-        },
+        // {
+        //     title: t('bank_card_number'),
+        //     key: 'bankCardnumber',
+        //     align: 'center',
+        //     width: 180,
+        // },
+        // {
+        //     title: t('Recharge_voucher'),
+        //     key: 'voucher',
+        //     align: 'center',
+        //     width: 180,
+        //     render(row: any) {
+        //         return row.voucher ? <NImage src={row.voucher} width={80}></NImage> : '-';
+        //     },
+        // },
         {
             title: t('status'),
             key: 'orderStatus',

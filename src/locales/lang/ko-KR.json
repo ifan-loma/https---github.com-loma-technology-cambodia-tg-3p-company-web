@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "출금이 거부됨",
   "Recharge_voucher": "충전 바우처",
   "订单管理": "주문 관리",
-  "会员在线充值记录": "회원 온라인 충전 기록"
+  "会员在线充值记录": "회원 온라인 충전 기록",
+  "Deposit_amount_commission": "입금액 수수료",
+  "Profit_and_loss": "손익금액",
+  "Profit_and_loss_amount_commission": "손익금액 수수료"
 }

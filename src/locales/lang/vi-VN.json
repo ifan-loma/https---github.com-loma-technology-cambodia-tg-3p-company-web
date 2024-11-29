@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "Rút tiền bị từ chối",
   "Recharge_voucher": "Phiếu nạp tiền",
   "订单管理": "Quản lý đơn hàng",
-  "会员在线充值记录": "Hồ sơ nạp tiền trực tuyến của thành viên"
+  "会员在线充值记录": "Hồ sơ nạp tiền trực tuyến của thành viên",
+  "Deposit_amount_commission": "Hoa hồng số tiền gửi",
+  "Profit_and_loss": "Số tiền lãi và lỗ",
+  "Profit_and_loss_amount_commission": "Hoa hồng số lãi và lỗ"
 }

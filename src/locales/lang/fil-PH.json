@@ -1482,5 +1482,8 @@
   "Withdrawal_Rejected": "Tinanggihan ang withdrawal",
   "Recharge_voucher": "Recharge voucher",
   "订单管理": "Pamamahala ng order",
-  "会员在线充值记录": "Miyembro online recharge record"
+  "会员在线充值记录": "Miyembro online recharge record",
+  "Deposit_amount_commission": "Komisyon sa halaga ng deposito",
+  "Profit_and_loss": "Halaga ng kita at pagkalugi",
+  "Profit_and_loss_amount_commission": "Komisyon sa halaga ng kita at pagkalugi"
 }
