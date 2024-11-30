@@ -81,7 +81,7 @@
             },
             {
                 title: t('Deposit_amount_commission'),
-                key: 'personValidAmount',
+                key: 'rechargeCommissionAmount',
                 align: 'center',
             },
             {
@@ -91,7 +91,7 @@
             },
             {
                 title: t('Profit_and_loss_amount_commission'),
-                key: 'commissionAmount',
+                key: 'winLossCommissionAmount',
                 align: 'center',
             },
         ];
