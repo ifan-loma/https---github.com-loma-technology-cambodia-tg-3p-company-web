@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "កម្រៃជើងសារនៃប្រាក់ចំណេញ និងការបាត់បង់",
   "The_cardholder_s_name_cannot_contain_numbers": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចមានលេខបានទេ។",
   "Artificial_score_down": "ការដាក់ពិន្ទុដោយដៃ",
-  "Artificial_score_up": "ការកើនឡើងពិន្ទុដោយដៃ"
+  "Artificial_score_up": "ការកើនឡើងពិន្ទុដោយដៃ",
+  "Tips_Use_to_separate_multiple_addresses": "ការរំលឹកដ៏កក់ក្តៅ៖ បំបែកអាសយដ្ឋានច្រើនដោយ \",\""
 }

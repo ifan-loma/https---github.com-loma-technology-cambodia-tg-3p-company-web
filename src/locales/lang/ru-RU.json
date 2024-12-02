@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "Комиссия за сумму прибыли и убытка",
   "The_cardholder_s_name_cannot_contain_numbers": "Имя владельца карты не может содержать цифры.",
   "Artificial_score_down": "Ручная оценка",
-  "Artificial_score_up": "Ручное увеличение очков"
+  "Artificial_score_up": "Ручное увеличение очков",
+  "Tips_Use_to_separate_multiple_addresses": "Напоминаем: разделяйте несколько адресов знаком \",\""
 }

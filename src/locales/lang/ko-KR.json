@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "손익금액 수수료",
   "The_cardholder_s_name_cannot_contain_numbers": "카드 소지자 이름에는 숫자를 포함할 수 없습니다.",
   "Artificial_score_down": "수동 채점",
-  "Artificial_score_up": "수동 점수 증가"
+  "Artificial_score_up": "수동 점수 증가",
+  "Tips_Use_to_separate_multiple_addresses": "알림: 여러 주소를 ','로 구분하세요."
 }

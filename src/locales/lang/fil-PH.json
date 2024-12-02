@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "Komisyon sa halaga ng kita at pagkalugi",
   "The_cardholder_s_name_cannot_contain_numbers": "Ang pangalan ng cardholder ay hindi maaaring maglaman ng mga numero",
   "Artificial_score_down": "Manu-manong pagmamarka",
-  "Artificial_score_up": "Manu-manong pagtaas ng marka"
+  "Artificial_score_up": "Manu-manong pagtaas ng marka",
+  "Tips_Use_to_separate_multiple_addresses": "Mainit na paalala: paghiwalayin ang maraming address gamit ang \",\""
 }

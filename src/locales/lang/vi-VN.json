@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "Hoa hồng số lãi và lỗ",
   "The_cardholder_s_name_cannot_contain_numbers": "Tên chủ thẻ không được chứa số",
   "Artificial_score_down": "Tính điểm thủ công",
-  "Artificial_score_up": "Tăng điểm thủ công"
+  "Artificial_score_up": "Tăng điểm thủ công",
+  "Tips_Use_to_separate_multiple_addresses": "Lời nhắc ấm áp: tách nhiều địa chỉ bằng \",\""
 }
