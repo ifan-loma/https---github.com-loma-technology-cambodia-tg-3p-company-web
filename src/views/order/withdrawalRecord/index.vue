@@ -127,16 +127,6 @@
             width: 160,
         },
         {
-            title: t('turnover_multiplier_') + '（%）',
-            key: 'codingRatio',
-            align: 'center',
-        },
-        {
-            title: t('Remittant'),
-            key: 'remitterName',
-            align: 'center',
-        },
-        {
             title: t('bank_name'),
             key: 'bankName',
             align: 'center',
