@@ -62,6 +62,10 @@
             label: t('Deposit_Rejected'),
             value: '3',
         },
+        {
+            label: t('Artificial_score_up'),
+            value: '4',
+        },
     ];
 
     const columns: DataTableColumns = [

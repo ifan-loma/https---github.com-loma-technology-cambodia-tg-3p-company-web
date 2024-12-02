@@ -1485,5 +1485,7 @@
     "Recharge_voucher": "充值凭证",
     "Deposit_amount_commission": "存款金额佣金",
     "Profit_and_loss": "盈亏金额",
-    "Profit_and_loss_amount_commission": "盈亏金额佣金"
+    "Profit_and_loss_amount_commission": "盈亏金额佣金",
+    "Artificial_score_up": "人工上分",
+    "Artificial_score_down": "人工下分"
 }
