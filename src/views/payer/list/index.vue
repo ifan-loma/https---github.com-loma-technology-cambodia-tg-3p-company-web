@@ -33,7 +33,7 @@
         let content = '';
         let type = '';
         type = row.isEnabled ? 'error' : 'success';
-        content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
+        content = row.isEnabled ? t('are_you_sure') + '?' : t('are_you') + '?';
         // let isEnabled = false;
         // if (paymentType === 2) {
         //     content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
