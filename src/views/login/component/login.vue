@@ -28,7 +28,7 @@
 
     const loginInfo = ref<Request_API.loginParams>({
         username: 'mchezai01',
-        password: 'y20a5g1p',
+        password: 'pnlbtk45',
         merchantCode: 'M54452',
         grantType: 'password',
         accountType: 'MERCHANT',
@@ -156,5 +156,3 @@
         </n-form>
     </div>
 </template>
-
-<style lang="scss" scoped></style>

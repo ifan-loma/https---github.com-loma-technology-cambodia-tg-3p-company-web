@@ -62,6 +62,10 @@
             label: t('Withdrawal_Rejected'),
             value: '3',
         },
+        {
+            label: t('Artificial_score_down'),
+            value: '4',
+        },
     ];
 
     const columns: DataTableColumns = [
