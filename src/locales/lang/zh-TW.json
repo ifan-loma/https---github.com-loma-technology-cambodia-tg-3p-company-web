@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "會員線上儲值記錄",
   "Deposit_amount_commission": "存款金額佣金",
   "Profit_and_loss": "盈虧金額",
-  "Profit_and_loss_amount_commission": "盈虧金額佣金"
+  "Profit_and_loss_amount_commission": "盈虧金額佣金",
+  "The_cardholder_s_name_cannot_contain_numbers": "持卡人姓名不能包含數字",
+  "Artificial_score_down": "人工下分",
+  "Artificial_score_up": "人工上分"
 }

@@ -3,7 +3,7 @@
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
-    import Details from './details/index.vue';
+    import { Details } from '../../member/memberList/components';
 
     defineOptions({
         name: 'memberCheck',
@@ -19,16 +19,27 @@
         endDateTime: '',
     });
 
-    const { curItemdetail, tableLoading, range, pagination, handleupdateRange, searchLoading, handleQuery, dataList, handleReset, resetLoading } =
-        useList({
-            params,
-            queryMethod: memberCheckByIp,
-            rangeOptions: ['startDateTime', 'endDateTime'],
-        });
+    const {
+        curItemdetail,
+        tableLoading,
+        range,
+        pagination,
+        getData,
+        handleupdateRange,
+        searchLoading,
+        handleQuery,
+        dataList,
+        handleReset,
+        resetLoading,
+    } = useList({
+        params,
+        queryMethod: memberCheckByIp,
+        rangeOptions: ['startDateTime', 'endDateTime'],
+    });
 
     const detailsShow = ref(false);
 
-    const showdetailsShow = (row: any) => {
+    const viewdetail = (row: any) => {
         curItemdetail.value = row;
         detailsShow.value = true;
     };
@@ -47,7 +58,7 @@
             width: 160,
             render(row) {
                 return (
-                    <n-button text type="info" ghost size="small" class={row.memberAccount ? 'underline' : ''} onClick={() => showdetailsShow(row)}>
+                    <n-button text type="info" ghost size="small" class={row.memberAccount ? 'underline' : ''} onClick={() => viewdetail(row)}>
                         {row.memberAccount}
                     </n-button>
                 );
@@ -110,7 +121,7 @@
                 {{ $t('reset') }}
             </n-button>
         </n-space>
-        <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" />
+        <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
     </CommonPage>
 </template>

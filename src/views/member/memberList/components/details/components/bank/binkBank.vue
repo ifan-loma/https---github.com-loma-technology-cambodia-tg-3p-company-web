@@ -55,6 +55,21 @@
                 trigger: ['blur', 'input'],
                 message: t('cardholder_name_cannot'),
             },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    const isNumber = /[0-9]$/;
+                    return new Promise<void>((resolve, reject) => {
+                        if (isNumber.test(value)) {
+                            reject(new Error(t('The_cardholder_s_name_cannot_contain_numbers')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
         ],
         bankAccount: [
             {
@@ -97,6 +112,9 @@
         params.value.memberId = props.curItemdetail.memberId;
         params.value.realName = props.curItemdetail.memberName;
     };
+
+    const rulesCardName = () => {};
+
     watch(
         () => props.show,
         o => {
@@ -120,7 +138,11 @@
                     <CustomInput v-model:value="params.address" :placeholder="$t('Account_opening')" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('cardholder_name')" :required="true" path="realName">
-                    <CustomInput v-model:value="params.realName" :placeholder="$t('please_enter')" :disabled="props.curItemdetail.realNameStatus" />
+                    <CustomInput
+                        v-model:value="params.realName"
+                        :placeholder="$t('please_enter')"
+                        @input="rulesCardName"
+                        :disabled="props.curItemdetail.realNameStatus.toString() === '0' ? false : true" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('bank_card_number')" :required="true" path="bankAccount">
                     <CustomInput v-model:value="params.bankAccount" :placeholder="$t('please_enter')" />

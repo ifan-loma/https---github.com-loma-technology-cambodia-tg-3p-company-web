@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "บันทึกการเติมเงินออนไลน์ของสมาชิก",
   "Deposit_amount_commission": "ค่าคอมมิชชั่นจำนวนเงินฝาก",
   "Profit_and_loss": "จำนวนกำไรและขาดทุน",
-  "Profit_and_loss_amount_commission": "ค่าคอมมิชชั่นจำนวนกำไรและขาดทุน"
+  "Profit_and_loss_amount_commission": "ค่าคอมมิชชั่นจำนวนกำไรและขาดทุน",
+  "The_cardholder_s_name_cannot_contain_numbers": "ชื่อผู้ถือบัตรต้องไม่มีตัวเลข",
+  "Artificial_score_down": "การให้คะแนนด้วยตนเอง",
+  "Artificial_score_up": "เพิ่มคะแนนด้วยตนเอง"
 }

@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "회원 온라인 충전 기록",
   "Deposit_amount_commission": "입금액 수수료",
   "Profit_and_loss": "손익금액",
-  "Profit_and_loss_amount_commission": "손익금액 수수료"
+  "Profit_and_loss_amount_commission": "손익금액 수수료",
+  "The_cardholder_s_name_cannot_contain_numbers": "카드 소지자 이름에는 숫자를 포함할 수 없습니다.",
+  "Artificial_score_down": "수동 채점",
+  "Artificial_score_up": "수동 점수 증가"
 }
