@@ -14,7 +14,6 @@
             setLoading(false);
         } catch (e) {
             setLoading(false);
-            console.log('err', e);
             error.value = e as string;
         }
     };
