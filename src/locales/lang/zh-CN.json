@@ -1488,5 +1488,6 @@
     "Profit_and_loss_amount_commission": "盈亏金额佣金",
     "Artificial_score_up": "人工上分",
     "Artificial_score_down": "人工下分",
-    "The_cardholder_s_name_cannot_contain_numbers": "持卡人姓名不能包含数字"
+    "The_cardholder_s_name_cannot_contain_numbers": "持卡人姓名不能包含数字",
+    "Tips_Use_to_separate_multiple_addresses": "温馨提示：多个地址用 “ ，” 分割"
 }

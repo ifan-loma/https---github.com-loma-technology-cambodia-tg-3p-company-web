@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "ค่าคอมมิชชั่นจำนวนกำไรและขาดทุน",
   "The_cardholder_s_name_cannot_contain_numbers": "ชื่อผู้ถือบัตรต้องไม่มีตัวเลข",
   "Artificial_score_down": "การให้คะแนนด้วยตนเอง",
-  "Artificial_score_up": "เพิ่มคะแนนด้วยตนเอง"
+  "Artificial_score_up": "เพิ่มคะแนนด้วยตนเอง",
+  "Tips_Use_to_separate_multiple_addresses": "คำเตือนที่อบอุ่น: แยกที่อยู่หลายแห่งด้วย \",\""
 }

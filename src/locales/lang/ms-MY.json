@@ -1488,5 +1488,6 @@
   "Profit_and_loss_amount_commission": "Komisen amaun untung rugi",
   "The_cardholder_s_name_cannot_contain_numbers": "Nama pemegang kad tidak boleh mengandungi nombor",
   "Artificial_score_up": "Peningkatan markah manual",
-  "Artificial_score_down": "Pemarkahan manual"
+  "Artificial_score_down": "Pemarkahan manual",
+  "Tips_Use_to_separate_multiple_addresses": "Peringatan hangat: asingkan berbilang alamat dengan \",\""
 }

@@ -116,7 +116,7 @@
         <n-space vertical size="large">
             <h1 class="flex text-20 items-baseline">
                 <span class="mr-16">{{ props.label }}</span>
-                <span class="text-red-600 text-12">*温馨提示：多个地址用 “ ，” 分割</span>
+                <span class="text-red-600 text-12">*{{ $t('Tips_Use_to_separate_multiple_addresses') }}</span>
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="$t('site_name')" :required="true" path="domainName">
