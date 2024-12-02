@@ -206,7 +206,7 @@
                             providerId: item,
                         },
                     });
-
+                    payerDataList.value[index] = {};
                     payerDataList.value[index].config = datas;
                     payerDataList.value[index].merchantId = row.merchantId;
                     payerDataList.value[index].loading = row.loading;
