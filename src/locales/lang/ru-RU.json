@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "Запись онлайн-пополнения участника",
   "Deposit_amount_commission": "Комиссия за сумму депозита",
   "Profit_and_loss": "Сумма прибыли и убытка",
-  "Profit_and_loss_amount_commission": "Комиссия за сумму прибыли и убытка"
+  "Profit_and_loss_amount_commission": "Комиссия за сумму прибыли и убытка",
+  "The_cardholder_s_name_cannot_contain_numbers": "Имя владельца карты не может содержать цифры.",
+  "Artificial_score_down": "Ручная оценка",
+  "Artificial_score_up": "Ручное увеличение очков"
 }

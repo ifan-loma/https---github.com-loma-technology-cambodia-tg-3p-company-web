@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "Hồ sơ nạp tiền trực tuyến của thành viên",
   "Deposit_amount_commission": "Hoa hồng số tiền gửi",
   "Profit_and_loss": "Số tiền lãi và lỗ",
-  "Profit_and_loss_amount_commission": "Hoa hồng số lãi và lỗ"
+  "Profit_and_loss_amount_commission": "Hoa hồng số lãi và lỗ",
+  "The_cardholder_s_name_cannot_contain_numbers": "Tên chủ thẻ không được chứa số",
+  "Artificial_score_down": "Tính điểm thủ công",
+  "Artificial_score_up": "Tăng điểm thủ công"
 }

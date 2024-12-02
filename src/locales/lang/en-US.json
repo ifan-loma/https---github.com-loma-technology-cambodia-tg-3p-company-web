@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "Member online recharge record",
   "Deposit_amount_commission": "Deposit amount commission",
   "Profit_and_loss": "Profit and loss amount",
-  "Profit_and_loss_amount_commission": "Profit and loss amount commission"
+  "Profit_and_loss_amount_commission": "Profit and loss amount commission",
+  "The_cardholder_s_name_cannot_contain_numbers": "Cardholder name cannot contain numbers",
+  "Artificial_score_down": "Manual scoring",
+  "Artificial_score_up": "Manual score increase"
 }

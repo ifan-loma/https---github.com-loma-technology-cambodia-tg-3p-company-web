@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "កំណត់ត្រាបញ្ចូលទឹកប្រាក់តាមអ៊ីនធឺណិតរបស់សមាជិក",
   "Deposit_amount_commission": "កំរៃជើងសារដាក់ប្រាក់",
   "Profit_and_loss": "ចំនួនប្រាក់ចំណេញនិងការបាត់បង់",
-  "Profit_and_loss_amount_commission": "កម្រៃជើងសារនៃប្រាក់ចំណេញ និងការបាត់បង់"
+  "Profit_and_loss_amount_commission": "កម្រៃជើងសារនៃប្រាក់ចំណេញ និងការបាត់បង់",
+  "The_cardholder_s_name_cannot_contain_numbers": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចមានលេខបានទេ។",
+  "Artificial_score_down": "ការដាក់ពិន្ទុដោយដៃ",
+  "Artificial_score_up": "ការកើនឡើងពិន្ទុដោយដៃ"
 }

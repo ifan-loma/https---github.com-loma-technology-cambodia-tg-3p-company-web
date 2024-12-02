@@ -1485,5 +1485,8 @@
   "会员在线充值记录": "会員オンラインリチャージ記録",
   "Deposit_amount_commission": "入金額手数料",
   "Profit_and_loss": "損益額",
-  "Profit_and_loss_amount_commission": "損益額手数料"
+  "Profit_and_loss_amount_commission": "損益額手数料",
+  "The_cardholder_s_name_cannot_contain_numbers": "カード所有者名に数字を含めることはできません",
+  "Artificial_score_down": "手動スコアリング",
+  "Artificial_score_up": "手動スコア増加"
 }

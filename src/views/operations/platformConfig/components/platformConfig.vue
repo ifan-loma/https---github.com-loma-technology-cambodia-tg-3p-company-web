@@ -34,12 +34,8 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 validator(rule: FormItemRule, value: string) {
-                    const regex =
-                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
                     if (!value) {
                         return new Error(t('pc_address'));
-                    } else if (!regex.test(value)) {
-                        return new Error(t('pc_address_format'));
                     } else {
                         return true;
                     }
@@ -51,12 +47,8 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 validator(rule: FormItemRule, value: string) {
-                    const regex =
-                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
                     if (!value) {
                         return new Error(t('h5_address'));
-                    } else if (!regex.test(value)) {
-                        return new Error(t('h5_address_format'));
                     } else {
                         return true;
                     }
@@ -69,12 +61,8 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 validator(rule: FormItemRule, value: string) {
-                    const regex =
-                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
                     if (!value) {
                         return new Error(t('ios_download'));
-                    } else if (!regex.test(value)) {
-                        return new Error(t('ios_download_address'));
                     } else {
                         return true;
                     }
@@ -86,12 +74,8 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 validator(rule: FormItemRule, value: string) {
-                    const regex =
-                        /^(https?:\/\/)?((([a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,6})|localhost|(\d{1,3}\.){3}\d{1,3}|(\[[0-9a-fA-F:]{1,39}\]))(:\d{1,5})?(\/[^\s]*)?$/;
                     if (!value) {
                         return new Error(t('android_download'));
-                    } else if (!regex.test(value)) {
-                        return new Error(t('android_download_address'));
                     } else {
                         return true;
                     }
@@ -130,9 +114,9 @@
 <template>
     <n-card class="flex-1 p-5 max-w-1000">
         <n-space vertical size="large">
-            <h1 class="flex-y-center text-20">
-                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-                {{ props.label }}
+            <h1 class="flex text-20 items-baseline">
+                <span class="mr-16">{{ props.label }}</span>
+                <span class="text-red-600 text-12">*温馨提示：多个地址用 “ ，” 分割</span>
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData">
                 <n-form-item :label="$t('site_name')" :required="true" path="domainName">
