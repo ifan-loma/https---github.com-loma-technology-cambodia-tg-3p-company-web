@@ -27,9 +27,9 @@
     const query = route.query;
 
     const loginInfo = ref<Request_API.loginParams>({
-        username: 'M135',
-        password: 'a123456',
-        merchantCode: 'M34794',
+        username: 'mchezai01',
+        password: 'pnlbtk45',
+        merchantCode: 'M54452',
         grantType: 'password',
         accountType: 'MERCHANT',
         deviceId: userStore.deviceId,
@@ -156,5 +156,3 @@
         </n-form>
     </div>
 </template>
-
-<style lang="scss" scoped></style>
