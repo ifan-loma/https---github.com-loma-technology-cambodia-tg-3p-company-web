@@ -2,6 +2,10 @@
     import { useAppStore, usePermissionStore, useThemeStore } from '@/store';
     import { isUrl } from '@/utils';
     import { MenuInst, MenuOption, NEllipsis, darkTheme } from 'naive-ui';
+    import { getCmsLink } from '~/src/api';
+
+    import { useLangStore } from '@/store';
+    const langStore = useLangStore();
 
     const { t } = useI18n();
     const router = useRouter();
@@ -69,7 +73,22 @@
         return menuItem.sort((a: any, b: any) => a.order - b.order);
     }
 
-    function handleMenuSelect(key: string, item: MenuOption) {
+    const src = ref('');
+    const handleMenuSelect = async (key: string, item: MenuOption) => {
+        if (key === '/cmslayout') {
+            window.$loadingBar?.start();
+            try {
+                src.value = '';
+                const { message } = await getCmsLink();
+                window.$loadingBar?.finish();
+                src.value = message ? `${message}&language=${langStore.language}` : '';
+                window.open(src.value);
+            } catch (err) {
+                window.$loadingBar?.finish();
+                console.log(err);
+            }
+            return;
+        }
         const menuItem = item as MenuItem & MenuOption;
         if (isUrl(menuItem.path)) {
             window.open(menuItem.path);
@@ -80,7 +99,7 @@
 
         // 手机端自动收起菜单
         themeStore.isMobile && themeStore.setCollapsed(true);
-    }
+    };
 </script>
 
 <template>
