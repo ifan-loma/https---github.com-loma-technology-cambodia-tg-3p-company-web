@@ -78,8 +78,11 @@
             {{ $t('google_verification_code') }}
         </h2>
         <n-form ref="formRef" label-placement="left" :rules="rules" :model="params" class="px-16 enter-x w-full">
-            <n-form-item class="f-c-c mb-30" v-show="userStore.qrUrl">
-                <n-image color="#18a058" width="150" height="150" :src="userStore.qrUrl" />
+            <n-form-item class="f-c-c mb-25" v-if="userStore.isQrRequired.toString() === '0'">
+                <n-space justify="center">
+                    <n-image width="150" height="150" :src="userStore.qrUrl" />
+                    <span>{{ userStore.secretCode }}</span>
+                </n-space>
             </n-form-item>
             <n-form-item path="googleCode">
                 <CustomInput
