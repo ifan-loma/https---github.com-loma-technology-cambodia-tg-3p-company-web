@@ -1489,5 +1489,7 @@
   "The_cardholder_s_name_cannot_contain_numbers": "Cardholder name cannot contain numbers",
   "Artificial_score_down": "Manual scoring",
   "Artificial_score_up": "Manual score increase",
-  "Tips_Use_to_separate_multiple_addresses": "Warm reminder: separate multiple addresses with \",\""
+  "Tips_Use_to_separate_multiple_addresses": "Warm reminder: separate multiple addresses with \",\"",
+  "telegram_recharge": "telegram recharge",
+  "telegram_recharge_config": "telegram recharge configuration"
 }

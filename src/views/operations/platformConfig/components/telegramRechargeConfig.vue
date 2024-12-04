@@ -59,7 +59,7 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params">
-                <n-form-item :label="$t('telegram充值')">
+                <n-form-item :label="$t('telegram_recharge')">
                     <n-switch v-model:value="params.telegramRecharge" />
                 </n-form-item>
                 <n-space justify="center">

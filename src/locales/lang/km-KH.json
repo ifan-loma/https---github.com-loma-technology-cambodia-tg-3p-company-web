@@ -1489,5 +1489,7 @@
   "The_cardholder_s_name_cannot_contain_numbers": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចមានលេខបានទេ។",
   "Artificial_score_down": "ការដាក់ពិន្ទុដោយដៃ",
   "Artificial_score_up": "ការកើនឡើងពិន្ទុដោយដៃ",
-  "Tips_Use_to_separate_multiple_addresses": "ការរំលឹកដ៏កក់ក្តៅ៖ បំបែកអាសយដ្ឋានច្រើនដោយ \",\""
+  "Tips_Use_to_separate_multiple_addresses": "ការរំលឹកដ៏កក់ក្តៅ៖ បំបែកអាសយដ្ឋានច្រើនដោយ \",\"",
+  "telegram_recharge": "ការបញ្ចូលតេឡេក្រាមឡើងវិញ",
+  "telegram_recharge_config": "ការកំណត់រចនាសម្ព័ន្ធការបញ្ចូលតេឡេក្រាម"
 }

@@ -1489,5 +1489,7 @@
   "The_cardholder_s_name_cannot_contain_numbers": "カード所有者名に数字を含めることはできません",
   "Artificial_score_down": "手動スコアリング",
   "Artificial_score_up": "手動スコア増加",
-  "Tips_Use_to_separate_multiple_addresses": "注意: 複数のアドレスは「,」で区切ってください。"
+  "Tips_Use_to_separate_multiple_addresses": "注意: 複数のアドレスは「,」で区切ってください。",
+  "telegram_recharge": "電報のチャージ",
+  "telegram_recharge_config": "電報リチャージ設定"
 }
