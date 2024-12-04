@@ -35,7 +35,12 @@
 
         rule: {
             rechargeAndRegisterRule: {
-                awardProgramme: [],
+                awardProgramme: [
+                    {
+                        day: 1,
+                        amount: null,
+                    },
+                ],
                 rechargeAmount: '',
                 getAwardSingleRechargeAmount: '',
                 getAwardDaySumRechargeAmount: '',
