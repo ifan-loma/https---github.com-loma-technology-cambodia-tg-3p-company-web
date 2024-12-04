@@ -1489,5 +1489,7 @@
   "The_cardholder_s_name_cannot_contain_numbers": "持卡人姓名不能包含數字",
   "Artificial_score_down": "人工下分",
   "Artificial_score_up": "人工上分",
-  "Tips_Use_to_separate_multiple_addresses": "小提醒：多個地址用 “ ，” 分割"
+  "Tips_Use_to_separate_multiple_addresses": "小提醒：多個地址用 “ ，” 分割",
+  "telegram_recharge": "telegram儲值",
+  "telegram_recharge_config": "telegram儲值配置"
 }

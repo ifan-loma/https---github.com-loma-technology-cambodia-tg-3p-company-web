@@ -1489,5 +1489,7 @@
   "The_cardholder_s_name_cannot_contain_numbers": "Имя владельца карты не может содержать цифры.",
   "Artificial_score_down": "Ручная оценка",
   "Artificial_score_up": "Ручное увеличение очков",
-  "Tips_Use_to_separate_multiple_addresses": "Напоминаем: разделяйте несколько адресов знаком \",\""
+  "Tips_Use_to_separate_multiple_addresses": "Напоминаем: разделяйте несколько адресов знаком \",\"",
+  "telegram_recharge": "пополнение телеграммы",
+  "telegram_recharge_config": "настройка пополнения Telegram"
 }

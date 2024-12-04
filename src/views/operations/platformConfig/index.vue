@@ -17,6 +17,7 @@
         risk,
         siteSwitch,
         subordinates,
+        telegramRechargeConfig,
         venueConfig,
     } from './components';
 
@@ -30,6 +31,7 @@
     const tabs = [
         { name: 'platform', label: t('platform_configuration'), content: platformConfig, id: 'platformConfig' },
         { name: 'cms', label: t('CMS_approval_configuration'), content: cmsConfig, id: 'cmsConfig' },
+        { name: 'telegramRechargeConfig', label: t('telegram_recharge_config'), content: telegramRechargeConfig, id: 'telegramRechargeConfig' },
         { name: 'memberCard', label: t('member_bank'), content: memberBankCard, id: 'memberBankCard' },
         { name: 'codeConfig', label: t('platform_betting'), content: codeConfig, id: 'codeConfig' },
         { name: 'ipWhitelistSwitch', label: t('ip_whitelist_switch'), content: ipWhitelistSwitch, id: 'ipWhitelistSwitch' },

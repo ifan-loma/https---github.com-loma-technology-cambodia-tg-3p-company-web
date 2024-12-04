@@ -20,10 +20,16 @@
         rechargeAmount: null,
         getAwardSingleRechargeAmount: null,
         getAwardDaySumRechargeAmount: null,
-        awardProgramme: [],
+        awardProgramme: [
+            {
+                day: 1,
+                amount: null,
+            },
+        ],
     };
     const rules: FormRules = {
         getAwardSingleRechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
+        getAwardDaySumRechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
         rechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
     };
 
@@ -99,7 +105,7 @@
                         <n-input-group-label>{{ merchantInfo.symbol }}</n-input-group-label>
                     </n-input-group>
                 </n-form-item>
-                <span class="h-34 f-c-c">{{ $t('or') }}</span>
+                <div class="flex h-100% items-center">{{ $t('or') }}</div>
                 <n-form-item :required="true" path="getAwardDaySumRechargeAmount">
                     <n-input-group>
                         <n-input-group-label>{{ $t('daily_cumulative') }}</n-input-group-label>
@@ -116,13 +122,14 @@
                     <n-form-item-gi
                         v-for="(item, index) in params.awardProgramme"
                         :key="index"
+                        required="true"
                         :path="`awardProgramme[${index}].amount`"
                         :rule="{ required: true, message: `${$t('Cant_be_empty')}`, trigger: ['input', 'blur'], type: 'number' }">
                         <n-input-group class="w-210">
                             <n-input-group-label class="w-60">{{ item.day }}{{ $t('days') }}</n-input-group-label>
                             <n-input-number v-model:value="item.amount" :showButton="false" :min="0" class="w-140" />
                         </n-input-group>
-                        <n-button type="error" ghost circle size="small" @click="minusHandle(index)">
+                        <n-button type="error" ghost circle size="small" @click="minusHandle(index)" v-if="params.awardProgramme.length > 1">
                             <template #default>
                                 <TheIcon icon="ep:delete"></TheIcon>
                             </template>

@@ -167,10 +167,10 @@
                             :label="$t('title')"
                             label-placement="top"
                             label-align="left"
-                            :required="true"
+                            :required="['zh-CN', 'en-US'].includes(item.languageCode) ? true : false"
                             :path="`detailsList[${index}].title`"
                             :rule="{
-                                required: false,
+                                required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
                                 message: `${$t('please_enter_the')}`,
                                 trigger: ['input', 'blur'],
                                 type: 'string',
@@ -181,10 +181,10 @@
                             :label="$t('content')"
                             label-placement="top"
                             label-align="left"
-                            :required="true"
+                            :required="['zh-CN', 'en-US'].includes(item.languageCode) ? true : false"
                             :path="`detailsList[${index}].content`"
                             :rule="{
-                                required: false,
+                                required: ['zh-CN', 'en-US'].includes(item.languageCode) ? true : false,
                                 message: `${$t('please_enter_content')}`,
                             }">
                             <CustomEditor :richData="item.content" @getData="value => getEditorData(value, index)" :readonly="readonly" />
