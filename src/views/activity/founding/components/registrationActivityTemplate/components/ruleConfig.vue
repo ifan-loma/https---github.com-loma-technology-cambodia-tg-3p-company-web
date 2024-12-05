@@ -20,7 +20,12 @@
     const PARAMS = {
         getAwardSingleRechargeAmount: null,
         getAwardDaySumRechargeAmount: null,
-        awardProgramme: [],
+        awardProgramme: [
+            {
+                day: 1,
+                amount: null,
+            },
+        ],
     };
     const rules: FormRules = {
         getAwardDaySumRechargeAmount: [{ required: true, message: t('please_enter'), trigger: ['blur', 'input'], type: 'number' }],
@@ -47,7 +52,7 @@
         if (params.value.awardProgramme.length < 30) {
             params.value.awardProgramme.push({
                 day: params.value.awardProgramme.length + 1,
-                amount: 0,
+                amount: null,
             });
         }
     };
@@ -107,7 +112,7 @@
                             <n-input-group-label class="w-60">{{ item.day }}{{ $t('days') }}</n-input-group-label>
                             <n-input-number v-model:value="item.amount" :showButton="false" :min="0" class="w-140" />
                         </n-input-group>
-                        <n-button type="error" ghost circle size="small" @click="minusHandle(index)">
+                        <n-button type="error" ghost circle size="small" @click="minusHandle(index)" v-if="params.awardProgramme.length > 1">
                             <template #default>
                                 <TheIcon icon="ep:delete"></TheIcon>
                             </template>

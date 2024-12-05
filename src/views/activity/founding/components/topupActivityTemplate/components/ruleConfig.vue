@@ -56,7 +56,7 @@
         if (params.value.awardProgramme.length < 30) {
             params.value.awardProgramme.push({
                 day: params.value.awardProgramme.length + 1,
-                amount: 0,
+                amount: null,
             });
         }
     };
