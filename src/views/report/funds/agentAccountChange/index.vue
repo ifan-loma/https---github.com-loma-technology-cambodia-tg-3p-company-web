@@ -16,8 +16,8 @@
         pageSize: 20,
         agentAccount: '',
         dateType: 2,
-        betDateStart: getToday().startDate,
-        betDateEnd: getToday().endDate,
+        betDateStart: getToday().startDateWithoutTime,
+        betDateEnd: getToday().startDateWithoutTime,
     });
 
     const timeList = [
@@ -349,8 +349,8 @@
     const _handleReset = () => {
         handleReset();
         range.value = [getToday().startTime, getToday().endTime];
-        params.value.betDateStart = getToday().startDate;
-        params.value.betDateEnd = getToday().endDate;
+        params.value.betDateStart = getToday().startDateWithoutTime;
+        params.value.betDateEnd = getToday().endDateWithoutTime;
         dateType.value = 2;
     };
 
@@ -373,7 +373,7 @@
 
     //初始化默认今日
     onMounted(() => {
-        range.value = [getToday().startTime, getToday().endTime];
+        range.value = [getToday().startDateWithoutTime, getToday().endDateWithoutTime];
     });
 </script>
 
@@ -386,9 +386,9 @@
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.dateType" :options="timeList" class="w-160" />
                 <n-date-picker
+                    class="w-280"
                     v-model:value="range"
-                    type="datetimerange"
-                    :default-time="['00:00:00', '23:59:59']"
+                    type="daterange"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
