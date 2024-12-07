@@ -264,13 +264,13 @@
                 <n-input v-model:value="params.orderNo" :placeholder="$t('order_number')" clearable class="!w-160"></n-input>
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('game_venue')">
-                <n-select v-model:value="params.platformCode" :options="gameVenueOptions" class="w-140!" />
+                <n-select v-model:value="params.platformCode" :options="gameVenueOptions" class="w-140!" @update:value="getData()" />
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
-                <n-select v-model:value="params.status" :options="statusOptions" class="w-140!" />
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_status')">
+                <n-select v-model:value="params.status" :options="statusOptions" class="w-140!" @update:value="getData()" />
             </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('type')">
-                <n-select v-model:value="params.type" :options="typeOptions" class="w-120!" />
+                <n-select v-model:value="params.type" :options="typeOptions" class="w-120!" @update:value="getData()" />
             </n-form-item>
             <n-form-item :label="$t('time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
