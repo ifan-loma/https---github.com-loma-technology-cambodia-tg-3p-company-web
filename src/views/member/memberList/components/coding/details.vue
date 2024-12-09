@@ -23,7 +23,7 @@
         endTime: '',
     });
 
-    const { dataList, tableLoading, pagination, getData, range, resetLoading, searchLoading, handleQuery, handleReset, handleupdateRange } = useList({
+    const { dataList, tableLoading, pagination, getData, range, resetLoading, searchLoading, handleQuery, handleupdateRange } = useList({
         params,
         rangeOptions: ['startTime', 'endTime'],
         isInit: false,
@@ -64,8 +64,11 @@
         () => props.show,
         o => {
             if (o) {
+                range.value = [getToday().startTime, getToday().endTime];
                 params.value.userId = props.curItemdetail.userId;
                 params.value.id = props.curItemdetail.id;
+                params.value.startTime = getToday().startDate;
+                params.value.endTime = getToday().endDate;
                 getData();
             }
         },
@@ -73,11 +76,11 @@
 
     //重置恢复初始化
     const _handleReset = () => {
-        handleReset();
         range.value = [getToday().startTime, getToday().endTime];
         params.value.startTime = getToday().startDate;
         params.value.endTime = getToday().endDate;
         dateType.value = 1;
+        getData();
     };
 
     //更修日期查询
@@ -96,11 +99,6 @@
         dateType.value = 0;
         handleupdateRange(val);
     };
-
-    //初始化默认今日
-    onMounted(() => {
-        range.value = [getToday().startTime, getToday().endTime];
-    });
 </script>
 <template>
     <n-drawer v-model:show="showModal" width="80%" placement="right" :mask-closable="false">
