@@ -36,7 +36,7 @@
         1: t('Certified'),
     };
 
-    const params = ref<Request_API.memberListParams>({
+    const params = ref<any>({
         pageNum: 1,
         pageSize: 20,
         memberAccount: '', //会员账号
@@ -45,6 +45,8 @@
         recommender: '', //上级邀请人who recommed this member - member account
         registrationDateStart: '', //注册时间-开始， yyyy-mm-dd hh:mm:ss
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
+        orderField: null,
+        orderType: null,
     });
 
     const {
@@ -141,6 +143,9 @@
             key: 'centerBalance',
             align: 'center',
             width: 140,
+            sorter(a: any, b: any) {
+                return a.centerBalance - b.centerBalance;
+            },
         },
         {
             title: t('withdrawable_amount'),
@@ -186,6 +191,21 @@
         },
     ];
 
+    const handleUpdateSorter = (sorter: any) => {
+        if (sorter.order === 'descend') {
+            params.value.orderField = 'centerBalance';
+            params.value.orderType = 1;
+            getData();
+        } else if (sorter.order === 'ascend') {
+            params.value.orderField = 'centerBalance';
+            params.value.orderType = 2;
+            getData();
+        } else {
+            params.value.orderField = null;
+            params.value.orderType = null;
+            getData();
+        }
+    };
     const options = [
         {
             label: t('Up_and_down'),
@@ -436,7 +456,8 @@
             :pagination="pagination"
             :data="dataList"
             :summary="createSummary"
-            summary-placement="bottom" />
+            summary-placement="bottom"
+            @update:sorter="handleUpdateSorter" />
         <createMember v-model:show="editOrAddShow" @getData="getData" :countryList="countryList" :curItemdetail="curItemdetail" />
         <resetLoginPassword :loginPassword="loginPassword" v-model:show="loginPasswordShow" />
         <resetWithdrawalPassword :memberId="memberId" v-model:show="resetWithdrawalPasswordShow" @getData="getData" />
