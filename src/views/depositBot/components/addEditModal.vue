@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { _postSaveTelegramBot, _postUpdateTelegramBot, _postgetTelegramBotById } from '@/api';
+    import { _postSaveTelegramBot, _postUpdateTelegramBot } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
     import { type FormRules } from 'naive-ui';
 
@@ -16,6 +16,7 @@
     const emit = defineEmits<Emits>();
 
     const PARAMS = {
+        id: '',
         type: 4,
         token: '',
         botName: '',
