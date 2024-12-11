@@ -110,8 +110,8 @@
             :indent="18"
             :collapsed-icon-size="22"
             :collapsed-width="64"
-            :options="(menuOptions as any)"
-            :value="(currentRoute.name as any)"
+            :options="menuOptions"
+            :value="currentRoute.name"
             @update:value="handleMenuSelect" />
     </n-config-provider>
 </template>

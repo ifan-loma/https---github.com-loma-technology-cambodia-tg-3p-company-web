@@ -45,8 +45,8 @@
         recommender: '', //上级邀请人who recommed this member - member account
         registrationDateStart: '', //注册时间-开始， yyyy-mm-dd hh:mm:ss
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
-        orderField: null,
-        orderType: null,
+        orderField: undefined,
+        orderType: undefined,
     });
 
     const {
@@ -206,8 +206,8 @@
             params.value.orderType = 2;
             getData();
         } else {
-            params.value.orderField = null;
-            params.value.orderType = null;
+            params.value.orderField = undefined;
+            params.value.orderType = undefined;
             getData();
         }
     };
