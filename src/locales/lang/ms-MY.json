@@ -1491,5 +1491,19 @@
   "Artificial_score_down": "Pemarkahan manual",
   "Tips_Use_to_separate_multiple_addresses": "Peringatan hangat: asingkan berbilang alamat dengan \",\"",
   "telegram_recharge": "cas semula telegram",
-  "telegram_recharge_config": "konfigurasi cas semula telegram"
+  "telegram_recharge_config": "konfigurasi cas semula telegram",
+  "删除": "padam",
+  "新增": "baru",
+  "查询": "Pertanyaan",
+  "状态": "negeri",
+  "编辑": "edit",
+  "支付商展示图标": "Ikon paparan pembayar",
+  "Business_type": "Jenis perniagaan",
+  "Payment_coding_cannot_be_empty": "Kod pembayar tidak boleh kosong",
+  "Payment_icon": "Ikon pembayar",
+  "Payment_icons_cannot_be_empty": "Ikon penyedia pembayaran tidak boleh kosong",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Nama pembayar tidak boleh kosong",
+  "add_payment_provider_icon": "Menambahkan ikon pembekal pembayaran",
+  "domain_address": "Alamat nama domain",
+  "edit_payment_provider_icon": "Edit ikon pembayar"
 }

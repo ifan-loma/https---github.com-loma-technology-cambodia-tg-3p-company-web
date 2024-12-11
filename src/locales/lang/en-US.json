@@ -1491,5 +1491,19 @@
   "Artificial_score_up": "Manual score increase",
   "Tips_Use_to_separate_multiple_addresses": "Warm reminder: separate multiple addresses with \",\"",
   "telegram_recharge": "telegram recharge",
-  "telegram_recharge_config": "telegram recharge configuration"
+  "telegram_recharge_config": "telegram recharge configuration",
+  "删除": "delete",
+  "新增": "New",
+  "查询": "Query",
+  "状态": "state",
+  "编辑": "edit",
+  "支付商展示图标": "Payer display icon",
+  "Business_type": "Business type",
+  "Payment_coding_cannot_be_empty": "Payer code cannot be empty",
+  "Payment_icon": "Payer icon",
+  "Payment_icons_cannot_be_empty": "Payment provider icon cannot be empty",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Payer name cannot be empty",
+  "add_payment_provider_icon": "Added payment provider icon",
+  "domain_address": "Domain name address",
+  "edit_payment_provider_icon": "Edit payer icon"
 }

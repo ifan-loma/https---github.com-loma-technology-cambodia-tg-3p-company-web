@@ -1491,5 +1491,19 @@
   "Artificial_score_up": "人工上分",
   "Tips_Use_to_separate_multiple_addresses": "小提醒：多個地址用 “ ，” 分割",
   "telegram_recharge": "telegram儲值",
-  "telegram_recharge_config": "telegram儲值配置"
+  "telegram_recharge_config": "telegram儲值配置",
+  "删除": "刪除",
+  "新增": "新增",
+  "查询": "查詢",
+  "状态": "狀態",
+  "编辑": "編輯",
+  "支付商展示图标": "支付商展示圖標",
+  "Business_type": "業務類型",
+  "Payment_coding_cannot_be_empty": "支付商編碼不能為空",
+  "Payment_icon": "支付商圖標",
+  "Payment_icons_cannot_be_empty": "支付商圖示不能為空",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "支付商名稱不能為空",
+  "add_payment_provider_icon": "新增支付商圖標",
+  "domain_address": "網域地址",
+  "edit_payment_provider_icon": "編輯支付商圖標"
 }

@@ -35,13 +35,25 @@
     const { formRef, submit } = useCustomForm();
     const { params, initParams, generateParams } = useParams(PARAMS, props);
 
-    const MENU_OPTIONS = computed(() => [
-        {
-            name: t('main_category'),
-            id: 0,
-            subMenus: props.dataList,
-        },
-    ]);
+    const treeForeach = (tree: any, func: any) => {
+        tree.forEach((data: any) => {
+            func(data);
+            data.subMenus && treeForeach(data.subMenus, func); // 遍历子树
+        });
+    };
+
+    const MENU_OPTIONS = computed(() => {
+        treeForeach(props.dataList, (node: any) => {
+            node.name = t(node.name);
+        });
+        return [
+            {
+                name: t('main_category'),
+                id: 0,
+                subMenus: props.dataList,
+            },
+        ];
+    });
 
     const title = computed(() => (!isEdit.value ? t('add_new_menu') : props.curItemdetail.modeltype ? t('add_submenu') : t('edit_menu')));
 

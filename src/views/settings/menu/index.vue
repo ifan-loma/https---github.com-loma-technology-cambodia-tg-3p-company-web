@@ -38,6 +38,9 @@
             key: 'name',
             width: 240,
             fixed: 'left',
+            render(row) {
+                return t(row.name);
+            },
         },
         {
             title: t('icon'),

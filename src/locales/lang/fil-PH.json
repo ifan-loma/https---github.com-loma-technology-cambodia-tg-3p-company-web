@@ -1491,5 +1491,19 @@
   "Artificial_score_up": "Manu-manong pagtaas ng marka",
   "Tips_Use_to_separate_multiple_addresses": "Mainit na paalala: paghiwalayin ang maraming address gamit ang \",\"",
   "telegram_recharge": "telegram recharge",
-  "telegram_recharge_config": "telegram recharge configuration"
+  "telegram_recharge_config": "telegram recharge configuration",
+  "删除": "tanggalin",
+  "新增": "Bago",
+  "查询": "Tanong",
+  "状态": "estado",
+  "编辑": "i-edit",
+  "支付商展示图标": "Icon ng display ng nagbabayad",
+  "Business_type": "Uri ng negosyo",
+  "Payment_coding_cannot_be_empty": "Hindi maaaring walang laman ang code ng nagbabayad",
+  "Payment_icon": "Icon ng nagbabayad",
+  "Payment_icons_cannot_be_empty": "Hindi maaaring walang laman ang icon ng provider ng pagbabayad",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Hindi maaaring walang laman ang pangalan ng nagbabayad",
+  "add_payment_provider_icon": "Idinagdag na icon ng provider ng pagbabayad",
+  "domain_address": "Address ng domain name",
+  "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad"
 }
