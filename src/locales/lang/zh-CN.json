@@ -1497,5 +1497,13 @@
     "新增": "新增",
     "编辑": "编辑",
     "删除": "删除",
-    "支付商展示图标": "支付商展示图标"
+    "支付商展示图标": "支付商展示图标",
+    "domain_address": "域名地址",
+    "add_payment_provider_icon": "新增支付商图标",
+    "edit_payment_provider_icon": "编辑支付商图标",
+    "The_name_of_the_payment_dealer_cannot_be_empty": "支付商名称不能为空",
+    "Payment_coding_cannot_be_empty": "支付商编码不能为空",
+    "Payment_icons_cannot_be_empty": "支付商图标不能为空",
+    "Payment_icon": "支付商图标",
+    "Business_type": "业务类型"
 }

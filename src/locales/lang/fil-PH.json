@@ -1497,5 +1497,13 @@
   "查询": "Tanong",
   "状态": "estado",
   "编辑": "i-edit",
-  "支付商展示图标": "Icon ng display ng nagbabayad"
+  "支付商展示图标": "Icon ng display ng nagbabayad",
+  "Business_type": "Uri ng negosyo",
+  "Payment_coding_cannot_be_empty": "Hindi maaaring walang laman ang code ng nagbabayad",
+  "Payment_icon": "Icon ng nagbabayad",
+  "Payment_icons_cannot_be_empty": "Hindi maaaring walang laman ang icon ng provider ng pagbabayad",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Hindi maaaring walang laman ang pangalan ng nagbabayad",
+  "add_payment_provider_icon": "Idinagdag na icon ng provider ng pagbabayad",
+  "domain_address": "Address ng domain name",
+  "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad"
 }

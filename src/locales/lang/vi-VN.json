@@ -1496,5 +1496,14 @@
   "新增": "Mới",
   "查询": "Truy vấn",
   "状态": "tình trạng",
-  "编辑": "biên tập"
+  "编辑": "biên tập",
+  "Business_type": "Loại hình kinh doanh",
+  "Payment_coding_cannot_be_empty": "Mã người thanh toán không được để trống",
+  "Payment_icon": "Biểu tượng người thanh toán",
+  "Payment_icons_cannot_be_empty": "Biểu tượng nhà cung cấp dịch vụ thanh toán không được để trống",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Tên người thanh toán không được để trống",
+  "add_payment_provider_icon": "Đã thêm biểu tượng nhà cung cấp thanh toán",
+  "domain_address": "Địa chỉ tên miền",
+  "edit_payment_provider_icon": "Chỉnh sửa biểu tượng người trả tiền",
+  "支付商展示图标": "Biểu tượng hiển thị người thanh toán"
 }

@@ -1497,5 +1497,13 @@
   "查询": "クエリ",
   "状态": "州",
   "编辑": "編集",
-  "支付商展示图标": "支払者表示アイコン"
+  "支付商展示图标": "支払者表示アイコン",
+  "Business_type": "業種",
+  "Payment_coding_cannot_be_empty": "支払者コードを空にすることはできません",
+  "Payment_icon": "支払者のアイコン",
+  "Payment_icons_cannot_be_empty": "支払いプロバイダーのアイコンを空にすることはできません",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "支払者名を空にすることはできません",
+  "add_payment_provider_icon": "決済プロバイダーのアイコンを追加しました",
+  "domain_address": "ドメイン名アドレス",
+  "edit_payment_provider_icon": "支払者アイコンを編集"
 }

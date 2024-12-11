@@ -7,6 +7,7 @@
         show: boolean;
         curItemdetail: any;
     }
+
     interface Emits {
         (e: 'update:show', val: boolean): void;
         (e: 'getData'): void;

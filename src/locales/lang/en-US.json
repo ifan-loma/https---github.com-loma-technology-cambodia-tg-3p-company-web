@@ -1497,5 +1497,13 @@
   "查询": "Query",
   "状态": "state",
   "编辑": "edit",
-  "支付商展示图标": "Payer display icon"
+  "支付商展示图标": "Payer display icon",
+  "Business_type": "Business type",
+  "Payment_coding_cannot_be_empty": "Payer code cannot be empty",
+  "Payment_icon": "Payer icon",
+  "Payment_icons_cannot_be_empty": "Payment provider icon cannot be empty",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "Payer name cannot be empty",
+  "add_payment_provider_icon": "Added payment provider icon",
+  "domain_address": "Domain name address",
+  "edit_payment_provider_icon": "Edit payer icon"
 }

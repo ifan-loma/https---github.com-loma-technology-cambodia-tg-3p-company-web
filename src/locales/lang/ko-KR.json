@@ -1497,5 +1497,13 @@
   "查询": "질문",
   "状态": "상태",
   "编辑": "편집하다",
-  "支付商展示图标": "지불인 표시 아이콘"
+  "支付商展示图标": "지불인 표시 아이콘",
+  "Business_type": "사업 유형",
+  "Payment_coding_cannot_be_empty": "지불인 코드는 비워둘 수 없습니다.",
+  "Payment_icon": "지불인 아이콘",
+  "Payment_icons_cannot_be_empty": "결제 제공업체 아이콘은 비워둘 수 없습니다.",
+  "The_name_of_the_payment_dealer_cannot_be_empty": "지급인 이름은 비워둘 수 없습니다.",
+  "add_payment_provider_icon": "결제 제공업체 아이콘이 추가되었습니다.",
+  "domain_address": "도메인 이름 주소",
+  "edit_payment_provider_icon": "지불인 아이콘 수정"
 }
