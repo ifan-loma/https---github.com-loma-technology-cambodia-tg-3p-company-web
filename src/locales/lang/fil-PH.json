@@ -1491,5 +1491,11 @@
   "Artificial_score_up": "Manu-manong pagtaas ng marka",
   "Tips_Use_to_separate_multiple_addresses": "Mainit na paalala: paghiwalayin ang maraming address gamit ang \",\"",
   "telegram_recharge": "telegram recharge",
-  "telegram_recharge_config": "telegram recharge configuration"
+  "telegram_recharge_config": "telegram recharge configuration",
+  "删除": "tanggalin",
+  "新增": "Bago",
+  "查询": "Tanong",
+  "状态": "estado",
+  "编辑": "i-edit",
+  "支付商展示图标": "Icon ng display ng nagbabayad"
 }

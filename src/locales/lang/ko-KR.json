@@ -1491,5 +1491,11 @@
   "Artificial_score_up": "수동 점수 증가",
   "Tips_Use_to_separate_multiple_addresses": "알림: 여러 주소를 ','로 구분하세요.",
   "telegram_recharge": "전보 충전",
-  "telegram_recharge_config": "텔레그램 충전 구성"
+  "telegram_recharge_config": "텔레그램 충전 구성",
+  "删除": "삭제",
+  "新增": "새로운",
+  "查询": "질문",
+  "状态": "상태",
+  "编辑": "편집하다",
+  "支付商展示图标": "지불인 표시 아이콘"
 }

@@ -1491,5 +1491,11 @@
   "Artificial_score_up": "Manual score increase",
   "Tips_Use_to_separate_multiple_addresses": "Warm reminder: separate multiple addresses with \",\"",
   "telegram_recharge": "telegram recharge",
-  "telegram_recharge_config": "telegram recharge configuration"
+  "telegram_recharge_config": "telegram recharge configuration",
+  "删除": "delete",
+  "新增": "New",
+  "查询": "Query",
+  "状态": "state",
+  "编辑": "edit",
+  "支付商展示图标": "Payer display icon"
 }

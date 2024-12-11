@@ -1491,5 +1491,10 @@
   "Artificial_score_up": "Tăng điểm thủ công",
   "Tips_Use_to_separate_multiple_addresses": "Lời nhắc ấm áp: tách nhiều địa chỉ bằng \",\"",
   "telegram_recharge": "nạp tiền điện tín",
-  "telegram_recharge_config": "cấu hình nạp điện tín"
+  "telegram_recharge_config": "cấu hình nạp điện tín",
+  "删除": "xóa bỏ",
+  "新增": "Mới",
+  "查询": "Truy vấn",
+  "状态": "tình trạng",
+  "编辑": "biên tập"
 }
