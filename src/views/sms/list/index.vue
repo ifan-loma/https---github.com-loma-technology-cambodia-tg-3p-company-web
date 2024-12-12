@@ -1,18 +1,12 @@
-<!--
- * @Author: your name
- * @Date: 2024-08-08 13:54:37
- * @LastEditors: your name
- * @LastEditTime: 2024-08-08 20:14:08
- * @Description: 
- * @FilePath: \kk-merchant-web-vue\src\views\sms\list\index.vue
--->
 <script lang="tsx" setup>
     import { getSmsChannelConfigConfigDetail, getfindSmsChannelList, postupdateSmsChannelStatus } from '@/api';
     import { useList, usePermission } from '@/hooks';
     import { NButton, NSwitch, type DataTableColumns } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import { SmsConfig } from './components';
-
+    defineOptions({
+        name: 'smsList',
+    });
     const { t } = useI18n();
 
     const { hasPermission } = usePermission();

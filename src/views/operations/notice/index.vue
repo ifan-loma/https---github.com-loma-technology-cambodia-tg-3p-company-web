@@ -4,7 +4,9 @@
     import { useLangLabel, useList } from '@/hooks';
     import { NButton, NSpace } from 'naive-ui';
     import { addEditModal } from './components';
-
+    defineOptions({
+        name: 'notice',
+    });
     const { t } = useI18n();
 
     const { languageList } = useLangLabel();

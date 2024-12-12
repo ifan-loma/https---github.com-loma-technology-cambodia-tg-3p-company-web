@@ -21,6 +21,10 @@
         venueConfig,
     } from './components';
 
+    defineOptions({
+        name: 'platformConfig',
+    });
+
     const { t } = useI18n();
 
     const target = ref(null);

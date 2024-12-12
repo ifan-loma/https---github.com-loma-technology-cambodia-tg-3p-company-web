@@ -7,6 +7,10 @@
 
     import usePermission from '@/hooks/usePermission';
 
+    defineOptions({
+        name: 'gameCodeWashing',
+    });
+
     const { hasPermission } = usePermission();
 
     const { gameVenueList } = useAllGameVenueList();
