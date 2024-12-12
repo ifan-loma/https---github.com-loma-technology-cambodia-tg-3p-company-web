@@ -141,8 +141,18 @@
             align: 'center',
         },
         {
+            title: t('creator'),
+            key: 'createdBy',
+            align: 'center',
+        },
+        {
             title: t('update_time'),
             key: 'updatedTime',
+            align: 'center',
+        },
+        {
+            title: t('updater'),
+            key: 'updatedBy',
             align: 'center',
         },
         {
