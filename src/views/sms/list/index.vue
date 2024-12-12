@@ -107,5 +107,3 @@
         <SmsConfig v-model:show="smsShow" :dataList="smsDataList" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>
