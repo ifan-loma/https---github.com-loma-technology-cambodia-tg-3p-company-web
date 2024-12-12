@@ -4,9 +4,7 @@
     import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import Edit from './components/edit.vue';
-    defineOptions({
-        name: 'category',
-    });
+
     const { t, locale } = useI18n();
 
     const params = ref<any>({

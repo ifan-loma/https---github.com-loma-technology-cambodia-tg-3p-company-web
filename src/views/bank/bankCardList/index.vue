@@ -6,9 +6,6 @@
     import { DialogReactive, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
-    defineOptions({
-        name: 'bankCardList',
-    });
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();

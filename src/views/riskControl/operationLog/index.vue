@@ -3,9 +3,6 @@
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
-    defineOptions({
-        name: 'operationLog',
-    });
 
     const { t } = useI18n();
 

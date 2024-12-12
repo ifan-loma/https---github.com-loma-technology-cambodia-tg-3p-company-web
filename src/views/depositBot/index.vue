@@ -10,10 +10,6 @@
     const { loading: instructionLoading, setLoading: setInstructionLoading } = useLoading();
     const { loading: menuLoading, setLoading: setMenuLoading } = useLoading();
 
-    defineOptions({
-        name: 'depositBot',
-    });
-
     const { t } = useI18n();
     const type = ref(0);
     const name = ref('');
