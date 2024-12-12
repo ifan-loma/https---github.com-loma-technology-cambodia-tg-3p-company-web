@@ -1,11 +1,15 @@
 <script lang="tsx" setup>
     import { queryPayerConfig, queryPayerList, updatePayerStatus } from '@/api';
-    import { TheIcon } from '@/components/custom/index';
-    import { useList, usePayerList } from '@/hooks';
-    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
-    import DepositandWithdrawal from './component/DepositandWithdrawal/index.vue';
-    import payerConfigModel from './component/payerConfig/index.vue';
+import { TheIcon } from '@/components/custom/index';
+import { useList, usePayerList } from '@/hooks';
+import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+import DepositandWithdrawal from './component/DepositandWithdrawal/index.vue';
+import payerConfigModel from './component/payerConfig/index.vue';
 
+
+    defineOptions({
+        name:'payerList'
+    })
     const { t } = useI18n();
 
     const { payerList } = usePayerList();
@@ -34,16 +38,6 @@
         let type = '';
         type = row.isEnabled ? 'error' : 'success';
         content = row.isEnabled ? t('are_you_sure') + '?' : t('are_you') + '?';
-        // let isEnabled = false;
-        // if (paymentType === 2) {
-        //     content = row.withdrawalStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
-        //     type = row.withdrawalStatus ? 'error' : 'success';
-        //     isEnabled = row.withdrawalStatus ? false : true;
-        // } else {
-        //     content = row.depositStatus ? t('are_you_sure') + '?' : t('are_you') + '?';
-        //     type = row.depositStatus ? 'error' : 'success';
-        //     isEnabled = row.depositStatus ? false : true;
-        // }
 
         const dialog = window.$dialog?.[type]({
             title: t('tip'),
@@ -67,12 +61,6 @@
             },
         }) as DialogReactive;
     };
-
-    // const PAYMENTTYPE = ref({
-    //     1: t('deposit_'),
-    //     2: t('withdrawal'),
-    //     3: t('deposit_and'),
-    // });
 
     const columns: DataTableColumns<Request_API.Payer> = [
         {
@@ -125,44 +113,6 @@
                 );
             },
         },
-        // {
-        //     title: t('supported_types'),
-        //     key: 'paymentType',
-        //     align: 'center',
-        //     render(row: any) {
-        //         return PAYMENTTYPE.value[row.paymentType];
-        //     },
-        // },
-        // {
-        //     title: t('deposit_status'),
-        //     key: 'depositStatus',
-        //     align: 'center',
-        //     width: 140,
-        //     render(row) {
-        //         return (
-        //             <NSpace justify="center">
-        //                 <NSwitch value={!!row.depositStatus} onUpdateValue={() => handleStatus(row, 1)}>
-        //                     {{ checked: () => t('enable'), unchecked: () => t('disable') }}
-        //                 </NSwitch>
-        //             </NSpace>
-        //         );
-        //     },
-        // },
-        // {
-        //     title: t('withdrawal_status'),
-        //     key: 'withdrawalStatus',
-        //     align: 'center',
-        //     width: 140,
-        //     render(row) {
-        //         return (
-        //             <NSpace justify="center">
-        //                 <NSwitch value={!!row.withdrawalStatus} onUpdateValue={() => handleStatus(row, 2)}>
-        //                     {{ checked: () => t('enable'), unchecked: () => t('disable') }}
-        //                 </NSwitch>
-        //             </NSpace>
-        //         );
-        //     },
-        // },
         {
             title: t('configuration'),
             key: 'smsChannels',

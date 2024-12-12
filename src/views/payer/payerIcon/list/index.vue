@@ -4,6 +4,10 @@
     import { useList } from '@/hooks';
     import { NAvatar, NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import editModal from './components/editModal/index.vue';
+    defineOptions({
+        name: 'payerIcon',
+    });
+
     const { t } = useI18n();
 
     const params = ref({});

@@ -6,6 +6,10 @@
     import { NAvatar, NButton, NSpace, NSwitch, type DialogReactive } from 'naive-ui';
     import { addEditModal } from './components';
 
+    defineOptions({
+        name: 'bankList',
+    });
+
     const { hasPermission } = usePermission();
 
     const { t } = useI18n();

@@ -13,6 +13,10 @@
     import { NButton, NSpace, NSwitch, NTag, type DataTableColumns, type DialogReactive } from 'naive-ui';
     import { addEditModal, resetPasswordModal } from './components';
 
+    defineOptions({
+        name: 'user',
+    });
+
     const { t } = useI18n();
 
     const accountStatus = [

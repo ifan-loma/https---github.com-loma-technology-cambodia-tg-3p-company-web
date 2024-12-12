@@ -2,6 +2,10 @@
     import { useAcitvityList } from '@/hooks';
     import { competitions, firstDeposit, freeRegister, inviteFriends, recharge, redEnvelopeRain, turnover, wheelofFortune } from './components';
 
+    defineOptions({
+        name: 'activityRecord',
+    });
+
     const { acitvitiesList } = useAcitvityList();
 
     const activeComponet = ref(8);
