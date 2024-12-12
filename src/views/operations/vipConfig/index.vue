@@ -4,9 +4,6 @@
     import { DialogReactive, FormInst, NButton, NInput, NInputNumber, NSpace, NSwitch } from 'naive-ui';
     import TheIcon from '~/src/components/custom/TheIcon.vue';
 
-    defineOptions({
-        name: 'vipConfig',
-    });
     const { t } = useI18n();
     const formRef = ref<FormInst | null>(null);
     const loading = ref(false); //表格LOADING

@@ -5,10 +5,6 @@
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { bindModel } from './components';
 
-    defineOptions({
-        name: 'gameConfig',
-    });
-
     const { t } = useI18n();
     const bindShow = ref(false);
 

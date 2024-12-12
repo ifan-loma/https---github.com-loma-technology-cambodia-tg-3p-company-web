@@ -20,9 +20,6 @@
     import { SmsConfigModel, detailsModal, editModal, subMerchantList, userInfo } from './components';
 
     const { t } = useI18n();
-    defineOptions({
-        name: 'merchartList',
-    });
     const { hasPermission } = usePermission();
     const { merchantList, setMerchantsList } = useMerchantsList();
     const { payerList } = usePayerList();

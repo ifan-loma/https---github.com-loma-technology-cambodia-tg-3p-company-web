@@ -1,14 +1,10 @@
 <script lang="tsx" setup>
     import { deletePromotionalLink, queryPromotionLinkList } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useClipboard, useList } from '@/hooks';
-import { useQRCode } from '@vueuse/integrations/useQRCode';
-import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
-import createInviteLink from './createInviteLink/index.vue';
-
-    defineOptions({
-        name: 'promotion',
-    });
+    import { TheIcon } from '@/components/custom';
+    import { useClipboard, useList } from '@/hooks';
+    import { useQRCode } from '@vueuse/integrations/useQRCode';
+    import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
+    import createInviteLink from './createInviteLink/index.vue';
     const { t } = useI18n();
     const { copy } = useClipboard();
     const params = ref({

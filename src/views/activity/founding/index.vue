@@ -14,10 +14,6 @@
 
     import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
 
-    defineOptions({
-        name: 'founding',
-    });
-
     const { acitvitiesList } = useAcitvityList();
     const { languageList } = useLangLabel();
 

@@ -6,9 +6,6 @@
     import founding from '../founding/index.vue';
 
     import usePermission from '@/hooks/usePermission';
-    defineOptions({
-        name: 'activityList',
-    });
 
     const { hasPermission } = usePermission();
     const { acitvitiesList } = useAcitvityList();
