@@ -12,6 +12,10 @@
 
     import { useAcitvityList } from '@/hooks';
 
+    defineOptions({
+        name: 'activityStatistics',
+    });
+
     const { acitvitiesList } = useAcitvityList();
     const activeComponet = ref(8);
 

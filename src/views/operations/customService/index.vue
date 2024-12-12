@@ -5,6 +5,10 @@
     import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
+    defineOptions({
+        name: 'customService',
+    });
+
     const { t } = useI18n();
 
     const status = [

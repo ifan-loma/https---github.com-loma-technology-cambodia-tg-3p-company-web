@@ -208,6 +208,10 @@ export default function useList<T, k, U = any>({
         }
     });
 
+    onActivated(() => {
+        getData();
+    });
+
     return {
         range,
         dataList,

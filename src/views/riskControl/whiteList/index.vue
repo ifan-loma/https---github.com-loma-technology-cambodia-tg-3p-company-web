@@ -5,6 +5,10 @@
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
+    defineOptions({
+        name: 'whiteList',
+    });
+
     const { t } = useI18n();
 
     const params = ref({
