@@ -23,10 +23,6 @@
         upDownPoints,
     } from './components';
 
-    defineOptions({
-        name: 'memberList',
-    });
-
     const { t } = useI18n();
 
     const ACCOUNTSTATUS = [

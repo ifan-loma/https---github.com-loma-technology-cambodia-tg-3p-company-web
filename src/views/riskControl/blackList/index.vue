@@ -6,9 +6,6 @@
     import { addEditModal } from './components';
     const { t } = useI18n();
 
-    defineOptions({
-        name: 'blackList',
-    });
     const params = ref({
         pageNum: 1,
         pageSize: 20,

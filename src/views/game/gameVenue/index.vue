@@ -6,10 +6,6 @@
     import Details from './components/details.vue';
     import Edit from './components/edit.vue';
 
-    defineOptions({
-        name: 'gameVenue',
-    });
-
     const { t, locale } = useI18n();
 
     const params = ref<any>({

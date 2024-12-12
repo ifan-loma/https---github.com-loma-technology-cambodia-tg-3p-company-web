@@ -5,10 +5,6 @@
     import { NAvatar, NButton, NSpace } from 'naive-ui';
     import { addEditModal } from './components';
 
-    defineOptions({
-        name: 'walletAddress',
-    });
-
     const { t } = useI18n();
 
     const params = ref({

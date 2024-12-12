@@ -5,10 +5,6 @@
     import { DialogReactive, NButton, NSpace, NSwitch, NTag, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
-    defineOptions({
-        name: 'advertise',
-    });
-
     const { t } = useI18n();
     const { gameVenueList } = useAllGameVenueList();
 

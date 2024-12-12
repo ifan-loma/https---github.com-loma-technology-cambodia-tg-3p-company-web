@@ -1,12 +1,15 @@
+<script lang="tsx">
+    export default {
+        name: 'userDevice',
+    };
+</script>
 <script lang="tsx" setup>
     import { getfindAllContact, getfindAllUserDevices } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { addressBook } from './component';
-    defineOptions({
-        name: 'userDeviceLog',
-    });
+
     const { t } = useI18n();
 
     const params = ref<Request_API.userDeviceLogParams>({
