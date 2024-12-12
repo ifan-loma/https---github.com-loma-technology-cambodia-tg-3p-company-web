@@ -196,6 +196,7 @@
             title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('updater'),
