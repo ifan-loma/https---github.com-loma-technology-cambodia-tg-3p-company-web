@@ -201,7 +201,7 @@ export default function useList<T, k, U = any>({
         getData();
     };
 
-    onActivated(() => {
+    onMounted(() => {
         if (isInit) {
             initHandleEvent();
             getData();
