@@ -113,6 +113,16 @@
             },
         },
         {
+            title: t('Remittant'),
+            key: 'remitterName',
+            align: 'center',
+        },
+        {
+            title: t('bank_name'),
+            key: 'bankName',
+            align: 'center',
+        },
+        {
             title: t('status'),
             key: 'orderStatus',
             align: 'center',
@@ -158,16 +168,7 @@
             key: 'codingRatio',
             align: 'center',
         },
-        {
-            title: t('Remittant'),
-            key: 'remitterName',
-            align: 'center',
-        },
-        {
-            title: t('bank_name'),
-            key: 'bankName',
-            align: 'center',
-        },
+
         {
             title: t('Whether_to_deposit_first'),
             key: 'isFirst',
