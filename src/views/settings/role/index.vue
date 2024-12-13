@@ -6,6 +6,10 @@
     import { useList } from '@/hooks';
     import { addEditModal } from './components';
 
+    defineOptions({
+        name: 'role',
+    });
+
     const { t } = useI18n();
 
     const params = ref<Partial<Request_API.roleResultParams>>({

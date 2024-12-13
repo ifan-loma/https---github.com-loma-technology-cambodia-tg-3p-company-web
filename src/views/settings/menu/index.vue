@@ -6,6 +6,10 @@
     import { NButton, NSpace, NTag, type DataTableColumns } from 'naive-ui';
     import { addEditModal } from './components';
 
+    defineOptions({
+        name: 'menu',
+    });
+
     const { t } = useI18n();
 
     const STATUS_OPTIONS = [

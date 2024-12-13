@@ -4,6 +4,9 @@
     import { NButton, NSpace, type DataTableColumns } from 'naive-ui';
     import { useList } from '~/src/hooks';
 
+    defineOptions({
+        name: 'smsCode',
+    });
     const { t } = useI18n();
 
     const params = ref<any>({
