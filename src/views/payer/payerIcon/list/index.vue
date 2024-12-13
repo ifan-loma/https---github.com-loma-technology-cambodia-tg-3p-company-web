@@ -12,7 +12,7 @@
 
     const params = ref({});
 
-    const { dataList, tableLoading, pagination, getData, curItemdetail, handleMap } = useList({
+    const { dataList, tableLoading, getData, curItemdetail, handleMap } = useList({
         params,
         queryMethod: queryPayerIconList,
         handleOptions: [
@@ -126,7 +126,7 @@
                 {{ $t('add') }}
             </n-button>
         </n-space>
-        <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
+        <CustomdataTable :loading="tableLoading" :columns="columns" :data="dataList" />
         <editModal v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>
