@@ -267,6 +267,7 @@
             return {
                 label: item.gameVenueName,
                 value: item.gameVenueId,
+                status: item.isEnabled,
             };
         });
     });

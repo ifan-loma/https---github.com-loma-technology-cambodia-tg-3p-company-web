@@ -1210,7 +1210,7 @@
   "after_disabling": "After being disabled, the bank cannot be used (maintenance status)",
   "after_disabling,_this": "After being disabled, the bank card cannot be used (maintenance status)",
   "after_operation": "After operation",
-  "agent": "acting",
+  "agent": "Agent",
   "agent_account": "Agent account",
   "agent_affiliation": "Agency Attribution",
   "agent_commission": "Agent rebate ratio",

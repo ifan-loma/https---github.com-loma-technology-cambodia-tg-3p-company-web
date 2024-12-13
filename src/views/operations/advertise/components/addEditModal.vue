@@ -145,6 +145,7 @@
         params.value.redirectUrl = '';
         if (val === 1) {
             optionList.value = props.gameVenueList;
+            optionList.value = optionList.value.filter(v => v.status.toString() === '0');
             params.value.redirectUrl = optionList.value[0].value;
         } else if (val === 2) {
             setLoading(true);
@@ -154,6 +155,8 @@
                 optionList.value.forEach((item: any) => {
                     item.activeName = item.activityNames?.find((i: any) => i.language === locale.value).detail;
                 });
+                optionList.value = optionList.value.filter(v => v.status.toString() === '1' || v.status.toString() === '2');
+
                 params.value.redirectUrl = optionList.value[0].activeId;
             } finally {
                 setLoading(false);
