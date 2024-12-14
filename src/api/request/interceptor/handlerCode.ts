@@ -1,9 +1,12 @@
 import { i18n } from '@/locales';
 import { useUserStore } from '@/store';
 import type { AxiosError, AxiosResponse } from 'axios';
+
 import type { RequestConfig } from '~/types/axios';
 import type { responseType } from '../index';
 type ResponseConfig = Omit<AxiosResponse, 'config'> & { config: RequestConfig };
+
+import { toFiveZeroZero, toFourZeroThree, toLogin } from '@/utils';
 
 let userStore: ReturnType<typeof useUserStore>;
 
@@ -35,7 +38,6 @@ const handleCode = {
                     if (window.$dialog) {
                         window.$dialog.destroyAll();
                     }
-
                     window.$message?.error((i18n.global as any).t('login_expired'));
                     userStore.logout();
                 } else {
@@ -53,13 +55,17 @@ const handleCode = {
                 if (window.$dialog) {
                     window.$dialog.destroyAll();
                 }
-
                 window.$message?.error((i18n.global as any).t('login_expired'));
                 userStore.logout();
+                toLogin();
             } else if (error.response?.status === 502) {
                 const responseData = response?.data;
                 const textData = await new Response(responseData as unknown as Blob).text();
                 window.$message?.error(JSON.parse(textData).message || message);
+            } else if (error.response?.status === 403) {
+                toFourZeroThree();
+            } else if (error.response?.status === 500) {
+                toFiveZeroZero();
             } else {
                 !noNeedTip && window.$message?.error(response?.data.message || message);
             }

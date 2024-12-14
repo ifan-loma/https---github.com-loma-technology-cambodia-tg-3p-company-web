@@ -1505,5 +1505,7 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "지급인 이름은 비워둘 수 없습니다.",
   "add_payment_provider_icon": "결제 제공업체 아이콘이 추가되었습니다.",
   "domain_address": "도메인 이름 주소",
-  "edit_payment_provider_icon": "지불인 아이콘 수정"
+  "edit_payment_provider_icon": "지불인 아이콘 수정",
+  "Sorry_you_don_t_have_permission_to_access_this_page": "죄송합니다. 이 페이지에 액세스할 수 있는 권한이 없습니다.",
+  "Sorry_there_was_a_server_error": "죄송합니다. 서버 오류가 발생했습니다."
 }

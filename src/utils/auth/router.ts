@@ -14,3 +14,15 @@ export function toFourZeroFour() {
         path: '/404',
     });
 }
+
+export function toFiveZeroZero() {
+    router.replace({
+        path: '/500',
+    });
+}
+
+export function toFourZeroThree() {
+    router.replace({
+        path: '/403',
+    });
+}

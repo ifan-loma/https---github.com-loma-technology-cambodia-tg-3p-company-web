@@ -1505,5 +1505,7 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "Nama pembayar tidak boleh kosong",
   "add_payment_provider_icon": "Menambahkan ikon pembekal pembayaran",
   "domain_address": "Alamat nama domain",
-  "edit_payment_provider_icon": "Edit ikon pembayar"
+  "edit_payment_provider_icon": "Edit ikon pembayar",
+  "Sorry_you_don_t_have_permission_to_access_this_page": "Maaf, anda tiada kebenaran untuk mengakses halaman ini",
+  "Sorry_there_was_a_server_error": "Maaf, terdapat ralat pelayan"
 }
