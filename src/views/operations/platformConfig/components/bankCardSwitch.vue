@@ -10,11 +10,9 @@
     interface Emits {
         (e: 'getData'): void;
     }
-
     const PARAMS = {
         bankAccountVerificationSwitch: false,
     };
-
     const { t } = useI18n();
     const props = defineProps<Props>();
     const emit = defineEmits<Emits>();
@@ -54,7 +52,7 @@
             <p class="color-#ef9f1d">{{ $t('friendly_reminder:_if') }}</p>
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('bank_card_account')">
-                    <n-switch :checked-value="false" :unchecked-value="true" v-model:value="params.bankAccountVerificationSwitch" />
+                    <n-switch v-model:value="params.bankAccountVerificationSwitch" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'bankCardSwitch'">
