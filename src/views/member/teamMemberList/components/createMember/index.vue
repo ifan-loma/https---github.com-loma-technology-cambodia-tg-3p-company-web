@@ -28,7 +28,7 @@
         memberAccount: '',
         phoneCode: null, //手机区号 (Phone Area Code)
         phoneNumber: null, //手机号 (Phone Number)
-        userRebateRate: 0,
+        userRebateRate: null,
         recommender: '', //推荐人账号 (Renren proxy account (superior member account))
     };
 
@@ -108,7 +108,7 @@
                 agentId: props.curItemdetail.agentId,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
-                userRebateRate: props.curItemdetail.userRebateRate ?? 0,
+                userRebateRate: props.curItemdetail.userRebateRate ?? null,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
@@ -118,7 +118,7 @@
                 memberAccount: '',
                 phoneCode: null, //手机区号 (Phone Area Code)
                 phoneNumber: null, //手机号 (Phone Number)
-                userRebateRate: 0,
+                userRebateRate: null,
                 recommender: '', //推荐人账号 (Renren proxy account (superior member account))
             };
         }
