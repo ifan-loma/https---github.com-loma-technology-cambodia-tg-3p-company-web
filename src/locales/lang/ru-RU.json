@@ -21,7 +21,6 @@
   "Brief_description": "краткое описание",
   "Button_name": "Название кнопки",
   "CMS_approval": "Одобрение CMS",
-  "CMS_approval_configuration": "Конфигурация одобрения cms (включить не отправлять CMS)",
   "Cannot_include_duplicate_instructions": "Не может содержать повторяющиеся инструкции",
   "Cannot_select_the_field_name_continuously": "Имена полей не могут быть выбраны последовательно",
   "Cant_be_empty": "не может быть пустым",
@@ -1506,6 +1505,10 @@
   "add_payment_provider_icon": "Добавлен значок платежной системы.",
   "domain_address": "Адрес доменного имени",
   "edit_payment_provider_icon": "Изменить значок плательщика",
+<<<<<<< HEAD
   "Sorry_you_don_t_have_permission_to_access_this_page": "Извините, у вас нет разрешения на доступ к этой странице",
   "Sorry_there_was_a_server_error": "Извините, произошла ошибка сервера"
+=======
+  "CMS_approval_configuration": "конфигурация одобрения cms (включить отправку CMS)"
+>>>>>>> 081a8a1754fc63d84e1b2efe83088470246ab628
 }

@@ -21,7 +21,6 @@
   "Brief_description": "簡単な説明",
   "Button_name": "ボタン名",
   "CMS_approval": "CMSの承認",
-  "CMS_approval_configuration": "cms承認設定（CMSを送信しないようにする）",
   "Cannot_include_duplicate_instructions": "重複した命令を含めることはできません",
   "Cannot_select_the_field_name_continuously": "フィールド名を連続して選択することはできません",
   "Cant_be_empty": "空にすることはできません",
@@ -1506,6 +1505,10 @@
   "add_payment_provider_icon": "決済プロバイダーのアイコンを追加しました",
   "domain_address": "ドメイン名アドレス",
   "edit_payment_provider_icon": "支払者アイコンを編集",
+<<<<<<< HEAD
   "Sorry_you_don_t_have_permission_to_access_this_page": "申し訳ありませんが、このページにアクセスする権限がありません",
   "Sorry_there_was_a_server_error": "申し訳ありませんが、サーバーエラーが発生しました"
+=======
+  "CMS_approval_configuration": "cms 承認設定 (CMS の送信を有効にする)"
+>>>>>>> 081a8a1754fc63d84e1b2efe83088470246ab628
 }

@@ -21,7 +21,6 @@
   "Brief_description": "간단한 설명",
   "Button_name": "버튼 이름",
   "CMS_approval": "CMS 승인",
-  "CMS_approval_configuration": "cms 승인 구성 (CMS를 보내지 않도록 활성화)",
   "Cannot_include_duplicate_instructions": "중복된 지침을 포함할 수 없습니다.",
   "Cannot_select_the_field_name_continuously": "필드 이름은 연속적으로 선택할 수 없습니다.",
   "Cant_be_empty": "비워둘 수 없습니다.",
@@ -1506,6 +1505,10 @@
   "add_payment_provider_icon": "결제 제공업체 아이콘이 추가되었습니다.",
   "domain_address": "도메인 이름 주소",
   "edit_payment_provider_icon": "지불인 아이콘 수정",
+<<<<<<< HEAD
   "Sorry_you_don_t_have_permission_to_access_this_page": "죄송합니다. 이 페이지에 액세스할 수 있는 권한이 없습니다.",
   "Sorry_there_was_a_server_error": "죄송합니다. 서버 오류가 발생했습니다."
+=======
+  "CMS_approval_configuration": "cms 승인 구성(CMS 전송 활성화)"
+>>>>>>> 081a8a1754fc63d84e1b2efe83088470246ab628
 }

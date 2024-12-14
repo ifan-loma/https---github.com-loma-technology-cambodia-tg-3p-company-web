@@ -21,7 +21,6 @@
   "Brief_description": "penerangan ringkas",
   "Button_name": "Nama butang",
   "CMS_approval": "Kelulusan CMS",
-  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan untuk tidak menghantar CMS)",
   "Cannot_include_duplicate_instructions": "Tidak boleh mengandungi arahan pendua",
   "Cannot_select_the_field_name_continuously": "Nama medan tidak boleh dipilih berturut-turut",
   "Cant_be_empty": "tidak boleh kosong",
@@ -1506,6 +1505,10 @@
   "add_payment_provider_icon": "Menambahkan ikon pembekal pembayaran",
   "domain_address": "Alamat nama domain",
   "edit_payment_provider_icon": "Edit ikon pembayar",
+<<<<<<< HEAD
   "Sorry_you_don_t_have_permission_to_access_this_page": "Maaf, anda tiada kebenaran untuk mengakses halaman ini",
   "Sorry_there_was_a_server_error": "Maaf, terdapat ralat pelayan"
+=======
+  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan penghantaran CMS)"
+>>>>>>> 081a8a1754fc63d84e1b2efe83088470246ab628
 }

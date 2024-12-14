@@ -21,7 +21,6 @@
   "Brief_description": "maikling paglalarawan",
   "Button_name": "Pangalan ng button",
   "CMS_approval": "Pag-apruba ng CMS",
-  "CMS_approval_configuration": "cms approval configuration (paganahin ang hindi magpadala ng CMS)",
   "Cannot_include_duplicate_instructions": "Hindi maaaring maglaman ng mga duplicate na tagubilin",
   "Cannot_select_the_field_name_continuously": "Hindi maaaring magkasunod na piliin ang mga pangalan ng field",
   "Cant_be_empty": "hindi maaaring walang laman",
@@ -1506,6 +1505,10 @@
   "add_payment_provider_icon": "Idinagdag na icon ng provider ng pagbabayad",
   "domain_address": "Address ng domain name",
   "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad",
+<<<<<<< HEAD
   "Sorry_you_don_t_have_permission_to_access_this_page": "Paumanhin, wala kang pahintulot na i-access ang pahinang ito",
   "Sorry_there_was_a_server_error": "Paumanhin, nagkaroon ng error sa server"
+=======
+  "CMS_approval_configuration": "cms approval configuration (paganahin ang pagpapadala ng CMS)"
+>>>>>>> 081a8a1754fc63d84e1b2efe83088470246ab628
 }
