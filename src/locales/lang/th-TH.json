@@ -1505,5 +1505,7 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "ชื่อผู้ชำระเงินต้องไม่เว้นว่าง",
   "add_payment_provider_icon": "เพิ่มไอคอนผู้ให้บริการชำระเงิน",
   "domain_address": "ที่อยู่ชื่อโดเมน",
-  "edit_payment_provider_icon": "แก้ไขไอคอนผู้ชำระเงิน"
+  "edit_payment_provider_icon": "แก้ไขไอคอนผู้ชำระเงิน",
+  "Sorry_you_don_t_have_permission_to_access_this_page": "ขออภัย คุณไม่ได้รับอนุญาตให้เข้าถึงหน้านี้",
+  "Sorry_there_was_a_server_error": "ขออภัย มีข้อผิดพลาดของเซิร์ฟเวอร์"
 }

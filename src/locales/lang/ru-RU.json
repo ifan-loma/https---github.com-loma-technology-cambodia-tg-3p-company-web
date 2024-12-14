@@ -1505,5 +1505,7 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "Имя плательщика не может быть пустым.",
   "add_payment_provider_icon": "Добавлен значок платежной системы.",
   "domain_address": "Адрес доменного имени",
-  "edit_payment_provider_icon": "Изменить значок плательщика"
+  "edit_payment_provider_icon": "Изменить значок плательщика",
+  "Sorry_you_don_t_have_permission_to_access_this_page": "Извините, у вас нет разрешения на доступ к этой странице",
+  "Sorry_there_was_a_server_error": "Извините, произошла ошибка сервера"
 }
