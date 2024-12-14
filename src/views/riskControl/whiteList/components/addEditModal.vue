@@ -76,7 +76,7 @@
                 <n-select v-model:value="params.userType" :options="usertypeoptions" />
             </n-form-item>
             <n-form-item :label="$t('merchant_name')" label-placement="left" path="merchantId" v-if="params.userType === 2">
-                <n-select v-model:value="params.merchantId" :options="merchantList" label-field="merchantName" value-field="id" />
+                <n-select v-model:value="params.merchantId" filterable :options="merchantList" label-field="merchantName" value-field="id" />
             </n-form-item>
             <n-form-item label="IP" :required="true" path="ip">
                 <CustomInput v-model:value="params.ip" :placeholder="$t('please_enter_ip')" />
