@@ -21,6 +21,7 @@
     "Brief_description": "ការពិពណ៌នាខ្លី",
     "Button_name": "ឈ្មោះប៊ូតុង",
     "CMS_approval": "ការអនុម័ត CMS",
+    "CMS_approval_configuration": "ការកំណត់រចនាសម្ព័ន្ធការអនុម័ត cms (បើកមិនឱ្យផ្ញើ CMS)",
     "Cannot_include_duplicate_instructions": "មិនអាចមានការណែនាំស្ទួនបានទេ។",
     "Cannot_select_the_field_name_continuously": "ឈ្មោះវាលមិនអាចជ្រើសរើសជាប់គ្នាបានទេ។",
     "Cant_be_empty": "មិនអាចទទេបានទេ។",
@@ -1504,5 +1505,7 @@
     "The_name_of_the_payment_dealer_cannot_be_empty": "ឈ្មោះអ្នកបង់ប្រាក់មិនអាចទទេបានទេ។",
     "add_payment_provider_icon": "បានបន្ថែមរូបតំណាងអ្នកផ្តល់ការបង់ប្រាក់",
     "domain_address": "អាសយដ្ឋានឈ្មោះដែន",
-    "edit_payment_provider_icon": "កែសម្រួលរូបតំណាងអ្នកបង់ប្រាក់"
+    "edit_payment_provider_icon": "កែសម្រួលរូបតំណាងអ្នកបង់ប្រាក់",
+    "Sorry_you_don_t_have_permission_to_access_this_page": "សូមអភ័យទោស អ្នកមិនមានសិទ្ធិចូលប្រើទំព័រនេះទេ។",
+    "Sorry_there_was_a_server_error": "សូមអភ័យទោស មានកំហុសម៉ាស៊ីនមេ"
 }

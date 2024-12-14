@@ -21,6 +21,7 @@
     "Brief_description": "mô tả ngắn",
     "Button_name": "Tên nút",
     "CMS_approval": "Phê duyệt CMS",
+    "CMS_approval_configuration": "cấu hình phê duyệt cms (cho phép không gửi CMS)",
     "Cannot_include_duplicate_instructions": "Không thể chứa các hướng dẫn trùng lặp",
     "Cannot_select_the_field_name_continuously": "Tên trường không thể được chọn liên tiếp",
     "Cant_be_empty": "không thể trống",
@@ -1504,5 +1505,7 @@
     "add_payment_provider_icon": "Đã thêm biểu tượng nhà cung cấp thanh toán",
     "domain_address": "Địa chỉ tên miền",
     "edit_payment_provider_icon": "Chỉnh sửa biểu tượng người trả tiền",
-    "支付商展示图标": "Biểu tượng hiển thị người thanh toán"
+    "支付商展示图标": "Biểu tượng hiển thị người thanh toán",
+    "Sorry_you_don_t_have_permission_to_access_this_page": "Xin lỗi, bạn không có quyền truy cập trang này",
+    "Sorry_there_was_a_server_error": "Xin lỗi, đã xảy ra lỗi máy chủ"
 }

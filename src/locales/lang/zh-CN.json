@@ -1409,7 +1409,7 @@
     "Total_amount_of_membership_settlement_company_all_income_expenditure_three_way_game_platform_cost_three_party_game_activity_costs": "直属会员结算总额 = 公司所有收入－支出(三方游戏平台费用，三方游戏活动费用)",
     "today_gross_profit_1": "毛利",
     "CMS_approval": "CMS审批",
-    "CMS_approval_configuration": "cms审批配置(开启发送CMS)",
+    "CMS_approval_configuration": "cms审批配置(开启不发送CMS)",
     "Unapproved": "待审批",
     "Rejected": "已拒绝",
     "Passed": "已通过",
@@ -1505,5 +1505,7 @@
     "Payment_coding_cannot_be_empty": "支付商编码不能为空",
     "Payment_icons_cannot_be_empty": "支付商图标不能为空",
     "Payment_icon": "支付商图标",
-    "Business_type": "业务类型"
+    "Business_type": "业务类型",
+    "Sorry_you_don_t_have_permission_to_access_this_page": "抱歉，你无权访问该页面",
+    "Sorry_there_was_a_server_error": "抱歉，服务器出错了"
 }

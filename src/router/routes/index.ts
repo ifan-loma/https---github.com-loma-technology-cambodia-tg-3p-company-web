@@ -11,6 +11,24 @@ export const basicRoutes: RoutesType = [
         },
     },
     {
+        name: '403',
+        path: '/403',
+        component: () => import('@/views/error-page/403.vue'),
+        isHidden: true,
+        meta: {
+            title: '403',
+        },
+    },
+    {
+        name: '500',
+        path: '/500',
+        component: () => import('@/views/error-page/500.vue'),
+        isHidden: true,
+        meta: {
+            title: '500',
+        },
+    },
+    {
         name: 'Login',
         path: '/login',
         component: () => import('@/views/login/index.vue'),
