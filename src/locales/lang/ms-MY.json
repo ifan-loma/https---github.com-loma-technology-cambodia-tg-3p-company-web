@@ -21,7 +21,6 @@
   "Brief_description": "penerangan ringkas",
   "Button_name": "Nama butang",
   "CMS_approval": "Kelulusan CMS",
-  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan untuk tidak menghantar CMS)",
   "Cannot_include_duplicate_instructions": "Tidak boleh mengandungi arahan pendua",
   "Cannot_select_the_field_name_continuously": "Nama medan tidak boleh dipilih berturut-turut",
   "Cant_be_empty": "tidak boleh kosong",
@@ -1505,5 +1504,6 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "Nama pembayar tidak boleh kosong",
   "add_payment_provider_icon": "Menambahkan ikon pembekal pembayaran",
   "domain_address": "Alamat nama domain",
-  "edit_payment_provider_icon": "Edit ikon pembayar"
+  "edit_payment_provider_icon": "Edit ikon pembayar",
+  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan penghantaran CMS)"
 }

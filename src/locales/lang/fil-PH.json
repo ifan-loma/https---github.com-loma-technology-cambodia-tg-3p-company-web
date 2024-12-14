@@ -21,7 +21,6 @@
   "Brief_description": "maikling paglalarawan",
   "Button_name": "Pangalan ng button",
   "CMS_approval": "Pag-apruba ng CMS",
-  "CMS_approval_configuration": "cms approval configuration (paganahin ang hindi magpadala ng CMS)",
   "Cannot_include_duplicate_instructions": "Hindi maaaring maglaman ng mga duplicate na tagubilin",
   "Cannot_select_the_field_name_continuously": "Hindi maaaring magkasunod na piliin ang mga pangalan ng field",
   "Cant_be_empty": "hindi maaaring walang laman",
@@ -1505,5 +1504,6 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "Hindi maaaring walang laman ang pangalan ng nagbabayad",
   "add_payment_provider_icon": "Idinagdag na icon ng provider ng pagbabayad",
   "domain_address": "Address ng domain name",
-  "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad"
+  "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad",
+  "CMS_approval_configuration": "cms approval configuration (paganahin ang pagpapadala ng CMS)"
 }
