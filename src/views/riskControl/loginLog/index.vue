@@ -39,11 +39,20 @@
         exportMethod: loginLogListExport,
     });
 
-    const USERTYPE = ref({
-        2: t('merchant'),
-        6: t('agent'),
-        7: t('member'),
-    });
+    const USERTYPE = [
+        {
+            label: t('merchant'),
+            value: 2,
+        },
+        {
+            label: t('agent'),
+            value: 6,
+        },
+        {
+            label: t('member'),
+            value: 7,
+        },
+    ];
 
     const columns: DataTableColumns = [
         {
@@ -64,7 +73,7 @@
             align: 'center',
             width: 160,
             render(row: any) {
-                return USERTYPE.value[row.userType];
+                return USERTYPE.filter((v: any) => v.value === row.userType)[0].label;
             },
         },
         {
@@ -144,6 +153,9 @@
             </n-form-item>
             <n-form-item :label="$t('login_ip')" label-placement="left" :show-feedback="false">
                 <CustomInput v-model:value="params.ipAddress" :placeholder="$t('login_ip')" />
+            </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('usertype')">
+                <n-select v-model:value="params.userType" :options="USERTYPE" class="w-160" />
             </n-form-item>
             <n-form-item :label="$t('login_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
