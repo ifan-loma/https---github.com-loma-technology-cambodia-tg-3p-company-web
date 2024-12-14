@@ -60,7 +60,7 @@
             </h1>
             <CustomForm ref="formRef" :model="params">
                 <n-form-item :label="$t('CMS_approval')">
-                    <n-switch v-model:value="params.isCms" />
+                    <n-switch :checked-value="false" :unchecked-value="true" v-model:value="params.isCms" />
                 </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="postData" :loading="loading" v-auth="'allSwitch'">
