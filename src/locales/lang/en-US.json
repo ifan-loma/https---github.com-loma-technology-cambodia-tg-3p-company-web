@@ -21,7 +21,6 @@
   "Brief_description": "short description",
   "Button_name": "Button name",
   "CMS_approval": "CMS Approval",
-  "CMS_approval_configuration": "cms approval configuration (enable not to send CMS)",
   "Cannot_include_duplicate_instructions": "Cannot contain duplicate instructions",
   "Cannot_select_the_field_name_continuously": "Field names cannot be selected consecutively",
   "Cant_be_empty": "cannot be empty",
@@ -1505,5 +1504,6 @@
   "The_name_of_the_payment_dealer_cannot_be_empty": "Payer name cannot be empty",
   "add_payment_provider_icon": "Added payment provider icon",
   "domain_address": "Domain name address",
-  "edit_payment_provider_icon": "Edit payer icon"
+  "edit_payment_provider_icon": "Edit payer icon",
+  "CMS_approval_configuration": "cms approval configuration (enable sending CMS)"
 }
