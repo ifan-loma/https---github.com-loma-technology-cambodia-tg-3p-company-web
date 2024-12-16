@@ -33,6 +33,9 @@ const handlerRequestHeader = {
                 config.headers['accept-language'] = langStore.getLanguage || getLocal('language');
                 config.headers.Encryption = config.encrypt ? 'Y' : '';
             }
+            // if (config.headers?.authorization) {
+            //     userStore.openWebSocket(userStore.getJWT);
+            // }
 
             return config;
         },

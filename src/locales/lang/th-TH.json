@@ -1507,5 +1507,11 @@
   "edit_payment_provider_icon": "แก้ไขไอคอนผู้ชำระเงิน",
   "Sorry_you_don_t_have_permission_to_access_this_page": "ขออภัย คุณไม่ได้รับอนุญาตให้เข้าถึงหน้านี้",
   "Sorry_there_was_a_server_error": "ขออภัย มีข้อผิดพลาดของเซิร์ฟเวอร์",
-  "CMS_approval_configuration": "การกำหนดค่าการอนุมัติ cms (เปิดใช้งานการส่ง CMS)"
+  "CMS_approval_configuration": "การกำหนดค่าการอนุมัติ cms (เปิดใช้งานการส่ง CMS)",
+  "recharge_order": "สั่งเติมเงิน",
+  "Withdrawal_Order": "ถอนคำสั่ง",
+  "Abnormal_orders": "คำสั่งที่ผิดปกติ",
+  "You_have_a_new_recharge_review_order": "คุณมีใบสั่งตรวจสอบการเติมเงินใหม่",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "คุณมีคำสั่งถอนเงินใหม่ที่กำลังรอการตรวจสอบ",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "คุณมีคำสั่งซื้อที่ผิดปกติใหม่ที่รอการตรวจสอบ"
 }

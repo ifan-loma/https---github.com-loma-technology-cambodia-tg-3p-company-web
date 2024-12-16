@@ -1507,5 +1507,11 @@
   "domain_address": "網域地址",
   "edit_payment_provider_icon": "編輯支付商圖標",
   "Sorry_there_was_a_server_error": "抱歉，伺服器出錯了",
-  "Sorry_you_don_t_have_permission_to_access_this_page": "抱歉，你沒有權限造訪該頁面"
+  "Sorry_you_don_t_have_permission_to_access_this_page": "抱歉，你沒有權限造訪該頁面",
+  "recharge_order": "儲值訂單",
+  "Withdrawal_Order": "提現訂單",
+  "Abnormal_orders": "異常訂單",
+  "You_have_a_new_recharge_review_order": "你有新的儲值審核訂單",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "你有新的提現待審核訂單",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "你有新的異常待審核訂單"
 }

@@ -1,10 +1,8 @@
+import { getlogOut, post2FALogin, postpreLogin, queryMerchartInfo } from '@/api';
+import { resetRouter } from '@/router';
 import { usePermissionStore, useTabStore } from '@/store';
 import { getToken, removeToken, setToken, toLogin } from '@/utils';
 import { defineStore } from 'pinia';
-
-import { resetRouter } from '@/router';
-
-import { getlogOut, post2FALogin, postpreLogin, queryMerchartInfo } from '@/api';
 
 const TOKEN_TYPE = 'Bearer';
 
