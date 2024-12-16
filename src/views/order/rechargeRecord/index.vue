@@ -5,6 +5,10 @@
     import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
+    import { useUserStore } from '@/store';
+
+    const route = useRoute();
+    const userStore = useUserStore();
 
     defineOptions({
         name: 'rechargeRecord',
@@ -183,16 +187,6 @@
                 );
             },
         },
-        // {
-        //     title: t('creation_time'),
-        //     key: 'createdTime',
-        //     align: 'center',
-        // },
-        // {
-        //     title: t('creator'),
-        //     key: 'createdBy',
-        //     align: 'center',
-        // },
         {
             title: t('update_time'),
             key: 'updatedTime',
@@ -287,6 +281,13 @@
         range.value = [getToday().startTime, getToday().endTime];
         getAgentProxyMode();
     });
+
+    watch(
+        () => userStore.getWsData,
+        res => {
+            if (res.data.orderType.toString() === '1') getData();
+        },
+    );
 </script>
 
 <template>

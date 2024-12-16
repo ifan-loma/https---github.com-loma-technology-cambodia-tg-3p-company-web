@@ -1,7 +1,7 @@
 import { getlogOut, post2FALogin, postpreLogin, queryMerchartInfo } from '@/api';
 import { resetRouter } from '@/router';
 import { usePermissionStore, useTabStore } from '@/store';
-import { getToken, removeToken, setToken, toLogin } from '@/utils';
+import { getToken, removeToken, setToken, toLogin, useSocket } from '@/utils';
 import { defineStore } from 'pinia';
 
 const TOKEN_TYPE = 'Bearer';
@@ -27,6 +27,7 @@ export const useUserStore = defineStore('userStore', {
             merchantInfo: '',
             isQrRequired: 0,
             secretCode: '',
+            wsData: null,
         };
     },
     getters: {
@@ -39,6 +40,7 @@ export const useUserStore = defineStore('userStore', {
         getMerchantCode: state => state.merchantCode,
         getOldPassWord: state => state.oldPassword,
         getMechantInfo: state => state.merchantInfo,
+        getWsData: state => state.wsData,
     },
     actions: {
         async login(params: Request_API.loginParams) {
@@ -119,6 +121,19 @@ export const useUserStore = defineStore('userStore', {
             resetPermission();
             resetTabStore();
             resetRouter();
+        },
+        async openWebSocket() {
+            const { socket, on } = useSocket((window as any).WS_URL + '?access_token=' + this.JWT);
+            on('colse', () => console.log('Socket closed'));
+
+            on('open', (event: any) => {
+                console.log('websocket连接伤服务器', event);
+            });
+            socket.on('message', (data: any) => {
+                if (data && data !== 'PONG') {
+                    this.wsData = JSON.parse(data);
+                }
+            });
         },
     },
 });
