@@ -5,6 +5,9 @@
     import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
+    import { useUserStore } from '@/store';
+    const userStore = useUserStore();
+
     defineOptions({
         name: 'abnormalorders',
     });
@@ -261,6 +264,13 @@
         range.value = [getToday().startTime, getToday().endTime];
         getGameList();
     });
+
+    watch(
+        () => userStore.getWsData,
+        res => {
+            if (res.data.orderType.toString() === '3') getData();
+        },
+    );
 </script>
 
 <template>

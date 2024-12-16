@@ -5,6 +5,8 @@
     import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
+    import { useUserStore } from '@/store';
+    const userStore = useUserStore();
 
     defineOptions({
         name: 'withdrawalRecord',
@@ -238,6 +240,13 @@
         range.value = [getToday().startTime, getToday().endTime];
         getAgentProxyMode();
     });
+
+    watch(
+        () => userStore.getWsData,
+        res => {
+            if (res.data.orderType.toString() === '2') getData();
+        },
+    );
 </script>
 
 <template>
