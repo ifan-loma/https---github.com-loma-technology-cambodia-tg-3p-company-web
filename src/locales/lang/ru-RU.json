@@ -1507,5 +1507,11 @@
   "edit_payment_provider_icon": "Изменить значок плательщика",
   "Sorry_you_don_t_have_permission_to_access_this_page": "Извините, у вас нет разрешения на доступ к этой странице",
   "Sorry_there_was_a_server_error": "Извините, произошла ошибка сервера",
-  "CMS_approval_configuration": "конфигурация одобрения cms (включить отправку CMS)"
+  "CMS_approval_configuration": "конфигурация одобрения cms (включить отправку CMS)",
+  "recharge_order": "Заказ пополнения счета",
+  "Withdrawal_Order": "Снять заказ",
+  "Abnormal_orders": "Аномальные заказы",
+  "You_have_a_new_recharge_review_order": "У вас есть новый заказ на проверку пополнения баланса",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "У вас есть новый заказ на снятие средств, ожидающий рассмотрения.",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "У вас есть новый необычный заказ, ожидающий рассмотрения."
 }

@@ -1507,5 +1507,11 @@
   "edit_payment_provider_icon": "Edit ikon pembayar",
   "Sorry_you_don_t_have_permission_to_access_this_page": "Maaf, anda tiada kebenaran untuk mengakses halaman ini",
   "Sorry_there_was_a_server_error": "Maaf, terdapat ralat pelayan",
-  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan penghantaran CMS)"
+  "CMS_approval_configuration": "konfigurasi kelulusan cms (dayakan penghantaran CMS)",
+  "recharge_order": "Pesanan cas semula",
+  "Withdrawal_Order": "Tarik balik pesanan",
+  "Abnormal_orders": "Perintah tidak normal",
+  "You_have_a_new_recharge_review_order": "Anda mempunyai pesanan semakan cas semula baharu",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "Anda mempunyai pesanan pengeluaran baharu menunggu semakan",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "Anda mempunyai pesanan tidak normal baharu menunggu semakan"
 }

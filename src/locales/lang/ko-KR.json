@@ -1507,5 +1507,11 @@
   "edit_payment_provider_icon": "지불인 아이콘 수정",
   "Sorry_you_don_t_have_permission_to_access_this_page": "죄송합니다. 이 페이지에 액세스할 수 있는 권한이 없습니다.",
   "Sorry_there_was_a_server_error": "죄송합니다. 서버 오류가 발생했습니다.",
-  "CMS_approval_configuration": "cms 승인 구성(CMS 전송 활성화)"
+  "CMS_approval_configuration": "cms 승인 구성(CMS 전송 활성화)",
+  "recharge_order": "재충전 주문",
+  "Withdrawal_Order": "주문 철회",
+  "Abnormal_orders": "비정상적인 주문",
+  "You_have_a_new_recharge_review_order": "새로운 충전 검토 주문이 있습니다.",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "검토 대기 중인 새로운 출금 명령이 있습니다.",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "검토 대기 중인 새로운 비정상적인 주문이 있습니다."
 }

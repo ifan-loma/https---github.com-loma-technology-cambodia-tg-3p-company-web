@@ -1507,5 +1507,11 @@
   "edit_payment_provider_icon": "I-edit ang icon ng nagbabayad",
   "Sorry_you_don_t_have_permission_to_access_this_page": "Paumanhin, wala kang pahintulot na i-access ang pahinang ito",
   "Sorry_there_was_a_server_error": "Paumanhin, nagkaroon ng error sa server",
-  "CMS_approval_configuration": "cms approval configuration (paganahin ang pagpapadala ng CMS)"
+  "CMS_approval_configuration": "cms approval configuration (paganahin ang pagpapadala ng CMS)",
+  "recharge_order": "Order ng recharge",
+  "Withdrawal_Order": "Bawiin ang order",
+  "Abnormal_orders": "Mga abnormal na utos",
+  "You_have_a_new_recharge_review_order": "Mayroon kang bagong recharge review order",
+  "You_have_a_new_withdrawal_order_to_be_reviewed": "Mayroon kang bagong withdrawal order na nakabinbing pagsusuri",
+  "You_have_a_new_abnormal_order_to_be_reviewed": "Mayroon kang bagong abnormal na order na nakabinbing pagsusuri"
 }
