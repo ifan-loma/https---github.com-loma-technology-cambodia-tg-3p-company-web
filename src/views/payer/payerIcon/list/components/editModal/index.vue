@@ -86,10 +86,10 @@
                     <CustomInput v-model:value="params.payerCode" clearable />
                 </n-form-item>
                 <n-form-item :label="$t('Payment_icon')" path="payerIcon">
-                    <Customupload v-model:src="params.payerIcon" :aspectRatio="1 / 1" @finish="validate" />
+                    <Customupload v-model:src="params.payerIcon" :closevaliRatio="true" @finish="validate" />
                     <div class="text-12 color-#d03030">
                         {{ $t('please_upload_an_image') }}
-                        {{ $t('image_size') }}
+                        <!-- {{ $t('image_size') }} -->
                     </div>
                 </n-form-item>
                 <n-form-item :label="$t('Business_type')" path="paymentType" required>
