@@ -8,7 +8,7 @@
 
     const options = ref<any[]>([]);
 
-    const handleSelect = (key: string) => {
+    const handleSelect = (key: any) => {
         language.value = key;
         i18n.global.locale = key;
         setLocal('language', key);
