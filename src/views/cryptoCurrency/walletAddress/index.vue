@@ -71,6 +71,32 @@
             align: 'center',
         },
         {
+            title: t('Single_withdrawal_amount_range'),
+            key: '',
+            align: 'center',
+            width: 200,
+            render(row: any) {
+                return (
+                    row.singleMinPayout?.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') +
+                    ' - ' +
+                    row.singleMaxPayout?.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
+                );
+            },
+        },
+        {
+            title: t('Single_payment_amount_range'),
+            key: '',
+            align: 'center',
+            width: 200,
+            render(row: any) {
+                return (
+                    row.singleMinReceive?.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') +
+                    ' - ' +
+                    row.singleMaxReceive?.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')
+                );
+            },
+        },
+        {
             title: t('remark'),
             key: 'remarks',
             align: 'center',

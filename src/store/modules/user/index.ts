@@ -100,6 +100,9 @@ export const useUserStore = defineStore('userStore', {
             this.JWT = JWT;
         },
 
+        setwsData(wsData: any) {
+            this.wsData = wsData;
+        },
         setDeviceId(deviceId: string) {
             this.deviceId = deviceId;
         },
