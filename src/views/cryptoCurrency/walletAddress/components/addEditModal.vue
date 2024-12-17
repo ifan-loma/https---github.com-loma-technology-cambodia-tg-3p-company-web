@@ -21,6 +21,10 @@
         protocolsId: null, //协议ID
         walletAddress: '', //钱包地址
         protocols: '',
+        singleMinPayout: 0,
+        singleMaxPayout: 0,
+        singleMinReceive: 0,
+        singleMaxReceive: 0,
         isEnabled: 1, //状态(1-启用 0--不启用) is enabled 1:enabled 2:disabled
         remarks: '', //备注
         sort: 1, //排序值
@@ -58,6 +62,94 @@
                 required: true,
                 trigger: ['blur', 'input'],
                 message: t('wallet_address_cannot_empty'),
+            },
+        ],
+        singleMinPayout: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('single_transaction_minimum_withdrawal_amount'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) > Number(params.value.singleMaxPayout)) {
+                            reject(new Error(t('The_minimum_amount_must_be_less_than_the_maximum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+        ],
+        singleMaxPayout: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('single_transaction_maximum_withdrawal_amount'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) < Number(params.value.singleMinPayout)) {
+                            reject(new Error(t('The_maximum_amount_must_be_less_than_the_minimum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+        ],
+        singleMinReceive: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('single_transaction_minimum_receiving'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) > Number(params.value.singleMaxReceive)) {
+                            reject(new Error(t('The_minimum_amount_must_be_less_than_the_maximum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+        ],
+        singleMaxReceive: [
+            {
+                type: 'number',
+                required: true,
+                trigger: ['blur', 'input'],
+                message: t('single_transaction_maximum_receiving'),
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (Number(value) < Number(params.value.singleMinReceive)) {
+                            reject(new Error(t('The_maximum_amount_must_be_less_than_the_minimum_amount')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
             },
         ],
     };
@@ -107,7 +199,7 @@
 <template>
     <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100">
+            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-width="100" label-placement="top" label-align="left">
                 <n-form-item :label="$t('Virtual_currency_name')" path="virtualCoinId">
                     <n-select
                         v-model:value="params.virtualCoinId"
@@ -122,6 +214,54 @@
 
                 <n-form-item :label="$t('Wallet_address')" path="walletAddress">
                     <n-input v-model:value="params.walletAddress" :placeholder="$t('Wallet_address')" clearable :allow-input="allowInput" />
+                </n-form-item>
+                <n-form-item label-placement="top" label-align="left" :show-feedback="false" required :label="$t('Single_withdrawal_amount_range')">
+                    <n-space items="center" justify="space-between">
+                        <n-form-item path="singleMinPayout" :show-label="false">
+                            <n-input-number
+                                :placeholder="$t('Minimum_single_withdrawal_amount')"
+                                v-model:value="params.singleMinPayout"
+                                :min="0"
+                                :showButton="false"
+                                :precision="2" />
+                        </n-form-item>
+                        <n-form-item :show-label="false">
+                            <span>-</span>
+                        </n-form-item>
+                        <n-form-item path="singleMaxPayout" :show-label="false">
+                            <n-input-number
+                                :placeholder="$t('Maximum_single_withdrawal_amount')"
+                                v-model:value="params.singleMaxPayout"
+                                :min="0"
+                                :showButton="false"
+                                :precision="2" />
+                        </n-form-item>
+                    </n-space>
+                </n-form-item>
+                <n-form-item label-placement="top" label-align="left" :show-feedback="false" required :label="$t('Single_payment_amount_range')">
+                    <n-space items="center">
+                        <n-form-item path="singleMinReceive">
+                            <n-input-number
+                                class="w-100%"
+                                :placeholder="$t('single_transaction_minimum')"
+                                v-model:value="params.singleMinReceive"
+                                :min="0"
+                                :showButton="false"
+                                :precision="2" />
+                        </n-form-item>
+                        <n-form-item :show-label="false">
+                            <span>-</span>
+                        </n-form-item>
+                        <n-form-item path="singleMaxReceive">
+                            <n-input-number
+                                class="w-100%"
+                                :placeholder="$t('single_transaction_maximum')"
+                                v-model:value="params.singleMaxReceive"
+                                :min="0"
+                                :showButton="false"
+                                :precision="2" />
+                        </n-form-item>
+                    </n-space>
                 </n-form-item>
                 <n-form-item :label="$t('status')" path="isEnabled" required>
                     <n-radio-group v-model:value="params.isEnabled">

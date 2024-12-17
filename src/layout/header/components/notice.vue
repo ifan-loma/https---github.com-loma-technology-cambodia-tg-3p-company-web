@@ -1,6 +1,7 @@
 <script setup lang="tsx">
     import { NIcon } from 'naive-ui';
     import { useUserStore } from '@/store';
+    import { setLocal } from '@/utils';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -73,6 +74,7 @@
                     window.$notification?.success({ title: t('You_have_a_new_recharge_review_order'), duration: 1000 });
                     audioPlayer.value.play();
                 }
+                setLocal('rechargeOrderNumber', res.data.pendingOrderCnt);
                 options.value[0].value = res.data.pendingOrderCnt;
                 options.value[0].status = false;
             }
@@ -87,6 +89,7 @@
                     window.$notification?.success({ title: t('You_have_a_new_withdrawal_order_to_be_reviewed'), duration: 1000 });
                     audioPlayer.value.play();
                 }
+                setLocal('withdrawOrderNumber', res.data.pendingOrderCnt);
                 options.value[1].value = res.data.pendingOrderCnt;
                 options.value[1].status = false;
             }
@@ -101,6 +104,7 @@
                     window.$notification?.success({ title: t('You_have_a_new_abnormal_order_to_be_reviewed'), duration: 1000 });
                     audioPlayer.value.play();
                 }
+                setLocal('abnormalorderNumber', res.data.pendingOrderCnt);
                 options.value[2].value = res.data.pendingOrderCnt;
                 options.value[2].status = false;
             }

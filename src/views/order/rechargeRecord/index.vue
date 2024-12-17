@@ -6,9 +6,9 @@
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
     import { useUserStore } from '@/store';
+    const userStore = useUserStore();
 
     const route = useRoute();
-    const userStore = useUserStore();
 
     defineOptions({
         name: 'rechargeRecord',
