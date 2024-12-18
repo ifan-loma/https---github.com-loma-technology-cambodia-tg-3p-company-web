@@ -2,13 +2,11 @@
     import { findMemberRechargeByCo, queryProxyMode } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
+    import { useUserStore } from '@/store';
     import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
-    import { useUserStore } from '@/store';
     const userStore = useUserStore();
-
-    const route = useRoute();
 
     defineOptions({
         name: 'rechargeRecord',
@@ -284,7 +282,7 @@
 
     watch(
         () => userStore.getWsData,
-        res => {
+        (res: any) => {
             if (res.data.orderType.toString() === '1') getData();
         },
     );

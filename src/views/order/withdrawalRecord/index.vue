@@ -2,10 +2,10 @@
     import { findMemberWithdrawalByCo, queryProxyMode } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
+    import { useUserStore } from '@/store';
     import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
-    import { useUserStore } from '@/store';
     const userStore = useUserStore();
 
     defineOptions({
@@ -243,7 +243,7 @@
 
     watch(
         () => userStore.getWsData,
-        res => {
+        (res: any) => {
             if (res.data.orderType.toString() === '2') getData();
         },
     );
