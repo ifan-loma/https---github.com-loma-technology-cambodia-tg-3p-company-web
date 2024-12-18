@@ -1,9 +1,6 @@
 <script lang="tsx" setup>
     import { approvalErrorOrder } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
-    import { getLocal } from '@/utils/storage';
-    import { useUserStore } from '@/store';
-    const userStore = useUserStore();
 
     const { t } = useI18n();
     interface Props {
@@ -42,13 +39,6 @@
                 params: params.value,
             });
             window.$notification?.success({ title: res.message, duration: 1000 });
-            userStore.setwsData({
-                data: {
-                    orderType: 1,
-                    pendingOrderCnt: getLocal('abnormalorderNumber') - 1,
-                },
-                type: 1,
-            });
             emit('getData');
             showModal.value = false;
         } finally {
