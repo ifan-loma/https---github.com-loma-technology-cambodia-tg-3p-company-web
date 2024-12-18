@@ -1,7 +1,7 @@
 <script setup lang="tsx">
-    import { NIcon } from 'naive-ui';
     import { useUserStore } from '@/store';
     import { setLocal } from '@/utils';
+    import { TheIcon } from '~/src/components/custom';
 
     const { t } = useI18n();
     const router = useRouter();
@@ -62,17 +62,12 @@
 
     watch(
         () => userStore.getWsData,
-        res => {
+        (res: any) => {
             //orderType:  1-充值订单 2-提现订单 3-异常订单
             if (res.data.orderType.toString() === '1') {
-                if (
-                    !options.value[0].status &&
-                    !options.value[1].status &&
-                    !options.value[2].status &&
-                    options.value[0].value < res.data.pendingOrderCnt
-                ) {
+                if (!options.value[0].status && !options.value[1].status && !options.value[2].status) {
                     window.$notification?.success({ title: t('You_have_a_new_recharge_review_order'), duration: 1000 });
-                    audioPlayer.value.play();
+                    audioPlayer.value?.play();
                 }
                 setLocal('rechargeOrderNumber', res.data.pendingOrderCnt);
                 options.value[0].value = res.data.pendingOrderCnt;
@@ -80,14 +75,9 @@
             }
             //提现
             if (res.data.orderType.toString() === '2') {
-                if (
-                    !options.value[0].status &&
-                    !options.value[1].status &&
-                    !options.value[2].status &&
-                    options.value[1].value < res.data.pendingOrderCnt
-                ) {
+                if (!options.value[0].status && !options.value[1].status && !options.value[2].status) {
                     window.$notification?.success({ title: t('You_have_a_new_withdrawal_order_to_be_reviewed'), duration: 1000 });
-                    audioPlayer.value.play();
+                    audioPlayer.value?.play();
                 }
                 setLocal('withdrawOrderNumber', res.data.pendingOrderCnt);
                 options.value[1].value = res.data.pendingOrderCnt;
@@ -95,14 +85,9 @@
             }
             //异常
             if (res.data.orderType.toString() === '3') {
-                if (
-                    !options.value[0].status &&
-                    !options.value[1].status &&
-                    !options.value[2].status &&
-                    options.value[2].value < res.data.pendingOrderCnt
-                ) {
+                if (!options.value[0].status && !options.value[1].status && !options.value[2].status) {
                     window.$notification?.success({ title: t('You_have_a_new_abnormal_order_to_be_reviewed'), duration: 1000 });
-                    audioPlayer.value.play();
+                    audioPlayer.value?.play();
                 }
                 setLocal('abnormalorderNumber', res.data.pendingOrderCnt);
                 options.value[2].value = res.data.pendingOrderCnt;
