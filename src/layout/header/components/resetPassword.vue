@@ -39,7 +39,7 @@
                 },
             ],
             newPassword: [
-                { required: true, message: t('please_enter_a_new'), trigger: ['blur', 'input'] },
+                { required: true, message: t('please_enter_a_new_password'), trigger: ['blur', 'input'] },
                 {
                     pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{5,15}$/,
                     message: t('the_new_password'),
