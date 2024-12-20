@@ -70,6 +70,11 @@
         },
     ];
 
+    const RECHARGEMETHOD = {
+        1: t('online'),
+        2: t('Offline'),
+    };
+
     const columns: DataTableColumns = [
         {
             title: t('member_account'),
@@ -90,6 +95,14 @@
             key: 'bankCardnumber',
             align: 'center',
             width: 180,
+        },
+        {
+            title: t('withdraw_type'),
+            key: 'rechargeMethod',
+            align: 'center',
+            render(row: any) {
+                return RECHARGEMETHOD[row.rechargeMethod];
+            },
         },
         {
             title: t('status'),
@@ -132,6 +145,7 @@
             align: 'center',
             width: 160,
         },
+
         {
             title: t('bank_name'),
             key: 'bankName',

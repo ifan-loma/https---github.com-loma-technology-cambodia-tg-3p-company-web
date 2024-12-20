@@ -1515,5 +1515,9 @@
   "You_have_a_new_withdrawal_order_to_be_reviewed": "審査待ちの新しい出金注文があります",
   "You_have_a_new_abnormal_order_to_be_reviewed": "レビュー保留中の新しい異常な注文があります",
   "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "この操作によりプロモーション リンクが作成されます。続行しますか?",
-  "Create_a_promotional_link": "プロモーションリンクを作成する"
+  "Create_a_promotional_link": "プロモーションリンクを作成する",
+  "recharge_type": "リチャージタイプ",
+  "withdraw_type": "出金タイプ",
+  "online": "オンライン",
+  "Offline": "オフライン"
 }
