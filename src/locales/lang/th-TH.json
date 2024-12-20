@@ -1515,5 +1515,9 @@
   "You_have_a_new_withdrawal_order_to_be_reviewed": "คุณมีคำสั่งถอนเงินใหม่ที่กำลังรอการตรวจสอบ",
   "You_have_a_new_abnormal_order_to_be_reviewed": "คุณมีคำสั่งซื้อที่ผิดปกติใหม่ที่รอการตรวจสอบ",
   "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "การดำเนินการนี้จะสร้างลิงก์โปรโมชัน คุณต้องการดำเนินการต่อหรือไม่",
-  "Create_a_promotional_link": "สร้างลิงค์ส่งเสริมการขาย"
+  "Create_a_promotional_link": "สร้างลิงค์ส่งเสริมการขาย",
+  "recharge_type": "ประเภทการเติมเงิน",
+  "withdraw_type": "ประเภทการถอนเงิน",
+  "online": "ออนไลน์",
+  "Offline": "ออฟไลน์"
 }

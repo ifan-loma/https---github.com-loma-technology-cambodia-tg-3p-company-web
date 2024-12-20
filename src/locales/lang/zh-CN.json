@@ -1515,5 +1515,9 @@
   "Withdrawal_Order": "提现订单",
   "Abnormal_orders": "异常订单",
   "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "此操作将创建推广链接，是否继续",
-  "Create_a_promotional_link": "创建推广链接"
+  "Create_a_promotional_link": "创建推广链接",
+  "recharge_type": "充值类型",
+  "withdraw_type": "提现类型",
+  "online": "线上",
+  "Offline": "线下"
 }

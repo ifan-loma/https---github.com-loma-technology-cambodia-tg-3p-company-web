@@ -1515,5 +1515,9 @@
   "You_have_a_new_withdrawal_order_to_be_reviewed": "У вас есть новый заказ на снятие средств, ожидающий рассмотрения.",
   "You_have_a_new_abnormal_order_to_be_reviewed": "У вас есть новый необычный заказ, ожидающий рассмотрения.",
   "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "В результате этой операции будет создана рекламная ссылка. Продолжить?",
-  "Create_a_promotional_link": "Создать рекламную ссылку"
+  "Create_a_promotional_link": "Создать рекламную ссылку",
+  "recharge_type": "Тип пополнения",
+  "withdraw_type": "Тип вывода",
+  "online": "онлайн",
+  "Offline": "офлайн"
 }
