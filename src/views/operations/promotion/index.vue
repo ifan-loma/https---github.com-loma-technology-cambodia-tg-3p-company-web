@@ -1,10 +1,9 @@
 <script lang="tsx" setup>
-    import { deletePromotionalLink, queryPromotionLinkList } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useClipboard, useList } from '@/hooks';
-import { useQRCode } from '@vueuse/integrations/useQRCode';
-import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
-import createInviteLink from './createInviteLink/index.vue';
+    import { addPromotionLinkList, deletePromotionalLink, queryPromotionLinkList } from '@/api';
+    import { TheIcon } from '@/components/custom';
+    import { useClipboard, useList } from '@/hooks';
+    import { useQRCode } from '@vueuse/integrations/useQRCode';
+    import { DataTableColumns, NButton, NImage, NSpace } from 'naive-ui';
 
     defineOptions({
         name: 'promotion',
@@ -24,7 +23,7 @@ import createInviteLink from './createInviteLink/index.vue';
 
     watch(dataList, newValue => {
         newValue.forEach(item => {
-            item.url = useQRCode(`${item.inviteLink}/?code=${item.code}`, {
+            item.url = useQRCode(`${item.inviteLink}`, {
                 errorCorrectionLevel: 'H',
                 margin: 2,
             });
@@ -36,6 +35,7 @@ import createInviteLink from './createInviteLink/index.vue';
                 title: t('promotion_qr'),
                 key: 'url',
                 align: 'center',
+                width: 240,
                 render(row: any) {
                     return <NImage src={row.url} width={100} height={100} />;
                 },
@@ -47,11 +47,12 @@ import createInviteLink from './createInviteLink/index.vue';
                 render(row: any) {
                     return (
                         <NSpace items="center" justify="center">
-                            <span>{{ default: () => `${row.inviteLink}/?code=${row.code}` }}</span>
+                            <span>{{ default: () => `${row.inviteLink}` }}</span>
                             <NButton
                                 text
+                                type="primary"
                                 onClick={() => {
-                                    copy(`${row.inviteLink}/?code=${row.code}`);
+                                    copy(`${row.inviteLink}`);
                                 }}>
                                 {{ default: () => t('copy'), icon: () => <TheIcon icon="ant-design:copy-outlined"></TheIcon> }}
                             </NButton>
@@ -63,15 +64,17 @@ import createInviteLink from './createInviteLink/index.vue';
                 title: t('operation'),
                 key: 'operate',
                 align: 'center',
+                width: 240,
                 render(row: any) {
                     return (
                         <NSpace justify="center">
                             <NButton
                                 type="error"
+                                text
                                 onClick={() => {
                                     deleteLink(row);
                                 }}>
-                                {{ default: () => t('delete'), icon: () => <TheIcon icon="ant-design:delete-outlined"></TheIcon> }}
+                                {{ default: () => t('delete'), icon: () => <TheIcon icon="ep:delete"></TheIcon> }}
                             </NButton>
                         </NSpace>
                     );
@@ -81,8 +84,6 @@ import createInviteLink from './createInviteLink/index.vue';
     };
 
     const columns = createColumns();
-
-    const createInviteLinkShow = ref(false);
 
     const deleteLink = async (row: any) => {
         const d = window.$dialog?.error({
@@ -96,6 +97,31 @@ import createInviteLink from './createInviteLink/index.vue';
                 try {
                     await deletePromotionalLink(row.id);
                     window.$message?.success(t('deletion_successful'));
+                    getData();
+                } finally {
+                    d!.loading = false;
+                }
+            },
+            onNegativeClick: () => {},
+        });
+    };
+
+    const createInviteLink = async (row: any) => {
+        const d = window.$dialog?.success({
+            title: t('tip'),
+            content: t('This_operation_will_create_a_promotion_link_Do_you_want_to_continue'),
+            positiveText: t('confirm'),
+            negativeText: t('cancel'),
+            maskClosable: false,
+            onPositiveClick: async () => {
+                d!.loading = true;
+                try {
+                    await addPromotionLinkList({
+                        params: {
+                            inviteLink: '',
+                        },
+                    });
+                    window.$notification?.success({ title: t('addition_successful'), duration: 1000 });
                     getData();
                 } finally {
                     d!.loading = false;
@@ -128,25 +154,14 @@ import createInviteLink from './createInviteLink/index.vue';
                     </template>
                     {{ $t('reset') }}
                 </n-button>
-                <n-button type="primary" @click="createInviteLinkShow = true">
+                <n-button type="primary" @click="createInviteLink">
                     <template #icon>
                         <TheIcon icon="ant-design:plus-outlined" :size="16" />
                     </template>
-                    {{ $t('add_new_promotion') }}
+                    {{ $t('Create_a_promotional_link') }}
                 </n-button>
             </n-space>
         </n-form>
-        <CustomdataTable
-            fixedWidth
-            :pagination="pagination"
-            :single-line="true"
-            :loading="tableLoading"
-            :columns="columns"
-            :data="dataList"
-            :remote="true" />
-
-        <createInviteLink v-model:show="createInviteLinkShow" @getData="getData" />
+        <CustomdataTable fixedWidth :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" :remote="true" />
     </CommonPage>
 </template>
-
-<style lang="scss" scoped></style>

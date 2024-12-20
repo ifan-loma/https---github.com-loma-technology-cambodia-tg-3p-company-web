@@ -1513,5 +1513,11 @@
   "Abnormal_orders": "Mga abnormal na utos",
   "You_have_a_new_recharge_review_order": "Mayroon kang bagong recharge review order",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "Mayroon kang bagong withdrawal order na nakabinbing pagsusuri",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "Mayroon kang bagong abnormal na order na nakabinbing pagsusuri"
+  "You_have_a_new_abnormal_order_to_be_reviewed": "Mayroon kang bagong abnormal na order na nakabinbing pagsusuri",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "Ang operasyong ito ay lilikha ng isang link sa pag-promote Gusto mo bang magpatuloy?",
+  "Create_a_promotional_link": "Lumikha ng pang-promosyon na link",
+  "recharge_type": "Uri ng recharge",
+  "withdraw_type": "Uri ng pag-withdraw",
+  "online": "on-line",
+  "Offline": "offline"
 }

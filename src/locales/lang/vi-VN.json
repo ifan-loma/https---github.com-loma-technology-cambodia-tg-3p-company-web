@@ -1513,5 +1513,11 @@
   "Abnormal_orders": "Lệnh bất thường",
   "You_have_a_new_recharge_review_order": "Bạn có đơn hàng xem xét nạp tiền mới",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "Bạn có lệnh rút tiền mới đang chờ xem xét",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "Bạn có một đơn đặt hàng bất thường mới đang chờ xem xét"
+  "You_have_a_new_abnormal_order_to_be_reviewed": "Bạn có một đơn đặt hàng bất thường mới đang chờ xem xét",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "Thao tác này sẽ tạo liên kết quảng cáo. Bạn có muốn tiếp tục không?",
+  "Create_a_promotional_link": "Tạo liên kết quảng cáo",
+  "recharge_type": "Loại nạp tiền",
+  "withdraw_type": "Loại rút tiền",
+  "online": "trực tuyến",
+  "Offline": "ngoại tuyến"
 }

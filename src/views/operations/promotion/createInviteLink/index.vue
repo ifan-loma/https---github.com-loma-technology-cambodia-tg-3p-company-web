@@ -54,9 +54,9 @@
 <template>
     <CustomModal v-model:show="showModal" :loading="modalLoading" :title="title" :on-after-leave="close" @submit="submit" class="w-500">
         <CustomForm ref="formRef" :model="params" :rules="rules" require-mark-placement="left" @handle="create">
-            <n-form-item :label="$t('promotion_link')" path="inviteLink">
+            <!-- <n-form-item :label="$t('promotion_link')" path="inviteLink">
                 <n-input v-model:value="params.inviteLink" :placeholder="$t('please_enter_promotion')" />
-            </n-form-item>
+            </n-form-item> -->
         </CustomForm>
     </CustomModal>
 </template>
