@@ -1513,5 +1513,7 @@
   "Abnormal_orders": "Perintah tidak normal",
   "You_have_a_new_recharge_review_order": "Anda mempunyai pesanan semakan cas semula baharu",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "Anda mempunyai pesanan pengeluaran baharu menunggu semakan",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "Anda mempunyai pesanan tidak normal baharu menunggu semakan"
+  "You_have_a_new_abnormal_order_to_be_reviewed": "Anda mempunyai pesanan tidak normal baharu menunggu semakan",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "Operasi ini akan membuat pautan promosi Adakah anda mahu meneruskan?",
+  "Create_a_promotional_link": "Buat pautan promosi"
 }

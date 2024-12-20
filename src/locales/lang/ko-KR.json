@@ -1513,5 +1513,7 @@
   "Abnormal_orders": "비정상적인 주문",
   "You_have_a_new_recharge_review_order": "새로운 충전 검토 주문이 있습니다.",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "검토 대기 중인 새로운 출금 명령이 있습니다.",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "검토 대기 중인 새로운 비정상적인 주문이 있습니다."
+  "You_have_a_new_abnormal_order_to_be_reviewed": "검토 대기 중인 새로운 비정상적인 주문이 있습니다.",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "이 작업을 수행하면 프로모션 링크가 생성됩니다. 계속하시겠습니까?",
+  "Create_a_promotional_link": "프로모션 링크 만들기"
 }

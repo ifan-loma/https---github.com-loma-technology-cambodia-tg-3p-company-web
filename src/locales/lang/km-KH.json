@@ -1513,5 +1513,7 @@
   "Abnormal_orders": "ការបញ្ជាទិញមិនធម្មតា",
   "You_have_a_new_recharge_review_order": "អ្នក​មាន​ការ​បញ្ជា​ទិញ​ពិនិត្យ​ឡើង​វិញ​ថ្មី។",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "អ្នកមានការបញ្ជាទិញការដកប្រាក់ថ្មីដែលរង់ចាំការពិនិត្យឡើងវិញ",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "អ្នកមានការបញ្ជាទិញមិនប្រក្រតីថ្មីមួយដែលកំពុងរង់ចាំការពិនិត្យឡើងវិញ"
+  "You_have_a_new_abnormal_order_to_be_reviewed": "អ្នកមានការបញ្ជាទិញមិនប្រក្រតីថ្មីមួយដែលកំពុងរង់ចាំការពិនិត្យឡើងវិញ",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "ប្រតិបត្តិការនេះនឹងបង្កើតតំណផ្សព្វផ្សាយ តើអ្នកចង់បន្តទេ?",
+  "Create_a_promotional_link": "បង្កើតតំណផ្សព្វផ្សាយ"
 }

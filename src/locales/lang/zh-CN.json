@@ -1513,5 +1513,7 @@
   "You_have_a_new_abnormal_order_to_be_reviewed": "你有新的异常待审核订单",
   "recharge_order": "充值订单",
   "Withdrawal_Order": "提现订单",
-  "Abnormal_orders": "异常订单"
+  "Abnormal_orders": "异常订单",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "此操作将创建推广链接，是否继续",
+  "Create_a_promotional_link": "创建推广链接"
 }
