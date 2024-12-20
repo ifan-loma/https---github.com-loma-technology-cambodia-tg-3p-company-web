@@ -30,7 +30,7 @@
 
     const rules = computed<FormRules>(() => {
         return {
-            inviteLink: [{ required: true, message: t('please_enter_promotion'), trigger: ['blur', 'input'] }],
+            inviteLink: [{ required: false, message: t('please_enter_promotion'), trigger: ['blur', 'input'] }],
         };
     });
 
