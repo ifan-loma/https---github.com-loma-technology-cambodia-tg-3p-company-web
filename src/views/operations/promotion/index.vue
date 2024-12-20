@@ -23,7 +23,7 @@
 
     watch(dataList, newValue => {
         newValue.forEach(item => {
-            item.url = useQRCode(`${item.inviteLink}/?code=${item.code}`, {
+            item.url = useQRCode(`${item.inviteLink}`, {
                 errorCorrectionLevel: 'H',
                 margin: 2,
             });
@@ -47,12 +47,12 @@
                 render(row: any) {
                     return (
                         <NSpace items="center" justify="center">
-                            <span>{{ default: () => `${row.inviteLink}/?code=${row.code}` }}</span>
+                            <span>{{ default: () => `${row.inviteLink}` }}</span>
                             <NButton
                                 text
                                 type="primary"
                                 onClick={() => {
-                                    copy(`${row.inviteLink}/?code=${row.code}`);
+                                    copy(`${row.inviteLink}`);
                                 }}>
                                 {{ default: () => t('copy'), icon: () => <TheIcon icon="ant-design:copy-outlined"></TheIcon> }}
                             </NButton>
