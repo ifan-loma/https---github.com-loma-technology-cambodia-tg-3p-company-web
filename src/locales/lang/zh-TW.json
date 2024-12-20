@@ -1513,5 +1513,7 @@
   "Abnormal_orders": "異常訂單",
   "You_have_a_new_recharge_review_order": "你有新的儲值審核訂單",
   "You_have_a_new_withdrawal_order_to_be_reviewed": "你有新的提現待審核訂單",
-  "You_have_a_new_abnormal_order_to_be_reviewed": "你有新的異常待審核訂單"
+  "You_have_a_new_abnormal_order_to_be_reviewed": "你有新的異常待審核訂單",
+  "This_operation_will_create_a_promotion_link_Do_you_want_to_continue": "此操作將創建推廣鏈接，是否繼續",
+  "Create_a_promotional_link": "建立推廣連結"
 }
