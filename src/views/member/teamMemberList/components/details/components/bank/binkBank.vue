@@ -110,6 +110,7 @@
     const handleInit = () => {
         initParams();
         params.value.memberId = props.curItemdetail.memberId;
+        params.value.realName = props.curItemdetail.memberName;
     };
     watch(
         () => props.show,

@@ -45,7 +45,7 @@
         { name: 'allSwitch', label: t('agent_switch'), content: allSwitch, id: 'allSwitch' },
         { name: 'flowReturnConfig', label: t('Renrendai_config'), content: flowReturnConfig, id: 'flowReturnConfig' },
 
-        { name: 'bankCardSwitch', label: t('bank_card_account'), content: bankCardSwitch, id: 'bankCardSwitch' },
+        // { name: 'bankCardSwitch', label: t('bank_card_account'), content: bankCardSwitch, id: 'bankCardSwitch' },
         { name: 'siteSwitch', label: t('site_maintenance'), content: siteSwitch, id: 'siteSwitch' },
         { name: 'rechargeSwitch', label: t('upload_recharge'), content: rechargeSwitch, id: 'rechargeSwitch' },
         { name: 'googleSwitch', label: t('backend_login'), content: googleSwitch, id: 'googleSwitch' },
