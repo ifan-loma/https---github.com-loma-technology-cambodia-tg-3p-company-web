@@ -1523,5 +1523,6 @@
   "Artificial": "人工",
   "Cryptocurrency": "虛擬幣",
   "Recharge_Method": "儲值方法",
-  "Withdrawal_Methods": "提現方法"
+  "Withdrawal_Methods": "提現方法",
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "此操作將永久刪除該條資料, 是否繼續"
 }

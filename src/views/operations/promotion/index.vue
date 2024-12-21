@@ -88,7 +88,7 @@
     const deleteLink = async (row: any) => {
         const d = window.$dialog?.error({
             title: t('tip'),
-            content: t('this_operation_will_permanently'),
+            content: t('This_operation_will_permanently_delete_the_data_Do_you_want_to_continue'),
             positiveText: t('confirm'),
             negativeText: t('cancel'),
             maskClosable: false,
