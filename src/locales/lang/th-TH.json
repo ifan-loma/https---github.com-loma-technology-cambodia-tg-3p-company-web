@@ -1523,5 +1523,6 @@
   "Artificial": "เทียม",
   "Cryptocurrency": "สกุลเงินเสมือน",
   "Recharge_Method": "วิธีการเติมเงิน",
-  "Withdrawal_Methods": "วิธีการถอนเงิน"
+  "Withdrawal_Methods": "วิธีการถอนเงิน",
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "การดำเนินการนี้จะลบข้อมูลส่วนนี้อย่างถาวร คุณต้องการดำเนินการต่อหรือไม่"
 }

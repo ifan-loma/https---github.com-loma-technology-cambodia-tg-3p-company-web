@@ -1523,5 +1523,6 @@
   "Artificial": "Artificial",
   "Cryptocurrency": "virtual currency",
   "Recharge_Method": "Recharge method",
-  "Withdrawal_Methods": "Withdrawal method"
+  "Withdrawal_Methods": "Withdrawal method",
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "This operation will permanently delete this piece of data. Do you want to continue?"
 }
