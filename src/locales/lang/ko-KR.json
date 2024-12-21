@@ -1519,5 +1519,9 @@
   "recharge_type": "재충전 유형",
   "withdraw_type": "출금 유형",
   "online": "온라인",
-  "Offline": "오프라인"
+  "Offline": "오프라인",
+  "Artificial": "인공의",
+  "Cryptocurrency": "가상 화폐",
+  "Recharge_Method": "재충전 방법",
+  "Withdrawal_Methods": "출금방법"
 }

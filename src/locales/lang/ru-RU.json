@@ -1519,5 +1519,9 @@
   "recharge_type": "Тип пополнения",
   "withdraw_type": "Тип вывода",
   "online": "онлайн",
-  "Offline": "офлайн"
+  "Offline": "офлайн",
+  "Artificial": "Искусственный",
+  "Cryptocurrency": "виртуальная валюта",
+  "Recharge_Method": "Способ пополнения",
+  "Withdrawal_Methods": "Способ вывода средств"
 }

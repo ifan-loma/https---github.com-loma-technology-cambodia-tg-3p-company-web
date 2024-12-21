@@ -1519,5 +1519,9 @@
   "recharge_type": "ប្រភេទបញ្ចូលថ្ម",
   "withdraw_type": "ប្រភេទនៃការដកប្រាក់",
   "online": "លើបណ្តាញ",
-  "Offline": "ក្រៅបណ្តាញ"
+  "Offline": "ក្រៅបណ្តាញ",
+  "Artificial": "សិប្បនិម្មិត",
+  "Cryptocurrency": "រូបិយប័ណ្ណនិម្មិត",
+  "Recharge_Method": "វិធីសាស្រ្តបញ្ចូលថ្ម",
+  "Withdrawal_Methods": "វិធីសាស្រ្តដកប្រាក់"
 }
