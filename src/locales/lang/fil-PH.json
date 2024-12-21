@@ -1523,5 +1523,6 @@
   "Artificial": "Artipisyal",
   "Cryptocurrency": "virtual na pera",
   "Recharge_Method": "Paraan ng pag-recharge",
-  "Withdrawal_Methods": "Paraan ng pag-withdraw"
+  "Withdrawal_Methods": "Paraan ng pag-withdraw",
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Permanenteng tatanggalin ng operasyong ito ang piraso ng data Gusto mo bang magpatuloy?"
 }

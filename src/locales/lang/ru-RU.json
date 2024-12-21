@@ -1523,5 +1523,6 @@
   "Artificial": "Искусственный",
   "Cryptocurrency": "виртуальная валюта",
   "Recharge_Method": "Способ пополнения",
-  "Withdrawal_Methods": "Способ вывода средств"
+  "Withdrawal_Methods": "Способ вывода средств",
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Эта операция приведет к безвозвратному удалению этого фрагмента данных. Продолжить?"
 }
