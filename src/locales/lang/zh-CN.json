@@ -1524,5 +1524,7 @@
   "Cryptocurrency": "虚拟币",
   "Recharge_Method": "充值方法",
   "Withdrawal_Methods": "提现方法",
-  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "此操作将永久删除该条数据, 是否继续"
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "此操作将永久删除该条数据, 是否继续",
+  "Deposit_address": "充值地址/卡号",
+  "Withdrawal_address_card_number": "提现地址/卡号"
 }

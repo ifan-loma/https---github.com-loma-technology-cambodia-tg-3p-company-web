@@ -131,7 +131,7 @@
             align: 'center',
         },
         {
-            title: t('bank_name'),
+            title: t('Deposit_address'),
             key: 'bankName',
             align: 'center',
         },
