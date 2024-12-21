@@ -1519,5 +1519,9 @@
   "recharge_type": "Recharge type",
   "withdraw_type": "Withdrawal type",
   "online": "on-line",
-  "Offline": "offline"
+  "Offline": "offline",
+  "Artificial": "Artificial",
+  "Cryptocurrency": "virtual currency",
+  "Recharge_Method": "Recharge method",
+  "Withdrawal_Methods": "Withdrawal method"
 }

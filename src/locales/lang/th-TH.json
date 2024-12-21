@@ -1519,5 +1519,9 @@
   "recharge_type": "ประเภทการเติมเงิน",
   "withdraw_type": "ประเภทการถอนเงิน",
   "online": "ออนไลน์",
-  "Offline": "ออฟไลน์"
+  "Offline": "ออฟไลน์",
+  "Artificial": "เทียม",
+  "Cryptocurrency": "สกุลเงินเสมือน",
+  "Recharge_Method": "วิธีการเติมเงิน",
+  "Withdrawal_Methods": "วิธีการถอนเงิน"
 }

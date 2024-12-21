@@ -1519,5 +1519,9 @@
   "recharge_type": "リチャージタイプ",
   "withdraw_type": "出金タイプ",
   "online": "オンライン",
-  "Offline": "オフライン"
+  "Offline": "オフライン",
+  "Artificial": "人工的な",
+  "Cryptocurrency": "仮想通貨",
+  "Recharge_Method": "チャージ方法",
+  "Withdrawal_Methods": "出金方法"
 }

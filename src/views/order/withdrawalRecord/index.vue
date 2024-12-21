@@ -73,6 +73,12 @@
     const RECHARGEMETHOD = {
         1: t('online'),
         2: t('Offline'),
+        3: t('Artificial'),
+    };
+
+    const RECHARGETYPE = {
+        0: t('bank_card'),
+        1: t('Cryptocurrency'),
     };
 
     const columns: DataTableColumns = [
@@ -97,11 +103,19 @@
             width: 180,
         },
         {
-            title: t('withdraw_type'),
+            title: t('Withdrawal_Methods'),
             key: 'rechargeMethod',
             align: 'center',
             render(row: any) {
                 return RECHARGEMETHOD[row.rechargeMethod];
+            },
+        },
+        {
+            title: t('withdraw_type'),
+            key: 'rechargeType',
+            align: 'center',
+            render(row: any) {
+                return RECHARGETYPE[row.rechargeType];
             },
         },
         {

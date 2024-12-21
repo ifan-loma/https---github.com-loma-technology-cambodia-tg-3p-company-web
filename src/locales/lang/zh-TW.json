@@ -1519,5 +1519,9 @@
   "recharge_type": "儲值類型",
   "withdraw_type": "提現類型",
   "online": "線上",
-  "Offline": "線下"
+  "Offline": "線下",
+  "Artificial": "人工",
+  "Cryptocurrency": "虛擬幣",
+  "Recharge_Method": "儲值方法",
+  "Withdrawal_Methods": "提現方法"
 }

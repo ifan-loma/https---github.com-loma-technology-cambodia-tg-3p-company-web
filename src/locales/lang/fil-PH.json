@@ -1519,5 +1519,9 @@
   "recharge_type": "Uri ng recharge",
   "withdraw_type": "Uri ng pag-withdraw",
   "online": "on-line",
-  "Offline": "offline"
+  "Offline": "offline",
+  "Artificial": "Artipisyal",
+  "Cryptocurrency": "virtual na pera",
+  "Recharge_Method": "Paraan ng pag-recharge",
+  "Withdrawal_Methods": "Paraan ng pag-withdraw"
 }

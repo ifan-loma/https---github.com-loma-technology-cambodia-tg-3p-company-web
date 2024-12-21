@@ -1519,5 +1519,9 @@
   "recharge_type": "充值类型",
   "withdraw_type": "提现类型",
   "online": "线上",
-  "Offline": "线下"
+  "Offline": "线下",
+  "Artificial": "人工",
+  "Cryptocurrency": "虚拟币",
+  "Recharge_Method": "充值方法",
+  "Withdrawal_Methods": "提现方法"
 }
