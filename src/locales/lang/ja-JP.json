@@ -1524,5 +1524,7 @@
   "Cryptocurrency": "仮想通貨",
   "Recharge_Method": "チャージ方法",
   "Withdrawal_Methods": "出金方法",
-  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "この操作により、このデータが完全に削除されます。続行しますか?"
+  "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "この操作により、このデータが完全に削除されます。続行しますか?",
+  "Deposit_address": "リチャージアドレス/カード番号",
+  "Withdrawal_address_card_number": "出金先住所/カード番号"
 }
