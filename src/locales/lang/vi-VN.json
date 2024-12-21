@@ -1519,5 +1519,9 @@
   "recharge_type": "Loại nạp tiền",
   "withdraw_type": "Loại rút tiền",
   "online": "trực tuyến",
-  "Offline": "ngoại tuyến"
+  "Offline": "ngoại tuyến",
+  "Artificial": "Nhân tạo",
+  "Cryptocurrency": "tiền ảo",
+  "Recharge_Method": "Phương thức nạp tiền",
+  "Withdrawal_Methods": "Phương thức rút tiền"
 }

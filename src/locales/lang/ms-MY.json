@@ -1519,5 +1519,9 @@
   "recharge_type": "Jenis cas semula",
   "withdraw_type": "Jenis pengeluaran",
   "online": "dalam talian",
-  "Offline": "luar talian"
+  "Offline": "luar talian",
+  "Artificial": "tiruan",
+  "Cryptocurrency": "mata wang maya",
+  "Recharge_Method": "Kaedah cas semula",
+  "Withdrawal_Methods": "Kaedah pengeluaran"
 }
