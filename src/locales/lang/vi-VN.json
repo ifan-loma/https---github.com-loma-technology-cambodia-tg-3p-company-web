@@ -1526,5 +1526,6 @@
   "Withdrawal_Methods": "Phương thức rút tiền",
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Thao tác này sẽ xóa vĩnh viễn phần dữ liệu này. Bạn có muốn tiếp tục không?",
   "Deposit_address": "Địa chỉ/số thẻ nạp tiền",
-  "Withdrawal_address_card_number": "Địa chỉ/số thẻ rút tiền"
+  "Withdrawal_address_card_number": "Địa chỉ/số thẻ rút tiền",
+  "Deposit_bankName": "Tiền ảo/tên ngân hàng"
 }

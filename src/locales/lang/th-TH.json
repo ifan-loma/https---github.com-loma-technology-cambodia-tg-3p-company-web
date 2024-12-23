@@ -1526,5 +1526,6 @@
   "Withdrawal_Methods": "วิธีการถอนเงิน",
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "การดำเนินการนี้จะลบข้อมูลส่วนนี้อย่างถาวร คุณต้องการดำเนินการต่อหรือไม่",
   "Deposit_address": "ที่อยู่เติมเงิน/หมายเลขบัตร",
-  "Withdrawal_address_card_number": "ที่อยู่การถอนเงิน/หมายเลขบัตร"
+  "Withdrawal_address_card_number": "ที่อยู่การถอนเงิน/หมายเลขบัตร",
+  "Deposit_bankName": "สกุลเงินเสมือน/ชื่อธนาคาร"
 }

@@ -111,7 +111,7 @@
             },
         },
         {
-            title: t('bank_card_number'),
+            title: t('Deposit_address'),
             key: 'bankCardnumber',
             align: 'center',
             width: 180,
@@ -131,7 +131,7 @@
             align: 'center',
         },
         {
-            title: t('Deposit_address'),
+            title: t('Deposit_bankName'),
             key: 'bankName',
             align: 'center',
         },

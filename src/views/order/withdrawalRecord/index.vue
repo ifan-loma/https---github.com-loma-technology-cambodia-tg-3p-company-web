@@ -1,11 +1,11 @@
 <script setup lang="tsx">
     import { findMemberWithdrawalByCo, queryProxyMode } from '@/api';
-import { TheIcon } from '@/components/custom';
-import { useList } from '@/hooks';
-import { useUserStore } from '@/store';
-import { getToday } from '@/utils';
-import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
-import audit from './audit.vue';
+    import { TheIcon } from '@/components/custom';
+    import { useList } from '@/hooks';
+    import { useUserStore } from '@/store';
+    import { getToday } from '@/utils';
+    import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
+    import audit from './audit.vue';
     const userStore = useUserStore();
 
     defineOptions({
@@ -97,10 +97,15 @@ import audit from './audit.vue';
             fixed: 'left',
         },
         {
-            title: t('Withdrawal_address_card_number'),
+            title: t('Deposit_address'),
             key: 'bankCardnumber',
             align: 'center',
             width: 180,
+        },
+        {
+            title: t('Deposit_bankName'),
+            key: 'bankName',
+            align: 'center',
         },
         {
             title: t('Withdrawal_Methods'),
@@ -152,18 +157,11 @@ import audit from './audit.vue';
             key: 'afterAmount',
             align: 'center',
         },
-
         {
             title: t('Change_type'),
             key: 'changeTypeName',
             align: 'center',
             width: 160,
-        },
-
-        {
-            title: t('bank_name'),
-            key: 'bankName',
-            align: 'center',
         },
         {
             title: t('creation_time'),
