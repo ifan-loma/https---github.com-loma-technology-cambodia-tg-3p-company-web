@@ -44,7 +44,6 @@
                     if (!value) return;
                     var regex = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,20}$/;
                     return new Promise<void>((resolve, reject) => {
-                        console.log(regex.test(value));
                         if (!regex.test(value)) {
                             reject(new Error(t('Member_account_must_be_a_6-15-bit_letter_and_digital_combination')));
                         } else {
@@ -108,7 +107,7 @@
                 agentId: props.curItemdetail.agentId ? props.curItemdetail.agentId : null,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
                 phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
-                userRebateRate: props.curItemdetail.userRebateRate ? props.curItemdetail.userRebateRate : null,
+                userRebateRate: props.curItemdetail.userRebateRate ?? null,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
         } else {
