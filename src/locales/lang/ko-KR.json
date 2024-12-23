@@ -1526,5 +1526,6 @@
   "Withdrawal_Methods": "출금방법",
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "이 작업을 수행하면 이 데이터가 영구적으로 삭제됩니다. 계속하시겠습니까?",
   "Deposit_address": "충전 주소/카드번호",
-  "Withdrawal_address_card_number": "출금주소/카드번호"
+  "Withdrawal_address_card_number": "출금주소/카드번호",
+  "Deposit_bankName": "가상 화폐/은행 이름"
 }
