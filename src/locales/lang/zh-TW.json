@@ -1527,5 +1527,6 @@
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "此操作將永久刪除該條資料, 是否繼續",
   "Deposit_address": "儲值地址/卡號",
   "Withdrawal_address_card_number": "提現地址/卡號",
-  "Deposit_bankName": "虛擬幣/銀行名稱"
+  "Deposit_bankName": "虛擬幣/銀行名稱",
+  "The_cardholder_name_cannot_exceed_30_characters": "持卡人姓名長度不能超過30個字符"
 }

@@ -1526,5 +1526,6 @@
   "Withdrawal_Methods": "Kaedah pengeluaran",
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Operasi ini akan memadamkan sekeping data ini secara kekal. Adakah anda mahu meneruskan?",
   "Deposit_address": "Isi semula alamat/nombor kad",
-  "Withdrawal_address_card_number": "Alamat pengeluaran/nombor kad"
+  "Withdrawal_address_card_number": "Alamat pengeluaran/nombor kad",
+  "The_cardholder_name_cannot_exceed_30_characters": "Nama pemegang kad tidak boleh melebihi 30 aksara panjangnya"
 }

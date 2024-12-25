@@ -1527,5 +1527,6 @@
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Эта операция приведет к безвозвратному удалению этого фрагмента данных. Продолжить?",
   "Deposit_address": "Адрес пополнения/номер карты",
   "Withdrawal_address_card_number": "Адрес вывода/номер карты",
-  "Deposit_bankName": "Виртуальная валюта/название банка"
+  "Deposit_bankName": "Виртуальная валюта/название банка",
+  "The_cardholder_name_cannot_exceed_30_characters": "Длина имени владельца карты не может превышать 30 символов."
 }

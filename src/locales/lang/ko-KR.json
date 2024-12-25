@@ -1527,5 +1527,6 @@
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "이 작업을 수행하면 이 데이터가 영구적으로 삭제됩니다. 계속하시겠습니까?",
   "Deposit_address": "충전 주소/카드번호",
   "Withdrawal_address_card_number": "출금주소/카드번호",
-  "Deposit_bankName": "가상 화폐/은행 이름"
+  "Deposit_bankName": "가상 화폐/은행 이름",
+  "The_cardholder_name_cannot_exceed_30_characters": "카드 소유자 이름은 30자를 초과할 수 없습니다."
 }

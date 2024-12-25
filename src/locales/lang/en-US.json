@@ -1527,5 +1527,6 @@
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "This operation will permanently delete this piece of data. Do you want to continue?",
   "Deposit_address": "Recharge address/card number",
   "Withdrawal_address_card_number": "Withdrawal address/card number",
-  "Deposit_bankName": "Virtual currency/bank name"
+  "Deposit_bankName": "Virtual currency/bank name",
+  "The_cardholder_name_cannot_exceed_30_characters": "Cardholder name cannot exceed 30 characters in length"
 }
