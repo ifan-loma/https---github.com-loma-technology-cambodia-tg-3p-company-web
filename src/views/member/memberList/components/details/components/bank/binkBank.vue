@@ -113,8 +113,6 @@
         params.value.realName = props.curItemdetail.memberName;
     };
 
-    const rulesCardName = () => {};
-
     watch(
         () => props.show,
         o => {
@@ -141,7 +139,6 @@
                     <CustomInput
                         v-model:value="params.realName"
                         :placeholder="$t('please_enter')"
-                        @input="rulesCardName"
                         :disabled="props.curItemdetail.realNameStatus.toString() === '0' ? false : true" />
                 </n-form-item>
                 <n-form-item label-placement="top" label-align="left" :label="$t('bank_card_number')" :required="true" path="bankAccount">

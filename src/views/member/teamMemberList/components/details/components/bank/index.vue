@@ -103,6 +103,10 @@
     };
 
     const bindBankHandle = () => {
+        if (dataList.value.length > 0) {
+            props.curItemdetail.memberName = (dataList.value[0] as any).realName;
+            props.curItemdetail.realNameStatus = (dataList.value[0] as any).bindStatus;
+        }
         showModel.value = true;
     };
 </script>
