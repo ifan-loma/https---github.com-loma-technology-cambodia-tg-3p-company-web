@@ -60,6 +60,20 @@
                 trigger: ['blur', 'input'],
                 validator: async (rule: FormItemRule, value: string) => {
                     if (!value) return;
+                    return new Promise<void>((resolve, reject) => {
+                        if (value.length > 30) {
+                            reject(new Error(t('The_cardholder_name_cannot_exceed_30_characters')));
+                        } else {
+                            resolve();
+                        }
+                    });
+                },
+            },
+            {
+                required: true,
+                trigger: ['blur', 'input'],
+                validator: async (rule: FormItemRule, value: string) => {
+                    if (!value) return;
                     const isNumber = /[0-9]$/;
                     return new Promise<void>((resolve, reject) => {
                         if (isNumber.test(value)) {

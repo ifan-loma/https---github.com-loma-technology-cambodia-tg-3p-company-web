@@ -1527,5 +1527,6 @@
   "This_operation_will_permanently_delete_the_data_Do_you_want_to_continue": "Permanenteng tatanggalin ng operasyong ito ang piraso ng data Gusto mo bang magpatuloy?",
   "Deposit_address": "I-recharge ang address/numero ng card",
   "Withdrawal_address_card_number": "Address/numero ng card sa pag-withdraw",
-  "Deposit_bankName": "Virtual na pera/pangalan ng bangko"
+  "Deposit_bankName": "Virtual na pera/pangalan ng bangko",
+  "The_cardholder_name_cannot_exceed_30_characters": "Hindi maaaring lumampas sa 30 character ang haba ng pangalan ng cardholder"
 }
