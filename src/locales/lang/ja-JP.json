@@ -1528,5 +1528,6 @@
   "Deposit_address": "リチャージアドレス/カード番号",
   "Withdrawal_address_card_number": "出金先住所/カード番号",
   "Deposit_bankName": "仮想通貨・銀行名",
-  "The_cardholder_name_cannot_exceed_30_characters": "カード所有者の名前の長さは 30 文字を超えることはできません"
+  "The_cardholder_name_cannot_exceed_30_characters": "カード所有者の名前の長さは 30 文字を超えることはできません",
+  "Modify_the_notes_information": "備考情報の変更"
 }
