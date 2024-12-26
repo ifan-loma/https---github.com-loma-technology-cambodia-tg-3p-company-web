@@ -6,6 +6,8 @@
     import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
+    import remark from './remark.vue';
+
     const userStore = useUserStore();
 
     defineOptions({
@@ -233,20 +235,32 @@
             key: 'operate',
             align: 'center',
             fixed: 'right',
-            width: '140',
+            width: 180,
             render(row: any) {
-                return row.orderStatus !== null && row.orderStatus.toString() === '1' ? (
+                return (
                     <NSpace items-center justify="center">
-                        <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
-                            {{ default: () => t('review'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                        {row.orderStatus !== null && row.orderStatus.toString() === '1' ? (
+                            <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
+                                {{ default: () => t('review'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                            </NButton>
+                        ) : (
+                            ''
+                        )}
+                        <NButton size="small" text type="primary" onClick={() => handleRemark(row)}>
+                            {{ default: () => t('edit'), icon: () => <TheIcon icon="ep:edit" /> }}
                         </NButton>
                     </NSpace>
-                ) : (
-                    ''
                 );
             },
         },
     ];
+
+    const remarkShow = ref(false);
+
+    const handleRemark = (row: any) => {
+        curItemdetail.value = row as any;
+        remarkShow.value = true;
+    };
 
     const summary = () => {
         return [
@@ -363,5 +377,6 @@
             summary-placement="bottom"
             :summary="summary" />
         <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
+        <remark v-model:show="remarkShow" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>

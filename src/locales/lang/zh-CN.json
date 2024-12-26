@@ -1528,5 +1528,6 @@
   "Deposit_address": "钱包地址/卡号",
   "Withdrawal_address_card_number": "提现地址/卡号",
   "Deposit_bankName": "虚拟币/银行名称",
-  "The_cardholder_name_cannot_exceed_30_characters": "持卡人姓名长度不能超过30个字符"
+  "The_cardholder_name_cannot_exceed_30_characters": "持卡人姓名长度不能超过30个字符",
+  "Modify_the_notes_information": "修改备注信息"
 }

@@ -1528,5 +1528,6 @@
   "Deposit_address": "បញ្ចូលអាសយដ្ឋាន/លេខកាត",
   "Withdrawal_address_card_number": "អាសយដ្ឋានដកប្រាក់ / លេខកាត",
   "Deposit_bankName": "រូបិយប័ណ្ណនិម្មិត/ឈ្មោះធនាគារ",
-  "The_cardholder_name_cannot_exceed_30_characters": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចលើសពី 30 តួអក្សរបានទេ។"
+  "The_cardholder_name_cannot_exceed_30_characters": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចលើសពី 30 តួអក្សរបានទេ។",
+  "Modify_the_notes_information": "កែប្រែព័ត៌មានកំណត់ចំណាំ"
 }

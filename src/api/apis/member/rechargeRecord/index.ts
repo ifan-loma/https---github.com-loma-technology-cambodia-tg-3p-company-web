@@ -13,3 +13,9 @@ export const approvalMemberChangeAmount = makeRequest({
     url: PREFIX + 'merchant/approvalMemberChangeAmount',
     method: 'post',
 });
+
+//充值提现列表修改备注
+export const updateRemarks = makeRequest({
+    url: PREFIX + 'merchant/updateRemarks',
+    method: 'post',
+});
