@@ -84,6 +84,13 @@
 
     const columns: DataTableColumns = [
         {
+            title: t('agent_account'),
+            key: 'agentAccName',
+            align: 'center',
+            width: 140,
+            fixed: 'left',
+        },
+        {
             title: t('member_account'),
             key: 'memberAccountNumber',
             align: 'center',
@@ -224,7 +231,7 @@
     const summary = () => {
         return [
             {
-                memberAccountNumber: { value: [h('span', t('total_'))] },
+                agentAccName: { value: [h('span', t('total_'))] },
                 beforeAmount: { value: h('span', total.value.totalBeforeAmount) },
                 amount: { value: h('span', total.value.totalAmount) },
                 afterAmount: { value: h('span', total.value.totalAfterAmount) },
