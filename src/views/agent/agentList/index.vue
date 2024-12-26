@@ -10,6 +10,7 @@
     const { hasPermission } = usePermission();
     const userStore = useUserStore();
     const { t } = useI18n();
+    const router = useRouter();
 
     defineOptions({
         name: 'agentList',
@@ -135,11 +136,49 @@
             title: t('number_of_lower-level_members'),
             key: 'subMemberCount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton
+                        text
+                        type={row.subMemberCount > 0 ? 'primary' : ''}
+                        onclick={() =>
+                            row.subMemberCount > 0
+                                ? router.push({
+                                      path: '/member/teamMemberList',
+                                      query: {
+                                          id: row.id,
+                                      },
+                                  })
+                                : ''
+                        }>
+                        {{ default: () => row.subMemberCount }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('number_of_team_members'),
             key: 'teamMemberCount',
             align: 'center',
+            render(row: any) {
+                return (
+                    <NButton
+                        text
+                        type={row.teamMemberCount > 0 ? 'primary' : ''}
+                        onclick={() =>
+                            row.teamMemberCount > 0
+                                ? router.push({
+                                      path: '/member/teamMemberList',
+                                      query: {
+                                          id: row.id,
+                                      },
+                                  })
+                                : ''
+                        }>
+                        {{ default: () => row.teamMemberCount }}
+                    </NButton>
+                );
+            },
         },
         {
             title: t('updater'),
