@@ -3,6 +3,7 @@
         memberResetLoginPassword,
         memberUnbundleRealName,
         queryCountryList,
+        queryMerchantAgentList,
         queryTeamMemberList,
         teamMemberListExport,
         updateMemberStatus,
@@ -22,6 +23,7 @@
         transferMember,
         upDownPoints,
     } from './components';
+    const route = useRoute();
 
     defineOptions({
         name: 'memberList',
@@ -46,6 +48,7 @@
         memberAccount: '', //会员账号
         memberStatus: '', //会员状态 0-冻结 1-正常
         vipLevel: '', //VIP等级 - vip level of the member
+        agentId: null,
         recommender: '', //上级邀请人who recommed this member - member account
         registrationDateStart: '', //注册时间-开始， yyyy-mm-dd hh:mm:ss
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
@@ -73,6 +76,7 @@
         queryMethod: queryTeamMemberList,
         exportMethod: teamMemberListExport,
         rangeOptions: ['registrationDateStart', 'registrationDateEnd'],
+        isInit: false,
         totalKey: 'total',
     });
 
@@ -392,8 +396,28 @@
         }
     };
 
-    onMounted(() => {
+    const newAgentOptions = ref<any[]>([]);
+    const getAgentList = async () => {
+        newAgentOptions.value = [];
+        try {
+            const { datas } = await queryMerchantAgentList();
+            datas &&
+                datas.forEach((item: any) => {
+                    newAgentOptions.value.push({
+                        label: item.agentAccName,
+                        value: item.id,
+                    });
+                });
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    onActivated(() => {
         getCountryList();
+        getAgentList();
+        params.value.agentId = route.query.id ? Number(route.query.id) : null;
+        getData();
     });
 </script>
 
@@ -406,6 +430,15 @@
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
                     <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-160!" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('Agent_Name')">
+                    <n-select
+                        v-model:value="params.agentId"
+                        filterable
+                        :options="newAgentOptions"
+                        clearable
+                        class="w-160!"
+                        :placeholder="$t('Agent_Name')" />
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('vip_level')">
                     <CustomInput v-model:value="params.vipLevel" :placeholder="$t('vip_level')" class="w-160!" />
