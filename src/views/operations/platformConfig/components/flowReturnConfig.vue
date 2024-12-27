@@ -80,19 +80,6 @@
             deep: true,
         },
     );
-
-    const switchChange = (type: any) => {
-        if (type === 1 && params.value.commissionSwitch) {
-            params.value.profitCommissionSwitch = false;
-            params.value.rechargeCommissionSwitch = false;
-        } else if (type === 2 && params.value.profitCommissionSwitch) {
-            params.value.commissionSwitch = false;
-            params.value.rechargeCommissionSwitch = false;
-        } else if (type === 3 && params.value.rechargeCommissionSwitch) {
-            params.value.profitCommissionSwitch = false;
-            params.value.commissionSwitch = false;
-        }
-    };
 </script>
 
 <template>
@@ -107,7 +94,7 @@
                     <n-grid-item>
                         <h1 class="mb-25">
                             <span class="text-16 mr-24">{{ $t('Everyone_s_loan_flow_returning_configuration') }}</span>
-                            <n-switch v-model:value="params.commissionSwitch" @update:value="switchChange(1)">
+                            <n-switch v-model:value="params.commissionSwitch">
                                 <template #checked>{{ $t('open') }}</template>
                                 <template #unchecked>{{ $t('close') }}</template>
                             </n-switch>
@@ -125,7 +112,7 @@
                     <n-grid-item>
                         <h1 class="flex-y-center text-16 mb-25">
                             <span class="mr-24">{{ $t('Renren_s_loan_profit_and_loss_returning_commission_configuration') }}</span>
-                            <n-switch v-model:value="params.profitCommissionSwitch" @update:value="switchChange(2)">
+                            <n-switch v-model:value="params.profitCommissionSwitch">
                                 <template #checked>{{ $t('open') }}</template>
                                 <template #unchecked>{{ $t('close') }}</template>
                             </n-switch>
@@ -144,7 +131,7 @@
                     <n-grid-item>
                         <h1 class="flex-y-center text-16 mb-25">
                             <span class="mr-24">{{ $t('Renren_loan_recharge_rebate_configuration') }}</span>
-                            <n-switch v-model:value="params.rechargeCommissionSwitch" @update:value="switchChange(3)">
+                            <n-switch v-model:value="params.rechargeCommissionSwitch">
                                 <template #checked>{{ $t('open') }}</template>
                                 <template #unchecked>{{ $t('close') }}</template>
                             </n-switch>
