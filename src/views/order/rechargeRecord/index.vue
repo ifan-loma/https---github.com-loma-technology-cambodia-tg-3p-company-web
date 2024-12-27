@@ -99,6 +99,13 @@
             fixed: 'left',
         },
         {
+            title: t('referrer_account'),
+            key: 'recommender',
+            align: 'center',
+            width: 140,
+            fixed: 'left',
+        },
+        {
             title: t('order_number'),
             key: 'orderNo',
             align: 'center',
