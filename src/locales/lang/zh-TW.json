@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "提現地址/卡號",
   "Deposit_bankName": "虛擬幣/銀行名稱",
   "The_cardholder_name_cannot_exceed_30_characters": "持卡人姓名長度不能超過30個字符",
-  "Modify_the_notes_information": "修改備註資訊"
+  "Modify_the_notes_information": "修改備註資訊",
+  "Customer_Name": "客戶姓名"
 }

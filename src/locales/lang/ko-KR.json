@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "출금주소/카드번호",
   "Deposit_bankName": "가상 화폐/은행 이름",
   "The_cardholder_name_cannot_exceed_30_characters": "카드 소유자 이름은 30자를 초과할 수 없습니다.",
-  "Modify_the_notes_information": "비고정보 수정"
+  "Modify_the_notes_information": "비고정보 수정",
+  "Customer_Name": "고객 이름"
 }

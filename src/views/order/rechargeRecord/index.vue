@@ -85,22 +85,8 @@
 
     const columns: DataTableColumns = [
         {
-            title: t('agent_account'),
-            key: 'agentAccName',
-            align: 'center',
-            width: 140,
-            fixed: 'left',
-        },
-        {
             title: t('member_account'),
             key: 'memberAccountNumber',
-            align: 'center',
-            width: 140,
-            fixed: 'left',
-        },
-        {
-            title: t('referrer_account'),
-            key: 'recommender',
             align: 'center',
             width: 140,
             fixed: 'left',
@@ -111,6 +97,18 @@
             align: 'center',
             width: 220,
             fixed: 'left',
+        },
+        {
+            title: t('agent_account'),
+            key: 'agentAccName',
+            align: 'center',
+            width: 140,
+        },
+        {
+            title: t('referrer_account'),
+            key: 'recommender',
+            align: 'center',
+            width: 140,
         },
         {
             title: t('currency'),

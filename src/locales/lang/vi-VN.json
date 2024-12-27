@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "Địa chỉ/số thẻ rút tiền",
   "Deposit_bankName": "Tiền ảo/tên ngân hàng",
   "The_cardholder_name_cannot_exceed_30_characters": "Tên chủ thẻ dài không quá 30 ký tự",
-  "Modify_the_notes_information": "Sửa đổi thông tin nhận xét"
+  "Modify_the_notes_information": "Sửa đổi thông tin nhận xét",
+  "Customer_Name": "Tên khách hàng"
 }

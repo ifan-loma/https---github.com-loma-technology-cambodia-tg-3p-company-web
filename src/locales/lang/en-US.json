@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "Withdrawal address/card number",
   "Deposit_bankName": "Virtual currency/bank name",
   "The_cardholder_name_cannot_exceed_30_characters": "Cardholder name cannot exceed 30 characters in length",
-  "Modify_the_notes_information": "Modify remark information"
+  "Modify_the_notes_information": "Modify remark information",
+  "Customer_Name": "Customer name"
 }

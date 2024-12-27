@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "Address/numero ng card sa pag-withdraw",
   "Deposit_bankName": "Virtual na pera/pangalan ng bangko",
   "The_cardholder_name_cannot_exceed_30_characters": "Hindi maaaring lumampas sa 30 character ang haba ng pangalan ng cardholder",
-  "Modify_the_notes_information": "Baguhin ang impormasyon ng komento"
+  "Modify_the_notes_information": "Baguhin ang impormasyon ng komento",
+  "Customer_Name": "Pangalan ng customer"
 }

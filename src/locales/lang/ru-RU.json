@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "Адрес вывода/номер карты",
   "Deposit_bankName": "Виртуальная валюта/название банка",
   "The_cardholder_name_cannot_exceed_30_characters": "Длина имени владельца карты не может превышать 30 символов.",
-  "Modify_the_notes_information": "Изменить информацию примечания"
+  "Modify_the_notes_information": "Изменить информацию примечания",
+  "Customer_Name": "Имя клиента"
 }

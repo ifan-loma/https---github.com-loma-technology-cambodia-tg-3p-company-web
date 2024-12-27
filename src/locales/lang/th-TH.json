@@ -1529,5 +1529,6 @@
   "Withdrawal_address_card_number": "ที่อยู่การถอนเงิน/หมายเลขบัตร",
   "Deposit_bankName": "สกุลเงินเสมือน/ชื่อธนาคาร",
   "The_cardholder_name_cannot_exceed_30_characters": "ชื่อผู้ถือบัตรต้องมีความยาวไม่เกิน 30 ตัวอักษร",
-  "Modify_the_notes_information": "แก้ไขข้อมูลหมายเหตุ"
+  "Modify_the_notes_information": "แก้ไขข้อมูลหมายเหตุ",
+  "Customer_Name": "ชื่อลูกค้า"
 }
