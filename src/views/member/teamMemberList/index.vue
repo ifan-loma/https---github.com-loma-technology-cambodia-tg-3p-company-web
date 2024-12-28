@@ -54,6 +54,7 @@
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
         orderField: undefined,
         orderType: undefined,
+        includeSubordinates: undefined, //是否包含下级
     });
 
     const {
@@ -417,6 +418,11 @@
         getCountryList();
         getAgentList();
         params.value.agentId = route.query.id ? Number(route.query.id) : null;
+        params.value.includeSubordinates = route.query.includeSubordinates
+            ? route.query.includeSubordinates.toString() === 'true'
+                ? true
+                : false
+            : undefined;
         getData();
     });
 </script>
@@ -439,6 +445,9 @@
                         clearable
                         class="w-160!"
                         :placeholder="$t('Agent_Name')" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('include_sub_level')">
+                    <n-checkbox v-model:checked="params.includeSubordinates"></n-checkbox>
                 </n-form-item>
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('vip_level')">
                     <CustomInput v-model:value="params.vipLevel" :placeholder="$t('vip_level')" class="w-160!" />

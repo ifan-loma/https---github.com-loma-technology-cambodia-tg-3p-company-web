@@ -4,6 +4,7 @@
     import { NButton, NSwitch, type DataTableColumns } from 'naive-ui';
     import { TheIcon } from '~/src/components/custom';
     import { SmsConfig } from './components';
+
     defineOptions({
         name: 'smsList',
     });

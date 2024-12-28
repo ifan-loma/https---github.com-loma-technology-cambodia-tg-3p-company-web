@@ -147,6 +147,7 @@
                                       path: '/member/teamMemberList',
                                       query: {
                                           id: row.id,
+                                          includeSubordinates: 'false',
                                       },
                                   })
                                 : ''
@@ -171,6 +172,7 @@
                                       path: '/member/teamMemberList',
                                       query: {
                                           id: row.id,
+                                          includeSubordinates: 'true',
                                       },
                                   })
                                 : ''
