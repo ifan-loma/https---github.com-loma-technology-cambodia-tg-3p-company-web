@@ -2,6 +2,7 @@
     import { memberCheckByIp } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
+    import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace } from 'naive-ui';
     import { Details } from '../../member/memberList/components';
 
@@ -15,8 +16,8 @@
         pageNum: 1,
         pageSize: 20,
         checkValue: '', //IP地址 - IP Address
-        startDateTime: '',
-        endDateTime: '',
+        startDateTime: getToday().startDate,
+        endDateTime: getToday().endDate,
     });
 
     const {
@@ -91,6 +92,37 @@
             width: 170,
         },
     ];
+
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.startDateTime = getToday().startDate;
+        params.value.endDateTime = getToday().endDate;
+        dateType.value = 1;
+    };
+
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.startDateTime = timeData[0];
+        params.value.endDateTime = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
+
+    //初始化默认今日
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
@@ -99,14 +131,14 @@
             <n-form-item :label="$t('ip_address')" label-placement="left" :show-feedback="false">
                 <n-input v-model:value="params.checkValue" :placeholder="$t('ip_address')" />
             </n-form-item>
-            <n-form-item :label="$t('date')" path="date" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('operation_time')" path="date" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading">
                 <template #icon>
@@ -114,12 +146,16 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
+        </n-space>
+
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <Details v-model:show="detailsShow" :curItemdetail="curItemdetail" @getData="getData" />
         <CustomdataTable :pagination="pagination" :loading="tableLoading" :columns="columns" :data="dataList" />
