@@ -1530,5 +1530,6 @@
   "Deposit_bankName": "虚拟币/银行名称",
   "The_cardholder_name_cannot_exceed_30_characters": "持卡人姓名长度不能超过30个字符",
   "Modify_the_notes_information": "修改备注信息",
-  "Customer_Name": "客户姓名"
+  "Customer_Name": "客户姓名",
+  "Cumulative_recharge_on_the_day": "当日累计充值"
 }

@@ -1530,5 +1530,6 @@
   "Deposit_bankName": "仮想通貨・銀行名",
   "The_cardholder_name_cannot_exceed_30_characters": "カード所有者の名前の長さは 30 文字を超えることはできません",
   "Modify_the_notes_information": "備考情報の変更",
-  "Customer_Name": "顧客名"
+  "Customer_Name": "顧客名",
+  "Cumulative_recharge_on_the_day": "当日の累計チャージ"
 }

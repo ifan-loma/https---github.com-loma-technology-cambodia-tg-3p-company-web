@@ -1530,5 +1530,6 @@
   "Deposit_bankName": "Virtual currency/bank name",
   "The_cardholder_name_cannot_exceed_30_characters": "Cardholder name cannot exceed 30 characters in length",
   "Modify_the_notes_information": "Modify remark information",
-  "Customer_Name": "Customer name"
+  "Customer_Name": "Customer name",
+  "Cumulative_recharge_on_the_day": "Accumulated recharge on the day"
 }

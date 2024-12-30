@@ -1530,5 +1530,6 @@
   "Deposit_bankName": "Виртуальная валюта/название банка",
   "The_cardholder_name_cannot_exceed_30_characters": "Длина имени владельца карты не может превышать 30 символов.",
   "Modify_the_notes_information": "Изменить информацию примечания",
-  "Customer_Name": "Имя клиента"
+  "Customer_Name": "Имя клиента",
+  "Cumulative_recharge_on_the_day": "Накопленное пополнение за день"
 }

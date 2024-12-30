@@ -1530,5 +1530,6 @@
   "Deposit_bankName": "រូបិយប័ណ្ណនិម្មិត/ឈ្មោះធនាគារ",
   "The_cardholder_name_cannot_exceed_30_characters": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចលើសពី 30 តួអក្សរបានទេ។",
   "Modify_the_notes_information": "កែប្រែព័ត៌មានកំណត់ចំណាំ",
-  "Customer_Name": "ឈ្មោះអតិថិជន"
+  "Customer_Name": "ឈ្មោះអតិថិជន",
+  "Cumulative_recharge_on_the_day": "បញ្ចូលទឹកប្រាក់បន្ថែមនៅថ្ងៃ"
 }

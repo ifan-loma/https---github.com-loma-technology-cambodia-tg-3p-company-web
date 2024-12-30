@@ -100,7 +100,7 @@
             <n-space>
                 <n-form-item :label="$t('receiving_conditions')" :required="true" path="getAwardSingleRechargeAmount">
                     <n-input-group>
-                        <n-input-group-label>{{ $t('single_recharge') }}</n-input-group-label>
+                        <n-input-group-label>{{ $t('Cumulative_recharge_on_the_day') }} ≥</n-input-group-label>
                         <n-input-number v-model:value="params.getAwardSingleRechargeAmount" :showButton="false" min="0" />
                         <n-input-group-label>{{ merchantInfo.symbol }}</n-input-group-label>
                     </n-input-group>
