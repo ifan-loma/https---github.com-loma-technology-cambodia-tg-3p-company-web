@@ -9,8 +9,8 @@
     } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
-    import { renderIcon } from '~/src/utils';
+    import { getLocal, renderIcon } from '@/utils';
+    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, SelectRenderLabel, type DataTableColumns } from 'naive-ui';
     import {
         Details,
         codeClear,
@@ -51,6 +51,8 @@
         registrationDateEnd: '', //注册时间-结束， yyyy-mm-dd hh:mm:ss
         orderField: undefined,
         orderType: undefined,
+        phoneCode: null,
+        phoneNumber: null,
     });
 
     const {
@@ -386,6 +388,18 @@
         }
     };
 
+    //自定义区号标签
+    const renderLabel: SelectRenderLabel = (option: any) => {
+        return (
+            <div class="flex items-center">
+                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
+                <div class="w-100 truncate">
+                    {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
+                </div>
+            </div>
+        );
+    };
+
     onMounted(() => {
         getCountryList();
     });
@@ -415,6 +429,27 @@
                         :start-placeholder="$t('start_date')"
                         :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
+                </n-form-item>
+                <n-form-item label-placement="left" :label="$t('phone_number_')" :show-feedback="false">
+                    <n-input-group>
+                        <n-select
+                            class="w-120"
+                            v-model:value="params.phoneCode"
+                            :options="countryList"
+                            filterable
+                            :consistent-menu-width="false"
+                            :render-label="renderLabel"
+                            value-field="phoneCode"
+                            clearable
+                            :placeholder="$t('phone_area')"></n-select>
+                        <n-input-number
+                            v-model:value="params.phoneNumber"
+                            :show-button="false"
+                            :placeholder="$t('phone_number')"
+                            :min="0"
+                            clearable
+                            class="w-180" />
+                    </n-input-group>
                 </n-form-item>
             </n-space>
         </n-space>

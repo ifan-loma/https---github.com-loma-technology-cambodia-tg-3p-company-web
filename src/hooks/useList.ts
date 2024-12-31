@@ -125,6 +125,7 @@ export default function useList<T, k, U = any>({
         try {
             range.value = null;
             params.value = Params || cloneDeep(initData);
+            console.log(params.value);
             pagination.page = 1;
             pagination.pageSize = 20;
             curItemdetail.value = {} as any;

@@ -10,8 +10,8 @@
     } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { renderIcon } from '@/utils';
-    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, type DataTableColumns } from 'naive-ui';
+    import { getLocal, renderIcon } from '@/utils';
+    import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, SelectRenderLabel, type DataTableColumns } from 'naive-ui';
     import {
         Details,
         codeClear,
@@ -55,6 +55,8 @@
         orderField: undefined,
         orderType: undefined,
         includeSubordinates: undefined, //是否包含下级
+        phoneCode: null,
+        phoneNumber: null,
     });
 
     const {
@@ -414,6 +416,18 @@
         }
     };
 
+    //自定义区号标签
+    const renderLabel: SelectRenderLabel = (option: any) => {
+        return (
+            <div class="flex items-center">
+                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
+                <div class="w-100 truncate">
+                    {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
+                </div>
+            </div>
+        );
+    };
+
     onActivated(() => {
         getCountryList();
         getAgentList();
@@ -434,21 +448,7 @@
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('member_account')">
                     <CustomInput v-model:value="params.memberAccount" :placeholder="$t('member_account')" class="w-160!" />
                 </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
-                    <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-160!" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('Agent_Name')">
-                    <n-select
-                        v-model:value="params.agentId"
-                        filterable
-                        :options="newAgentOptions"
-                        clearable
-                        class="w-160!"
-                        :placeholder="$t('Agent_Name')" />
-                </n-form-item>
-                <n-form-item label-placement="left" :show-feedback="false" :label="$t('include_sub_level')">
-                    <n-checkbox v-model:checked="params.includeSubordinates"></n-checkbox>
-                </n-form-item>
+
                 <n-form-item label-placement="left" :show-feedback="false" :label="$t('vip_level')">
                     <CustomInput v-model:value="params.vipLevel" :placeholder="$t('vip_level')" class="w-160!" />
                 </n-form-item>
@@ -463,6 +463,42 @@
                         :start-placeholder="$t('start_date')"
                         :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('Agent_Name')">
+                    <n-select
+                        v-model:value="params.agentId"
+                        filterable
+                        :options="newAgentOptions"
+                        clearable
+                        class="w-160!"
+                        :placeholder="$t('Agent_Name')" />
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false">
+                    <n-checkbox v-model:checked="params.includeSubordinates">{{ $t('include_sub_level') }}</n-checkbox>
+                </n-form-item>
+                <n-form-item label-placement="left" :label="$t('phone_number_')" :show-feedback="false">
+                    <n-input-group>
+                        <n-select
+                            class="w-120"
+                            v-model:value="params.phoneCode"
+                            :options="countryList"
+                            filterable
+                            :consistent-menu-width="false"
+                            :render-label="renderLabel"
+                            value-field="phoneCode"
+                            clearable
+                            :placeholder="$t('phone_area')"></n-select>
+                        <n-input-number
+                            v-model:value="params.phoneNumber"
+                            :show-button="false"
+                            :placeholder="$t('phone_number')"
+                            :min="0"
+                            clearable
+                            class="w-180" />
+                    </n-input-group>
+                </n-form-item>
+                <n-form-item label-placement="left" :show-feedback="false" :label="$t('status')">
+                    <n-select v-model:value="params.memberStatus" :options="ACCOUNTSTATUS" class="w-140!" />
                 </n-form-item>
             </n-space>
         </n-space>
