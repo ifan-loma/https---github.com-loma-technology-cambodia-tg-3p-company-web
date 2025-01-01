@@ -1539,5 +1539,6 @@
     "Method_of_issuing": "出款方式",
     "Exporter": "出款人",
     "certificate": "凭证",
-    "Whether_to_get_the_first_payment": "是否第一次出款"
+    "Whether_to_get_the_first_payment": "是否第一次出款",
+    "Financial_deposit_review": "财务出款审核"
 }

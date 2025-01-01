@@ -4,6 +4,7 @@
     import { useCurrencyList, useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
+    import audit from './audit.vue';
     import { ORDERSTATUS, ORDERSTATUSOPTIONS, RECHARGEMETHOD, RECHARGETYPE } from './index';
 
     defineOptions({
@@ -24,13 +25,27 @@
         endTime: '', //结束时间
     });
 
-    const { dataList, tableLoading, pagination, total, range, getData, handleupdateRange, handleQuery, handleReset, resetLoading, searchLoading } =
-        useList({
-            params,
-            queryMethod: findMemberPaymentOutByCo,
-            rangeOptions: ['startTime', 'endTime'],
-            totalKey: 'total',
-        });
+    const {
+        dataList,
+        tableLoading,
+        pagination,
+        total,
+        curItemdetail,
+        range,
+        getData,
+        handleupdateRange,
+        handleQuery,
+        handleReset,
+        resetLoading,
+        searchLoading,
+        showModel,
+        handleShowModal,
+    } = useList({
+        params,
+        queryMethod: findMemberPaymentOutByCo,
+        rangeOptions: ['startTime', 'endTime'],
+        totalKey: 'total',
+    });
 
     const columns: DataTableColumns = [
         {
@@ -187,6 +202,26 @@
                 tooltip: true,
             },
         },
+        {
+            title: t('operation'),
+            key: 'operate',
+            align: 'center',
+            fixed: 'right',
+            width: 120,
+            render(row: any) {
+                return (
+                    <NSpace items-center justify="center">
+                        {row.orderStatus !== null && row.orderStatus.toString() === '1' ? (
+                            <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
+                                {{ default: () => t('review'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                            </NButton>
+                        ) : (
+                            ''
+                        )}
+                    </NSpace>
+                );
+            },
+        },
     ];
 
     const summary = () => {
@@ -294,5 +329,6 @@
             :columns="columns"
             :pagination="pagination"
             :data="dataList" />
+        <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />
     </CommonPage>
 </template>

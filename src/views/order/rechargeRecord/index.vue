@@ -13,6 +13,7 @@
     defineOptions({
         name: 'rechargeRecord',
     });
+
     const { currencyOptions } = useCurrencyList();
     const { t } = useI18n();
 

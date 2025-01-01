@@ -1539,5 +1539,6 @@
   "Renren_loan_account": "บัญชีเรนเรนได",
   "Whether_to_get_the_first_payment": "เป็นการถอนเงินครั้งแรกหรือไม่?",
   "certificate": "ใบรับรอง",
-  "in_progress": "อยู่ระหว่างดำเนินการ"
+  "in_progress": "อยู่ระหว่างดำเนินการ",
+  "Financial_deposit_review": "การตรวจสอบการเบิกจ่ายทางการเงิน"
 }
