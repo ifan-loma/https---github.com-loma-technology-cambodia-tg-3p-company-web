@@ -19,7 +19,7 @@
         pageSize: 20,
         currencyId: '', //币种Id
         memberAccountNumber: '', //会员账号
-        orderStatus: '', //订单状态：全部：不传值，1：进行中，2：成功，3.拒绝
+        orderStatus: '', //订单状态：全部：不传值，1：待审核，2：审核通过，3.审核拒绝
         orderNo: '', //订单号
         startTime: '', //开始时间
         endTime: '', //结束时间
