@@ -143,12 +143,6 @@
                 <n-form-item :label="'H5' + $t('address')" :required="true" path="siteAddressH5">
                     <n-input v-model:value="params.siteAddressH5" />
                 </n-form-item>
-                <n-form-item :label="'IOS' + $t('download_address')" :required="true" path="apkAddressIos">
-                    <n-input v-model:value="params.apkAddressIos" />
-                </n-form-item>
-                <n-form-item :label="'Android' + $t('download_address')" :required="true" path="apkAddressAndroid">
-                    <n-input v-model:value="params.apkAddressAndroid" />
-                </n-form-item>
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'platformConfig'">
                         <template #icon>
