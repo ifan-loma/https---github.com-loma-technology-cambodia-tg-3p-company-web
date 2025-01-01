@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "Hindi maaaring lumampas sa 30 character ang haba ng pangalan ng cardholder",
   "Modify_the_notes_information": "Baguhin ang impormasyon ng komento",
   "Customer_Name": "Pangalan ng customer",
-  "Cumulative_recharge_on_the_day": "Naipon na recharge sa araw"
+  "Cumulative_recharge_on_the_day": "Naipon na recharge sa araw",
+  "财务出款": "Pananalapi na disbursement",
+  "Change_the_type_name": "Baguhin ang pangalan ng uri",
+  "Exporter": "nagbabayad",
+  "Method_of_issuing": "Paraan ng pag-withdraw",
+  "Renren_loan_account": "Renrendai account",
+  "Whether_to_get_the_first_payment": "Ito ba ang unang pagkakataon na mag-withdraw ng pera?",
+  "certificate": "sertipiko",
+  "in_progress": "nasa progreso"
 }

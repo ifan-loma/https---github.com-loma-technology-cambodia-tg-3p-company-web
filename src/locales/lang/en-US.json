@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "Cardholder name cannot exceed 30 characters in length",
   "Modify_the_notes_information": "Modify remark information",
   "Customer_Name": "Customer name",
-  "Cumulative_recharge_on_the_day": "Accumulated recharge on the day"
+  "Cumulative_recharge_on_the_day": "Accumulated recharge on the day",
+  "财务出款": "Financial disbursement",
+  "Change_the_type_name": "Change type name",
+  "Exporter": "payer",
+  "Method_of_issuing": "Withdrawal method",
+  "Renren_loan_account": "Renrendai account",
+  "Whether_to_get_the_first_payment": "Is it the first time to withdraw money?",
+  "certificate": "certificate",
+  "in_progress": "in progress"
 }

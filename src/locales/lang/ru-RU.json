@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "Длина имени владельца карты не может превышать 30 символов.",
   "Modify_the_notes_information": "Изменить информацию примечания",
   "Customer_Name": "Имя клиента",
-  "Cumulative_recharge_on_the_day": "Накопленное пополнение за день"
+  "Cumulative_recharge_on_the_day": "Накопленное пополнение за день",
+  "财务出款": "Финансовые выплаты",
+  "Change_the_type_name": "Изменить название типа",
+  "Exporter": "плательщик",
+  "Method_of_issuing": "Способ вывода средств",
+  "Renren_loan_account": "Аккаунт Ренрендай",
+  "Whether_to_get_the_first_payment": "Это первый раз, когда выводят деньги?",
+  "certificate": "сертификат",
+  "in_progress": "в ходе выполнения"
 }

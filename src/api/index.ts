@@ -59,5 +59,6 @@ export * from '@/api/apis/cms';
 export * from '@/api/apis/cryptoCurrency/list';
 export * from '@/api/apis/cryptoCurrency/walletAddress';
 export * from '@/api/apis/member/abnormalorders';
+export * from '@/api/apis/member/financialWithdrawal';
 export * from '@/api/apis/member/rechargeRecord';
 export * from '@/api/apis/member/withdrawalRecord';

@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "카드 소유자 이름은 30자를 초과할 수 없습니다.",
   "Modify_the_notes_information": "비고정보 수정",
   "Customer_Name": "고객 이름",
-  "Cumulative_recharge_on_the_day": "당일 누적 충전량"
+  "Cumulative_recharge_on_the_day": "당일 누적 충전량",
+  "财务出款": "금융지출",
+  "Change_the_type_name": "유형 이름 변경",
+  "Exporter": "지불인",
+  "Method_of_issuing": "출금방법",
+  "Renren_loan_account": "렌렌다이 계정",
+  "Whether_to_get_the_first_payment": "돈을 인출하는 것은 처음인가요?",
+  "certificate": "자격증",
+  "in_progress": "진행 중"
 }

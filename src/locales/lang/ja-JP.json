@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "カード所有者の名前の長さは 30 文字を超えることはできません",
   "Modify_the_notes_information": "備考情報の変更",
   "Customer_Name": "顧客名",
-  "Cumulative_recharge_on_the_day": "当日の累計チャージ"
+  "Cumulative_recharge_on_the_day": "当日の累計チャージ",
+  "财务出款": "金銭的支出",
+  "Change_the_type_name": "型名の変更",
+  "Exporter": "支払者",
+  "Method_of_issuing": "出金方法",
+  "Renren_loan_account": "れんれんだいアカウント",
+  "Whether_to_get_the_first_payment": "お金を引き出すのは初めてですか?",
+  "certificate": "証明書",
+  "in_progress": "進行中"
 }

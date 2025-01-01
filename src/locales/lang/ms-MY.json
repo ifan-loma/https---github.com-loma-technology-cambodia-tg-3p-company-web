@@ -1531,5 +1531,13 @@
   "Modify_the_notes_information": "Ubah suai maklumat catatan",
   "Deposit_bankName": "Mata wang maya/nama bank",
   "Customer_Name": "Nama pelanggan",
-  "Cumulative_recharge_on_the_day": "Caj semula terkumpul pada hari itu"
+  "Cumulative_recharge_on_the_day": "Caj semula terkumpul pada hari itu",
+  "财务出款": "Pengeluaran kewangan",
+  "Change_the_type_name": "Tukar nama jenis",
+  "Exporter": "pembayar",
+  "Method_of_issuing": "Kaedah pengeluaran",
+  "Renren_loan_account": "akaun Renrendai",
+  "Whether_to_get_the_first_payment": "Adakah ini kali pertama untuk mengeluarkan wang?",
+  "certificate": "sijil",
+  "in_progress": "sedang berjalan"
 }

@@ -51,6 +51,7 @@
         'user',
         'role',
         'menu',
+        'financialWithdrawal',
     ]);
 </script>
 

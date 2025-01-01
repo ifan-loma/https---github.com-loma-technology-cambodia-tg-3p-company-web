@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "ชื่อผู้ถือบัตรต้องมีความยาวไม่เกิน 30 ตัวอักษร",
   "Modify_the_notes_information": "แก้ไขข้อมูลหมายเหตุ",
   "Customer_Name": "ชื่อลูกค้า",
-  "Cumulative_recharge_on_the_day": "ยอดเติมเงินสะสมในวันนั้น"
+  "Cumulative_recharge_on_the_day": "ยอดเติมเงินสะสมในวันนั้น",
+  "财务出款": "การเบิกจ่ายทางการเงิน",
+  "Change_the_type_name": "เปลี่ยนชื่อประเภท",
+  "Exporter": "ผู้ชำระเงิน",
+  "Method_of_issuing": "วิธีการถอนเงิน",
+  "Renren_loan_account": "บัญชีเรนเรนได",
+  "Whether_to_get_the_first_payment": "เป็นการถอนเงินครั้งแรกหรือไม่?",
+  "certificate": "ใบรับรอง",
+  "in_progress": "อยู่ระหว่างดำเนินการ"
 }

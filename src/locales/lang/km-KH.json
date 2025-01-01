@@ -1531,5 +1531,13 @@
   "The_cardholder_name_cannot_exceed_30_characters": "ឈ្មោះម្ចាស់ប័ណ្ណមិនអាចលើសពី 30 តួអក្សរបានទេ។",
   "Modify_the_notes_information": "កែប្រែព័ត៌មានកំណត់ចំណាំ",
   "Customer_Name": "ឈ្មោះអតិថិជន",
-  "Cumulative_recharge_on_the_day": "បញ្ចូលទឹកប្រាក់បន្ថែមនៅថ្ងៃ"
+  "Cumulative_recharge_on_the_day": "បញ្ចូលទឹកប្រាក់បន្ថែមនៅថ្ងៃ",
+  "财务出款": "ការទូទាត់ហិរញ្ញវត្ថុ",
+  "Change_the_type_name": "ផ្លាស់ប្តូរឈ្មោះប្រភេទ",
+  "Exporter": "អ្នកបង់ប្រាក់",
+  "Method_of_issuing": "វិធីសាស្រ្តដកប្រាក់",
+  "Renren_loan_account": "គណនី Renrendai",
+  "Whether_to_get_the_first_payment": "តើ​វា​ជា​លើក​ទី​មួយ​ហើយ​ដែល​ដក​ប្រាក់?",
+  "certificate": "វិញ្ញាបនបត្រ",
+  "in_progress": "កំពុងដំណើរការ"
 }
