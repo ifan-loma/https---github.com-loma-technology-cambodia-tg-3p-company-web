@@ -57,11 +57,6 @@
             },
         },
         {
-            title: t('cumulative_deposit'),
-            key: 'totalDeposits',
-            align: 'center',
-        },
-        {
             title: t('cumulative_turnover'),
             key: 'totalTransactions',
             align: 'center',
