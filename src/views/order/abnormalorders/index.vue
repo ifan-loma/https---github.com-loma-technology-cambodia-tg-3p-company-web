@@ -3,7 +3,6 @@
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
     const userStore = useUserStore();
@@ -23,8 +22,8 @@
         memberAccountNumber: '',
         status: '',
         type: '', //ABNORMAL_GAME_IN=上分,2=ABNORMAL_GAME_OUT
-        startTime: getToday().startDate,
-        endTime: getToday().endDate,
+        startTime: '',
+        endTime: '',
     });
 
     const {
@@ -114,7 +113,7 @@
             width: 120,
             render(row: any) {
                 return (
-                    <NTag size="small" dashed type={row.status.toString() === '1' ? 'error' : row.status.toString() === '2' ? 'success' : 'default'}>
+                    <NTag size="small" dashed type={row.status.toString() === '1' ? 'error' : row.status.toString() === '2' ? 'success' : 'warning'}>
                         {{
                             default: () => statusOptions.filter((v: any) => row.status.toString() === v.value)[0].label,
                         }}
@@ -226,42 +225,14 @@
                 value: '',
                 label: t('all'),
             });
-            // params.value.platformCode = gameVenueOptions.value.length && gameVenueOptions.value[0].value;
             getData();
         } catch (err) {
             console.error(err);
         }
     };
 
-    //重置恢复初始化
-    const _handleReset = () => {
-        handleReset();
-        range.value = [getToday().startTime, getToday().endTime];
-        params.value.startTime = getToday().startDate;
-        params.value.endTime = getToday().endDate;
-        dateType.value = 1;
-    };
-
-    //更修日期查询
-    const dateType = ref(1);
-    const setDataTime = (timeData: any, timestampData: any, type: number) => {
-        dateType.value = type;
-        params.value.startTime = timeData[0];
-        params.value.endTime = timeData[1];
-        range.value = [];
-        range.value[0] = timestampData[0];
-        range.value[1] = timestampData[1];
-        getData();
-    };
-
-    const _handleupdateRange = (val: any) => {
-        dateType.value = 0;
-        handleupdateRange(val);
-    };
-
     //初始化默认今日
     onMounted(() => {
-        range.value = [getToday().startTime, getToday().endTime];
         getGameList();
     });
 
@@ -298,7 +269,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="_handleupdateRange" />
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
@@ -306,15 +277,12 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-        </n-space>
-        <n-space justify="space-between" class="mb-2">
-            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <CustomdataTable :loading="tableLoading" :columns="columns" :pagination="pagination" :data="dataList" />
         <audit v-model:show="showModel" :curItemdetail="curItemdetail" @getData="getData" />

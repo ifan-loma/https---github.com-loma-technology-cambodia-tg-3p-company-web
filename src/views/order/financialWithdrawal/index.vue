@@ -36,6 +36,7 @@
         resetLoading,
         searchLoading,
         showModel,
+        handleupdateRange,
         handleShowModal,
     } = useList({
         params,
@@ -226,8 +227,6 @@
                             'span',
                             {
                                 style: {
-                                    display: 'flex',
-                                    justifyContent: 'center',
                                     fontWeight: 'bold',
                                     color: 'red',
                                 },
@@ -236,9 +235,23 @@
                         ),
                     ],
                 },
-                beforeAmount: { value: h('span', total.value.totalAfterAmount) },
-                amount: { value: h('span', total.value.totalAmount) },
-                afterAmount: { value: h('span', total.value.totalBeforeAmount) },
+                beforeAmount: {
+                    value: h(
+                        'span',
+                        { style: { color: total.value.totalAfterAmount < 0 ? 'red' : '', fontWeight: '700' } },
+                        total.value.totalAfterAmount,
+                    ),
+                },
+                amount: {
+                    value: h('span', { style: { color: total.value.totalAmount < 0 ? 'red' : '', fontWeight: '700' } }, total.value.totalAmount),
+                },
+                afterAmount: {
+                    value: h(
+                        'span',
+                        { style: { color: total.value.totalBeforeAmount < 0 ? 'red' : '', fontWeight: '700' } },
+                        total.value.totalBeforeAmount,
+                    ),
+                },
             },
         ];
     };
@@ -262,7 +275,8 @@
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
-                    :end-placeholder="$t('end_date')" />
+                    :end-placeholder="$t('end_date')"
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
