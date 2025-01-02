@@ -48,6 +48,8 @@
         n => {
             if (n) {
                 generateParams();
+                params.value.withdrawalMinMoney = parseFloat(params.value.withdrawalMinMoney);
+                params.value.withdrawalMaxMoney = parseFloat(params.value.withdrawalMaxMoney);
             }
         },
         {
