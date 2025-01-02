@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "តើ​វា​ជា​លើក​ទី​មួយ​ហើយ​ដែល​ដក​ប្រាក់?",
   "certificate": "វិញ្ញាបនបត្រ",
   "in_progress": "កំពុងដំណើរការ",
-  "Financial_deposit_review": "ការពិនិត្យឡើងវិញនៃការទូទាត់ហិរញ្ញវត្ថុ"
+  "Financial_deposit_review": "ការពិនិត្យឡើងវិញនៃការទូទាត់ហិរញ្ញវត្ថុ",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "ចំនួនដកប្រាក់អប្បបរមាសម្រាប់ប្រតិបត្តិការនីមួយៗមិនអាចទទេបានទេ។",
+  "The_bottom_withdrawal_amount_per_pen": "ចំនួនដកប្រាក់អប្បបរមាសម្រាប់ប្រតិបត្តិការនីមួយៗ",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "ចំនួនដកប្រាក់អតិបរមាសម្រាប់ប្រតិបត្តិការនីមួយៗមិនអាចទទេបានទេ។",
+  "The_maximum_withdrawal_amount_per_pen": "ចំនួនដកប្រាក់អតិបរមាក្នុងមួយប្រតិបត្តិការ",
+  "Withdrawal_Configuration": "ការកំណត់រចនាសម្ព័ន្ធការដកប្រាក់"
 }

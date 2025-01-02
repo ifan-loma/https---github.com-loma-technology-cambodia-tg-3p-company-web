@@ -18,6 +18,7 @@
         subordinates,
         telegramRechargeConfig,
         venueConfig,
+        withdrawConfig,
     } from './components';
 
     defineOptions({
@@ -37,6 +38,7 @@
         { name: 'telegramRechargeConfig', label: t('telegram_recharge_config'), content: telegramRechargeConfig, id: 'telegramRechargeConfig' },
         { name: 'memberCard', label: t('member_bank'), content: memberBankCard, id: 'memberBankCard' },
         { name: 'codeConfig', label: t('platform_betting'), content: codeConfig, id: 'codeConfig' },
+        { name: 'codeConfig', label: t('Withdrawal_Configuration'), content: withdrawConfig, id: 'withdrawConfig' },
         { name: 'ipWhitelistSwitch', label: t('ip_whitelist_switch'), content: ipWhitelistSwitch, id: 'ipWhitelistSwitch' },
         { name: 'registrationSwitch', label: t('platform_registration'), content: registrationSwitch, id: 'registrationSwitch' },
         { name: 'risk', label: t('platform_risk'), content: risk, id: 'risk' },

@@ -16,6 +16,7 @@ import siteSwitch from './siteSwitch.vue';
 import subordinates from './subordinates.vue';
 import telegramRechargeConfig from './telegramRechargeConfig.vue';
 import venueConfig from './venueConfig.vue';
+import withdrawConfig from './withdrawConfig.vue';
 
 export {
     allSwitch,
@@ -36,4 +37,5 @@ export {
     subordinates,
     telegramRechargeConfig,
     venueConfig,
+    withdrawConfig,
 };

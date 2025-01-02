@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "Ito ba ang unang pagkakataon na mag-withdraw ng pera?",
   "certificate": "sertipiko",
   "in_progress": "nasa progreso",
-  "Financial_deposit_review": "Pagsusuri sa pagbabayad ng pananalapi"
+  "Financial_deposit_review": "Pagsusuri sa pagbabayad ng pananalapi",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "Ang pinakamababang halaga ng withdrawal para sa bawat transaksyon ay hindi maaaring walang laman",
+  "The_bottom_withdrawal_amount_per_pen": "Minimum na halaga ng pag-withdraw ng pera para sa bawat transaksyon",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "Ang maximum na halaga ng withdrawal para sa bawat transaksyon ay hindi maaaring walang laman",
+  "The_maximum_withdrawal_amount_per_pen": "Pinakamataas na halaga ng pag-withdraw ng pera sa bawat transaksyon",
+  "Withdrawal_Configuration": "Configuration ng withdrawal"
 }
