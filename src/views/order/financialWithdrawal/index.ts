@@ -6,9 +6,7 @@ export const RECHARGEMETHOD = {
 };
 
 export const ORDERSTATUS = {
-    1: i18n.global.t('Unapproved'),
-    2: i18n.global.t('audit_approved'),
-    3: i18n.global.t('audit_rejected'),
+    2: i18n.global.t('pending_withdrawal'),
 };
 
 export const RECHARGETYPE = {
@@ -22,15 +20,7 @@ export const ORDERSTATUSOPTIONS = [
         value: '',
     },
     {
-        label: i18n.global.t('Unapproved'),
-        value: '1',
-    },
-    {
-        label: i18n.global.t('audit_approved'),
+        label: i18n.global.t('pending_withdrawal'),
         value: '2',
-    },
-    {
-        label: i18n.global.t('audit_rejected'),
-        value: '3',
     },
 ];

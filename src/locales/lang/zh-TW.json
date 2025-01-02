@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "每筆最底提現金額",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "每筆最高提現金額不能為空",
   "The_maximum_withdrawal_amount_per_pen": "每筆最高提現金額",
-  "Withdrawal_Configuration": "提款配置"
+  "Withdrawal_Configuration": "提款配置",
+  "Submit_Result": "提交結果",
+  "Withdrawal_Status": "出款狀態"
 }

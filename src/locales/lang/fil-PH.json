@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "Minimum na halaga ng pag-withdraw ng pera para sa bawat transaksyon",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "Ang maximum na halaga ng withdrawal para sa bawat transaksyon ay hindi maaaring walang laman",
   "The_maximum_withdrawal_amount_per_pen": "Pinakamataas na halaga ng pag-withdraw ng pera sa bawat transaksyon",
-  "Withdrawal_Configuration": "Configuration ng withdrawal"
+  "Withdrawal_Configuration": "Configuration ng withdrawal",
+  "Submit_Result": "Isumite ang mga resulta",
+  "Withdrawal_Status": "Katayuan sa pag-withdraw"
 }

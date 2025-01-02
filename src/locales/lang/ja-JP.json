@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "各取引の最低出金額",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "各取引の最大出金額を空にすることはできません",
   "The_maximum_withdrawal_amount_per_pen": "1回の取引あたりの最大出金額",
-  "Withdrawal_Configuration": "出金設定"
+  "Withdrawal_Configuration": "出金設定",
+  "Submit_Result": "結果を送信する",
+  "Withdrawal_Status": "出金状況"
 }

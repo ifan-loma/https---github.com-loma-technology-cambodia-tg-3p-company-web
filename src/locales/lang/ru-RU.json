@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "Минимальная сумма вывода наличных за каждую транзакцию",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "Максимальная сумма вывода для каждой транзакции не может быть пустой.",
   "The_maximum_withdrawal_amount_per_pen": "Максимальная сумма вывода наличных за транзакцию",
-  "Withdrawal_Configuration": "Конфигурация вывода"
+  "Withdrawal_Configuration": "Конфигурация вывода",
+  "Submit_Result": "Отправить результаты",
+  "Withdrawal_Status": "Статус вывода средств"
 }

@@ -1545,5 +1545,7 @@
     "The_bottom_amount_of_each_pen_can_not_be_empty": "每笔最底提现金额不能为空",
     "The_maximum_increase_in_each_pen_cannot_be_empty": "每笔最高提现金额不能为空",
     "The_bottom_withdrawal_amount_per_pen": "每笔最底提现金额",
-    "The_maximum_withdrawal_amount_per_pen": "每笔最高提现金额"
+    "The_maximum_withdrawal_amount_per_pen": "每笔最高提现金额",
+    "Submit_Result": "提交结果",
+    "Withdrawal_Status": "出款状态"
 }

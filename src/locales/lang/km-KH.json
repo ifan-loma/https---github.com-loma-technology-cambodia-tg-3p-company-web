@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "ចំនួនដកប្រាក់អប្បបរមាសម្រាប់ប្រតិបត្តិការនីមួយៗ",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "ចំនួនដកប្រាក់អតិបរមាសម្រាប់ប្រតិបត្តិការនីមួយៗមិនអាចទទេបានទេ។",
   "The_maximum_withdrawal_amount_per_pen": "ចំនួនដកប្រាក់អតិបរមាក្នុងមួយប្រតិបត្តិការ",
-  "Withdrawal_Configuration": "ការកំណត់រចនាសម្ព័ន្ធការដកប្រាក់"
+  "Withdrawal_Configuration": "ការកំណត់រចនាសម្ព័ន្ធការដកប្រាក់",
+  "Submit_Result": "បញ្ជូនលទ្ធផល",
+  "Withdrawal_Status": "ស្ថានភាពដកប្រាក់"
 }

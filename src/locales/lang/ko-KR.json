@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "각 거래별 최소 현금 인출 금액",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "각 거래의 최대 인출 금액은 비워둘 수 없습니다.",
   "The_maximum_withdrawal_amount_per_pen": "거래당 최대 현금 인출 금액",
-  "Withdrawal_Configuration": "출금 구성"
+  "Withdrawal_Configuration": "출금 구성",
+  "Submit_Result": "결과 제출",
+  "Withdrawal_Status": "출금현황"
 }

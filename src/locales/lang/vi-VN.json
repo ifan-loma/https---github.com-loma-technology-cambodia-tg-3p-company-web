@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "Số tiền rút tối thiểu cho mỗi giao dịch",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "Số tiền rút tối đa cho mỗi giao dịch không được để trống",
   "The_maximum_withdrawal_amount_per_pen": "Số tiền rút tối đa trên mỗi giao dịch",
-  "Withdrawal_Configuration": "Cấu hình rút tiền"
+  "Withdrawal_Configuration": "Cấu hình rút tiền",
+  "Submit_Result": "Gửi kết quả",
+  "Withdrawal_Status": "Trạng thái rút tiền"
 }

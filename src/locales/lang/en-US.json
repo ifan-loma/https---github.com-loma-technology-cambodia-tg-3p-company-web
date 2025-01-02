@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "Minimum cash withdrawal amount for each transaction",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "The maximum withdrawal amount for each transaction cannot be empty",
   "The_maximum_withdrawal_amount_per_pen": "Maximum cash withdrawal amount per transaction",
-  "Withdrawal_Configuration": "Withdrawal configuration"
+  "Withdrawal_Configuration": "Withdrawal configuration",
+  "Submit_Result": "Submit results",
+  "Withdrawal_Status": "Withdrawal status"
 }
