@@ -3,7 +3,6 @@
     import { TheIcon } from '@/components/custom';
     import { useList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { getToday } from '@/utils';
     import { DataTableColumns, NButton, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
     import remark from './remark.vue';
@@ -22,8 +21,8 @@
         memberAccountNumber: '',
         orderStatus: '',
         orderNo: '',
-        startTime: getToday().startDate,
-        endTime: getToday().endDate,
+        startTime: '',
+        endTime: '',
     });
 
     const {
@@ -32,13 +31,13 @@
         pagination,
         range,
         showModel,
-        handleupdateRange,
         handleQuery,
         handleReset,
         resetLoading,
         searchLoading,
         curItemdetail,
         handleShowModal,
+        handleupdateRange,
         getData,
         total,
     } = useList({
@@ -69,6 +68,14 @@
             label: t('Artificial_score_down'),
             value: '4',
         },
+        {
+            label: t('withdrawal_successful'),
+            value: '5',
+        },
+        {
+            label: t('withdrawal_failed'),
+            value: '6',
+        },
     ];
 
     const RECHARGEMETHOD = {
@@ -81,6 +88,15 @@
         0: t('bank_card'),
         1: t('Cryptocurrency'),
     };
+
+    const ORDERSTATUSCOLOR = ref({
+        1: 'warning',
+        2: 'success',
+        3: 'error',
+        4: 'primary',
+        5: 'success',
+        6: 'error',
+    });
 
     const columns: DataTableColumns = [
         {
@@ -127,6 +143,22 @@
             align: 'center',
         },
         {
+            title: t('status'),
+            key: 'orderStatus',
+            align: 'center',
+            render(row: any) {
+                return row.orderStatus !== null ? (
+                    <NTag size="small" dashed type={ORDERSTATUSCOLOR.value[row.orderStatus]}>
+                        {{
+                            default: () => ORDERSTATUS.filter((v: any) => row.orderStatus == v.value)[0]?.label,
+                        }}
+                    </NTag>
+                ) : (
+                    '-'
+                );
+            },
+        },
+        {
             title: t('Withdrawal_Methods'),
             key: 'rechargeMethod',
             align: 'center',
@@ -142,25 +174,7 @@
                 return RECHARGETYPE[row.rechargeType];
             },
         },
-        {
-            title: t('status'),
-            key: 'orderStatus',
-            align: 'center',
-            render(row: any) {
-                return row.orderStatus !== null ? (
-                    <NTag
-                        size="small"
-                        dashed
-                        type={row.orderStatus?.toString() === '3' ? 'error' : row.orderStatus?.toString() === '2' ? 'success' : 'default'}>
-                        {{
-                            default: () => ORDERSTATUS.filter((v: any) => row.orderStatus == v.value)[0]?.label,
-                        }}
-                    </NTag>
-                ) : (
-                    '-'
-                );
-            },
-        },
+
         {
             title: t('Before_changing_amount'),
             key: 'beforeAmount',
@@ -242,10 +256,24 @@
     const summary = () => {
         return [
             {
-                agentAccName: { value: [h('span', t('total_'))] },
-                beforeAmount: { value: h('span', total.value.totalBeforeAmount) },
-                amount: { value: h('span', total.value.totalAmount) },
-                afterAmount: { value: h('span', total.value.totalAfterAmount) },
+                memberAccountNumber: { value: [h('span', { style: { fontWeight: '700', color: 'red' } }, t('total_'))] },
+                beforeAmount: {
+                    value: h(
+                        'span',
+                        { style: { color: total.value.totalBeforeAmount < 0 ? 'red' : '', fontWeight: '700' } },
+                        total.value.totalBeforeAmount,
+                    ),
+                },
+                amount: {
+                    value: h('span', { style: { color: total.value.totalAmount < 0 ? 'red' : '', fontWeight: '700' } }, total.value.totalAmount),
+                },
+                afterAmount: {
+                    value: h(
+                        'span',
+                        { style: { color: total.value.totalAfterAmount < 0 ? 'red' : '', fontWeight: '700' } },
+                        total.value.totalAfterAmount,
+                    ),
+                },
             },
         ];
     };
@@ -266,35 +294,8 @@
         }
     };
 
-    //重置恢复初始化
-    const _handleReset = () => {
-        handleReset();
-        range.value = [getToday().startTime, getToday().endTime];
-        params.value.startTime = getToday().startDate;
-        params.value.endTime = getToday().endDate;
-        dateType.value = 1;
-    };
-
-    //更修日期查询
-    const dateType = ref(1);
-    const setDataTime = (timeData: any, timestampData: any, type: number) => {
-        dateType.value = type;
-        params.value.startTime = timeData[0];
-        params.value.endTime = timeData[1];
-        range.value = [];
-        range.value[0] = timestampData[0];
-        range.value[1] = timestampData[1];
-        getData();
-    };
-
-    const _handleupdateRange = (val: any) => {
-        dateType.value = 0;
-        handleupdateRange(val);
-    };
-
     //初始化默认今日
     onMounted(() => {
-        range.value = [getToday().startTime, getToday().endTime];
         getAgentProxyMode();
     });
 
@@ -325,7 +326,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="_handleupdateRange" />
+                    @update:formatted-value="handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
@@ -333,15 +334,12 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-        </n-space>
-        <n-space justify="space-between" class="mb-2">
-            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <CustomdataTable
             :loading="tableLoading"
