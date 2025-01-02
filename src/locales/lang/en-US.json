@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "Is it the first time to withdraw money?",
   "certificate": "certificate",
   "in_progress": "in progress",
-  "Financial_deposit_review": "Financial disbursement review"
+  "Financial_deposit_review": "Financial disbursement review",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "The minimum withdrawal amount for each transaction cannot be empty",
+  "The_bottom_withdrawal_amount_per_pen": "Minimum cash withdrawal amount for each transaction",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "The maximum withdrawal amount for each transaction cannot be empty",
+  "The_maximum_withdrawal_amount_per_pen": "Maximum cash withdrawal amount per transaction",
+  "Withdrawal_Configuration": "Withdrawal configuration"
 }

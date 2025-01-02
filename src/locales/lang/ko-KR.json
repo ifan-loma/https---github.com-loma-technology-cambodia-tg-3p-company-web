@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "돈을 인출하는 것은 처음인가요?",
   "certificate": "자격증",
   "in_progress": "진행 중",
-  "Financial_deposit_review": "금융지출 검토"
+  "Financial_deposit_review": "금융지출 검토",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "각 거래의 최소 출금 금액은 비워둘 수 없습니다.",
+  "The_bottom_withdrawal_amount_per_pen": "각 거래별 최소 현금 인출 금액",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "각 거래의 최대 인출 금액은 비워둘 수 없습니다.",
+  "The_maximum_withdrawal_amount_per_pen": "거래당 최대 현금 인출 금액",
+  "Withdrawal_Configuration": "출금 구성"
 }

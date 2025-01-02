@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "Đây có phải là lần đầu tiên rút tiền?",
   "certificate": "giấy chứng nhận",
   "in_progress": "đang tiến hành",
-  "Financial_deposit_review": "Rà soát giải ngân tài chính"
+  "Financial_deposit_review": "Rà soát giải ngân tài chính",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "Số tiền rút tối thiểu cho mỗi giao dịch không được để trống",
+  "The_bottom_withdrawal_amount_per_pen": "Số tiền rút tối thiểu cho mỗi giao dịch",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "Số tiền rút tối đa cho mỗi giao dịch không được để trống",
+  "The_maximum_withdrawal_amount_per_pen": "Số tiền rút tối đa trên mỗi giao dịch",
+  "Withdrawal_Configuration": "Cấu hình rút tiền"
 }

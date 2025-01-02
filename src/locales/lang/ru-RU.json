@@ -1540,5 +1540,10 @@
   "Whether_to_get_the_first_payment": "Это первый раз, когда выводят деньги?",
   "certificate": "сертификат",
   "in_progress": "в ходе выполнения",
-  "Financial_deposit_review": "Обзор финансовых выплат"
+  "Financial_deposit_review": "Обзор финансовых выплат",
+  "The_bottom_amount_of_each_pen_can_not_be_empty": "Минимальная сумма вывода для каждой транзакции не может быть пустой.",
+  "The_bottom_withdrawal_amount_per_pen": "Минимальная сумма вывода наличных за каждую транзакцию",
+  "The_maximum_increase_in_each_pen_cannot_be_empty": "Максимальная сумма вывода для каждой транзакции не может быть пустой.",
+  "The_maximum_withdrawal_amount_per_pen": "Максимальная сумма вывода наличных за транзакцию",
+  "Withdrawal_Configuration": "Конфигурация вывода"
 }

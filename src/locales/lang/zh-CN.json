@@ -1540,5 +1540,10 @@
     "Exporter": "出款人",
     "certificate": "凭证",
     "Whether_to_get_the_first_payment": "是否第一次出款",
-    "Financial_deposit_review": "财务出款审核"
+    "Financial_deposit_review": "财务出款审核",
+    "Withdrawal_Configuration": "提款配置",
+    "The_bottom_amount_of_each_pen_can_not_be_empty": "每笔最底提现金额不能为空",
+    "The_maximum_increase_in_each_pen_cannot_be_empty": "每笔最高提现金额不能为空",
+    "The_bottom_withdrawal_amount_per_pen": "每笔最底提现金额",
+    "The_maximum_withdrawal_amount_per_pen": "每笔最高提现金额"
 }
