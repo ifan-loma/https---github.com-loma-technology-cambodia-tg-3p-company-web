@@ -204,7 +204,7 @@
             key: 'operate',
             align: 'center',
             fixed: 'right',
-            width: 120,
+            width: 160,
             render(row: any) {
                 return (
                     <NSpace items-center justify="center">
