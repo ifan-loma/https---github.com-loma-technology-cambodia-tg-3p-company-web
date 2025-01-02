@@ -2,10 +2,9 @@
     import { findMemberPaymentOutByCo } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
-    import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
-    import { ORDERSTATUS, ORDERSTATUSOPTIONS, RECHARGEMETHOD, RECHARGETYPE } from './index';
+    import { ORDERSTATUS, RECHARGEMETHOD, RECHARGETYPE } from './index';
 
     defineOptions({
         name: 'financialWithdrawal',
@@ -19,10 +18,9 @@
         pageSize: 20,
         currencyId: '', //币种Id
         memberAccountNumber: '', //会员账号
-        orderStatus: '', //订单状态：全部：不传值，1：待审核，2：审核通过，3.审核拒绝
         orderNo: '', //订单号
-        startTime: getToday().startDate, //开始时间
-        endTime: getToday().endDate, //结束时间
+        startTime: '', //开始时间
+        endTime: '', //结束时间
     });
 
     const {
@@ -33,7 +31,6 @@
         curItemdetail,
         range,
         getData,
-        handleupdateRange,
         handleQuery,
         handleReset,
         resetLoading,
@@ -211,13 +208,9 @@
             render(row: any) {
                 return (
                     <NSpace items-center justify="center">
-                        {row.orderStatus !== null && row.orderStatus.toString() === '1' ? (
-                            <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
-                                {{ default: () => t('review'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
-                            </NButton>
-                        ) : (
-                            ''
-                        )}
+                        <NButton size="small" text type="primary" onClick={() => handleShowModal(row)}>
+                            {{ default: () => t('Submit_Result'), icon: () => <TheIcon icon="icon-park-outline:audit" /> }}
+                        </NButton>
                     </NSpace>
                 );
             },
@@ -249,37 +242,6 @@
             },
         ];
     };
-
-    //重置恢复初始化
-    const _handleReset = () => {
-        handleReset();
-        range.value = [getToday().startTime, getToday().endTime];
-        params.value.startTime = getToday().startDate;
-        params.value.endTime = getToday().endDate;
-        dateType.value = 1;
-    };
-
-    //更修日期查询
-    const dateType = ref(1);
-    const setDataTime = (timeData: any, timestampData: any, type: number) => {
-        dateType.value = type;
-        params.value.startTime = timeData[0];
-        params.value.endTime = timeData[1];
-        range.value = [];
-        range.value[0] = timestampData[0];
-        range.value[1] = timestampData[1];
-        getData();
-    };
-
-    const _handleupdateRange = (val: any) => {
-        dateType.value = 0;
-        handleupdateRange(val);
-    };
-
-    //初始化默认今日
-    onMounted(() => {
-        range.value = [getToday().startTime, getToday().endTime];
-    });
 </script>
 
 <template>
@@ -291,9 +253,6 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
                 <n-input v-model:value="params.orderNo" :placeholder="$t('order_number')" clearable class="!w-160"></n-input>
             </n-form-item>
-            <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_status')">
-                <n-select v-model:value="params.orderStatus" :options="ORDERSTATUSOPTIONS" class="w-140!" @update:value="getData()" />
-            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('currency')">
                 <n-select v-model:value="params.currencyId" :options="currencyOptions" class="w-140!" @update:value="getData()" />
             </n-form-item>
@@ -303,8 +262,7 @@
                     type="datetimerange"
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
-                    :end-placeholder="$t('end_date')"
-                    @update:formatted-value="_handleupdateRange" />
+                    :end-placeholder="$t('end_date')" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
@@ -312,15 +270,12 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
-        </n-space>
-        <n-space justify="space-between" class="mb-2">
-            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <CustomdataTable
             :summary="summary"

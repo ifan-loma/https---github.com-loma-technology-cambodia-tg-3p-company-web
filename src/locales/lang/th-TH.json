@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "จำนวนถอนเงินสดขั้นต่ำสำหรับแต่ละธุรกรรม",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "จำนวนเงินถอนสูงสุดสำหรับแต่ละธุรกรรมต้องไม่ว่างเปล่า",
   "The_maximum_withdrawal_amount_per_pen": "จำนวนเงินถอนเงินสดสูงสุดต่อรายการ",
-  "Withdrawal_Configuration": "การกำหนดค่าการถอน"
+  "Withdrawal_Configuration": "การกำหนดค่าการถอน",
+  "Submit_Result": "ส่งผล",
+  "Withdrawal_Status": "สถานะการถอนเงิน"
 }

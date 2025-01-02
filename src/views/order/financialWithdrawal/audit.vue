@@ -60,11 +60,11 @@
     <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
         <n-drawer-content :title="title" closable>
             <CustomForm ref="formRef" :model="params" @handle="createhandle" label-placement="top" label-align="left">
-                <n-form-item :label="$t('status')" path="status" required>
+                <n-form-item :label="$t('Withdrawal_Status')" path="status" required>
                     <n-radio-group v-model:value="params.status">
                         <n-space>
-                            <n-radio :value="3">{{ $t('audit_approved') }}</n-radio>
-                            <n-radio :value="4">{{ $t('audit_rejected') }}</n-radio>
+                            <n-radio :value="3">{{ $t('withdrawal_successful') }}</n-radio>
+                            <n-radio :value="4">{{ $t('withdrawal_failed') }}</n-radio>
                         </n-space>
                     </n-radio-group>
                 </n-form-item>

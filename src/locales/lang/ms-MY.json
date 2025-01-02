@@ -1545,5 +1545,7 @@
   "The_bottom_withdrawal_amount_per_pen": "Jumlah pengeluaran tunai minimum untuk setiap transaksi",
   "The_maximum_increase_in_each_pen_cannot_be_empty": "Jumlah pengeluaran maksimum untuk setiap transaksi tidak boleh kosong",
   "The_maximum_withdrawal_amount_per_pen": "Jumlah pengeluaran tunai maksimum setiap transaksi",
-  "Withdrawal_Configuration": "Konfigurasi pengeluaran"
+  "Withdrawal_Configuration": "Konfigurasi pengeluaran",
+  "Submit_Result": "Serahkan keputusan",
+  "Withdrawal_Status": "Status pengeluaran"
 }
