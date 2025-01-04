@@ -381,12 +381,13 @@
     const reCountHandle = async () => {
         try {
             reCountLoading.value = true;
-            await queryMemberGeneralReportRecount({
+            const res = await queryMemberGeneralReportRecount({
                 params: {
                     date: date.value,
                     type: '1', //类型(1:会员总报表,2:场馆盈亏,3:会员盈亏,4:每日盈亏) 默认1:会员总报表
                 },
             });
+            window.$notification?.success({ title: res.message, duration: 3000 });
             getData();
         } finally {
             reCountLoading.value = false;
@@ -447,10 +448,10 @@
             </n-button>
         </n-space>
         <n-space class="mb-4">
-            <n-form-item :label="$t('重新统计时间')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
+            <n-form-item :label="$t('Recalculate_time')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
                 <n-input-group>
                     <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" :is-date-disabled="disablePreviousDate" />
-                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading">
+                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading" :disabled="date ? false : true">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
                         </template>
