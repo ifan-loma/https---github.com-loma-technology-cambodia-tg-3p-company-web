@@ -87,7 +87,7 @@
                 id: props.curItemdetail.memberId,
                 memberAccount: props.curItemdetail.memberAccount,
                 phoneCode: props.curItemdetail.phoneCode, //手机区号 (Phone Area Code)
-                phoneNumber: props.curItemdetail.phoneNumber, //手机号 (Phone Number)
+                phoneNumber: Number(props.curItemdetail.phoneNumber) as any, //手机号 (Phone Number)
                 userRebateRate: props.curItemdetail.userRebateRate ?? null,
                 recommender: props.curItemdetail.recommender, //推荐人账号 (Renren proxy account (superior member account))
             };
