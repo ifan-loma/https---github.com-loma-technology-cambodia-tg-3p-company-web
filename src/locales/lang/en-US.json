@@ -1550,5 +1550,6 @@
   "Withdrawal_Status": "Withdrawal status",
   "Re_count": "Recount",
   "重新统计": "Recount",
-  "重置": "reset"
+  "重置": "reset",
+  "Recalculate_time": "Recount time"
 }
