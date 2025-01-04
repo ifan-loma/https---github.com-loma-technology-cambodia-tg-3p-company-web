@@ -399,6 +399,10 @@
         getGameVenueCodeList();
         range.value = [getToday().startDateWithoutTime, getToday().endDateWithoutTime];
     });
+
+    const disablePreviousDate = (ts: number) => {
+        return ts > Date.now();
+    };
 </script>
 
 <template>
@@ -445,7 +449,7 @@
         <n-space class="mb-4">
             <n-form-item :label="$t('重新统计时间')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
                 <n-input-group>
-                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" />
+                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" :is-date-disabled="disablePreviousDate" />
                     <n-button @click="reCountHandle" type="primary" :loading="reCountLoading">
                         <template #icon>
                             <TheIcon icon="ant-design:reload-outlined" :size="16" />
