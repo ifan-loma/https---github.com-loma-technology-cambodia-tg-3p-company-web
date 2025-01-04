@@ -418,17 +418,6 @@
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="vipLevel" class="w-160" />
             </n-form-item>
-            <n-form-item :label="$t('重新统计时间')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
-                <n-input-group>
-                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" />
-                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading">
-                        <template #icon>
-                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
-                        </template>
-                        {{ $t('Re_count') }}
-                    </n-button>
-                </n-input-group>
-            </n-form-item>
 
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.timeZoneIdentifier" :options="timeList" class="w-140" />
@@ -453,7 +442,19 @@
                 {{ $t('reset') }}
             </n-button>
         </n-space>
-        <n-space class="mb-4"></n-space>
+        <n-space class="mb-4">
+            <n-form-item :label="$t('重新统计时间')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
+                <n-input-group>
+                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" />
+                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                        </template>
+                        {{ $t('Re_count') }}
+                    </n-button>
+                </n-input-group>
+            </n-form-item>
+        </n-space>
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button-group>
