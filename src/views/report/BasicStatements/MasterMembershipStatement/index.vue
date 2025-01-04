@@ -1,5 +1,11 @@
 <script lang="tsx" setup>
-    import { exportMemberGeneralReportExport, getVipManageconfig, postMemberGeneralReportPage, queryMerchantGameCode } from '@/api';
+    import {
+        exportMemberGeneralReportExport,
+        getVipManageconfig,
+        postMemberGeneralReportPage,
+        queryMemberGeneralReportRecount,
+        queryMerchantGameCode,
+    } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
@@ -25,6 +31,8 @@
         dateStart: getToday().startDateWithoutTime,
         dateEnd: getToday().endDateWithoutTime,
     });
+
+    const date = ref(null);
 
     const timeList = [
         {
@@ -324,6 +332,7 @@
         params.value.dateStart = getToday().startDateWithoutTime;
         params.value.dateEnd = getToday().endDateWithoutTime;
         dateType.value = 1;
+        date.value = null;
     };
 
     //更修日期查询
@@ -366,6 +375,24 @@
         }
     };
 
+    //重新统计
+
+    const reCountLoading = ref(false);
+    const reCountHandle = async () => {
+        try {
+            reCountLoading.value = true;
+            await queryMemberGeneralReportRecount({
+                params: {
+                    date: date.value,
+                    type: '1', //类型(1:会员总报表,2:场馆盈亏,3:会员盈亏,4:每日盈亏) 默认1:会员总报表
+                },
+            });
+            getData();
+        } finally {
+            reCountLoading.value = false;
+        }
+    };
+
     //初始化默认今日
     onMounted(() => {
         getVipLevelList();
@@ -391,6 +418,18 @@
             <n-form-item :label="$t('vip_level')" label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.vipLevel" :options="levelList" label-field="vipLevelName" value-field="vipLevel" class="w-160" />
             </n-form-item>
+            <n-form-item :label="$t('重新统计时间')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
+                <n-input-group>
+                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" />
+                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                        </template>
+                        {{ $t('Re_count') }}
+                    </n-button>
+                </n-input-group>
+            </n-form-item>
+
             <n-form-item label-placement="left" :show-feedback="false">
                 <n-select v-model:value="params.timeZoneIdentifier" :options="timeList" class="w-140" />
                 <n-date-picker
@@ -401,19 +440,20 @@
                     :end-placeholder="$t('end_date')"
                     @update:formatted-value="_handleupdateRange" />
             </n-form-item>
-            <n-button type="success" @click="_handleQuery" :loading="searchLoading" v-auth="'query'">
+            <n-button type="success" @click="_handleQuery" :loading="searchLoading" v-auth="'MasterMembershipStatement:query'">
                 <template #icon>
                     <TheIcon icon="ant-design:search-outlined" :size="16" />
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'query'">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'MasterMembershipStatement:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" :size="16" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
         </n-space>
+        <n-space class="mb-4"></n-space>
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
             <n-button-group>

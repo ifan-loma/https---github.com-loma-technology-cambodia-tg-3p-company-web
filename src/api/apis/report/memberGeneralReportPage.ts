@@ -12,3 +12,9 @@ export const exportMemberGeneralReportExport = makeRequest({
     method: 'post',
     isExport: true,
 });
+
+//重新统计 report re-statistics
+export const queryMemberGeneralReportRecount = makeRequest({
+    url: PREFIX + 'report/memberGeneralReportRecount',
+    method: 'post',
+});

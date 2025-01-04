@@ -1547,5 +1547,8 @@
   "The_maximum_withdrawal_amount_per_pen": "Pinakamataas na halaga ng pag-withdraw ng pera sa bawat transaksyon",
   "Withdrawal_Configuration": "Configuration ng withdrawal",
   "Submit_Result": "Isumite ang mga resulta",
-  "Withdrawal_Status": "Katayuan sa pag-withdraw"
+  "Withdrawal_Status": "Katayuan sa pag-withdraw",
+  "Re_count": "Ikwento",
+  "重新统计": "Ikwento",
+  "重置": "i-reset"
 }

@@ -1498,7 +1498,9 @@
     "新增": "新增",
     "编辑": "编辑",
     "删除": "删除",
+    "重新统计": "重新统计",
     "支付商展示图标": "支付商展示图标",
+    "重置": "重置",
     "domain_address": "域名地址",
     "add_payment_provider_icon": "新增支付商图标",
     "edit_payment_provider_icon": "编辑支付商图标",
@@ -1547,5 +1549,6 @@
     "The_bottom_withdrawal_amount_per_pen": "每笔最底提现金额",
     "The_maximum_withdrawal_amount_per_pen": "每笔最高提现金额",
     "Submit_Result": "提交结果",
-    "Withdrawal_Status": "出款状态"
+    "Withdrawal_Status": "出款状态",
+    "Re_count": "重新统计"
 }

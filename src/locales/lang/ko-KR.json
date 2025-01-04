@@ -1547,5 +1547,8 @@
   "The_maximum_withdrawal_amount_per_pen": "거래당 최대 현금 인출 금액",
   "Withdrawal_Configuration": "출금 구성",
   "Submit_Result": "결과 제출",
-  "Withdrawal_Status": "출금현황"
+  "Withdrawal_Status": "출금현황",
+  "Re_count": "다시 세기",
+  "重新统计": "다시 세기",
+  "重置": "다시 놓기"
 }
