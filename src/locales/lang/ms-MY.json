@@ -1547,5 +1547,8 @@
   "The_maximum_withdrawal_amount_per_pen": "Jumlah pengeluaran tunai maksimum setiap transaksi",
   "Withdrawal_Configuration": "Konfigurasi pengeluaran",
   "Submit_Result": "Serahkan keputusan",
-  "Withdrawal_Status": "Status pengeluaran"
+  "Withdrawal_Status": "Status pengeluaran",
+  "Re_count": "Kira semula",
+  "重新统计": "Kira semula",
+  "重置": "set semula"
 }

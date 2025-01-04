@@ -1547,5 +1547,8 @@
   "The_maximum_withdrawal_amount_per_pen": "每筆最高提現金額",
   "Withdrawal_Configuration": "提款配置",
   "Submit_Result": "提交結果",
-  "Withdrawal_Status": "出款狀態"
+  "Withdrawal_Status": "出款狀態",
+  "Re_count": "重新統計",
+  "重新统计": "重新統計",
+  "重置": "重置"
 }

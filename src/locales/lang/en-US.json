@@ -1547,5 +1547,8 @@
   "The_maximum_withdrawal_amount_per_pen": "Maximum cash withdrawal amount per transaction",
   "Withdrawal_Configuration": "Withdrawal configuration",
   "Submit_Result": "Submit results",
-  "Withdrawal_Status": "Withdrawal status"
+  "Withdrawal_Status": "Withdrawal status",
+  "Re_count": "Recount",
+  "重新统计": "Recount",
+  "重置": "reset"
 }
