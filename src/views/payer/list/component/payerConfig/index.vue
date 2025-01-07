@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { savePayerConfig } from '~/src/api';
-    import { useCustomModal } from '~/src/hooks';
+    import { savePayerConfig } from '@/api';
+    import { useCustomModal } from '@/hooks';
 
     const { t } = useI18n();
     const props = defineProps<{
@@ -28,7 +28,7 @@
         fromRefMap.value[`From_Ref_${index}`].validate(async (valid: any) => {
             if (!valid) {
                 try {
-                    props.dataList[index].loading = true;
+                    (props.dataList as any)[index].loading = true;
                     await savePayerConfig({
                         params: {
                             merchantId: props.dataList[index].merchantId,
@@ -39,7 +39,7 @@
                     emit('update:show', false);
                     window.$notification?.success({ title: t('save_successful'), duration: 1000 });
                 } finally {
-                    props.dataList[index].loading = false;
+                    (props.dataList as any)[index].loading = false;
                 }
             }
         });

@@ -253,7 +253,9 @@
                     });
                     newPassword.value = datas?.password;
                     pasShow.value = true;
-                } catch (err) {}
+                } catch (err) {
+                    console.log(err);
+                }
             },
         }) as DialogReactive;
     };
@@ -476,8 +478,8 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full px-10 flex-col">
         <n-split max="1400" min="260px" default-size="260px">
-            <template #1 class="w-240">
-                <div class="mr-10 h-85vh relative">
+            <template #1>
+                <div class="mr-10 h-85vh relative w-240">
                     <n-form-item label-placement="left" :show-feedback="false" class="mb-15">
                         <n-button-group>
                             <n-input type="text" v-model:value="treeParams.parentAgentUserName" clearable :placeholder="$t('agent_account')" />
