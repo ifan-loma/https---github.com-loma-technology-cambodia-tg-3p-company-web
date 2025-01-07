@@ -100,7 +100,7 @@
             align: 'center',
             width: 140,
             render(row: any) {
-                return Boolean(row.recommender) ? row.recommender : '-';
+                return row.recommender ? row.recommender : '-';
             },
         },
         {
@@ -349,7 +349,8 @@
             negativeText: t('cancel'),
             onPositiveClick: async () => {
                 dialog.loading = true;
-                return new Promise(async resolve => {
+                // eslint-disable-next-line no-async-promise-executor
+                return new Promise(async () => {
                     if (type === 'loginPassword') {
                         const res = await memberResetLoginPassword(memberId.value);
                         loginPassword.value = res.datas.password;
