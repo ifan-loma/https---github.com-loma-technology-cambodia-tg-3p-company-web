@@ -1,15 +1,14 @@
 <script lang="tsx" setup>
     import { queryPayerConfig, queryPayerList, updatePayerStatus } from '@/api';
-import { TheIcon } from '@/components/custom/index';
-import { useList, usePayerList } from '@/hooks';
-import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
-import DepositandWithdrawal from './component/DepositandWithdrawal/index.vue';
-import payerConfigModel from './component/payerConfig/index.vue';
-
+    import { TheIcon } from '@/components/custom/index';
+    import { useList, usePayerList } from '@/hooks';
+    import { NAvatar, NButton, NSpace, NSwitch, type DataTableColumns, type DialogReactive } from 'naive-ui';
+    import DepositandWithdrawal from './component/DepositandWithdrawal/index.vue';
+    import payerConfigModel from './component/payerConfig/index.vue';
 
     defineOptions({
-        name:'payerList'
-    })
+        name: 'payerList',
+    });
     const { t } = useI18n();
 
     const { payerList } = usePayerList();
