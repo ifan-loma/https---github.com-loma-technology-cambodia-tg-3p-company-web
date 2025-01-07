@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
     import { useClipboard, useCustomModal } from '@/hooks';
-import { useThemeStore } from '@/store';
-import html2canvas from 'html2canvas';
+    import { useThemeStore } from '@/store';
+    import html2canvas from 'html2canvas';
     const themeStore = useThemeStore();
-    
+
     interface Props {
         show: boolean;
         list: any;
@@ -30,7 +30,7 @@ import html2canvas from 'html2canvas';
         if (!captureDiv.value) return;
 
         const canvas = await html2canvas(captureDiv.value, {
-            backgroundColor: themeStore.darkMode?'#000':"#ffffff",
+            backgroundColor: themeStore.darkMode ? '#000' : '#ffffff',
             useCORS: true,
         });
         const imgData = canvas.toDataURL('image/png');

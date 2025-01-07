@@ -109,7 +109,7 @@
 
     watch(
         () => showModal.value,
-        o => {
+        () => {
             handleInit();
         },
     );
