@@ -1551,5 +1551,6 @@
   "Re_count": "再集計",
   "重新统计": "再集計",
   "重置": "リセット",
-  "Recalculate_time": "再集計時間"
+  "Recalculate_time": "再集計時間",
+  "Your_login_has_expired_please_log_in_again": "ログイン期限が切れています。再度ログインしてください"
 }

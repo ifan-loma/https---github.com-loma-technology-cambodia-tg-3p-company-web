@@ -31,6 +31,16 @@
         accept.value = 'image/webp, image/jpeg, image/jpg';
     }
 
+    const error = (options: any) => {
+        if (options.event.currentTarget.status === 401) {
+            window.$notification?.error({
+                title: t('Your_login_has_expired_please_log_in_again'),
+                duration: 3000,
+            });
+            userStore.logout();
+        }
+    };
+
     const remove = () => emit('update:src', '');
 
     const finish = ({ event }: { file: UploadFileInfo; event?: ProgressEvent }) => {
@@ -131,11 +141,9 @@
         :max="1"
         :accept="accept"
         @remove="remove"
-        @error="remove"
+        @error="error"
         @before-upload="beforeUpload"
         @finish="finish">
         <TheIcon icon="ant-design:plus-circle-outlined" :size="32" />
     </n-upload>
 </template>
-
-<style lang="scss" scoped></style>

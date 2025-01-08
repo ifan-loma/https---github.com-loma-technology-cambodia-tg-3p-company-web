@@ -1551,5 +1551,6 @@
   "Re_count": "重新統計",
   "重新统计": "重新統計",
   "重置": "重置",
-  "Recalculate_time": "重新統計時間"
+  "Recalculate_time": "重新統計時間",
+  "Your_login_has_expired_please_log_in_again": "登入已過期,請重新登入"
 }

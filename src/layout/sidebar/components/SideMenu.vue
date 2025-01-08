@@ -36,16 +36,6 @@
         children?: Array<MenuItem>;
     }
 
-    interface MenuItem {
-        label: string;
-        key: string;
-        path: string;
-        show?: boolean;
-        icon: (() => import('vue').VNodeChild) | null;
-        order: number;
-        children?: Array<MenuItem>;
-    }
-
     function getMenuItem(routes: any, menuItem: any): MenuItem {
         routes.forEach((route: any, index: number) => {
             if (route.menuType === 'P') {
