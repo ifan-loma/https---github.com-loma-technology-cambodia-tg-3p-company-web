@@ -289,7 +289,7 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('currency')">
                 <n-select v-model:value="params.currencyId" :options="currencyOptions" class="w-140!" @update:value="getData()" />
             </n-form-item>
-            <n-form-item :label="$t('time')" label-placement="left" :show-feedback="false">
+            <n-form-item :label="$t('creation_time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
                     type="datetimerange"
