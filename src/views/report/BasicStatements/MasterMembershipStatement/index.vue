@@ -320,7 +320,9 @@
                 vipLevel: '',
                 vipLevelName: t('all'),
             });
-        } catch (error) {}
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     //重置恢复初始化
