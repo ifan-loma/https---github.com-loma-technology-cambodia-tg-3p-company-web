@@ -1551,5 +1551,6 @@
   "Re_count": "Ikwento",
   "重新统计": "Ikwento",
   "重置": "i-reset",
-  "Recalculate_time": "Recount time"
+  "Recalculate_time": "Recount time",
+  "Your_login_has_expired_please_log_in_again": "Nag-expire na ang pag-login, mangyaring mag-log in muli"
 }

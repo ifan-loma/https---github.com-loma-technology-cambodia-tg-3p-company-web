@@ -87,7 +87,9 @@ export const useUserStore = defineStore('userStore', {
             try {
                 const { datas } = await queryMerchartInfo();
                 this.merchantInfo = datas;
-            } catch (err) {}
+            } catch (err) {
+                console.error(err);
+            }
         },
         setFirstTime(first_time: boolean, clear?: boolean) {
             this.first_time = first_time;

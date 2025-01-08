@@ -1551,5 +1551,6 @@
   "Re_count": "เล่าขาน",
   "重新统计": "เล่าขาน",
   "重置": "รีเซ็ต",
-  "Recalculate_time": "นับเวลา"
+  "Recalculate_time": "นับเวลา",
+  "Your_login_has_expired_please_log_in_again": "การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง"
 }
