@@ -21,11 +21,24 @@
 
     (columns as []).forEach((item: any) => !item.render && (item.render = (row: any) => row[item.key] ?? '-'));
 
-    const scrollX = computed(() => (columns as []).reduce((acc, item: any) => acc + Number(item.width || 150), 0));
+    const scrollX = computed(() => (columns as []).reduce((acc, item: any) => acc + Number(item.width ? item.width : item.maxWidth || 150), 0));
 
     const downloadCsv = (name: string) => {
         tableRef.value?.downloadCsv({ fileName: name });
     };
+
+    watch(
+        () => props.loading,
+        n => {
+            if (!n) {
+                nextTick(() => {
+                    tableRef.value?.scrollTo({
+                        top: 0,
+                    });
+                });
+            }
+        },
+    );
 
     defineExpose({
         downloadCsv,
@@ -40,8 +53,8 @@
         :single-line="false"
         striped
         flex-height
-        :loading="loading"
         v-bind="$attrs"
+        :loading="loading"
         :scroll-x="fixedWidth ? scrollX : undefined"
         :remote="remote"
         :columns="(columns  as [])">
@@ -55,5 +68,3 @@
         </template>
     </Custompagination>
 </template>
-
-<style lang="scss" scoped></style>

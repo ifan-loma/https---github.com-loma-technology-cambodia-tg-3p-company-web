@@ -120,7 +120,8 @@
             title: t('Operation_Page_Name'),
             key: 'operationPageName',
             align: 'center',
-            width: 200,
+            minWidth: 200,
+            maxWidth: 300,
             resizable: true,
             ellipsis: {
                 tooltip: true,
@@ -131,6 +132,29 @@
             key: 'operateDescription',
             align: 'center',
             minWidth: 200,
+            maxWidth: 300,
+            resizable: true,
+            ellipsis: {
+                tooltip: true,
+            },
+        },
+        {
+            title: t('before_operation'),
+            key: 'operationBefore',
+            align: 'center',
+            minWidth: 200,
+            maxWidth: 300,
+            resizable: true,
+            ellipsis: {
+                tooltip: true,
+            },
+        },
+        {
+            title: t('after_operation'),
+            key: 'operationAfter',
+            align: 'center',
+            minWidth: 200,
+            maxWidth: 300,
             resizable: true,
             ellipsis: {
                 tooltip: true,
