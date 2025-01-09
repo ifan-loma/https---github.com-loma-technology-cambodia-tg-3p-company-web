@@ -107,13 +107,13 @@
 
     const updateParentData = () => {
         const activeVenues = props.gameVenueList
-            .filter(venue => params.value.activeVenues.includes(venue.id))
+            .filter(venue => params.value.activeVenues.includes(venue.gameVenueId))
             .map(venue => ({
                 gameVenueName: venue.gameVenueName,
                 gameVenueCode: venue.gameVenueCode,
                 categoryId: venue.gameCategoryId,
                 categoryName: venue.gameCategory,
-                activityPlatformId: venue.id,
+                activityPlatformId: venue.gameVenueId,
             }));
         const data = {
             activeTemplateRule: { ...params.value, activeVenues: activeVenues },
@@ -138,7 +138,7 @@
     };
     const toggleAllGameVenues = () => {
         if (selectAllGameVenues.value) {
-            params.value.activeVenues = props.gameVenueList.map(venue => venue.id);
+            params.value.activeVenues = props.gameVenueList.map(venue => venue.gameVenueId);
         } else {
             params.value.activeVenues = [];
         }
@@ -177,7 +177,7 @@
                 <n-form-item-gi :span="20" :label="$t('event_venue')" path="activeVenues">
                     <n-checkbox-group v-model:value="params.activeVenues" @update:value="handleChange">
                         <n-space>
-                            <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.id">
+                            <n-checkbox v-for="venue in gameVenueList" :key="venue.id" :value="venue.gameVenueId">
                                 {{ venue.gameVenueName }}
                             </n-checkbox>
                         </n-space>
