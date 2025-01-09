@@ -171,7 +171,7 @@
             onPositiveClick: async () => {
                 dialog.loading = true;
                 try {
-                    await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: Boolean(!row.isEnabled) ? 1 : 0 } });
+                    await putMerchantupdateStatus({ params: { merchantId: row.id, isEnabled: !row.isEnabled ? 1 : 0 } });
                     row.isEnabled = Boolean(!row.isEnabled);
                     window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
                 } finally {

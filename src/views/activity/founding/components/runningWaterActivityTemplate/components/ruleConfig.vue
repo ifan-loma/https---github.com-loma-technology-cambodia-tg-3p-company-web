@@ -93,7 +93,7 @@
     ];
 
     const updateParentData = () => {
-        const venue = props.gameVenueList.find(venue => venue.id === params.value.activeVenues);
+        const venue = props.gameVenueList.find(venue => venue.gameVenueId === params.value.activeVenues);
         if (venue) {
             const activeVenues = [
                 {
@@ -160,7 +160,7 @@
                         v-model:value="params.activeVenues"
                         :options="gameVenueList"
                         label-field="gameVenueName"
-                        value-field="id"
+                        value-field="gameVenueId"
                         class="w-180" />
                 </n-form-item-gi>
                 <n-form-item-gi :label="$t('vip_level_requirements')" :required="true" path="vipLevelId">
