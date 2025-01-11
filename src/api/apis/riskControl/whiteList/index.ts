@@ -14,6 +14,11 @@ export const updateWhiteList = makeRequest({
     method: 'post',
 });
 
+export const updateWhiteListIp = makeRequest({
+    url: PREFIX + 'merchant/WhiteListIp/saveOrUpdate',
+    method: 'post',
+});
+
 //删除白名单 - delete IP whitelist
 export const deleteWhiteList = (id: number) =>
     makeRequest({

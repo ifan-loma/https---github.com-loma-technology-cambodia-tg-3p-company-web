@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-    import { updateWhiteList } from '@/api';
+    import { updateWhiteList, updateWhiteListIp } from '@/api';
     import { useCustomForm, useCustomModal, useMerchantsList, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
 
@@ -60,7 +60,11 @@
     const postData = async () => {
         setModalLoading(true);
         try {
-            await updateWhiteList({ params: params.value });
+            if (params.value.id) {
+                await updateWhiteListIp({ params: params.value });
+            } else {
+                await updateWhiteList({ params: params.value });
+            }
             window.$notification?.success({ title: t('operation_successful'), duration: 1000 });
             showModal.value = false;
             emit('getData');
