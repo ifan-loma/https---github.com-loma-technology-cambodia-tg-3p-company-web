@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "SMS認証コードの有効期間",
   "Number_of_SMS_messages_sent_per_IP_per_day": "IP ごとに 1 日に送信されるテキスト メッセージの数",
   "In_minutes_send_at_most": "数分以内に最も多く送信されたのは、",
-  "SMS": "SMS"
+  "SMS": "SMS",
+  "Approval_Time": "承認時間",
+  "Approver": "承認者",
+  "sms_config": "SMS設定"
 }

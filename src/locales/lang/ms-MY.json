@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "Tempoh sah kod pengesahan SMS",
   "Number_of_SMS_messages_sent_per_IP_per_day": "Bilangan mesej teks yang dihantar setiap IP setiap hari",
   "In_minutes_send_at_most": "Dalam beberapa minit, paling banyak dihantar",
-  "SMS": "SMS"
+  "SMS": "SMS",
+  "Approval_Time": "Masa kelulusan",
+  "Approver": "meluluskan",
+  "sms_config": "Konfigurasi SMS"
 }

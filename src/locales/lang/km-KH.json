@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "រយៈពេលសុពលភាពនៃលេខកូដផ្ទៀងផ្ទាត់ SMS",
   "Number_of_SMS_messages_sent_per_IP_per_day": "ចំនួន​សារ​ដែល​បាន​ផ្ញើ​ក្នុង​មួយ IP ក្នុង​មួយ​ថ្ងៃ",
   "In_minutes_send_at_most": "ក្នុងរយៈពេលប៉ុន្មាននាទី មានការផ្ញើច្រើនបំផុត",
-  "SMS": "សារ SMS"
+  "SMS": "សារ SMS",
+  "Approval_Time": "ពេលវេលាអនុម័ត",
+  "Approver": "អ្នកអនុម័ត",
+  "sms_config": "ការកំណត់រចនាសម្ព័ន្ធសារ SMS"
 }

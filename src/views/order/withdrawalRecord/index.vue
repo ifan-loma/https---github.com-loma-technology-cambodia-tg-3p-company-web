@@ -200,6 +200,7 @@
             title: t('creation_time'),
             key: 'createdTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('creator'),
@@ -207,9 +208,32 @@
             align: 'center',
         },
         {
+            title: t('Approval_Time'),
+            key: 'approveTime',
+            align: 'center',
+            width: 170,
+        },
+        {
+            title: t('Approver'),
+            key: 'approveBy',
+            align: 'center',
+        },
+        {
+            title: t('withdrawal_time'),
+            key: 'paymentOutTime',
+            align: 'center',
+            width: 170,
+        },
+        {
+            title: t('Exporter'),
+            key: 'paymentOutBy',
+            align: 'center',
+        },
+        {
             title: t('update_time'),
             key: 'updatedTime',
             align: 'center',
+            width: 170,
         },
         {
             title: t('updater'),

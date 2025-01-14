@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "Срок действия SMS-кода подтверждения",
   "Number_of_SMS_messages_sent_per_IP_per_day": "Количество текстовых сообщений, отправленных на один IP в день",
   "In_minutes_send_at_most": "В течение нескольких минут наибольшее количество отправленных",
-  "SMS": "SMS"
+  "SMS": "SMS",
+  "Approval_Time": "Время утверждения",
+  "Approver": "утверждающий",
+  "sms_config": "Конфигурация СМС"
 }

@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "Thời hạn hiệu lực của mã xác minh SMS",
   "Number_of_SMS_messages_sent_per_IP_per_day": "Số lượng tin nhắn văn bản được gửi trên mỗi IP mỗi ngày",
   "In_minutes_send_at_most": "Trong vòng vài phút, tin được gửi nhiều nhất",
-  "SMS": "tin nhắn SMS"
+  "SMS": "tin nhắn SMS",
+  "Approval_Time": "Thời gian phê duyệt",
+  "Approver": "người phê duyệt",
+  "sms_config": "cấu hình tin nhắn"
 }

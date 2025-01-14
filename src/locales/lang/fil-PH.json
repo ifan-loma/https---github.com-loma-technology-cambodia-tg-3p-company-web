@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "Panahon ng bisa ng SMS verification code",
   "Number_of_SMS_messages_sent_per_IP_per_day": "Bilang ng mga text message na ipinadala bawat IP bawat araw",
   "In_minutes_send_at_most": "Sa loob ng ilang minuto, ang pinakamaraming naipadala",
-  "SMS": "SMS"
+  "SMS": "SMS",
+  "Approval_Time": "Oras ng pag-apruba",
+  "Approver": "taga-apruba",
+  "sms_config": "configuration ng SMS"
 }

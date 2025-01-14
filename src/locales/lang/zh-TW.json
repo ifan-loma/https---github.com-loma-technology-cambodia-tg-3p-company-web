@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "簡訊驗證碼有效期限",
   "Number_of_SMS_messages_sent_per_IP_per_day": "每個ip每天簡訊發送條數",
   "In_minutes_send_at_most": "分鐘內，最多發送",
-  "SMS": "簡訊"
+  "SMS": "簡訊",
+  "Approval_Time": "審批時間",
+  "Approver": "審核人",
+  "sms_config": "SMS配置"
 }

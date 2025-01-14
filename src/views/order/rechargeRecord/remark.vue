@@ -2,7 +2,6 @@
     import { updateRemarks } from '@/api';
     import { useCustomForm, useCustomModal, useParams } from '@/hooks';
 
-    const { t } = useI18n();
     interface Props {
         show: boolean;
         curItemdetail: any;
@@ -23,9 +22,7 @@
         remark: '',
     };
 
-    const { title, showModal, modalLoading, setModalLoading } = useCustomModal(props, emit, {
-        title: [t('Modify_the_notes_information')],
-    });
+    const { showModal, modalLoading, setModalLoading } = useCustomModal(props, emit);
 
     const { formRef, submit } = useCustomForm();
     const { params, initParams } = useParams<any>(PARAMS);
@@ -58,7 +55,7 @@
 
 <template>
     <n-drawer v-model:show="showModal" width="550" :mask-closable="false">
-        <n-drawer-content :title="title" closable>
+        <n-drawer-content :title="$t('Modify_the_notes_information')" closable>
             <CustomForm ref="formRef" :model="params" @handle="createhandle" label-placement="top" label-align="left">
                 <n-form-item :label="$t('remark')" path="remark">
                     <CustomInput

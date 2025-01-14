@@ -1559,5 +1559,8 @@
   "SMS_verification_code_validity_period": "SMS 인증코드 유효기간",
   "Number_of_SMS_messages_sent_per_IP_per_day": "IP당 하루에 보낸 문자 메시지 수",
   "In_minutes_send_at_most": "몇 분 안에 가장 많이 전송된",
-  "SMS": "SMS"
+  "SMS": "SMS",
+  "Approval_Time": "승인 시간",
+  "Approver": "승인자",
+  "sms_config": "SMS 구성"
 }
