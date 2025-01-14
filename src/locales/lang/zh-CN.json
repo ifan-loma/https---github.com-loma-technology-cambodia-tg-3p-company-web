@@ -1558,5 +1558,7 @@
   "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "短信验证码有效期不能为空",
   "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "每个ip每天短信发送条数不能为空",
   "Number_of_SMS_messages_sent_per_IP_per_day": "每个ip每天短信发送条数",
-  "SMS_verification_code_validity_period": "短信验证码有效期"
+  "SMS_verification_code_validity_period": "短信验证码有效期",
+  "In_minutes_send_at_most": "分钟内，最多发送",
+  "SMS": "条短信"
 }

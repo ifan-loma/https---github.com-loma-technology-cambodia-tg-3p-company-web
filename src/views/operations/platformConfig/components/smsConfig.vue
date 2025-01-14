@@ -14,6 +14,8 @@
     const PARAMS = {
         smsValidity: null,
         numberSmsPerIp: null,
+        windowMinutes: null,
+        windowMaxNum: null,
     };
     const { t } = useI18n();
     const props = defineProps<Props>();
@@ -34,6 +36,22 @@
             {
                 required: true,
                 message: t('The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty'),
+                trigger: ['blur', 'input'],
+                type: 'number',
+            },
+        ],
+        windowMinutes: [
+            {
+                required: true,
+                message: t('Cant_be_empty'),
+                trigger: ['blur', 'input'],
+                type: 'number',
+            },
+        ],
+        windowMaxNum: [
+            {
+                required: true,
+                message: t('Cant_be_empty'),
                 trigger: ['blur', 'input'],
                 type: 'number',
             },
@@ -79,14 +97,39 @@
                 {{ props.label }}
             </h1>
             <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
-                <n-form-item :label="$t('SMS_verification_code_validity_period')" :required="true" path="smsValidity">
-                    <n-input-number v-model:value="params.smsValidity" :min="0" :precision="0" :show-button="false">
-                        <template #suffix>{{ $t('Second') }}</template>
-                    </n-input-number>
+                <n-grid cols="2">
+                    <n-form-item-gi :label="$t('SMS_verification_code_validity_period')" :required="true" path="smsValidity">
+                        <n-input-number v-model:value="params.smsValidity" :min="0" :precision="0" :show-button="false" class="w-240">
+                            <template #suffix>{{ $t('Second') }}</template>
+                        </n-input-number>
+                    </n-form-item-gi>
+                    <n-form-item-gi :label="$t('Number_of_SMS_messages_sent_per_IP_per_day')" :required="true" path="numberSmsPerIp">
+                        <n-input-number
+                            v-model:value="params.numberSmsPerIp"
+                            :min="0"
+                            :precision="0"
+                            :show-button="false"
+                            class="w-240"></n-input-number>
+                    </n-form-item-gi>
+                </n-grid>
+
+                <n-form-item :required="true">
+                    <n-form-item :required="true" path="windowMinutes">
+                        <n-input-number
+                            v-model:value="params.windowMinutes"
+                            :min="0"
+                            :precision="0"
+                            :show-button="false"
+                            class="w-100"></n-input-number>
+                    </n-form-item>
+
+                    <span class="px-8">{{ $t('In_minutes_send_at_most') }}</span>
+                    <n-form-item :required="true" path="windowMaxNum">
+                        <n-input-number v-model:value="params.windowMaxNum" :min="0" :precision="0" :show-button="false"></n-input-number>
+                    </n-form-item>
+                    <span class="pl-8">{{ $t('SMS') }}</span>
                 </n-form-item>
-                <n-form-item :label="$t('Number_of_SMS_messages_sent_per_IP_per_day')" :required="true" path="numberSmsPerIp">
-                    <n-input-number v-model:value="params.numberSmsPerIp" :min="0" :precision="0" :show-button="false"></n-input-number>
-                </n-form-item>
+
                 <n-space justify="center">
                     <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">
                         <template #icon>

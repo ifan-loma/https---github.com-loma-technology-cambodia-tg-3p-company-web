@@ -1557,5 +1557,7 @@
   "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "Срок действия проверочного кода по СМС не может быть пустым.",
   "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "Число текстовых сообщений, отправленных на один IP-адрес в день, не может быть пустым.",
   "SMS_verification_code_validity_period": "Срок действия SMS-кода подтверждения",
-  "Number_of_SMS_messages_sent_per_IP_per_day": "Количество текстовых сообщений, отправленных на один IP в день"
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Количество текстовых сообщений, отправленных на один IP в день",
+  "In_minutes_send_at_most": "В течение нескольких минут наибольшее количество отправленных",
+  "SMS": "SMS"
 }

@@ -1557,5 +1557,7 @@
   "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "Tempoh sah kod pengesahan SMS tidak boleh kosong.",
   "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "Bilangan mesej teks yang dihantar setiap IP setiap hari tidak boleh kosong.",
   "SMS_verification_code_validity_period": "Tempoh sah kod pengesahan SMS",
-  "Number_of_SMS_messages_sent_per_IP_per_day": "Bilangan mesej teks yang dihantar setiap IP setiap hari"
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Bilangan mesej teks yang dihantar setiap IP setiap hari",
+  "In_minutes_send_at_most": "Dalam beberapa minit, paling banyak dihantar",
+  "SMS": "SMS"
 }

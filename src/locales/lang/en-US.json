@@ -1557,5 +1557,7 @@
   "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "The validity period of the SMS verification code cannot be empty.",
   "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "The number of text messages sent per IP per day cannot be empty.",
   "SMS_verification_code_validity_period": "SMS verification code validity period",
-  "Number_of_SMS_messages_sent_per_IP_per_day": "Number of text messages sent per IP per day"
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Number of text messages sent per IP per day",
+  "In_minutes_send_at_most": "Within minutes, the most sent",
+  "SMS": "SMS"
 }

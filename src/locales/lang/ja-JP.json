@@ -1557,5 +1557,7 @@
   "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "SMS 確認コードの有効期間を空にすることはできません。",
   "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "IP ごとに 1 日に送信されるテキスト メッセージの数を空にすることはできません。",
   "SMS_verification_code_validity_period": "SMS認証コードの有効期間",
-  "Number_of_SMS_messages_sent_per_IP_per_day": "IP ごとに 1 日に送信されるテキスト メッセージの数"
+  "Number_of_SMS_messages_sent_per_IP_per_day": "IP ごとに 1 日に送信されるテキスト メッセージの数",
+  "In_minutes_send_at_most": "数分以内に最も多く送信されたのは、",
+  "SMS": "SMS"
 }
