@@ -1552,5 +1552,11 @@
   "Withdrawal_Status": "出款状态",
   "Re_count": "重新统计",
   "Recalculate_time": "重新统计时间",
-  "Your_login_has_expired_please_log_in_again": "登录已过期,请重新登录"
+  "Your_login_has_expired_please_log_in_again": "登录已过期,请重新登录",
+  "sms_config": "SMS配置",
+  "Second": "秒",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "短信验证码有效期不能为空",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "每个ip每天短信发送条数不能为空",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "每个ip每天短信发送条数",
+  "SMS_verification_code_validity_period": "短信验证码有效期"
 }

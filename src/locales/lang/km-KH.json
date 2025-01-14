@@ -1552,5 +1552,10 @@
   "重新统计": "រាប់ឡើងវិញ",
   "重置": "កំណត់ឡើងវិញ",
   "Recalculate_time": "រាប់ពេលវេលាឡើងវិញ",
-  "Your_login_has_expired_please_log_in_again": "ការចូលបានផុតកំណត់ សូមចូលម្តងទៀត"
+  "Your_login_has_expired_please_log_in_again": "ការចូលបានផុតកំណត់ សូមចូលម្តងទៀត",
+  "Second": "ទីពីរ",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "រយៈពេលសុពលភាពនៃលេខកូដផ្ទៀងផ្ទាត់ SMS មិនអាចទទេបានទេ។",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "ចំនួន​នៃ​សារ​ដែល​បាន​ផ្ញើ​ក្នុង​មួយ IP ក្នុង​មួយ​ថ្ងៃ​មិន​អាច​ទទេ​បាន​ទេ។",
+  "SMS_verification_code_validity_period": "រយៈពេលសុពលភាពនៃលេខកូដផ្ទៀងផ្ទាត់ SMS",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "ចំនួន​សារ​ដែល​បាន​ផ្ញើ​ក្នុង​មួយ IP ក្នុង​មួយ​ថ្ងៃ"
 }

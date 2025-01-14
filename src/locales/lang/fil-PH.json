@@ -1552,5 +1552,10 @@
   "重新统计": "Ikwento",
   "重置": "i-reset",
   "Recalculate_time": "Recount time",
-  "Your_login_has_expired_please_log_in_again": "Nag-expire na ang pag-login, mangyaring mag-log in muli"
+  "Your_login_has_expired_please_log_in_again": "Nag-expire na ang pag-login, mangyaring mag-log in muli",
+  "Second": "Pangalawa",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "Hindi maaaring walang laman ang validity period ng SMS verification code.",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "Ang bilang ng mga text message na ipinadala sa bawat IP bawat araw ay hindi maaaring walang laman.",
+  "SMS_verification_code_validity_period": "Panahon ng bisa ng SMS verification code",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Bilang ng mga text message na ipinadala bawat IP bawat araw"
 }

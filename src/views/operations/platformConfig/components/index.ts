@@ -13,6 +13,7 @@ import rechargeSwitch from './rechargeSwitch.vue';
 import registrationSwitch from './registrationSwitch.vue';
 import risk from './risk.vue';
 import siteSwitch from './siteSwitch.vue';
+import smsConfig from './smsConfig.vue';
 import subordinates from './subordinates.vue';
 import telegramRechargeConfig from './telegramRechargeConfig.vue';
 import venueConfig from './venueConfig.vue';
@@ -34,6 +35,7 @@ export {
     registrationSwitch,
     risk,
     siteSwitch,
+    smsConfig,
     subordinates,
     telegramRechargeConfig,
     venueConfig,

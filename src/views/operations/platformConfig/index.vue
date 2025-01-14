@@ -19,6 +19,7 @@
         telegramRechargeConfig,
         venueConfig,
         withdrawConfig,
+        smsConfig,
     } from './components';
 
     defineOptions({
@@ -35,6 +36,7 @@
     const tabs = [
         { name: 'platform', label: t('platform_configuration'), content: platformConfig, id: 'platformConfig' },
         { name: 'cms', label: t('CMS_approval_configuration'), content: cmsConfig, id: 'cmsConfig' },
+        { name: 'sms', label: t('sms_config'), content: smsConfig, id: 'smsConfig' },
         { name: 'telegramRechargeConfig', label: t('telegram_recharge_config'), content: telegramRechargeConfig, id: 'telegramRechargeConfig' },
         { name: 'memberCard', label: t('member_bank'), content: memberBankCard, id: 'memberBankCard' },
         { name: 'codeConfig', label: t('platform_betting'), content: codeConfig, id: 'codeConfig' },

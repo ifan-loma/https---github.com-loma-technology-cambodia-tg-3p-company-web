@@ -1552,5 +1552,10 @@
   "重新统计": "Recount",
   "重置": "reset",
   "Recalculate_time": "Recount time",
-  "Your_login_has_expired_please_log_in_again": "Login has expired, please log in again"
+  "Your_login_has_expired_please_log_in_again": "Login has expired, please log in again",
+  "Second": "s",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "The validity period of the SMS verification code cannot be empty.",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "The number of text messages sent per IP per day cannot be empty.",
+  "SMS_verification_code_validity_period": "SMS verification code validity period",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Number of text messages sent per IP per day"
 }

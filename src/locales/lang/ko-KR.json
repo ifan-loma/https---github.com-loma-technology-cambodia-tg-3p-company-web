@@ -1552,5 +1552,10 @@
   "重新统计": "다시 세기",
   "重置": "다시 놓기",
   "Recalculate_time": "재검토 시간",
-  "Your_login_has_expired_please_log_in_again": "로그인이 만료되었습니다. 다시 로그인해 주세요."
+  "Your_login_has_expired_please_log_in_again": "로그인이 만료되었습니다. 다시 로그인해 주세요.",
+  "Second": "두번째",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "SMS 인증코드의 유효기간은 비워둘 수 없습니다.",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "IP당 일일 전송되는 문자 메시지 수는 비워둘 수 없습니다.",
+  "SMS_verification_code_validity_period": "SMS 인증코드 유효기간",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "IP당 하루에 보낸 문자 메시지 수"
 }

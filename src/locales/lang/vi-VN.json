@@ -1552,5 +1552,10 @@
   "重新统计": "kể lại",
   "重置": "cài lại",
   "Recalculate_time": "Kể lại thời gian",
-  "Your_login_has_expired_please_log_in_again": "Đăng nhập đã hết hạn, vui lòng đăng nhập lại"
+  "Your_login_has_expired_please_log_in_again": "Đăng nhập đã hết hạn, vui lòng đăng nhập lại",
+  "Second": "Thứ hai",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "Thời hạn hiệu lực của mã xác minh SMS không được để trống.",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "Số lượng tin nhắn văn bản được gửi cho mỗi IP mỗi ngày không được để trống.",
+  "SMS_verification_code_validity_period": "Thời hạn hiệu lực của mã xác minh SMS",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "Số lượng tin nhắn văn bản được gửi trên mỗi IP mỗi ngày"
 }

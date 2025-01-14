@@ -1552,5 +1552,10 @@
   "重新统计": "เล่าขาน",
   "重置": "รีเซ็ต",
   "Recalculate_time": "นับเวลา",
-  "Your_login_has_expired_please_log_in_again": "การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง"
+  "Your_login_has_expired_please_log_in_again": "การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง",
+  "Second": "ที่สอง",
+  "The_validity_period_of_the_SMS_verification_code_cannot_be_empty": "ระยะเวลาที่ถูกต้องของรหัสยืนยัน SMS ต้องไม่เว้นว่าง",
+  "The_number_of_SMS_messages_sent_per_IP_per_day_cannot_be_empty": "จำนวนข้อความที่ส่งต่อ IP ต่อวันต้องไม่เว้นว่าง",
+  "SMS_verification_code_validity_period": "ระยะเวลาความถูกต้องของรหัสยืนยัน SMS",
+  "Number_of_SMS_messages_sent_per_IP_per_day": "จำนวนข้อความที่ส่งต่อ IP ต่อวัน"
 }
