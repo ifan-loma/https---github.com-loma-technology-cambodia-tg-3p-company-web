@@ -1562,5 +1562,7 @@
   "SMS": "SMS",
   "Approval_Time": "Masa kelulusan",
   "Approver": "meluluskan",
-  "sms_config": "Konfigurasi SMS"
+  "sms_config": "Konfigurasi SMS",
+  "Number_of_first_deposits_by_subordinate_agents": "Bilangan deposit kali pertama untuk ejen bawahan",
+  "Sub_agent_first_deposit_amount": "Jumlah deposit pertama untuk ejen bawahan"
 }

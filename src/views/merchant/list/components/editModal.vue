@@ -68,6 +68,7 @@
         try {
             const cloneParams = cloneDeep(params.value);
             cloneParams.gameVenueCodeList = cloneParams.gameVenueCodeList?.filter((item: any) => typeof item === 'number');
+            // eslint-disable-next-line no-self-assign
             cloneParams.merchantAccount = cloneParams.merchantAccount;
             const arr = ref<any[]>([]);
             cloneParams.gameVenueCodeList?.map((i: any) => {

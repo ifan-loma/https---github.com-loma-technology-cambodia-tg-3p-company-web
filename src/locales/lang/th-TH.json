@@ -1562,5 +1562,7 @@
   "SMS": "เอสเอ็มเอส",
   "Approval_Time": "เวลาอนุมัติ",
   "Approver": "ผู้อนุมัติ",
-  "sms_config": "การกำหนดค่า SMS"
+  "sms_config": "การกำหนดค่า SMS",
+  "Number_of_first_deposits_by_subordinate_agents": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง",
+  "Sub_agent_first_deposit_amount": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง"
 }

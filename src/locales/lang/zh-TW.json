@@ -1562,5 +1562,7 @@
   "SMS": "簡訊",
   "Approval_Time": "審批時間",
   "Approver": "審核人",
-  "sms_config": "SMS配置"
+  "sms_config": "SMS配置",
+  "Number_of_first_deposits_by_subordinate_agents": "下級代理首充人數",
+  "Sub_agent_first_deposit_amount": "下級代理首充金額"
 }

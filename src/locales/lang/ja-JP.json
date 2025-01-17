@@ -1562,5 +1562,7 @@
   "SMS": "SMS",
   "Approval_Time": "承認時間",
   "Approver": "承認者",
-  "sms_config": "SMS設定"
+  "sms_config": "SMS設定",
+  "Number_of_first_deposits_by_subordinate_agents": "下位エージェントの初回入金数",
+  "Sub_agent_first_deposit_amount": "下位エージェントの初回入金額"
 }

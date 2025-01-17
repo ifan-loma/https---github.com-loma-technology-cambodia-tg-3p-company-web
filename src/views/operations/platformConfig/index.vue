@@ -15,11 +15,11 @@
         registrationSwitch,
         risk,
         siteSwitch,
+        smsConfig,
         subordinates,
         telegramRechargeConfig,
         venueConfig,
         withdrawConfig,
-        smsConfig,
     } from './components';
 
     defineOptions({
@@ -83,7 +83,7 @@
 <template>
     <CommonPage class="cus-scroll-y wh-full p-10 flex">
         <div class="flex">
-            <div class="flex-1">
+            <div class="flex-1 mr-15">
                 <n-space inline ref="target">
                     <template v-for="tab in tabs" :key="tab.id">
                         <n-button strong secondary type="primary" @click="scrollToDiv(tab.id)">{{ tab.label }}</n-button>

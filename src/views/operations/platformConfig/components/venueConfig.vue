@@ -6,16 +6,12 @@
     interface Props {
         label: string;
     }
-    interface Emits {
-        (e: 'getData'): void;
-    }
     const params = ref({
         gameVenueConfigurationList: [] as { gameVenueCode: string; gameRebate: number; gameVenueName: string }[],
     });
 
     const { t } = useI18n();
     const props = defineProps<Props>();
-    const emit = defineEmits<Emits>();
 
     const { formRef, submit } = useCustomForm();
 
@@ -39,7 +35,9 @@
                     gameRebate: item.gameRebate ?? 0,
                 };
             });
-        } catch (err) {}
+        } catch (err) {
+            console.error(err);
+        }
     };
 
     watch(

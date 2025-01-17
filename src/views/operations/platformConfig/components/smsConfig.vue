@@ -2,6 +2,7 @@
     import { postsaveapplicationSetting } from '@/api';
     import { useCustomForm, useLoading, useParams } from '@/hooks';
     import type { FormRules } from 'naive-ui';
+    import notSendPhoneCode from './notSendPhoneCode/index.vue';
 
     const { loading, setLoading } = useLoading();
     interface Props {
@@ -90,55 +91,63 @@
 </script>
 
 <template>
-    <n-card class="flex-1 p-5 max-w-1000">
-        <n-space vertical size="large">
-            <h1 class="flex-y-center text-20">
-                <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
-                {{ props.label }}
-            </h1>
-            <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
-                <n-grid cols="2">
-                    <n-form-item-gi :label="$t('SMS_verification_code_validity_period')" :required="true" path="smsValidity">
-                        <n-input-number v-model:value="params.smsValidity" :min="0" :precision="0" :show-button="false" class="w-240">
-                            <template #suffix>{{ $t('Second') }}</template>
-                        </n-input-number>
-                    </n-form-item-gi>
-                    <n-form-item-gi :label="$t('Number_of_SMS_messages_sent_per_IP_per_day')" :required="true" path="numberSmsPerIp">
-                        <n-input-number
-                            v-model:value="params.numberSmsPerIp"
-                            :min="0"
-                            :precision="0"
-                            :show-button="false"
-                            class="w-240"></n-input-number>
-                    </n-form-item-gi>
-                </n-grid>
+    <n-card class="flex-1">
+        <h1 class="flex-y-center text-20 mb-25">
+            <TheIcon icon="ant-design:info-circle-outlined" :size="22" class="mr-6" />
+            {{ props.label }}
+        </h1>
+        <n-grid :cols="24">
+            <n-gi :span="11">
+                <n-space vertical size="large">
+                    <CustomForm ref="formRef" :model="params" :rules="rules" @handle="postData" label-placement="top" label-align="left">
+                        <n-grid :cols="2">
+                            <n-form-item-gi :label="$t('SMS_verification_code_validity_period')" :required="true" path="smsValidity">
+                                <n-input-number v-model:value="params.smsValidity" :min="0" :precision="0" :show-button="false" class="w-240">
+                                    <template #suffix>{{ $t('Second') }}</template>
+                                </n-input-number>
+                            </n-form-item-gi>
+                            <n-form-item-gi :label="$t('Number_of_SMS_messages_sent_per_IP_per_day')" :required="true" path="numberSmsPerIp">
+                                <n-input-number
+                                    v-model:value="params.numberSmsPerIp"
+                                    :min="0"
+                                    :precision="0"
+                                    :show-button="false"
+                                    class="w-240"></n-input-number>
+                            </n-form-item-gi>
+                        </n-grid>
 
-                <n-form-item :required="true">
-                    <n-form-item :required="true" path="windowMinutes">
-                        <n-input-number
-                            v-model:value="params.windowMinutes"
-                            :min="0"
-                            :precision="0"
-                            :show-button="false"
-                            class="w-100"></n-input-number>
-                    </n-form-item>
-
-                    <span class="px-8">{{ $t('In_minutes_send_at_most') }}</span>
-                    <n-form-item :required="true" path="windowMaxNum">
-                        <n-input-number v-model:value="params.windowMaxNum" :min="0" :precision="0" :show-button="false"></n-input-number>
-                    </n-form-item>
-                    <span class="pl-8">{{ $t('SMS') }}</span>
-                </n-form-item>
-
-                <n-space justify="center">
-                    <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">
-                        <template #icon>
-                            <TheIcon icon="ant-design:check-circle-outlined" />
-                        </template>
-                        {{ $t('save') }}
-                    </n-button>
+                        <div class="flex items-center">
+                            <n-form-item :required="true" path="windowMinutes">
+                                <n-input-number
+                                    v-model:value="params.windowMinutes"
+                                    :min="0"
+                                    :precision="0"
+                                    :show-button="false"
+                                    class="w-100"></n-input-number>
+                            </n-form-item>
+                            <span class="px-8">{{ $t('In_minutes_send_at_most') }}</span>
+                            <n-form-item :required="true" path="windowMaxNum">
+                                <n-input-number v-model:value="params.windowMaxNum" :min="0" :precision="0" :show-button="false"></n-input-number>
+                            </n-form-item>
+                            <span class="pl-8">{{ $t('SMS') }}</span>
+                        </div>
+                        <n-space justify="center">
+                            <n-button type="success" @click="submit" :loading="loading" v-auth="'codeConfig'">
+                                <template #icon>
+                                    <TheIcon icon="ant-design:check-circle-outlined" />
+                                </template>
+                                {{ $t('save') }}
+                            </n-button>
+                        </n-space>
+                    </CustomForm>
                 </n-space>
-            </CustomForm>
-        </n-space>
+            </n-gi>
+            <n-gi :span="2" class="flex justify-center">
+                <div class="h-100% w-5 bg-gray-100"></div>
+            </n-gi>
+            <n-gi :span="11">
+                <notSendPhoneCode />
+            </n-gi>
+        </n-grid>
     </n-card>
 </template>

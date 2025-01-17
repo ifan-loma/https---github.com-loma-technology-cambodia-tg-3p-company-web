@@ -49,6 +49,24 @@
 
     const cardData = ref<CardData[]>([
         {
+            id: 'rechargeFirstMemberCount',
+            title: t('Number_of_first_deposits_by_subordinate_agents'),
+            text: t('Number_of_first_deposits_by_subordinate_agents'),
+            value: 0,
+            unit: '',
+            icon: 'ant-design:user-outlined',
+            decimals: 0,
+        },
+        {
+            id: 'rechargeFirstOrderAmount',
+            title: t('Sub_agent_first_deposit_amount'),
+            text: t('Sub_agent_first_deposit_amount'),
+            value: 0,
+            unit: '',
+            icon: 'ant-design:user-outlined',
+            decimals: 0,
+        },
+        {
             id: 'addMemberCount',
             title: t('number_of_new'),
             text: t('number_of_new'),
