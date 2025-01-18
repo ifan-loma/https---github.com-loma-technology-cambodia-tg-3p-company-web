@@ -1564,5 +1564,6 @@
   "Approver": "approver",
   "sms_config": "SMS configuration",
   "Number_of_first_deposits_by_subordinate_agents": "Number of first-time deposits for subordinate agents",
-  "Sub_agent_first_deposit_amount": "First deposit amount for subordinate agents"
+  "Sub_agent_first_deposit_amount": "First deposit amount for subordinate agents",
+  "Valid_betting_members": "Valid betting member"
 }

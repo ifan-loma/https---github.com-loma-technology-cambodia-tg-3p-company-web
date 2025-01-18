@@ -1564,5 +1564,6 @@
   "Approval_Time": "审批时间",
   "Approver": "审批人",
   "Number_of_first_deposits_by_subordinate_agents": "下级代理首充人数",
-  "Sub_agent_first_deposit_amount": "下级代理首充金额"
+  "Sub_agent_first_deposit_amount": "下级代理首充金额",
+  "Valid_betting_members": "有效投注会员"
 }

@@ -1,9 +1,9 @@
 import type { ConfigEnv } from 'vite';
 import { defineConfig, loadEnv } from 'vite';
 
-import { convertEnv, getRootPath, getSrcPath } from './build/utils';
 import { viteDefine } from './build/config';
 import { setupVitePlugins } from './build/plugins';
+import { convertEnv, getRootPath, getSrcPath } from './build/utils';
 
 export default defineConfig((configEnv: ConfigEnv) => {
     const srcPath = getSrcPath();
@@ -27,6 +27,13 @@ export default defineConfig((configEnv: ConfigEnv) => {
             host: '0.0.0.0',
             port: VITE_PORT,
             open: false,
+        },
+        css: {
+            preprocessorOptions: {
+                scss: {
+                    api: 'modern-compiler',
+                },
+            },
         },
         build: {
             reportCompressedSize: false,

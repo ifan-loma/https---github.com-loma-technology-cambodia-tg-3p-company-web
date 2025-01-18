@@ -1564,5 +1564,6 @@
   "Approver": "taga-apruba",
   "sms_config": "configuration ng SMS",
   "Number_of_first_deposits_by_subordinate_agents": "Bilang ng mga unang beses na deposito para sa mga subordinate na ahente",
-  "Sub_agent_first_deposit_amount": "Unang halaga ng deposito para sa mga subordinate na ahente"
+  "Sub_agent_first_deposit_amount": "Unang halaga ng deposito para sa mga subordinate na ahente",
+  "Valid_betting_members": "Wastong miyembro ng pagtaya"
 }

@@ -1564,5 +1564,6 @@
   "Approver": "អ្នកអនុម័ត",
   "sms_config": "ការកំណត់រចនាសម្ព័ន្ធសារ SMS",
   "Number_of_first_deposits_by_subordinate_agents": "ចំនួននៃការដាក់ប្រាក់លើកដំបូងសម្រាប់ភ្នាក់ងារក្រោមបង្គាប់",
-  "Sub_agent_first_deposit_amount": "ចំនួនប្រាក់កក់ដំបូងសម្រាប់ភ្នាក់ងារក្រោមបង្គាប់"
+  "Sub_agent_first_deposit_amount": "ចំនួនប្រាក់កក់ដំបូងសម្រាប់ភ្នាក់ងារក្រោមបង្គាប់",
+  "Valid_betting_members": "សមាជិកភ្នាល់ដែលមានសុពលភាព"
 }

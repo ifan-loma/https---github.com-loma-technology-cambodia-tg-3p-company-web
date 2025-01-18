@@ -73,6 +73,11 @@
             align: 'center',
         },
         {
+            title: t('Valid_betting_members'),
+            key: 'effectiveMemberCount',
+            align: 'center',
+        },
+        {
             title: t('valid_bet_amount'),
             key: 'betEffectiveAmount',
             align: 'center',

@@ -1564,5 +1564,6 @@
   "Approver": "승인자",
   "sms_config": "SMS 구성",
   "Number_of_first_deposits_by_subordinate_agents": "하위 에이전트의 최초 입금 수",
-  "Sub_agent_first_deposit_amount": "하위 대리인의 첫 입금액"
+  "Sub_agent_first_deposit_amount": "하위 대리인의 첫 입금액",
+  "Valid_betting_members": "유효한 베팅 회원"
 }

@@ -1564,5 +1564,6 @@
   "Approver": "người phê duyệt",
   "sms_config": "cấu hình tin nhắn",
   "Number_of_first_deposits_by_subordinate_agents": "Số lần gửi tiền lần đầu cho đại lý cấp dưới",
-  "Sub_agent_first_deposit_amount": "Số tiền đặt cọc lần đầu cho đại lý cấp dưới"
+  "Sub_agent_first_deposit_amount": "Số tiền đặt cọc lần đầu cho đại lý cấp dưới",
+  "Valid_betting_members": "Thành viên cá cược hợp lệ"
 }

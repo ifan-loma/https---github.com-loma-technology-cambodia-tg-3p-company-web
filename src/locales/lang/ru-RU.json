@@ -1564,5 +1564,6 @@
   "Approver": "утверждающий",
   "sms_config": "Конфигурация СМС",
   "Number_of_first_deposits_by_subordinate_agents": "Количество первичных депозитов для подчиненных агентов",
-  "Sub_agent_first_deposit_amount": "Сумма первого депозита для подчиненных агентов"
+  "Sub_agent_first_deposit_amount": "Сумма первого депозита для подчиненных агентов",
+  "Valid_betting_members": "Действительный участник ставок"
 }
