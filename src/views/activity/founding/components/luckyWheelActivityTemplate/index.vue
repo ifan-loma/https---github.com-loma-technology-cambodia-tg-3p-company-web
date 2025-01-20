@@ -123,7 +123,7 @@
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
-                    if (datas.hasOwnProperty(subKey)) {
+                    if (Object.prototype.hasOwnProperty.call(datas, subKey)) {
                         tabData.value[tabKey][subKey] = cloneDeep(datas[subKey]);
                     } else {
                         tabData.value[tabKey][subKey] = '';

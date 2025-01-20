@@ -10,6 +10,7 @@
         runningWaterActivityTemplate,
         topupActivityTemplate,
         turnoverActivityTemplate,
+        luckyWheelNoLogin,
     } from './components';
 
     import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
@@ -45,6 +46,7 @@
         6: shallowRef(registrationActivityTemplate),
         7: shallowRef(redEnvelopeRainTemplate),
         8: shallowRef(inviteFriendsTemplate),
+        9: shallowRef(luckyWheelNoLogin),
     });
 
     const computedTabs = computed(() => {
@@ -75,7 +77,9 @@
         try {
             const { datas } = await getVipManageconfig();
             levelList.value = datas.configurations;
-        } catch (error) {}
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     onMounted(() => {
