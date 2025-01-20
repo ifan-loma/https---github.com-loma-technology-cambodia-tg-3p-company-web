@@ -31,7 +31,6 @@
         activityNumber: '',
         activityNames: [] as any,
         mainTitleCns: [] as any,
-        // detailUrl: '',
         target: 0,
         periodType: 0,
         activityTimeStart: '',
@@ -48,7 +47,6 @@
     const formRef = ref<any>(null);
     const rules = computed<FormRules>(() => {
         return {
-            // detailUrl: [{ required: true, message: t('please_enter_the_detail'), trigger: ['blur', 'input'] }],
             mainTitleCn: [{ required: true, message: t('please_enter_the_main'), trigger: ['blur', 'input'] }],
             showDatetimeStart: [{ required: true, message: t('please_enter_the_display'), trigger: ['blur', 'input'], type: 'date' }],
             activityTimeStart: [{ required: true, message: t('please_enter_the_event'), trigger: ['blur', 'input'], type: 'date' }],
@@ -93,13 +91,6 @@
     const updateShowtimeRange2 = (v: string) => {
         params.value.showDatetimeStart = v;
     };
-
-    // const handleChange = () => {
-    //     selectAll.value = params.value.showDevice.length === deviceList.length;
-    // };
-    // const toggleAll = () => {
-    //     params.value.showDevice = selectAll.value ? deviceList.map(venue => venue.id) : [];
-    // };
 
     const resetDate = (val: number) => {
         if (val === 0) {
@@ -273,13 +264,15 @@
                 </n-form-item-gi>
             </n-grid> -->
             <n-grid :cols="24" :x-gap="12">
-                <n-form-item-gi :span="12" :label="$t('activity_target')">
+                <n-form-item-gi :span="12" :label="$t('activity_target')" v-if="props.curItemdetail.activeType !== 9">
                     <n-select :options="activityObjects" v-model:value="params.target" @update:value="handleSelect" />
                 </n-form-item-gi>
                 <n-form-item-gi :span="12" :label="$t('event_id')" :required="true">
                     <n-input disabled :value="params.activityNumber" />
                 </n-form-item-gi>
-                <n-form-item-gi :span="10" :label="$t('event_switch')">
+            </n-grid>
+            <n-grid>
+                <n-form-item-gi :span="12" :label="$t('event_switch')">
                     <n-radio-group v-model:value="params.status">
                         <n-space>
                             <n-radio :value="1">{{ $t('open') }}</n-radio>
