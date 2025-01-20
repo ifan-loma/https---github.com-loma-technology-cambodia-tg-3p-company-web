@@ -41,7 +41,11 @@
     <CommonPage class="cus-scroll-y wh-full p-10 flex-col">
         <n-space inline>
             <n-tabs type="line" animated :on-update:value="change" :value="activeComponet">
-                <n-tab-pane v-for="(tab, index) in acitvitiesList" :key="index" :name="tab.activityId" :tab="tab.activityName"></n-tab-pane>
+                <n-tab-pane
+                    v-for="(tab, index) in acitvitiesList.filter(v => v.activityId !== 9)"
+                    :key="index"
+                    :name="tab.activityId"
+                    :tab="tab.activityName"></n-tab-pane>
             </n-tabs>
         </n-space>
         <template v-if="acitvitiesList.length">
