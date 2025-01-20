@@ -28,13 +28,6 @@ export default defineConfig((configEnv: ConfigEnv) => {
             port: VITE_PORT,
             open: false,
         },
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    api: 'modern-compiler',
-                },
-            },
-        },
         build: {
             reportCompressedSize: false,
             sourcemap: false,

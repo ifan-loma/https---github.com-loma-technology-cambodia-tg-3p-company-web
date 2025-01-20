@@ -23,6 +23,7 @@
         orderNo: '',
         startTime: '',
         endTime: '',
+        rechargeMethod: '',
     });
 
     const {
@@ -83,6 +84,25 @@
         2: t('Offline'),
         3: t('Artificial'),
     };
+
+    const WITHDRAWALMETHOD = [
+        {
+            label: t('all'),
+            value: '',
+        },
+        {
+            label: t('online'),
+            value: 1,
+        },
+        {
+            label: t('Offline'),
+            value: 2,
+        },
+        {
+            label: t('Artificial'),
+            value: 3,
+        },
+    ];
 
     const RECHARGETYPE = {
         0: t('bank_card'),
@@ -340,9 +360,13 @@
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_number')">
                 <n-input v-model:value="params.orderNo" :placeholder="$t('order_number')" clearable class="!w-160"></n-input>
             </n-form-item>
+            <n-form-item label-placement="left" :show-feedback="false" :label="$t('Withdrawal_Methods')">
+                <n-select v-model:value="params.rechargeMethod" :options="WITHDRAWALMETHOD" class="w-140!" @update:value="getData()" />
+            </n-form-item>
             <n-form-item label-placement="left" :show-feedback="false" :label="$t('order_status')">
                 <n-select v-model:value="params.orderStatus" :options="ORDERSTATUS" class="w-140!" @update:value="getData()" />
             </n-form-item>
+
             <n-form-item :label="$t('time')" label-placement="left" :show-feedback="false">
                 <n-date-picker
                     v-model:value="range"
