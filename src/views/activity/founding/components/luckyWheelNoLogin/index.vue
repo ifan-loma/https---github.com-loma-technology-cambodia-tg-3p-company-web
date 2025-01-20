@@ -18,7 +18,7 @@
         basic: {
             activityNumber: '',
             id: null,
-            activeType: 4,
+            activeType: 9,
             activityNames: [] as any,
             mainTitleCns: [] as any,
             detailUrl: '',

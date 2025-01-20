@@ -23,7 +23,6 @@
         awardType: 1,
         amount: null,
         freeWinRatio: null,
-        superWinRatio: null,
         image: '',
     };
 
@@ -38,14 +37,6 @@
                 type: 'number',
                 required: true,
                 message: t('The_probability_weight_of_the_winning_prize_for_free_cannot_be_empty'),
-                trigger: ['blur', 'input'],
-            },
-        ],
-        superWinRatio: [
-            {
-                type: 'number',
-                required: true,
-                message: t('The_probability_of_the_super_to_win_prize_cannot_be_empty'),
                 trigger: ['blur', 'input'],
             },
         ],
@@ -101,7 +92,6 @@
             params.value.awardType = props.curItemdetail.awardType;
             params.value.amount = props.curItemdetail.amount;
             params.value.freeWinRatio = props.curItemdetail.freeWinRatio;
-            params.value.superWinRatio = props.curItemdetail.superWinRatio;
             params.value.image = props.curItemdetail.image;
             params.value.id = props.curItemdetail.id;
         } else {
@@ -119,7 +109,6 @@
             params.value.awardType = undefined;
             params.value.amount = undefined;
             params.value.freeWinRatio = undefined;
-            params.value.superWinRatio = undefined;
             params.value.image = '';
         }
     };
@@ -184,9 +173,6 @@
                 </n-grid>
                 <n-form-item :label="$t('free_transfer_winning')" path="freeWinRatio" label-placement="top" label-align="left">
                     <n-input-number class="w-100%" v-model:value="params.freeWinRatio" :showButton="false" min="0" />
-                </n-form-item>
-                <n-form-item :label="$t('super_transfer_winning')" path="superWinRatio" label-placement="top" label-align="left">
-                    <n-input-number class="w-100%" v-model:value="params.superWinRatio" :showButton="false" min="0" />
                 </n-form-item>
             </CustomForm>
 

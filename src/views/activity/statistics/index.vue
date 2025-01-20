@@ -8,6 +8,7 @@
         topupActivity,
         turnover,
         wheelofFortune,
+        luckyWheelNoLogin,
     } from './components';
 
     import { useAcitvityList } from '@/hooks';
@@ -28,6 +29,7 @@
         6: shallowRef(registrationActivity),
         7: shallowRef(redEnvelopeRain),
         8: shallowRef(inviteFriends),
+        9: shallowRef(luckyWheelNoLogin),
     });
 
     const change = (val: number) => {

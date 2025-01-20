@@ -99,12 +99,6 @@
                 align: 'center',
             },
             {
-                title: t('super_transfer_winning'),
-                key: 'superWinRatio',
-                width: 150,
-                align: 'center',
-            },
-            {
                 title: t('operation'),
                 key: 'index',
                 align: 'center',

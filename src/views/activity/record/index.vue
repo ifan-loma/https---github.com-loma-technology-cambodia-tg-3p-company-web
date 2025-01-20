@@ -1,6 +1,16 @@
 <script lang="tsx" setup>
     import { useAcitvityList } from '@/hooks';
-    import { competitions, firstDeposit, freeRegister, inviteFriends, recharge, redEnvelopeRain, turnover, wheelofFortune } from './components';
+    import {
+        competitions,
+        firstDeposit,
+        freeRegister,
+        inviteFriends,
+        recharge,
+        redEnvelopeRain,
+        turnover,
+        wheelofFortune,
+        luckyWheelNoLogin,
+    } from './components';
 
     defineOptions({
         name: 'activityRecord',
@@ -19,6 +29,7 @@
         6: shallowRef(freeRegister),
         7: shallowRef(redEnvelopeRain),
         8: shallowRef(inviteFriends),
+        9: shallowRef(luckyWheelNoLogin),
     });
 
     const change = (val: number) => {
