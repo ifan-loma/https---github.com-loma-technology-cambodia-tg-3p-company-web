@@ -23,6 +23,11 @@
 
     const columns: DataTableColumns = [
         {
+            title: t('member_id'),
+            key: 'memberId',
+            align: 'center',
+        },
+        {
             title: t('member_account'),
             key: 'memberAccount',
             align: 'center',
