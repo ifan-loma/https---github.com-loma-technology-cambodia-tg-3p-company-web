@@ -128,7 +128,7 @@
             title: t('Lottery_Results'),
             key: 'result',
             align: 'center',
-            width: 160,
+            width: 200,
         },
         {
             title: t('bet_amount'),
