@@ -1565,5 +1565,6 @@
   "sms_config": "SMS設定",
   "Number_of_first_deposits_by_subordinate_agents": "下位エージェントの初回入金数",
   "Sub_agent_first_deposit_amount": "下位エージェントの初回入金額",
-  "Valid_betting_members": "有効なベッティングメンバー"
+  "Valid_betting_members": "有効なベッティングメンバー",
+  "Lottery_Results": "抽選結果"
 }

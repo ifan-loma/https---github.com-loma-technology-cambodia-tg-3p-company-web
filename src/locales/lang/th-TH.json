@@ -1565,5 +1565,6 @@
   "sms_config": "การกำหนดค่า SMS",
   "Number_of_first_deposits_by_subordinate_agents": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง",
   "Sub_agent_first_deposit_amount": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง",
-  "Valid_betting_members": "สมาชิกเดิมพันที่ถูกต้อง"
+  "Valid_betting_members": "สมาชิกเดิมพันที่ถูกต้อง",
+  "Lottery_Results": "ผลการออกสลาก"
 }

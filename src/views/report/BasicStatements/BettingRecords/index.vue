@@ -125,6 +125,12 @@
             },
         },
         {
+            title: t('Lottery_Results'),
+            key: 'result',
+            align: 'center',
+            width: 160,
+        },
+        {
             title: t('bet_amount'),
             key: 'betAmount',
             align: 'center',

@@ -1565,5 +1565,6 @@
   "sms_config": "SMS配置",
   "Number_of_first_deposits_by_subordinate_agents": "下級代理首充人數",
   "Sub_agent_first_deposit_amount": "下級代理首充金額",
-  "Valid_betting_members": "有效投注會員"
+  "Valid_betting_members": "有效投注會員",
+  "Lottery_Results": "開獎結果"
 }
