@@ -237,6 +237,7 @@
                 },
                 betCount: { value: h('span', subtotal.value.betCount) },
                 betAmount: { value: h('span', subtotal.value.betAmount) },
+                effectiveMemberCount: { value: h('span', subtotal.value.effectiveMemberCount) },
                 betEffectiveAmount: { value: h('span', subtotal.value.betEffectiveAmount) },
                 userWinLossAmount: {
                     value: h(
@@ -304,6 +305,7 @@
                 },
                 betCount: { value: h('span', total.value.betCount) },
                 betAmount: { value: h('span', total.value.betAmount) },
+                effectiveMemberCount: { value: h('span', total.value.effectiveMemberCount) },
                 betEffectiveAmount: { value: h('span', total.value.betEffectiveAmount) },
                 userWinLossAmount: {
                     value: h(
