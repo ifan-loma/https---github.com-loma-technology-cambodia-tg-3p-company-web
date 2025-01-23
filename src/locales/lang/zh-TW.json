@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "下級代理首充人數",
   "Sub_agent_first_deposit_amount": "下級代理首充金額",
   "Valid_betting_members": "有效投注會員",
-  "Lottery_Results": "開獎結果"
+  "Lottery_Results": "開獎結果",
+  "You_have_a_new_financial_withdrawal_order": "你有新的財務出款訂單",
+  "Financial_withdrawal": "財務出款"
 }

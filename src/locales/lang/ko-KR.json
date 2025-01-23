@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "하위 에이전트의 최초 입금 수",
   "Sub_agent_first_deposit_amount": "하위 대리인의 첫 입금액",
   "Valid_betting_members": "유효한 베팅 회원",
-  "Lottery_Results": "복권 결과"
+  "Lottery_Results": "복권 결과",
+  "You_have_a_new_financial_withdrawal_order": "새로운 금융 인출 명령이 있습니다",
+  "Financial_withdrawal": "금융지출"
 }

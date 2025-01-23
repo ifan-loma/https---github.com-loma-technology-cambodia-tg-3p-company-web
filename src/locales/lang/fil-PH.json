@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "Bilang ng mga unang beses na deposito para sa mga subordinate na ahente",
   "Sub_agent_first_deposit_amount": "Unang halaga ng deposito para sa mga subordinate na ahente",
   "Valid_betting_members": "Wastong miyembro ng pagtaya",
-  "Lottery_Results": "Mga resulta ng lottery"
+  "Lottery_Results": "Mga resulta ng lottery",
+  "You_have_a_new_financial_withdrawal_order": "Mayroon kang bagong financial withdrawal order",
+  "Financial_withdrawal": "Pananalapi na disbursement"
 }

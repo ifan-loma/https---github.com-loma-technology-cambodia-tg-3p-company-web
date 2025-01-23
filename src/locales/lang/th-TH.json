@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง",
   "Sub_agent_first_deposit_amount": "จำนวนเงินฝากครั้งแรกสำหรับตัวแทนรอง",
   "Valid_betting_members": "สมาชิกเดิมพันที่ถูกต้อง",
-  "Lottery_Results": "ผลการออกสลาก"
+  "Lottery_Results": "ผลการออกสลาก",
+  "You_have_a_new_financial_withdrawal_order": "คุณมีคำสั่งถอนเงินใหม่",
+  "Financial_withdrawal": "การเบิกจ่ายทางการเงิน"
 }

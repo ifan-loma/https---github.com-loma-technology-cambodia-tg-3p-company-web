@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "ចំនួននៃការដាក់ប្រាក់លើកដំបូងសម្រាប់ភ្នាក់ងារក្រោមបង្គាប់",
   "Sub_agent_first_deposit_amount": "ចំនួនប្រាក់កក់ដំបូងសម្រាប់ភ្នាក់ងារក្រោមបង្គាប់",
   "Valid_betting_members": "សមាជិកភ្នាល់ដែលមានសុពលភាព",
-  "Lottery_Results": "លទ្ធផលឆ្នោត"
+  "Lottery_Results": "លទ្ធផលឆ្នោត",
+  "You_have_a_new_financial_withdrawal_order": "អ្នកមានការបញ្ជាទិញដកប្រាក់ថ្មី។",
+  "Financial_withdrawal": "ការទូទាត់ហិរញ្ញវត្ថុ"
 }

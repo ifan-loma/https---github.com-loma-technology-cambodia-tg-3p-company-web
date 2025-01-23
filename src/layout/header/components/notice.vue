@@ -29,6 +29,13 @@
             status: true,
             icon: 'marketeq:receipt-clese',
         },
+        {
+            key: 'financialwithdrawal',
+            label: t('Financial_withdrawal'),
+            value: 0,
+            status: true,
+            icon: 'marketeq:receipt-clese',
+        },
     ]);
 
     const handleSelect = (key: string | number) => {
@@ -41,6 +48,9 @@
         }
         if (key === 'abnormal') {
             router.push('/order/abnormalorders');
+        }
+        if (key === 'financialwithdrawal') {
+            router.push('/order/financialWithdrawal');
         }
     };
 
@@ -62,15 +72,16 @@
     watch(
         () => userStore.getWsData,
         (res: any) => {
-            //orderType:  1-充值订单 2-提现订单 3-异常订单
+            //orderType:  1-充值订单 2-提现订单 3-异常订单  4-财务出款
             if (res.data.orderType.toString() === '1') {
                 if (
                     !options.value[0].status &&
                     !options.value[1].status &&
                     !options.value[2].status &&
+                    !options.value[3].status &&
                     options.value[0].value < res.data.pendingOrderCnt
                 ) {
-                    window.$notification?.success({ title: t('You_have_a_new_recharge_review_order'), duration: 1000 });
+                    window.$notification?.success({ title: t('You_have_a_new_recharge_review_order'), duration: 3000 });
                     audioPlayer.value?.play();
                 }
                 options.value[0].value = res.data.pendingOrderCnt;
@@ -82,9 +93,10 @@
                     !options.value[0].status &&
                     !options.value[1].status &&
                     !options.value[2].status &&
+                    !options.value[3].status &&
                     options.value[1].value < res.data.pendingOrderCnt
                 ) {
-                    window.$notification?.success({ title: t('You_have_a_new_withdrawal_order_to_be_reviewed'), duration: 1000 });
+                    window.$notification?.success({ title: t('You_have_a_new_withdrawal_order_to_be_reviewed'), duration: 3000 });
                     audioPlayer.value?.play();
                 }
                 options.value[1].value = res.data.pendingOrderCnt;
@@ -96,13 +108,30 @@
                     !options.value[0].status &&
                     !options.value[1].status &&
                     !options.value[2].status &&
+                    !options.value[3].status &&
                     options.value[2].value < res.data.pendingOrderCnt
                 ) {
-                    window.$notification?.success({ title: t('You_have_a_new_abnormal_order_to_be_reviewed'), duration: 1000 });
+                    window.$notification?.success({ title: t('You_have_a_new_abnormal_order_to_be_reviewed'), duration: 3000 });
                     audioPlayer.value?.play();
                 }
                 options.value[2].value = res.data.pendingOrderCnt;
                 options.value[2].status = false;
+            }
+
+            //财务出款
+            if (res.data.orderType.toString() === '4') {
+                if (
+                    !options.value[0].status &&
+                    !options.value[1].status &&
+                    !options.value[2].status &&
+                    !options.value[3].status &&
+                    options.value[3].value < res.data.pendingOrderCnt
+                ) {
+                    window.$notification?.success({ title: t('You_have_a_new_financial_withdrawal_order'), duration: 3000 });
+                    audioPlayer.value?.play();
+                }
+                options.value[3].value = res.data.pendingOrderCnt;
+                options.value[3].status = false;
             }
         },
     );

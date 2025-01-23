@@ -1566,5 +1566,7 @@
   "Number_of_first_deposits_by_subordinate_agents": "Количество первичных депозитов для подчиненных агентов",
   "Sub_agent_first_deposit_amount": "Сумма первого депозита для подчиненных агентов",
   "Valid_betting_members": "Действительный участник ставок",
-  "Lottery_Results": "Результаты лотереи"
+  "Lottery_Results": "Результаты лотереи",
+  "You_have_a_new_financial_withdrawal_order": "У вас есть новый заказ на снятие средств",
+  "Financial_withdrawal": "Финансовые выплаты"
 }
