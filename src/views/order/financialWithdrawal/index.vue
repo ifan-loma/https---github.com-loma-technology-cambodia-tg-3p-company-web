@@ -2,6 +2,7 @@
     import { findMemberPaymentOutByCo } from '@/api';
     import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
+    import { useUserStore } from '@/store';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
     import { ORDERSTATUS, RECHARGEMETHOD, RECHARGETYPE } from './index';
@@ -43,6 +44,7 @@
         queryMethod: findMemberPaymentOutByCo,
         rangeOptions: ['startTime', 'endTime'],
         totalKey: 'total',
+        isInit: false,
     });
 
     const columns: DataTableColumns = [
@@ -288,6 +290,17 @@
             },
         ];
     };
+    onActivated(() => {
+        getData();
+    });
+
+    const userStore = useUserStore();
+    watch(
+        () => userStore.getWsData,
+        (res: any) => {
+            if (res.data.orderType.toString() === '4') getData();
+        },
+    );
 </script>
 
 <template>

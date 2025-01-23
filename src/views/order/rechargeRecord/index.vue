@@ -48,6 +48,7 @@
         queryMethod: findMemberRechargeByCo,
         rangeOptions: ['startTime', 'endTime'],
         totalKey: 'total',
+        isInit: false,
     });
 
     const ORDERSTATUS = [
@@ -346,9 +347,9 @@
         }
     };
 
-    //初始化默认今日
-    onMounted(() => {
+    onActivated(() => {
         getAgentProxyMode();
+        getData();
     });
 
     watch(

@@ -230,10 +230,9 @@
             console.error(err);
         }
     };
-
-    //初始化默认今日
-    onMounted(() => {
+    onActivated(() => {
         getGameList();
+        getData();
     });
 
     watch(
