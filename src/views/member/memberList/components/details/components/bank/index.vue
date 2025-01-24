@@ -104,7 +104,9 @@
 
     const bindBankHandle = () => {
         if (dataList.value.length > 0) {
+            // eslint-disable-next-line vue/no-mutating-props
             props.curItemdetail.memberName = (dataList.value[0] as any).realName;
+            // eslint-disable-next-line vue/no-mutating-props
             props.curItemdetail.realNameStatus = (dataList.value[0] as any).bindStatus;
         }
         showModel.value = true;
