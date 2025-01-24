@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "유효한 베팅 회원",
   "Lottery_Results": "복권 결과",
   "You_have_a_new_financial_withdrawal_order": "새로운 금융 인출 명령이 있습니다",
-  "Financial_withdrawal": "금융지출"
+  "Financial_withdrawal": "금융지출",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "이 작업은 계속 해서이 가상 통화를 완화시킬 것입니다."
 }

@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "Wastong miyembro ng pagtaya",
   "Lottery_Results": "Mga resulta ng lottery",
   "You_have_a_new_financial_withdrawal_order": "Mayroon kang bagong financial withdrawal order",
-  "Financial_withdrawal": "Pananalapi na disbursement"
+  "Financial_withdrawal": "Pananalapi na disbursement",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Aalisin ng operasyong ito ang virtual na pera. Gusto mo bang magpatuloy"
 }

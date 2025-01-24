@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "有効なベッティングメンバー",
   "Lottery_Results": "抽選結果",
   "You_have_a_new_financial_withdrawal_order": "新しい出金注文があります",
-  "Financial_withdrawal": "金銭的支出"
+  "Financial_withdrawal": "金銭的支出",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "この操作により、この仮想通貨のバインドが解除されます。続行しますか?"
 }

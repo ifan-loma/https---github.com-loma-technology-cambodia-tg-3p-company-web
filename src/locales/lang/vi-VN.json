@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "Thành viên cá cược hợp lệ",
   "Lottery_Results": "Kết quả xổ số",
   "You_have_a_new_financial_withdrawal_order": "Bạn có lệnh rút tài chính mới",
-  "Financial_withdrawal": "Giải ngân tài chính"
+  "Financial_withdrawal": "Giải ngân tài chính",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Hoạt động này sẽ không hoàn thành loại tiền ảo này, có nên tiếp tục"
 }

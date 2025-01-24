@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "សមាជិកភ្នាល់ដែលមានសុពលភាព",
   "Lottery_Results": "លទ្ធផលឆ្នោត",
   "You_have_a_new_financial_withdrawal_order": "អ្នកមានការបញ្ជាទិញដកប្រាក់ថ្មី។",
-  "Financial_withdrawal": "ការទូទាត់ហិរញ្ញវត្ថុ"
+  "Financial_withdrawal": "ការទូទាត់ហិរញ្ញវត្ថុ",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "ប្រតិបត្ដិការនេះនឹងមិនបង់លុយដោយនិម្មិតនេះទេ"
 }

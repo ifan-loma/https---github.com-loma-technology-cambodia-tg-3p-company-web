@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "Действительный участник ставок",
   "Lottery_Results": "Результаты лотереи",
   "You_have_a_new_financial_withdrawal_order": "У вас есть новый заказ на снятие средств",
-  "Financial_withdrawal": "Финансовые выплаты"
+  "Financial_withdrawal": "Финансовые выплаты",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Эта операция будет развязывать эту виртуальную валюту, будь то"
 }

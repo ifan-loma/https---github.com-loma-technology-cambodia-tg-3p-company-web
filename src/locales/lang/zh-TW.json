@@ -1568,5 +1568,6 @@
   "Valid_betting_members": "有效投注會員",
   "Lottery_Results": "開獎結果",
   "You_have_a_new_financial_withdrawal_order": "你有新的財務出款訂單",
-  "Financial_withdrawal": "財務出款"
+  "Financial_withdrawal": "財務出款",
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "該操作將解綁此虛擬幣，是否繼續"
 }
