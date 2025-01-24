@@ -12,7 +12,7 @@
         memberId: props.curItemdetail.memberId,
     });
 
-    const { dataList, tableLoading } = useList({
+    const { dataList, tableLoading, getData } = useList({
         params,
         queryMethod: queryVirtualCoinList,
     });
