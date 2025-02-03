@@ -1569,5 +1569,7 @@
   "Lottery_Results": "Результаты лотереи",
   "You_have_a_new_financial_withdrawal_order": "У вас есть новый заказ на снятие средств",
   "Financial_withdrawal": "Финансовые выплаты",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Эта операция будет развязывать эту виртуальную валюту, будь то"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Эта операция будет развязывать эту виртуальную валюту, будь то",
+  "List_of_countries": "Национальный список",
+  "List_of_countries_that_do_not_send_SMS_verification": "Нет национального списка проверки SMS"
 }

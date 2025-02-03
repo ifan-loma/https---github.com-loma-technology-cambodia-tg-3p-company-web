@@ -1569,5 +1569,7 @@
   "Lottery_Results": "Keputusan loteri",
   "You_have_a_new_financial_withdrawal_order": "Anda mempunyai perintah pengeluaran kewangan baharu",
   "Financial_withdrawal": "Pengeluaran kewangan",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Operasi ini tidak akan tidak menentu mata wang maya ini, sama ada untuk meneruskan"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Operasi ini tidak akan tidak menentu mata wang maya ini, sama ada untuk meneruskan",
+  "List_of_countries": "Senarai Kebangsaan",
+  "List_of_countries_that_do_not_send_SMS_verification": "Tiada Senarai Kebangsaan Pengesahan SMS"
 }

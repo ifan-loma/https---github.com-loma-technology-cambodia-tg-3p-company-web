@@ -1569,5 +1569,7 @@
   "Lottery_Results": "លទ្ធផលឆ្នោត",
   "You_have_a_new_financial_withdrawal_order": "អ្នកមានការបញ្ជាទិញដកប្រាក់ថ្មី។",
   "Financial_withdrawal": "ការទូទាត់ហិរញ្ញវត្ថុ",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "ប្រតិបត្ដិការនេះនឹងមិនបង់លុយដោយនិម្មិតនេះទេ"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "ប្រតិបត្ដិការនេះនឹងមិនបង់លុយដោយនិម្មិតនេះទេ",
+  "List_of_countries": "បញ្ជីឈ្មោះជាតិ",
+  "List_of_countries_that_do_not_send_SMS_verification": "គ្មានបញ្ជីជាតិផ្ទៀងផ្ទាត់សារ SMS"
 }

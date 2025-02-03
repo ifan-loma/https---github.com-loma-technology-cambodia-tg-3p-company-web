@@ -1569,5 +1569,7 @@
   "Lottery_Results": "ผลการออกสลาก",
   "You_have_a_new_financial_withdrawal_order": "คุณมีคำสั่งถอนเงินใหม่",
   "Financial_withdrawal": "การเบิกจ่ายทางการเงิน",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "การดำเนินการนี้จะยกเลิกการเชื่อมโยงสกุลเงินเสมือนนี้ คุณต้องการดำเนินการต่อหรือไม่?"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "การดำเนินการนี้จะยกเลิกการเชื่อมโยงสกุลเงินเสมือนนี้ คุณต้องการดำเนินการต่อหรือไม่?",
+  "List_of_countries": "รายชื่อชาติ",
+  "List_of_countries_that_do_not_send_SMS_verification": "ไม่มีรายการการตรวจสอบ SMS ระดับชาติ"
 }

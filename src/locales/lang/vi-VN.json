@@ -1569,5 +1569,7 @@
   "Lottery_Results": "Kết quả xổ số",
   "You_have_a_new_financial_withdrawal_order": "Bạn có lệnh rút tài chính mới",
   "Financial_withdrawal": "Giải ngân tài chính",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Hoạt động này sẽ không hoàn thành loại tiền ảo này, có nên tiếp tục"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Hoạt động này sẽ không hoàn thành loại tiền ảo này, có nên tiếp tục",
+  "List_of_countries": "Danh sách quốc gia",
+  "List_of_countries_that_do_not_send_SMS_verification": "Không có danh sách quốc gia xác minh SMS"
 }

@@ -1569,5 +1569,7 @@
   "Lottery_Results": "Lottery results",
   "You_have_a_new_financial_withdrawal_order": "You have a new financial withdrawal order",
   "Financial_withdrawal": "Financial disbursement",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "This operation will unbind this virtual currency. Do you want to continue"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "This operation will unbind this virtual currency. Do you want to continue",
+  "List_of_countries": "National list",
+  "List_of_countries_that_do_not_send_SMS_verification": "No SMS verification national list"
 }

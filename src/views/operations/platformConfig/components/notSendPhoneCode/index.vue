@@ -5,8 +5,8 @@
             :options="options"
             source-filterable
             target-filterable
-            :source-title="$t('国家列表')"
-            :target-title="$t('不发短信验证国家列表')"
+            :source-title="$t('List_of_countries')"
+            :target-title="$t('List_of_countries_that_do_not_send_SMS_verification')"
             @update:value="valueChange" />
     </div>
 </template>

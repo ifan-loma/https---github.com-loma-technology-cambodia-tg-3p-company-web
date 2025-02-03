@@ -1569,5 +1569,7 @@
   "Lottery_Results": "抽選結果",
   "You_have_a_new_financial_withdrawal_order": "新しい出金注文があります",
   "Financial_withdrawal": "金銭的支出",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "この操作により、この仮想通貨のバインドが解除されます。続行しますか?"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "この操作により、この仮想通貨のバインドが解除されます。続行しますか?",
+  "List_of_countries": "全国リスト",
+  "List_of_countries_that_do_not_send_SMS_verification": "SMS検証国家リストはありません"
 }

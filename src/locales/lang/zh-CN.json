@@ -1569,5 +1569,7 @@
   "Lottery_Results": "开奖结果",
   "Financial_withdrawal": "财务出款",
   "You_have_a_new_financial_withdrawal_order": "你有新的财务出款订单",
-  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "该操作将解绑此虚拟币，是否继续"
+  "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "该操作将解绑此虚拟币，是否继续",
+  "List_of_countries": "国家列表",
+  "List_of_countries_that_do_not_send_SMS_verification": "不发短信验证国家列表"
 }
