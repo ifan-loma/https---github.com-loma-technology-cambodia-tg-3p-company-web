@@ -3,6 +3,7 @@
     import { TheIcon } from '@/components/custom';
     import { useCurrencyList, useList } from '@/hooks';
     import { useUserStore } from '@/store';
+    import { getToday } from '@/utils';
     import { DataTableColumns, NAvatar, NButton, NImage, NSpace, NTag } from 'naive-ui';
     import audit from './audit.vue';
     import { ORDERSTATUS, RECHARGEMETHOD, RECHARGETYPE } from './index';
@@ -20,8 +21,8 @@
         currencyId: '', //币种Id
         memberAccountNumber: '', //会员账号
         orderNo: '', //订单号
-        startTime: '', //开始时间
-        endTime: '', //结束时间
+        startTime: getToday().startDate, //开始时间
+        endTime: getToday().endDate, //结束时间
     });
 
     const {
@@ -290,6 +291,32 @@
             },
         ];
     };
+
+    //重置恢复初始化
+    const _handleReset = () => {
+        handleReset();
+        range.value = [getToday().startTime, getToday().endTime];
+        params.value.startTime = getToday().startDate;
+        params.value.endTime = getToday().endDate;
+        dateType.value = 1;
+    };
+
+    //更修日期查询
+    const dateType = ref(1);
+    const setDataTime = (timeData: any, timestampData: any, type: number) => {
+        dateType.value = type;
+        params.value.startTime = timeData[0];
+        params.value.endTime = timeData[1];
+        range.value = [];
+        range.value[0] = timestampData[0];
+        range.value[1] = timestampData[1];
+        getData();
+    };
+
+    const _handleupdateRange = (val: any) => {
+        dateType.value = 0;
+        handleupdateRange(val);
+    };
     onActivated(() => {
         getData();
     });
@@ -301,6 +328,10 @@
             if (res.data.orderType.toString() === '4') getData();
         },
     );
+
+    onMounted(() => {
+        range.value = [getToday().startTime, getToday().endTime];
+    });
 </script>
 
 <template>
@@ -322,7 +353,7 @@
                     :default-time="['00:00:00', '23:59:59']"
                     :start-placeholder="$t('start_date')"
                     :end-placeholder="$t('end_date')"
-                    @update:formatted-value="handleupdateRange" />
+                    @update:formatted-value="_handleupdateRange" />
             </n-form-item>
             <n-button type="success" @click="handleQuery" :loading="searchLoading" v-auth="'merchantList:query'">
                 <template #icon>
@@ -330,12 +361,15 @@
                 </template>
                 {{ $t('query') }}
             </n-button>
-            <n-button @click="handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
+            <n-button @click="_handleReset" type="warning" :loading="resetLoading" v-auth="'merchantList:reset'">
                 <template #icon>
                     <TheIcon icon="ant-design:reload-outlined" />
                 </template>
                 {{ $t('reset') }}
             </n-button>
+        </n-space>
+        <n-space justify="space-between" class="mb-2">
+            <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
         </n-space>
         <CustomdataTable
             :summary="summary"
