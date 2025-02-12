@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-    import { exportProxyReconciliationExport, postProxyReconciliationPage } from '@/api';
+    import { exportProxyReconciliationExport, postProxyReconciliationPage, queryMemberGeneralReportRecount } from '@/api';
     import { useList } from '@/hooks';
     import { getToday } from '@/utils';
     import { NButton, type DataTableColumns } from 'naive-ui';
@@ -382,6 +382,29 @@
     onMounted(() => {
         range.value = [getToday().startDateWithoutTime, getToday().endDateWithoutTime];
     });
+
+    //重新统计
+    const reCountLoading = ref(false);
+    const date = ref(null);
+    const reCountHandle = async () => {
+        try {
+            reCountLoading.value = true;
+            const res = await queryMemberGeneralReportRecount({
+                params: {
+                    date: date.value,
+                    type: '1', //类型(1:会员总报表,2:场馆盈亏,3:会员盈亏,4:每日盈亏) 默认1:会员总报表
+                },
+            });
+            window.$notification?.success({ title: res.message, duration: 3000 });
+            getData();
+        } finally {
+            reCountLoading.value = false;
+        }
+    };
+
+    const disablePreviousDate = (ts: number) => {
+        return ts > Date.now();
+    };
 </script>
 
 <template>
@@ -412,6 +435,19 @@
                 </template>
                 {{ $t('reset') }}
             </n-button>
+        </n-space>
+        <n-space class="mb-4">
+            <n-form-item :label="$t('Recalculate_time')" label-placement="left" :show-feedback="false" v-auth="'MasterMembershipStatement:reCount'">
+                <n-input-group>
+                    <n-date-picker v-model:formatted-value="date" type="date" format="yyyy-MM-dd" :is-date-disabled="disablePreviousDate" />
+                    <n-button @click="reCountHandle" type="primary" :loading="reCountLoading" :disabled="date ? false : true">
+                        <template #icon>
+                            <TheIcon icon="ant-design:reload-outlined" :size="16" />
+                        </template>
+                        {{ $t('Re_count') }}
+                    </n-button>
+                </n-input-group>
+            </n-form-item>
         </n-space>
         <n-space justify="space-between" class="mb-2">
             <CustomDate @setDataTime="setDataTime" :dataType="dateType" />
