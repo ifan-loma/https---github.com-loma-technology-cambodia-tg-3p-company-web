@@ -97,6 +97,11 @@
             align: 'center',
         },
         {
+            title: t('referrer_account'),
+            key: 'recommender',
+            align: 'center',
+        },
+        {
             title: t('number_of'),
             key: 'betCount',
             align: 'center',
