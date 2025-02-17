@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "Pananalapi na disbursement",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Aalisin ng operasyong ito ang virtual na pera. Gusto mo bang magpatuloy",
   "List_of_countries": "Pambansang listahan",
-  "List_of_countries_that_do_not_send_SMS_verification": "Walang Listahan ng Pambansang SMS Verification"
+  "List_of_countries_that_do_not_send_SMS_verification": "Walang Listahan ng Pambansang SMS Verification",
+  "Number_of_active_players": "Bilang ng mga aktibong manlalaro",
+  "Positive_numbers_make_profits_for_the_platform": "Ang mga positibong numero ay gumagawa ng kita para sa platform",
+  "Team_performance_turnover": "Team Performance Turnover",
+  "Team_player_count": "Bilang ng Player Player",
+  "Team_recharge": "Pag -recharge ng koponan",
+  "Team_wins_and_loses": "Nanalo at natalo ang koponan",
+  "Team_withdrawal": "Pag -alis ng koponan"
 }

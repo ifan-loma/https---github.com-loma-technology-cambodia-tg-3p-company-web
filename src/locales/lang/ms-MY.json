@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "Pengeluaran kewangan",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Operasi ini tidak akan tidak menentu mata wang maya ini, sama ada untuk meneruskan",
   "List_of_countries": "Senarai Kebangsaan",
-  "List_of_countries_that_do_not_send_SMS_verification": "Tiada Senarai Kebangsaan Pengesahan SMS"
+  "List_of_countries_that_do_not_send_SMS_verification": "Tiada Senarai Kebangsaan Pengesahan SMS",
+  "Number_of_active_players": "Bilangan pemain aktif",
+  "Positive_numbers_make_profits_for_the_platform": "Nombor positif membuat keuntungan untuk platform",
+  "Team_performance_turnover": "Perolehan Prestasi Pasukan",
+  "Team_player_count": "Kiraan pemain pasukan",
+  "Team_recharge": "Pasukan Recharge",
+  "Team_wins_and_loses": "Pasukan menang dan kalah",
+  "Team_withdrawal": "Pengeluaran pasukan"
 }

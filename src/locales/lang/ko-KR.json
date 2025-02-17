@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "금융지출",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "이 작업은 계속 해서이 가상 통화를 완화시킬 것입니다.",
   "List_of_countries": "국가 목록",
-  "List_of_countries_that_do_not_send_SMS_verification": "SMS 검증 국가 목록이 없습니다"
+  "List_of_countries_that_do_not_send_SMS_verification": "SMS 검증 국가 목록이 없습니다",
+  "Number_of_active_players": "활동적인 플레이어의 수",
+  "Positive_numbers_make_profits_for_the_platform": "양수는 플랫폼에 대한 이익을 만듭니다",
+  "Team_performance_turnover": "팀 성능 회전율",
+  "Team_player_count": "팀 플레이어 수",
+  "Team_wins_and_loses": "팀이 승리하고 잃습니다",
+  "Team_withdrawal": "팀 철수",
+  "Team_recharge": "팀 재충전"
 }

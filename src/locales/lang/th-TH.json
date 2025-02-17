@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "การเบิกจ่ายทางการเงิน",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "การดำเนินการนี้จะยกเลิกการเชื่อมโยงสกุลเงินเสมือนนี้ คุณต้องการดำเนินการต่อหรือไม่?",
   "List_of_countries": "รายชื่อชาติ",
-  "List_of_countries_that_do_not_send_SMS_verification": "ไม่มีรายการการตรวจสอบ SMS ระดับชาติ"
+  "List_of_countries_that_do_not_send_SMS_verification": "ไม่มีรายการการตรวจสอบ SMS ระดับชาติ",
+  "Number_of_active_players": "จำนวนผู้เล่นที่ใช้งานอยู่",
+  "Positive_numbers_make_profits_for_the_platform": "ตัวเลขบวกทำกำไรสำหรับแพลตฟอร์ม",
+  "Team_performance_turnover": "การหมุนเวียนประสิทธิภาพของทีม",
+  "Team_player_count": "จำนวนผู้เล่นในทีม",
+  "Team_recharge": "การชาร์จทีม",
+  "Team_wins_and_loses": "ทีมชนะและแพ้",
+  "Team_withdrawal": "การถอนทีม"
 }

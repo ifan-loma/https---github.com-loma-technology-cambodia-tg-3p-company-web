@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "Giải ngân tài chính",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Hoạt động này sẽ không hoàn thành loại tiền ảo này, có nên tiếp tục",
   "List_of_countries": "Danh sách quốc gia",
-  "List_of_countries_that_do_not_send_SMS_verification": "Không có danh sách quốc gia xác minh SMS"
+  "List_of_countries_that_do_not_send_SMS_verification": "Không có danh sách quốc gia xác minh SMS",
+  "Number_of_active_players": "Số lượng người chơi tích cực",
+  "Positive_numbers_make_profits_for_the_platform": "Số dương tạo lợi nhuận cho nền tảng",
+  "Team_performance_turnover": "Doanh thu hiệu suất của đội",
+  "Team_player_count": "Số lượng người chơi đồng đội",
+  "Team_recharge": "Tái nạp đội",
+  "Team_wins_and_loses": "Đội chiến thắng và thua",
+  "Team_withdrawal": "Rút tiền đội"
 }

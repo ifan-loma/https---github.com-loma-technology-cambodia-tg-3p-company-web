@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "金銭的支出",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "この操作により、この仮想通貨のバインドが解除されます。続行しますか?",
   "List_of_countries": "全国リスト",
-  "List_of_countries_that_do_not_send_SMS_verification": "SMS検証国家リストはありません"
+  "List_of_countries_that_do_not_send_SMS_verification": "SMS検証国家リストはありません",
+  "Number_of_active_players": "アクティブなプレーヤーの数",
+  "Positive_numbers_make_profits_for_the_platform": "プラスの数はプラットフォームの利益をもたらします",
+  "Team_performance_turnover": "チームのパフォーマンスのターンオーバー",
+  "Team_player_count": "チームプレーヤー数",
+  "Team_recharge": "チームリチャージ",
+  "Team_wins_and_loses": "チームが勝ち、負けます",
+  "Team_withdrawal": "チームの撤退"
 }

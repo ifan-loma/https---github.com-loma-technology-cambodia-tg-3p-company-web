@@ -1,5 +1,6 @@
 export * from './activityReportPage';
 export * from './betRecordPage';
+export * from './comprehensiveReport';
 export * from './depositTakePage';
 export * from './memberAccountChange';
 export * from './memberDailyProfitLossPage';

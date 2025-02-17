@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "Финансовые выплаты",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "Эта операция будет развязывать эту виртуальную валюту, будь то",
   "List_of_countries": "Национальный список",
-  "List_of_countries_that_do_not_send_SMS_verification": "Нет национального списка проверки SMS"
+  "List_of_countries_that_do_not_send_SMS_verification": "Нет национального списка проверки SMS",
+  "Number_of_active_players": "Количество активных игроков",
+  "Positive_numbers_make_profits_for_the_platform": "Положительные числа приносят прибыль для платформы",
+  "Team_performance_turnover": "Оборот работы команды",
+  "Team_player_count": "Командный игрок подсчитывается",
+  "Team_recharge": "Команда перезаряжается",
+  "Team_wins_and_loses": "Команда выигрывает и проигрывает",
+  "Team_withdrawal": "Команда вывод"
 }

@@ -1571,5 +1571,12 @@
   "Financial_withdrawal": "ការទូទាត់ហិរញ្ញវត្ថុ",
   "This_operation_will_unbind_this_virtual_currency_Do_you_want_to_continue": "ប្រតិបត្ដិការនេះនឹងមិនបង់លុយដោយនិម្មិតនេះទេ",
   "List_of_countries": "បញ្ជីឈ្មោះជាតិ",
-  "List_of_countries_that_do_not_send_SMS_verification": "គ្មានបញ្ជីជាតិផ្ទៀងផ្ទាត់សារ SMS"
+  "List_of_countries_that_do_not_send_SMS_verification": "គ្មានបញ្ជីជាតិផ្ទៀងផ្ទាត់សារ SMS",
+  "Number_of_active_players": "ចំនួនអ្នកលេងសកម្ម",
+  "Positive_numbers_make_profits_for_the_platform": "លេខវិជ្ជមានធ្វើឱ្យប្រាក់ចំណេញសម្រាប់វេទិកា",
+  "Team_performance_turnover": "ចំណូលការងាររបស់ក្រុម",
+  "Team_player_count": "ចំនួនអ្នកលេងក្រុម",
+  "Team_recharge": "ការបញ្ចូលទឹកប្រាក់ក្នុងក្រុម",
+  "Team_wins_and_loses": "ក្រុមឈ្នះនិងចាញ់",
+  "Team_withdrawal": "ការដកក្រុម"
 }
