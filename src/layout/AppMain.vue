@@ -52,6 +52,7 @@
         'role',
         'menu',
         'financialWithdrawal',
+        'comprehensiveReport',
     ]);
 </script>
 
