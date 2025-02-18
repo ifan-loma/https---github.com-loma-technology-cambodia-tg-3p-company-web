@@ -31,3 +31,15 @@ export const saveOrUpdateNotSendPhoneCode = makeRequest({
     url: PREFIX + 'phone/saveOrUpdateNotSendPhoneCode',
     method: 'post',
 });
+
+//(商户) 查询商户人人贷配置
+export const queryAgentConfig = makeRequest({
+    url: PREFIX + 'merchant/agent/config',
+    method: 'GET',
+});
+
+//(商户) 查询商户人人贷配置
+export const agentConfigSave = makeRequest({
+    url: PREFIX + 'merchant/agent/config/edit',
+    method: 'POST',
+});

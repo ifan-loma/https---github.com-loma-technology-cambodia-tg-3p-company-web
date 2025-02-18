@@ -1579,5 +1579,14 @@
   "Team_recharge": "團隊充值",
   "Team_wins_and_loses": "團隊輸贏",
   "Team_withdrawal": "團隊提款",
-  "综合报表": "綜合報表"
+  "综合报表": "綜合報表",
+  "Renrendai_transaction_rebate": "人人貸流水返佣{level}級",
+  "Renrendai_profit_and_loss_rebate": "人人貸盈虧返佣{level}級",
+  "Turnover Rebate": "人人貸流水返佣",
+  "Renrendai_recharge_rebate": "人人貸充值返佣{level}級",
+  "Recharge_Rebate": "人人貸充值返佣",
+  "Profit_and_loss_rebate": "人人貸盈虧返佣",
+  "Configuration_Type": "配置類型",
+  "Unlimited levels_of_different_configuration": "無限層級不同配置",
+  "Common_configuration_for_all_levels": "所有層級共用配置"
 }

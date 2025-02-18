@@ -1579,5 +1579,13 @@
   "Team_wins_and_loses": "팀이 승리하고 잃습니다",
   "Team_withdrawal": "팀 철수",
   "Team_recharge": "팀 재충전",
-  "综合报表": "포괄적 인 보고서"
+  "综合报表": "포괄적 인 보고서",
+  "Renrendai_transaction_rebate": "Renrendai Rebate Rebate {level}",
+  "Renrendai_profit_and_loss_rebate": "Renrendai의 이익 및 손실 리베이트 {Level} 레벨",
+  "Renrendai_recharge_rebate": "Renrendai 재충전 리베이트 {Level} 레벨",
+  "Recharge_Rebate": "Renrendai 재충전 리베이트",
+  "Profit_and_loss_rebate": "Renrendai의 이익 및 손실 리베이트",
+  "Configuration_Type": "구성 유형",
+  "Unlimited levels_of_different_configuration": "다른 구성의 무제한 수준",
+  "Common_configuration_for_all_levels": "모든 수준의 공통 구성"
 }

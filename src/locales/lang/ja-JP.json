@@ -1579,5 +1579,14 @@
   "Team_recharge": "チームリチャージ",
   "Team_wins_and_loses": "チームが勝ち、負けます",
   "Team_withdrawal": "チームの撤退",
-  "综合报表": "包括的なレポート"
+  "综合报表": "包括的なレポート",
+  "Renrendai_transaction_rebate": "レンレンダイリベートリベート{レベル}",
+  "Renrendai_profit_and_loss_rebate": "Renrendaiの利益および損失のリベート{レベル}レベル",
+  "Turnover Rebate": "Renrendaiのリベートリベート",
+  "Renrendai_recharge_rebate": "Renrendai Recharge Rebate {level}レベル",
+  "Recharge_Rebate": "レンレンダイはリベートを充電します",
+  "Profit_and_loss_rebate": "レンレンダイの利益と損失のリベート",
+  "Configuration_Type": "構成タイプ",
+  "Unlimited levels_of_different_configuration": "異なる構成の無制限のレベル",
+  "Common_configuration_for_all_levels": "共通構成のすべてのレベル"
 }

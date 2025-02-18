@@ -1579,5 +1579,13 @@
   "Team_recharge": "การชาร์จทีม",
   "Team_wins_and_loses": "ทีมชนะและแพ้",
   "Team_withdrawal": "การถอนทีม",
-  "综合报表": "รายงานที่ครอบคลุม"
+  "综合报表": "รายงานที่ครอบคลุม",
+  "Renrendai_transaction_rebate": "Renrendai rebate rembate {Level}",
+  "Renrendai_profit_and_loss_rebate": "การคืนเงินกำไรและขาดทุนของ Renrendai {ระดับ} ระดับ}",
+  "Turnover Rebate": "การคืนเงินคืน Renrendai",
+  "Renrendai_recharge_rebate": "Renrendai เติมเงินคืน {ระดับ} ระดับ}",
+  "Recharge_Rebate": "Renrendai เติมเงินคืน",
+  "Configuration_Type": "ประเภทการกำหนดค่า",
+  "Unlimited levels_of_different_configuration": "ระดับการกำหนดค่าที่แตกต่างกันไม่ จำกัด",
+  "Common_configuration_for_all_levels": "ทุกระดับของการกำหนดค่าทั่วไป"
 }

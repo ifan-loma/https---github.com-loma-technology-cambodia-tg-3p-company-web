@@ -1579,5 +1579,13 @@
   "Team_recharge": "Команда перезаряжается",
   "Team_wins_and_loses": "Команда выигрывает и проигрывает",
   "Team_withdrawal": "Команда вывод",
-  "综合报表": "Комплексный отчет"
+  "综合报表": "Комплексный отчет",
+  "Renrendai_transaction_rebate": "Ренрендай скидка скидка {level}",
+  "Renrendai_profit_and_loss_rebate": "Уровень получения прибыли и убытков Ренрендая {Уровень}",
+  "Turnover Rebate": "Ренрендай скидка",
+  "Renrendai_recharge_rebate": "Renrendai Recharge скидка {уровень} Уровень",
+  "Recharge_Rebate": "Ренрендай перезаряжайте скидку",
+  "Configuration_Type": "Тип конфигурации",
+  "Unlimited levels_of_different_configuration": "Неограниченные уровни различных конфигураций",
+  "Common_configuration_for_all_levels": "Все уровни общей конфигурации"
 }

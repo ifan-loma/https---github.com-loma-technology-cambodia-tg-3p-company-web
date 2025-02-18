@@ -1579,5 +1579,14 @@
   "Team_recharge": "Pag -recharge ng koponan",
   "Team_wins_and_loses": "Nanalo at natalo ang koponan",
   "Team_withdrawal": "Pag -alis ng koponan",
-  "综合报表": "Komprehensibong ulat"
+  "综合报表": "Komprehensibong ulat",
+  "Renrendai_transaction_rebate": "RENRENDAI REBATE REBATE {Level}",
+  "Renrendai_profit_and_loss_rebate": "Ang antas ng kita at pagkawala ng rebate ni Renrendai {level}",
+  "Turnover Rebate": "RENRENDAI REBATE REBATE",
+  "Renrendai_recharge_rebate": "RENRENDAI RECHARGE REBATE {level} level",
+  "Recharge_Rebate": "RENRENDAI RECHARGE REBATE",
+  "Profit_and_loss_rebate": "Ang kita at pagkawala ng rebate ni Renrendai",
+  "Configuration_Type": "Uri ng Pag -configure",
+  "Unlimited levels_of_different_configuration": "Walang limitasyong antas ng iba't ibang mga pagsasaayos",
+  "Common_configuration_for_all_levels": "Lahat ng mga antas ng karaniwang pagsasaayos"
 }

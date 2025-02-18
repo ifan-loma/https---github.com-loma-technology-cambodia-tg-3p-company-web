@@ -1579,5 +1579,14 @@
   "Team_recharge": "Tái nạp đội",
   "Team_wins_and_loses": "Đội chiến thắng và thua",
   "Team_withdrawal": "Rút tiền đội",
-  "综合报表": "Báo cáo toàn diện"
+  "综合报表": "Báo cáo toàn diện",
+  "Renrendai_transaction_rebate": "RENRENDAI REMATE REBATE {Level}",
+  "Renrendai_profit_and_loss_rebate": "Lợi nhuận và thua lỗ của Renrendai",
+  "Turnover Rebate": "Renrendai giảm giá",
+  "Renrendai_recharge_rebate": "RENRENDAI Tái giảm giá {Level}",
+  "Recharge_Rebate": "Renrendai nạp tiền nạp tiền",
+  "Profit_and_loss_rebate": "Tiền lãi và lỗ của Renrendai",
+  "Configuration_Type": "Loại cấu hình",
+  "Unlimited levels_of_different_configuration": "Mức độ không giới hạn của các cấu hình khác nhau",
+  "Common_configuration_for_all_levels": "Tất cả các cấp độ cấu hình chung"
 }

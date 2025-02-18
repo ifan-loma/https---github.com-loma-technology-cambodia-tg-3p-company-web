@@ -1579,5 +1579,14 @@
   "Team_recharge": "ការបញ្ចូលទឹកប្រាក់ក្នុងក្រុម",
   "Team_wins_and_loses": "ក្រុមឈ្នះនិងចាញ់",
   "Team_withdrawal": "ការដកក្រុម",
-  "综合报表": "របាយការណ៍ទូលំទូលាយ"
+  "综合报表": "របាយការណ៍ទូលំទូលាយ",
+  "Renrendai_transaction_rebate": "សងប្រាក់បង្វិលសងប្រាក់វិញ {កំរិត}",
+  "Turnover Rebate": "ប្រាក់បង្វិលសងប្រាក់វិញរបស់ Renrendai",
+  "Renrendai_recharge_rebate": "ការសងប្រាក់វិញរបស់ Renrendai {កំរិត}",
+  "Recharge_Rebate": "ទឹកប្រាក់បង្វិលសងវិញ",
+  "Profit_and_loss_rebate": "ប្រាក់ចំណេញនិងប្រាក់ចំណេញរបស់ Renrendai",
+  "Configuration_Type": "ប្រភេទកំណត់រចនាសម្ព័ន្ធ",
+  "Unlimited levels_of_different_configuration": "កម្រិតគ្មានដែនកំណត់នៃការកំណត់រចនាសម្ព័ន្ធខុសគ្នា",
+  "Common_configuration_for_all_levels": "គ្រប់លំដាប់ថ្នាក់នៃការកំណត់រចនាសម្ព័ន្ធទូទៅ",
+  "Renrendai_profit_and_loss_rebate": "ប្រាក់ចំណេញនិងប្រាក់ចំណេញរបស់ Renrendai {កំរិត}"
 }

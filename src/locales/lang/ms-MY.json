@@ -1579,5 +1579,14 @@
   "Team_recharge": "Pasukan Recharge",
   "Team_wins_and_loses": "Pasukan menang dan kalah",
   "Team_withdrawal": "Pengeluaran pasukan",
-  "综合报表": "Laporan Komprehensif"
+  "综合报表": "Laporan Komprehensif",
+  "Renrendai_transaction_rebate": "Rebat rebat renrendai {level}",
+  "Renrendai_profit_and_loss_rebate": "Tahap rebat keuntungan dan kerugian renrendai {level}",
+  "Turnover Rebate": "Rebat rebat renrendai",
+  "Renrendai_recharge_rebate": "REBARE REBATE REBATE {level}",
+  "Recharge_Rebate": "RENRENDAI REBATE RECHARY",
+  "Profit_and_loss_rebate": "Rebat keuntungan dan kerugian Renrendai",
+  "Configuration_Type": "Jenis Konfigurasi",
+  "Unlimited levels_of_different_configuration": "Tahap konfigurasi yang tidak terhad",
+  "Common_configuration_for_all_levels": "Semua peringkat konfigurasi biasa"
 }
