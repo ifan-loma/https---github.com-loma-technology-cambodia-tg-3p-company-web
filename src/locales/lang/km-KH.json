@@ -1602,7 +1602,7 @@
   "Reward_Type": "ប្រភេទរង្វាន់",
   "Reward_rate": "គុណរង្វាន់",
   "Reward_rate cannot be empty": "អត្រារង្វាន់មិនអាចទទេបានទេ",
-  "Withdrawal_coding rate": "ការដកប្រាក់ / លេខកូដ / លេខកូដ",
+  "Withdrawal_coding rate": "ការដកប្រាក់ / លេខកូដ",
   "Withdrawal_coding_ratio_cannot_be_empty": "ការដកប្រាក់ / លេខកូដមិនអាចទទេបានទេ",
   "cash": "ការបើករបាក់",
   "profit": "រកចមនេញ"

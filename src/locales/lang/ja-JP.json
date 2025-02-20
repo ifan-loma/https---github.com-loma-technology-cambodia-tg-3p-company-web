@@ -1602,7 +1602,7 @@
   "Reward_Type": "報酬タイプ",
   "Reward_rate": "報酬乗数",
   "Reward_rate cannot be empty": "報酬率を空にすることはできません",
-  "Withdrawal_coding rate": "'現金引き出し/コード化された乗数",
+  "Withdrawal_coding rate": "引き出し/コード化された乗数",
   "Withdrawal_coding_ratio_cannot_be_empty": "引き出し/コード化された乗数は空にすることはできません",
   "cash": "現金",
   "profit": "利益"

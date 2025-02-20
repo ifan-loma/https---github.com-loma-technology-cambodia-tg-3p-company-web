@@ -1602,7 +1602,7 @@
   "Reward_Type": "獎勵類型",
   "Reward_rate": "獎勵倍率",
   "Reward_rate cannot be empty": "獎勵倍率不能為空",
-  "Withdrawal_coding rate": "'提現/打碼倍率",
+  "Withdrawal_coding rate": "提現/打碼倍率",
   "Withdrawal_coding_ratio_cannot_be_empty": "提現/打碼倍率不能為空",
   "cash": "現金",
   "profit": "盈利"

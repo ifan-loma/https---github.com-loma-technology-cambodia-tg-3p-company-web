@@ -1602,7 +1602,7 @@
   "Reward_rate": "보상 승수",
   "Reward_rate cannot be empty": "보상 비율은 비어있을 수 없습니다",
   "Turnover Rebate": "Renrendai 리베이트 리베이트",
-  "Withdrawal_coding rate": "'현금 인출/코딩 된 승수",
+  "Withdrawal_coding rate": "철수/코딩 된 승수",
   "Withdrawal_coding_ratio_cannot_be_empty": "인출/코드 배수는 비어있을 수 없습니다",
   "cash": "현금",
   "profit": "이익"

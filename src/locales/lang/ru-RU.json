@@ -1602,7 +1602,7 @@
   "Reward_Type": "Тип награды",
   "Reward_rate": "Награда множитель",
   "Reward_rate cannot be empty": "Скорость вознаграждения не может быть пустой",
-  "Withdrawal_coding rate": "«Вывод наличных/кодированный мультипликатор",
+  "Withdrawal_coding rate": "Изъятие/кодированный множитель",
   "Withdrawal_coding_ratio_cannot_be_empty": "Изъятие/кодированный множитель не может быть пустым",
   "cash": "наличные",
   "profit": "выгода"

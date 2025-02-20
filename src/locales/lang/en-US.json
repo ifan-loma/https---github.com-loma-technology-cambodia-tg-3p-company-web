@@ -1602,7 +1602,7 @@
   "Reward_Type": "Reward Type",
   "Reward_rate": "Reward multiplier",
   "Reward_rate cannot be empty": "The reward rate cannot be empty",
-  "Withdrawal_coding rate": "'Cash withdrawal/coded multiplier",
+  "Withdrawal_coding rate": "Cash withdrawal/coded multiplier",
   "Withdrawal_coding_ratio_cannot_be_empty": "Withdrawal/coded multiplier cannot be empty",
   "cash": "cash",
   "profit": "profit"

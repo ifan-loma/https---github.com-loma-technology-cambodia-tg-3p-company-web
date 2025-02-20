@@ -1602,7 +1602,7 @@
   "Reward_Type": "ประเภทรางวัล",
   "Reward_rate": "ให้รางวัลทวีคูณ",
   "Reward_rate cannot be empty": "อัตรารางวัลไม่สามารถว่างเปล่าได้",
-  "Withdrawal_coding rate": "'การถอนเงินสด/ตัวคูณรหัส",
+  "Withdrawal_coding rate": "ตัวคูณการถอน/รหัส",
   "Withdrawal_coding_ratio_cannot_be_empty": "ตัวคูณการถอน/รหัสไม่สามารถว่างเปล่าได้",
   "cash": "เงินสด",
   "profit": "กำไร"

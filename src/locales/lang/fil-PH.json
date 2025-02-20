@@ -1602,7 +1602,7 @@
   "Reward_Type": "Uri ng gantimpala",
   "Reward_rate": "Gantimpala ng Multiplier",
   "Reward_rate cannot be empty": "Ang rate ng gantimpala ay hindi maaaring walang laman",
-  "Withdrawal_coding rate": "'Cash Withdrawal/Coded Multiplier",
+  "Withdrawal_coding rate": "Pag -alis/naka -code na multiplier",
   "Withdrawal_coding_ratio_cannot_be_empty": "Ang pag -alis/naka -code na multiplier ay hindi maaaring walang laman",
   "cash": "cash",
   "profit": "Kita"

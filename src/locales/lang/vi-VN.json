@@ -1602,7 +1602,7 @@
   "Reward_Type": "Loại phần thưởng",
   "Reward_rate": "Phần thưởng số nhân",
   "Reward_rate cannot be empty": "Tỷ lệ phần thưởng không thể trống",
-  "Withdrawal_coding rate": "'Khoản rút tiền/số nhân được mã hóa",
+  "Withdrawal_coding rate": "Số nhân rút/mã hóa",
   "Withdrawal_coding_ratio_cannot_be_empty": "Số nhân rút/được mã hóa không thể trống",
   "cash": "tiền mặt",
   "profit": "lợi nhuận"

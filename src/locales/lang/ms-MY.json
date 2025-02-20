@@ -1602,7 +1602,7 @@
   "Reward_Type": "Jenis Ganjaran",
   "Reward_rate": "Ganjaran Ganjaran",
   "Reward_rate cannot be empty": "Kadar ganjaran tidak boleh kosong",
-  "Withdrawal_coding rate": "'Pengeluaran tunai/pengganda berkod",
+  "Withdrawal_coding rate": "Pengeluaran/pengganda berkod",
   "Withdrawal_coding_ratio_cannot_be_empty": "Pengeluaran Pengeluaran/Kod tidak boleh kosong",
   "cash": "tunai",
   "profit": "keuntungan"
