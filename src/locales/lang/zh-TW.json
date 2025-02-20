@@ -1588,5 +1588,22 @@
   "Profit_and_loss_rebate": "人人貸盈虧返佣",
   "Configuration_Type": "配置類型",
   "Unlimited levels_of_different_configuration": "無限層級不同配置",
-  "Common_configuration_for_all_levels": "所有層級共用配置"
+  "Common_configuration_for_all_levels": "所有層級共用配置",
+  "Daily_recharge_limit_cannot_be_empty": "每日充值下限不能為空",
+  "The_lower_limit_value_cannot_be_empty": "下限值不能為空",
+  "Upper_limit_value_cannot_be_empty": "上限值不能為空",
+  "Daily_top_up_limit": "每日充值限制",
+  "Lower_limit": "下限值",
+  "Upper_limit": "上限值",
+  "Coding_volume": "打碼量",
+  "Game_Coins": "遊戲幣",
+  "Please_select_the_reward_type": "請選擇獎勵類型",
+  "Please_select_the_withdrawal_method": "請選擇提現方式",
+  "Reward_Type": "獎勵類型",
+  "Reward_rate": "獎勵倍率",
+  "Reward_rate cannot be empty": "獎勵倍率不能為空",
+  "Withdrawal_coding rate": "'提現/打碼倍率",
+  "Withdrawal_coding_ratio_cannot_be_empty": "提現/打碼倍率不能為空",
+  "cash": "現金",
+  "profit": "盈利"
 }

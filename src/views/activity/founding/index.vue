@@ -11,6 +11,7 @@
         topupActivityTemplate,
         turnoverActivityTemplate,
         luckyWheelNoLogin,
+        venueRechargeActivities,
     } from './components';
 
     import { useAcitvityList, useCustomModal, useLangLabel } from '@/hooks';
@@ -38,15 +39,16 @@
     const { showModal } = useCustomModal(props, emit);
 
     const COMPONENTS = ref({
-        1: shallowRef(firstDepositActivityTemplate),
-        2: shallowRef(runningWaterActivityTemplate),
-        3: shallowRef(turnoverActivityTemplate),
-        4: shallowRef(luckyWheelActivityTemplate),
-        5: shallowRef(topupActivityTemplate),
-        6: shallowRef(registrationActivityTemplate),
-        7: shallowRef(redEnvelopeRainTemplate),
-        8: shallowRef(inviteFriendsTemplate),
-        9: shallowRef(luckyWheelNoLogin),
+        1: shallowRef(firstDepositActivityTemplate), //首存活动
+        2: shallowRef(runningWaterActivityTemplate), //流水活动
+        3: shallowRef(turnoverActivityTemplate), //流水活动
+        4: shallowRef(luckyWheelActivityTemplate), //幸运转盘
+        5: shallowRef(topupActivityTemplate), //充值送
+        6: shallowRef(registrationActivityTemplate), //注册送
+        7: shallowRef(redEnvelopeRainTemplate), //红包雨
+        8: shallowRef(inviteFriendsTemplate), //邀请好友
+        9: shallowRef(luckyWheelNoLogin), //幸运转盘-免登录
+        10: shallowRef(venueRechargeActivities), //场馆充值活动
     });
 
     const computedTabs = computed(() => {

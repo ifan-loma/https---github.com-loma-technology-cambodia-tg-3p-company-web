@@ -1588,5 +1588,22 @@
   "Profit_and_loss_rebate": "レンレンダイの利益と損失のリベート",
   "Configuration_Type": "構成タイプ",
   "Unlimited levels_of_different_configuration": "異なる構成の無制限のレベル",
-  "Common_configuration_for_all_levels": "共通構成のすべてのレベル"
+  "Common_configuration_for_all_levels": "共通構成のすべてのレベル",
+  "Daily_recharge_limit_cannot_be_empty": "毎日の充電制限は空にすることはできません",
+  "The_lower_limit_value_cannot_be_empty": "下限を空にすることはできません",
+  "Upper_limit_value_cannot_be_empty": "上限を空にすることはできません",
+  "Daily_top_up_limit": "毎日の充電制限",
+  "Lower_limit": "下限値",
+  "Upper_limit": "上限値",
+  "Coding_volume": "コードカウント",
+  "Game_Coins": "ゲームコイン",
+  "Please_select_the_reward_type": "報酬タイプを選択してください",
+  "Please_select_the_withdrawal_method": "撤退方法を選択してください",
+  "Reward_Type": "報酬タイプ",
+  "Reward_rate": "報酬乗数",
+  "Reward_rate cannot be empty": "報酬率を空にすることはできません",
+  "Withdrawal_coding rate": "'現金引き出し/コード化された乗数",
+  "Withdrawal_coding_ratio_cannot_be_empty": "引き出し/コード化された乗数は空にすることはできません",
+  "cash": "現金",
+  "profit": "利益"
 }

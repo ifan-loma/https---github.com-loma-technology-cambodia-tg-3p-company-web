@@ -1588,5 +1588,22 @@
   "Configuration_Type": "ប្រភេទកំណត់រចនាសម្ព័ន្ធ",
   "Unlimited levels_of_different_configuration": "កម្រិតគ្មានដែនកំណត់នៃការកំណត់រចនាសម្ព័ន្ធខុសគ្នា",
   "Common_configuration_for_all_levels": "គ្រប់លំដាប់ថ្នាក់នៃការកំណត់រចនាសម្ព័ន្ធទូទៅ",
-  "Renrendai_profit_and_loss_rebate": "ប្រាក់ចំណេញនិងប្រាក់ចំណេញរបស់ Renrendai {កំរិត}"
+  "Renrendai_profit_and_loss_rebate": "ប្រាក់ចំណេញនិងប្រាក់ចំណេញរបស់ Renrendai {កំរិត}",
+  "Daily_recharge_limit_cannot_be_empty": "ដែនកំណត់នៃការបញ្ចូលថ្មប្រចាំថ្ងៃមិនអាចទទេបានទេ",
+  "The_lower_limit_value_cannot_be_empty": "ដែនកំណត់ទាបមិនអាចទទេបានទេ",
+  "Upper_limit_value_cannot_be_empty": "ដែនកំណត់ខាងលើមិនអាចទទេបានទេ",
+  "Daily_top_up_limit": "ដែនកំណត់បញ្ចូលទឹកប្រចាំថ្ងៃ",
+  "Lower_limit": "តម្លៃដែនកំណត់ទាប",
+  "Upper_limit": "តម្លៃដែនកំណត់ខាងលើ",
+  "Coding_volume": "ចំនួនលេខកូដ",
+  "Game_Coins": "កាក់ហ្គេម",
+  "Please_select_the_reward_type": "សូមជ្រើសរើសប្រភេទរង្វាន់",
+  "Please_select_the_withdrawal_method": "សូមជ្រើសរើសវិធីដកប្រាក់",
+  "Reward_Type": "ប្រភេទរង្វាន់",
+  "Reward_rate": "គុណរង្វាន់",
+  "Reward_rate cannot be empty": "អត្រារង្វាន់មិនអាចទទេបានទេ",
+  "Withdrawal_coding rate": "ការដកប្រាក់ / លេខកូដ / លេខកូដ",
+  "Withdrawal_coding_ratio_cannot_be_empty": "ការដកប្រាក់ / លេខកូដមិនអាចទទេបានទេ",
+  "cash": "ការបើករបាក់",
+  "profit": "រកចមនេញ"
 }

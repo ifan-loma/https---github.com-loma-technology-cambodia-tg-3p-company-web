@@ -7,6 +7,7 @@ import registrationActivityTemplate from './registrationActivityTemplate/index.v
 import runningWaterActivityTemplate from './runningWaterActivityTemplate/index.vue';
 import topupActivityTemplate from './topupActivityTemplate/index.vue';
 import turnoverActivityTemplate from './turnoverActivityTemplate/index.vue';
+import venueRechargeActivities from './venueRechargeActivities/index.vue';
 
 export {
     firstDepositActivityTemplate,
@@ -18,4 +19,5 @@ export {
     runningWaterActivityTemplate,
     topupActivityTemplate,
     turnoverActivityTemplate,
+    venueRechargeActivities,
 };

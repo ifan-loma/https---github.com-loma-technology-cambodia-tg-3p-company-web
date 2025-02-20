@@ -1588,5 +1588,22 @@
   "Profit_and_loss_rebate": "Tiền lãi và lỗ của Renrendai",
   "Configuration_Type": "Loại cấu hình",
   "Unlimited levels_of_different_configuration": "Mức độ không giới hạn của các cấu hình khác nhau",
-  "Common_configuration_for_all_levels": "Tất cả các cấp độ cấu hình chung"
+  "Common_configuration_for_all_levels": "Tất cả các cấp độ cấu hình chung",
+  "Daily_recharge_limit_cannot_be_empty": "Giới hạn sạc hàng ngày không thể trống",
+  "The_lower_limit_value_cannot_be_empty": "Giới hạn thấp hơn không thể trống",
+  "Upper_limit_value_cannot_be_empty": "Giới hạn trên không thể trống",
+  "Daily_top_up_limit": "Giới hạn nạp tiền hàng ngày",
+  "Lower_limit": "Giá trị giới hạn thấp hơn",
+  "Upper_limit": "Giá trị giới hạn trên",
+  "Coding_volume": "Số lượng mã",
+  "Game_Coins": "Tiền xu",
+  "Please_select_the_reward_type": "Vui lòng chọn loại phần thưởng",
+  "Please_select_the_withdrawal_method": "Vui lòng chọn phương thức rút tiền",
+  "Reward_Type": "Loại phần thưởng",
+  "Reward_rate": "Phần thưởng số nhân",
+  "Reward_rate cannot be empty": "Tỷ lệ phần thưởng không thể trống",
+  "Withdrawal_coding rate": "'Khoản rút tiền/số nhân được mã hóa",
+  "Withdrawal_coding_ratio_cannot_be_empty": "Số nhân rút/được mã hóa không thể trống",
+  "cash": "tiền mặt",
+  "profit": "lợi nhuận"
 }

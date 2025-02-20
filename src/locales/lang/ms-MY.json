@@ -1588,5 +1588,22 @@
   "Profit_and_loss_rebate": "Rebat keuntungan dan kerugian Renrendai",
   "Configuration_Type": "Jenis Konfigurasi",
   "Unlimited levels_of_different_configuration": "Tahap konfigurasi yang tidak terhad",
-  "Common_configuration_for_all_levels": "Semua peringkat konfigurasi biasa"
+  "Common_configuration_for_all_levels": "Semua peringkat konfigurasi biasa",
+  "Daily_recharge_limit_cannot_be_empty": "Had pengisian harian tidak boleh kosong",
+  "The_lower_limit_value_cannot_be_empty": "Had bawah tidak boleh kosong",
+  "Upper_limit_value_cannot_be_empty": "Had atas tidak boleh kosong",
+  "Daily_top_up_limit": "Had Pengisian Harian",
+  "Lower_limit": "Nilai had yang lebih rendah",
+  "Upper_limit": "Nilai had atas",
+  "Coding_volume": "Kiraan kod",
+  "Game_Coins": "Duit syiling permainan",
+  "Please_select_the_reward_type": "Sila pilih jenis ganjaran",
+  "Please_select_the_withdrawal_method": "Sila pilih kaedah pengeluaran",
+  "Reward_Type": "Jenis Ganjaran",
+  "Reward_rate": "Ganjaran Ganjaran",
+  "Reward_rate cannot be empty": "Kadar ganjaran tidak boleh kosong",
+  "Withdrawal_coding rate": "'Pengeluaran tunai/pengganda berkod",
+  "Withdrawal_coding_ratio_cannot_be_empty": "Pengeluaran Pengeluaran/Kod tidak boleh kosong",
+  "cash": "tunai",
+  "profit": "keuntungan"
 }

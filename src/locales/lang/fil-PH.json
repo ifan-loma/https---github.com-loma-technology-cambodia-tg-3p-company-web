@@ -1588,5 +1588,22 @@
   "Profit_and_loss_rebate": "Ang kita at pagkawala ng rebate ni Renrendai",
   "Configuration_Type": "Uri ng Pag -configure",
   "Unlimited levels_of_different_configuration": "Walang limitasyong antas ng iba't ibang mga pagsasaayos",
-  "Common_configuration_for_all_levels": "Lahat ng mga antas ng karaniwang pagsasaayos"
+  "Common_configuration_for_all_levels": "Lahat ng mga antas ng karaniwang pagsasaayos",
+  "Daily_recharge_limit_cannot_be_empty": "Ang pang -araw -araw na limitasyon ng recharge ay hindi maaaring walang laman",
+  "The_lower_limit_value_cannot_be_empty": "Ang mas mababang limitasyon ay hindi maaaring walang laman",
+  "Upper_limit_value_cannot_be_empty": "Ang itaas na limitasyon ay hindi maaaring walang laman",
+  "Daily_top_up_limit": "Pang -araw -araw na limitasyon ng recharge",
+  "Lower_limit": "Mas mababang halaga ng limitasyon",
+  "Upper_limit": "Halaga ng Mataas na Limitasyon",
+  "Coding_volume": "Bilang ng code",
+  "Game_Coins": "Mga barya ng laro",
+  "Please_select_the_reward_type": "Mangyaring piliin ang uri ng gantimpala",
+  "Please_select_the_withdrawal_method": "Mangyaring piliin ang paraan ng pag -alis",
+  "Reward_Type": "Uri ng gantimpala",
+  "Reward_rate": "Gantimpala ng Multiplier",
+  "Reward_rate cannot be empty": "Ang rate ng gantimpala ay hindi maaaring walang laman",
+  "Withdrawal_coding rate": "'Cash Withdrawal/Coded Multiplier",
+  "Withdrawal_coding_ratio_cannot_be_empty": "Ang pag -alis/naka -code na multiplier ay hindi maaaring walang laman",
+  "cash": "cash",
+  "profit": "Kita"
 }
