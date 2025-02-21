@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     import { getActivityNumber, getactiveDetail, saveTemplate } from '@/api';
-    import { cloneDeep } from 'lodash-es';
     import { useAllGameVenueList } from '@/hooks';
+    import { cloneDeep } from 'lodash-es';
     import { basicConfig, contentConfig, frontendConfig, ruleConfig } from './components';
     const { t } = useI18n();
 
@@ -79,7 +79,7 @@
         childFormResult.value[typeKey] = validResult;
     };
 
-    const updateData = (data, tabName) => {
+    const updateData = (data: any, tabName: any) => {
         tabData.value[tabName] = data;
     };
 
@@ -132,7 +132,7 @@
             const { datas } = await getactiveDetail(id.value as string);
             for (const tabKey in tabData.value) {
                 if (tabKey === 'rule') {
-                    tabData.value[tabKey].rechargeAndRegisterRule = cloneDeep(datas['rechargeAndRegisterRule']);
+                    tabData.value[tabKey].specialVenuesRule = cloneDeep(datas['specialVenuesRule']);
                     continue;
                 }
                 for (const subKey in tabData.value[tabKey]) {
