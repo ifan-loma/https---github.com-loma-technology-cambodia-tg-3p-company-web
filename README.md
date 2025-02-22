@@ -1,1 +1,19 @@
-# kk-merchant-web-vue
+# 克隆项目
+
+git clone https://gitee.com/makunet/maku-admin.git
+
+# 进入项目
+
+cd maku-admin
+
+# 安装依赖
+
+npm install
+
+# 运行项目
+
+npm run dev
+
+# 打包发布
+
+npm run build
