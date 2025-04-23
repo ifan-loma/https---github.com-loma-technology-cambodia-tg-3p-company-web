@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //会员账变列表(分页)
 export const queryMemberAccountChangeReport = makeRequest({

@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //查询会员已经绑定银行卡列表 Query the list of bank cards that members have bound
 export const queryBank = makeRequest({

@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 // /VIP配置列表API VIP membership
 export const getVipManageconfig = makeRequest<Request_API.getVipManageconfigRes>({

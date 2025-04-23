@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //分页查询虚拟币钱包设置
 export const getVirtualCoinList = makeRequest({

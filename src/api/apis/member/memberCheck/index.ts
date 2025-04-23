@@ -1,6 +1,6 @@
 import makeRequest from '../../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //分页查询会员反查列表(根据ip查) - member check by ip
 export const memberCheckByIp = makeRequest({

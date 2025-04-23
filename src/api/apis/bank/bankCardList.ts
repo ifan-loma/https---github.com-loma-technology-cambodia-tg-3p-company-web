@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //分页查询收款银行卡管理 Paginated query payment bank card management
 export const getBankCardManagement = makeRequest({

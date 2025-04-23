@@ -1,14 +1,14 @@
 <script setup lang="tsx">
     import { getfindSmsChannelList } from '@/api';
-    import { useCurrencyList, usePayerList } from '@/hooks';
+    // import { useCurrencyList, usePayerList } from '@/hooks';
     import { useUserStore } from '@/store';
-    import { DataTableColumns } from 'naive-ui';
+    // import { DataTableColumns } from 'naive-ui';
     const merchantInfo = computed(() => useUserStore().getMechantInfo) as any;
 
-    const { currencyList } = useCurrencyList();
-    const { payerList } = usePayerList();
+    // const { currencyList } = useCurrencyList();
+    // const { payerList } = usePayerList();
 
-    const { t } = useI18n();
+    // const { t } = useI18n();
     //获取短信通道列表
     const smsChannelList = ref<any[]>([]);
     const getSmsChannelList = async () => {
@@ -20,26 +20,26 @@
         }
     };
 
-    const columns: DataTableColumns = [
-        {
-            title: t('access_games'),
-            key: 'gameVenueName',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('agent_game') + '(%)',
-            key: 'rate',
-            align: 'center',
-            width: 150,
-        },
-        {
-            title: t('wash_code') + '(%)',
-            key: 'gameRebate',
-            align: 'center',
-            width: 150,
-        },
-    ];
+    // const columns: DataTableColumns = [
+    //     {
+    //         title: t('access_games'),
+    //         key: 'gameVenueName',
+    //         align: 'center',
+    //         width: 150,
+    //     },
+    //     {
+    //         title: t('agent_game') + '(%)',
+    //         key: 'rate',
+    //         align: 'center',
+    //         width: 150,
+    //     },
+    //     {
+    //         title: t('wash_code') + '(%)',
+    //         key: 'gameRebate',
+    //         align: 'center',
+    //         width: 150,
+    //     },
+    // ];
 
     onBeforeMount(() => {
         getSmsChannelList();
@@ -103,29 +103,7 @@
                             <n-statistic :label="$t('currency')">
                                 <template #default>
                                     <n-button text v-if="merchantInfo.currencyId">
-                                        <n-avatar
-                                            :src="currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId)?.currencyIcon"
-                                            :size="18"
-                                            round />
-                                        <span class="ml-4">
-                                            {{ currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId)?.currencyName }}({{
-                                                currencyList.find((i:any) => i.currencyId === merchantInfo.currencyId).symbol
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                            }})
-                                        </span>
+                                        <span class="ml-4">{{ merchantInfo.currency[0] }}({{ merchantInfo.symbol }})</span>
                                     </n-button>
                                 </template>
                             </n-statistic>
@@ -134,33 +112,6 @@
                             <n-statistic :label="$t('creation_time')">
                                 <template #default>
                                     <span class="text-14">{{ merchantInfo.createdTime }}</span>
-                                </template>
-                            </n-statistic>
-                        </n-gi>
-
-                        <n-gi>
-                            <n-statistic :label="$t('third_party_payment')">
-                                <template #default>
-                                    <div class="flex">
-                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.providerIds" :key="index">
-                                            <n-tag type="primary" size="small">
-                                                {{ payerList.find((i: any) => i.id === item)?.payerName }}
-                                            </n-tag>
-                                        </div>
-                                    </div>
-                                </template>
-                            </n-statistic>
-                        </n-gi>
-                        <n-gi :span="3">
-                            <n-statistic :label="$t('sms_configuration')">
-                                <template #default>
-                                    <div class="flex">
-                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.smsChannel" :key="index">
-                                            <n-tag type="primary" size="small">
-                                                {{ smsChannelList.find((i: any) => i.smsChannelId === item)?.name }}
-                                            </n-tag>
-                                        </div>
-                                    </div>
                                 </template>
                             </n-statistic>
                         </n-gi>
@@ -176,20 +127,7 @@
                                 </template>
                             </n-statistic>
                         </n-gi>
-                        <n-gi :span="12">
-                            <n-statistic :label="$t('activity_configuration')">
-                                <template #default>
-                                    <div class="flex">
-                                        <div class="flex h-39 items-center mr-4" v-for="(item, index) in merchantInfo.activities" :key="index">
-                                            <n-tag type="primary" size="small">
-                                                {{ item.activityName }}
-                                            </n-tag>
-                                        </div>
-                                    </div>
-                                </template>
-                            </n-statistic>
-                        </n-gi>
-                        <n-gi :span="6">
+                        <!-- <n-gi :span="6">
                             <n-statistic :label="$t('game_configuration')">
                                 <template #default>
                                     <CustomdataTable
@@ -201,7 +139,7 @@
                                         :data="merchantInfo.merchantGameVenueVos || []" />
                                 </template>
                             </n-statistic>
-                        </n-gi>
+                        </n-gi> -->
                     </n-grid>
                 </div>
             </n-collapse-item>

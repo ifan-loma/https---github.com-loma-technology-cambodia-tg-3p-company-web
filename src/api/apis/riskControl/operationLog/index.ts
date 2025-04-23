@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //商家查找操作日誌列表 For Merchant find Operation Log List
 export const queryOperationLogList = makeRequest<any>({

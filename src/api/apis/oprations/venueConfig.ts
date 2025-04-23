@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //查询商户游戏场馆(根据游戏编码去重) Query the list of merchant game venues (remove duplicates based on game codes)
 export const queryMerchantGameCode = makeRequest({

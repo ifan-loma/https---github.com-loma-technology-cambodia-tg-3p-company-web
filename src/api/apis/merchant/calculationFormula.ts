@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 // Query Formula Configuration API- 查询公式配置api
 export const getCalculationFormulaTableMapper = makeRequest({

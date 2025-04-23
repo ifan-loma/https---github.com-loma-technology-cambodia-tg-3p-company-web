@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //支付通道-取款通道列表-分页
 export const payoutChannelList = makeRequest<Request_API.withdrawChannelParams, any>({

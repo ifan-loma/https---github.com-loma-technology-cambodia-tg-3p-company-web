@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 export const getapplicationSetting = makeRequest<Request_API.PlatformSettingRes[]>({
     url: PREFIX + 'application/setting',

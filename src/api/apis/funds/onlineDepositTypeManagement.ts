@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 export const onlineDepositTypeList = makeRequest<Request_API.PaymentType, Request_API.depositTypeQueryParams>({
     url: PREFIX + 'onlineDepositTypeManager/list',

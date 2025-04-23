@@ -1,6 +1,6 @@
 import makeRequest from '../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //商户游戏场馆分页 Merchant game venue list pagination
 export const QueryMerchantGameVenuePage = makeRequest({

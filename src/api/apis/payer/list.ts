@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //range-商户支付商分页列表 Merchant payment provider paginated list
 export const queryPayerList = makeRequest({

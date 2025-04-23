@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //轮播图区域列表
 export const queryCarouselAreaList = makeRequest<Request_API.carouselAreaRes[]>({

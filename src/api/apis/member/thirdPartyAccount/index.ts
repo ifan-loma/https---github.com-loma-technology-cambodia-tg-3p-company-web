@@ -8,7 +8,7 @@
  */
 import makeRequest from '../../../request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //三方账号查询
 export const queryMemberThirdAccountList = makeRequest({

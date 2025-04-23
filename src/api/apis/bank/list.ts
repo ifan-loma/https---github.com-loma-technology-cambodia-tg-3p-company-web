@@ -1,6 +1,6 @@
 import makeRequest from '@/api/request';
 
-const PREFIX = '/kkr-merchant-orchestration-center/';
+const PREFIX = '/merchant-backend-center/';
 
 //分页查询银行通道设置 Query bank channel settings by page
 export const getBankChannelSettings = makeRequest({
