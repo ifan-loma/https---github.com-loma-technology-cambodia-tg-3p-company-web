@@ -9,7 +9,7 @@
     } from '@/api';
     import { TheIcon } from '@/components/custom/index';
     import { useList } from '@/hooks';
-    import { getLocal, renderIcon } from '@/utils';
+    import { renderIcon } from '@/utils';
     import { DataTableCreateSummary, DialogReactive, NButton, NDropdown, NSpace, NSwitch, SelectRenderLabel, type DataTableColumns } from 'naive-ui';
     import {
         Details,
@@ -18,7 +18,6 @@
         createMember,
         resetLoginPassword,
         resetWithdrawalPassword,
-        thirdPlatformUserBalance,
         transferMember,
         upDownPoints,
     } from './components';
@@ -87,14 +86,6 @@
             fixed: 'left',
         },
         {
-            title: t('Real_name'),
-            key: 'memberName',
-            align: 'center',
-            render(row: any) {
-                return row.memberName ? row.memberName : '-';
-            },
-        },
-        {
             title: t('referrer_account'),
             key: 'recommender',
             align: 'center',
@@ -117,34 +108,6 @@
             },
         },
         {
-            title: t('Certification_status'),
-            key: 'realNameStatus',
-            align: 'center',
-            width: 140,
-            render(row: any) {
-                return (
-                    <NButton size="tiny" dashed type={row.realNameStatus.toString() === '1' ? 'success' : 'default'}>
-                        {{ default: () => AUTHSTATUS[row.realNameStatus] }}
-                    </NButton>
-                );
-            },
-        },
-        {
-            title: t('vip_level'),
-            key: 'vipLevel',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('phone_number'),
-            key: 'phoneNumber',
-            align: 'center',
-            width: 170,
-            render(row: any) {
-                return row.phoneCode && row.phoneNumber ? '+(' + row.phoneCode + ')' + row.phoneNumber : '-';
-            },
-        },
-        {
             title: t('member_balance'),
             key: 'centerBalance',
             align: 'center',
@@ -162,12 +125,6 @@
         {
             title: t('pending_wash'),
             key: 'pendingCashbackAmount',
-            align: 'center',
-            width: 140,
-        },
-        {
-            title: t('remaining_betting'),
-            key: 'remainingTurnover',
             align: 'center',
             width: 140,
         },
@@ -389,18 +346,6 @@
         }
     };
 
-    //自定义区号标签
-    const renderLabel: SelectRenderLabel = (option: any) => {
-        return (
-            <div class="flex items-center">
-                <div class="mr-4">{{ default: () => '(+' + option.phoneCode + ')' }}</div>
-                <div class="w-100 truncate">
-                    {{ default: () => (getLocal('language') === 'zh-CN' ? option.countryCnName : option.countryEnName) }}
-                </div>
-            </div>
-        );
-    };
-
     onMounted(() => {
         getCountryList();
     });
@@ -431,27 +376,6 @@
                         :end-placeholder="$t('end_date')"
                         @update:formatted-value="handleupdateRange" />
                 </n-form-item>
-                <n-form-item label-placement="left" :label="$t('phone_number_')" :show-feedback="false">
-                    <n-input-group>
-                        <n-select
-                            class="w-120"
-                            v-model:value="params.phoneCode"
-                            :options="countryList"
-                            filterable
-                            :consistent-menu-width="false"
-                            :render-label="renderLabel"
-                            value-field="phoneCode"
-                            clearable
-                            :placeholder="$t('phone_area')"></n-select>
-                        <n-input-number
-                            v-model:value="params.phoneNumber"
-                            :show-button="false"
-                            :placeholder="$t('phone_number')"
-                            :min="0"
-                            clearable
-                            class="w-180" />
-                    </n-input-group>
-                </n-form-item>
             </n-space>
         </n-space>
         <n-space justify="space-between" class="mb-10">
@@ -476,12 +400,6 @@
                 </n-button>
             </n-space>
             <n-space>
-                <n-button type="success" @click="handleSelect('balance')">
-                    <template #icon>
-                        <TheIcon icon="material-symbols:account-balance-wallet-outline" />
-                    </template>
-                    {{ $t('Total_balance_of_three_party_platform_users') }}
-                </n-button>
                 <n-button @click="handleExporttable($t('member_list'))" type="primary" :loading="exportLoading">
                     <template #icon>
                         <TheIcon icon="ant-design:export-outlined" />
@@ -506,7 +424,6 @@
         <coding v-model:show="codingShow" :curItemdetail="curItemdetail" @getData="getData" />
         <codeClear v-model:show="codeClearShow" :curItemdetail="curItemdetail" @getData="getData" />
         <upDownPoints v-model:show="upDownPointsShow" :curItemdetail="curItemdetail" @getData="getData" />
-        <thirdPlatformUserBalance v-model:show="balanceShow" />
     </CommonPage>
 </template>
 

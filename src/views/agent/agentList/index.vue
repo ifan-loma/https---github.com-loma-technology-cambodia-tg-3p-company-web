@@ -527,10 +527,10 @@
             <template #2>
                 <div class="cus-scroll-y wh-full flex-col px-15">
                     <n-space inline class="mb-10">
-                        <n-form-item :label="$t('superior_agent')" label-placement="left" :show-feedback="false" class="mb-15">
+                        <n-form-item :label="$t('superior_agent')" label-placement="left" :show-feedback="false">
                             <n-input type="text" v-model:value="params.parentAgentUserName" :placeholder="$t('superior_agent')" class="w-140!" />
                         </n-form-item>
-                        <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false" class="mb-15">
+                        <n-form-item :label="$t('agent_account')" label-placement="left" :show-feedback="false">
                             <n-input type="text" v-model:value="params.agentUserName" :placeholder="$t('agent_account')" class="w-140!" />
                         </n-form-item>
                         <n-form-item :label="$t('agent_status')" label-placement="left" :show-feedback="false">
