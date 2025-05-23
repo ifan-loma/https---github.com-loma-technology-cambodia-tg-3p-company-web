@@ -3,6 +3,7 @@ import { installRouter } from '@/router'
 import { installPinia } from '@/store'
 import AppVue from './App.vue'
 import AppLoading from './components/common/AppLoading.vue'
+import { i18n } from '@/locales/index'
 
 async function setupApp() {
   // 载入全局loading加载状态
@@ -24,7 +25,7 @@ async function setupApp() {
       eager: true,
     }),
   ).map(i => app.use(i))
-
+  app.use(i18n)
   // 卸载载入动画
   appLoading.unmount()
 

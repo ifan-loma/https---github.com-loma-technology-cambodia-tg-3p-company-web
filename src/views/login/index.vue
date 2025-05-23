@@ -8,23 +8,21 @@ const formComponets = {
   register: Register,
   resetPwd: ResetPwd,
 }
-
-const appName = import.meta.env.VITE_APP_NAME
 </script>
 
 <template>
-  <n-el class="wh-full flex-center" style="background-color: var(--body-color);">
+  <n-el class="bg-[url(@/assets/login/bg.png)] w-100% h-100vh overflow-hidden flex justify-center items-center bg-cover">
     <div class="fixed top-40px right-40px text-lg">
       <DarkModeSwitch />
-      <LangsSwitch />
     </div>
-    <n-el
-      class="p-4xl h-full w-full sm:w-450px sm:h-700px"
-      style="background: var(--card-color);box-shadow: var(--box-shadow-1);"
-    >
+    <div class="w-450px  bg-#ffffff p-25px rounded-20px" style="background: var(--card-color);box-shadow: var(--box-shadow-1);">
+      <div class="w-100% flex justify-between items-center mb-25px">
+        <div>
+          <n-image src="/logo.png" preview-disabled width="83px" height="50px" />
+        </div>
+        <div> <LangsSwitch /></div>
+      </div>
       <div class="w-full flex flex-col items-center">
-        <SvgIconsLogo class="text-6em" />
-        <n-h3>{{ appName }} </n-h3>
         <transition
           name="fade-slide"
           mode="out-in"
@@ -32,12 +30,10 @@ const appName = import.meta.env.VITE_APP_NAME
           <component
             :is="formComponets[formType]"
             v-model="formType"
-            class="w-85%"
+            class="w-100%"
           />
         </transition>
       </div>
-    </n-el>
-
-    <div />
+    </div>
   </n-el>
 </template>

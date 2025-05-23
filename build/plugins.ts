@@ -17,7 +17,7 @@ import VueDevTools from 'vite-plugin-vue-devtools'
  * @param {*} env - 环境变量配置
  * @return {*}
  */
-export function createVitePlugins(env: ImportMetaEnv) {
+export function createVitePlugins(env: any) {
   const plugins = [
     // support vue
     vue(),
