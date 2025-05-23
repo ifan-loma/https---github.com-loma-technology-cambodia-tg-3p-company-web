@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { FormInst } from 'naive-ui'
 import { useAuthStore } from '@/store'
 import { local } from '@/utils'
+import type { FormInst } from 'naive-ui'
 
 const authStore = useAuthStore()
 
