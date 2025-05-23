@@ -9,12 +9,50 @@ const naiveLocale = computed(() => {
   return naiveI18nOptions[appStore.lang] ? naiveI18nOptions[appStore.lang] : naiveI18nOptions.zhCN
 },
 )
+
+const darkThemeOverrides = {
+  common: {
+    popoverColor: '#1C1C1C',
+    tableColor: '#1C1C1C',
+    cardColor: '#1C1C1C',
+    modalColor: '#1C1C1C',
+    bodyColor: '#1C1C1C',
+    textColorBase: 'red',
+    primaryColor: '#25B6FF',
+    primaryColorHover: '#3fbfff',
+    primaryColorPressed: '#0cadff',
+    primaryColorSuppl: '#3fbfff',
+    infoColor: '#25B6FF',
+    infoColorHover: '#3fbfff',
+    infoColorPressed: '#0cadff',
+    infoColorSuppl: '#3fbfff',
+    successColor: '#4AA785',
+    successColorHover: '#56b492',
+    successColorPressed: '#429577',
+    successColorSuppl: '#56b492',
+    warningColor: '#FFC555',
+    warningColorHover: '#ffce6f',
+    warningColorPressed: '#ffbc3c',
+    warningColorSuppl: '#ffce6f',
+    errorColor: '#FF2B25',
+    errorColorHover: '#ff443f',
+    errorColorPressed: '#ff120c',
+    errorColorSuppl: '#ff443f',
+  },
+  Select: {
+    peers: {
+      InternalSelection: {
+        color: 'none',
+      },
+    },
+  },
+}
 </script>
 
 <template>
   <n-config-provider
     class="wh-full" inline-theme-disabled :theme="appStore.colorMode === 'dark' ? darkTheme : null"
-    :locale="naiveLocale.locale" :date-locale="naiveLocale.dateLocale" :theme-overrides="appStore.theme"
+    :locale="naiveLocale.locale" :date-locale="naiveLocale.dateLocale" :theme-overrides="appStore.colorMode === 'dark' ? darkThemeOverrides : appStore.theme"
   >
     <naive-provider>
       <router-view />

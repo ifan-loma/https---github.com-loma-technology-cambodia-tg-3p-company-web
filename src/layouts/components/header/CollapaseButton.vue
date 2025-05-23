@@ -8,8 +8,8 @@ const appStore = useAppStore()
   <n-tooltip placement="bottom" trigger="hover">
     <template #trigger>
       <CommonWrapper @click="appStore.toggleCollapse()">
-        <icon-park-outline-menu-unfold v-if="appStore.collapsed" />
-        <icon-park-outline-menu-fold v-else />
+        <nova-icon v-if="appStore.collapsed" icon="lucide:panel-left-close" :size="24" />
+        <nova-icon v-else icon="lucide:panel-left-open" :size="24" />
       </CommonWrapper>
     </template>
     <span>{{ $t('app.toggleSider') }}</span>

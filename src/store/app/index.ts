@@ -28,9 +28,9 @@ export const useAppStore = defineStore('app-store', {
       grayMode: false,
       colorWeak: false,
       loadFlag: true,
-      showLogo: true,
-      showTabs: true,
-      showFooter: true,
+      showLogo: false,
+      showTabs: false,
+      showFooter: false,
       showProgress: true,
       showBreadcrumb: true,
       showBreadcrumbIcon: true,
@@ -61,9 +61,9 @@ export const useAppStore = defineStore('app-store', {
       this.grayMode = false
       this.colorWeak = false
       this.loadFlag = true
-      this.showLogo = true
-      this.showTabs = true
-      this.showFooter = true
+      this.showLogo = false
+      this.showTabs = false
+      this.showFooter = false
       this.showBreadcrumb = true
       this.showBreadcrumbIcon = true
       this.showWatermark = false
@@ -78,6 +78,7 @@ export const useAppStore = defineStore('app-store', {
       setLocale(lang)
       local.set('lang', lang)
       this.lang = lang
+      location.reload()
     },
     /* 设置主题色 */
     setPrimaryColor(color: string) {

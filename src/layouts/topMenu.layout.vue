@@ -2,14 +2,11 @@
 import { useAppStore, useRouteStore } from '@/store'
 import {
   BackTop,
-  FullScreen,
   Logo,
   Menu,
   Notices,
-  Search,
   Setting,
   TabBar,
-  UserCenter,
 } from './components'
 
 const routeStore = useRouteStore()
@@ -27,20 +24,16 @@ const appStore = useAppStore()
           <Logo v-if="appStore.showLogo" />
           <Menu mode="horizontal" responsive />
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Search />
             <Notices />
-            <FullScreen />
-            <DarkModeSwitch />
             <LangsSwitch />
+            <DarkModeSwitch />
             <Setting />
-            <UserCenter />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />
       </n-layout-header>
       <div
-        class="flex-1 p-16px flex flex-col"
-        :class="{
+        class="flex-1 p-16px flex flex-col" :class="{
           'p-t-121px': appStore.showTabs,
           'p-b-56px': appStore.showFooter && !appStore.contentFullScreen,
           'p-t-76px': !appStore.showTabs,
@@ -56,8 +49,8 @@ const appStore = useAppStore()
         </router-view>
       </div>
       <n-layout-footer
-        v-if="appStore.showFooter && !appStore.contentFullScreen"
-        bordered position="absolute" class="h-40px flex-center"
+        v-if="appStore.showFooter && !appStore.contentFullScreen" bordered position="absolute"
+        class="h-40px flex-center"
       >
         {{ appStore.footerText }}
       </n-layout-footer>

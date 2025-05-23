@@ -4,10 +4,10 @@
     "primaryColorHover": "#3fbfff",
     "primaryColorPressed": "#0cadff",
     "primaryColorSuppl": "#3fbfff",
-    "infoColor": "#2080f0",
-    "infoColorHover": "#4098fc",
-    "infoColorPressed": "#1060c9",
-    "infoColorSuppl": "#4098fc",
+    "infoColor": "#25B6FF",
+    "infoColorHover": "#3fbfff",
+    "infoColorPressed": "#0cadff",
+    "infoColorSuppl": "#3fbfff",
     "successColor": "#4AA785",
     "successColorHover": "#56b492",
     "successColorPressed": "#429577",
@@ -21,4 +21,5 @@
     "errorColorPressed": "#ff120c",
     "errorColorSuppl": "#ff443f"
   }
+
 }

@@ -4,14 +4,11 @@ import {
   BackTop,
   Breadcrumb,
   CollapaseButton,
-  FullScreen,
   Logo,
   Menu,
   Notices,
-  Search,
   Setting,
   TabBar,
-  UserCenter,
 } from './components'
 
 const routeStore = useRouteStore()
@@ -51,13 +48,10 @@ const appStore = useAppStore()
             <Breadcrumb />
           </div>
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Search />
             <Notices />
-            <FullScreen />
-            <DarkModeSwitch />
             <LangsSwitch />
+            <DarkModeSwitch />
             <Setting />
-            <UserCenter />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />

@@ -4,13 +4,9 @@ import { useAppStore, useRouteStore } from '@/store'
 import {
   BackTop,
   CollapaseButton,
-  FullScreen,
   Logo,
   Notices,
-  Search,
-  Setting,
   TabBar,
-  UserCenter,
 } from './components'
 
 const routeStore = useRouteStore()
@@ -31,13 +27,13 @@ watch(
 const topMenu = ref<MenuOption[]>([])
 const activeTopMenu = ref<string>('')
 function handleTopMenu(rowMenu: MenuOption[]) {
-  topMenu.value = rowMenu.map((i) => {
-    const { icon, label, key } = i
-    return {
-      icon,
-      label,
-      key,
-    }
+  topMenu.value = []
+  rowMenu.forEach((item: any) => {
+    topMenu.value.push({
+      icon: item.icon,
+      label: item.label,
+      key: item.key,
+    })
   })
 }
 
@@ -111,13 +107,9 @@ function updateTopMenu(key: string) {
             @update:value="updateTopMenu"
           />
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Search />
             <Notices />
-            <FullScreen />
-            <DarkModeSwitch />
             <LangsSwitch />
-            <Setting />
-            <UserCenter />
+            <DarkModeSwitch />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />

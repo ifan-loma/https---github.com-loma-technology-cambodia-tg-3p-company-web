@@ -19,29 +19,27 @@ const options = [
 const selectShow = ref(false)
 function renderLabel(option: SelectOption) {
   return (
-    <div class="flex items-center">
+    <div class="flex items-center pr-10px">
       <nova-icon icon={option.icon as string} size={24} />
-      <span class="pl-8px">{{ default: () => option.label }}</span>
+      <span class="pl-8px text-14px">{{ default: () => option.label }}</span>
     </div>
   )
 }
 </script>
 
 <template>
-  <div class="flex">
+  <div class="mx-15px">
     <n-select
-      v-model:show="selectShow"
-      v-model:value="appStore.lang"
-      placement="bottom"
-      :options="options"
-      :render-label="renderLabel"
-      class="w-150px"
-      @update:value="appStore.setAppLang"
+      v-model:show="selectShow" v-model:value="appStore.lang" placement="bottom" :options="options"
+      :render-label="renderLabel" :consistent-menu-width="false" @update:value="appStore.setAppLang"
     >
       <template #arrow>
         <transition name="slide-left">
-          <nova-icon v-if="selectShow" icon="icon-park-outline:up" color="#000" />
-          <nova-icon v-else icon="icon-park-outline:down" color="#000" />
+          <nova-icon
+            v-if="selectShow" icon="icon-park-outline:up"
+            :color="appStore.colorMode === 'dark' ? '#CCC' : ' #444'"
+          />
+          <nova-icon v-else icon="icon-park-outline:down" :color="appStore.colorMode === 'dark' ? '#CCC' : ' #444'" />
         </transition>
       </template>
     </n-select>

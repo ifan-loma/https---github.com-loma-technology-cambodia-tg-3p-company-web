@@ -4,6 +4,7 @@
     "jsx": "preserve",
     "jsxImportSource": "vue",
     "lib": ["ESNext", "DOM"],
+    "experimentalDecorators": true, // 启用实验性的ES装饰器。
     "baseUrl": ".",
     "module": "ESNext",
     "moduleResolution": "node",
@@ -13,9 +14,18 @@
     "resolveJsonModule": true,
     "types": ["node", "vite/client", "naive-ui/volar", "unplugin-icons/types/vue"],
     "allowJs": true,
-    "strict": true,
-    "strictNullChecks": true,
-    "noUnusedLocals": true,
+    "strict": false, // 启用所有严格类型检查选项
+    "strictFunctionTypes": true, // 启用严格的函数类型检查。
+    "strictNullChecks": true, // 启用严格的null检查。
+    "strictPropertyInitialization": true, // 启用类属性必须初始化的检查。
+    "alwaysStrict": true, // 以严格模式解析并为每个源文件生成 "use strict"语句。
+    "noFallthroughCasesInSwitch": true, // 报告switch语句的fallthrough错误。（即，不允许switch的case语句贯穿）
+    "noImplicitAny": true, // 在表达式和声明上有隐含的 any类型时报错。
+    "noImplicitReturns": true, // 不是函数的所有返回路径都有返回值时报错。
+    "noImplicitThis": true, // 在有明确的this类型时报错。
+    "noUnusedLocals": true, // 有未使用的变量时发出错误。
+    "noUnusedParameters": true, // 有未使用的参数时发出错误。
+    "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,

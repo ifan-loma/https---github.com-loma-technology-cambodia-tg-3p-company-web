@@ -1,8 +1,8 @@
 import type { Router } from 'vue-router'
 import { useAppStore, useRouteStore, useTabStore } from '@/store'
-import { local } from '@/utils'
+import { $t, local } from '@/utils'
 
-const title = import.meta.env.VITE_APP_NAME
+const title = $t(import.meta.env.VITE_APP_NAME)
 
 export function setupRouterGuard(router: Router) {
   const appStore = useAppStore()
@@ -66,7 +66,7 @@ export function setupRouterGuard(router: Router) {
 
   router.afterEach((to) => {
     // 修改网页标题
-    document.title = `${to.meta.title} - ${title}`
+    document.title = `${$t(to.meta.title)} | ${title}`
     // 结束 loadingBar
     appStore.showProgress && window.$loadingBar?.finish()
   })

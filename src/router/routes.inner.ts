@@ -1,20 +1,18 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-/* 页面中的一些固定路由，错误页等 */
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'root',
     redirect: '/appRoot',
-    children: [
-    ],
+    children: [],
   },
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/views/login/index.vue'), // 注意这里要带上 文件后缀.vue
+    component: () => import('@/views/login/index.vue'),
     meta: {
-      title: '登录',
+      title: 'login',
       withoutTab: true,
     },
   },

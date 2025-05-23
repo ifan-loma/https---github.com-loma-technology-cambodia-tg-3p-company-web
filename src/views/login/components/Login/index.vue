@@ -8,20 +8,7 @@ const authStore = useAuthStore()
 const { t } = useI18n()
 
 const passwordType = ref(false)
-const rules = computed(() => {
-  return {
-    account: {
-      required: true,
-      trigger: 'blur',
-      message: t('login.accountRuleTip'),
-    },
-    pwd: {
-      required: true,
-      trigger: 'blur',
-      message: t('login.passwordRuleTip'),
-    },
-  }
-})
+
 const formValue = ref({
   userName: 'super',
   password: '123456',
@@ -31,6 +18,26 @@ const isRemember = ref(false)
 const isLoading = ref(false)
 
 const formRef = ref<FormInst | null>(null)
+const rules = computed(() => {
+  return {
+    userName: {
+      required: true,
+      trigger: 'blur',
+      message: t('Please_enter_your_username'),
+    },
+    password: {
+      required: true,
+      trigger: 'blur',
+      message: t('Please_enter_your_password'),
+    },
+    verificationCode: {
+      required: true,
+      trigger: 'blur',
+      message: t('Please_enter_the_verification_code'),
+    },
+  }
+})
+
 function handleLogin() {
   formRef.value?.validate(async (errors) => {
     if (errors)
