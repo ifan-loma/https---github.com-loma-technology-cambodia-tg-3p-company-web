@@ -12,7 +12,7 @@
 
 <div align='center'>
 
-  English |  [中文](./README.zh-CN.md)
+  English |  [中文](./README.zhCN.md)
 </div>
 
 ## Introduction

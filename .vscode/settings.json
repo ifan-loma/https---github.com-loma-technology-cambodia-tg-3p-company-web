@@ -56,14 +56,14 @@
     "docker-compose.product.yml": ".dockerignore,nginx.conf"
   },
   // 插件将以何种语言作为基准来进行翻译相关的操作，如果你正在开发一个多语言应用，并且原始文案是用英语编写的，你可以将`sourceLanguage`设置为`en`（代表英语）。这样，插件就知道在提取文案进行翻译或者在代码中关联不同语言的文案时，以英语文案为原始参考。
-  "i18n-ally.sourceLanguage": "zh-CN",
+  "i18n-ally.sourceLanguage": "zhCN",
   // 指定语言文件存储的位置，后续自动翻译的文案也会存到这个位置；数组的形式允许添加多个
   "i18n-ally.localesPaths": [
     "src/locales"
   ],
   // 语言文件内部的数据结构，flat({"a.b.c": "..."}) or nested({"a": {"b": {"c": "..."}}}
   "i18n-ally.keystyle": "nested",
-  // 设置当前显示的主体语言: zh-CN/en/zh-TW/...
-  "i18n-ally.displayLanguage": "zh-CN"
+  // 设置当前显示的主体语言: zhCN/en/zhTW/...
+  "i18n-ally.displayLanguage": "zhCN"
 
 }

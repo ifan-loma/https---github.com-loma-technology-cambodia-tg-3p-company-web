@@ -6,10 +6,10 @@ import zhCN from './lang/zh-CN.json'
 const { VITE_DEFAULT_LANG } = import.meta.env
 
 const messages = {
-  'zh-CN': {
+  zhCN: {
     ...zhCN,
   },
-  'en-US': {
+  enUS: {
     ...enUS,
   },
 }
