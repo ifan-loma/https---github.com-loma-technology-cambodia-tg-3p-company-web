@@ -3,6 +3,7 @@ import { request } from '../http'
 interface Ilogin {
   userName: string
   password: string
+  verificationCode: string
 }
 
 export function fetchLogin(data: Ilogin) {
