@@ -9,11 +9,11 @@ const appStore = useAppStore()
 <template>
   <div class="flex items-center">
     <n-image
-      v-if="appStore.storeColorMode === 'dark'" class="cursor-pointer" width="104" height="36" :src="dark"
+      v-if="appStore.storeColorMode === 'dark'" class="cursor-pointer" :src="dark" style="width:103px;height:36px"
       preview-disabled @click="() => appStore.setColorMode('light')"
     />
     <n-image
-      v-if="appStore.storeColorMode === 'light' || appStore.storeColorMode === 'auto'" class="cursor-pointer" width="104" height="36" :src="light"
+      v-if="appStore.storeColorMode === 'light' || appStore.storeColorMode === 'auto'" class="cursor-pointer" :src="light" style="width:103px;height:36px"
       preview-disabled @click="() => appStore.setColorMode('dark')"
     />
   </div>

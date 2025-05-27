@@ -113,5 +113,3 @@ watch(
     </template>
   </n-modal>
 </template>
-
-<style scoped></style>

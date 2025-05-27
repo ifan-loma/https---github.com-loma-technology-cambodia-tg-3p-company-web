@@ -99,5 +99,24 @@
     "504": "Gateway timeout",
     "505": "The request is not supported by the http version",
     "defaultTip": "Request error"
-  }
+  },
+  "route": {
+    "Dashboard": "Dashboard",
+    "appRoot": "Dashboard",
+    "account_management": "Account Management",
+    "gameResultReport": "Game results report",
+    "loginLog": "Login log",
+    "memberList": "Member List",
+    "reportManagement": "Report Management",
+    "subAccount": "Sub-account",
+    "winLossReport": "Win and loss report",
+    "transferRecords": "Transfer Records",
+    "giftTipsDetail": "Gift & Tips Detail",
+    "oppositeCensor": "Opposite Censor",
+    "giftTipsReport": "Gift && Tips Report",
+    "onlineManagement": "Online Management",
+    "onlineList": "Online List",
+    "userCenter": "User Center"
+  },
+  "Dashboard": "Dashboard"
 }

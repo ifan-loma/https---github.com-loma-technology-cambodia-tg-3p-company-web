@@ -8,6 +8,7 @@ import FullScreen from './header/FullScreen.vue'
 import Notices from './header/Notices.vue'
 import Search from './header/Search.vue'
 import UserCenter from './header/UserCenter.vue'
+import Logout from './header/logout.vue'
 
 import Logo from './sider/Logo.vue'
 import Menu from './sider/Menu.vue'
@@ -20,6 +21,7 @@ export {
   CollapaseButton,
   FullScreen,
   Logo,
+  Logout,
   Menu,
   Notices,
   Search,

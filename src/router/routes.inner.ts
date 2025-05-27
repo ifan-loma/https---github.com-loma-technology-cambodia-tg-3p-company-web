@@ -2,12 +2,6 @@ import type { RouteRecordRaw } from 'vue-router'
 
 export const routes: RouteRecordRaw[] = [
   {
-    path: '/',
-    name: 'root',
-    redirect: '/appRoot',
-    children: [],
-  },
-  {
     path: '/login',
     name: 'login',
     component: () => import('@/views/login/index.vue'),

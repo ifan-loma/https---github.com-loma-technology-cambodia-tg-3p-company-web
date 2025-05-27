@@ -18,11 +18,11 @@ const appStore = useAppStore()
             color: var(--text-color-2);
             transition: 0.3s var(--cubic-bezier-ease-in-out);
           "
-      class="flex-center gap-2 cursor-pointer split"
+      class="flex-center gap-2 cursor-pointer"
+      :class="item.name !== 'Dashboard' ? 'split' : ''"
       @click="router.push(item.path)"
     >
-      <nova-icon v-if="appStore.showBreadcrumbIcon" :icon="item.meta.icon" />
-      <span class="whitespace-nowrap">{{ $t(`route.${String(item.name)}`, item.meta.title) }}</span>
+      <span v-if="item.name !== 'Dashboard'" class="whitespace-nowrap">{{ $t(`route.${String(item.meta.title)}`, item.meta.title) }}</span>
     </n-el>
   </TransitionGroup>
 </template>

@@ -99,5 +99,25 @@
   "Verification_Code": "验证码",
   "Please_enter_your_username": "请输入用户名",
   "Please_enter_your_password": "请输入密码",
-  "Please_enter_the_verification_code": "请输入验证码"
+  "Please_enter_the_verification_code": "请输入验证码",
+  "route": {
+    "appRoot": "仪表盘",
+    "Dashboard": "仪表盘",
+    "account_management": "账户管理",
+    "subAccount": "子账户",
+    "memberList": "会员列表",
+    "loginLog": "登录日志",
+    "reportManagement": "报表管理",
+    "winLossReport": "盈亏报表",
+    "gameResultReport": "游戏结果表报",
+    "transferRecords": "转账记录",
+    "giftTipsDetail": "奖品打赏详情",
+    "oppositeCensor": "反查",
+    "giftTipsReport": "奖品打赏报表",
+    "onlineManagement": "线上管理",
+    "onlineList": "在线列表",
+    "userCenter": "个人中心"
+  },
+  "Dashboard": "仪表盘"
+
 }

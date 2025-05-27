@@ -1,24 +1,160 @@
 {
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
-  "editor.formatOnSave": false,
-  // Auto fix
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "eslint.run": "onSave",
+  "eslint.workingDirectories": [
+    "."
+  ],
+  "eslint.nodePath": ".",
+  "prettier.singleQuote": true,
+  "prettier.trailingComma": "none",
+  "prettier.tabWidth": 2,
+  "prettier.useTabs": false,
+  "prettier.printWidth": 120,
+  // 重新设定tabsize 代码缩进修改成 2 个空格
+  "editor.tabSize": 2,
+  // 換行
+  "editor.wordWrap": "on", // 自动换行
+  "editor.lineHeight": 1.5, // 行高
+  // 文件夹紧凑模式
+  "explorer.compactFolders": true,
+  "notebook.compactView": true,
+  // 格式化自动删分号
+  "javascript.format.semicolons": "remove",
+  "typescript.format.semicolons": "remove",
+  "typescript.locale": "zh-CN", // Typescript 语言提示设置中文
+  // Vue 自动补全 .value 和缺失属性提醒
+  "vue.inlayHints.missingProps": true,
+  "vue.autoInsert.dotValue": true,
+  // 是否允许自定义的snippet片段提示
+  "editor.snippetSuggestions": "top",
+  // vscode默认启用了根据文件类型自动设置tabsize的选项 不检查缩进，保存后统一按设置项來设置 false
+  "editor.detectIndentation": false,
+  // #每次保存的时候将代码按照 eslint 格式进行修复 true
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never"
+    "source.fixAll.eslint": "always"
   },
+  "files.trimTrailingWhitespace": false, // 保存自动删除末尾空格
+  // #每次保存的时候自动格式化（true / false）
+  "editor.formatOnSave": true,
+  "editor.formatOnType": false, // 键入一行后是否自动格式化该行
+  "editor.formatOnPaste": true, // 是否自动格式化粘贴的内容
+  "prettier.requireConfig": true,
+  // #每次保存的时候将代码按eslint格式进行修复 使用eslint 風格使用standard 進行代碼規則限制
+  "editor.fontWeight": "200",
+  // #让函数(名)和后面的括号之间加个空格 true
+  "javascript.format.insertSpaceBeforeFunctionParenthesis": true,
+  // 格式化stylus, 需安装Manta's Stylus Supremacy插件
+  "stylusSupremacy.insertColons": false, // 是否插入冒号
+  "stylusSupremacy.insertSemicolons": false, // 是否插入分号
+  "stylusSupremacy.insertBraces": false, // 是否插入大括号
+  "stylusSupremacy.insertNewLineAroundImports": false, // import之后是否换行
+  "stylusSupremacy.insertNewLineAroundBlocks": false, // 两个选择器中是否换行
+  "explorer.confirmDelete": false,
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "diffEditor.ignoreTrimWhitespace": false,
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "files.associations": {
+    "*.cjson": "jsonc",
+    "*.wxss": "css",
+    "*.wxs": "javascript"
+  },
+  "emmet.includeLanguages": {
+    "wxml": "html"
+  },
+  "window.menuBarVisibility": "visible",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  // 設置行高
+  // "editor.lineHeight": 18,
+  "search.followSymlinks": false,
+  "workbench.sideBar.location": "left",
+  "zenMode.restore": true,
+  "breadcrumbs.enabled": true,
+  "gitlens.advanced.messages": {
+    "suppressLineUncommittedWarning": true
+  },
+  "javascript.format.placeOpenBraceOnNewLineForControlBlocks": true,
+  "editor.cursorStyle": "line-thin",
+  "editor.suggestSelection": "first",
+  "terminal.integrated.tabs.enabled": true,
+  "npm.fetchOnlinePackageInfo": false,
+  "files.autoSave": "onFocusChange", // "afterDelay" 控制自动保存未保存的编辑器
+  // prettier插件格式化代码
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // 错误提示，插件：errorLens
+  "errorLens.gutterIconsEnabled": true, // 在行号的左边显示小错误图标（个人喜好）
+  "errorLens.fontStyleItalic": true, // 使错误信息的字体为斜体（个人喜好）
+  // live server插件设置默认浏览器：谷歌
+  "liveServer.settings.CustomBrowser": "chrome",
+  // 自动补全路径
+  "path-intellisense.showHiddenFiles": true,
+  "Lingma.LocalStoragePath": "C:\\Users\\PC\\.lingma",
+  "window.dialogStyle": "custom", // 配置 VSCode 的提示窗口
   // Silent the stylistic rules in you IDE, but still auto fix them
   "eslint.rules.customizations": [
-    { "rule": "style/*", "severity": "off" },
-    { "rule": "format/*", "severity": "off" },
-    { "rule": "*-indent", "severity": "off" },
-    { "rule": "*-spacing", "severity": "off" },
-    { "rule": "*-spaces", "severity": "off" },
-    { "rule": "*-order", "severity": "off" },
-    { "rule": "*-dangle", "severity": "off" },
-    { "rule": "*-newline", "severity": "off" },
-    { "rule": "*quotes", "severity": "off" },
-    { "rule": "*semi", "severity": "off" }
+    {
+      "rule": "style/*",
+      "severity": "off"
+    },
+    {
+      "rule": "format/*",
+      "severity": "off"
+    },
+    {
+      "rule": "*-indent",
+      "severity": "off"
+    },
+    {
+      "rule": "*-spacing",
+      "severity": "off"
+    },
+    {
+      "rule": "*-spaces",
+      "severity": "off"
+    },
+    {
+      "rule": "*-order",
+      "severity": "off"
+    },
+    {
+      "rule": "*-dangle",
+      "severity": "off"
+    },
+    {
+      "rule": "*-newline",
+      "severity": "off"
+    },
+    {
+      "rule": "*quotes",
+      "severity": "off"
+    },
+    {
+      "rule": "*semi",
+      "severity": "off"
+    }
   ],
   // Enable eslint for all supported languages
   "eslint.validate": [
@@ -45,7 +181,9 @@
   ],
   "i18n-ally.sourceLanguage": "zh-CN",
   "i18n-ally.displayLanguage": "zh-CN",
-  "i18n-ally.enabledFrameworks": ["vue"],
+  "i18n-ally.enabledFrameworks": [
+    "vue"
+  ],
   "i18n-ally.editor.preferEditor": true,
   "i18n-ally.keystyle": "nested",
   "i18n-ally.localesPaths": [
@@ -62,5 +200,8 @@
     "package.json": "pnpm-lock.yaml,pnpm-workspace.yaml,.gitattributes,.gitignore,.gitpod.yml,.npmrc,.browserslistrc,.node-version,.git*,.tazerc.json",
     "eslint.config.js": ".eslintignore,.prettierignore,.stylelintignore,.commitlintrc.*,.prettierrc.*,stylelint.config.*,.lintstagedrc.mjs,cspell.json",
     "docker-compose.product.yml": ".dockerignore,nginx.conf"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "octref.vetur"
   }
 }

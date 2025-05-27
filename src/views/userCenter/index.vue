@@ -47,7 +47,7 @@ function handleValidateClick() {
       <n-space size="large">
         <n-avatar round :size="128" :src="userInfo?.avatar" />
 
-        <n-descriptions label-placement="left" :column="2" :title="`傍晚好，${userInfo?.nickname}，这里是简单的个人中心模板`">
+        <n-descriptions label-placement="left" :column="2" :title="`傍晚好，${userInfo?.nickname}`">
           <n-descriptions-item label="id">
             {{ userInfo?.id }}
           </n-descriptions-item>

@@ -5,7 +5,6 @@ import {
   Logo,
   Menu,
   Notices,
-  Setting,
   TabBar,
 } from './components'
 
@@ -27,7 +26,6 @@ const appStore = useAppStore()
             <Notices />
             <LangsSwitch />
             <DarkModeSwitch />
-            <Setting />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />

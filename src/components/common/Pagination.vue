@@ -12,7 +12,7 @@ const emit = defineEmits<{
 
 const page = ref(1)
 const pageSize = ref(10)
-const displayOrder: Array<'pages' | 'size-picker' | 'quick-jumper'> = ['size-picker', 'pages']
+const displayOrder: Array<'size-picker' | 'quick-jumper' | 'pages'> = ['pages', 'size-picker']
 
 function changePage() {
   emit('change', page.value, pageSize.value)

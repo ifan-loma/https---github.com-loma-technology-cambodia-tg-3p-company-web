@@ -1,8 +1,8 @@
 <script setup lang="tsx">
-import type { DataTableColumns, FormInst } from 'naive-ui'
 import { Gender } from '@/constants'
 import { useBoolean } from '@/hooks'
 import { fetchUserPage } from '@/service'
+import type { DataTableColumns, FormInst } from 'naive-ui'
 import { NButton, NPopconfirm, NSpace, NSwitch, NTag } from 'naive-ui'
 import TableModal from './components/TableModal.vue'
 
@@ -47,6 +47,9 @@ const columns: DataTableColumns<Entity.User> = [
             {Gender[row.gender]}
           </NTag>
         )
+      }
+      else {
+        return '--'
       }
     },
   },

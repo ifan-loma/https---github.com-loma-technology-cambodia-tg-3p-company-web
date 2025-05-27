@@ -47,12 +47,15 @@ const darkThemeOverrides = {
     },
   },
 }
+
+const breakpoints = { xs: 0, s: 640, m: 1024, l: 1280, xl: 1536, xxl: 1920 }
 </script>
 
 <template>
   <n-config-provider
     class="wh-full" inline-theme-disabled :theme="appStore.colorMode === 'dark' ? darkTheme : null"
     :locale="naiveLocale.locale" :date-locale="naiveLocale.dateLocale" :theme-overrides="appStore.colorMode === 'dark' ? darkThemeOverrides : appStore.theme"
+    :breakpoints="breakpoints"
   >
     <naive-provider>
       <router-view />

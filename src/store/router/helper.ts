@@ -1,9 +1,9 @@
-import type { MenuOption } from 'naive-ui'
-import type { RouteRecordRaw } from 'vue-router'
 import { usePermission } from '@/hooks'
 import Layout from '@/layouts/index.vue'
 import { $t, arrayToTree, renderIcon } from '@/utils'
+import type { MenuOption } from 'naive-ui'
 import { clone, min, omit, pick } from 'radash'
+import type { RouteRecordRaw } from 'vue-router'
 import { RouterLink } from 'vue-router'
 
 const metaFields: AppRoute.MetaKeys[]
@@ -44,7 +44,7 @@ export function createRoutes(routes: AppRoute.RowRoute[]) {
     redirect: import.meta.env.VITE_HOME_PATH,
     component: Layout,
     meta: {
-      title: '',
+      title: 'Dashboard',
       icon: 'icon-park-outline:home',
     },
     children: [],
@@ -132,9 +132,9 @@ function transformAuthRoutesToMenus(userRoutes: AppRoute.Route[]) {
                       path: item.path,
                     },
                   },
-                  { default: () => $t(`route.${String(item.name)}`, item.meta.title) },
+                  { default: () => $t(`route.${String(item.meta.title)}`, item.meta.title) },
                 )
-            : () => $t(`route.${String(item.name)}`, item.meta.title),
+            : () => $t(`route.${String(item.meta.title)}`, item.meta.title),
         key: item.path,
         icon: item.meta.icon ? renderIcon(item.meta.icon) : undefined,
       }

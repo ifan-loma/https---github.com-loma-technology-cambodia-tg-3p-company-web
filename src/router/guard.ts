@@ -1,6 +1,6 @@
-import type { Router } from 'vue-router'
 import { useAppStore, useRouteStore, useTabStore } from '@/store'
 import { $t, local } from '@/utils'
+import type { Router } from 'vue-router'
 
 const title = $t(import.meta.env.VITE_APP_NAME)
 
@@ -52,7 +52,6 @@ export function setupRouterGuard(router: Router) {
       next({ path: '/' })
       return false
     }
-
     next()
   })
   router.beforeResolve((to) => {
