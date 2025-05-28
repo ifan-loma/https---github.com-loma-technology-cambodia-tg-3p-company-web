@@ -71,7 +71,7 @@ function changePage(page: number, size: number) {
         </n-gi>
         <n-gi class="p-15px bg-green-200 rounded-10px h-80px text-black min-w-280px" span="xs:4 s:4 m:2 l:2 xl:1 xxl:1">
           <div>
-            Active Members1
+            Active Members
           </div>
           <div class="flex items-center justify-between">
             <div class="text-24px font-500">
