@@ -9,7 +9,7 @@ export function setupRouterGuard(router: Router) {
   const routeStore = useRouteStore()
   const tabStore = useTabStore()
 
-  router.beforeEach(async (to, from, next) => {
+  router.beforeEach(async (to, _from, next) => {
     // 判断是否是外链，如果是直接打开网页并拦截跳转
     if (to.meta.href) {
       window.open(to.meta.href)
@@ -53,6 +53,7 @@ export function setupRouterGuard(router: Router) {
       return false
     }
     next()
+    return true
   })
   router.beforeResolve((to) => {
     // 设置菜单高亮
