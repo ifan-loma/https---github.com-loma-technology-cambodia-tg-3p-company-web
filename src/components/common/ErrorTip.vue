@@ -28,7 +28,7 @@ const router = useRouter()
     >
     <n-button
       type="primary"
-      @click="router.push('/dashboard')"
+      @click="router.push('/')"
     >
       {{ $t('app.backHome') }}
     </n-button>

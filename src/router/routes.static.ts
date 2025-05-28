@@ -1,7 +1,7 @@
 export const staticRoutes: AppRoute.RowRoute[] = [
   {
     name: 'Dashboard',
-    path: '/dashboard',
+    path: '/',
     title: 'Dashboard',
     requiresAuth: true,
     icon: 'solar:home-2-bold',

@@ -1,5 +1,5 @@
-import type { NDateLocale, NLocale } from 'naive-ui'
 import { i18n } from '@/locales'
+import type { NDateLocale, NLocale } from 'naive-ui'
 import { dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui'
 
 export function setLocale(locale: App.lang) {

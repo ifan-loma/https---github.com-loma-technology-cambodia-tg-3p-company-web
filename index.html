@@ -12,8 +12,8 @@
   <div id="app"></div>
   <script type="module" src="/src/main.ts"></script>
   <script>
-    const lang = JSON.parse(localStorage.getItem('langStore'))?.language || 'zh-CN';
-    if (lang === 'zh-CN') {
+    const lang = JSON.parse(localStorage.getItem('app-store'))?.lang || 'zhCN';
+    if (lang === 'zhCN') {
       document.title = 'TG后台管理系统';
     } else {
       document.title = 'TG backend management system';
