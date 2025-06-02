@@ -28,7 +28,7 @@ export const staticRoutes: AppRoute.RowRoute[] = [
     requiresAuth: true,
     icon: 'meteor-icons:angles-right',
     menuType: 'page',
-    componentPath: '/demo/list/commonList/index.vue',
+    componentPath: '/account/subAccount/index.vue',
     id: 3,
     pid: 2,
   },

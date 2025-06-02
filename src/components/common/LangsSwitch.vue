@@ -21,7 +21,7 @@ function renderLabel(option: SelectOption) {
   return (
     <div class="flex items-center pr-10px">
       <nova-icon icon={option.icon as string} size={24} />
-      <span class="pl-8px text-14px">{{ default: () => option.label }}</span>
+      <span class="pl-8px text-14px leading-1">{{ default: () => option.label }}</span>
     </div>
   )
 }
