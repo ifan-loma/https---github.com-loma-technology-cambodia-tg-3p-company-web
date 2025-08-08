@@ -4,9 +4,11 @@ import {
   BackTop,
   Breadcrumb,
   CollapaseButton,
+  FullScreen,
+  Logo,
   Logout,
   Menu,
-  Notices,
+  Setting,
   TabBar,
   UserCenter,
 } from './components'
@@ -21,8 +23,8 @@ const appStore = useAppStore()
       v-if="!appStore.contentFullScreen" bordered :collapsed="appStore.collapsed" collapse-mode="width"
       :collapsed-width="64" :width="240" content-style="display: flex;flex-direction: column;min-height:100%;"
     >
-      <UserCenter />
       <n-scrollbar class="flex-1">
+        <Logo />
         <Menu />
       </n-scrollbar>
       <Logout />
@@ -38,15 +40,15 @@ const appStore = useAppStore()
             <Breadcrumb />
           </div>
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Notices />
-            <LangsSwitch />
+            <FullScreen />
             <DarkModeSwitch />
+            <Setting />
+            <LangsSwitch />
+            <UserCenter />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />
       </n-layout-header>
-      <!-- 121 = 16 + 45 + 60 45是面包屑高度 60是标签栏高度 -->
-      <!-- 56 = 16 + 40 40是页脚高度 -->
       <div
         class="flex-1 p-16px flex flex-col" :class="{
           'p-t-121px': appStore.showTabs,

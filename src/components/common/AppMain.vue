@@ -5,10 +5,11 @@ const title = route.name as string
 
 <template>
   <n-card
-    :title="$t(`route.${String(title)}`, title)"
+    :title="$t(`${String(title)}`, title)"
     segmented
     header-class="headerStyle"
     content-class="contentStyle"
+    size="small"
   >
     <template #header-extra>
       <slot name="header-extra" />
@@ -27,6 +28,10 @@ const title = route.name as string
 :deep(.headerStyle) {
   padding: 4px 15px;
   font-size: 20px;
+}
+:deep(.n-card-header__main){
+  font-size: 16px;
+  font-weight: 700;
 }
 
 :deep(.contentStyle) {

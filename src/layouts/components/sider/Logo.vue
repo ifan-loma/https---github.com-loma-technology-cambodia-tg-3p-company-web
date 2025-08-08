@@ -9,14 +9,20 @@ const name = import.meta.env.VITE_APP_NAME
 
 <template>
   <div
-    class="h-60px text-xl flex-center cursor-pointer gap-2 p-x-2"
+    v-if="appStore.showLogo"
+    class="h-60px text-xl flex items-center cursor-pointer gap-2 p-x-4"
     @click="router.push('/')"
   >
-    <svg-icons-logo class="text-1.5em" />
+    <n-avatar
+      round
+      src="/logo.png"
+      object-fit="contain"
+      color="#FFF"
+    />
     <span
       v-show="!appStore.collapsed"
-      class="text-ellipsis overflow-hidden whitespace-nowrap"
-    >{{ name }}</span>
+      class="text-ellipsis overflow-hidden whitespace-nowrap text-16px font-bold"
+    >{{ $t(name) }}</span>
   </div>
 </template>
 

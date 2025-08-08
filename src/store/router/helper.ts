@@ -132,9 +132,9 @@ function transformAuthRoutesToMenus(userRoutes: AppRoute.Route[]) {
                       path: item.path,
                     },
                   },
-                  { default: () => $t(`route.${String(item.meta.title)}`, item.meta.title) },
+                  { default: () => $t(`${String(item.meta.title)}`, item.meta.title) },
                 )
-            : () => $t(`route.${String(item.meta.title)}`, item.meta.title),
+            : () => $t(`${String(item.meta.title)}`, item.meta.title),
         key: item.path,
         icon: item.meta.icon ? renderIcon(item.meta.icon) : undefined,
       }

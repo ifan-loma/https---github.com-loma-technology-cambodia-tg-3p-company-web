@@ -2,10 +2,12 @@
 import { useAppStore, useRouteStore } from '@/store'
 import {
   BackTop,
+  FullScreen,
   Logo,
   Menu,
-  Notices,
+  Setting,
   TabBar,
+  UserCenter,
 } from './components'
 
 const routeStore = useRouteStore()
@@ -23,9 +25,11 @@ const appStore = useAppStore()
           <Logo v-if="appStore.showLogo" />
           <Menu mode="horizontal" responsive />
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Notices />
-            <LangsSwitch />
+            <FullScreen />
             <DarkModeSwitch />
+            <Setting />
+            <LangsSwitch />
+            <UserCenter />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />

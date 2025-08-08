@@ -1,21 +1,60 @@
 <script setup lang="ts">
-import { useAppStore, useAuthStore } from '@/store'
+import { useAuthStore } from '@/store'
+import IconLogout from '~icons/icon-park-outline/logout'
+import IconUser from '~icons/icon-park-outline/user'
 
-const { userInfo } = useAuthStore()
-const appStore = useAppStore()
+const { t } = useI18n()
+
+const { userInfo, logout } = useAuthStore()
 const router = useRouter()
+
+const options = computed(() => {
+  return [
+    {
+      label: t('app.userCenter'),
+      key: 'userCenter',
+      icon: () => h(IconUser),
+    },
+    {
+      label: t('app.loginOut'),
+      key: 'loginOut',
+      icon: () => h(IconLogout),
+    },
+  ]
+})
+function handleSelect(key: string | number) {
+  if (key === 'loginOut') {
+    window.$dialog?.info({
+      title: t('app.loginOutTitle'),
+      content: t('app.loginOutContent'),
+      positiveText: t('common.confirm'),
+      negativeText: t('common.cancel'),
+      onPositiveClick: () => {
+        logout()
+      },
+    })
+  }
+  if (key === 'userCenter')
+    router.push('/userCenter')
+}
 </script>
 
 <template>
-  <div class="flex justify-center  mt-10px px-8px">
-    <n-button
-      type="primary" color="#8A8CD9" size="large" :circle="appStore.collapsed" :style="{ width: appStore.collapsed ? '40px' : '100%' }"
-      @click="router.push('/userCenter')"
+  <n-dropdown
+    trigger="click"
+    :options="options"
+    @select="handleSelect"
+  >
+    <n-avatar
+      round
+      class="cursor-pointer"
+      :src="userInfo?.avatar"
     >
-      <template #icon>
-        <nova-icon icon="lucide:user" color="#ffffff" :size="20" />
+      <template #fallback>
+        <div class="wh-full flex-center">
+          <icon-park-outline-user />
+        </div>
       </template>
-      <span v-if="!appStore.collapsed" class="ml-10px">{{ userInfo?.userName }}</span>
-    </n-button>
-  </div>
+    </n-avatar>
+  </n-dropdown>
 </template>

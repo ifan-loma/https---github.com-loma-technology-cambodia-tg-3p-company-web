@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import type { MenuInst, MenuOption } from 'naive-ui'
 import { useAppStore, useRouteStore } from '@/store'
+import type { MenuInst, MenuOption } from 'naive-ui'
 import {
   BackTop,
-  CollapaseButton,
+  FullScreen,
   Logo,
-  Notices,
+  Setting,
   TabBar,
+  UserCenter,
 } from './components'
 
 const routeStore = useRouteStore()
@@ -107,9 +108,11 @@ function updateTopMenu(key: string) {
             @update:value="updateTopMenu"
           />
           <div class="flex-y-center gap-1 h-full p-x-xl">
-            <Notices />
-            <LangsSwitch />
+            <FullScreen />
             <DarkModeSwitch />
+            <Setting />
+            <LangsSwitch />
+            <UserCenter />
           </div>
         </div>
         <TabBar v-if="appStore.showTabs" class="h-45px" />

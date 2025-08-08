@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import codeImage from '@/assets/login/codeImage.png'
 import { useAuthStore } from '@/store'
 import { local } from '@/utils'
 import type { FormInst } from 'naive-ui'
@@ -101,22 +100,6 @@ function checkUserAccount() {
             />
           </template>
         </n-input>
-      </n-form-item>
-      <n-form-item path="verificationCode" :label="$t('Verification_Code')">
-        <div class="flex">
-          <n-input
-            v-model:value="formValue.verificationCode"
-            class="mr-10px w-227px!"
-            :placeholder="$t('Please_enter_the_verification_code')"
-          >
-            <template #prefix>
-              <nova-icon icon="ic:outline-privacy-tip" color="#8C8C8C" :size="22" />
-            </template>
-          </n-input>
-          <div class="w-163px h-34px border-1 border-solid border-#ccc rounded-3px overflow-hidden flex">
-            <n-image :src="codeImage" preview-disabled width="163px" />
-          </div>
-        </div>
       </n-form-item>
       <n-space vertical :size="20" class="mt-25px">
         <n-button block type="primary" size="large" :loading="isLoading" :disabled="isLoading" @click="handleLogin">
