@@ -6,6 +6,8 @@ import type {
   RadarSeriesOption,
 } from 'echarts/charts'
 // 组件类型的定义后缀都为 ComponentOption
+import { useAppStore } from '@/store'
+import { BarChart, LineChart, PieChart, RadarChart } from 'echarts/charts'
 import type {
   DatasetComponentOption,
   GridComponentOption,
@@ -14,8 +16,6 @@ import type {
   ToolboxComponentOption,
   TooltipComponentOption,
 } from 'echarts/components'
-import { useAppStore } from '@/store'
-import { BarChart, LineChart, PieChart, RadarChart } from 'echarts/charts'
 
 import {
   DatasetComponent, // 数据集组件
@@ -68,7 +68,7 @@ echarts.use([
  * Echarts hooks函数
  * @description 按需引入图表组件，没注册的组件需要先引入
  */
-export function useEcharts(ref: string, chartOptions: Ref<ECOption>) {
+export default function useEcharts(ref: string, chartOptions: Ref<ECOption>) {
   const el = useTemplateRef<HTMLLIElement>(ref)
 
   const appStore = useAppStore()

@@ -2,7 +2,7 @@ import { useAuthStore } from '@/store'
 import { isArray, isString } from 'radash'
 
 /** 权限判断 */
-export function usePermission() {
+export default function usePermission() {
   const authStore = useAuthStore()
 
   function hasPermission(

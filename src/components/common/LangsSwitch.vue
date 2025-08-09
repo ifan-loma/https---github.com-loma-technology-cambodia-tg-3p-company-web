@@ -54,6 +54,7 @@ function renderLabel(option: SelectOption) {
 
 <script setup lang="tsx">
 import { useAppStore } from '@/store'
+import type { SelectOption } from 'naive-ui'
 
 const appStore = useAppStore()
 const options = [

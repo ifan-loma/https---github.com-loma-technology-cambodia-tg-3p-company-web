@@ -170,7 +170,8 @@
     "operation": "operate",
     "teamMemberNum": "Number of team members",
     "updateTime": "Update time",
-    "updateUser": "Updater"
+    "updateUser": "Updater",
+    "password": "Password"
   },
   "abnormalBetting": "Abnormal betting",
   "accountManagement": "Account Management",
@@ -220,5 +221,11 @@
   "winLossReport": "Profit and loss statement",
   "search": "Query",
   "reset": "Reset",
-  "addAgent": "Added a proxy"
+  "addAgent": "Add New Agent",
+  "cancel": "Cancel",
+  "confirm": "Sure",
+  "tip": "hint",
+  "editAgent": "Editing Agent",
+  "total": "total",
+  "items": ""
 }

@@ -8,7 +8,6 @@ export type TransitionAnimation = '' | 'fade-slide' | 'fade-bottom' | 'fade-scal
 export type LayoutMode = 'leftMenu' | 'topMenu' | 'mixMenu'
 
 const { VITE_DEFAULT_LANG, VITE_COPYRIGHT_INFO } = import.meta.env
-
 const docEle = ref(document.documentElement)
 
 const { isFullscreen, toggle } = useFullscreen(docEle)
@@ -70,6 +69,7 @@ export const useAppStore = defineStore('app-store', {
       this.transitionAnimation = 'fade-slide'
       this.layoutMode = 'leftMenu'
       this.contentFullScreen = false
+      this.footerText = VITE_COPYRIGHT_INFO
 
       // 重置所有配色
       this.setPrimaryColor(this.primaryColor)

@@ -69,7 +69,7 @@ const appStore = useAppStore()
         v-if="appStore.showFooter && !appStore.contentFullScreen" bordered position="absolute"
         class="h-40px flex-center"
       >
-        {{ appStore.footerText }}
+        {{ appStore.footerText }}123
       </n-layout-footer>
       <BackTop />
     </n-layout>
