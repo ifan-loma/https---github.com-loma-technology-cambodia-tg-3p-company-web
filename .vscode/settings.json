@@ -2,7 +2,7 @@
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "eslint.run": "onType",
+  "eslint.run": "onSave",
   "eslint.workingDirectories": [
     "."
   ],

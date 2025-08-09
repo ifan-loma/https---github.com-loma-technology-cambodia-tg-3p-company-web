@@ -171,7 +171,13 @@
     "teamMemberNum": "Number of team members",
     "updateTime": "Update time",
     "updateUser": "Updater",
-    "password": "Password"
+    "password": "Password",
+    "phoneArea": "Mobile phone area code",
+    "phoneNumber": "telephone number",
+    "commission": "Commission configuration (%)",
+    "commissionRange": "Please enter a commission of 0-100",
+    "allGame": "All Games",
+    "rebate": "Rebate configuration (%)"
   },
   "abnormalBetting": "Abnormal betting",
   "accountManagement": "Account Management",
@@ -227,5 +233,14 @@
   "tip": "hint",
   "editAgent": "Editing Agent",
   "total": "total",
-  "items": ""
+  "items": "",
+  "generatePassword": "Generate password",
+  "phone_area": "Mobile phone area code",
+  "Per_Game": "Settings per game",
+  "Unified": "Unified settings",
+  "baccarat": "Baccarat",
+  "dragonTiger": "Dragon and Tiger",
+  "bullBull": "Niu Niu",
+  "enable": "Enable",
+  "disable": "Disabled"
 }
